@@ -80,8 +80,14 @@ export default function SellerVerificationPage() {
     if (legalName.trim().length < 5 || address.trim().length < 8) {
       setMessage("Please enter a complete legal name and full address."); return;
     }
-    if (phone.trim() && phone.trim().length < 7) {
-      setMessage("If you provide a mobile or landline number, please enter a valid number."); return;
+    if (!phone.trim()) {
+      setMessage("Please enter your mobile or landline number."); return;
+    }
+    if (phone.trim().length < 7) {
+      setMessage("Please enter a valid mobile or landline number."); return;
+    }
+    if (!facebookUrl.trim()) {
+      setMessage("Please provide your Facebook, Messenger, or Page link."); return;
     }
     if (!readabilityConfirmed) { setMessage("Please confirm that the uploaded documents are clear, complete, and readable."); return; }
     if (sellerType === "business" && (!businessName.trim() || !registrationType)) {
@@ -231,10 +237,10 @@ export default function SellerVerificationPage() {
                   <div className="verify-fields">
                     <div className="verify-field"><label htmlFor="seller-type">Seller type <em>*</em></label><select id="seller-type" value={sellerType} onChange={e=>setSellerType(e.target.value as SellerType)}><option value="personal">Personal Seller – personal Facebook / Messenger</option><option value="business">Business / Page Seller – Facebook Business Page</option></select></div>
                     <div className="verify-field"><label htmlFor="legal-name">Full legal name (as shown on ID) <em>*</em></label><input id="legal-name" required minLength={5} value={legalName} onChange={e=>setLegalName(e.target.value)} placeholder="Enter your full legal name" /></div>
-                    <div className="verify-field"><label htmlFor="phone">Mobile or landline number <span>(optional)</span></label><input id="phone" type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Enter mobile or landline number" /></div>
+                    <div className="verify-field"><label htmlFor="phone">Mobile or landline number <em>*</em></label><input id="phone" required type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Enter mobile or landline number" /></div>
                     <div className="verify-field"><label htmlFor="email">Email address</label><input id="email" readOnly value={email} /></div>
                     <div className="verify-field"><label htmlFor="address">Complete address <em>*</em></label><textarea id="address" required minLength={8} rows={3} value={address} onChange={e=>setAddress(e.target.value)} placeholder="House / street, barangay, city, province, ZIP code" /></div>
-                    <div className="verify-field"><label htmlFor="facebook-url">Facebook / Messenger / Page link <span>(optional)</span></label><input id="facebook-url" type="url" value={facebookUrl} onChange={e=>setFacebookUrl(e.target.value)} placeholder="https://facebook.com/... or https://m.me/..." /></div>
+                    <div className="verify-field"><label htmlFor="facebook-url">Facebook / Messenger / Page link <em>*</em></label><input id="facebook-url" required type="url" value={facebookUrl} onChange={e=>setFacebookUrl(e.target.value)} placeholder="https://facebook.com/... or https://m.me/..." /></div>
                     {sellerType === "business" && <div className="verify-field verify-business-name"><label htmlFor="business-name">Registered business name <em>*</em></label><input id="business-name" required value={businessName} onChange={e=>setBusinessName(e.target.value)} placeholder="Enter registered business name" /></div>}
                     {sellerType === "business" && <div className="verify-field"><label htmlFor="registration-type">Registration type <em>*</em></label><select id="registration-type" value={registrationType} onChange={e=>setRegistrationType(e.target.value)}><option value="DTI">DTI</option><option value="SEC">SEC</option><option value="CDA">CDA</option><option value="OTHER">Other applicable registration</option></select></div>}
                   </div>
