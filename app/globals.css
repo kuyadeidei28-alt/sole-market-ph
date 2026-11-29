@@ -761,4 +761,4 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 /* Seller membership card artwork: limited to the subscription page banner. */
 .subscription-plan-banner { display:block; min-height:0; padding:0; border:0; border-radius:18px; background:transparent; box-shadow:none; }
 .subscription-plan-banner:after { display:none; }
-.subscription-membership-art { display:block; width:100%; height:auto; aspect-ratio: 1663 / 850; object-fit:contain; border:1px solid #D7E5F8; border-radius:18px; box-shadow:0 8px 22px rgba(20,48,91,.12); }
+.subscription-membership-art { display:block; width:100%; height:auto; aspect-ratio: auto; object-fit:contain; border:1px solid #D7E5F8; border-radius:18px; box-shadow:0 8px 22px rgba(20,48,91,.12); }
