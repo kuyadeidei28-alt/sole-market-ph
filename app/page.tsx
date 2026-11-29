@@ -21,6 +21,7 @@ type Product = {
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [blockedSellerIds, setBlockedSellerIds] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [loading, setLoading] = useState(true);
@@ -42,13 +43,33 @@ export default function Home() {
   useEffect(() => {
     async function load() {
       if (!supabase) { setLoading(false); return; }
-      const { data } = await supabase.from("products").select("*").eq("status", "approved").order("created_at", { ascending: false });
+      const [{ data }, { data: authData }] = await Promise.all([
+        supabase.from("products").select("*").eq("status", "approved").order("created_at", { ascending: false }),
+        supabase.auth.getUser()
+      ]);
       setProducts((data || []) as Product[]);
+      if (authData.user) {
+        const { data: blocks } = await supabase.from("user_blocks").select("blocked_user_id").eq("blocker_id", authData.user.id);
+        setBlockedSellerIds((blocks || []).map((row: { blocked_user_id: string }) => row.blocked_user_id));
+      }
       setLoading(false);
     }
     load();
   }, []);
 
+
+  async function blockSeller(product: Product) {
+    if (!supabase) return;
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) { window.alert("Please log in first to hide a seller."); window.location.href = "/login"; return; }
+    if (auth.user.id === product.seller_id) return;
+    if (blockedSellerIds.includes(product.seller_id)) return;
+    if (!window.confirm("Hide this seller? Their listings will no longer appear in your marketplace view. You can manage blocks from your account settings later.")) return;
+    const { error } = await supabase.from("user_blocks").insert({ blocker_id: auth.user.id, blocked_user_id: product.seller_id });
+    if (error) { window.alert("Unable to hide this seller: " + error.message); return; }
+    setBlockedSellerIds(current => [...current, product.seller_id]);
+    window.alert("Seller hidden from your marketplace view.");
+  }
 
   async function reportProduct(product: Product) {
     if (!supabase) return;
@@ -81,12 +102,12 @@ export default function Home() {
     const searchable = `${p.title} ${p.brand || ""} ${p.description || ""} ${p.category || ""}`.toLowerCase();
     const matchesText = searchable.includes(query.toLowerCase().trim());
     const matchesCategory = category === "All" || p.category === category;
-    return matchesText && matchesCategory;
+    return matchesText && matchesCategory && !blockedSellerIds.includes(p.seller_id);
   }).sort((a, b) => {
     if (sort === "price-low") return Number(a.price) - Number(b.price);
     if (sort === "price-high") return Number(b.price) - Number(a.price);
     return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
-  }), [products, query, category, sort]);
+  }), [products, query, category, sort, blockedSellerIds]);
 
   return (
     <>
@@ -244,7 +265,10 @@ export default function Home() {
                       </>
                     )}
                     {!p.messenger_url && <Link className="message-seller-btn" href="/sellers">Find Seller <span>→</span></Link>}
-                    <button type="button" className="report-listing-btn" onClick={() => void reportProduct(p)}>Report Listing</button>
+                    <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
+                      <button type="button" className="report-listing-btn" onClick={() => void reportProduct(p)}>Report Listing</button>
+                      <button type="button" className="report-listing-btn" onClick={() => void blockSeller(p)}>Hide Seller</button>
+                    </div>
                   </div>
                 </article>
               ))}
