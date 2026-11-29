@@ -144,6 +144,7 @@ export default function Home() {
 
         <section className="mission-vision-section" id="about">
           <div className="mission-vision-heading">
+            <img className="mission-vision-logo" src="/sole-market-logo.svg" alt="SOLE MARKET PH logo" />
             <span className="section-kicker">WHO WE ARE</span>
             <h2>Built on Trust. Driven by Authenticity.</h2>
             <p>Making it easier for the Filipino sneaker community to connect.</p>
@@ -254,6 +255,7 @@ export default function Home() {
 
 
 <style jsx>{`
+  .mission-vision-logo { display:block; width:68px; height:68px; margin:0 auto 15px; object-fit:contain; border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,.16); }
   .mission-vision-section { width:min(1120px, calc(100% - 40px)); margin:0 auto 64px; padding:42px 0 0; }
   .mission-vision-heading { max-width:650px; margin:0 auto 24px; text-align:center; }
   .mission-vision-heading h2 { margin:8px 0; color:var(--foreground, #111827); font-size:clamp(24px, 3vw, 34px); line-height:1.15; letter-spacing:-.7px; }
