@@ -899,3 +899,12 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .seller-dashboard-action-blue { background:#075CE5 !important; border-color:#075CE5 !important; color:#fff !important; }
 .seller-dashboard-action-blue:hover { background:#064FC4 !important; border-color:#064FC4 !important; color:#fff !important; }
 .seller-dashboard-action-blue span { color:#fff !important; }
+
+
+/* All Seller Dashboard action bars use the same solid-blue treatment */
+.seller-dashboard-action,
+.seller-dashboard-action-blue { background:#075CE5 !important; border-color:#075CE5 !important; color:#fff !important; }
+.seller-dashboard-action span,
+.seller-dashboard-action-blue span { color:#fff !important; }
+.seller-dashboard-action:hover,
+.seller-dashboard-action-blue:hover { background:#064FC4 !important; border-color:#064FC4 !important; color:#fff !important; }
