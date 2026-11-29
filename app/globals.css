@@ -804,3 +804,34 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .subscription-silver-lock { border-color:rgba(222,233,247,.65); background:rgba(4,8,14,.72); box-shadow:0 0 20px rgba(220,232,247,.08); }
 .subscription-gold-lock { border-color:rgba(255,216,120,.65); background:rgba(8,6,2,.72); box-shadow:0 0 20px rgba(255,197,65,.1); }
 @media (max-width:520px) { .subscription-silver-card,.subscription-gold-card { min-height:150px; padding:18px 14px; } .subscription-silver-lock,.subscription-gold-lock { min-width:0; min-height:82px; } }
+
+
+/* Reference-inspired premium membership cards: luminous outline, dark gradient, pill labels and flowing light accents */
+.subscription-silver-card,.subscription-gold-card { position:relative; display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:205px; margin-top:18px; padding:26px 30px; overflow:hidden; border-radius:25px; isolation:isolate; }
+.subscription-silver-card { border:2px solid #b9c6d5; background:radial-gradient(ellipse at 92% 95%,rgba(174,193,215,.22),transparent 42%),linear-gradient(115deg,#05080e 0%,#111b2a 62%,#29394d 100%); box-shadow:0 12px 26px rgba(30,45,65,.18),inset 0 0 26px rgba(210,225,245,.09),0 0 12px rgba(190,208,230,.18); }
+.subscription-gold-card { border:2px solid #e2b84f; background:radial-gradient(ellipse at 92% 95%,rgba(231,177,52,.25),transparent 42%),linear-gradient(115deg,#050505 0%,#171208 62%,#3b2a0b 100%); box-shadow:0 12px 26px rgba(55,38,8,.2),inset 0 0 26px rgba(255,204,83,.1),0 0 14px rgba(224,174,58,.25); }
+.subscription-silver-card:before,.subscription-gold-card:before { content:""; position:absolute; z-index:-1; right:-7%; bottom:-58%; width:78%; height:115%; border-top:2px solid; border-radius:50%; transform:rotate(-17deg); pointer-events:none; }
+.subscription-silver-card:before { border-color:rgba(226,237,250,.88); box-shadow:0 -5px 18px rgba(210,226,246,.5); }
+.subscription-gold-card:before { border-color:rgba(255,218,126,.9); box-shadow:0 -5px 18px rgba(255,196,63,.5); }
+.subscription-silver-card:after,.subscription-gold-card:after { content:""; position:absolute; z-index:-1; right:-5%; bottom:-68%; width:84%; height:130%; border-top:1px solid; border-radius:50%; transform:rotate(-17deg); pointer-events:none; }
+.subscription-silver-card:after { border-color:rgba(158,190,228,.6); box-shadow:0 -2px 12px rgba(170,202,240,.4); }
+.subscription-gold-card:after { border-color:rgba(219,164,48,.7); box-shadow:0 -2px 12px rgba(224,174,58,.4); }
+.subscription-silver-content,.subscription-gold-content { position:relative; z-index:2; min-width:0; }
+.subscription-silver-eyebrow,.subscription-gold-eyebrow { display:block; color:#f5f7fb; font-size:12px; font-weight:900; letter-spacing:3px; }
+.subscription-silver-title,.subscription-gold-title { display:inline-flex; align-items:center; margin-top:16px; padding:7px 18px; border:2px solid; border-radius:999px; font-size:clamp(16px,2.4vw,22px); font-weight:900; letter-spacing:1.6px; }
+.subscription-silver-title { color:#e0e8f2; border-color:#c2cedd; }
+.subscription-gold-title { color:#ffda79; border-color:#d6a93e; }
+.subscription-silver-price,.subscription-gold-price { margin-top:16px; color:#fff; font-size:clamp(42px,6vw,58px); font-weight:900; line-height:1; letter-spacing:-1.8px; }
+.subscription-silver-content p,.subscription-gold-content p { display:inline-block; margin:12px 0 0; padding:6px 18px; border:1.5px solid; border-radius:999px; font-size:clamp(14px,2vw,18px); }
+.subscription-silver-content p { color:#e2e9f2; border-color:#c2cedd; }
+.subscription-gold-content p { color:#ffe2a0; border-color:#d6a93e; }
+.subscription-silver-lock,.subscription-gold-lock { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; flex:0 0 auto; width:116px; min-height:82px; padding:10px; border:1px solid; border-radius:15px; background:rgba(0,0,0,.62); text-align:center; backdrop-filter:blur(5px); }
+.subscription-silver-lock { color:#e5edf7; border-color:rgba(222,234,248,.65); }
+.subscription-gold-lock { color:#ffda79; border-color:rgba(255,218,121,.65); }
+.subscription-silver-lock span,.subscription-gold-lock span { font-size:19px; }
+.subscription-silver-lock strong,.subscription-gold-lock strong { font-size:10px; letter-spacing:.9px; }
+.subscription-silver-lock small,.subscription-gold-lock small { color:#d7deea; font-size:9px; line-height:1.3; }
+.subscription-silver-ribbon,.subscription-gold-ribbon { position:absolute; z-index:3; top:12px; right:14px; padding:4px 9px; border-radius:999px; font-size:8px; font-weight:900; letter-spacing:1px; }
+.subscription-silver-ribbon { color:#182231; background:#dbe3ed; }
+.subscription-gold-ribbon { color:#211805; background:#f4cf70; }
+@media (max-width:520px) { .subscription-silver-card,.subscription-gold-card { min-height:178px; padding:23px 16px; gap:8px; border-radius:20px; } .subscription-silver-lock,.subscription-gold-lock { width:88px; min-height:74px; padding:7px 5px; } .subscription-silver-lock small,.subscription-gold-lock small { font-size:8px; } .subscription-silver-title,.subscription-gold-title { margin-top:12px; padding:6px 11px; font-size:14px; } .subscription-silver-price,.subscription-gold-price { margin-top:13px; font-size:clamp(35px,10vw,46px); } .subscription-silver-content p,.subscription-gold-content p { margin-top:9px; padding:5px 12px; font-size:13px; } .subscription-silver-eyebrow,.subscription-gold-eyebrow { font-size:10px; letter-spacing:2px; } }
