@@ -186,14 +186,7 @@ export default function Seller() {
       </header>
 
       <main className="listing-page">
-        <section className="listing-hero">
-          <div className="listing-hero-copy">
-            <span className="listing-eyebrow">SELLER CENTER</span>
-            <h1>Post a <span>Shoe Listing</span></h1>
-            <p>Showcase your sneakers, runners, slides, and casual shoes to buyers across the Philippines.</p>
-          </div>
-          <div className="listing-hero-art" aria-hidden="true">👟</div>
-        </section>
+        <section className="listing-hero" aria-label="SOLE MARKET PH community artwork" />
 
         <div className="listing-intro">
           <div>
