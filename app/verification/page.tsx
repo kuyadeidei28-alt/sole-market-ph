@@ -77,8 +77,11 @@ export default function SellerVerificationPage() {
         setMessage("Documents must be readable JPG, PNG, WEBP, or PDF files and maximum 5 MB each."); return;
       }
     }
-    if (legalName.trim().length < 5 || phone.trim().length < 7 || address.trim().length < 8) {
-      setMessage("Please enter a complete legal name, valid phone number, and full address."); return;
+    if (legalName.trim().length < 5 || address.trim().length < 8) {
+      setMessage("Please enter a complete legal name and full address."); return;
+    }
+    if (phone.trim() && phone.trim().length < 7) {
+      setMessage("If you provide a mobile or landline number, please enter a valid number."); return;
     }
     if (!readabilityConfirmed) { setMessage("Please confirm that the uploaded documents are clear, complete, and readable."); return; }
     if (sellerType === "business" && (!businessName.trim() || !registrationType)) {
@@ -197,7 +200,7 @@ export default function SellerVerificationPage() {
           {status === "rejected" && <div className="notice"><strong>Verification needs changes:</strong> {reason || "Please review and resubmit your documents."}</div>}
           <div className="field"><label>Seller type *</label><select value={sellerType} onChange={e=>setSellerType(e.target.value as SellerType)}><option value="personal">Personal Seller – personal Facebook / Messenger</option><option value="business">Business/Page Seller – Facebook Business Page</option></select></div>
           <div className="field"><label>Full legal name (as shown on ID) *</label><input required minLength={5} value={legalName} onChange={e=>setLegalName(e.target.value)} /></div>
-          <div className="field"><label>Mobile number *</label><input required minLength={7} type="tel" value={phone} onChange={e=>setPhone(e.target.value)} /></div>
+          <div className="field"><label>Mobile or landline number (optional)</label><input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Enter mobile or landline number (optional)" /></div>
           <div className="field"><label>Email address</label><input readOnly value={email} /></div>
           <div className="field"><label>Complete address *</label><textarea required minLength={8} rows={3} value={address} onChange={e=>setAddress(e.target.value)} /></div>
           <div className="field"><label>Facebook / Messenger / Page link (optional)</label><input type="url" value={facebookUrl} onChange={e=>setFacebookUrl(e.target.value)} placeholder="https://facebook.com/... or https://m.me/..." /></div>
