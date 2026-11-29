@@ -260,7 +260,7 @@ export default function SubscriptionPage() {
         {message && <div className="subscription-alert subscription-alert-success" role="status">{message}</div>}
         <div className="subscription-overview">
           <section className="subscription-panel subscription-plan-panel">
-            <div className="subscription-plan-banner"><div><span className="subscription-eyebrow">SELLER MEMBERSHIP</span><span className="subscription-plan-label">▣ &nbsp; MONTHLY PLAN</span><div className="subscription-price">₱{price.toFixed(2)}</div><p>per 30 days</p></div><div className="subscription-shoe-mark"><img src="/sole-market-logo.svg" alt="SOLE MARKET PH logo" /></div></div>
+            <div className="subscription-plan-banner"><img className="subscription-membership-art" src="/seller-membership-card.webp" alt={`Seller Membership — Monthly Plan, ₱${price.toFixed(2)} per 30 days`} /></div>
             <div className="subscription-detail-row"><span className="subscription-detail-icon">▱</span><span>Subscription Status</span><strong className={current ? "subscription-status-active" : "subscription-status-inactive"}>{current ? "ACTIVE" : "INACTIVE"}</strong></div>
             {current && <div className="subscription-detail-row"><span className="subscription-detail-icon">▦</span><span>Valid until</span><strong>{new Date(current.expires_at).toLocaleString()}</strong></div>}
             <div className="subscription-notice"><span className="subscription-notice-icon">ⓘ</span><p>{!enabled ? "Subscription payments are currently disabled." : "Payments are reviewed manually. Your subscription activates only after admin approval."}</p></div>
