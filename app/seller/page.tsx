@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -40,8 +39,6 @@ export default function Seller() {
       setMessenger(current => current || data.messenger_url || "");
     }
 
-    // Read the existing session when this page opens, then keep the page's
-    // signed-in indicator synchronized with Supabase auth changes.
     void supabase.auth.getSession().then(({ data }) => {
       if (!alive) return;
       const user = data.session?.user;
@@ -57,7 +54,128 @@ export default function Seller() {
       if (user) void loadSellerProfile(user.id);
     });
 
-    return (
+    return () => {
+      alive = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setMessage("");
+
+    if (!supabase) {
+      setMessage("Database is not configured. Please check the setup.");
+      return;
+    }
+    if (submitting) return;
+
+    if (photo) {
+      if (!photo.type.startsWith("image/")) {
+        setMessage("Please select a valid image file.");
+        return;
+      }
+      if (photo.size > 5 * 1024 * 1024) {
+        setMessage("Photo must not exceed 5 MB.");
+        return;
+      }
+    }
+
+    setSubmitting(true);
+    try {
+      const { data: auth, error: authError } = await supabase.auth.getSession();
+      const user = auth.session?.user;
+      if (authError || !user) {
+        setMessage("Please log in first at the Seller Login page.");
+        return;
+      }
+
+      const { data: postingSettings, error: settingsError } = await supabase
+        .from("subscription_settings").select("is_enabled").eq("id", 1).single();
+      if (settingsError || !postingSettings) {
+        setMessage("Unable to check seller posting settings. Please try again.");
+        return;
+      }
+
+      const { data: verification, error: verificationError } = await supabase
+        .from("seller_verifications")
+        .select("status,seller_type,id_document_path,business_document_path,automatic_check_status")
+        .eq("seller_id", user.id).maybeSingle();
+      if (verificationError) {
+        setMessage("Seller verification is not ready yet. Please submit your required documents first.");
+        return;
+      }
+
+      const documentsSubmitted =
+        !!verification?.id_document_path &&
+        (verification.seller_type !== "business" || !!verification.business_document_path) &&
+        verification.status !== "rejected" &&
+        verification.automatic_check_status !== "failed";
+
+      if (!documentsSubmitted) {
+        setMessage("Please submit all required Seller Verification documents before posting. Personal sellers must submit a government ID; business sellers must submit a government ID and business registration document.");
+        return;
+      }
+
+      if (postingSettings.is_enabled && verification.status !== "verified") {
+        setMessage("Seller Verification must be fully approved while seller subscriptions are ON.");
+        return;
+      }
+
+      let imageUrl: string | null = null;
+      let uploadedPath: string | null = null;
+      if (photo) {
+        const ext = photo.name.split(".").pop()?.toLowerCase() || "jpg";
+        uploadedPath = `${user.id}/${crypto.randomUUID()}.${ext}`;
+        const { error: uploadError } = await supabase.storage.from("product-images")
+          .upload(uploadedPath, photo, { upsert: false });
+        if (uploadError) {
+          setMessage(`Photo upload failed: ${uploadError.message}`);
+          return;
+        }
+        const { data } = supabase.storage.from("product-images").getPublicUrl(uploadedPath);
+        imageUrl = data.publicUrl;
+      }
+
+      const { data: createdProduct, error } = await supabase.from("products").insert({
+        seller_id: user.id,
+        title: title.trim(),
+        brand: brand.trim() || null,
+        category,
+        size: size.trim() || null,
+        price: Number(price),
+        description: description.trim() || null,
+        messenger_url: messenger.trim(),
+        seller_name: seller.trim() || null,
+        image_url: imageUrl,
+        status: "pending"
+      }).select("id,status").single();
+
+      if (error) {
+        if (uploadedPath) await supabase.storage.from("product-images").remove([uploadedPath]);
+        if (error.code === "42501" || error.message.toLowerCase().includes("row-level security")) {
+          setMessage("You currently do not have permission to post. Please check your seller subscription or the free posting promo.");
+        } else {
+          setMessage(`Listing submission failed: ${error.message}`);
+        }
+        return;
+      }
+
+      setMessage(createdProduct?.status === "approved"
+        ? "Listing posted successfully! Your product is now ON HAND under the temporary free-posting mode."
+        : "Listing submitted successfully! It is pending admin review. Seller subscription and full verification are required while subscriptions are ON.");
+
+      setTitle(""); setBrand(""); setCategory("Sneakers"); setSize(""); setPrice("");
+      setDescription(""); setMessenger(""); setSeller(""); setPhoto(null);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    } catch {
+      setMessage("Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
     <>
       <header className="top listing-top">
         <Link className="brand" href="/"><span className="listing-brand-mark">SM</span><span>SOLE <b>MARKET PH</b></span></Link>
