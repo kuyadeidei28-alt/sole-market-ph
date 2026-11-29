@@ -184,7 +184,7 @@ export default function SellerVerificationPage() {
   return (
     <>
       <header className="top verify-top">
-        <Link className="brand" href="/"><span className="verify-brand-mark">SM</span><span>SOLE <b>MARKET PH</b></span></Link>
+        <Link className="brand" href="/"><img className="verify-brand-mark" src="/sole-market-logo.svg" alt="SOLE MARKET PH logo" /><span>SOLE <b>MARKET PH</b></span></Link>
         <nav><Link href="/dashboard">⌂ &nbsp;Dashboard</Link><Link href="/">▦ &nbsp;Marketplace</Link></nav>
       </header>
       <main className="verify-page">
