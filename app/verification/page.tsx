@@ -31,6 +31,9 @@ export default function SellerVerificationPage() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [hasVerification, setHasVerification] = useState(false);
+  const [editReason, setEditReason] = useState("");
+  const [editMessage, setEditMessage] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -43,6 +46,7 @@ export default function SellerVerificationPage() {
       const { data } = await supabase.from("seller_verifications").select("*").eq("seller_id", user.id).maybeSingle();
       if (!active) return;
       if (data) {
+        setHasVerification(true);
         setStatus(data.status);
         setReason(data.rejection_reason || "");
         setSellerType(data.seller_type);
@@ -130,9 +134,9 @@ export default function SellerVerificationPage() {
         automatic_check_status:automaticStatus, automatic_check_notes:automaticNotes,
         status:"pending", rejection_reason:null
       };
-      const { error } = await supabase.from("seller_verifications").upsert(payload,{onConflict:"seller_id"});
+      const { error } = await supabase.from("seller_verifications").insert(payload);
       if (error) throw error;
-      setStatus("pending"); setReason(""); setAutoStatus(automaticStatus); setAutoNotes(automaticNotes);
+      setHasVerification(true); setStatus("pending"); setReason(""); setAutoStatus(automaticStatus); setAutoNotes(automaticNotes);
       setMessage(duplicateId || duplicateBusiness
         ? "Submitted for manual review. The automatic checker detected a duplicate document file; posting remains locked."
         : "Automatic checks passed. Your documents are now awaiting final administrator review; posting remains locked.");
@@ -144,6 +148,28 @@ export default function SellerVerificationPage() {
     } finally { setSubmitting(false); }
   }
 
+  async function requestEdit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!supabase || editReason.trim().length < 10) {
+      setEditMessage("Please explain the requested change in at least 10 characters.");
+      return;
+    }
+    const { data: auth } = await supabase.auth.getSession();
+    const user = auth.session?.user;
+    if (!user) { setEditMessage("Please log in first."); return; }
+    const { data: verification, error: verificationError } = await supabase
+      .from("seller_verifications").select("id").eq("seller_id", user.id).single();
+    if (verificationError || !verification) {
+      setEditMessage("Unable to find your submitted verification record.");
+      return;
+    }
+    const { error } = await supabase.from("seller_verification_edit_requests").insert({
+      seller_id: user.id, verification_id: verification.id, reason: editReason.trim()
+    });
+    if (error) setEditMessage("Unable to send request: " + error.message);
+    else { setEditReason(""); setEditMessage("Edit request sent to Admin. Your documents remain locked until Admin reviews your request."); }
+  }
+
   if (loading) return <main className="panel">Loading verification...</main>;
 
   return (
@@ -152,9 +178,22 @@ export default function SellerVerificationPage() {
       <main><section className="panel" style={{maxWidth:720,margin:"32px auto"}}>
         <h1>Seller Verification</h1>
         <p className="muted">Free automatic checks validate required details, file type, file size, and duplicate-file fingerprints. They cannot confirm whether an ID is genuine or whether the uploader is its owner. Documents remain private and posting stays locked until final approval.</p>
-        {status === "verified" ? <div className="notice"><strong>Verified Seller</strong><p>Your seller account is verified. You can now post products.</p></div> :
-         status === "pending" ? <div className="notice"><strong>Pending Verification</strong><p>Your request is awaiting final administrator review.</p>{autoStatus && <p>Automatic check: <strong>{autoStatus.toUpperCase()}</strong></p>}{autoNotes && <p>{autoNotes}</p>}</div> :
-         <form onSubmit={submit}>
+        {hasVerification ? <>
+          <div className="notice">
+            <strong>{status === "verified" ? "Verified Seller" : status === "pending" ? "Pending Verification" : "Verification Requires Admin Review"}</strong>
+            <p>{status === "verified" ? "Your seller account is verified." : status === "pending" ? "Your submitted documents are awaiting review." : (reason || "Your submitted verification needs administrator review.")}</p>
+            {autoStatus && <p>Automatic check: <strong>{autoStatus.toUpperCase()}</strong></p>}
+            {autoNotes && <p>{autoNotes}</p>}
+            <p><strong>Record locked:</strong> Submitted details and documents cannot be edited or replaced directly. This protects your verification record.</p>
+          </div>
+          <form onSubmit={requestEdit}>
+            <h2>Request an Edit from Admin</h2>
+            <p className="muted">Explain what information or document needs correction. Only Admin can authorize and make changes.</p>
+            <div className="field"><label>Reason for requested change *</label><textarea required minLength={10} rows={4} value={editReason} onChange={e=>setEditReason(e.target.value)} placeholder="Explain which information or document needs correction and why." /></div>
+            <button type="submit">Send Edit Request</button>
+          </form>
+          {editMessage && <p className="notice" role="status">{editMessage}</p>}
+        </> : <form onSubmit={submit}>
           {status === "rejected" && <div className="notice"><strong>Verification needs changes:</strong> {reason || "Please review and resubmit your documents."}</div>}
           <div className="field"><label>Seller type *</label><select value={sellerType} onChange={e=>setSellerType(e.target.value as SellerType)}><option value="personal">Personal Seller – personal Facebook / Messenger</option><option value="business">Business/Page Seller – Facebook Business Page</option></select></div>
           <div className="field"><label>Full legal name (as shown on ID) *</label><input required minLength={5} value={legalName} onChange={e=>setLegalName(e.target.value)} /></div>
