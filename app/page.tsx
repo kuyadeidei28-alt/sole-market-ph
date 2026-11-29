@@ -102,6 +102,7 @@ export default function Home() {
             <Link href="/community">Community</Link>
             <Link href="/chat">Chat</Link>
             <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="#about">About Us</Link>
           </nav>
           <div className="header-actions">
             <Link className="login-link" href="/login">Seller Login</Link>
@@ -138,6 +139,31 @@ export default function Home() {
             {heroImages.map((image, index) => (
               <button key={image} type="button" className={"hero-slide-dot " + (heroSlide === index ? "active" : "")} onClick={() => setHeroSlide(index)} aria-label={"Show hero image " + (index + 1)} />
             ))}
+          </div>
+        </section>
+
+        <section className="mission-vision-section" id="about">
+          <div className="mission-vision-heading">
+            <span className="section-kicker">WHO WE ARE</span>
+            <h2>Built on Trust. Driven by Authenticity.</h2>
+            <p>Making it easier for the Filipino sneaker community to connect.</p>
+          </div>
+          <div className="mission-vision-grid">
+            <article className="mission-vision-card">
+              <span className="mission-vision-label">OUR MISSION</span>
+              <h3>Making Every Connection Easier</h3>
+              <p>To make buying and selling authentic shoes easier, safer, and more convenient by connecting buyers with trusted sellers across the Philippines. We aim to promote transparency, build trust, and create a reliable marketplace for the sneaker community.</p>
+            </article>
+            <article className="mission-vision-card">
+              <span className="mission-vision-label">OUR VISION</span>
+              <h3>A Trusted Marketplace Nationwide</h3>
+              <p>To become one of the Philippines' trusted online marketplaces for authentic shoes, where buyers and sellers nationwide can connect with confidence and be part of a community built on trust, authenticity, and convenience.</p>
+            </article>
+          </div>
+          <div className="mission-vision-commitment">
+            <strong>OUR COMMITMENT</strong>
+            <p>At SOLE MARKET PH, we believe that every buyer deserves a better shopping experience and every honest seller deserves an opportunity to grow.</p>
+            <span>Authenticity Matters. Trust Connects Us.</span>
           </div>
         </section>
 
@@ -228,6 +254,20 @@ export default function Home() {
 
 
 <style jsx>{`
+  .mission-vision-section { width:min(1120px, calc(100% - 40px)); margin:0 auto 64px; padding:42px 0 0; }
+  .mission-vision-heading { max-width:650px; margin:0 auto 24px; text-align:center; }
+  .mission-vision-heading h2 { margin:8px 0; color:var(--foreground, #111827); font-size:clamp(24px, 3vw, 34px); line-height:1.15; letter-spacing:-.7px; }
+  .mission-vision-heading p { margin:0; color:#64748b; font-size:14px; }
+  .mission-vision-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .mission-vision-card { padding:25px; border:1px solid #e2e8f0; border-radius:16px; background:var(--card, #fff); }
+  .mission-vision-label { color:#075CE5; font-size:11px; font-weight:900; letter-spacing:1.2px; }
+  .mission-vision-card h3 { margin:10px 0; color:var(--foreground, #111827); font-size:20px; }
+  .mission-vision-card p,.mission-vision-commitment p { margin:0; color:#64748b; font-size:14px; line-height:1.75; }
+  .mission-vision-commitment { margin-top:16px; padding:22px 25px; border-radius:16px; background:#071426; color:#fff; }
+  .mission-vision-commitment strong { color:#93c5fd; font-size:11px; letter-spacing:1.2px; }
+  .mission-vision-commitment p { margin:8px 0 12px; color:#e2e8f0; }
+  .mission-vision-commitment span { color:#fff; font-size:13px; font-weight:900; letter-spacing:.3px; }
+  @media(max-width:640px) { .mission-vision-section { width:calc(100% - 28px); margin-bottom:42px; padding-top:30px; } .mission-vision-grid { grid-template-columns:1fr; gap:11px; } .mission-vision-card { padding:20px; } .mission-vision-commitment { padding:19px; } }
   .brand-mark-image { display:block; flex:0 0 auto; width:34px; height:34px; object-fit:contain; border-radius:8px; }
   .footer-brand .brand-mark-image { width:27px; height:27px; }
   .report-listing-btn { display:block; margin:9px auto 0; padding:5px 8px; border:0; background:transparent; color:#64748b; font-size:11px; text-decoration:underline; cursor:pointer; }
