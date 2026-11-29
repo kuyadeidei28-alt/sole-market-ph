@@ -153,7 +153,7 @@ export default function Home() {
             <article className="mission-vision-card">
               <span className="mission-vision-label">OUR MISSION</span>
               <h3>Making Every Connection Easier</h3>
-              <p>To make buying and selling authentic shoes easier, safer, and more convenient by connecting buyers with trusted sellers across the Philippines. We aim to promote transparency, build trust, and create a reliable marketplace for the sneaker community.</p>
+              <p>To make buying and selling authentic shoes easier, safer, and more convenient by connecting buyers with trusted sellers across the Philippines. Buyers can contact sellers directly through Facebook Messenger to ask questions and discuss their purchases. We aim to promote transparency, build trust, and create a reliable marketplace for the sneaker community.</p>
             </article>
             <article className="mission-vision-card">
               <span className="mission-vision-label">OUR VISION</span>
