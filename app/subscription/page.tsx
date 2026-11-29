@@ -9,7 +9,7 @@ const QR_IMAGES = [
   { name: "BPI", file: "1000057695.png" },
 ];
 
-const QR_BUCKET = "subscription-qr";
+const QR_BUCKET = "subsciption-qr.";
 const BUCKET = "subscription-receipts";
 type PaymentMethod = "GCash" | "BPI";
 
