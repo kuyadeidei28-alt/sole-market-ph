@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 900" role="img" aria-label="SOLE MARKET PH sneaker community illustration">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0788f5"/><stop offset=".62" stop-color="#8ad8ff"/><stop offset="1" stop-color="#d6f4ff"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#20bce9"/><stop offset="1" stop-color="#075b9e"/></linearGradient>
+ <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#a5a9b4"/><stop offset="1" stop-color="#454957"/></linearGradient>
+ <linearGradient id="black" x2="0" y2="1"><stop stop-color="#303747"/><stop offset="1" stop-color="#080d18"/></linearGradient>
+ <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#b77aff"/><stop offset="1" stop-color="#6124bd"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="1536" height="900" fill="url(#sky)"/>
+<g fill="#fff" opacity=".9">
+ <path d="M20 105q22-43 64-25 26-56 78-23 39-5 50 35 38 2 45 28H8q-8-14 12-15z"/>
+ <path d="M470 85q20-38 56-21 25-52 70-19 34-4 46 30 36 3 43 27H456q-6-12 14-17z"/>
+ <path d="M1080 70q25-45 66-24 24-55 70-20 38-4 50 31 37 2 44 26h-244q-7-11 14-13z"/>
+</g>
+<g fill="#1765a7" opacity=".9">
+ <path d="M350 300V160h45v140zm56 0V115h70v185zm83 0V190h38v110zm52 0V95h62v205zm78 0V145h43v155zm58 0V80h72v220zm88 0V170h46v130zm57 0V110h70v190zm82 0V155h48v145zm58 0V92h70v208zm82 0V138h48v162zm64 0V104h65v196zm78 0V174h50v126z"/>
+</g>
+<g stroke="#9ad9ff" stroke-width="5" opacity=".55">
+ <path d="M418 190h31m-31 25h31m-31 25h31m74-108h45m-45 24h45m-45 24h45m-45 24h45m76-70h50m-50 24h50m-50 24h50m-50 24h50m85-70h44m-44 24h44m-44 24h44m-44 24h44m85-88h45m-45 24h45m-45 24h45m-45 24h45m83-78h42m-42 24h42m-42 24h42"/>
+</g>
+<!-- Ferris wheel -->
+<g transform="translate(180 285)" fill="none" stroke="#8c3fc9" stroke-width="9">
+ <circle r="125"/><circle r="12" fill="#8c3fc9"/><path d="M0-125V125M-125 0H125M-88-88L88 88M88-88L-88 88M-48-115L48 115M48-115L-48 115M-115-48L115 48M-115 48L115-48"/>
+</g>
+<path d="M0 350q190-25 370 0t380 0 390 0 396 0v155H0z" fill="#1786bd"/>
+<rect y="370" width="1536" height="210" fill="url(#water)"/>
+<g stroke="#b9f2ff" stroke-width="5" opacity=".55"><path d="M0 405h1536M0 455h1536M0 505h1536M0 550h1536"/><path d="M60 430h230m90 55h330m140-70h240m80 100h270"/></g>
+<path d="M0 575h1536v325H0z" fill="url(#ground)"/>
+<g stroke="#cbd0d9" stroke-width="3" opacity=".6"><path d="M0 700h1536M0 820h1536M150 575l-90 325m300-325-20 325m280-325 50 325m220-325 110 325m160-325 170 325m120-325 240 325"/></g>
+<!-- shoe boxes -->
+<g font-family="Arial,sans-serif" font-weight="900" text-anchor="middle">
+ <g transform="translate(12 445)"><rect width="160" height="92" rx="8" fill="#e42e3e" stroke="#fff" stroke-width="5"/><text x="80" y="58" font-size="38" fill="white">NIKE</text><rect y="96" width="160" height="88" rx="7" fill="#0755b5" stroke="#fff" stroke-width="4"/><text x="80" y="150" font-size="29" fill="white">adidas</text><rect y="188" width="160" height="88" rx="7" fill="#111" stroke="#ddd" stroke-width="4"/><text x="80" y="245" font-size="35" fill="white">on</text><rect y="280" width="160" height="84" rx="7" fill="#c52a34" stroke="#fff" stroke-width="4"/><text x="80" y="334" font-size="31" fill="white">VANS</text></g>
+ <g transform="translate(1364 445)"><rect width="160" height="92" rx="8" fill="#171b23" stroke="#fff" stroke-width="5"/><text x="80" y="58" font-size="34" fill="white">NB</text><rect y="96" width="160" height="88" rx="7" fill="#c72836" stroke="#fff" stroke-width="4"/><text x="80" y="150" font-size="28" fill="white">LI-NING</text><rect y="188" width="160" height="88" rx="7" fill="#151a25" stroke="#ddd" stroke-width="4"/><text x="80" y="245" font-size="28" fill="white">JORDAN</text><rect y="280" width="160" height="84" rx="7" fill="#20232b" stroke="#fff" stroke-width="4"/><text x="80" y="334" font-size="29" fill="white">PUMA</text></g>
+</g>
+<!-- people standing: each person is a stylized community member -->
+<g stroke="#101521" stroke-width="7" stroke-linejoin="round">
+ <g transform="translate(195 220)">
+  <path d="M-48 105q-65 45-60 180l-15 155h150l-8-170q18-105-7-155z" fill="#f5f5f4"/><path d="M-52 190l-25 150 24 105h-46l-35-122 24-142" fill="#c5a16b"/><path d="M5 190l20 160-6 96h-42l-9-126-14-130" fill="#c5a16b"/><circle cy="42" r="52" fill="#c98762"/><path d="M-53 30q8-64 61-58 47 4 48 53l-25-24-30 12-26-13z" fill="#24202a"/><path d="M-25 60h50" fill="none"/><path d="M-42 110l-38 105" fill="none"/><path d="M-10 130l20 65" fill="none"/><path d="M-70 440q-20 28-54 24l-12 20q47 22 94-5l5-35" fill="#f8f8f8"/>
+  <text x="-3" y="165" font-family="Arial" font-size="25" font-weight="900" fill="#111" stroke="none" text-anchor="middle">SOLE</text>
+ </g>
+ <g transform="translate(385 220)">
+  <path d="M-54 110q-58 25-65 150l-4 180h160l-3-175q-5-120-43-155z" fill="#171c27"/><circle cy="42" r="49" fill="#b97855"/><path d="M-52 35q4-58 53-58 46 0 52 54l-25-15-40 10-28-9z" fill="#17151b"/><path d="M-45 120l-62 110 26 20 78-86M42 120l54 90-18 22-69-65" fill="#171c27"/><path d="M-65 440l-12 42h-45l-6-18 29-24M32 440l18 42h46l4-18-39-24" fill="#f6f6f6"/>
+ </g>
+ <g transform="translate(580 215)">
+  <path d="M-58 108q-60 30-67 160l-6 174h165l-5-185q-5-105-40-149z" fill="#858d9a"/><circle cy="40" r="50" fill="#9c654c"/><path d="M-50 28q18-68 72-35l27 43-32-13-31 7-26-12z" fill="#25222a"/><path d="M-38 110l-72 105 23 26 83-82M43 111l62 104-20 20-78-72" fill="#858d9a"/><path d="M-58 440l-10 44h-50l-3-18 30-26M38 440l15 44h47l4-18-37-26" fill="#e8e8e8"/>
+ </g>
+ <g transform="translate(770 205)">
+  <path d="M-62 112q-62 35-65 160l-5 170h170l-7-175q-4-116-42-155z" fill="#f2f3f5"/><circle cy="38" r="50" fill="#c88661"/><path d="M-51 28q6-66 62-59 45 6 49 56l-30-20-45 15-25-12z" fill="#201d22"/><path d="M-48 110l-63 110 20 22 78-82M45 110l62 106-20 23-78-74" fill="#f2f3f5"/><path d="M-55 440l-14 44h-48l-3-18 31-26M38 440l15 44h49l3-18-39-26" fill="#fff"/>
+ </g>
+ <g transform="translate(970 230)">
+  <path d="M-56 105q-65 30-68 155l-4 180h164l-6-180q-3-105-38-145z" fill="#171d29"/><circle cy="38" r="49" fill="#a76b4f"/><path d="M-54 33q12-62 62-54 42 8 44 51l-28-17-40 13-24-11z" fill="#17151c"/><path d="M-42 115l-66 105 22 22 82-80M40 115l64 105-20 22-80-72" fill="#171d29"/><path d="M-58 440l-10 44h-48l-3-18 30-26M40 440l13 44h48l4-18-38-26" fill="#fff"/>
+ </g>
+ <g transform="translate(1160 222)">
+  <path d="M-55 110q-60 35-66 152l-6 178h165l-7-185q-5-105-40-145z" fill="#e8e3da"/><circle cy="40" r="49" fill="#bd805d"/><path d="M-54 32q8-65 58-55 48 5 52 52l-29-18-38 14-26-12z" fill="#25212a"/><path d="M-45 116l-63 105 20 23 78-81M42 116l62 105-19 22-78-74" fill="#e8e3da"/><path d="M-55 440l-12 44h-48l-3-18 30-26M40 440l13 44h48l4-18-38-26" fill="#f6f6f6"/>
+ </g>
+ <g transform="translate(1340 220)">
+  <path d="M-55 110q-60 30-65 152l-6 178h165l-7-185q-5-105-40-145z" fill="#151a24"/><circle cy="40" r="49" fill="#bd805d"/><path d="M-54 32q8-65 58-55 48 5 52 52l-29-18-38 14-26-12z" fill="#16141b"/><path d="M-45 116l-63 105 20 23 78-81M42 116l62 105-19 22-78-74" fill="#151a24"/><path d="M-55 440l-12 44h-48l-3-18 30-26M40 440l13 44h48l4-18-38-26" fill="#f6f6f6"/>
+ </g>
+</g>
+<!-- foreground seated community members -->
+<g stroke="#101521" stroke-width="8" stroke-linejoin="round">
+ <g transform="translate(480 565)"><path d="M-120 0q-70-45-110 15l35 130 170 5 35-95z" fill="#fff"/><circle cx="-45" cy="-72" r="55" fill="#c98762"/><path d="M-97-85q15-65 78-46 35 15 29 60l-32-24-43 14-28-9z" fill="#211d25"/><path d="M-130 125l-45 125 100 35 70-105" fill="#1c2430"/><path d="M-60 245l-15 55 110 4 20-30-55-35" fill="#fff"/><path d="M-175 285l-30 32 125 12 28-28" fill="#e9e9eb"/></g>
+ <g transform="translate(740 570)"><path d="M-120 0q-70-50-115 12l35 140 180 5 35-100z" fill="#fff"/><circle cx="-48" cy="-78" r="57" fill="#b97855"/><path d="M-100-90q15-65 78-45 35 14 30 58l-34-24-42 14-27-9z" fill="#17141b"/><path d="M-135 135l-30 118 120 40 80-110" fill="#171d2a"/><path d="M-45 255l-10 48 115 8 28-27-55-35" fill="#fff"/><path d="M-180 294l-22 28 130 12 24-30" fill="#e8e8e8"/></g>
+ <g transform="translate(1030 570)"><path d="M-125 0q-60-50-110 12l35 140 180 5 35-100z" fill="url(#purple)"/><circle cx="-48" cy="-78" r="55" fill="#d49a76"/><path d="M-100-92q20-65 82-42 33 16 26 58l-34-25-43 14-26-9z" fill="#201a25"/><path d="M-130 135l-35 120 120 40 80-110" fill="#202433"/><path d="M-45 255l-10 48 115 8 28-27-55-35" fill="#fff"/><path d="M-180 294l-22 28 130 12 24-30" fill="#e8e8e8"/></g>
+ <g transform="translate(1260 570)"><path d="M-125 0q-60-50-110 12l35 140 180 5 35-100z" fill="#141a24"/><circle cx="-48" cy="-78" r="55" fill="#c98762"/><path d="M-100-92q20-65 82-42 33 16 26 58l-34-25-43 14-26-9z" fill="#201a25"/><path d="M-130 135l-35 120 120 40 80-110" fill="#24324a"/><path d="M-45 255l-10 48 115 8 28-27-55-35" fill="#fff"/><path d="M-180 294l-22 28 130 12 24-30" fill="#e8e8e8"/></g>
+</g>
+<!-- oversized sneakers foreground, clear silhouettes -->
+<g stroke="#151923" stroke-width="8" stroke-linejoin="round">
+ <g transform="translate(180 795)"><path d="M0 0q55-48 100-6l70 58q34 8 65 9l25 28q-12 30-70 31H10q-42-5-44-40z" fill="#f8f8f8"/><path d="M5 48l85-20 54 40-100 8z" fill="#c6d5e8"/><path d="M35 25l68 42m-48-49 67 44m-41-51 62 45" fill="none" stroke="#345d9b" stroke-width="7"/><path d="M-20 90h280" stroke="#fff" stroke-width="14"/></g>
+ <g transform="translate(565 800)"><path d="M0 0q50-50 100-6l70 58q35 8 65 9l25 28q-12 30-70 31H10q-42-5-44-40z" fill="#e9edf5"/><path d="M0 43l100-22 55 52-110 8z" fill="#b7c7df"/><path d="M30 23l65 42m-44-49 67 44m-39-50 60 43" fill="none" stroke="#e22c3d" stroke-width="8"/><path d="M-20 90h280" stroke="#fff" stroke-width="14"/></g>
+ <g transform="translate(935 800)"><path d="M0 0q50-50 100-6l70 58q35 8 65 9l25 28q-12 30-70 31H10q-42-5-44-40z" fill="#111722"/><path d="M0 43l100-22 55 52-110 8z" fill="#252c3a"/><path d="M30 23l65 42m-44-49 67 44m-39-50 60 43" fill="none" stroke="#fff" stroke-width="8"/><path d="M-20 90h280" stroke="#fff" stroke-width="14"/></g>
+ <g transform="translate(1240 790)"><path d="M0 0q50-50 100-6l70 58q35 8 65 9l25 28q-12 30-70 31H10q-42-5-44-40z" fill="#dce3ed"/><path d="M0 43l100-22 55 52-110 8z" fill="#aab8cc"/><path d="M30 23l65 42m-44-49 67 44m-39-50 60 43" fill="none" stroke="#252e3c" stroke-width="8"/><path d="M-20 90h280" stroke="#fff" stroke-width="14"/></g>
+</g>
+<g font-family="Arial,sans-serif" font-weight="900" text-anchor="middle" fill="#fff"><text x="770" y="175" font-size="42" letter-spacing="8" opacity=".0">SOLE MARKET PH</text></g>
+</svg>
