@@ -250,240 +250,39 @@ export default function SubscriptionPage() {
   const pending = payments.some((p) => p.status === "pending");
 
   return (
-    <main style={styles.page}>
-      <div style={styles.container}>
-        <a href="/dashboard" style={styles.back}>
-          ← Back to Dashboard
-        </a>
-
-        <h1 style={styles.title}>SOLE MARKET PH</h1>
-        <p style={styles.subtitle}>Seller Subscription</p>
-
-        {error && <div style={styles.error}>{error}</div>}
-        {message && <div style={styles.success}>{message}</div>}
-
-        <section style={styles.card}>
-          <span style={styles.tag}>MONTHLY PLAN</span>
-          <h2 style={styles.price}>₱{price.toFixed(2)}</h2>
-          <p style={styles.muted}>per 30 days</p>
-
-          <p style={styles.status}>
-            Subscription Status:{" "}
-            <strong style={{ color: current ? "#15803d" : "#dc2626" }}>
-              {current ? "ACTIVE" : "INACTIVE"}
-            </strong>
-          </p>
-
-          {current && (
-            <p>
-              Valid until:{" "}
-              <strong>
-                {new Date(current.expires_at).toLocaleString()}
-              </strong>
-            </p>
-          )}
-
-          <p>Payment submissions are manually verified by SOLE MARKET PH admin.</p>
-
-          {!enabled && (
-            <div style={styles.notice}>
-              Subscription payments are currently disabled.
-            </div>
-          )}
-        </section>
-
-        {enabled && (
-          <section style={styles.card}>
-            <h2>Payment QR Codes</h2>
-            <p style={styles.muted}>
-              Scan the QR code for your selected payment method. Pay exactly
-              ₱{price.toFixed(2)}.
-            </p>
-
-            <div style={styles.qrGrid}>
-              {QR_IMAGES.map((img) => (
-                <div key={img.name} style={styles.qrBox}>
-                  {qrUrls[img.name] ? (
-                    <img
-                      src={qrUrls[img.name]}
-                      alt={`${img.name} Payment QR`}
-                      style={styles.qr}
-                    />
-                  ) : (
-                    <p style={styles.muted}>QR code is temporarily unavailable.</p>
-                  )}
-                  <p style={styles.muted}>{img.name}</p>
-                </div>
-              ))}
-            </div>
-
-            <div style={styles.notice}>
-              Submit your payment details and receipt below. Do not submit
-              until your payment is complete. Your subscription activates
-              only after admin approval.
-            </div>
-
-            <form onSubmit={submitPayment} style={{ marginTop: 20 }}>
-              <div style={styles.agreement}>
-                <h3 style={{ marginTop: 0 }}>Seller Subscription Agreement</h3>
-                <p>
-                  SOLE MARKET PH operates as an online marketplace and intermediary
-                  that helps sellers display listings and connect with potential buyers.
-                  The platform is not the seller or buyer in any transaction between
-                  users.
-                </p>
-                <p>
-                  Any sale, payment arrangement, delivery, return, refund, and other
-                  transaction terms are agreed directly between the seller and buyer.
-                  Users are responsible for checking product details, authenticity,
-                  condition, seller or buyer information, and the terms of their
-                  transaction before proceeding.
-                </p>
-                <p>
-                  To the extent permitted by applicable law, SOLE MARKET PH is not
-                  responsible for disputes or losses arising from separate transactions
-                  between users, including payment, delivery, product authenticity or
-                  condition, or a user's failure to meet an agreed obligation. Nothing
-                  in this agreement removes rights or obligations that cannot lawfully
-                  be excluded.
-                </p>
-                <label style={styles.agreementCheck}>
-                  <input
-                    type="checkbox"
-                    checked={agreementAccepted}
-                    onChange={(e) => setAgreementAccepted(e.target.checked)}
-                    required
-                  />
-                  <span>
-                    I have read and agree to the Seller Subscription Agreement.
-                  </span>
-                </label>
-              </div>
-
-              <label style={styles.label} htmlFor="payment-method">
-                Select payment method
-              </label>
-
-              <select
-                id="payment-method"
-                value={paymentMethod}
-                onChange={(e) =>
-                  setPaymentMethod(e.target.value as PaymentMethod)
-                }
-                style={styles.input}
-                required
-              >
-                <option value="GCash">GCash</option>
-                <option value="BPI">BPI</option>
-              </select>
-
-              <label style={styles.label} htmlFor="reference">
-                Payment reference number
-              </label>
-
-              <input
-                id="reference"
-                value={reference}
-                onChange={(e) => setReference(e.target.value)}
-                required
-                style={styles.input}
-                placeholder="Enter reference number"
-              />
-
-              <label style={styles.label} htmlFor="receipt-file">
-                Upload receipt / proof (JPG, PNG, WEBP, PDF; max 5 MB)
-              </label>
-
-              <input
-                id="receipt-file"
-                type="file"
-                accept="image/jpeg,image/png,image/webp,application/pdf"
-                required
-                onChange={(e) => setFile(e.target.files?.[0] || null)}
-                style={styles.input}
-              />
-
-              <button
-                disabled={busy || pending}
-                style={{
-                  ...styles.button,
-                  opacity: busy || pending ? 0.6 : 1,
-                }}
-              >
-                {busy
-                  ? "Submitting..."
-                  : pending
-                  ? "Payment Pending Review"
-                  : "Submit Payment for Approval"}
-              </button>
-
-              {pending && (
-                <p style={styles.muted}>
-                  You already have a pending payment. Please wait for the
-                  admin decision.
-                </p>
-              )}
-            </form>
+    <main className="subscription-page">
+      <div className="subscription-shell">
+        <header className="subscription-header">
+          <a href="/dashboard" className="subscription-back">← Back to Dashboard</a>
+          <div className="subscription-brand-row"><div className="subscription-brand-mark">SM</div><div><h1>SOLE MARKET PH</h1><p>Seller Subscription</p></div></div>
+        </header>
+        {error && <div className="subscription-alert subscription-alert-error" role="alert">{error}</div>}
+        {message && <div className="subscription-alert subscription-alert-success" role="status">{message}</div>}
+        <div className="subscription-overview">
+          <section className="subscription-panel subscription-plan-panel">
+            <div className="subscription-plan-banner"><div><span className="subscription-eyebrow">SELLER MEMBERSHIP</span><span className="subscription-plan-label">▣ &nbsp; MONTHLY PLAN</span><div className="subscription-price">₱{price.toFixed(2)}</div><p>per 30 days</p></div><div className="subscription-shoe-mark" aria-hidden="true">👟</div></div>
+            <div className="subscription-detail-row"><span className="subscription-detail-icon">▱</span><span>Subscription Status</span><strong className={current ? "subscription-status-active" : "subscription-status-inactive"}>{current ? "ACTIVE" : "INACTIVE"}</strong></div>
+            {current && <div className="subscription-detail-row"><span className="subscription-detail-icon">▦</span><span>Valid until</span><strong>{new Date(current.expires_at).toLocaleString()}</strong></div>}
+            <div className="subscription-notice"><span className="subscription-notice-icon">ⓘ</span><p>{!enabled ? "Subscription payments are currently disabled." : "Payments are reviewed manually. Your subscription activates only after admin approval."}</p></div>
+            <div className="subscription-admin-note"><span>♢</span><p>Payment submissions are manually verified by SOLE MARKET PH admin.</p></div>
           </section>
-        )}
-
-        <section style={styles.card}>
-          <h2>Payment History</h2>
-
-          {payments.length === 0 ? (
-            <p style={styles.muted}>No payments submitted yet.</p>
-          ) : (
-            payments.map((p) => (
-              <div key={p.id} style={styles.historyItem}>
-                <strong>
-                  ₱{Number(p.amount).toFixed(2)} · {p.status.toUpperCase()}
-                </strong>
-                <p style={styles.muted}>
-                  Method: {p.payment_method || "—"}
-                </p>
-                <p style={styles.muted}>
-                  Reference: {p.reference_number || "—"} ·{" "}
-                  {new Date(p.created_at).toLocaleString()}
-                </p>
-                {p.rejection_reason && (
-                  <p style={styles.error}>
-                    Reason: {p.rejection_reason}
-                  </p>
-                )}
-              </div>
-            ))
-          )}
-        </section>
-
-        <section style={styles.card}>
-          <h2>Subscription History</h2>
-
-          {subscriptions.length === 0 ? (
-            <p style={styles.muted}>No subscription history yet.</p>
-          ) : (
-            subscriptions.map((s) => (
-              <div key={s.id} style={styles.historyItem}>
-                <strong>{s.status.toUpperCase()}</strong>
-                <p style={styles.muted}>
-                  Started:{" "}
-                  {s.started_at
-                    ? new Date(s.started_at).toLocaleString()
-                    : "—"}
-                </p>
-                <p style={styles.muted}>
-                  Expires:{" "}
-                  {s.expires_at
-                    ? new Date(s.expires_at).toLocaleString()
-                    : "—"}
-                </p>
-              </div>
-            ))
-          )}
-        </section>
-
-        <p style={styles.footer}>
-          SOLE MARKET PH · Your Shoe Marketplace
-        </p>
+          <section className="subscription-panel subscription-history-panel">
+            <div className="subscription-panel-heading"><span>▤</span><h2>Payment History</h2></div>
+            {payments.length === 0 ? <p className="subscription-empty">No payments submitted yet.</p> : <div className="subscription-history-list">{payments.map((p) => <article key={p.id} className="subscription-payment-item"><div className="subscription-payment-top"><strong>₱{Number(p.amount).toFixed(2)}</strong><span className={`subscription-payment-status status-${String(p.status).toLowerCase()}`}>{p.status.toUpperCase()}</span></div><p><span>Method</span><strong>{p.payment_method || "—"}</strong></p><p><span>Reference</span><strong className="subscription-reference">{p.reference_number || "—"}</strong></p><small>{new Date(p.created_at).toLocaleString()}</small>{p.rejection_reason && <p className="subscription-rejection">Reason: {p.rejection_reason}</p>}</article>)}</div>}
+          </section>
+        </div>
+        {enabled && <section className="subscription-panel subscription-payment-panel">
+          <div className="subscription-panel-heading"><span>▣</span><h2>Renew Your Subscription</h2></div><p className="subscription-section-description">Scan the QR code for your selected payment method. Pay exactly ₱{price.toFixed(2)}.</p>
+          <div className="subscription-qr-grid">{QR_IMAGES.map((img) => <div key={img.name} className="subscription-qr-card"><h3>{img.name}</h3>{qrUrls[img.name] ? <img src={qrUrls[img.name]} alt={`${img.name} Payment QR`} /> : <p className="subscription-empty">QR code is temporarily unavailable.</p>}</div>)}</div>
+          <div className="subscription-notice subscription-payment-instructions"><span className="subscription-notice-icon">ⓘ</span><p>Submit your payment details and receipt below. Do not submit until your payment is complete. Your subscription activates only after admin approval.</p></div>
+          <form onSubmit={submitPayment} className="subscription-payment-form">
+            <div className="subscription-agreement"><h3>Seller Subscription Agreement</h3><p>SOLE MARKET PH operates as an online marketplace and intermediary that helps sellers display listings and connect with potential buyers. The platform is not the seller or buyer in any transaction between users.</p><p>Any sale, payment arrangement, delivery, return, refund, and other transaction terms are agreed directly between the seller and buyer. Users are responsible for checking product details, authenticity, condition, seller or buyer information, and the terms of their transaction before proceeding.</p><p>To the extent permitted by applicable law, SOLE MARKET PH is not responsible for disputes or losses arising from separate transactions between users, including payment, delivery, product authenticity or condition, or a user's failure to meet an agreed obligation. Nothing in this agreement removes rights or obligations that cannot lawfully be excluded.</p><label><input type="checkbox" checked={agreementAccepted} onChange={(e) => setAgreementAccepted(e.target.checked)} required /><span>I have read and agree to the Seller Subscription Agreement.</span></label></div>
+            <div className="subscription-form-grid"><label>Select payment method<select id="payment-method" value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)} required><option value="GCash">GCash</option><option value="BPI">BPI</option></select></label><label>Payment reference number<input id="reference" value={reference} onChange={(e) => setReference(e.target.value)} required placeholder="Enter reference number" /></label><label className="subscription-file-field">Upload receipt / proof <small>JPG, PNG, WEBP, PDF · Max 5 MB</small><input id="receipt-file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required onChange={(e) => setFile(e.target.files?.[0] || null)} /></label></div>
+            <button className="subscription-submit" disabled={busy || pending}>{busy ? "Submitting..." : pending ? "Payment Pending Review" : "Submit Payment for Approval"}</button>{pending && <p className="subscription-empty">You already have a pending payment. Please wait for the admin decision.</p>}
+          </form>
+        </section>}
+        <section className="subscription-panel subscription-history-panel subscription-subhistory"><div className="subscription-panel-heading"><span>◷</span><h2>Subscription History</h2></div>{subscriptions.length === 0 ? <p className="subscription-empty">No subscription history yet.</p> : <div className="subscription-history-list">{subscriptions.map((s) => <article key={s.id} className="subscription-payment-item"><div className="subscription-payment-top"><strong>{s.status.toUpperCase()}</strong><span className="subscription-history-pill">{s.status.toUpperCase()}</span></div><p><span>Started</span><strong>{s.started_at ? new Date(s.started_at).toLocaleString() : "—"}</strong></p><p><span>Expires</span><strong>{s.expires_at ? new Date(s.expires_at).toLocaleString() : "—"}</strong></p></article>)}</div>}</section>
+        <footer className="subscription-footer">SOLE MARKET PH · Your Shoe Marketplace</footer>
       </div>
     </main>
   );
