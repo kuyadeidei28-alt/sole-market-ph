@@ -48,99 +48,92 @@ export default function Dashboard() {
   }
 
   return (
-    <>
-      <header className="top">
-        <Link className="brand" href="/">
-          SOLE MARKET PH
-        </Link>
-
+    <div className="seller-dashboard-page">
+      <header className="top seller-dashboard-top">
+        <Link className="brand" href="/">SOLE MARKET PH</Link>
         <nav>
           <Link href="/">Marketplace</Link>
           <Link href="/sellers">Seller Directory</Link>
           <Link href="/settings">Profile Settings</Link>
-          <Link href="/dashboard">Dashboard</Link>
-          <button className="btn" onClick={logout}>
-            Logout
-          </button>
+          <button className="btn seller-dashboard-logout" onClick={logout}>Logout</button>
         </nav>
       </header>
 
-      <main>
-        <section className="panel">
-          <h1>Seller Dashboard</h1>
-          <p className="muted">
-            Welcome back, Seller!
-          </p>
-          <p>
-            Logged in as: <strong>{email}</strong>
-          </p>
+      <main className="seller-dashboard-main">
+        <section className="seller-dashboard-heading">
+          <div>
+            <span className="seller-dashboard-eyebrow">SOLE MARKET PH · SELLER CENTER</span>
+            <h1>Seller Dashboard</h1>
+            <p>Welcome back, Seller! Manage your store and listings in one place.</p>
+          </div>
+          <div className="seller-dashboard-account">
+            <span className="seller-dashboard-avatar">SM</span>
+            <span><small>LOGGED IN AS</small><strong>{email}</strong></span>
+          </div>
+        </section>
 
-          <div className="grid">
-            <div className="card">
-              <h2>My Products</h2>
-              <p className="muted">
-                Manage your shoe listings.
-              </p>
-              <Link className="btn" href="/my-products">
-                Manage Products
-              </Link>
-            </div>
+        <section className="seller-dashboard-grid" aria-label="Seller tools">
+          <article className="seller-dashboard-card seller-dashboard-card-primary">
+            <span className="seller-dashboard-card-icon">▤</span>
+            <span className="seller-dashboard-card-kicker">YOUR INVENTORY</span>
+            <h2>My Products</h2>
+            <p>Manage, update, and keep track of your shoe listings.</p>
+            <Link className="seller-dashboard-action" href="/my-products">Manage Products <span>→</span></Link>
+          </article>
 
-            <div className="card">
-              <h2>Seller Verification</h2>
-              <p className="muted">Submit your ID and, for Business/Page Sellers, business registration documents.</p>
-              <Link className="btn" href="/verification">VERIFY SELLER ACCOUNT</Link>
-            </div>
+          <article className="seller-dashboard-card">
+            <span className="seller-dashboard-card-icon">✓</span>
+            <span className="seller-dashboard-card-kicker">ACCOUNT TRUST</span>
+            <h2>Seller Verification</h2>
+            <p>Submit your government ID and business documents when required.</p>
+            <Link className="seller-dashboard-action" href="/verification">Verify Seller Account <span>→</span></Link>
+          </article>
 
-            <div className="card">
-              <h2>Post a Product</h2>
-              <p className="muted">
-                Add a new product to the marketplace.
-              </p>
-              <Link className="btn" href="/seller">
-                + Post a Product
-              </Link>
-            </div>
+          <article className="seller-dashboard-card">
+            <span className="seller-dashboard-card-icon">＋</span>
+            <span className="seller-dashboard-card-kicker">GROW YOUR STORE</span>
+            <h2>Post a Product</h2>
+            <p>Add a shoe listing with clear photos, accurate details, and pricing.</p>
+            <Link className="seller-dashboard-action" href="/seller">Post a Product <span>→</span></Link>
+          </article>
 
-            
+          <article className="seller-dashboard-card seller-dashboard-subscription-card">
+            <span className="seller-dashboard-card-icon">◇</span>
+            <span className="seller-dashboard-card-kicker">SELLER MEMBERSHIP</span>
+            <h2>Subscription</h2>
+            <p>View your membership plans and subscription status.</p>
+            <div className="seller-dashboard-plan-price">₱99 <small>/ month</small></div>
+            <Link className="seller-dashboard-action" href="/subscription">View Plans <span>→</span></Link>
+          </article>
 
-<div className="card">
-  <h2>Subscription</h2>
-  <p className="muted">
-    Get full access to SOLE MARKET PH.
-  </p>
-  <h3>₱99 / month</h3>
-  <Link className="btn" href="/subscription">
-    SUBSCRIBE NOW
-  </Link>
-  <p>Yearly plan coming soon.</p>
-</div>
+          <article className="seller-dashboard-card">
+            <span className="seller-dashboard-card-icon">◎</span>
+            <span className="seller-dashboard-card-kicker">YOUR STORE</span>
+            <h2>Seller Profile</h2>
+            <p>Set your store name, location, bio, and Messenger contact.</p>
+            <Link className="seller-dashboard-action" href="/settings">Edit Seller Profile <span>→</span></Link>
+          </article>
 
-<div className="card">
-              <h2>Seller Profile</h2>
-              <p className="muted">Set your store name, location, bio, and Messenger contact.</p>
-              <Link className="btn" href="/settings">EDIT SELLER PROFILE</Link>
-            </div>
+          <article className="seller-dashboard-card">
+            <span className="seller-dashboard-card-icon">⌖</span>
+            <span className="seller-dashboard-card-kicker">COMMUNITY</span>
+            <h2>Seller Directory</h2>
+            <p>Discover sellers and browse their approved listings.</p>
+            <Link className="seller-dashboard-action" href="/sellers">Browse Sellers <span>→</span></Link>
+          </article>
 
-            <div className="card">
-              <h2>Seller Directory</h2>
-              <p className="muted">Discover sellers and their approved listings.</p>
-              <Link className="btn" href="/sellers">BROWSE SELLERS</Link>
-            </div>
+          <article className="seller-dashboard-card seller-dashboard-card-wide">
+            <span className="seller-dashboard-card-icon">↗</span>
+            <span className="seller-dashboard-card-kicker">PARTNER PROGRAM</span>
+            <h2>Referral Dashboard</h2>
+            <p>View your invitation link, direct referrals, and earned commissions.</p>
+            <Link className="seller-dashboard-action" href="/referrals">Open Referral Dashboard <span>→</span></Link>
+          </article>
+        </section>
+        <footer className="seller-dashboard-footer">SOLE MARKET PH <span>·</span> Built for the sneaker community</footer>
+      </main>
+    </div>
+  );
 
-            <div className="card">
-              <h2>Referral Dashboard</h2>
-              <p className="muted">
-                View your invitation link, direct referrals, and commissions.
-              </p>
-              <Link className="btn" href="/referrals">
-                OPEN REFERRAL DASHBOARD
-              </Link>
-            </div>
-</div>
-</section>
-</main>
-</>
-);
 }
 
