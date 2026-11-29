@@ -97,18 +97,41 @@ export default function Seller() {
         return;
       }
 
+      const { data: postingSettings, error: settingsError } = await supabase
+        .from("subscription_settings")
+        .select("is_enabled")
+        .eq("id", 1)
+        .single();
+
+      if (settingsError || !postingSettings) {
+        setMessage("Unable to check seller posting settings. Please try again.");
+        return;
+      }
+
       const { data: verification, error: verificationError } = await supabase
         .from("seller_verifications")
-        .select("status")
+        .select("status,seller_type,id_document_path,business_document_path,automatic_check_status")
         .eq("seller_id", user.id)
         .maybeSingle();
 
       if (verificationError) {
-        setMessage("Seller verification is not ready yet. Please complete verification first.");
+        setMessage("Seller verification is not ready yet. Please submit your required documents first.");
         return;
       }
-      if (!verification || verification.status !== "verified") {
-        setMessage("You must complete Seller Verification and receive approval before posting. Open Seller Dashboard > Seller Verification.");
+
+      const documentsSubmitted =
+        !!verification?.id_document_path &&
+        (verification.seller_type !== "business" || !!verification.business_document_path) &&
+        verification.status !== "rejected" &&
+        verification.automatic_check_status !== "failed";
+
+      if (!documentsSubmitted) {
+        setMessage("Please submit all required Seller Verification documents before posting. Personal sellers must submit a government ID; business sellers must submit a government ID and business registration document.");
+        return;
+      }
+
+      if (postingSettings.is_enabled && verification.status !== "verified") {
+        setMessage("Seller Verification must be fully approved while seller subscriptions are ON.");
         return;
       }
 
@@ -135,7 +158,7 @@ export default function Seller() {
         imageUrl = data.publicUrl;
       }
 
-      const { error } = await supabase.from("products").insert({
+      const { data: createdProduct, error } = await supabase.from("products").insert({
         seller_id: user.id,
         title: title.trim(),
         brand: brand.trim() || null,
@@ -147,7 +170,7 @@ export default function Seller() {
         seller_name: seller.trim() || null,
         image_url: imageUrl,
         status: "pending"
-      });
+      }).select("id,status").single();
 
       if (error) {
         if (uploadedPath) {
@@ -171,7 +194,9 @@ export default function Seller() {
       }
 
       setMessage(
-        "Listing submitted successfully! It is now pending admin review and will appear publicly after approval."
+        createdProduct?.status === "approved"
+          ? "Listing posted successfully! Your product is now APPROVED under the temporary free-posting mode."
+          : "Listing submitted successfully! It is pending admin review. Seller subscription and full verification are required while subscriptions are ON."
       );
 
       setTitle("");
@@ -217,7 +242,7 @@ export default function Seller() {
                 ? `You're signed in as ${signedInEmail}. You can post your shoe listing below.`
                 : "Please log in to your seller account before submitting a listing."
               : "Checking your seller login..."}
-            {" "}New listings are reviewed by the marketplace team before appearing as On Hand.
+            {" "}Posting access depends on your submitted seller documents and the current subscription mode.
           </p>
           {authChecked && !signedInEmail && (
             <p><Link className="btn" href="/login">Seller Login</Link></p>
