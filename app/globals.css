@@ -893,3 +893,9 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .seller-dashboard-footer { padding:30px 0 0; color:#98a2b3; text-align:center; font-size:11px; letter-spacing:.5px; }
 .seller-dashboard-footer span { padding:0 6px; color:#1765d1; }
 @media(max-width:700px) { .seller-dashboard-top { padding:14px 18px; } .seller-dashboard-top nav { gap:12px; font-size:12px; } .seller-dashboard-main { width:calc(100% - 28px); margin:20px auto 44px; } .seller-dashboard-heading { align-items:flex-start; flex-direction:column; padding:24px 21px; border-radius:20px; } .seller-dashboard-heading h1 { font-size:32px; } .seller-dashboard-heading p { font-size:14px; line-height:1.55; } .seller-dashboard-account { width:calc(100% - 30px); } .seller-dashboard-account strong { max-width:calc(100vw - 130px); } .seller-dashboard-grid { grid-template-columns:1fr; gap:13px; } .seller-dashboard-card { min-height:205px; padding:21px 20px 18px; border-radius:18px; } .seller-dashboard-card h2 { font-size:20px; } .seller-dashboard-card p { font-size:13px; } .seller-dashboard-card-wide { grid-column:auto; min-height:205px; } .seller-dashboard-card-wide .seller-dashboard-action { max-width:none; } }
+
+
+/* Solid-blue verification action requested for the Seller Dashboard */
+.seller-dashboard-action-blue { background:#075CE5 !important; border-color:#075CE5 !important; color:#fff !important; }
+.seller-dashboard-action-blue:hover { background:#064FC4 !important; border-color:#064FC4 !important; color:#fff !important; }
+.seller-dashboard-action-blue span { color:#fff !important; }
