@@ -372,7 +372,7 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .verify-top { max-width:none; padding:16px max(4vw,24px); background:#fff; }
 .verify-top .brand { font-size:20px; letter-spacing:-.7px; }
 .verify-top .brand b { color:#075CE5; }
-.verify-brand-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:#075CE5; color:#fff; font-size:13px; font-weight:900; }
+.verify-brand-mark { display:block; flex:0 0 36px; width:36px; height:36px; border-radius:11px; object-fit:cover; background:#000; border:1px solid #17253b; }
 .verify-top nav a { padding:10px 14px; border-radius:10px; }
 .verify-top nav a:hover { background:#EEF4FF; color:#075CE5; }
 .verify-page { max-width:1320px; margin:0 auto; padding:28px 24px 64px; }
@@ -482,7 +482,7 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .listing-top { max-width:none; padding:15px max(4vw,22px); background:#080B12; border-bottom:1px solid #222A3A; }
 .listing-top .brand { color:#fff; font-size:19px; letter-spacing:-.6px; }
 .listing-top .brand b { color:#B56BFF; }
-.listing-brand-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:linear-gradient(135deg,#A020F0,#4B0DB8); color:#fff; font-size:12px; font-weight:900; }
+.listing-brand-mark { display:block; flex:0 0 36px; width:36px; height:36px; border-radius:11px; object-fit:cover; background:#000; border:1px solid #17253b; }
 .listing-top nav { display:flex; gap:10px; }
 .listing-top nav a { padding:10px 17px; border:1px solid #303747; border-radius:10px; color:#E8ECF5; font-size:13px; font-weight:800; }
 .listing-top nav a:hover { border-color:#A855F7; background:#241335; }
