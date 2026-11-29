@@ -57,304 +57,117 @@ export default function Seller() {
       if (user) void loadSellerProfile(user.id);
     });
 
-    return () => {
-      alive = false;
-      listener.subscription.unsubscribe();
-    };
-  }, []);
-
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setMessage("");
-
-    if (!supabase) {
-      setMessage("Database is not configured. Please check the setup.");
-      return;
-    }
-
-    if (submitting) return;
-
-    if (photo) {
-      if (!photo.type.startsWith("image/")) {
-        setMessage("Please select a valid image file.");
-        return;
-      }
-
-      if (photo.size > 5 * 1024 * 1024) {
-        setMessage("Photo must not exceed 5 MB.");
-        return;
-      }
-    }
-
-    setSubmitting(true);
-
-    try {
-      const { data: auth, error: authError } = await supabase.auth.getSession();
-      const user = auth.session?.user;
-
-      if (authError || !user) {
-        setMessage("Please log in first at the Seller Login page.");
-        return;
-      }
-
-      const { data: postingSettings, error: settingsError } = await supabase
-        .from("subscription_settings")
-        .select("is_enabled")
-        .eq("id", 1)
-        .single();
-
-      if (settingsError || !postingSettings) {
-        setMessage("Unable to check seller posting settings. Please try again.");
-        return;
-      }
-
-      const { data: verification, error: verificationError } = await supabase
-        .from("seller_verifications")
-        .select("status,seller_type,id_document_path,business_document_path,automatic_check_status")
-        .eq("seller_id", user.id)
-        .maybeSingle();
-
-      if (verificationError) {
-        setMessage("Seller verification is not ready yet. Please submit your required documents first.");
-        return;
-      }
-
-      const documentsSubmitted =
-        !!verification?.id_document_path &&
-        (verification.seller_type !== "business" || !!verification.business_document_path) &&
-        verification.status !== "rejected" &&
-        verification.automatic_check_status !== "failed";
-
-      if (!documentsSubmitted) {
-        setMessage("Please submit all required Seller Verification documents before posting. Personal sellers must submit a government ID; business sellers must submit a government ID and business registration document.");
-        return;
-      }
-
-      if (postingSettings.is_enabled && verification.status !== "verified") {
-        setMessage("Seller Verification must be fully approved while seller subscriptions are ON.");
-        return;
-      }
-
-      let imageUrl: string | null = null;
-      let uploadedPath: string | null = null;
-
-      if (photo) {
-        const ext = photo.name.split(".").pop()?.toLowerCase() || "jpg";
-        uploadedPath = `${user.id}/${crypto.randomUUID()}.${ext}`;
-
-        const { error: uploadError } = await supabase.storage
-          .from("product-images")
-          .upload(uploadedPath, photo, { upsert: false });
-
-        if (uploadError) {
-          setMessage(`Photo upload failed: ${uploadError.message}`);
-          return;
-        }
-
-        const { data } = supabase.storage
-          .from("product-images")
-          .getPublicUrl(uploadedPath);
-
-        imageUrl = data.publicUrl;
-      }
-
-      const { data: createdProduct, error } = await supabase.from("products").insert({
-        seller_id: user.id,
-        title: title.trim(),
-        brand: brand.trim() || null,
-        category,
-        size: size.trim() || null,
-        price: Number(price),
-        description: description.trim() || null,
-        messenger_url: messenger.trim(),
-        seller_name: seller.trim() || null,
-        image_url: imageUrl,
-        status: "pending"
-      }).select("id,status").single();
-
-      if (error) {
-        if (uploadedPath) {
-          await supabase.storage
-            .from("product-images")
-            .remove([uploadedPath]);
-        }
-
-        if (
-          error.code === "42501" ||
-          error.message.toLowerCase().includes("row-level security")
-        ) {
-          setMessage(
-            "You currently do not have permission to post. Please check your seller subscription or the free posting promo."
-          );
-        } else {
-          setMessage(`Listing submission failed: ${error.message}`);
-        }
-
-        return;
-      }
-
-      setMessage(
-        createdProduct?.status === "approved"
-          ? "Listing posted successfully! Your product is now APPROVED under the temporary free-posting mode."
-          : "Listing submitted successfully! It is pending admin review. Seller subscription and full verification are required while subscriptions are ON."
-      );
-
-      setTitle("");
-      setBrand("");
-      setCategory("Sneakers");
-      setSize("");
-      setPrice("");
-      setDescription("");
-      setMessenger("");
-      setSeller("");
-      setPhoto(null);
-
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
-      }
-    } catch {
-      setMessage("Something went wrong. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  return (
+    return (
     <>
-      <header className="top">
-        <Link className="brand" href="/">
-          SOLE MARKET PH
-        </Link>
-
+      <header className="top listing-top">
+        <Link className="brand" href="/"><span className="listing-brand-mark">SM</span><span>SOLE <b>MARKET PH</b></span></Link>
         <nav>
           <Link href="/">Marketplace</Link>
           <Link href={signedInEmail ? "/dashboard" : "/login"}>{signedInEmail ? "Seller Dashboard" : "Seller Login"}</Link>
         </nav>
       </header>
 
-      <main>
-        <section className="panel">
-          <h1>Post a shoe listing</h1>
-
-          <p className="muted">
-            {authChecked
-              ? signedInEmail
-                ? `You're signed in as ${signedInEmail}. You can post your shoe listing below.`
-                : "Please log in to your seller account before submitting a listing."
-              : "Checking your seller login..."}
-            {" "}Posting access depends on your submitted seller documents and the current subscription mode.
-          </p>
-          {authChecked && !signedInEmail && (
-            <p><Link className="btn" href="/login">Seller Login</Link></p>
-          )}
-
-          <form onSubmit={submit}>
-            <div className="field">
-              <label>Product title *</label>
-              <input
-                required
-                value={title}
-                onChange={e => setTitle(e.target.value)}
-                placeholder="e.g. Running shoes size 9"
-              />
-            </div>
-
-            <div className="field">
-              <label>Brand</label>
-              <input
-                value={brand}
-                onChange={e => setBrand(e.target.value)}
-                placeholder="e.g. Nike"
-              />
-            </div>
-
-            <div className="field">
-              <label>Category *</label>
-              <select
-                value={category}
-                onChange={e => setCategory(e.target.value)}
-              >
-                <option>Sneakers</option>
-                <option>Running</option>
-                <option>Casual</option>
-                <option>Formal</option>
-                <option>Sandals</option>
-                <option>Others</option>
-              </select>
-            </div>
-
-            <div className="field">
-              <label>Size</label>
-              <input
-                value={size}
-                onChange={e => setSize(e.target.value)}
-                placeholder="e.g. US 9"
-              />
-            </div>
-
-            <div className="field">
-              <label>Price in PHP *</label>
-              <input
-                required
-                type="number"
-                min="1"
-                step="0.01"
-                value={price}
-                onChange={e => setPrice(e.target.value)}
-              />
-            </div>
-
-            <div className="field">
-              <label>Seller/display name</label>
-              <input
-                value={seller}
-                onChange={e => setSeller(e.target.value)}
-              />
-            </div>
-
-            <div className="field">
-              <label>Messenger link *</label>
-              <input
-                required
-                type="url"
-                value={messenger}
-                onChange={e => setMessenger(e.target.value)}
-                placeholder="https://m.me/yourpage"
-              />
-            </div>
-
-            <div className="field">
-              <label>Description</label>
-              <textarea
-                rows={4}
-                value={description}
-                onChange={e => setDescription(e.target.value)}
-              />
-            </div>
-
-            <div className="field">
-              <label>Product photo (optional, maximum 5 MB)</label>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={e =>
-                  setPhoto(e.target.files?.[0] || null)
-                }
-              />
-            </div>
-
-            <button type="submit" disabled={submitting}>
-              {submitting ? "Submitting..." : "Submit listing"}
-            </button>
-          </form>
-
-          {message && (
-            <p className="notice" role="status">
-              {message}
-            </p>
-          )}
+      <main className="listing-page">
+        <section className="listing-hero">
+          <div className="listing-hero-copy">
+            <span className="listing-eyebrow">SELLER CENTER</span>
+            <h1>Post a <span>Shoe Listing</span></h1>
+            <p>Showcase your sneakers, runners, slides, and casual shoes to buyers across the Philippines.</p>
+          </div>
+          <div className="listing-hero-art" aria-hidden="true">👟</div>
         </section>
+
+        <div className="listing-intro">
+          <div>
+            <h2>Create a Product Listing</h2>
+            <p>
+              {authChecked
+                ? signedInEmail
+                  ? `You're signed in as ${signedInEmail}. Complete the details below to submit your listing.`
+                  : "Please log in to your seller account before submitting a listing."
+                : "Checking your seller login..."}
+            </p>
+          </div>
+          {authChecked && !signedInEmail && <Link className="listing-login-link" href="/login">Seller Login</Link>}
+        </div>
+
+        <form className="listing-form" onSubmit={submit}>
+          <section className="listing-form-section">
+            <div className="listing-section-heading">
+              <span className="listing-section-icon">▦</span>
+              <div><h2>Product Details</h2><p>Enter accurate information about the shoe you are selling.</p></div>
+            </div>
+            <div className="listing-fields">
+              <div className="listing-field listing-field-full">
+                <label htmlFor="listing-title">Product title <em>*</em></label>
+                <input id="listing-title" required value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Jordan 1 Low Travis Scott" />
+              </div>
+              <div className="listing-field">
+                <label htmlFor="listing-brand">Brand</label>
+                <input id="listing-brand" value={brand} onChange={e => setBrand(e.target.value)} placeholder="e.g. Nike, Adidas, New Balance" />
+              </div>
+              <div className="listing-field">
+                <label htmlFor="listing-category">Category <em>*</em></label>
+                <select id="listing-category" value={category} onChange={e => setCategory(e.target.value)}>
+                  <option>Sneakers</option><option>Running</option><option>Casual</option><option>Formal</option><option>Sandals</option><option>Others</option>
+                </select>
+              </div>
+              <div className="listing-field">
+                <label htmlFor="listing-size">Size</label>
+                <input id="listing-size" value={size} onChange={e => setSize(e.target.value)} placeholder="e.g. US 9 / EU 42" />
+              </div>
+              <div className="listing-field">
+                <label htmlFor="listing-price">Price in PHP <em>*</em></label>
+                <div className="listing-price-wrap"><span>₱</span><input id="listing-price" required type="number" min="1" step="0.01" value={price} onChange={e => setPrice(e.target.value)} placeholder="e.g. 5,000" /></div>
+              </div>
+              <div className="listing-field">
+                <label htmlFor="listing-seller">Seller / display name</label>
+                <input id="listing-seller" value={seller} onChange={e => setSeller(e.target.value)} placeholder="Your shop or display name" />
+              </div>
+              <div className="listing-field">
+                <label htmlFor="listing-messenger">Messenger link <em>*</em></label>
+                <input id="listing-messenger" required type="url" value={messenger} onChange={e => setMessenger(e.target.value)} placeholder="https://m.me/yourpage" />
+                <small>Buyers will use this link to contact you directly.</small>
+              </div>
+            </div>
+          </section>
+
+          <section className="listing-form-section listing-media-section">
+            <div className="listing-section-heading">
+              <span className="listing-section-icon">▧</span>
+              <div><h2>Product Photo</h2><p>Upload a clear, actual photo of the item.</p></div>
+            </div>
+            <label className="listing-upload" htmlFor="listing-photo">
+              <span className="listing-upload-symbol">↑</span>
+              <strong>{photo ? photo.name : "Choose product photo"}</strong>
+              <span>Tap to browse your device</span>
+              <small>JPG, PNG, WEBP · Maximum 5 MB · 1 photo</small>
+              <input ref={fileInputRef} id="listing-photo" type="file" accept="image/*" onChange={e => setPhoto(e.target.files?.[0] || null)} />
+            </label>
+            {photo && <button className="listing-remove-photo" type="button" onClick={() => { setPhoto(null); if (fileInputRef.current) fileInputRef.current.value = ""; }}>Remove selected photo</button>}
+            <div className="listing-field listing-description">
+              <label htmlFor="listing-description">Description</label>
+              <textarea id="listing-description" rows={5} maxLength={500} value={description} onChange={e => setDescription(e.target.value)} placeholder="Add details about condition, inclusions, box, tags, and other useful information." />
+              <small className="listing-counter">{description.length}/500</small>
+            </div>
+          </section>
+
+          <section className="listing-guidelines">
+            <div className="listing-guideline-title"><span>ⓘ</span><h2>Listing Guidelines</h2></div>
+            <div className="listing-guideline-grid">
+              <p>✓ &nbsp;Post only authentic products.</p>
+              <p>✓ &nbsp;Use clear, actual product photos.</p>
+              <p>✓ &nbsp;Provide accurate brand, size, and price details.</p>
+              <p>✓ &nbsp;No counterfeit, replica, or misleading listings.</p>
+            </div>
+            <p className="listing-onhand-note"><strong>Listing status:</strong> New listings are automatically marked <b>On Hand</b> under the current marketplace settings.</p>
+          </section>
+
+          <button className="listing-submit" type="submit" disabled={submitting}>
+            {submitting ? "Submitting listing..." : "↑  Post Listing"}
+          </button>
+          {message && <p className="listing-feedback" role="status">{message}</p>}
+        </form>
       </main>
     </>
   );
