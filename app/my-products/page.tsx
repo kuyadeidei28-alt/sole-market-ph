@@ -218,6 +218,16 @@ export default function MyProducts() {
           min-width: 180px;
         }
 
+        .edit-fields {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+
+        @media (max-width: 520px) {
+          .edit-fields { grid-template-columns: 1fr; }
+        }
+
         .product-actions {
           display: flex;
           gap: 10px;
@@ -623,139 +633,6 @@ export default function MyProducts() {
           </p>
         )}
 
-        {editing && (
-          <section
-            style={{
-              background: "white",
-              padding: "22px",
-              borderRadius: "15px",
-              marginBottom: "25px",
-              border: "1px solid #CBD5E1"
-            }}
-          >
-            <h2>Edit Product</h2>
-
-            <form onSubmit={saveProduct}>
-              {[
-                ["Product Title", "title"],
-                ["Brand", "brand"],
-                ["Category", "category"],
-                ["Size", "size"],
-                ["Messenger URL", "messenger_url"]
-              ].map(([label, field]) => (
-                <label
-                  key={field}
-                  style={{
-                    display: "block",
-                    marginBottom: "13px",
-                    fontWeight: "bold"
-                  }}
-                >
-                  {label}
-                  <input
-                    required={field === "title"}
-                    value={
-                      (editing[field as keyof Product] as string) || ""
-                    }
-                    onChange={e =>
-                      setEditing({
-                        ...editing,
-                        [field]: e.target.value
-                      })
-                    }
-                    style={{
-                      display: "block",
-                      width: "100%",
-                      padding: "12px",
-                      marginTop: "6px",
-                      border: "1px solid #CBD5E1",
-                      borderRadius: "8px",
-                      boxSizing: "border-box"
-                    }}
-                  />
-                </label>
-              ))}
-
-              <label style={{ display: "block", fontWeight: "bold" }}>
-                Price (PHP)
-                <input
-                  type="number"
-                  min="1"
-                  required
-                  value={editing.price}
-                  onChange={e =>
-                    setEditing({
-                      ...editing,
-                      price: Number(e.target.value)
-                    })
-                  }
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    padding: "12px",
-                    marginTop: "6px",
-                    marginBottom: "13px",
-                    border: "1px solid #CBD5E1",
-                    borderRadius: "8px",
-                    boxSizing: "border-box"
-                  }}
-                />
-              </label>
-
-              <label style={{ display: "block", fontWeight: "bold" }}>
-                Description
-                <textarea
-                  value={editing.description || ""}
-                  onChange={e =>
-                    setEditing({
-                      ...editing,
-                      description: e.target.value
-                    })
-                  }
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    padding: "12px",
-                    marginTop: "6px",
-                    marginBottom: "15px",
-                    border: "1px solid #CBD5E1",
-                    borderRadius: "8px",
-                    boxSizing: "border-box"
-                  }}
-                />
-              </label>
-
-              <button
-                type="submit"
-                style={{
-                  background: "#075CE5",
-                  color: "white",
-                  border: 0,
-                  padding: "13px 20px",
-                  borderRadius: "8px",
-                  fontWeight: "bold"
-                }}
-              >
-                Save Changes
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setEditing(null)}
-                style={{
-                  marginLeft: "10px",
-                  padding: "13px 20px",
-                  borderRadius: "8px",
-                  border: "1px solid #CBD5E1",
-                  background: "white"
-                }}
-              >
-                Cancel
-              </button>
-            </form>
-          </section>
-        )}
-
         <h2>Your Listings</h2>
 
         {filteredProducts.length === 0 ? (
@@ -857,6 +734,71 @@ export default function MyProducts() {
                     ▤ Delete
                   </button>
                 </div>
+
+                {editing?.id === product.id && (
+                  <section
+                    className="inline-edit-panel"
+                    style={{
+                      flexBasis: "100%",
+                      width: "100%",
+                      minWidth: 0,
+                      boxSizing: "border-box",
+                      marginTop: "8px",
+                      padding: "18px",
+                      borderRadius: "12px",
+                      border: "1px solid #93C5FD",
+                      background: "#F8FBFF"
+                    }}
+                  >
+                    <div style={{display:"flex",alignItems:"center",gap:"14px",marginBottom:"16px"}}>
+                      {product.image_url ? (
+                        <img src={product.image_url} alt={product.title} style={{width:"76px",height:"76px",objectFit:"contain",borderRadius:"9px",background:"#EAF1FA"}} />
+                      ) : (
+                        <div style={{width:"76px",height:"76px",display:"grid",placeItems:"center",fontSize:"34px",background:"#EAF1FA",borderRadius:"9px"}}>👟</div>
+                      )}
+                      <div>
+                        <span style={{fontSize:"11px",fontWeight:800,color:"#075CE5",letterSpacing:".7px"}}>EDITING THIS PRODUCT</span>
+                        <h3 style={{margin:"4px 0",fontSize:"18px"}}>{product.title}</h3>
+                        <p style={{margin:0,color:"#64748B",fontSize:"13px"}}>{product.brand || "Brand not set"} · Size {product.size || "N/A"}</p>
+                      </div>
+                    </div>
+
+                    <form onSubmit={saveProduct}>
+                      <div className="edit-fields">
+                        {[
+                          ["Product Title", "title"],
+                          ["Brand", "brand"],
+                          ["Category", "category"],
+                          ["Size", "size"],
+                          ["Messenger URL", "messenger_url"]
+                        ].map(([label, field]) => (
+                          <label key={field} style={{display:"block",fontWeight:700,fontSize:"13px"}}>
+                            {label}
+                            <input
+                              required={field === "title"}
+                              value={(editing[field as keyof Product] as string) || ""}
+                              onChange={e => setEditing({...editing,[field]:e.target.value})}
+                              style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}}
+                            />
+                          </label>
+                        ))}
+                        <label style={{display:"block",fontWeight:700,fontSize:"13px"}}>
+                          Price (PHP)
+                          <input type="number" min="1" required value={editing.price} onChange={e=>setEditing({...editing,price:Number(e.target.value)})} style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}} />
+                        </label>
+                      </div>
+                      <label style={{display:"block",fontWeight:700,fontSize:"13px",marginTop:"13px"}}>
+                        Description
+                        <textarea value={editing.description || ""} onChange={e=>setEditing({...editing,description:e.target.value})} rows={4} style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px",resize:"vertical"}} />
+                      </label>
+                      <div style={{display:"flex",gap:"10px",flexWrap:"wrap",marginTop:"15px"}}>
+                        <button type="submit" style={{background:"#075CE5",color:"white",border:0,padding:"12px 18px",borderRadius:"8px",fontWeight:800,cursor:"pointer"}}>Save Changes</button>
+                        <button type="button" onClick={()=>setEditing(null)} style={{padding:"12px 18px",borderRadius:"8px",border:"1px solid #CBD5E1",background:"white",fontWeight:700,cursor:"pointer"}}>Cancel</button>
+                      </div>
+                      <p style={{fontSize:"12px",color:"#64748B",marginBottom:0}}>After saving, this listing will be sent for admin review again.</p>
+                    </form>
+                  </section>
+                )}
               </article>
             ))}
           </div>
