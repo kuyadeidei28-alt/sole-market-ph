@@ -773,3 +773,19 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .subscription-gold-lock small { color:#e2d5b7; font-size:10px; line-height:1.35; }
 .subscription-gold-ribbon { position:absolute; top:12px; right:12px; z-index:2; padding:4px 8px; border-radius:999px; background:#f6c84f; color:#171108; font-size:9px; font-weight:900; letter-spacing:1px; }
 @media (max-width:520px) { .subscription-gold-card { align-items:flex-start; padding:18px 14px; gap:8px; } .subscription-gold-lock { max-width:118px; padding:10px 8px; margin-top:28px; } .subscription-gold-lock small { font-size:9px; } }
+
+
+/* Silver membership preview — intentionally locked until launch */
+.subscription-silver-card { position:relative; display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:150px; margin-top:16px; padding:20px 24px; overflow:hidden; border:1px solid #8793a3; border-radius:16px; background:linear-gradient(112deg,#10151d 0%,#29313c 58%,#586575 100%); box-shadow:inset 0 0 30px rgba(205,218,235,.12),0 8px 22px rgba(20,30,45,.12); }
+.subscription-silver-card:after { content:""; position:absolute; right:20%; top:-85px; width:3px; height:330px; transform:rotate(38deg); background:linear-gradient(180deg,transparent,#f3f6fa,#9eacbd,transparent); box-shadow:0 0 14px rgba(220,230,242,.55); }
+.subscription-silver-content,.subscription-silver-lock { position:relative; z-index:1; }
+.subscription-silver-eyebrow { display:block; color:#d5dce5; font-size:11px; font-weight:900; letter-spacing:2px; }
+.subscription-silver-title { display:inline-block; margin-top:12px; color:#e1e7ef; font-size:15px; font-weight:900; letter-spacing:1.4px; }
+.subscription-silver-price { margin-top:7px; color:#fff; font-size:clamp(34px,4vw,44px); font-weight:900; line-height:1.05; letter-spacing:-1px; }
+.subscription-silver-content p { margin:5px 0 0; color:#c5cfdb; font-size:13px; }
+.subscription-silver-lock { display:flex; flex-direction:column; align-items:center; gap:5px; max-width:165px; padding:14px 16px; border:1px solid rgba(220,230,242,.48); border-radius:13px; background:rgba(0,0,0,.58); color:#e1e7ef; text-align:center; }
+.subscription-silver-lock span { font-size:23px; }
+.subscription-silver-lock strong { font-size:12px; letter-spacing:1px; }
+.subscription-silver-lock small { color:#d1d9e3; font-size:10px; line-height:1.35; }
+.subscription-silver-ribbon { position:absolute; top:12px; right:12px; z-index:2; padding:4px 8px; border-radius:999px; background:#d7dee8; color:#202936; font-size:9px; font-weight:900; letter-spacing:1px; }
+@media (max-width:520px) { .subscription-silver-card { align-items:flex-start; padding:18px 14px; gap:8px; } .subscription-silver-lock { max-width:118px; padding:10px 8px; margin-top:28px; } .subscription-silver-lock small { font-size:9px; } }
