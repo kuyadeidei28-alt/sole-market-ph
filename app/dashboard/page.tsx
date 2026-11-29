@@ -86,7 +86,7 @@ export default function Dashboard() {
             <span className="seller-dashboard-card-kicker">ACCOUNT TRUST</span>
             <h2>Seller Verification</h2>
             <p>Submit your government ID and business documents when required.</p>
-            <Link className="seller-dashboard-action" href="/verification">Verify Seller Account <span>→</span></Link>
+            <Link className="seller-dashboard-action seller-dashboard-action-blue" href="/verification">Verify Seller Account <span>→</span></Link>
           </article>
 
           <article className="seller-dashboard-card">
