@@ -846,3 +846,12 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .subscription-monthly-price { margin-top:16px; color:#fff; font-size:clamp(44px,6vw,60px); font-weight:900; line-height:1; letter-spacing:-1.8px; }
 .subscription-monthly-card p { display:inline-block; margin:12px 0 0; padding:6px 18px; border:1.5px solid #079df5; border-radius:999px; color:#f1f7ff; font-size:clamp(14px,2vw,18px); }
 @media (max-width:520px) { .subscription-monthly-card { min-height:178px; padding:23px 20px; border-radius:21px; } .subscription-monthly-eyebrow { font-size:10px; letter-spacing:2.4px; } .subscription-monthly-title { margin-top:12px; padding:6px 12px; font-size:15px; } .subscription-monthly-price { margin-top:13px; font-size:clamp(42px,11vw,52px); } .subscription-monthly-card p { margin-top:9px; padding:5px 13px; font-size:14px; } }
+
+
+/* Clickable Monthly Plan card: keep the supplied premium reference appearance */
+.subscription-monthly-card { width:100%; box-sizing:border-box; font-family:inherit; text-align:left; cursor:pointer; color:inherit; appearance:none; -webkit-appearance:none; transition:transform .18s ease,box-shadow .18s ease,filter .18s ease; }
+.subscription-monthly-card:hover { transform:translateY(-2px); filter:brightness(1.08); box-shadow:0 15px 30px rgba(0,65,150,.26),inset 0 0 28px rgba(0,135,255,.16),0 0 18px rgba(0,136,255,.48); }
+.subscription-monthly-card:active { transform:scale(.99); }
+.subscription-monthly-card:focus-visible { outline:3px solid #60c8ff; outline-offset:4px; }
+.subscription-monthly-period { display:inline-block; margin:12px 0 0; padding:6px 18px; border:1.5px solid #079df5; border-radius:999px; color:#f1f7ff; font-size:clamp(14px,2vw,18px); font-weight:400; }
+@media (max-width:520px) { .subscription-monthly-period { margin-top:9px; padding:5px 13px; font-size:14px; } }
