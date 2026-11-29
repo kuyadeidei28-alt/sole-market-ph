@@ -82,18 +82,29 @@ export default function MyProducts() {
   async function deleteProduct(id: string) {
     if (!supabase || !confirm("Delete this product?")) return;
 
-    const { error } = await supabase
+    setMessage("");
+
+    const { data, error } = await supabase
       .from("products")
       .delete()
       .eq("id", id)
-      .eq("seller_id", sellerId);
+      .eq("seller_id", sellerId)
+      .select("id");
 
     if (error) {
-      setMessage(error.message);
-    } else {
-      setMessage("Product deleted successfully.");
-      loadProducts();
+      setMessage("Unable to delete product: " + error.message);
+      return;
     }
+
+    if (!data || data.length === 0) {
+      setMessage("Product was not deleted. Please check your seller permissions or refresh and try again.");
+      await loadProducts();
+      return;
+    }
+
+    setProducts(current => current.filter(product => product.id !== id));
+    setEditing(current => current?.id === id ? null : current);
+    setMessage("Product deleted successfully.");
   }
 
   async function saveProduct(e: FormEvent<HTMLFormElement>) {
