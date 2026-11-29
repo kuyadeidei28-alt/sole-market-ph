@@ -194,8 +194,8 @@ export default function MyProducts() {
         }
 
         .product-card {
-          display: flex;
-          flex-wrap: wrap;
+          display: grid;
+          grid-template-columns: 200px minmax(0, 1fr) auto;
           align-items: center;
           gap: 20px;
           background: white;
@@ -349,10 +349,35 @@ export default function MyProducts() {
           }
 
           .product-card {
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
             align-items: stretch;
             gap: 12px;
             padding: 14px;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+          }
+
+          .product-card > div:first-child {
+            width: 100% !important;
+            max-width: 100%;
+          }
+
+          .inline-edit-panel {
+            display: block;
+            grid-column: 1 / -1;
+            width: 100% !important;
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+          }
+
+          .inline-edit-panel input,
+          .inline-edit-panel textarea {
+            max-width: 100%;
+            min-width: 0;
           }
 
           .product-image {
@@ -739,7 +764,8 @@ export default function MyProducts() {
                   <section
                     className="inline-edit-panel"
                     style={{
-                      flexBasis: "100%",
+                      display: "block",
+                      gridColumn: "1 / -1",
                       width: "100%",
                       minWidth: 0,
                       boxSizing: "border-box",
