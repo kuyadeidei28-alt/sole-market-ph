@@ -694,3 +694,62 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .subscription-shoe-mark { display:grid; place-items:center; width:112px; height:112px; overflow:hidden; border:0; border-radius:0; background:transparent !important; opacity:1; filter:none; }
 .subscription-shoe-mark img { display:block; width:100%; height:100%; object-fit:contain; }
 @media(max-width:600px) { .subscription-shoe-mark { width:76px; height:76px; border-radius:0; } }
+
+
+/* Final subscription identity: exact uploaded logo artwork + black monthly plan */
+.subscription-brand-mark {
+  overflow: hidden;
+  padding: 0;
+  background: #030407 !important;
+  border: 1px solid #17253d;
+  box-shadow: 0 7px 18px rgba(3, 7, 18, .22);
+}
+.subscription-brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.subscription-plan-banner {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #101d34 !important;
+  background: linear-gradient(112deg, #030407 0%, #050a14 68%, #071a35 100%) !important;
+  box-shadow: inset 0 0 34px rgba(0, 112, 255, .12);
+}
+.subscription-plan-banner:after {
+  z-index: -1;
+  right: 25%;
+  top: -100px;
+  width: 3px;
+  height: 380px;
+  transform: rotate(38deg);
+  background: linear-gradient(180deg, transparent, #00aaff, #0878ff, transparent);
+  box-shadow: 0 0 12px #008cff, 0 0 24px rgba(0, 140, 255, .7);
+}
+.subscription-eyebrow { color: #aab7cb !important; }
+.subscription-plan-label { color: #12a8ff !important; }
+.subscription-price { color: #fff !important; }
+.subscription-plan-banner p { color: #b8c7dc !important; }
+.subscription-shoe-mark {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #030407;
+  opacity: 1;
+  filter: none;
+}
+.subscription-shoe-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .subscription-plan-banner { min-height: 148px; padding: 18px; }
+  .subscription-shoe-mark { width: 76px; height: 76px; border-radius: 10px; }
+  .subscription-brand-mark { width: 52px; height: 52px; border-radius: 13px; }
+}
