@@ -586,19 +586,21 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .subscription-header { margin-bottom:24px; }
 .subscription-back { display:inline-flex; margin-bottom:20px; color:#2563EB; font-size:14px; font-weight:800; }
 .subscription-brand-row { display:flex; align-items:center; gap:13px; }
-.subscription-brand-mark { display:grid; place-items:center; width:47px; height:47px; border-radius:14px; background:linear-gradient(135deg,#075CE5,#1642A4); color:#fff; font-size:15px; font-weight:900; box-shadow:0 7px 18px #075CE52B; }
+.subscription-brand-mark { display:grid; place-items:center; width:52px; height:52px; padding:0; overflow:hidden; border-radius:14px; background:#000; border:1px solid #15233b; box-shadow:0 7px 18px rgba(3,7,18,.22); }
+.subscription-brand-mark img { display:block; width:100%; height:100%; object-fit:contain; }
 .subscription-brand-row h1 { margin:0; font-family:Manrope,sans-serif; font-size:clamp(25px,3vw,34px); font-weight:900; letter-spacing:-1px; }
 .subscription-brand-row p { margin:3px 0 0; color:#64748B; font-size:14px; }
 .subscription-overview { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr); gap:20px; align-items:stretch; }
 .subscription-panel { min-width:0; padding:24px; border:1px solid #E1E8F3; border-radius:20px; background:#fff; box-shadow:0 9px 28px rgba(20,48,91,.06); }
-.subscription-plan-banner { position:relative; display:flex; justify-content:space-between; align-items:center; min-height:165px; overflow:hidden; padding:22px 24px; border:1px solid #D8E7FF; border-radius:15px; background:linear-gradient(110deg,#F9FBFF 0%,#EAF3FF 62%,#D8E9FF 100%); }
-.subscription-plan-banner:after { content:""; position:absolute; right:22%; top:-90px; width:3px; height:340px; transform:rotate(35deg); background:#FFFFFFA8; }
+.subscription-plan-banner { position:relative; display:flex; justify-content:space-between; align-items:center; min-height:165px; overflow:hidden; padding:22px 24px; border:1px solid #14233b; border-radius:15px; background:linear-gradient(110deg,#030407 0%,#050a14 68%,#071a35 100%); box-shadow:inset 0 0 34px rgba(0,112,255,.12); }
+.subscription-plan-banner:after { content:""; position:absolute; right:22%; top:-90px; width:3px; height:340px; transform:rotate(38deg); background:linear-gradient(180deg,transparent,#00aaff,#0878ff,transparent); box-shadow:0 0 12px #008cff,0 0 24px rgba(0,140,255,.7); }
 .subscription-plan-banner > div:first-child { position:relative; z-index:1; }
 .subscription-eyebrow { display:block; margin-bottom:9px; color:#71819B; font-size:9px; font-weight:900; letter-spacing:1.8px; }
 .subscription-plan-label { display:block; color:#2563EB; font-size:12px; font-weight:900; letter-spacing:1.1px; }
 .subscription-price { margin-top:7px; color:#111B2E; font-family:Manrope,sans-serif; font-size:clamp(36px,4vw,48px); font-weight:900; line-height:1.1; letter-spacing:-1.8px; }
 .subscription-plan-banner p { margin:5px 0 0; color:#66758D; font-size:13px; }
-.subscription-shoe-mark { position:relative; z-index:1; color:#3B82F6; font-size:76px; opacity:.45; filter:drop-shadow(0 8px 8px #6B91C733); }
+.subscription-shoe-mark { position:relative; z-index:1; display:grid; place-items:center; width:112px; height:112px; overflow:hidden; border-radius:12px; background:#000; opacity:1; filter:none; }
+.subscription-shoe-mark img { display:block; width:100%; height:100%; object-fit:contain; }
 .subscription-detail-row { display:grid; grid-template-columns:24px minmax(0,1fr) auto; align-items:center; gap:10px; padding:15px 3px; border-bottom:1px solid #EDF1F7; color:#3D4A60; font-size:13px; }
 .subscription-detail-icon { color:#2563EB; font-size:19px; text-align:center; }
 .subscription-detail-row strong { text-align:right; color:#172033; font-size:13px; }
@@ -753,3 +755,5 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
   .subscription-shoe-mark { width: 76px; height: 76px; border-radius: 10px; }
   .subscription-brand-mark { width: 52px; height: 52px; border-radius: 13px; }
 }
+
+.subscription-eyebrow{color:#aab7cb!important}.subscription-plan-label{color:#12a8ff!important}.subscription-price{color:#fff!important}.subscription-plan-banner p{color:#b8c7dc!important}
