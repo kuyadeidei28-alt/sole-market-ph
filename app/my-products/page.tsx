@@ -696,13 +696,6 @@ export default function MyProducts() {
           ☰ Menu
         </button>
 
-        <div className="seller-brandbar">
-          <div className="seller-brand">
-            <img src="/sole-market-logo.svg" alt="Sole Market PH logo" />
-            <span>SOLE <span>MARKET PH</span></span>
-          </div>
-          <span style={{fontSize:"10px",fontWeight:900,letterSpacing:"1px",color:"#2875c7"}}>SELLER CENTER</span>
-        </div>
         <div
           style={{
             display: "flex",
