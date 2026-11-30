@@ -20,6 +20,7 @@ export default function PushNotifications() {
   const [message, setMessage] = useState("");
   const [dismissed, setDismissed] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [loginRequired, setLoginRequired] = useState(false);
 
   useEffect(() => {
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
@@ -39,6 +40,13 @@ export default function PushNotifications() {
     if (!supabase) { setMessage("Please refresh the website and try again."); return; }
     setBusy(true); setMessage("");
     try {
+      const { data: auth, error: authError } = await supabase.auth.getSession();
+      if (authError || !auth.session?.user) {
+        setLoginRequired(true);
+        setMessage("Please log in to your SOLE MARKET PH account before enabling announcements.");
+        return;
+      }
+      setLoginRequired(false);
       const result = await Notification.requestPermission();
       setPermission(result);
       if (result !== "granted") {
@@ -113,6 +121,7 @@ export default function PushNotifications() {
         </span>
         {message && <small role="status" style={{color:"#475569",fontSize:10,lineHeight:1.35}}>{message}</small>}
         <Link href="/announcements" style={{color:"#075ce5",fontSize:10,fontWeight:800}}>View announcements</Link>
+        {loginRequired && <Link href="/login" style={{color:"#075ce5",fontSize:10,fontWeight:900}}>Log in to enable updates</Link>}
       </div>
       <div style={{display:"flex",flexDirection:"column",gap:5,flexShrink:0}}>
         {subscribed
