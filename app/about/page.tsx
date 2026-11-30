@@ -23,35 +23,54 @@ export default function AboutPage() {
         </div>
       </header>
 
-      <main className="about-main">
-        <section className="mission-vision-section">
-          <div className="mission-vision-heading">
-            <img className="mission-vision-logo" src="/sole-market-logo.svg" alt="SOLE MARKET PH logo" />
-            <span className="section-kicker">WHO WE ARE</span>
-            <h1>Built on Trust. Driven by Authenticity.</h1>
+      <main className="about-premium">
+        <section className="about-hero">
+          <div className="hero-photo" aria-hidden="true" />
+          <div className="hero-overlay" aria-hidden="true" />
+          <div className="hero-content">
+            <span className="hero-kicker">WHO WE ARE</span>
+            <h1>Built on Trust.<br />Driven by <em>Authenticity.</em></h1>
             <p>Making it easier for the Filipino sneaker community to connect.</p>
-          </div>
-          <div className="mission-vision-grid">
-            <article className="mission-vision-card">
-              <span className="mission-vision-label">OUR MISSION</span>
-              <h2>Making Every Connection Easier</h2>
-              <p>To make buying and selling authentic shoes easier, safer, and more convenient by connecting buyers with trusted sellers across the Philippines. Buyers can contact sellers directly through Facebook Messenger to ask questions and discuss their purchases. We aim to promote transparency, build trust, and create a reliable marketplace for the sneaker community.</p>
-            </article>
-            <article className="mission-vision-card">
-              <span className="mission-vision-label">OUR VISION</span>
-              <h2>A Trusted Marketplace Nationwide</h2>
-              <p>To become one of the Philippines' trusted online marketplaces for authentic shoes, where buyers and sellers nationwide can connect with confidence and be part of a community built on trust, authenticity, and convenience.</p>
-            </article>
-          </div>
-          <div className="mission-vision-commitment">
-            <strong>OUR COMMITMENT</strong>
-            <p>At SOLE MARKET PH, we believe that every buyer deserves a better shopping experience and every honest seller deserves an opportunity to grow.</p>
-            <span>Authenticity Matters. Trust Connects Us.</span>
-          </div>
-          <div className="about-marketplace-link">
-            <Link className="btn" href="/">Explore Marketplace <span aria-hidden="true">→</span></Link>
+            <div className="hero-pills">
+              <span><b className="pill-icon">✓</b> Trusted Sellers</span>
+              <span><b className="pill-people">♧</b> For the Community</span>
+            </div>
           </div>
         </section>
+
+        <section className="mission-card">
+          <div className="mission-copy">
+            <span className="section-label">OUR MISSION</span>
+            <h2>Making Every Connection Easier</h2>
+            <p>To make buying and selling authentic shoes easier, safer, and more convenient by connecting buyers with trusted sellers across the Philippines. Buyers can contact sellers directly through Facebook Messenger to ask questions and discuss their purchases. We aim to promote transparency, build trust, and create a reliable marketplace for the sneaker community.</p>
+          </div>
+          <div className="mission-mark" aria-hidden="true">
+            <img src="/sole-market-logo.svg" alt="" />
+          </div>
+        </section>
+
+        <section className="values-grid" aria-label="What makes Sole Market PH different">
+          <article className="value-item">
+            <div className="value-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 10v12c0 10-6.8 17.5-16 22C14.8 39.5 8 32 8 22V10l16-6Z" /><path d="m16 24 5 5 11-12" /></svg></div>
+            <h3>Authentic Deals</h3>
+            <p>Shop with confidence from verified sellers.</p>
+          </article>
+          <article className="value-item">
+            <div className="value-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="15" r="7"/><circle cx="33" cy="17" r="5"/><path d="M5 39c0-8 5-13 13-13s13 5 13 13M29 28c7-1 13 3 14 10" /></svg></div>
+            <h3>Community Driven</h3>
+            <p>Built for the Filipino sneaker community.</p>
+          </article>
+          <article className="value-item">
+            <div className="value-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 3 10 26h12l-2 19 18-26H26l1-16Z"/></svg></div>
+            <h3>Simple &amp; Direct</h3>
+            <p>Contact sellers easily via Messenger.</p>
+          </article>
+        </section>
+
+        <aside className="platform-note">
+          <span className="info-icon">i</span>
+          <p>SOLE MARKET PH is a marketplace that connects buyers and sellers.<br className="desktop-break" /> We do not own, sell, or ship any products.</p>
+        </aside>
       </main>
 
       <footer className="site-footer">
@@ -61,7 +80,7 @@ export default function AboutPage() {
             <span>SOLE MARKET <b>PH</b></span>
           </Link>
           <span>Connecting shoe buyers and sellers across the Philippines.</span>
-          <nav aria-label="Legal links" style={{display:"flex",flexWrap:"wrap",gap:"12px",fontSize:11,fontWeight:700}}>
+          <nav aria-label="Legal links" className="about-footer-links">
             <Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms</Link><Link href="/community-guidelines">Community Guidelines</Link><Link href="/support">Support</Link><Link href="/account-deletion">Account Deletion</Link>
           </nav>
           <span>© {new Date().getFullYear()} SOLE MARKET PH</span>
@@ -69,25 +88,79 @@ export default function AboutPage() {
       </footer>
 
       <style jsx>{`
-        .about-main { min-height:60vh; padding:26px 0 56px; }
-        .mission-vision-logo { display:block; width:68px; height:68px; margin:0 auto 15px; object-fit:contain; border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,.16); }
-        .mission-vision-section { width:min(1120px, calc(100% - 40px)); margin:0 auto 20px; padding:42px 0 0; }
-        .mission-vision-heading { max-width:650px; margin:0 auto 24px; text-align:center; }
-        .mission-vision-heading h1 { margin:8px 0; color:var(--foreground, #111827); font-size:clamp(27px, 4vw, 40px); line-height:1.15; letter-spacing:-.7px; }
-        .mission-vision-heading p { margin:0; color:#64748b; font-size:16px; }
-        .mission-vision-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-        .mission-vision-card { padding:25px; border:1px solid #e2e8f0; border-radius:16px; background:var(--card, #fff); }
-        .mission-vision-label { color:#075CE5; font-size:11px; font-weight:900; letter-spacing:1.2px; }
-        .mission-vision-card h2 { margin:10px 0; color:var(--foreground, #111827); font-size:22px; }
-        .mission-vision-card p,.mission-vision-commitment p { margin:0; color:#64748b; font-size:15px; line-height:1.75; }
-        .mission-vision-commitment { margin-top:16px; padding:22px 25px; border-radius:16px; background:#071426; color:#fff; }
-        .mission-vision-commitment strong { color:#93c5fd; font-size:11px; letter-spacing:1.2px; }
-        .mission-vision-commitment p { margin:8px 0 12px; color:#e2e8f0; }
-        .mission-vision-commitment span { color:#fff; font-size:13px; font-weight:900; letter-spacing:.3px; }
-        .about-marketplace-link { display:flex; justify-content:center; margin-top:24px; }
-        @media(max-width:640px) { .about-main { padding-top:8px; } .mission-vision-section { width:calc(100% - 28px); margin-bottom:12px; padding-top:30px; } .mission-vision-grid { grid-template-columns:1fr; gap:11px; } .mission-vision-card { padding:20px; } .mission-vision-commitment { padding:19px; } }
+        .about-premium { min-height:60vh; padding:0 0 48px; background:#030914; color:#f8fafc; }
+        .about-hero { position:relative; isolation:isolate; display:flex; align-items:center; min-height:480px; overflow:hidden; border-bottom:3px solid #087cff; background:#030914; }
+        .hero-photo { position:absolute; z-index:-2; inset:0; background-image:url("https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1800&q=90"); background-position:center 48%; background-size:cover; opacity:.74; }
+        .hero-overlay { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(1,7,17,.98) 0%,rgba(1,7,17,.91) 40%,rgba(1,7,17,.32) 78%,rgba(1,7,17,.18) 100%),linear-gradient(0deg,rgba(0,10,25,.55),transparent 45%); }
+        .hero-content { width:min(1120px,calc(100% - 48px)); margin:0 auto; padding:62px 0 54px; }
+        .hero-kicker { display:inline-flex; align-items:center; padding:9px 18px; border:1px solid #078cff; border-radius:30px; color:#24a5ff; font-size:13px; font-weight:900; letter-spacing:2px; }
+        .hero-content h1 { max-width:700px; margin:20px 0 16px; color:#fff; font-size:clamp(36px,5.4vw,66px); line-height:1.04; letter-spacing:-1.8px; font-weight:900; }
+        .hero-content h1 em { color:#087cff; font-style:normal; }
+        .hero-content > p { max-width:530px; margin:0; color:#d4dfec; font-size:clamp(17px,2vw,23px); line-height:1.5; }
+        .hero-pills { display:flex; flex-wrap:wrap; gap:14px; margin-top:27px; }
+        .hero-pills span { display:inline-flex; align-items:center; gap:10px; padding:11px 16px; border:1px solid rgba(0,132,255,.65); border-radius:14px; background:rgba(2,18,40,.72); color:#fff; font-size:14px; font-weight:750; }
+        .pill-icon,.pill-people { display:inline-grid; place-items:center; width:25px; height:25px; border-radius:8px; background:#075ce5; color:#fff; font-size:17px; }
+        .pill-people { background:transparent; color:#18a3ff; font-size:25px; }
+        .mission-card { position:relative; display:flex; align-items:center; gap:30px; width:min(1120px,calc(100% - 48px)); min-height:300px; margin:30px auto 0; padding:34px 38px; overflow:hidden; border:1px solid #075ce5; border-radius:24px; background:linear-gradient(115deg,#062653 0%,#03152e 66%,#061d3d 100%); box-shadow:0 18px 45px rgba(0,0,0,.22); }
+        .mission-card:after { content:""; position:absolute; right:-80px; top:-160px; width:420px; height:520px; transform:rotate(38deg); border:1px solid rgba(20,132,255,.17); background:linear-gradient(135deg,transparent,rgba(8,124,255,.09)); pointer-events:none; }
+        .mission-copy { position:relative; z-index:1; max-width:720px; }
+        .section-label { color:#159aff; font-size:14px; font-weight:900; letter-spacing:2px; }
+        .mission-copy h2 { margin:12px 0 13px; color:#fff; font-size:clamp(25px,3vw,39px); line-height:1.16; letter-spacing:-.6px; }
+        .mission-copy p { max-width:710px; margin:0; color:#e3edf9; font-size:16px; line-height:1.68; }
+        .mission-mark { position:relative; z-index:1; display:grid; flex:0 0 210px; place-items:center; width:210px; height:210px; margin-left:auto; border-radius:32px; background:linear-gradient(145deg,rgba(0,10,25,.2),rgba(0,0,0,.16)); }
+        .mission-mark img { width:150px; height:150px; object-fit:contain; filter:drop-shadow(0 10px 20px rgba(0,120,255,.35)); }
+        .values-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:min(1120px,calc(100% - 48px)); margin:28px auto 0; }
+        .value-item { position:relative; padding:10px 24px 16px; text-align:center; }
+        .value-item + .value-item:before { content:""; position:absolute; left:0; top:28px; bottom:22px; width:1px; background:rgba(31,123,220,.45); }
+        .value-icon { display:grid; place-items:center; width:64px; height:64px; margin:0 auto 10px; color:#159aff; }
+        .value-icon svg { width:58px; height:58px; fill:none; stroke:currentColor; stroke-width:2.7; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 10px rgba(0,126,255,.22)); }
+        .value-item h3 { margin:0 0 7px; color:#fff; font-size:19px; font-weight:850; }
+        .value-item p { max-width:260px; margin:0 auto; color:#d2deed; font-size:15px; line-height:1.5; }
+        .platform-note { display:flex; align-items:center; justify-content:center; gap:18px; width:min(1120px,calc(100% - 48px)); margin:30px auto 0; padding:22px 28px; border:1px solid #075ce5; border-radius:22px; background:linear-gradient(110deg,#06234a,#03142c); }
+        .info-icon { display:grid; flex:0 0 42px; place-items:center; width:42px; height:42px; border:3px solid #36aaff; border-radius:50%; color:#36aaff; font-size:26px; font-weight:800; font-family:Georgia,serif; }
+        .platform-note p { margin:0; color:#eef6ff; text-align:center; font-size:16px; line-height:1.55; }
+        .about-footer-links { display:flex; flex-wrap:wrap; gap:12px; font-size:11px; font-weight:700; }
         .brand-mark-image { display:block; flex:0 0 auto; width:34px; height:34px; object-fit:contain; border-radius:8px; }
         .footer-brand .brand-mark-image { width:27px; height:27px; }
+        @media(max-width:760px) {
+          .about-hero { min-height:450px; }
+          .hero-photo { background-position:62% center; opacity:.55; }
+          .hero-overlay { background:linear-gradient(90deg,rgba(1,7,17,.97),rgba(1,7,17,.75) 72%,rgba(1,7,17,.48)),linear-gradient(0deg,rgba(0,10,25,.62),transparent 60%); }
+          .hero-content { width:calc(100% - 36px); padding:48px 0 40px; }
+          .hero-content h1 { font-size:clamp(36px,8vw,54px); letter-spacing:-1.2px; }
+          .hero-content > p { max-width:430px; font-size:17px; }
+          .mission-card { width:calc(100% - 36px); min-height:0; margin-top:20px; padding:24px 22px; }
+          .mission-copy p { font-size:14px; line-height:1.65; }
+          .mission-mark { flex-basis:100px; width:100px; height:100px; }
+          .mission-mark img { width:82px; height:82px; }
+          .values-grid { width:calc(100% - 28px); margin-top:24px; }
+          .value-item { padding:8px 10px 12px; }
+          .value-icon { width:48px; height:48px; }
+          .value-icon svg { width:44px; height:44px; }
+          .value-item h3 { font-size:14px; }
+          .value-item p { font-size:12px; }
+          .platform-note { width:calc(100% - 36px); gap:12px; margin-top:22px; padding:18px 15px; }
+          .platform-note p { font-size:13px; }
+          .info-icon { flex-basis:34px; width:34px; height:34px; font-size:21px; }
+        }
+        @media(max-width:480px) {
+          .about-hero { min-height:425px; }
+          .hero-content { width:calc(100% - 30px); }
+          .hero-content h1 { font-size:38px; }
+          .hero-pills { gap:8px; }
+          .hero-pills span { gap:7px; padding:9px 10px; font-size:12px; }
+          .mission-card { width:calc(100% - 28px); display:block; padding:22px 19px; border-radius:19px; }
+          .mission-copy h2 { font-size:26px; }
+          .mission-mark { position:absolute; right:12px; bottom:12px; width:66px; height:66px; opacity:.23; }
+          .mission-mark img { width:60px; height:60px; }
+          .values-grid { width:calc(100% - 24px); }
+          .value-item { padding:8px 7px 12px; }
+          .value-item h3 { font-size:12px; }
+          .value-item p { font-size:11px; }
+          .value-icon { margin-bottom:6px; }
+          .platform-note { align-items:flex-start; }
+          .desktop-break { display:none; }
+        }
       `}</style>
     </>
   );
