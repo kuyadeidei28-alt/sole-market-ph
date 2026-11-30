@@ -142,7 +142,6 @@ export default function Home() {
           <nav className="main-nav" aria-label="Main navigation">
             <Link className="nav-active" href="/">Marketplace</Link>
             <Link href="/community">Community</Link>
-            <Link href="/chat">Chat</Link>
             <Link href="/privacy-policy">Privacy Policy</Link>
             <Link href="/about">About Us</Link>
           </nav>
