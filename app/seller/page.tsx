@@ -22,22 +22,15 @@ export default function Seller() {
   const [subscriptionModeEnabled, setSubscriptionModeEnabled] = useState(false);
   const [brandSlide, setBrandSlide] = useState(0);
   const shoeBrandLogos = [
-    { name: "NIKE", style: "nike" },
-    { name: "adidas", style: "adidas" },
-    { name: "JORDAN", style: "jordan" },
-    { name: "new balance", style: "new-balance" },
-    { name: "ASICS", style: "asics" },
-    { name: "PUMA", style: "puma" },
-    { name: "VANS", style: "vans" },
-    { name: "CONVERSE", style: "converse" },
-    { name: "REEBOK", style: "reebok" },
-    { name: "HOKA", style: "hoka" },
-    { name: "MIZUNO", style: "mizuno" },
-    { name: "SALOMON", style: "salomon" },
-    { name: "UNDER ARMOUR", style: "under-armour" },
-    { name: "On", style: "on" },
-    { name: "LI-NING", style: "li-ning" }
-  ];
+    { name: "Nike", src: "/brand-logos/nike.svg" },
+    { name: "adidas", src: "/brand-logos/adidas.svg" },
+    { name: "Jordan", src: "/brand-logos/jordan.svg" },
+    { name: "New Balance", src: "/brand-logos/newbalance.svg" },
+    { name: "Puma", src: "/brand-logos/puma.svg" },
+    { name: "Reebok", src: "/brand-logos/reebok.svg" },
+    { name: "Under Armour", src: "/brand-logos/underarmour.svg" },
+    { name: "Li-Ning", src: "/brand-logos/lining.svg" }
+  ];;
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -231,11 +224,11 @@ export default function Seller() {
         <section className="listing-hero listing-brand-carousel" aria-label="Featured shoe brand logos">
           {shoeBrandLogos.map((brand, index) => (
             <div
-              key={brand.style}
+              key={brand.name}
               className={"listing-brand-slide" + (brandSlide === index ? " listing-brand-slide-active" : "")}
               aria-hidden={brandSlide !== index}
             >
-              <span className={"listing-brand-wordmark listing-brand-wordmark-" + brand.style}>{brand.name}</span>
+              <img className="listing-brand-logo" src={brand.src} alt={brand.name + " logo"} />
             </div>
           ))}
         </section>
@@ -393,38 +386,16 @@ export default function Seller() {
           opacity: 1;
           transform: scale(1);
         }
-        .listing-brand-wordmark {
+        .listing-brand-logo {
           display: block;
-          max-width: 90%;
-          color: #fff;
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: clamp(32px, 7vw, 76px);
-          font-weight: 950;
-          line-height: 1;
-          letter-spacing: -2px;
-          text-align: center;
-          text-transform: uppercase;
-          white-space: nowrap;
-          text-shadow: 0 1px 0 rgba(255,255,255,.08);
+          width: min(54%, 230px);
+          height: min(68%, 150px);
+          object-fit: contain;
+          filter: none;
         }
-        .listing-brand-wordmark-nike { font-style: italic; font-weight: 1000; letter-spacing: -5px; transform: skew(-12deg); }
-        .listing-brand-wordmark-adidas { font-weight: 1000; letter-spacing: -3px; text-transform: lowercase; }
-        .listing-brand-wordmark-jordan { font-family: Impact, Arial Black, sans-serif; font-style: italic; letter-spacing: -1px; }
-        .listing-brand-wordmark-new-balance { font-size: clamp(25px, 5.5vw, 58px); letter-spacing: -3px; font-weight: 1000; }
-        .listing-brand-wordmark-asics { font-style: italic; letter-spacing: 1px; }
-        .listing-brand-wordmark-puma { font-style: italic; letter-spacing: 2px; }
-        .listing-brand-wordmark-vans { font-weight: 1000; letter-spacing: -4px; }
-        .listing-brand-wordmark-converse { font-size: clamp(26px, 5.5vw, 60px); letter-spacing: 1px; }
-        .listing-brand-wordmark-reebok { letter-spacing: 3px; }
-        .listing-brand-wordmark-hoka { letter-spacing: 5px; }
-        .listing-brand-wordmark-mizuno { font-style: italic; letter-spacing: 1px; }
-        .listing-brand-wordmark-salomon { letter-spacing: 2px; }
-        .listing-brand-wordmark-under-armour { font-size: clamp(22px, 4.8vw, 52px); letter-spacing: -1px; }
-        .listing-brand-wordmark-on { font-size: clamp(54px, 10vw, 100px); font-weight: 700; letter-spacing: -7px; text-transform: none; }
-        .listing-brand-wordmark-li-ning { font-style: italic; letter-spacing: 1px; }
         @media (max-width: 640px) {
           .listing-brand-carousel { min-height: 155px; height: 190px; border-radius: 16px; }
-          .listing-brand-wordmark { max-width: 94%; }
+          .listing-brand-logo { width: min(62%, 220px); height: 120px; }
         }
         @media (prefers-reduced-motion: reduce) {
           .listing-brand-slide { transition: none; }
