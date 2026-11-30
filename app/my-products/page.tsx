@@ -465,6 +465,78 @@ export default function MyProducts() {
             grid-template-columns: 1fr;
           }
         }
+
+        /* Clean, compact My Products layout */
+        .seller-main{max-width:1440px;margin:0 auto;padding:28px 34px 56px;box-sizing:border-box}
+        .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
+        .stat-card{min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:17px 19px!important;border-radius:15px!important;box-shadow:0 3px 12px rgba(20,40,80,.035)}
+        .stat-number{font-size:29px!important;line-height:1.1;margin:0 0 4px!important}
+        .stat-card strong{font-size:13px}
+        .page-heading{font-size:30px!important;letter-spacing:-.7px;color:#101828}
+        .page-subtitle{margin:7px 0 0;color:#667085;font-size:14px}
+        .post-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 17px!important;border-radius:11px!important;box-shadow:0 5px 12px rgba(7,92,229,.15);font-size:14px}
+        .search-row{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:11px;margin:0 0 24px}
+        .search-input,.status-select{width:100%;min-width:0;min-height:47px;box-sizing:border-box;padding:12px 14px;border:1px solid #d7deea;border-radius:11px;background:#fff;color:#172033;font-size:14px}
+        .search-input:focus,.status-select:focus{outline:none;border-color:#2876e8;box-shadow:0 0 0 3px rgba(7,92,229,.1)}
+        .listing-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 13px}
+        .listing-heading h2{margin:0;font-size:20px;letter-spacing:-.35px;color:#172033}
+        .listing-count{font-size:12px;color:#667085;font-weight:650}
+        .product-list{display:grid;gap:12px}
+        .product-card{grid-template-columns:145px minmax(0,1fr) auto;gap:17px;padding:14px;border-radius:16px;box-shadow:0 4px 15px rgba(16,38,75,.035)}
+        .product-card>div:first-child{width:145px!important;height:124px!important;min-width:0;overflow:hidden;border-radius:11px;background:#f4f6fa}
+        .product-image{display:block;width:100%;height:100%;object-fit:contain;background:#f4f6fa;border-radius:11px}
+        .product-info{min-width:0}
+        .product-info h3{margin:9px 0 4px;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+        .product-info>p,.product-info .seller-name,.product-meta{font-size:12px}
+        .product-price{margin:8px 0 4px;color:#075ce5;font-size:21px;font-weight:850}
+        .product-status{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;font-size:10px;font-weight:850;letter-spacing:.35px}
+        .product-actions{display:flex;flex-direction:column;gap:8px;min-width:118px}
+        .action-button{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:9px 11px;border-radius:9px;font-size:12px;font-weight:750;white-space:nowrap}
+        .inline-edit-panel{grid-column:1/-1;min-width:0}
+        .empty-state{padding:34px 18px;text-align:center;border:1px dashed #cbd5e1;border-radius:15px;background:#fff;color:#667085}
+        .empty-state strong{display:block;margin:8px 0 4px;color:#172033;font-size:15px}
+        .empty-state p{margin:0;font-size:13px}
+        @media(max-width:900px){
+          .seller-main{padding:24px 22px 45px}
+          .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+          .product-card{grid-template-columns:125px minmax(0,1fr);gap:13px}
+          .product-card>div:first-child{width:125px!important;height:112px!important}
+          .product-actions{grid-column:1/-1;display:flex;flex-direction:row;min-width:0}
+          .action-button{flex:1}
+        }
+        @media(max-width:768px){
+          .seller-main{width:100%;padding:14px 16px 42px}
+          .stats-grid{gap:9px;margin-bottom:18px}
+          .stat-card{min-height:84px;padding:13px 14px!important;border-radius:13px!important}
+          .stat-number{font-size:25px!important}
+          .stat-card strong{font-size:12px}
+          .page-heading{font-size:25px!important}
+          .page-subtitle{font-size:13px}
+          .post-button{min-height:40px;padding:10px 13px!important;font-size:13px}
+          .search-row{grid-template-columns:minmax(0,1fr) 145px;gap:8px;margin-bottom:20px}
+          .search-input,.status-select{min-height:44px;padding:10px 11px;font-size:12px}
+          .listing-heading h2{font-size:18px}
+          .product-list{gap:10px}
+          .product-card{grid-template-columns:108px minmax(0,1fr);gap:11px;padding:11px;border-radius:14px}
+          .product-card>div:first-child{width:108px!important;height:108px!important}
+          .product-info h3{font-size:14px;margin:7px 0 3px}
+          .product-info>p,.product-info .seller-name,.product-meta{font-size:11px}
+          .product-price{font-size:18px;margin:6px 0 3px}
+          .product-status{font-size:9px;padding:4px 8px}
+          .product-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+          .action-button{width:100%;min-height:38px;padding:8px 5px;font-size:11px}
+          .inline-edit-panel{padding:13px!important}
+          .edit-fields{grid-template-columns:1fr}
+          .listing-count{font-size:11px}
+        }
+        @media(max-width:380px){
+          .seller-main{padding-left:12px;padding-right:12px}
+          .search-row{grid-template-columns:minmax(0,1fr) 122px}
+          .product-card{grid-template-columns:94px minmax(0,1fr);gap:9px;padding:9px}
+          .product-card>div:first-child{width:94px!important;height:100px!important}
+          .product-info h3{font-size:13px}
+          .action-button{font-size:10px}
+        }
       `}</style>
 
       {mobileMenuOpen && (
@@ -583,8 +655,8 @@ export default function MyProducts() {
             <h1 className="page-heading" style={{ fontSize: "32px", margin: 0 }}>
               ◇ My Products
             </h1>
-            <p style={{ color: "#64748B" }}>
-              Manage your shoe listings here.
+            <p className="page-subtitle">
+              Manage and track your shoe listings.
             </p>
           </div>
 
@@ -669,20 +741,19 @@ export default function MyProducts() {
           </p>
         )}
 
-        <h2>Your Listings</h2>
+        <div className="listing-heading">
+          <h2>Your Listings</h2>
+          <span className="listing-count">{filteredProducts.length} shown</span>
+        </div>
 
         {filteredProducts.length === 0 ? (
-          <div
-            style={{
-              background: "white",
-              padding: "25px",
-              borderRadius: "15px"
-            }}
-          >
-            No matching products found.
+          <div className="empty-state">
+            <div style={{fontSize:30}}>👟</div>
+            <strong>No matching products</strong>
+            <p>Try another search or change the status filter.</p>
           </div>
         ) : (
-          <div style={{ display: "grid", gap: "15px" }}>
+          <div className="product-list">
             {filteredProducts.map(product => (
               <article className="product-card" key={product.id}>
                 <div
@@ -740,11 +811,11 @@ export default function MyProducts() {
                     Seller: {product.seller_name || "Seller"}
                   </p>
 
-                  <h2 style={{ color: "#075CE5" }}>
+                  <div className="product-price">
                     ₱{Number(product.price).toLocaleString("en-PH")}
-                  </h2>
+                  </div>
 
-                  <p>Size: {product.size || "Not specified"}</p>
+                  <div className="product-meta">Size: {product.size || "Not specified"}</div>
                 </div>
 
                 <div className="product-actions">
@@ -841,118 +912,6 @@ export default function MyProducts() {
           </div>
         )}
 
-        <section
-          style={{
-            marginTop: "35px",
-            background: "white",
-            border: "1px solid #075CE5",
-            borderRadius: "16px",
-            overflow: "hidden"
-          }}
-        >
-          <div
-            style={{
-              background: "#E5F1FF",
-              padding: "22px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "12px"
-            }}
-          >
-            <div>
-              <h2 style={{ margin: 0, color: "#075CE5" }}>
-                🏪 Marketplace
-                <span style={{ color: "#64748B", fontSize: "16px" }}>
-                  {" "}(Public View)
-                </span>
-              </h2>
-              <p style={{ marginBottom: 0 }}>
-                This is how your approved products appear to buyers.
-              </p>
-            </div>
-
-            <Link
-              href="/"
-              style={{
-                background: "white",
-                color: "#075CE5",
-                border: "1px solid #075CE5",
-                borderRadius: "9px",
-                padding: "12px 18px",
-                textDecoration: "none",
-                fontWeight: "bold"
-              }}
-            >
-              ↗ View Marketplace
-            </Link>
-          </div>
-
-          <div className="marketplace-grid">
-            {products
-              .filter(p => p.status === "approved")
-              .map(product => (
-                <article className="marketplace-card" key={product.id}>
-                  {product.image_url ? (
-                    <img
-                      src={product.image_url}
-                      alt={product.title}
-                      style={{
-                        width: "100%",
-                        height: "145px",
-                        objectFit: "contain",
-                        background: "#F1F5F9",
-                        borderRadius: "9px"
-                      }}
-                    />
-                  ) : (
-                    <div
-                      style={{
-                        height: "145px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        background: "#F1F5F9",
-                        borderRadius: "9px",
-                        fontSize: "40px"
-                      }}
-                    >
-                      👟
-                    </div>
-                  )}
-
-                  <p
-                    style={{
-                      background: "#075CE5",
-                      color: "white",
-                      display: "inline-block",
-                      padding: "5px 9px",
-                      borderRadius: "15px",
-                      fontSize: "11px",
-                      fontWeight: "bold"
-                    }}
-                  >
-                    ✓ Approved Listing
-                  </p>
-
-                  <h3 style={{ fontSize: "16px" }}>{product.title}</h3>
-
-                  <p style={{ color: "#64748B" }}>{product.brand}</p>
-
-                  <p className="seller-name">
-                    Seller: {product.seller_name || "Seller"}
-                  </p>
-
-                  <h2 style={{ color: "#075CE5" }}>
-                    ₱{Number(product.price).toLocaleString("en-PH")}
-                  </h2>
-
-                  <p>Size: {product.size || "Not specified"}</p>
-                </article>
-              ))}
-          </div>
-        </section>
       </main>
     </div>
   );
