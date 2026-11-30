@@ -924,3 +924,22 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
   }
   .theme-switch-label { display: none !important; }
 }
+
+
+/* Seller verification guidance and clear mobile posting eligibility. */
+.listing-verification-notice {
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  margin:0 0 16px; padding:15px 17px; border:1px solid #BFDBFE;
+  border-radius:14px; background:#EFF6FF; color:#172033;
+}
+.listing-verification-notice strong { display:block; font-size:14px; font-weight:900; }
+.listing-verification-notice p { margin:5px 0 0; color:#475569; font-size:12px; line-height:1.5; }
+.listing-verification-notice a { flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:10px 12px; border-radius:9px; background:#075CE5; color:#fff; font-size:11px; font-weight:900; text-decoration:none; }
+.listing-verification-rejected, .listing-verification-suspended { border-color:#FECACA; background:#FEF2F2; }
+.listing-verification-pending { border-color:#FDE68A; background:#FFFBEB; }
+.listing-verification-pending a { background:#075CE5; }
+.listing-submit:disabled { opacity:.5; cursor:not-allowed; filter:saturate(.65); }
+@media(max-width:640px) {
+  .listing-verification-notice { align-items:stretch; flex-direction:column; gap:10px; padding:13px; }
+  .listing-verification-notice a { justify-content:center; width:100%; box-sizing:border-box; }
+}
