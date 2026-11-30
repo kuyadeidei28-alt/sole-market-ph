@@ -89,14 +89,6 @@ export default function Dashboard() {
             <Link className="seller-dashboard-action seller-dashboard-action-blue" href="/verification">Verify Seller Account <span>→</span></Link>
           </article>
 
-          <article className="seller-dashboard-card">
-            <span className="seller-dashboard-card-icon">＋</span>
-            <span className="seller-dashboard-card-kicker">GROW YOUR STORE</span>
-            <h2>Post a Product</h2>
-            <p>Add a shoe listing with clear photos, accurate details, and pricing.</p>
-            <Link className="seller-dashboard-action" href="/seller">Post a Product <span>→</span></Link>
-          </article>
-
           <article className="seller-dashboard-card seller-dashboard-subscription-card">
             <span className="seller-dashboard-card-icon">◇</span>
             <span className="seller-dashboard-card-kicker">SELLER MEMBERSHIP</span>
