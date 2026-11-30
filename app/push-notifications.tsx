@@ -71,7 +71,7 @@ export default function PushNotifications() {
       const registration = await navigator.serviceWorker.getRegistration("/");
       const subscription = await registration?.pushManager.getSubscription();
       if (subscription) {
-        if (supabase) await supabase.rpc("unregister_push_subscription", { p_endpoint: subscription.endpoint });
+        // Unsubscribe locally. The server removes stale endpoints after a push provider returns 404/410.
         await subscription.unsubscribe();
       }
       setSubscribed(false);
