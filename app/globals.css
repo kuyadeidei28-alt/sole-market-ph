@@ -1152,3 +1152,39 @@ html[data-theme="dark"] .privacy-footer{color:#7489a4}
  .privacy-prose{font-size:13px;line-height:1.8}
  .privacy-footer{font-size:9px}
 }
+
+
+/* Community Guidelines page */
+.guidelines-page{min-height:100vh;padding:0 0 54px;background:#f7f9fd;color:#111827}
+.guidelines-shell{width:min(1120px,calc(100% - 48px));margin:0 auto}
+.guidelines-nav{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.guidelines-back{color:#075ce5;font-family:Manrope,sans-serif;font-size:20px;font-weight:850;letter-spacing:-.4px}
+.guidelines-nav-label{color:#8a95a6;font-size:10px;font-weight:900;letter-spacing:1.7px}
+.guidelines-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;min-height:280px;margin:4px 0 28px;padding:36px 40px;overflow:hidden;border:1px solid #d7e6ff;border-radius:25px;background:linear-gradient(115deg,#fff 0%,#f1f7ff 56%,#e4efff 100%);box-shadow:0 12px 34px rgba(20,65,130,.045)}
+.guidelines-hero-copy{position:relative;z-index:1;max-width:700px}
+.guidelines-eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px;color:#075ce5;font-size:12px;font-weight:900;letter-spacing:2px}
+.guidelines-eyebrow span{width:10px;height:10px;border-radius:50%;background:#087cff;box-shadow:0 0 0 6px #dcecff}
+.guidelines-hero h1{margin:0 0 14px;color:#101828;font-family:Manrope,sans-serif;font-size:clamp(38px,5vw,54px);line-height:1.08;letter-spacing:-1.8px;font-weight:850}
+.guidelines-hero p{max-width:650px;margin:0;color:#647184;font-size:18px;line-height:1.6}
+.guidelines-hero-art{position:relative;z-index:1;flex:0 0 155px;width:155px;margin:0 25px 0 18px;filter:drop-shadow(0 12px 18px rgba(7,92,229,.2))}
+.guidelines-hero-art svg{display:block;width:100%}
+.guidelines-hero-decoration{position:absolute;z-index:-1;top:-170px;right:-55px;width:390px;height:570px;transform:rotate(35deg);border:1px solid rgba(7,92,229,.12);border-radius:100%;background:linear-gradient(135deg,transparent,rgba(116,174,255,.12))}
+.guidelines-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.guideline-card{display:flex;align-items:flex-start;gap:18px;min-width:0;padding:23px 22px;border:1px solid #e0e8f5;border-radius:20px;background:#fff;box-shadow:0 7px 22px rgba(17,37,70,.035)}
+.guideline-icon{display:grid;flex:0 0 62px;place-items:center;width:62px;height:62px;border-radius:17px;background:#edf5ff;color:#0868ed}
+.guideline-icon svg{width:39px;height:39px}
+.guideline-divider{align-self:stretch;flex:0 0 1px;min-height:70px;background:#e1eaf8}
+.guideline-copy{min-width:0}
+.guideline-number{display:none}
+.guideline-copy h2{margin:0 0 8px;color:#111827;font-family:Manrope,sans-serif;font-size:18px;line-height:1.35;font-weight:850}
+.guideline-copy p{margin:0;color:#536174;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.guidelines-note{display:flex;align-items:center;justify-content:center;gap:17px;margin:24px 0 0;padding:22px 26px;border-radius:20px;background:#eaf3ff}
+.guidelines-info{display:grid;flex:0 0 42px;place-items:center;width:42px;height:42px;border:3px solid #087cff;border-radius:50%;color:#087cff;font-family:Georgia,serif;font-size:25px;font-weight:800}
+.guidelines-note p{margin:0;color:#26364c;font-size:16px;line-height:1.55;text-align:center}
+.guidelines-legal{margin:20px 0 0;color:#7b8798;font-size:12px;text-align:center;line-height:1.7}
+.guidelines-legal a{color:#075ce5;font-weight:800}
+.guidelines-footer{display:flex;justify-content:space-between;gap:14px;margin-top:32px;padding-top:18px;border-top:1px solid #e4eaf3;color:#8994a4;font-size:11px}
+.guidelines-footer span:first-child{color:#536174;font-weight:900;letter-spacing:1px}
+.mobile-break{display:none}
+@media(max-width:760px){.guidelines-shell{width:calc(100% - 32px)}.guidelines-nav{min-height:76px}.guidelines-back{font-size:18px}.guidelines-hero{min-height:245px;margin:0 0 18px;padding:28px 24px;border-radius:21px}.guidelines-hero-copy{max-width:100%}.guidelines-hero h1{font-size:clamp(36px,8vw,46px)}.guidelines-hero p{max-width:500px;font-size:16px}.guidelines-hero-art{flex-basis:110px;width:110px;margin-right:0}.guidelines-list{grid-template-columns:1fr;gap:12px}.guideline-card{padding:20px;border-radius:18px}.guideline-copy h2{font-size:17px}.guideline-copy p{font-size:14px}}
+@media(max-width:480px){.guidelines-shell{width:calc(100% - 28px)}.guidelines-nav{min-height:72px}.guidelines-back{font-size:17px}.guidelines-nav-label{font-size:8px;letter-spacing:1px}.guidelines-hero{display:block;min-height:0;padding:25px 20px 27px}.guidelines-eyebrow{margin-bottom:13px;font-size:11px}.guidelines-hero h1{max-width:300px;margin-bottom:12px;font-size:39px;letter-spacing:-1.3px}.guidelines-hero p{max-width:100%;font-size:15px;line-height:1.55}.guidelines-hero-art{position:absolute;right:12px;top:18px;width:76px;opacity:.16}.guidelines-hero-decoration{right:-170px;opacity:.6}.guideline-card{gap:13px;padding:17px 15px;border-radius:17px}.guideline-icon{flex-basis:48px;width:48px;height:48px;border-radius:13px}.guideline-icon svg{width:31px;height:31px}.guideline-divider{min-height:60px}.guideline-copy h2{margin-bottom:6px;font-size:15px;line-height:1.35}.guideline-copy p{font-size:13px;line-height:1.6}.guidelines-note{align-items:flex-start;gap:12px;margin-top:17px;padding:17px 15px;border-radius:17px}.guidelines-info{flex-basis:34px;width:34px;height:34px;font-size:21px}.guidelines-note p{text-align:left;font-size:13px}.guidelines-footer{flex-direction:column;margin-top:24px}.mobile-break{display:initial}}
