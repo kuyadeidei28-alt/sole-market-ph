@@ -164,16 +164,22 @@ export default function Home() {
             <span className="eyebrow"><span className="eyebrow-dot" /> THE PHILIPPINES’ SNEAKER MARKETPLACE</span>
             <h1>Find your next<br /><span>favorite pair.</span></h1>
             <p>Discover shoes from sellers around the Philippines. Browse listings and connect directly with sellers.</p>
-            <div className="hero-searchbar">
-              <span className="hero-search-icon" aria-hidden="true">⌕</span>
-              <input
-                value={query}
-                onChange={e => setQuery(e.target.value)}
-                onKeyDown={e => { if (e.key === "Enter") document.getElementById("listings")?.scrollIntoView({ behavior: "smooth" }); }}
-                placeholder="Search shoes, brands, or keywords..."
-                aria-label="Search shoes, brands, or keywords"
-              />
-              <a href="#listings" className="hero-search-submit" aria-label="View search results">Search <span aria-hidden="true">→</span></a>
+            <div className="hero-feature-strip" aria-label="Why shop with SOLE MARKET PH">
+              <article className="hero-feature">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 53 13v17c0 14-8.5 24.5-21 31C19.5 54.5 11 44 11 30V13L32 5Z"/><path d="m21 31 8 8 16-18"/></svg>
+                <h2>Authentic Deals</h2>
+                <p>Shop with confidence from verified sellers.</p>
+              </article>
+              <article className="hero-feature">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="25" cy="19" r="10"/><circle cx="46" cy="23" r="7"/><path d="M5 55c1-13 8-20 20-20s19 7 20 20M42 38c9 0 15 6 17 15"/></svg>
+                <h2>Community Driven</h2>
+                <p>Built for the Filipino sneaker community.</p>
+              </article>
+              <article className="hero-feature">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="m36 3-25 34h18l-2 24 26-37H34l2-21Z"/></svg>
+                <h2>Simple &amp; Direct</h2>
+                <p>Contact sellers easily via Messenger.</p>
+              </article>
             </div>
           </div>
           <div className="hero-slide-dots" aria-label="Hero slideshow controls">
@@ -275,17 +281,23 @@ export default function Home() {
   .brand-mark-image { display:block; flex:0 0 auto; width:34px; height:34px; object-fit:contain; border-radius:8px; }
   .footer-brand .brand-mark-image { width:27px; height:27px; }
   .report-listing-btn { display:block; margin:9px auto 0; padding:5px 8px; border:0; background:transparent; color:#64748b; font-size:11px; text-decoration:underline; cursor:pointer; }
-  .hero-searchbar { display: flex; align-items: center; gap: 12px; width: min(100%, 590px); min-height: 64px; margin-top: 27px; padding: 8px 9px 8px 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; background: #075CE5; box-shadow: 0 12px 30px rgba(7,92,229,.24); }
-  .hero-search-icon { flex: 0 0 auto; color: #fff; font-size: 31px; line-height: 1; }
-  .hero-searchbar input { flex: 1 1 auto; width: 0; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font: inherit; font-size: 15px; font-weight: 600; }
-  .hero-searchbar input::placeholder { color: rgba(255,255,255,.82); opacity: 1; }
-  .hero-search-submit { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 18px; border-radius: 11px; background: #fff; color: #075CE5; font-size: 14px; font-weight: 800; text-decoration: none; }
-  .hero-search-submit span { font-size: 18px; }
-  @media (max-width: 640px) {
-    .hero-searchbar { gap: 8px; min-height: 56px; margin-top: 20px; padding: 6px 7px 6px 13px; border-radius: 13px; }
-    .hero-search-icon { font-size: 26px; }
-    .hero-searchbar input { font-size: 12px; }
-    .hero-search-submit { min-height: 42px; padding: 0 12px; font-size: 12px; }
+  .hero-feature-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:min(100%,900px); margin-top:36px; padding:8px 0; }
+  .hero-feature { display:flex; min-width:0; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 22px; text-align:center; }
+  .hero-feature + .hero-feature { border-left:1px solid rgba(36,145,255,.42); }
+  .hero-feature svg { width:64px; height:64px; margin:0 0 15px; fill:none; stroke:#1599ff; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 9px rgba(0,130,255,.18)); }
+  .hero-feature h2 { margin:0 0 10px; color:#fff; font-size:clamp(15px,1.7vw,21px); line-height:1.25; font-weight:850; letter-spacing:-.25px; }
+  .hero-feature p { max-width:245px; margin:0; color:#d4dfef; font-size:clamp(12px,1.25vw,15px); line-height:1.55; }
+  @media(max-width:640px) {
+    .hero-feature-strip { width:100%; margin-top:27px; padding:0; }
+    .hero-feature { padding:0 9px; }
+    .hero-feature svg { width:39px; height:39px; margin-bottom:10px; stroke-width:3; }
+    .hero-feature h2 { min-height:36px; margin-bottom:7px; font-size:12px; line-height:1.25; }
+    .hero-feature p { font-size:10px; line-height:1.45; }
+  }
+  @media(max-width:380px) {
+    .hero-feature { padding:0 6px; }
+    .hero-feature h2 { font-size:11px; }
+    .hero-feature p { font-size:9px; }
   }
   .listing-type-switch { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 20px; }
   .listing-type-active, .listing-type-coming { min-width:0; min-height:58px; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; padding:11px 12px; border:1px solid #DCE4F0; border-radius:12px; font-size:13px; font-weight:900; letter-spacing:.35px; text-align:center; }
