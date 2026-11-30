@@ -258,7 +258,7 @@ export default function Home() {
                         </a>
                       </>
                     )}
-                    {!p.messenger_url && <Link className="message-seller-btn" href="/sellers">Find Seller <span>→</span></Link>}
+                    {!p.messenger_url && <span className="message-seller-btn" aria-disabled="true" style={{opacity:.65,cursor:"default"}}>Seller contact unavailable</span>}
                     <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
                       <button type="button" className="report-listing-btn" onClick={() => void reportProduct(p)}>Report Listing</button>
                       <button type="button" className="report-listing-btn" onClick={() => void blockSeller(p)}>Hide Seller</button>
