@@ -487,7 +487,7 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .listing-top nav a { padding:10px 17px; border:1px solid #303747; border-radius:10px; color:#E8ECF5; font-size:13px; font-weight:800; }
 .listing-top nav a:hover { border-color:#A855F7; background:#241335; }
 .listing-page { width:min(1320px,100%); margin:0 auto; padding:26px 24px 64px; }
-.listing-hero { position:relative; display:flex; align-items:center; min-height:260px; overflow:hidden; padding:0; margin-bottom:23px; border:1px solid #27223B; border-radius:18px; background-image:url("/seller-community-banner.svg"); background-size:cover; background-position:center 58%; background-repeat:no-repeat; color:#fff; }
+.listing-hero { position:relative; display:flex; align-items:center; min-height:260px; overflow:hidden; padding:0; margin-bottom:23px; border:1px solid #27223B; border-radius:18px; background-image:url("/seller-center-skatepark.jpg"); background-size:cover; background-position:center 58%; background-repeat:no-repeat; color:#fff; }
 .listing-hero:after { content:none; }
 .listing-hero-copy { display:none; }
 .listing-eyebrow { color:#C89BFF; font-size:10px; font-weight:900; letter-spacing:2px; }
