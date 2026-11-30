@@ -53,7 +53,7 @@ export default function Seller() {
           .single()
       ]);
       if (!alive) return;
-      setVerificationStatus(verificationError ? "unavailable" : (verification?.status || "not_submitted"));
+      setVerificationStatus(verificationError || settingsError ? "unavailable" : (verification?.status || "not_submitted"));
       if (!settingsError && settings) setSubscriptionModeEnabled(Boolean(settings.is_enabled));
     }
 
