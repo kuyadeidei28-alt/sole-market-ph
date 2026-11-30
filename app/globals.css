@@ -1477,3 +1477,182 @@ html[data-theme="dark"] .support-privacy-note{background:#1b2d48}
   .subscription-monthly-period{margin-top:10px;padding:6px 14px;font-size:14px}
 }
 html[data-theme="dark"] .subscription-monthly-card{border-color:#159bff;box-shadow:0 16px 34px rgba(0,92,220,.3),inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 34px rgba(0,155,255,.25),0 0 17px rgba(0,145,255,.3)}
+
+
+/* Final readability fix for locked Silver and Gold membership cards */
+.subscription-silver-card,
+.subscription-gold-card {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+  width:100%;
+  min-height:198px;
+  margin-top:18px;
+  padding:30px 28px;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:22px;
+}
+.subscription-silver-card {
+  border:2px solid #aebdce;
+  background:linear-gradient(120deg,#080d16 0%,#182536 58%,#263b52 100%);
+  box-shadow:0 12px 28px rgba(15,30,50,.18),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.subscription-gold-card {
+  border:2px solid #e3b94e;
+  background:linear-gradient(120deg,#090909 0%,#211806 58%,#49330a 100%);
+  box-shadow:0 12px 28px rgba(55,38,8,.2),inset 0 1px 0 rgba(255,232,173,.16);
+}
+/* Remove the old oversized pseudo-element streaks that were washing out text. */
+.subscription-silver-card::before,
+.subscription-silver-card::after,
+.subscription-gold-card::before,
+.subscription-gold-card::after {
+  content:none !important;
+  display:none !important;
+}
+.subscription-silver-content,
+.subscription-gold-content {
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex:1 1 auto;
+  min-width:0;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.subscription-silver-eyebrow,
+.subscription-gold-eyebrow {
+  display:block;
+  color:#f3f6fb;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:900;
+  letter-spacing:2.2px;
+  text-shadow:none;
+}
+.subscription-silver-title,
+.subscription-gold-title {
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  max-width:100%;
+  margin-top:13px;
+  padding:8px 16px;
+  border:1.5px solid;
+  border-radius:999px;
+  background:rgba(0,0,0,.18);
+  font-size:clamp(15px,2vw,20px);
+  line-height:1.25;
+  font-weight:900;
+  letter-spacing:1px;
+  white-space:normal;
+}
+.subscription-silver-title { color:#f1f5fa; border-color:#c3d0df; }
+.subscription-gold-title { color:#ffe09a; border-color:#e2bd60; }
+.subscription-silver-price,
+.subscription-gold-price {
+  margin-top:15px;
+  color:#fff;
+  font-size:clamp(40px,5vw,54px);
+  line-height:1.05;
+  font-weight:950;
+  letter-spacing:-1.6px;
+  text-shadow:none;
+}
+.subscription-silver-content p,
+.subscription-gold-content p {
+  display:inline-flex;
+  align-items:center;
+  margin:10px 0 0;
+  padding:6px 14px;
+  border:1px solid;
+  border-radius:999px;
+  background:rgba(0,0,0,.22);
+  font-size:14px;
+  line-height:1.25;
+  font-weight:700;
+}
+.subscription-silver-content p { color:#edf3fa; border-color:#aebed0; }
+.subscription-gold-content p { color:#ffe5ae; border-color:#d8b45a; }
+.subscription-silver-lock,
+.subscription-gold-lock {
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex:0 0 132px;
+  width:132px;
+  min-height:106px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  margin-top:18px;
+  padding:12px 9px;
+  border:1px solid;
+  border-radius:15px;
+  background:rgba(3,7,13,.88);
+  text-align:center;
+  backdrop-filter:none;
+}
+.subscription-silver-lock { color:#f0f5fb; border-color:#aebed0; }
+.subscription-gold-lock { color:#ffe09a; border-color:#d8b45a; }
+.subscription-silver-lock span,
+.subscription-gold-lock span { font-size:22px; line-height:1; }
+.subscription-silver-lock strong,
+.subscription-gold-lock strong { font-size:11px; line-height:1.3; letter-spacing:.8px; }
+.subscription-silver-lock small,
+.subscription-gold-lock small { color:#e1e8f1; font-size:10px; line-height:1.4; }
+.subscription-silver-ribbon,
+.subscription-gold-ribbon {
+  position:absolute;
+  z-index:2;
+  top:12px;
+  right:13px;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:9px;
+  line-height:1.2;
+  font-weight:950;
+  letter-spacing:1px;
+}
+.subscription-silver-ribbon { color:#172333; background:#dce5ef; }
+.subscription-gold-ribbon { color:#241a05; background:#f6d47f; }
+@media(max-width:520px) {
+  .subscription-silver-card,
+  .subscription-gold-card {
+    min-height:184px;
+    gap:10px;
+    padding:24px 15px 19px;
+    border-radius:19px;
+  }
+  .subscription-silver-content,
+  .subscription-gold-content { flex:1 1 0; }
+  .subscription-silver-eyebrow,
+  .subscription-gold-eyebrow { font-size:9px; letter-spacing:1.5px; }
+  .subscription-silver-title,
+  .subscription-gold-title { margin-top:11px; padding:6px 9px; font-size:13px; letter-spacing:.6px; }
+  .subscription-silver-price,
+  .subscription-gold-price { margin-top:12px; font-size:clamp(34px,9vw,44px); letter-spacing:-1.2px; }
+  .subscription-silver-content p,
+  .subscription-gold-content p { margin-top:8px; padding:5px 10px; font-size:12px; }
+  .subscription-silver-lock,
+  .subscription-gold-lock {
+    flex-basis:100px;
+    width:100px;
+    min-height:94px;
+    margin-top:23px;
+    padding:9px 6px;
+    gap:6px;
+  }
+  .subscription-silver-lock span,
+  .subscription-gold-lock span { font-size:19px; }
+  .subscription-silver-lock strong,
+  .subscription-gold-lock strong { font-size:9px; }
+  .subscription-silver-lock small,
+  .subscription-gold-lock small { font-size:8px; line-height:1.35; }
+  .subscription-silver-ribbon,
+  .subscription-gold-ribbon { top:9px; right:9px; font-size:8px; }
+}
