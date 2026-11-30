@@ -54,7 +54,8 @@ export default function PushNotifications() {
         return;
       }
       const registration = await navigator.serviceWorker.register("/sw.js");
-      const subscription = await registration.pushManager.subscribe({
+      const existingSubscription = await registration.pushManager.getSubscription();
+      const subscription = existingSubscription ?? await registration.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: decodeKey(VAPID_PUBLIC_KEY),
       });
@@ -109,7 +110,7 @@ export default function PushNotifications() {
   if (!expanded) return (
     <button type="button" aria-label="Open SOLE MARKET PH notification settings" aria-expanded="false"
       onClick={() => setExpanded(true)} style={collapsed}>
-      <span aria-hidden="true">🔔</span><span>{subscribed ? "Updates on" : "Enable updates"}</span>
+      <span aria-hidden="true">🔔</span><span>{subscribed ? "Sync updates" : "Enable updates"}</span>
     </button>
   );
   return (
@@ -117,18 +118,19 @@ export default function PushNotifications() {
       <div style={{minWidth:0,flex:1,display:"flex",flexDirection:"column",gap:3}}>
         <strong style={{fontSize:12,fontWeight:900}}>🔔 SOLE MARKET PH Updates</strong>
         <span style={{color:"#64748b",fontSize:10,lineHeight:1.35}}>
-          {subscribed ? "This device is subscribed to announcements." : "Get important announcements on this device."}
+          {subscribed ? "A browser subscription exists. Sync it to your signed-in account to receive announcements." : "Get important announcements on this device."}
         </span>
         {message && <small role="status" style={{color:"#475569",fontSize:10,lineHeight:1.35}}>{message}</small>}
         <Link href="/announcements" style={{color:"#075ce5",fontSize:10,fontWeight:800}}>View announcements</Link>
         {loginRequired && <Link href="/login" style={{color:"#075ce5",fontSize:10,fontWeight:900}}>Log in to enable updates</Link>}
       </div>
       <div style={{display:"flex",flexDirection:"column",gap:5,flexShrink:0}}>
-        {subscribed
-          ? <button type="button" disabled={busy} style={action} onClick={disable}>{busy ? "Wait…" : "Turn off"}</button>
-          : <button type="button" disabled={busy || permission==="denied"} style={{...action,opacity: (busy || permission === "denied") ? 0.55 : 1}} onClick={enable}>
-              {busy ? "Wait…" : permission==="denied" ? "Blocked" : "Enable"}
-            </button>}
+        {subscribed ? <>
+          <button type="button" disabled={busy} style={action} onClick={enable}>{busy ? "Wait…" : "Sync"}</button>
+          <button type="button" disabled={busy} style={{...action,background:"#475569"}} onClick={disable}>{busy ? "Wait…" : "Turn off"}</button>
+        </> : <button type="button" disabled={busy || permission==="denied"} style={{...action,opacity: (busy || permission === "denied") ? 0.55 : 1}} onClick={enable}>
+          {busy ? "Wait…" : permission==="denied" ? "Blocked" : "Enable"}
+        </button>}
         <button type="button" aria-label="Dismiss notification prompt" onClick={()=>{ window.sessionStorage.setItem("sole-market-push-dismissed", "1"); setDismissed(true); }}
           style={{border:0,background:"transparent",color:"#64748b",fontSize:10,fontWeight:700}}>Not now ×</button>
       </div>
