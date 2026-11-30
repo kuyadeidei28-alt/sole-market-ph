@@ -906,3 +906,21 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .seller-dashboard-action-blue span { color:#fff !important; }
 .seller-dashboard-action:hover,
 .seller-dashboard-action-blue:hover { background:#064FC4 !important; border-color:#064FC4 !important; color:#fff !important; }
+
+
+/* Keep the floating theme control out of mobile form fields. */
+@media (max-width: 640px) {
+  .theme-switch {
+    position: fixed !important;
+    top: calc(env(safe-area-inset-top) + 12px) !important;
+    right: 12px !important;
+    bottom: auto !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    z-index: 1100 !important;
+  }
+  .theme-switch-label { display: none !important; }
+}
