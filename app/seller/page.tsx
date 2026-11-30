@@ -18,6 +18,8 @@ export default function Seller() {
   const [submitting, setSubmitting] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+  const [verificationStatus, setVerificationStatus] = useState<"checking" | "not_submitted" | "pending" | "verified" | "rejected" | "suspended" | "unavailable">("checking");
+  const [subscriptionModeEnabled, setSubscriptionModeEnabled] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -29,14 +31,30 @@ export default function Seller() {
     let alive = true;
 
     async function loadSellerProfile(userId: string) {
-      const { data } = await supabase!
+      const { data: profile } = await supabase!
         .from("profiles")
         .select("display_name,messenger_url")
         .eq("id", userId)
         .maybeSingle();
-      if (!alive || !data) return;
-      setSeller(current => current || data.display_name || "");
-      setMessenger(current => current || data.messenger_url || "");
+      if (!alive) return;
+      if (profile) {
+        setSeller(current => current || profile.display_name || "");
+        setMessenger(current => current || profile.messenger_url || "");
+      }
+
+      const [{ data: verification, error: verificationError }, { data: settings, error: settingsError }] = await Promise.all([
+        supabase!.from("seller_verifications")
+          .select("status")
+          .eq("seller_id", userId)
+          .maybeSingle(),
+        supabase!.from("subscription_settings")
+          .select("is_enabled")
+          .eq("id", 1)
+          .single()
+      ]);
+      if (!alive) return;
+      setVerificationStatus(verificationError ? "unavailable" : (verification?.status || "not_submitted"));
+      if (!settingsError && settings) setSubscriptionModeEnabled(Boolean(settings.is_enabled));
     }
 
     void supabase.auth.getSession().then(({ data }) => {
@@ -202,6 +220,35 @@ export default function Seller() {
           {authChecked && !signedInEmail && <Link className="listing-login-link" href="/login">Seller Login</Link>}
         </div>
 
+        {authChecked && signedInEmail && verificationStatus !== "verified" && (
+          <section className={`listing-verification-notice listing-verification-${verificationStatus}`} role="status">
+            <div>
+              <strong>
+                {verificationStatus === "checking" ? "Checking seller verification…" :
+                 verificationStatus === "pending" ? "Seller verification is under review" :
+                 verificationStatus === "rejected" ? "Seller verification needs correction" :
+                 verificationStatus === "suspended" ? "Seller verification is suspended" :
+                 verificationStatus === "unavailable" ? "Unable to check seller verification" :
+                 "Complete Seller Verification before posting"}
+              </strong>
+              <p>
+                {verificationStatus === "pending"
+                  ? subscriptionModeEnabled
+                    ? "Your documents are submitted, but approval is required while paid seller subscriptions are enabled."
+                    : "Your documents are submitted. You can post while the current free-posting mode is active, provided the automatic document checks pass."
+                  : verificationStatus === "rejected"
+                    ? "Open Seller Verification to review the rejection reason and submit corrected documents."
+                    : verificationStatus === "suspended"
+                      ? "Please contact SOLE MARKET PH support before posting products."
+                      : verificationStatus === "unavailable"
+                        ? "Refresh the page or contact support before submitting a listing."
+                        : "Personal Seller: government ID. Business/Page Seller: government ID plus DTI, SEC, CDA, or other accepted business registration document."}
+              </p>
+            </div>
+            <Link href="/verification">Open Seller Verification <span aria-hidden="true">→</span></Link>
+          </section>
+        )}
+
         <form className="listing-form" onSubmit={submit}>
           <section className="listing-form-section">
             <div className="listing-section-heading">
@@ -274,7 +321,7 @@ export default function Seller() {
             <p className="listing-onhand-note"><strong>Listing status:</strong> New listings are automatically marked <b>On Hand</b> under the current marketplace settings.</p>
           </section>
 
-          <button className="listing-submit" type="submit" disabled={submitting}>
+          <button className="listing-submit" type="submit" disabled={submitting || !signedInEmail || verificationStatus === "checking" || verificationStatus === "not_submitted" || verificationStatus === "rejected" || verificationStatus === "suspended" || verificationStatus === "unavailable" || (subscriptionModeEnabled && verificationStatus !== "verified")}>
             {submitting ? "Submitting listing..." : "↑  Post Listing"}
           </button>
           {message && <p className="listing-feedback" role="status">{message}</p>}
