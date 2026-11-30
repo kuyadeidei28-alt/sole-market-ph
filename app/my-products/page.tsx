@@ -496,7 +496,7 @@ export default function MyProducts() {
         .listing-count{font-size:12px;color:#667085;font-weight:650}
         .product-list{display:grid;gap:12px}
         .product-card{grid-template-columns:145px minmax(0,1fr) auto;gap:17px;padding:14px;border-radius:16px;box-shadow:0 4px 15px rgba(16,38,75,.035)}
-        .product-card>div:first-child{width:145px!important;height:124px!important;min-width:0;overflow:hidden;border-radius:11px;background:#f4f6fa}
+        .product-image-wrap{width:145px!important;height:124px!important;min-width:0;overflow:hidden;border-radius:11px;background:#f4f6fa}
         .product-image{display:block;width:100%;height:100%;object-fit:contain;background:#f4f6fa;border-radius:11px}
         .product-info{min-width:0}
         .product-info h3{margin:9px 0 4px;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
@@ -513,7 +513,7 @@ export default function MyProducts() {
           .seller-main{padding:24px 22px 45px}
           .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
           .product-card{grid-template-columns:125px minmax(0,1fr);gap:13px}
-          .product-card>div:first-child{width:125px!important;height:112px!important}
+          .product-image-wrap{width:125px!important;height:112px!important}
           .product-actions{grid-column:1/-1;display:flex;flex-direction:row;min-width:0}
           .action-button{flex:1}
         }
@@ -539,7 +539,7 @@ export default function MyProducts() {
           .listing-heading h2{font-size:18px}
           .product-list{gap:10px}
           .product-card{grid-template-columns:108px minmax(0,1fr);gap:11px;padding:11px;border-radius:14px}
-          .product-card>div:first-child{width:108px!important;height:108px!important}
+          .product-image-wrap{width:108px!important;height:108px!important}
           .product-info h3{font-size:14px;margin:7px 0 3px}
           .product-info>p,.product-info .seller-name,.product-meta{font-size:11px}
           .product-price{font-size:18px;margin:6px 0 3px}
@@ -554,7 +554,7 @@ export default function MyProducts() {
           .seller-main{padding-left:12px;padding-right:12px}
           .search-row{grid-template-columns:minmax(0,1fr) 122px}
           .product-card{grid-template-columns:94px minmax(0,1fr);gap:9px;padding:9px}
-          .product-card>div:first-child{width:94px!important;height:100px!important}
+          .product-image-wrap{width:94px!important;height:100px!important}
           .product-info h3{font-size:13px}
           .action-button{font-size:10px}
         }
@@ -569,6 +569,29 @@ export default function MyProducts() {
         :global(html[data-theme="dark"]) .product-card-menu{background:#101d30;border-color:#28527c;color:#d8eaff}
         :global(html[data-theme="dark"]) .product-actions .action-button:first-child{background:linear-gradient(110deg,#0d3157,#0b1b2e)!important;border-color:#1685ef!important;color:#8ec5ff!important}
         :global(html[data-theme="dark"]) .product-actions .action-button:last-child{background:linear-gradient(110deg,#35131e,#21121b)!important;border-color:#e34e63!important;color:#ff9aa5!important}
+        .product-card{grid-template-columns:145px minmax(0,1fr) auto;align-items:start}
+        .product-image-wrap{grid-column:1;grid-row:1;width:145px!important;height:124px!important;min-width:0;max-width:100%;box-sizing:border-box}
+        .product-info{grid-column:2;grid-row:1;min-width:0;overflow-wrap:anywhere;padding:2px 28px 0 0}
+        .product-actions{grid-column:3;grid-row:1;align-self:end}
+        .product-card-menu{z-index:2}
+        .product-info h3,.product-info p,.product-info .seller-name,.product-price,.product-meta{position:relative;z-index:1;overflow-wrap:anywhere}
+        @media(max-width:900px){
+          .product-card{grid-template-columns:125px minmax(0,1fr);align-items:start}
+          .product-image-wrap{grid-column:1;grid-row:1;width:125px!important;height:112px!important}
+          .product-info{grid-column:2;grid-row:1;padding-right:26px}
+          .product-actions{grid-column:1/-1;grid-row:2}
+        }
+        @media(max-width:768px){
+          .product-card{grid-template-columns:108px minmax(0,1fr);align-items:start}
+          .product-image-wrap{grid-column:1;grid-row:1;width:108px!important;height:108px!important}
+          .product-info{grid-column:2;grid-row:1;padding:2px 25px 0 0}
+          .product-actions{grid-column:1/-1;grid-row:2}
+        }
+        @media(max-width:380px){
+          .product-card{grid-template-columns:94px minmax(0,1fr)}
+          .product-image-wrap{grid-column:1;grid-row:1;width:94px!important;height:100px!important}
+          .product-info{grid-column:2;grid-row:1;padding-right:23px}
+        }
       `}</style>
 
       {mobileMenuOpen && (
@@ -793,6 +816,7 @@ export default function MyProducts() {
               <article className="product-card" key={product.id}>
                 <button type="button" className="product-card-menu" aria-label="Open product editor" title="Open product editor" onClick={() => setEditing(current => current?.id === product.id ? null : product)}>⋮</button>
                 <div
+                  className="product-image-wrap"
                   style={{
                     width: "200px",
                     height: "155px",
