@@ -25,6 +25,7 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [sort, setSort] = useState("newest");
   const [heroSlide, setHeroSlide] = useState(0);
   const heroImages = [
@@ -41,20 +42,41 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    let active = true;
     async function load() {
-      if (!supabase) { setLoading(false); return; }
-      const [{ data }, { data: authData }] = await Promise.all([
-        supabase.from("products").select("*").eq("status", "approved").order("created_at", { ascending: false }),
-        supabase.auth.getUser()
-      ]);
-      setProducts((data || []) as Product[]);
-      if (authData.user) {
-        const { data: blocks } = await supabase.from("user_blocks").select("blocked_user_id").eq("blocker_id", authData.user.id);
-        setBlockedSellerIds((blocks || []).map((row: { blocked_user_id: string }) => row.blocked_user_id));
+      if (!supabase) {
+        setLoadError("Marketplace data is temporarily unavailable. Please try again later.");
+        setLoading(false);
+        return;
       }
-      setLoading(false);
+      try {
+        const { data, error: productsError } = await supabase
+          .from("products")
+          .select("*")
+          .eq("status", "approved")
+          .order("created_at", { ascending: false });
+        if (productsError) throw productsError;
+        if (!active) return;
+        setProducts((data || []) as Product[]);
+
+        const { data: authData, error: authError } = await supabase.auth.getUser();
+        if (!authError && authData.user) {
+          const { data: blocks, error: blocksError } = await supabase
+            .from("user_blocks")
+            .select("blocked_user_id")
+            .eq("blocker_id", authData.user.id);
+          if (!blocksError && active) {
+            setBlockedSellerIds((blocks || []).map((row: { blocked_user_id: string }) => row.blocked_user_id));
+          }
+        }
+      } catch (error) {
+        if (active) setLoadError(error instanceof Error ? error.message : "Unable to load marketplace listings.");
+      } finally {
+        if (active) setLoading(false);
+      }
     }
-    load();
+    void load();
+    return () => { active = false; };
   }, []);
 
 
@@ -204,7 +226,7 @@ export default function Home() {
             </div>
           </div>
 
-          {!supabase && <div className="notice">Connect your Supabase project by creating a .env.local file. See README.md for setup instructions.</div>}
+          {loadError && <div className="notice" role="alert">{loadError}</div>}
           {loading ? <div className="empty-state"><div className="loading-dot" /><p>Loading listings...</p></div> : filtered.length === 0 ? (
             <div className="empty-state"><div className="empty-icon">👟</div><h3>{query ? "No shoes found" : "No On Hand listings yet"}</h3><p>{query ? "Try another shoe name, brand, or keyword." : "New seller listings appear here as On Hand after marketplace review."}</p>{query && <button className="btn" onClick={() => setQuery("")}>Clear Search</button>}</div>
           ) : (
