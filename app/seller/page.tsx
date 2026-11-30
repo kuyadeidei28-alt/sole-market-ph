@@ -20,6 +20,29 @@ export default function Seller() {
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
   const [verificationStatus, setVerificationStatus] = useState<"checking" | "not_submitted" | "pending" | "verified" | "rejected" | "suspended" | "unavailable">("checking");
   const [subscriptionModeEnabled, setSubscriptionModeEnabled] = useState(false);
+  const [brandSlide, setBrandSlide] = useState(0);
+  const shoeBrandLogos = [
+    { name: "Nike", src: "https://cdn.simpleicons.org/nike/FFFFFF" },
+    { name: "Adidas", src: "https://cdn.simpleicons.org/adidas/FFFFFF" },
+    { name: "Jordan", src: "https://cdn.simpleicons.org/jordan/FFFFFF" },
+    { name: "New Balance", src: "https://cdn.simpleicons.org/newbalance/FFFFFF" },
+    { name: "ASICS", src: "https://cdn.simpleicons.org/asics/FFFFFF" },
+    { name: "Puma", src: "https://cdn.simpleicons.org/puma/FFFFFF" },
+    { name: "Vans", src: "https://cdn.simpleicons.org/vans/FFFFFF" },
+    { name: "Converse", src: "https://cdn.simpleicons.org/converse/FFFFFF" },
+    { name: "Reebok", src: "https://cdn.simpleicons.org/reebok/FFFFFF" },
+    { name: "HOKA", src: "https://cdn.simpleicons.org/hoka/FFFFFF" },
+    { name: "Mizuno", src: "https://cdn.simpleicons.org/mizuno/FFFFFF" },
+    { name: "Salomon", src: "https://cdn.simpleicons.org/salomon/FFFFFF" },
+    { name: "Under Armour", src: "https://cdn.simpleicons.org/underarmour/FFFFFF" }
+  ];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setBrandSlide(current => (current + 1) % shoeBrandLogos.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, []);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -203,7 +226,26 @@ export default function Seller() {
       </header>
 
       <main className="listing-page">
-        <section className="listing-hero" aria-label="SOLE MARKET PH community artwork"><img className="listing-hero-image" src="/seller-community-banner.svg" alt="SOLE MARKET PH sneaker community illustration" /></section>
+        <section className="listing-hero listing-brand-carousel" aria-label="Featured shoe brand logos">
+          {shoeBrandLogos.map((brand, index) => (
+            <div
+              key={brand.name}
+              className={"listing-brand-slide" + (brandSlide === index ? " listing-brand-slide-active" : "")}
+              aria-hidden={brandSlide !== index}
+            >
+              <img
+                src={brand.src}
+                alt={brand.name + " logo"}
+                onError={event => {
+                  event.currentTarget.style.display = "none";
+                  const fallback = event.currentTarget.nextElementSibling as HTMLElement | null;
+                  if (fallback) fallback.style.display = "block";
+                }}
+              />
+              <span className={"listing-brand-fallback listing-brand-fallback-" + brand.name.toLowerCase().replace(/[^a-z]+/g, "-")}>{brand.name}</span>
+            </div>
+          ))}
+        </section>
 
         <div className="listing-intro">
           <div>
@@ -326,6 +368,62 @@ export default function Seller() {
           {message && <p className="listing-feedback" role="status">{message}</p>}
         </form>
       </main>
+
+      <style jsx>{`
+        .listing-brand-carousel {
+          position: relative;
+          display: grid;
+          place-items: center;
+          min-height: 190px;
+          height: clamp(170px, 25vw, 260px);
+          overflow: hidden;
+          padding: 20px;
+          margin-bottom: 23px;
+          border: 1px solid #202020;
+          border-radius: 18px;
+          background: #000;
+          color: #fff;
+        }
+        .listing-brand-slide {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 24px;
+          opacity: 0;
+          transform: scale(.94);
+          transition: opacity 650ms ease, transform 650ms ease;
+          pointer-events: none;
+        }
+        .listing-brand-slide-active {
+          opacity: 1;
+          transform: scale(1);
+        }
+        .listing-brand-slide img {
+          display: block;
+          width: min(62%, 290px);
+          height: min(70%, 150px);
+          object-fit: contain;
+        }
+        .listing-brand-fallback {
+          display: none;
+          color: #fff;
+          font-size: clamp(30px, 7vw, 64px);
+          line-height: 1;
+          font-weight: 900;
+          letter-spacing: -2px;
+          text-align: center;
+        }
+        .listing-brand-fallback-new-balance { font-weight: 950; letter-spacing: -3px; }
+        @media (max-width: 640px) {
+          .listing-brand-carousel { min-height: 155px; height: 190px; border-radius: 16px; }
+          .listing-brand-slide img { width: min(70%, 250px); height: 115px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .listing-brand-slide { transition: none; }
+        }
+      `}</style>
     </>
   );
 }
