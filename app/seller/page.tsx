@@ -22,20 +22,22 @@ export default function Seller() {
   const [subscriptionModeEnabled, setSubscriptionModeEnabled] = useState(false);
   const [brandSlide, setBrandSlide] = useState(0);
   const shoeBrandLogos = [
-    { name: "Nike", src: "https://cdn.simpleicons.org/nike/FFFFFF" },
-    { name: "Adidas", src: "https://cdn.simpleicons.org/adidas/FFFFFF" },
-    { name: "Jordan", src: "https://cdn.simpleicons.org/jordan/FFFFFF" },
-    { name: "New Balance", src: "https://cdn.simpleicons.org/newbalance/FFFFFF" },
-    { name: "ASICS", src: "https://cdn.simpleicons.org/asics/FFFFFF" },
-    { name: "Puma", src: "https://cdn.simpleicons.org/puma/FFFFFF" },
-    { name: "Vans", src: "https://cdn.simpleicons.org/vans/FFFFFF" },
-    { name: "Converse", src: "https://cdn.simpleicons.org/converse/FFFFFF" },
-    { name: "Reebok", src: "https://cdn.simpleicons.org/reebok/FFFFFF" },
-    { name: "HOKA", src: "https://cdn.simpleicons.org/hoka/FFFFFF" },
-    { name: "Mizuno", src: "https://cdn.simpleicons.org/mizuno/FFFFFF" },
-    { name: "Salomon", src: "https://cdn.simpleicons.org/salomon/FFFFFF" },
-    { name: "Under Armour", src: "https://cdn.simpleicons.org/underarmour/FFFFFF" }
-  ];
+    { name: "NIKE", style: "nike" },
+    { name: "adidas", style: "adidas" },
+    { name: "JORDAN", style: "jordan" },
+    { name: "new balance", style: "new-balance" },
+    { name: "ASICS", style: "asics" },
+    { name: "PUMA", style: "puma" },
+    { name: "VANS", style: "vans" },
+    { name: "CONVERSE", style: "converse" },
+    { name: "REEBOK", style: "reebok" },
+    { name: "HOKA", style: "hoka" },
+    { name: "MIZUNO", style: "mizuno" },
+    { name: "SALOMON", style: "salomon" },
+    { name: "UNDER ARMOUR", style: "under-armour" },
+    { name: "On", style: "on" },
+    { name: "LI-NING", style: "li-ning" }
+  ];;
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -229,20 +231,11 @@ export default function Seller() {
         <section className="listing-hero listing-brand-carousel" aria-label="Featured shoe brand logos">
           {shoeBrandLogos.map((brand, index) => (
             <div
-              key={brand.name}
+              key={brand.style}
               className={"listing-brand-slide" + (brandSlide === index ? " listing-brand-slide-active" : "")}
               aria-hidden={brandSlide !== index}
             >
-              <img
-                src={brand.src}
-                alt={brand.name + " logo"}
-                onError={event => {
-                  event.currentTarget.style.display = "none";
-                  const fallback = event.currentTarget.nextElementSibling as HTMLElement | null;
-                  if (fallback) fallback.style.display = "block";
-                }}
-              />
-              <span className={"listing-brand-fallback listing-brand-fallback-" + brand.name.toLowerCase().replace(/[^a-z]+/g, "-")}>{brand.name}</span>
+              <span className={"listing-brand-wordmark listing-brand-wordmark-" + brand.style}>{brand.name}</span>
             </div>
           ))}
         </section>
@@ -400,25 +393,38 @@ export default function Seller() {
           opacity: 1;
           transform: scale(1);
         }
-        .listing-brand-slide img {
+        .listing-brand-wordmark {
           display: block;
-          width: min(62%, 290px);
-          height: min(70%, 150px);
-          object-fit: contain;
-        }
-        .listing-brand-fallback {
-          display: none;
+          max-width: 90%;
           color: #fff;
-          font-size: clamp(30px, 7vw, 64px);
+          font-family: Arial, Helvetica, sans-serif;
+          font-size: clamp(32px, 7vw, 76px);
+          font-weight: 950;
           line-height: 1;
-          font-weight: 900;
           letter-spacing: -2px;
           text-align: center;
+          text-transform: uppercase;
+          white-space: nowrap;
+          text-shadow: 0 1px 0 rgba(255,255,255,.08);
         }
-        .listing-brand-fallback-new-balance { font-weight: 950; letter-spacing: -3px; }
+        .listing-brand-wordmark-nike { font-style: italic; font-weight: 1000; letter-spacing: -5px; transform: skew(-12deg); }
+        .listing-brand-wordmark-adidas { font-weight: 1000; letter-spacing: -3px; text-transform: lowercase; }
+        .listing-brand-wordmark-jordan { font-family: Impact, Arial Black, sans-serif; font-style: italic; letter-spacing: -1px; }
+        .listing-brand-wordmark-new-balance { font-size: clamp(25px, 5.5vw, 58px); letter-spacing: -3px; font-weight: 1000; }
+        .listing-brand-wordmark-asics { font-style: italic; letter-spacing: 1px; }
+        .listing-brand-wordmark-puma { font-style: italic; letter-spacing: 2px; }
+        .listing-brand-wordmark-vans { font-weight: 1000; letter-spacing: -4px; }
+        .listing-brand-wordmark-converse { font-size: clamp(26px, 5.5vw, 60px); letter-spacing: 1px; }
+        .listing-brand-wordmark-reebok { letter-spacing: 3px; }
+        .listing-brand-wordmark-hoka { letter-spacing: 5px; }
+        .listing-brand-wordmark-mizuno { font-style: italic; letter-spacing: 1px; }
+        .listing-brand-wordmark-salomon { letter-spacing: 2px; }
+        .listing-brand-wordmark-under-armour { font-size: clamp(22px, 4.8vw, 52px); letter-spacing: -1px; }
+        .listing-brand-wordmark-on { font-size: clamp(54px, 10vw, 100px); font-weight: 700; letter-spacing: -7px; text-transform: none; }
+        .listing-brand-wordmark-li-ning { font-style: italic; letter-spacing: 1px; }
         @media (max-width: 640px) {
           .listing-brand-carousel { min-height: 155px; height: 190px; border-radius: 16px; }
-          .listing-brand-slide img { width: min(70%, 250px); height: 115px; }
+          .listing-brand-wordmark { max-width: 94%; }
         }
         @media (prefers-reduced-motion: reduce) {
           .listing-brand-slide { transition: none; }
