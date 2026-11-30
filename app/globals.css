@@ -1377,3 +1377,103 @@ html[data-theme="dark"] .support-privacy-note{background:#1b2d48}
   .site-header .main-nav a{font-size:13px;padding:8px 9px}
   .site-header .main-nav a svg{width:18px;height:18px;flex-basis:18px}
 }
+
+
+/* Premium Monthly membership card — strong contrast and clear hierarchy */
+.subscription-monthly-card{
+  position:relative;
+  min-height:230px;
+  padding:30px 34px 27px;
+  border:2px solid #19baff;
+  border-radius:28px;
+  background:
+    radial-gradient(ellipse at 18% 5%,rgba(35,176,255,.32),transparent 38%),
+    radial-gradient(ellipse at 94% 100%,rgba(0,220,255,.24),transparent 42%),
+    linear-gradient(125deg,#03132f 0%,#063d9d 48%,#075ee8 100%);
+  box-shadow:0 16px 34px rgba(0,92,220,.24),inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 34px rgba(0,155,255,.25),0 0 17px rgba(0,145,255,.34);
+}
+.subscription-monthly-card:before{
+  right:-7%;bottom:-64%;width:90%;height:132%;
+  border-top:3px solid #25d8ff;
+  box-shadow:0 -5px 24px rgba(0,204,255,.9),0 -1px 9px rgba(150,238,255,.85);
+}
+.subscription-monthly-card:after{
+  right:-8%;bottom:-72%;width:93%;height:140%;
+  border-top:1px solid rgba(115,202,255,.9);
+  box-shadow:0 -2px 16px rgba(0,153,255,.6);
+}
+.subscription-monthly-popular{
+  position:absolute;
+  top:0;right:0;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-width:150px;
+  padding:12px 20px 13px 25px;
+  border-radius:0 24px 0 24px;
+  background:linear-gradient(135deg,#fff1a6 0%,#ffc928 48%,#e99a00 100%);
+  color:#172033;
+  font-size:13px;
+  line-height:1;
+  font-weight:950;
+  letter-spacing:.8px;
+  box-shadow:0 5px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.subscription-monthly-eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#e9f7ff;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:3px;
+  text-shadow:0 1px 5px rgba(0,0,0,.28);
+}
+.subscription-monthly-eyebrow span{font-size:21px;color:#ffe27a;line-height:1}
+.subscription-monthly-title{
+  display:inline-flex;align-items:center;gap:12px;
+  width:max-content;max-width:calc(100% - 12px);
+  margin-top:17px;
+  padding:9px 20px;
+  border:2px solid #21d0ff;
+  border-radius:999px;
+  background:linear-gradient(90deg,rgba(0,170,255,.18),rgba(0,70,190,.12));
+  color:#fff;
+  font-size:clamp(17px,2.6vw,24px);
+  font-weight:950;
+  letter-spacing:1.6px;
+  text-shadow:0 0 12px rgba(72,200,255,.5);
+  box-shadow:0 0 14px rgba(0,187,255,.35),inset 0 0 12px rgba(0,187,255,.12);
+}
+.subscription-monthly-title span{font-size:22px;color:#bdeeff}
+.subscription-monthly-price{
+  margin-top:17px;
+  color:#fff;
+  font-size:clamp(48px,7vw,66px);
+  line-height:1;
+  font-weight:950;
+  letter-spacing:-2px;
+  text-shadow:0 3px 12px rgba(0,0,0,.25),0 0 20px rgba(120,215,255,.18);
+}
+.subscription-monthly-period{
+  margin:13px 0 0;
+  padding:7px 18px;
+  border:1.5px solid rgba(95,208,255,.95);
+  border-radius:999px;
+  background:rgba(0,31,91,.32);
+  color:#fff;
+  font-size:16px;
+  font-weight:750;
+}
+.subscription-monthly-card:hover{
+  transform:translateY(-3px);
+  filter:brightness(1.08);
+  box-shadow:0 19px 38px rgba(0,92,220,.3),inset 0 0 36px rgba(0,155,255,.3),0 0 22px rgba(0,180,255,.55);
+}
+@media(max-width:520px){
+  .subscription-monthly-card{min-height:202px;padding:25px 20px 22px;border-radius:22px}
+  .subscription-monthly-popular{min-width:112px;padding:10px 12px 11px 15px;font-size:10px;border-radius:0 18px 0 18px}
+  .subscription-monthly-eyebrow{font-size:10px;letter-spacing:2.2px}
+  .subscription-monthly-eyebrow span{font-size:18px}
+  .subscription-monthly-title{margin-top:15px;padding:7px 13px;font-size:15px;letter-spacing:1.1px;gap:8px}
+  .subscription-monthly-title span{font-size:18px}
+  .subscription-monthly-price{margin-top:15px;font-size:clamp(43px,11.5vw,56px)}
+  .subscription-monthly-period{margin-top:10px;padding:6px 14px;font-size:14px}
+}
+html[data-theme="dark"] .subscription-monthly-card{border-color:#159bff;box-shadow:0 16px 34px rgba(0,92,220,.3),inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 34px rgba(0,155,255,.25),0 0 17px rgba(0,145,255,.3)}
