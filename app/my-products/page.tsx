@@ -467,7 +467,20 @@ export default function MyProducts() {
         }
 
         /* Clean, compact My Products layout */
-        .seller-main{max-width:1440px;margin:0 auto;padding:28px 34px 56px;box-sizing:border-box}
+        .seller-main{max-width:1440px;margin:0 auto;padding:24px 34px 56px;box-sizing:border-box}
+.seller-brandbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;margin:0 0 20px;border:1px solid #dbe7f6;border-radius:16px;background:linear-gradient(110deg,#fff,#f0f6ff);box-shadow:0 5px 18px rgba(22,68,130,.06)}
+.seller-brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:900;letter-spacing:-.5px;color:#10233e}
+.seller-brand img{width:42px;height:42px;object-fit:contain}.seller-brand span span{color:#0875ec}
+.seller-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:132px;overflow:hidden;padding:20px 24px;margin:0 0 22px;border-radius:18px;border:1px solid #b9d8ff;background:linear-gradient(110deg,#e9f4ff,#d8eaff 55%,#c6e0ff);box-sizing:border-box}
+.seller-hero-copy{position:relative;z-index:1;max-width:68%}.seller-hero-kicker{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#1266bd;text-transform:uppercase}
+.seller-hero h2{margin:7px 0 5px;font-size:22px;line-height:1.15;color:#102b50;letter-spacing:-.6px}.seller-hero p{margin:0;color:#526b89;font-size:12px}
+.seller-hero img{position:relative;z-index:1;width:150px;height:112px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 12px 10px rgba(16,45,90,.18))}
+.stat-content{display:flex;align-items:center;gap:16px}.stat-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;font-size:23px;flex-shrink:0}.stat-copy{min-width:0}
+.stat-copy .stat-number{margin:0 0 3px!important;font-size:31px!important;line-height:1.05}.stat-copy strong{font-size:13px}
+.product-card{position:relative}.product-card-menu{position:absolute;right:15px;top:13px;width:32px;height:32px;border:1px solid #d5e2f2;border-radius:9px;background:#fff;color:#31506f;font-size:20px;line-height:1;cursor:pointer}
+.product-info{padding-right:24px}.product-actions{align-self:end}
+.product-actions .action-button:first-child{background:linear-gradient(110deg,#eaf4ff,#fff);border:1.5px solid #0875ec!important;color:#075fc8!important}
+.product-actions .action-button:last-child{background:linear-gradient(110deg,#fff0f1,#fff);border:1.5px solid #dc5361!important;color:#b42332!important}
         .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
         .stat-card{min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:17px 19px!important;border-radius:15px!important;box-shadow:0 3px 12px rgba(20,40,80,.035)}
         .stat-number{font-size:29px!important;line-height:1.1;margin:0 0 4px!important}
@@ -506,6 +519,14 @@ export default function MyProducts() {
         }
         @media(max-width:768px){
           .seller-main{width:100%;padding:14px 16px 42px}
+          .seller-brandbar{padding:9px 11px;margin-bottom:15px;border-radius:13px}
+          .seller-brand{font-size:16px}.seller-brand img{width:34px;height:34px}
+          .seller-hero{min-height:108px;padding:14px 15px;margin-bottom:16px;border-radius:14px}
+          .seller-hero-copy{max-width:70%}.seller-hero h2{font-size:17px}.seller-hero p{font-size:10px}
+          .seller-hero img{width:104px;height:84px;margin-right:-4px}
+          .stat-content{gap:10px}.stat-icon{width:34px;height:34px;border-radius:10px;font-size:18px}
+          .stat-copy .stat-number{font-size:25px!important}.stat-copy strong{font-size:11px}
+
           .stats-grid{gap:9px;margin-bottom:18px}
           .stat-card{min-height:84px;padding:13px 14px!important;border-radius:13px!important}
           .stat-number{font-size:25px!important}
@@ -537,6 +558,17 @@ export default function MyProducts() {
           .product-info h3{font-size:13px}
           .action-button{font-size:10px}
         }
+        :global(html[data-theme="dark"]) .seller-brandbar{background:linear-gradient(110deg,#0b1727,#10243d);border-color:#174d82;box-shadow:0 5px 20px rgba(0,0,0,.25)}
+        :global(html[data-theme="dark"]) .seller-brand{color:#f4f8ff}
+        :global(html[data-theme="dark"]) .seller-brand span span{color:#39a0ff}
+        :global(html[data-theme="dark"]) .seller-hero{background:linear-gradient(110deg,#0c2744,#0b1b30 60%,#07111f);border-color:#1266b5}
+        :global(html[data-theme="dark"]) .seller-hero h2{color:#f4f8ff}
+        :global(html[data-theme="dark"]) .seller-hero p{color:#a9bfd9}
+        :global(html[data-theme="dark"]) .seller-hero-kicker{color:#55b4ff}
+        :global(html[data-theme="dark"]) .seller-hero img{mix-blend-mode:normal;filter:drop-shadow(0 10px 12px rgba(0,0,0,.4))}
+        :global(html[data-theme="dark"]) .product-card-menu{background:#101d30;border-color:#28527c;color:#d8eaff}
+        :global(html[data-theme="dark"]) .product-actions .action-button:first-child{background:linear-gradient(110deg,#0d3157,#0b1b2e)!important;border-color:#1685ef!important;color:#8ec5ff!important}
+        :global(html[data-theme="dark"]) .product-actions .action-button:last-child{background:linear-gradient(110deg,#35131e,#21121b)!important;border-color:#e34e63!important;color:#ff9aa5!important}
       `}</style>
 
       {mobileMenuOpen && (
@@ -641,6 +673,13 @@ export default function MyProducts() {
           ☰ Menu
         </button>
 
+        <div className="seller-brandbar">
+          <div className="seller-brand">
+            <img src="/sole-market-logo.svg" alt="Sole Market PH logo" />
+            <span>SOLE <span>MARKET PH</span></span>
+          </div>
+          <span style={{fontSize:"10px",fontWeight:900,letterSpacing:"1px",color:"#2875c7"}}>SELLER CENTER</span>
+        </div>
         <div
           style={{
             display: "flex",
@@ -648,7 +687,7 @@ export default function MyProducts() {
             alignItems: "center",
             flexWrap: "wrap",
             gap: "15px",
-            marginBottom: "25px"
+            marginBottom: "18px"
           }}
         >
           <div>
@@ -676,34 +715,30 @@ export default function MyProducts() {
           </Link>
         </div>
 
+        <section className="seller-hero">
+          <div className="seller-hero-copy">
+            <div className="seller-hero-kicker">Your seller workspace</div>
+            <h2>Manage your sneaker collection.</h2>
+            <p>Keep your listings organized and ready for buyers.</p>
+          </div>
+          {products[0]?.image_url ? <img src={products[0].image_url} alt="Featured shoe listing" /> : <div aria-hidden="true" style={{position:"relative",zIndex:1,fontSize:64}}>👟</div>}
+        </section>
+
         <div className="stats-grid">
           {[
-            { number: products.length, label: "Total Listings", bg: "#E5F1FF", color: "#075CE5" },
-            { number: approved, label: "Approved", bg: "#DCFCE7", color: "#15803D" },
-            { number: pending, label: "Pending", bg: "#FEF3C7", color: "#B45309" },
-            { number: rejected, label: "Rejected", bg: "#FEE2E2", color: "#B91C1C" }
+            { number: products.length, label: "Total Listings", icon: "◇", bg: "#E5F1FF", color: "#075CE5" },
+            { number: approved, label: "Approved", icon: "✓", bg: "#DCFCE7", color: "#15803D" },
+            { number: pending, label: "Pending", icon: "◷", bg: "#FEF3C7", color: "#B45309" },
+            { number: rejected, label: "Rejected", icon: "×", bg: "#FEE2E2", color: "#B91C1C" }
           ].map(item => (
-            <div
-              className="stat-card"
-              key={item.label}
-              style={{
-                background: item.bg,
-                border: "1px solid #E2E8F0",
-                borderRadius: "15px",
-                padding: "22px"
-              }}
-            >
-              <h2
-                className="stat-number"
-                style={{
-                  fontSize: "34px",
-                  color: item.color,
-                  margin: "0 0 8px"
-                }}
-              >
-                {item.number}
-              </h2>
-              <strong style={{ color: item.color }}>{item.label}</strong>
+            <div className="stat-card" key={item.label} style={{background:item.bg,border:"1px solid #E2E8F0",borderRadius:"15px",padding:"22px"}}>
+              <div className="stat-content">
+                <span className="stat-icon" style={{background:"rgba(255,255,255,.72)",color:item.color,border:"1px solid rgba(80,110,150,.14)"}}>{item.icon}</span>
+                <div className="stat-copy">
+                  <h2 className="stat-number" style={{fontSize:"34px",color:item.color,margin:"0 0 8px"}}>{item.number}</h2>
+                  <strong style={{color:item.color}}>{item.label}</strong>
+                </div>
+              </div>
             </div>
           ))}
         </div>
@@ -756,6 +791,7 @@ export default function MyProducts() {
           <div className="product-list">
             {filteredProducts.map(product => (
               <article className="product-card" key={product.id}>
+                <button type="button" className="product-card-menu" aria-label="Open product editor" title="Open product editor" onClick={() => setEditing(current => current?.id === product.id ? null : product)}>⋮</button>
                 <div
                   style={{
                     width: "200px",
