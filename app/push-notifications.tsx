@@ -19,11 +19,13 @@ export default function PushNotifications() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [dismissed, setDismissed] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
     setSupported(true);
     setPermission(Notification.permission);
+    if (window.sessionStorage.getItem("sole-market-push-dismissed") === "1") setDismissed(true);
     let alive = true;
     navigator.serviceWorker.register("/sw.js").then(async (registration) => {
       const subscription = await registration.pushManager.getSubscription();
@@ -80,6 +82,12 @@ export default function PushNotifications() {
   }
 
   if (!supported || dismissed) return null;
+  const collapsed: React.CSSProperties = {
+    position: "fixed", zIndex: 80, left: 14, bottom: "calc(14px + env(safe-area-inset-bottom))",
+    display: "inline-flex", alignItems: "center", gap: 7, padding: "9px 12px",
+    border: "1px solid #dbe4f0", borderRadius: 999, background: "#fff", color: "#111827",
+    boxShadow: "0 5px 18px rgba(15,23,42,.14)", fontSize: 11, fontWeight: 800
+  };
   const panel: React.CSSProperties = {
     position:"fixed", zIndex:80, left:14, bottom:"calc(88px + env(safe-area-inset-bottom))",
     width:"min(410px, calc(100vw - 86px))", display:"flex", alignItems:"center", gap:10,
@@ -90,6 +98,12 @@ export default function PushNotifications() {
     border:0, borderRadius:9, background:"#075ce5", color:"#fff",
     padding:"8px 10px", fontSize:11, fontWeight:900, whiteSpace:"nowrap"
   };
+  if (!expanded) return (
+    <button type="button" aria-label="Open SOLE MARKET PH notification settings" aria-expanded="false"
+      onClick={() => setExpanded(true)} style={collapsed}>
+      <span aria-hidden="true">🔔</span><span>{subscribed ? "Updates on" : "Enable updates"}</span>
+    </button>
+  );
   return (
     <aside aria-label="SOLE MARKET PH notifications" style={panel}>
       <div style={{minWidth:0,flex:1,display:"flex",flexDirection:"column",gap:3}}>
@@ -106,7 +120,7 @@ export default function PushNotifications() {
           : <button type="button" disabled={busy || permission==="denied"} style={{...action,opacity: (busy || permission === "denied") ? 0.55 : 1}} onClick={enable}>
               {busy ? "Wait…" : permission==="denied" ? "Blocked" : "Enable"}
             </button>}
-        <button type="button" aria-label="Dismiss notification prompt" onClick={()=>setDismissed(true)}
+        <button type="button" aria-label="Dismiss notification prompt" onClick={()=>{ window.sessionStorage.setItem("sole-market-push-dismissed", "1"); setDismissed(true); }}
           style={{border:0,background:"transparent",color:"#64748b",fontSize:10,fontWeight:700}}>Not now ×</button>
       </div>
     </aside>
