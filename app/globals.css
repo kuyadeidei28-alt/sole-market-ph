@@ -1861,3 +1861,55 @@ html[data-theme="dark"] .subscription-monthly-card{border-color:#159bff;box-shad
     z-index:1100 !important;
   }
 }
+
+
+/* Seller listing header: clean white surface with one back-to-marketplace action */
+.listing-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  background:#fff !important;
+  border-bottom:1px solid #E7EBF2 !important;
+  box-shadow:0 3px 14px rgba(15,23,42,.04);
+}
+.listing-top .brand { color:#111827 !important; }
+.listing-top .brand b { color:#075CE5 !important; }
+.listing-brand-mark {
+  background:#fff !important;
+  border-color:#E5EAF2 !important;
+}
+.listing-top nav { display:flex; align-items:center; justify-content:flex-end; }
+.listing-top nav a.listing-back-marketplace {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:10px 15px;
+  border:1px solid #D9E4F5;
+  border-radius:999px;
+  background:#F5F9FF;
+  color:#075CE5 !important;
+  font-size:13px;
+  font-weight:850;
+  white-space:nowrap;
+}
+.listing-top nav a.listing-back-marketplace span {
+  font-size:20px;
+  line-height:12px;
+}
+.listing-top nav a.listing-back-marketplace:hover {
+  border-color:#075CE5;
+  background:#EAF2FF;
+}
+@media(max-width:640px) {
+  .listing-top { padding:12px 14px !important; }
+  .listing-top .brand { font-size:16px !important; gap:9px; }
+  .listing-brand-mark { width:36px; height:36px; flex-basis:36px; }
+  .listing-top nav a.listing-back-marketplace { padding:9px 11px; gap:6px; font-size:11px; }
+}
+@media(max-width:380px) {
+  .listing-top .brand { font-size:13px !important; gap:6px; }
+  .listing-brand-mark { width:32px; height:32px; flex-basis:32px; }
+  .listing-top nav a.listing-back-marketplace { padding:8px 9px; font-size:10px; }
+}
