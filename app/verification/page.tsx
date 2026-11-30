@@ -106,21 +106,8 @@ export default function SellerVerificationPage() {
         sha256(idFile),
         sellerType === "business" && businessFile ? sha256(businessFile) : Promise.resolve(null)
       ]);
-      const { data: duplicateRows, error: duplicateError } = await supabase.rpc("check_seller_verification_duplicates", {
-        p_id_document_hash: idHash,
-        p_business_document_hash: businessHash
-      });
-      if (duplicateError) throw new Error("Automatic duplicate checking is not installed yet. Please contact support before submitting.");
-
-      const duplicate = Array.isArray(duplicateRows) ? duplicateRows[0] : duplicateRows;
-      const duplicateId = Boolean(duplicate?.duplicate_id_document);
-      const duplicateBusiness = Boolean(duplicate?.duplicate_business_document);
-      const automaticStatus = duplicateId || duplicateBusiness ? "failed" : "passed";
-      const automaticNotes = duplicateId
-        ? "The uploaded government ID file matches a document already submitted by another account. Manual review required."
-        : duplicateBusiness
-          ? "The uploaded business document file matches a document already submitted by another account. Manual review required."
-          : "Basic checks passed: required fields, allowed file types, file size, and duplicate-file fingerprint. Document authenticity and identity have not been independently verified.";
+      // The database trigger performs the authoritative ownership, file-existence,
+      // MIME-type, and duplicate-fingerprint checks. Client-side values are never trusted.
 
       const upload = async (file: File, label: string) => {
         const ext = file.name.split(".").pop()?.toLowerCase() || "file";
@@ -140,15 +127,21 @@ export default function SellerVerificationPage() {
         registration_type:sellerType === "business" ? registrationType : null,
         id_document_path:idPath, business_document_path:businessPath,
         id_document_hash:idHash, business_document_hash:businessHash,
-        automatic_check_status:automaticStatus, automatic_check_notes:automaticNotes,
+        automatic_check_status:"needs_review", automatic_check_notes:"Awaiting server-side document checks.",
         status:"pending", rejection_reason:null
       };
-      const { error } = await supabase.from("seller_verifications").insert(payload);
+      const { data: submitted, error } = await supabase
+        .from("seller_verifications")
+        .insert(payload)
+        .select("automatic_check_status,automatic_check_notes")
+        .single();
       if (error) throw error;
-      setHasVerification(true); setStatus("pending"); setReason(""); setAutoStatus(automaticStatus); setAutoNotes(automaticNotes);
-      setMessage(duplicateId || duplicateBusiness
-        ? "Submitted for manual review. The automatic checker detected a duplicate document file; posting remains locked."
-        : "Automatic checks passed. Your documents are now awaiting final administrator review; posting remains locked.");
+      const finalStatus = submitted?.automatic_check_status || "needs_review";
+      const finalNotes = submitted?.automatic_check_notes || "Your documents are awaiting administrator review.";
+      setHasVerification(true); setStatus("pending"); setReason(""); setAutoStatus(finalStatus); setAutoNotes(finalNotes);
+      setMessage(finalStatus === "failed"
+        ? "Submitted for manual review. A duplicate document fingerprint was detected, so product posting remains locked."
+        : "Basic server-side checks passed. Your documents are awaiting final administrator review; identity and document authenticity are not automatically verified.");
     } catch (error) {
       if (idPath || businessPath) {
         await supabase.storage.from("seller-verification-docs").remove([...(idPath ? [idPath] : []), ...(businessPath ? [businessPath] : [])]);
