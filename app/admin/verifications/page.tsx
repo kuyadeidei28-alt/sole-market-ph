@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
@@ -23,7 +23,7 @@ type EditDraft = {
   facebook_url: string; business_name: string; registration_type: string;
 };
 
-const inputStyle: React.CSSProperties = {
+const inputStyle: CSSProperties = {
   width: "100%", boxSizing: "border-box", border: "1px solid #cbd5e1",
   borderRadius: 9, padding: "11px 12px", background: "#fff", color: "#111827"
 };
@@ -103,6 +103,7 @@ export default function AdminVerifications() {
       ? "Edit request approved. Select Edit Record on the seller below to apply the correction."
       : "Edit request rejected.");
     await load();
+    setMessage(approve ? "Edit request approved. Use Edit Record below to apply the correction." : "Edit request rejected.");
   }
 
   async function review(v: RequestRow, approve: boolean) {
@@ -117,12 +118,15 @@ export default function AdminVerifications() {
     if (error) { setMessage(error.message); return; }
     setMessage(approve ? "Seller verified successfully." : "Verification rejected.");
     await load();
+    setMessage(approve ? "Seller verified successfully." : "Verification rejected.");
   }
 
   async function saveEdit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase || !editing || !draft) return;
-    if (draft.legal_name.trim().length < 5 || draft.phone.trim().length < 7 || draft.address.trim().length < 8) {
+    const current = editing;
+    const currentDraft = draft;
+    if (currentDraft.legal_name.trim().length < 5 || currentDraft.phone.trim().length < 7 || currentDraft.address.trim().length < 8) {
       setMessage("Please enter a complete legal name, phone number, and address.");
       return;
     }
@@ -130,7 +134,7 @@ export default function AdminVerifications() {
       setMessage("Facebook or Messenger link must begin with https://");
       return;
     }
-    if (editing.seller_type === "business" && (!draft.business_name.trim() || !draft.registration_type)) {
+    if (current.seller_type === "business" && (!currentDraft.business_name.trim() || !currentDraft.registration_type)) {
       setMessage("Business name and registration type are required.");
       return;
     }
@@ -154,7 +158,7 @@ export default function AdminVerifications() {
 
       const uploadReplacement = async (file: File, label: string) => {
         const extension = file.name.split(".").pop()?.toLowerCase() || "file";
-        const path = editing.seller_id + "/" + crypto.randomUUID() + "-admin-" + label + "." + extension;
+        const path = current.seller_id + "/" + crypto.randomUUID() + "-admin-" + label + "." + extension;
         const { error } = await supabase!.storage.from("seller-verification-docs").upload(path, file, {
           upsert: false, contentType: file.type
         });
@@ -173,13 +177,13 @@ export default function AdminVerifications() {
       }
 
       const update: Record<string, unknown> = {
-        legal_name: draft.legal_name.trim(),
-        phone: draft.phone.trim(),
-        email: draft.email.trim(),
-        address: draft.address.trim(),
-        facebook_url: draft.facebook_url.trim() || null,
-        business_name: editing.seller_type === "business" ? draft.business_name.trim() : null,
-        registration_type: editing.seller_type === "business" ? draft.registration_type : null,
+        legal_name: currentDraft.legal_name.trim(),
+        phone: currentDraft.phone.trim(),
+        email: currentDraft.email.trim(),
+        address: currentDraft.address.trim(),
+        facebook_url: currentDraft.facebook_url.trim() || null,
+        business_name: current.seller_type === "business" ? currentDraft.business_name.trim() : null,
+        registration_type: current.seller_type === "business" ? currentDraft.registration_type : null,
         id_document_path: idPath,
         business_document_path: businessPath,
         status: "pending",
@@ -193,18 +197,18 @@ export default function AdminVerifications() {
       if (idHash) update.id_document_hash = idHash;
       if (businessHash !== undefined) update.business_document_hash = businessHash;
 
-      const { error } = await supabase.from("seller_verifications").update(update).eq("id", editing.id);
+      const { error } = await supabase.from("seller_verifications").update(update).eq("id", current.id);
       if (error) throw error;
 
       await supabase.from("seller_verification_edit_requests").update({
         status: "completed",
         admin_note: "Administrator applied the requested correction.",
         reviewed_at: new Date().toISOString()
-      }).eq("verification_id", editing.id).eq("status", "approved");
+      }).eq("verification_id", current.id).eq("status", "approved");
 
       const oldFiles: string[] = [];
-      if (idReplacement) oldFiles.push(editing.id_document_path);
-      if (businessReplacement && editing.business_document_path) oldFiles.push(editing.business_document_path);
+      if (idReplacement) oldFiles.push(current.id_document_path);
+      if (businessReplacement && current.business_document_path) oldFiles.push(current.business_document_path);
       if (oldFiles.length) {
         await supabase.storage.from("seller-verification-docs").remove(oldFiles);
       }
