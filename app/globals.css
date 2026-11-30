@@ -1712,3 +1712,53 @@ html[data-theme="dark"] .subscription-monthly-card{border-color:#159bff;box-shad
   }
   .site-header .header-actions .login-link { display:none; }
 }
+
+
+/* Compact clickable My Profile badge — keep header space minimal */
+.site-header .header-actions .profile-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:34px;
+  padding:7px 11px;
+  border:1px solid #0b63e5;
+  border-radius:999px;
+  background:#eef5ff;
+  color:#075ce5;
+  font-size:12px;
+  font-weight:850;
+  line-height:1;
+  white-space:nowrap;
+  text-decoration:none;
+  box-shadow:0 2px 7px rgba(0,88,220,.10);
+}
+.site-header .header-actions .profile-link::before {
+  content:"";
+  display:inline-block;
+  width:13px;
+  height:13px;
+  flex:0 0 13px;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c.4-4 2.7-6 6.5-6s6.1 2 6.5 6M15 14.5c3.5-.2 5.5 1.5 6 4.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c.4-4 2.7-6 6.5-6s6.1 2 6.5 6M15 14.5c3.5-.2 5.5 1.5 6 4.5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.site-header .header-actions .profile-link:hover {
+  background:#075ce5;
+  color:#fff;
+  transform:translateY(-1px);
+}
+@media(max-width:900px) {
+  .site-header .header-actions .profile-link {
+    min-height:32px;
+    padding:6px 10px;
+    font-size:11px;
+  }
+}
+@media(max-width:640px) {
+  .site-header .header-actions .profile-link {
+    min-height:30px;
+    padding:6px 9px;
+    font-size:10px;
+  }
+}
