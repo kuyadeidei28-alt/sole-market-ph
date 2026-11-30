@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ThemeProvider from "./theme-provider";
 import IOSInstallPrompt from "./ios-install-prompt";
@@ -16,7 +16,10 @@ export const metadata: Metadata = {
     capable: true,
     title: "SOLE MARKET",
     statusBarStyle: "black-translucent"
-  },
+  }
+};
+
+export const viewport: Viewport = {
   themeColor: "#000000"
 };
 
