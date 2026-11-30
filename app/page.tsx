@@ -148,6 +148,7 @@ export default function Home() {
           <div className="header-actions">
             <Link className="login-link" href="/login">Seller Login</Link>
             <Link className="btn" href="/seller">+ Post a Product</Link>
+            <Link className="profile-link" href="/dashboard">My Profile</Link>
           </div>
         </div>
       </header>
