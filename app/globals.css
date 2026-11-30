@@ -1913,3 +1913,18 @@ html[data-theme="dark"] .subscription-monthly-card{border-color:#159bff;box-shad
   .listing-brand-mark { width:32px; height:32px; flex-basis:32px; }
   .listing-top nav a.listing-back-marketplace { padding:8px 9px; font-size:10px; }
 }
+
+/* Mobile marketplace header: pin My Profile and Post a Product to the far right edge. */
+@media (max-width: 640px) {
+  .site-header .header-inner {
+    padding-right: 12px !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    column-gap: 8px !important;
+  }
+  .site-header .header-actions {
+    justify-self: end !important;
+    justify-content: flex-end !important;
+    width: max-content;
+    max-width: 100%;
+  }
+}
