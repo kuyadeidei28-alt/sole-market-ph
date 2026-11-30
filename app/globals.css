@@ -1928,3 +1928,61 @@ html[data-theme="dark"] .subscription-monthly-card{border-color:#159bff;box-shad
     max-width: 100%;
   }
 }
+
+/* Final mobile marketplace header layout and auto-sliding navigation. */
+@media (max-width: 900px) {
+  .site-header .header-inner {
+    box-sizing: border-box !important;
+  }
+  .site-header .main-nav {
+    display: flex !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .site-header .main-nav::-webkit-scrollbar { display: none !important; }
+  .site-header .main-nav a {
+    flex: 0 0 auto !important;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 640px) {
+  .site-header .header-inner {
+    padding: 10px 10px 9px 12px !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    column-gap: 5px !important;
+  }
+  .site-header .brand {
+    min-width: 0 !important;
+  }
+  .site-header .header-actions {
+    justify-self: end !important;
+    justify-content: flex-end !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 5px !important;
+  }
+  /* Swap the order: Post a Product first, My Profile at the far right. */
+  .site-header .header-actions .btn { order: 1 !important; }
+  .site-header .header-actions .profile-link { order: 2 !important; }
+  .site-header .header-actions .btn {
+    min-height: 34px !important;
+    padding: 7px 8px !important;
+    font-size: 10px !important;
+  }
+  .site-header .header-actions .profile-link {
+    min-height: 30px !important;
+    padding: 6px 7px !important;
+    font-size: 9px !important;
+  }
+}
