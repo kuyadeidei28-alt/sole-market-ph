@@ -40,8 +40,8 @@ export default function PushNotifications() {
     if (!supabase) { setMessage("Please refresh the website and try again."); return; }
     setBusy(true); setMessage("");
     try {
-      const { data: auth, error: authError } = await supabase.auth.getSession();
-      if (authError || !auth.session?.user) {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError || !sessionData.session?.user) {
         setLoginRequired(true);
         setMessage("Please log in to your SOLE MARKET PH account before enabling announcements.");
         return;
