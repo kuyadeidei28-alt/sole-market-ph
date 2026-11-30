@@ -1840,3 +1840,24 @@ html[data-theme="dark"] .subscription-monthly-card{border-color:#159bff;box-shad
   .site-header .header-actions .btn { padding:7px 6px !important; font-size:9px !important; }
   .site-header .header-actions .profile-link { padding:5px 6px !important; font-size:8px !important; }
 }
+
+
+/* Mobile header action order: My Profile first, Post a Product at the far right. */
+@media(max-width:640px) {
+  .site-header .header-actions {
+    justify-content:flex-end !important;
+  }
+  .site-header .header-actions .profile-link {
+    order:1 !important;
+  }
+  .site-header .header-actions .btn {
+    order:2 !important;
+  }
+  /* Keep the floating theme toggle away from the header and navigation. */
+  .theme-switch {
+    top:auto !important;
+    bottom:calc(16px + env(safe-area-inset-bottom)) !important;
+    right:12px !important;
+    z-index:1100 !important;
+  }
+}
