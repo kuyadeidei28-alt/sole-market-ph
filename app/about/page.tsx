@@ -49,6 +49,15 @@ export default function AboutPage() {
           </div>
         </section>
 
+        <section className="vision-card">
+          <div className="vision-copy">
+            <span className="section-label">OUR VISION</span>
+            <h2>A Trusted Marketplace Nationwide</h2>
+            <p>To become one of the Philippines' trusted online marketplaces for authentic shoes, where buyers and sellers nationwide can connect with confidence and be part of a community built on trust, authenticity, and convenience.</p>
+          </div>
+          <div className="vision-symbol" aria-hidden="true">✦</div>
+        </section>
+
         <section className="values-grid" aria-label="What makes Sole Market PH different">
           <article className="value-item">
             <div className="value-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 10v12c0 10-6.8 17.5-16 22C14.8 39.5 8 32 8 22V10l16-6Z" /><path d="m16 24 5 5 11-12" /></svg></div>
@@ -109,6 +118,11 @@ export default function AboutPage() {
         .mission-copy p { max-width:710px; margin:0; color:#e3edf9; font-size:16px; line-height:1.68; }
         .mission-mark { position:relative; z-index:1; display:grid; flex:0 0 210px; place-items:center; width:210px; height:210px; margin-left:auto; border-radius:32px; background:linear-gradient(145deg,rgba(0,10,25,.2),rgba(0,0,0,.16)); }
         .mission-mark img { width:150px; height:150px; object-fit:contain; filter:drop-shadow(0 10px 20px rgba(0,120,255,.35)); }
+        .vision-card { position:relative; display:flex; align-items:center; gap:24px; width:min(1120px,calc(100% - 48px)); min-height:190px; margin:16px auto 0; padding:30px 38px; overflow:hidden; border:1px solid rgba(7,92,229,.75); border-radius:24px; background:linear-gradient(115deg,#041a36 0%,#062653 58%,#03152e 100%); box-shadow:0 14px 36px rgba(0,0,0,.18); }
+        .vision-copy { position:relative; z-index:1; max-width:850px; }
+        .vision-copy h2 { margin:10px 0 11px; color:#fff; font-size:clamp(24px,3vw,34px); line-height:1.18; letter-spacing:-.5px; }
+        .vision-copy p { max-width:820px; margin:0; color:#dce8f7; font-size:16px; line-height:1.68; }
+        .vision-symbol { display:grid; flex:0 0 100px; place-items:center; width:100px; height:100px; margin-left:auto; border:1px solid rgba(31,153,255,.4); border-radius:28px; background:rgba(0,105,230,.12); color:#159aff; font-size:64px; text-shadow:0 0 24px rgba(0,132,255,.45); }
         .values-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:min(1120px,calc(100% - 48px)); margin:28px auto 0; }
         .value-item { position:relative; padding:10px 24px 16px; text-align:center; }
         .value-item + .value-item:before { content:""; position:absolute; left:0; top:28px; bottom:22px; width:1px; background:rgba(31,123,220,.45); }
@@ -133,6 +147,9 @@ export default function AboutPage() {
           .mission-copy p { font-size:14px; line-height:1.65; }
           .mission-mark { flex-basis:100px; width:100px; height:100px; }
           .mission-mark img { width:82px; height:82px; }
+          .vision-card { width:calc(100% - 36px); min-height:0; margin-top:14px; padding:23px 22px; }
+          .vision-copy p { font-size:14px; line-height:1.65; }
+          .vision-symbol { flex-basis:68px; width:68px; height:68px; font-size:44px; }
           .values-grid { width:calc(100% - 28px); margin-top:24px; }
           .value-item { padding:8px 10px 12px; }
           .value-icon { width:48px; height:48px; }
@@ -153,6 +170,10 @@ export default function AboutPage() {
           .mission-copy h2 { font-size:26px; }
           .mission-mark { position:absolute; right:12px; bottom:12px; width:66px; height:66px; opacity:.23; }
           .mission-mark img { width:60px; height:60px; }
+          .vision-card { width:calc(100% - 28px); display:block; padding:21px 19px; border-radius:19px; }
+          .vision-copy h2 { font-size:25px; }
+          .vision-copy p { font-size:14px; }
+          .vision-symbol { position:absolute; right:12px; bottom:12px; width:58px; height:58px; font-size:38px; opacity:.24; }
           .values-grid { width:calc(100% - 24px); }
           .value-item { padding:8px 7px 12px; }
           .value-item h3 { font-size:12px; }
