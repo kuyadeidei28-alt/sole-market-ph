@@ -821,13 +821,13 @@ export default function MyProducts() {
                 <div className="product-actions">
                   <button
                     className="action-button"
-                    onClick={() => setEditing(product)}
+                    onClick={() => setEditing(current => current?.id === product.id ? null : product)}
                     style={{
                       color: "#075CE5",
                       border: "1px solid #075CE5"
                     }}
                   >
-                    ✎ Edit Product
+                    {editing?.id === product.id ? "✕ Close Editor" : "✎ Edit Product"}
                   </button>
 
                   <button
