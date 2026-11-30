@@ -731,15 +731,6 @@ export default function MyProducts() {
           </Link>
         </div>
 
-        <section className="seller-hero">
-          <div className="seller-hero-copy">
-            <div className="seller-hero-kicker">Your seller workspace</div>
-            <h2>Manage your sneaker collection.</h2>
-            <p>Keep your listings organized and ready for buyers.</p>
-          </div>
-          {products[0]?.image_url ? <img src={products[0].image_url} alt="Featured shoe listing" /> : <div aria-hidden="true" style={{position:"relative",zIndex:1,fontSize:64}}>👟</div>}
-        </section>
-
         <div className="stats-grid">
           {[
             { number: products.length, label: "Total Listings", icon: "◇", bg: "#E5F1FF", color: "#075CE5" },
