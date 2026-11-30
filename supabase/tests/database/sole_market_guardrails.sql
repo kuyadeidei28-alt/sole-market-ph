@@ -42,7 +42,7 @@ BEGIN
   END IF;
 
   SELECT with_check INTO v_policy FROM pg_policies
-  WHERE schemaname='public' AND tablename='subscription_payments' AND policyname='Sellers can submit own pending subscription payments';
+  WHERE schemaname='public' AND tablename='subscription_payments' AND policyname='Sellers and admins can insert subscription payments';
   IF v_policy IS NULL OR position('is_enabled' in v_policy)=0 THEN
     RAISE EXCEPTION 'Subscription payment inserts are not restricted to enabled subscriptions.';
   END IF;
