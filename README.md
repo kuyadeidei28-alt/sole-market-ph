@@ -1,32 +1,37 @@
-# SOLE MARKET PH — starter project
+# SOLE MARKET PH
 
-This is an early starter, not a finished or deployed marketplace.
+SOLE MARKET PH is a Next.js marketplace for shoe buyers and sellers in the Philippines. Buyers browse approved On Hand listings and contact sellers directly through their Messenger links. Sellers manage listings, verification, subscriptions, profiles, and referrals.
 
-## Included
-- Public marketplace page showing approved products
-- Seller email/password sign-up and login
-- Seller listing form with optional photo upload
-- Listings are submitted as `pending`
-- Supabase database schema, basic row-level security, and product image bucket
+## Application features
 
-## 1. Create the Supabase database
-1. Open your Supabase project.
-2. Open **SQL Editor** and choose **New query**.
-3. Open `supabase/schema.sql` from this project.
-4. Copy the entire file contents into the SQL editor.
-5. Click **Run** once. Review the result for errors.
+- Public marketplace with search, category filters, price sorting, and On Hand listings
+- Seller authentication, dashboard, product submission, and My Products management
+- Seller directory and public seller profiles
+- Seller verification for Personal Sellers and Business/Page Sellers
+- Admin moderation for product listings, seller verification, subscription payments, referrals, reports, support requests, announcements, and account-deletion requests
+- ₱99 monthly seller subscription workflow with manual receipt review and admin activation
+- Referral invitations and first approved subscription commission tracking
+- Community chat, direct conversations, announcements, and optional web push notifications
+- Account settings, privacy policy, terms, community guidelines, support, and account deletion pages
+- Responsive layouts and persistent light/dark theme preference
 
-## 2. Add your Supabase public connection details
-1. In Supabase, open **Project Settings → API** (or the API Keys page).
-2. Copy the Project URL.
-3. Copy the publishable key (or legacy anon public key).
-4. In this project folder, duplicate `.env.example` and name the copy `.env.local`.
-5. Put the Project URL and public key in `.env.local`.
+## Technology
 
-Never put a Supabase service-role/secret key in a browser app or share it in chat.
+- Next.js App Router
+- React and TypeScript
+- Supabase Auth, PostgreSQL, Row Level Security, and Storage
+- Vercel production deployment
 
-## 3. Run on your computer
-Install Node.js LTS, extract this ZIP, open a terminal in the project folder, then run:
+## Environment variables
+
+Copy .env.example to .env.local and provide the public Supabase connection values:
+
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+Web push announcements also require the VAPID environment variables used by lib/web-push.ts and app/push-notifications.tsx. Keep private VAPID keys and any service-role credentials server-side only. Never commit secrets.
+
+## Local development
 
 ```bash
 npm install
@@ -35,9 +40,16 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Important limitations
-- This is a starter for development and testing, not production-ready.
-- There is no admin moderation dashboard yet. New products remain pending until an admin approves them in Supabase Table Editor.
-- No product editing/deletion UI, seller verification, reviews, reporting, payments, shipping, or legal pages yet.
-- Review security policies and test thoroughly before inviting real users.
-- Configure Supabase Auth email confirmation and site URLs before launch.
+Run a production build before deployment:
+
+```bash
+npm run build
+```
+
+## Database changes
+
+Database migrations are stored in supabase/migrations. Apply new migrations to the intended Supabase project before deploying application code that depends on them. Do not reset production data or replace existing marketplace records when applying updates.
+
+## Production readiness
+
+A successful Vercel build confirms compilation and type-checking; it does not by itself prove every live workflow is operational. Before public launch, test the complete buyer, seller, admin, subscription, referral, verification, notification, and account-deletion flows using dedicated test accounts. Review Supabase Auth settings, storage access, RLS policies, payment verification procedures, and privacy/legal requirements.
