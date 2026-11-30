@@ -186,7 +186,7 @@ export default function Seller() {
       </header>
 
       <main className="listing-page">
-        <section className="listing-hero" aria-label="SOLE MARKET PH community artwork"><img className="listing-hero-image" src="/seller-center-skatepark.jpg" alt="SOLE MARKET PH sneaker community at a skatepark" /></section>
+        <section className="listing-hero" aria-label="SOLE MARKET PH community artwork"><img className="listing-hero-image" src="/seller-community-banner.svg" alt="SOLE MARKET PH sneaker community illustration" /></section>
 
         <div className="listing-intro">
           <div>
