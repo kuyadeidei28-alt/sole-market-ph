@@ -230,7 +230,7 @@ export default function AdminDashboard() {
 
   async function approvePayment(payment: Payment) {
     const client = supabase;
-    if (!client || !enabled) return;
+    if (!client) return;
 
     if (
       !window.confirm(
@@ -677,7 +677,7 @@ export default function AdminDashboard() {
                   <div style={styles.actions}>
                     <button
                       style={styles.approve}
-                      disabled={!enabled || busy !== ""}
+                      disabled={busy !== ""}
                       onClick={() => approvePayment(p)}
                     >
                       {busy === p.id ? "Processing..." : "Approve"}
