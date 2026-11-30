@@ -37,7 +37,7 @@ export default function Seller() {
     { name: "UNDER ARMOUR", style: "under-armour" },
     { name: "On", style: "on" },
     { name: "LI-NING", style: "li-ning" }
-  ];;
+  ];
 
   useEffect(() => {
     const timer = window.setInterval(() => {
