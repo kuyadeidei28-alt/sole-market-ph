@@ -28,8 +28,11 @@ Copy .env.example to .env.local and provide the public Supabase connection value
 
 - NEXT_PUBLIC_SUPABASE_URL
 - NEXT_PUBLIC_SUPABASE_ANON_KEY
+- NEXT_PUBLIC_VAPID_PUBLIC_KEY
+- VAPID_PRIVATE_KEY (server-only secret)
+- VAPID_SUBJECT (for example, a support mailto address)
 
-Web push announcements also require the VAPID environment variables used by lib/web-push.ts and app/push-notifications.tsx. Keep private VAPID keys and any service-role credentials server-side only. Never commit secrets.
+Web push announcements require a matching VAPID public/private key pair. The public key is used by the browser; keep VAPID_PRIVATE_KEY and any service-role credentials server-side only. Never commit secrets.
 
 ## Local development
 
