@@ -13,9 +13,7 @@ export default function AboutPage() {
           </Link>
           <nav className="main-nav" aria-label="Main navigation">
             <Link href="/">Marketplace</Link>
-            <Link href="/sellers">Seller Directory</Link>
             <Link href="/community">Community</Link>
-            <Link href="/chat">Chat</Link>
             <Link className="nav-active" href="/about">About Us</Link>
           </nav>
           <div className="header-actions">
