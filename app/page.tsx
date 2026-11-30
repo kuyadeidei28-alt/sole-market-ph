@@ -183,11 +183,6 @@ export default function Home() {
               </article>
             </div>
           </div>
-          <div className="hero-slide-dots" aria-label="Hero slideshow controls">
-            {heroImages.map((image, index) => (
-              <button key={image} type="button" className={"hero-slide-dot " + (heroSlide === index ? "active" : "")} onClick={() => setHeroSlide(index)} aria-label={"Show hero image " + (index + 1)} />
-            ))}
-          </div>
         </section>
 
         <section className="listings-section" id="listings">
