@@ -198,8 +198,7 @@ export default function Seller() {
       <header className="top listing-top">
         <Link className="brand" href="/"><img className="listing-brand-mark" src="/sole-market-logo.svg" alt="SOLE MARKET PH logo" /><span>SOLE <b>MARKET PH</b></span></Link>
         <nav>
-          <Link href="/">Marketplace</Link>
-          <Link href={signedInEmail ? "/dashboard" : "/login"}>{signedInEmail ? "Seller Dashboard" : "Seller Login"}</Link>
+          <Link className="listing-back-marketplace" href="/"><span aria-hidden="true">←</span> Back to Marketplace</Link>
         </nav>
       </header>
 
