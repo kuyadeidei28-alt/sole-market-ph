@@ -130,7 +130,7 @@ export default function AdminVerifications() {
       setMessage("Please enter a complete legal name, phone number, and address.");
       return;
     }
-    if (draft.facebook_url.trim() && !/^https?:\/\//i.test(draft.facebook_url.trim())) {
+    if (currentDraft.facebook_url.trim() && !/^https?:\/\//i.test(currentDraft.facebook_url.trim())) {
       setMessage("Facebook or Messenger link must begin with https://");
       return;
     }
@@ -151,8 +151,8 @@ export default function AdminVerifications() {
     setMessage("");
     const uploaded: string[] = [];
     try {
-      let idPath = editing.id_document_path;
-      let businessPath = editing.business_document_path;
+      let idPath = current.id_document_path;
+      let businessPath = current.business_document_path;
       let idHash: string | undefined;
       let businessHash: string | undefined;
 
@@ -179,7 +179,6 @@ export default function AdminVerifications() {
       const update: Record<string, unknown> = {
         legal_name: currentDraft.legal_name.trim(),
         phone: currentDraft.phone.trim(),
-        email: currentDraft.email.trim(),
         address: currentDraft.address.trim(),
         facebook_url: currentDraft.facebook_url.trim() || null,
         business_name: current.seller_type === "business" ? currentDraft.business_name.trim() : null,
@@ -217,8 +216,8 @@ export default function AdminVerifications() {
       setDraft(null);
       setIdReplacement(null);
       setBusinessReplacement(null);
-      setMessage("Verification record updated. Its status was reset to Pending for a fresh review.");
       await load();
+      setMessage("Verification record updated. Its status was reset to Pending for a fresh review.");
     } catch (error) {
       if (uploaded.length) await supabase.storage.from("seller-verification-docs").remove(uploaded);
       setMessage(error instanceof Error ? error.message : "Unable to save verification changes.");
@@ -285,7 +284,7 @@ export default function AdminVerifications() {
                   <h3 style={{ margin: 0 }}>Edit Seller Verification</h3>
                   <label>Legal name<input style={inputStyle} required minLength={5} value={draft.legal_name} onChange={e => setDraft({ ...draft, legal_name: e.target.value })} /></label>
                   <label>Phone<input style={inputStyle} required value={draft.phone} onChange={e => setDraft({ ...draft, phone: e.target.value })} /></label>
-                  <label>Account email<input style={inputStyle} type="email" required value={draft.email} onChange={e => setDraft({ ...draft, email: e.target.value })} /></label>
+                  <label>Account email<input style={inputStyle} type="email" readOnly value={draft.email} /></label>
                   <label>Address<textarea style={inputStyle} required minLength={8} rows={3} value={draft.address} onChange={e => setDraft({ ...draft, address: e.target.value })} /></label>
                   <label>Facebook / Messenger link<input style={inputStyle} value={draft.facebook_url} onChange={e => setDraft({ ...draft, facebook_url: e.target.value })} /></label>
                   {v.seller_type === "business" && <>
