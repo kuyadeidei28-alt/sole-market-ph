@@ -141,7 +141,6 @@ export default function Home() {
           </Link>
           <nav className="main-nav" aria-label="Main navigation">
             <Link className="nav-active" href="/">Marketplace</Link>
-            <Link href="/sellers">Seller Directory</Link>
             <Link href="/community">Community</Link>
             <Link href="/chat">Chat</Link>
             <Link href="/privacy-policy">Privacy Policy</Link>
@@ -192,7 +191,6 @@ export default function Home() {
               <h2>Browse Listings</h2>
               <p>Explore the latest shoes posted by marketplace sellers.</p>
             </div>
-            <Link className="text-link" href="/sellers">View Seller Directory <span>→</span></Link>
           </div>
 
           <div className="search-panel">
