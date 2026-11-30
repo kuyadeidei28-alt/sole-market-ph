@@ -1762,3 +1762,81 @@ html[data-theme="dark"] .subscription-monthly-card{border-color:#159bff;box-shad
     font-size:10px;
   }
 }
+
+
+/* Mobile header correction: keep brand, Post a Product and profile badge on one compact row.
+   Reserve the top-right space for the floating theme toggle. */
+@media(max-width:640px) {
+  .site-header .header-inner {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:
+      "brand actions"
+      "nav nav";
+    align-items:center;
+    column-gap:6px;
+    row-gap:9px;
+    padding:10px 58px 9px 12px !important;
+  }
+  .site-header .brand {
+    grid-area:brand;
+    min-width:0;
+    gap:5px;
+    font-size:12px !important;
+    letter-spacing:-.35px;
+    overflow:hidden;
+  }
+  .site-header .brand-mark-image {
+    width:32px !important;
+    height:32px !important;
+    flex:0 0 32px;
+    border-radius:8px !important;
+  }
+  .site-header .header-actions {
+    grid-area:actions;
+    display:flex;
+    flex-wrap:nowrap !important;
+    align-items:center;
+    justify-content:flex-end;
+    gap:4px !important;
+    min-width:0;
+    white-space:nowrap;
+  }
+  .site-header .header-actions .login-link { display:none !important; }
+  .site-header .header-actions .btn {
+    min-height:34px !important;
+    padding:7px 8px !important;
+    border-radius:10px !important;
+    font-size:10px !important;
+    line-height:1 !important;
+    letter-spacing:-.15px;
+  }
+  .site-header .header-actions .profile-link {
+    min-height:30px !important;
+    padding:6px 7px !important;
+    gap:4px !important;
+    border-radius:999px !important;
+    font-size:9px !important;
+    line-height:1 !important;
+  }
+  .site-header .header-actions .profile-link::before {
+    width:11px;
+    height:11px;
+    flex-basis:11px;
+  }
+  .site-header .main-nav {
+    grid-area:nav;
+    width:100%;
+    min-width:0;
+    margin:0;
+    padding:1px 0 3px !important;
+  }
+}
+@media(max-width:380px) {
+  .site-header .header-inner { padding-right:54px !important; column-gap:4px; }
+  .site-header .brand { font-size:11px !important; gap:4px; }
+  .site-header .brand-mark-image { width:29px !important; height:29px !important; flex-basis:29px; }
+  .site-header .header-actions { gap:3px !important; }
+  .site-header .header-actions .btn { padding:7px 6px !important; font-size:9px !important; }
+  .site-header .header-actions .profile-link { padding:5px 6px !important; font-size:8px !important; }
+}
