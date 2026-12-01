@@ -26,7 +26,18 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     setIsStandalone(window.matchMedia("(display-mode: standalone)").matches || (window.navigator as Navigator & { standalone?: boolean }).standalone === true);
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/admin/sw.js", { scope: "/admin/" }).catch((error) => console.error("Admin app service worker registration failed:", error));
+      navigator.serviceWorker.register("/admin/sw.js", { scope: "/admin" })
+        .then(async (registration) => {
+          await navigator.serviceWorker.ready;
+          if (!navigator.serviceWorker.controller) {
+            await new Promise<void>((resolve) => {
+              navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true });
+              window.setTimeout(resolve, 1500);
+            });
+          }
+          console.info("SOLE ADMIN service worker ready:", registration.scope);
+        })
+        .catch((error) => console.error("Admin app service worker registration failed:", error));
     }
     const handleInstallPrompt = (event: Event) => {
       event.preventDefault();
