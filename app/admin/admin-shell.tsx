@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 const items = [
@@ -14,8 +15,45 @@ const items = [
   { href: "/admin/deletion-requests", label: "Deletion Requests", short: "Requests", icon: "⌫" },
 ];
 
+type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
+
 export default function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const [showInstallHelp, setShowInstallHelp] = useState(false);
+  const [isStandalone, setIsStandalone] = useState(false);
+
+  useEffect(() => {
+    setIsStandalone(window.matchMedia("(display-mode: standalone)").matches || (window.navigator as Navigator & { standalone?: boolean }).standalone === true);
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/admin/sw.js", { scope: "/admin/" }).catch((error) => console.error("Admin app service worker registration failed:", error));
+    }
+    const handleInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as InstallPromptEvent);
+    };
+    const handleInstalled = () => {
+      setInstallPrompt(null);
+      setIsStandalone(true);
+      setShowInstallHelp(false);
+    };
+    window.addEventListener("beforeinstallprompt", handleInstallPrompt);
+    window.addEventListener("appinstalled", handleInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleInstallPrompt);
+      window.removeEventListener("appinstalled", handleInstalled);
+    };
+  }, []);
+
+  const installAdminApp = async () => {
+    if (!installPrompt) {
+      setShowInstallHelp(true);
+      return;
+    }
+    await installPrompt.prompt();
+    const choice = await installPrompt.userChoice;
+    if (choice.outcome === "accepted") setInstallPrompt(null);
+  };
   return (
     <div className="admin-app">
       <aside className="admin-sidebar">
@@ -44,7 +82,22 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <div className="admin-topbar-title"><span className="admin-topbar-eyebrow">SOLE MARKET PH</span><strong>Management Console</strong></div>
           <div className="admin-topbar-actions"><span className="admin-secure-label"><i /> Secure admin access</span><Link href="/admin">Dashboard</Link></div>
         </header>
-        <main className="admin-content">{children}</main>
+        <main className="admin-content">
+          {!isStandalone && (
+            <div className="admin-install-banner" role="region" aria-label="Install SOLE ADMIN app">
+              <div><strong>Install SOLE ADMIN</strong><small>Use your admin dashboard like a separate mobile app.</small></div>
+              <button type="button" onClick={installAdminApp}>{installPrompt ? "Install app" : "Add to Home Screen"}</button>
+              {showInstallHelp && (
+                <div className="admin-install-help">
+                  <strong>Finish installing in your browser</strong>
+                  <p>Android: open the browser menu (⋮), then choose “Install app” or “Add to Home screen”. On iPhone: tap Share, then “Add to Home Screen”.</p>
+                  <button type="button" onClick={() => setShowInstallHelp(false)}>Got it</button>
+                </div>
+              )}
+            </div>
+          )}
+          {children}
+        </main>
         <nav className="admin-mobile-nav" aria-label="Admin mobile navigation">
           {items.map((item) => {
             const active = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
@@ -69,6 +122,11 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         .admin-main{margin-left:258px;min-height:100vh}.admin-topbar{height:72px;position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--admin-line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;box-sizing:border-box}
         .admin-topbar-eyebrow{display:block;color:var(--admin-blue);font-size:9px;font-weight:900;letter-spacing:1.8px;margin-bottom:4px}.admin-topbar strong{font-size:15px}.admin-topbar-actions{display:flex;align-items:center;gap:20px}.admin-secure-label{font-size:11px;color:#16865a;font-weight:800}.admin-secure-label i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20b978;margin-right:6px}.admin-topbar-actions a{font-size:12px;color:var(--admin-blue);text-decoration:none;font-weight:800}
         .admin-content{max-width:1440px;margin:0 auto;padding:30px 34px 64px;box-sizing:border-box}.admin-mobile-nav{display:none}
+        .admin-install-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px;padding:14px 16px;background:#eaf3ff;border:1px solid #c9defc;border-radius:14px}
+        .admin-install-banner strong{display:block;font-size:13px;color:#12345b}.admin-install-banner small{display:block;margin-top:4px;font-size:11px;color:#526b89}
+        .admin-install-banner>button,.admin-install-help button{background:#075ce5;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:800;white-space:nowrap}
+        .admin-install-help{position:absolute;right:12px;top:calc(100% + 8px);z-index:60;max-width:340px;padding:16px;background:#fff;border:1px solid #dce5f1;border-radius:13px;box-shadow:0 12px 35px #14233b20}
+        .admin-install-help p{font-size:12px;color:#526176;line-height:1.55;margin:8px 0 12px}
         .admin-content .top{display:none!important}.admin-content>main{padding:0!important;background:transparent!important}
         .admin-content h1{font-size:28px;line-height:1.2;font-weight:850;letter-spacing:-.7px;color:#172033;margin:0 0 10px}
         .admin-content h2{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.25px;color:#172033}
@@ -84,7 +142,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         .admin-content a{color:#075ce5}.admin-content a:hover{text-decoration:underline}
         .admin-content button:focus-visible,.admin-content a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
         @media(max-width:900px){.admin-sidebar{width:220px}.admin-main{margin-left:220px}.admin-content{padding:24px 20px 50px}.admin-topbar{padding:0 20px}}
-        @media(max-width:680px){.admin-sidebar{display:none}.admin-main{margin-left:0;padding-bottom:82px}.admin-topbar{height:62px;padding:0 16px}.admin-topbar-actions{gap:10px}.admin-secure-label{font-size:9px}.admin-topbar-actions a{font-size:11px}.admin-content{padding:18px 14px 28px}.admin-mobile-nav{position:fixed;display:flex;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #e1e8f2;padding:7px 5px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px;box-shadow:0 -8px 24px #15243a12}.admin-mobile-nav a{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 1px;color:#718096;text-decoration:none;border-radius:9px}.admin-mobile-nav a span{font-size:17px;line-height:20px}.admin-mobile-nav a small{font-size:8px;font-weight:800;white-space:nowrap}.admin-mobile-nav a.active{color:#075ce5;background:#edf5ff}.admin-content h1{font-size:24px}.admin-content h2{font-size:17px}.admin-content .panel,.admin-content section[style*="border-radius"]{padding:16px!important}.admin-content article.card{padding:14px!important}}
+        @media(max-width:680px){.admin-install-banner{align-items:flex-start;flex-direction:column}.admin-install-banner>button{width:100%}.admin-install-help{left:0;right:0;max-width:none}.admin-sidebar{display:none}.admin-main{margin-left:0;padding-bottom:82px}.admin-topbar{height:62px;padding:0 16px}.admin-topbar-actions{gap:10px}.admin-secure-label{font-size:9px}.admin-topbar-actions a{font-size:11px}.admin-content{padding:18px 14px 28px}.admin-mobile-nav{position:fixed;display:flex;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #e1e8f2;padding:7px 5px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px;box-shadow:0 -8px 24px #15243a12}.admin-mobile-nav a{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 1px;color:#718096;text-decoration:none;border-radius:9px}.admin-mobile-nav a span{font-size:17px;line-height:20px}.admin-mobile-nav a small{font-size:8px;font-weight:800;white-space:nowrap}.admin-mobile-nav a.active{color:#075ce5;background:#edf5ff}.admin-content h1{font-size:24px}.admin-content h2{font-size:17px}.admin-content .panel,.admin-content section[style*="border-radius"]{padding:16px!important}.admin-content article.card{padding:14px!important}}
       `}</style>
     </div>
   );
