@@ -1,12 +1,62 @@
 "use client";
-import {useEffect,useState} from "react";
+
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import {supabase} from "@/lib/supabase";
-type SupportRow={id:string;user_id:string|null;name:string;email:string;subject:string;message:string;status:string;admin_notes:string|null;created_at:string};
-export default function AdminSupport(){
- const [rows,setRows]=useState<SupportRow[]>([]);const [message,setMessage]=useState("Loading support requests...");const [busy,setBusy]=useState("");
- async function load(){if(!supabase){setMessage("Supabase unavailable.");return;}const {data,error}=await supabase.rpc("admin_list_support_requests");if(error){setMessage(error.message);return;}setRows((data||[]) as SupportRow[]);setMessage(data?.length?"":"No support requests.");}
- useEffect(()=>{void load();},[]);
- async function update(r:SupportRow,status:string){if(!supabase)return;const notes=window.prompt("Internal admin notes (optional):",r.admin_notes||"");if(notes===null)return;setBusy(r.id);const {error}=await supabase.rpc("admin_update_support_request",{p_request_id:r.id,p_status:status,p_notes:notes});setBusy("");if(error){setMessage(error.message);return;}setMessage("Support request updated.");await load();}
- return <><header className="top"><Link className="brand" href="/admin">SOLE MARKET PH</Link><nav><Link href="/admin">Admin Dashboard</Link><Link href="/admin/deletion-requests">Deletion Requests</Link></nav></header><main><section className="panel" style={{maxWidth:900}}><h1>Support Inbox</h1><p className="muted">Review user questions, safety concerns and privacy requests. Reply to the email address provided by the user using the support channel configured by management.</p>{message&&<p className="notice">{message}</p>}{rows.map(r=><article className="card" key={r.id} style={{padding:16,marginBottom:12}}><h2>{r.subject}</h2><p><strong>From:</strong> {r.name} · <a href={"mailto:"+r.email}>{r.email}</a></p><p><strong>Date:</strong> {new Date(r.created_at).toLocaleString()}</p><p style={{whiteSpace:"pre-wrap"}}>{r.message}</p><p><strong>Status:</strong> {r.status}</p>{r.admin_notes&&<p><strong>Notes:</strong> {r.admin_notes}</p>}<div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button disabled={busy===r.id} onClick={()=>update(r,"in_progress")}>In Progress</button><button disabled={busy===r.id} onClick={()=>update(r,"resolved")}>Resolve</button><button disabled={busy===r.id} onClick={()=>update(r,"closed")}>Close</button></div></article>)}</section></main></>;
+import { supabase } from "@/lib/supabase";
+
+type SupportRow = { id: string; name: string; email: string; subject: string; message: string; status: string; admin_notes: string | null; created_at: string };
+
+export default function AdminSupportPage() {
+  const [rows, setRows] = useState<SupportRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  const load = useCallback(async () => {
+    if (!supabase) { setError("Supabase connection is unavailable."); setLoading(false); return; }
+    setError("");
+    try {
+      const { data, error } = await supabase.rpc("admin_list_support_requests");
+      if (error) throw error;
+      setRows((data || []) as SupportRow[]);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Unable to load support requests.");
+    } finally { setLoading(false); }
+  }, []);
+
+  useEffect(() => { void load(); }, [load]);
+
+  async function update(row: SupportRow, status: string) {
+    if (!supabase) return;
+    const notes = window.prompt("Internal admin notes (optional):", row.admin_notes || "");
+    if (notes === null) return;
+    setBusy(row.id); setError(""); setNotice("");
+    try {
+      const { error } = await supabase.rpc("admin_update_support_request", { p_request_id: row.id, p_status: status, p_notes: notes.trim() });
+      if (error) throw error;
+      setNotice("Support request updated.");
+      await load();
+    } catch (e) { setError(e instanceof Error ? e.message : "Unable to update support request."); }
+    finally { setBusy(""); }
+  }
+
+  return <section className="panel" style={{ maxWidth: 1000 }}>
+    <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+      <div><h1>Support Inbox</h1><p className="muted">Review user questions, safety concerns and privacy requests. Reply using the configured support channel.</p></div>
+      <button type="button" onClick={() => { setLoading(true); void load(); }} disabled={loading || busy !== ""}>Refresh</button>
+    </header>
+    {error && <p role="alert" style={{ color: "#b91c1c" }}>{error}</p>}
+    {notice && <p role="status">{notice}</p>}
+    {loading ? <p className="muted">Loading support requests…</p> : rows.length === 0 ? <p className="muted">No support requests found.</p> : rows.map(row => <article className="card" key={row.id} style={{ marginBottom: 12 }}>
+      <h2>{row.subject}</h2><p><strong>From:</strong> {row.name} · <a href={"mailto:" + row.email}>{row.email}</a></p>
+      <p><strong>Date:</strong> {new Date(row.created_at).toLocaleString()}</p><p style={{ whiteSpace: "pre-wrap" }}>{row.message}</p>
+      <p><strong>Status:</strong> {row.status}</p>{row.admin_notes && <p><strong>Notes:</strong> {row.admin_notes}</p>}
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <button disabled={busy !== ""} onClick={() => void update(row, "in_progress")}>{busy === row.id ? "Saving…" : "In Progress"}</button>
+        <button disabled={busy !== ""} onClick={() => void update(row, "resolved")}>Resolve</button>
+        <button disabled={busy !== ""} onClick={() => void update(row, "closed")}>Close</button>
+      </div>
+    </article>)}
+  </section>;
 }
