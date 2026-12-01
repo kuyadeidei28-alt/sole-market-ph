@@ -469,12 +469,12 @@ export default function AdminDashboard() {
             <span style={{ ...styles.pendingBadge, background: "#dcfce7", color: "#166534" }}>● Live data</span>
           </div>
           {overviewWarning && <p style={styles.warning}>{overviewWarning}</p>}
-          <section style={styles.stats}>
-            <div style={styles.stat}><p>Total Members</p><h2>{overview.members.toLocaleString("en-PH")}</h2></div>
-            <div style={styles.stat}><p>Total Sellers</p><h2>{overview.sellers.toLocaleString("en-PH")}</h2></div>
-            <div style={styles.stat}><p>Total Listings</p><h2>{overview.listings.toLocaleString("en-PH")}</h2></div>
-            <div style={styles.stat}><p>Verified Sellers</p><h2>{overview.verifiedSellers.toLocaleString("en-PH")}</h2></div>
-          </section>
+          <div style={styles.overviewGrid}>
+            <div style={styles.overviewStat}><span style={styles.overviewLabel}>TOTAL MEMBERS</span><strong style={styles.overviewNumber}>{overview.members.toLocaleString("en-PH")}</strong><span style={styles.overviewHint}>Registered accounts</span></div>
+            <div style={styles.overviewStat}><span style={styles.overviewLabel}>TOTAL SELLERS</span><strong style={styles.overviewNumber}>{overview.sellers.toLocaleString("en-PH")}</strong><span style={styles.overviewHint}>Seller accounts</span></div>
+            <div style={styles.overviewStat}><span style={styles.overviewLabel}>TOTAL LISTINGS</span><strong style={styles.overviewNumber}>{overview.listings.toLocaleString("en-PH")}</strong><span style={styles.overviewHint}>Marketplace products</span></div>
+            <div style={styles.overviewStat}><span style={styles.overviewLabel}>VERIFIED SELLERS</span><strong style={styles.overviewNumber}>{overview.verifiedSellers.toLocaleString("en-PH")}</strong><span style={styles.overviewHint}>Approved accounts</span></div>
+          </div>
         </section>
 
         {/* ADMIN OPERATIONS SUMMARY */}
@@ -798,6 +798,47 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: 14,
     marginTop: 20,
     boxShadow: "0 2px 10px #0000000a",
+  },
+
+  overviewGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gap: 12,
+    marginTop: 22,
+  },
+  overviewStat: {
+    minWidth: 0,
+    minHeight: 124,
+    boxSizing: "border-box",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    gap: 8,
+    padding: "17px 16px",
+    border: "1px solid #e4eaf3",
+    borderRadius: 15,
+    background: "linear-gradient(145deg, #ffffff 0%, #f7faff 100%)",
+    boxShadow: "0 5px 16px rgba(22, 43, 77, 0.045)",
+  },
+  overviewLabel: {
+    color: "#64748b",
+    fontSize: 10,
+    fontWeight: 850,
+    letterSpacing: 1.1,
+    lineHeight: 1.35,
+  },
+  overviewNumber: {
+    color: "#14233b",
+    fontSize: 30,
+    fontWeight: 900,
+    letterSpacing: -1,
+    lineHeight: 1.05,
+    fontVariantNumeric: "tabular-nums",
+  },
+  overviewHint: {
+    color: "#94a3b8",
+    fontSize: 11,
+    lineHeight: 1.35,
   },
 
   stats: {
