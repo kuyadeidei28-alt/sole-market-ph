@@ -51,6 +51,8 @@ export default function AdminDashboard() {
 
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+  const [adminCheckMessage, setAdminCheckMessage] = useState("");
 
   const [enabled, setEnabled] = useState(false);
   const [monthlyPrice, setMonthlyPrice] = useState(99);
@@ -87,14 +89,17 @@ export default function AdminDashboard() {
         return;
       }
 
+      setSignedInEmail(auth.session.user.email ?? "Email unavailable");
       const { data: adminResult, error: adminError } =
         await client.rpc("is_sole_market_admin");
 
       if (adminError || adminResult !== true) {
         setIsAdmin(false);
+        setAdminCheckMessage(adminError?.message || "The signed-in account did not pass the admin check.");
         return;
       }
 
+      setAdminCheckMessage("");
       setIsAdmin(true);
 
       const [
@@ -362,7 +367,19 @@ export default function AdminDashboard() {
         <div style={styles.container}>
           <h1>Access Denied</h1>
           <p>This page is for SOLE MARKET PH admin only.</p>
-          <Link href="/dashboard">Back to Dashboard</Link>
+          <p><strong>Signed-in account:</strong> {signedInEmail || "Unable to read current account"}</p>
+          <p><strong>Admin check:</strong> {adminCheckMessage || "Not authorized by the admin check."}</p>
+          <button
+            type="button"
+            onClick={async () => {
+              await supabase?.auth.signOut();
+              router.replace("/login");
+            }}
+            style={{ ...styles.button, background: "#1677e8", marginTop: 12 }}
+          >
+            Sign out and switch account
+          </button>
+          <p><Link href="/dashboard">Back to Dashboard</Link></p>
         </div>
       </main>
     );
