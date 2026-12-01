@@ -543,8 +543,8 @@ export default function AdminReferralsPage() {
         </section>
 
         <style jsx global>{`
-.referral-stat-label{margin:0;color:#718096;font-size:12px;font-weight:750;letter-spacing:.2px}
-.referral-stat-value{margin:9px 0 0;color:#14213a;font-size:clamp(22px,2.2vw,30px);font-weight:850;letter-spacing:-.7px;overflow-wrap:anywhere}
+.referral-stat-label{margin:0;color:#718096;font-size:12px;line-height:1.45;font-weight:750;letter-spacing:.2px;overflow-wrap:normal;word-break:normal}
+.referral-stat-value{margin:9px 0 0;color:#14213a;font-size:clamp(20px,2.2vw,30px);font-weight:850;letter-spacing:-.7px;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
 .referral-section-title{margin:0;color:#14213a;font-size:19px;font-weight:850;letter-spacing:-.3px}
 .referral-partner-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .referral-partner-name{margin:0;color:#172033;font-size:18px;font-weight:850}
@@ -556,7 +556,19 @@ export default function AdminReferralsPage() {
 .referral-field{display:grid;gap:6px;min-width:190px;flex:1;color:#526176;font-size:12px;font-weight:750}
 .referral-field input{width:100%}
 @media(max-width:900px){.referral-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){.referral-info-grid{grid-template-columns:1fr 1fr}.referral-stat-value{font-size:22px}.referral-partner-heading{display:block}.referral-field{min-width:100%}}
+@media(max-width:680px){
+  .referral-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .referral-stat-value{font-size:clamp(19px,5vw,24px);letter-spacing:-.5px}
+  .referral-stat-label{font-size:11px;line-height:1.4}
+  .referral-partner-heading{display:block}
+  .referral-field{min-width:100%}
+}
+@media(max-width:420px){
+  .referral-stat{padding:16px 14px}
+  .referral-stat-label{font-size:10px;letter-spacing:0}
+  .referral-stat-value{font-size:19px}
+  .referral-info-grid{gap:8px}
+}
 `}</style><footer style={styles.footer}>
           SOLE MARKET PH · Referral Administration
         </footer>
@@ -572,7 +584,7 @@ const styles: Record<string, React.CSSProperties> = {
   title:{margin:0,color:"#14213a",fontSize:27,lineHeight:1.2,fontWeight:850,letterSpacing:"-.6px"},
   muted:{color:"#718096",fontSize:13,lineHeight:1.6,margin:"7px 0 0"},
   actions:{display:"flex",alignItems:"center",flexWrap:"wrap",gap:10},
-  stats:{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:14},
+  stats:{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:14,minWidth:0},
   stat:{minWidth:0,background:"#fff",padding:"20px 22px",borderRadius:16,border:"1px solid #e5eaf2",boxShadow:"0 6px 20px rgba(15,35,65,.04)"},
   card:{minWidth:0,background:"#fff",padding:24,borderRadius:18,border:"1px solid #e5eaf2",boxShadow:"0 8px 26px rgba(15,35,65,.045)",display:"grid",gap:14},
   partner:{minWidth:0,background:"#fbfcfe",border:"1px solid #e3eaf4",borderRadius:16,padding:22,marginTop:8,display:"grid",gap:10,overflowWrap:"anywhere"},
