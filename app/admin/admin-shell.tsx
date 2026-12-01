@@ -47,6 +47,18 @@ export default function AdminShell({ children }: { children: ReactNode }) {
 
   const installAdminApp = async () => {
     if (!installPrompt) {
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      if (isAndroid) {
+        // Hand off from an in-app browser / Chrome Custom Tab to full Chrome.
+        const current = new URL(window.location.href);
+        const fallback = encodeURIComponent(current.href);
+        const intentUrl =
+          "intent://" + current.host + current.pathname + current.search +
+          "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
+          fallback + ";end";
+        window.location.href = intentUrl;
+        return;
+      }
       setShowInstallHelp(true);
       return;
     }
@@ -93,12 +105,12 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         <main className="admin-content">{children}</main>
         {!isStandalone && (
           <div className="admin-install-dock" role="region" aria-label="Install SOLE ADMIN app">
-            <div className="admin-install-copy"><strong>Get SOLE ADMIN on your phone</strong><small>Install for quick access from your home screen.</small></div>
-            <button type="button" onClick={installAdminApp}>{installPrompt ? "Install App" : "Add App"}</button>
+            <div className="admin-install-copy"><strong>Get SOLE ADMIN on your phone</strong><small>{installPrompt ? "Install directly on your home screen." : "Open in Chrome to install on Android."}</small></div>
+            <button type="button" onClick={installAdminApp}>{installPrompt ? "Install App" : "Open Chrome"}</button>
             {showInstallHelp && (
               <div className="admin-install-help">
-                <strong>Native install prompt not available yet</strong>
-                <p>Chrome has not offered the install prompt for this page yet. The app must pass Chrome's PWA checks first. Please reload this page after the updated version finishes loading; the Add App button will open Android's install confirmation as soon as Chrome makes it available.</p>
+                <strong>Open the full Chrome browser</strong>
+                <p>This page was opened in an in-app browser. Tap “Open Chrome” to continue in the full Chrome app. Once the dashboard loads there, tap “Install App” to open Android’s installation confirmation.</p>
                 <button type="button" onClick={() => setShowInstallHelp(false)}>Close</button>
               </div>
             )}
