@@ -134,11 +134,6 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         .admin-main{margin-left:258px;min-height:100vh}.admin-topbar{height:72px;position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--admin-line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;box-sizing:border-box}
         .admin-topbar-eyebrow{display:block;color:var(--admin-blue);font-size:9px;font-weight:900;letter-spacing:1.8px;margin-bottom:4px}.admin-topbar strong{font-size:15px}.admin-topbar-actions{display:flex;align-items:center;gap:20px}.admin-secure-label{font-size:11px;color:#16865a;font-weight:800}.admin-secure-label i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20b978;margin-right:6px}.admin-topbar-actions a{font-size:12px;color:var(--admin-blue);text-decoration:none;font-weight:800}
         .admin-content{max-width:1440px;margin:0 auto;padding:30px 34px 64px;box-sizing:border-box}.admin-mobile-nav{display:none}
-        .admin-install-dock{position:fixed;right:24px;bottom:22px;z-index:70;display:flex;align-items:center;gap:18px;padding:13px 15px;background:#fff;border:1px solid #c9defc;border-radius:16px;box-shadow:0 12px 36px #14233b22}
-        .admin-install-copy strong{display:block;font-size:13px;color:#12345b}.admin-install-copy small{display:block;margin-top:4px;font-size:11px;color:#526b89}
-        .admin-install-dock>button,.admin-install-help button{background:#075ce5;color:#fff;padding:11px 16px;border-radius:10px;font-size:12px;font-weight:800;white-space:nowrap}
-        .admin-install-help{position:absolute;right:0;bottom:calc(100% + 10px);z-index:80;width:min(340px,calc(100vw - 40px));padding:16px;background:#fff;border:1px solid #dce5f1;border-radius:13px;box-shadow:0 12px 35px #14233b20}
-        .admin-install-help p{font-size:12px;color:#526176;line-height:1.55;margin:8px 0 12px}
         .admin-content .top{display:none!important}.admin-content>main{padding:0!important;background:transparent!important}
         .admin-content h1{font-size:28px;line-height:1.2;font-weight:850;letter-spacing:-.7px;color:#172033;margin:0 0 10px}
         .admin-content h2{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.25px;color:#172033}
@@ -154,7 +149,42 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         .admin-content a{color:#075ce5}.admin-content a:hover{text-decoration:underline}
         .admin-content button:focus-visible,.admin-content a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
         @media(max-width:900px){.admin-sidebar{width:220px}.admin-main{margin-left:220px}.admin-content{padding:24px 20px 50px}.admin-topbar{padding:0 20px}}
-        @media(max-width:680px){.admin-install-dock{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));justify-content:space-between;gap:10px;padding:11px 12px}.admin-install-copy strong{font-size:12px}.admin-install-copy small{font-size:10px}.admin-install-dock>button{padding:11px 13px}.admin-install-help{left:0;right:0;width:auto}.admin-sidebar{display:none}.admin-main{margin-left:0;padding-bottom:82px}.admin-topbar{height:62px;padding:0 16px}.admin-topbar-actions{gap:10px}.admin-secure-label{font-size:9px}.admin-topbar-actions a{font-size:11px}.admin-content{padding:18px 14px 28px}.admin-mobile-nav{position:fixed;display:flex;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #e1e8f2;padding:7px 5px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px;box-shadow:0 -8px 24px #15243a12}.admin-mobile-nav a{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 1px;color:#718096;text-decoration:none;border-radius:9px}.admin-mobile-nav a span{font-size:17px;line-height:20px}.admin-mobile-nav a small{font-size:8px;font-weight:800;white-space:nowrap}.admin-mobile-nav a.active{color:#075ce5;background:#edf5ff}.admin-content h1{font-size:24px}.admin-content h2{font-size:17px}.admin-content .panel,.admin-content section[style*="border-radius"]{padding:16px!important}.admin-content article.card{padding:14px!important}}
+        @media(max-width:680px){.admin-install-dock{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));justify-content:space-between;gap:10px;padding:11px 12px}.admin-install-copy strong{font-size:12px}.admin-install-copy small{font-size:10px}.admin-install-dock>button{padding:11px 13px}.admin-install-help{left:0;right:0;width:auto}.admin-sidebar{display:none}.admin-main{margin-left:0;padding-bottom:82px}.admin-topbar{height:62px;padding:0 16px}.admin-topbar-actions{gap:10px}.admin-secure-label{font-size:9px}.admin-topbar-actions a{font-size:11px}.admin-content{padding:18px 14px 28px}.admin-mobile-nav{position:fixed;display:flex;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #e1e8f2;padding:7px 5px calc(7px + env(safe-area-inset-bottom));justify-content:flex-start;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;box-shadow:0 -8px 24px #15243a12}.admin-mobile-nav::-webkit-scrollbar{display:none}.admin-mobile-nav a{min-width:74px;flex:0 0 74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 1px;color:#718096;text-decoration:none;border-radius:9px}.admin-mobile-nav a span{font-size:17px;line-height:20px}.admin-mobile-nav a small{font-size:8px;font-weight:800;white-space:nowrap}.admin-mobile-nav a.active{color:#075ce5;background:#edf5ff}.admin-content h1{font-size:24px}.admin-content h2{font-size:17px}.admin-content .panel,.admin-content section[style*="border-radius"]{padding:16px!important}.admin-content article.card{padding:14px!important}}
+
+        /* Unified admin workspace polish */
+        .admin-content{width:100%;min-width:0}
+        .admin-content>main{width:100%;max-width:100%;min-width:0}
+        .admin-content .panel{padding:clamp(18px,2.2vw,28px)!important;margin:0 0 20px!important;min-width:0}
+        .admin-content h1{margin:0 0 8px!important;font-size:clamp(23px,2.2vw,30px)!important;line-height:1.2!important;letter-spacing:-.6px!important}
+        .admin-content h2{margin:0 0 12px!important;font-size:clamp(17px,1.5vw,20px)!important;line-height:1.35!important}
+        .admin-content h3,.admin-content h4{line-height:1.35}
+        .admin-content p{margin-top:8px;margin-bottom:8px;overflow-wrap:anywhere}
+        .admin-content .muted{font-size:13px;line-height:1.6}
+        .admin-content .card{padding:18px!important;margin:14px 0!important;border:1px solid #e5eaf2!important;border-radius:14px!important;box-shadow:0 4px 16px rgba(15,35,65,.045)!important;min-width:0}
+        .admin-content button{min-height:40px;padding:10px 15px;border-radius:10px;font-size:13px;line-height:1.25}
+        .admin-content input,.admin-content select,.admin-content textarea{box-sizing:border-box;min-height:42px;width:100%;max-width:100%;font:inherit;font-size:14px}
+        .admin-content textarea{min-height:100px;resize:vertical}
+        .admin-content label{display:grid;gap:7px;font-size:13px;font-weight:700;line-height:1.4}
+        .admin-content form{gap:14px}
+        .admin-content img{max-width:100%;height:auto}
+        .admin-content table{width:100%;border-collapse:collapse}
+        .admin-content th,.admin-content td{padding:11px 12px;text-align:left;border-bottom:1px solid #e8edf4;vertical-align:top;font-size:13px}
+        .admin-content [role="alert"]{padding:12px 14px;border:1px solid #fecaca;border-radius:10px;background:#fff1f2;color:#991b1b}
+        .admin-content [role="status"]{padding:12px 14px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#174ea6}
+        .admin-content a{overflow-wrap:anywhere}
+        .admin-content button:focus-visible,.admin-content a:focus-visible,.admin-content input:focus-visible,.admin-content select:focus-visible,.admin-content textarea:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+        @media(max-width:680px){
+          .admin-content{padding:16px 12px 30px}
+          .admin-content .panel{padding:16px!important;margin-bottom:14px!important;border-radius:14px!important}
+          .admin-content .card{padding:14px!important;margin:10px 0!important}
+          .admin-content h1{font-size:23px!important}
+          .admin-content h2{font-size:17px!important}
+          .admin-content button{min-height:42px;padding:10px 12px}
+          .admin-mobile-nav a{min-width:76px;flex-basis:76px}
+          .admin-mobile-nav a span{font-size:18px;line-height:22px}
+          .admin-mobile-nav a small{font-size:10px;letter-spacing:-.1px}
+          .admin-content table{display:block;overflow-x:auto;white-space:nowrap}
+        }
       `}</style>
     </div>
   );
