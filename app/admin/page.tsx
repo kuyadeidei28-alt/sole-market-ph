@@ -60,6 +60,8 @@ export default function AdminDashboard() {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
+  const [overview, setOverview] = useState({ members: 0, sellers: 0, listings: 0, verifiedSellers: 0 });
+  const [overviewWarning, setOverviewWarning] = useState("");
 
   const [proofUrls, setProofUrls] = useState<Record<string, string>>({});
   const [subscriptionWarning, setSubscriptionWarning] = useState("");
@@ -134,6 +136,15 @@ export default function AdminDashboard() {
       setPayments(loadedPayments);
 
       setProducts((productRows || []) as Product[]);
+      const countResults = await Promise.allSettled([
+        client.from("profiles").select("id", { count: "exact", head: true }),
+        client.from("profiles").select("id", { count: "exact", head: true }).eq("role", "seller"),
+        client.from("products").select("id", { count: "exact", head: true }),
+        client.from("seller_verifications").select("id", { count: "exact", head: true }).eq("status", "verified"),
+      ]);
+      const countValues = countResults.map((result) => result.status === "fulfilled" && !result.value.error ? result.value.count ?? 0 : null);
+      setOverview({ members: countValues[0] ?? 0, sellers: countValues[1] ?? 0, listings: countValues[2] ?? 0, verifiedSellers: countValues[3] ?? 0 });
+      setOverviewWarning(countValues.some((value) => value === null) ? "Some totals are unavailable because of database permissions or query errors." : "");
 
       // Load subscriptions separately so a subscription-table
       // permission error does not stop payment management.
@@ -451,27 +462,27 @@ export default function AdminDashboard() {
           </button>
         </section>
 
-        {/* DASHBOARD STATISTICS */}
+        {/* LIVE MARKETPLACE OVERVIEW */}
+        <section style={styles.card}>
+          <div style={styles.sectionHeader}>
+            <div><h2>Live Marketplace Overview</h2><p style={styles.muted}>Actual totals loaded from the marketplace database.</p></div>
+            <span style={{ ...styles.pendingBadge, background: "#dcfce7", color: "#166534" }}>● Live data</span>
+          </div>
+          {overviewWarning && <p style={styles.warning}>{overviewWarning}</p>}
+          <section style={styles.stats}>
+            <div style={styles.stat}><p>Total Members</p><h2>{overview.members.toLocaleString("en-PH")}</h2></div>
+            <div style={styles.stat}><p>Total Sellers</p><h2>{overview.sellers.toLocaleString("en-PH")}</h2></div>
+            <div style={styles.stat}><p>Total Listings</p><h2>{overview.listings.toLocaleString("en-PH")}</h2></div>
+            <div style={styles.stat}><p>Verified Sellers</p><h2>{overview.verifiedSellers.toLocaleString("en-PH")}</h2></div>
+          </section>
+        </section>
+
+        {/* ADMIN OPERATIONS SUMMARY */}
         <section style={styles.stats}>
-          <div style={styles.stat}>
-            <p>Pending Payments</p>
-            <h2>{pendingPayments.length}</h2>
-          </div>
-
-          <div style={styles.stat}>
-            <p>Active Subscriptions</p>
-            <h2>{active.length}</h2>
-          </div>
-
-          <div style={styles.stat}>
-            <p>Total Payments</p>
-            <h2>{payments.length}</h2>
-          </div>
-
-          <div style={styles.stat}>
-            <p>Pending Products</p>
-            <h2>{products.length}</h2>
-          </div>
+          <div style={styles.stat}><p>Pending Payments</p><h2>{pendingPayments.length}</h2></div>
+          <div style={styles.stat}><p>Active Subscriptions</p><h2>{active.length}</h2></div>
+          <div style={styles.stat}><p>Total Payments</p><h2>{payments.length}</h2></div>
+          <div style={styles.stat}><p>Pending Products</p><h2>{products.length}</h2></div>
         </section>
 
         {/* PRODUCT APPROVAL */}
@@ -815,7 +826,15 @@ const styles: Record<string, React.CSSProperties> = {
     padding: "9px 14px",
     border: "1px solid #cbd5e1",
     borderRadius: 8,
-    background: "white",
+    background: "#ffffff",
+    color: "#075ce5",
+    fontSize: 13,
+    fontWeight: 800,
+    minHeight: 40,
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 7,
     cursor: "pointer",
   },
 
