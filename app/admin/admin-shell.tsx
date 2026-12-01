@@ -50,9 +50,17 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       setShowInstallHelp(true);
       return;
     }
-    await installPrompt.prompt();
-    const choice = await installPrompt.userChoice;
-    if (choice.outcome === "accepted") setInstallPrompt(null);
+    try {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice.outcome === "accepted") {
+        setInstallPrompt(null);
+        setShowInstallHelp(false);
+      }
+    } catch (error) {
+      console.error("Native SOLE ADMIN install prompt failed:", error);
+      setShowInstallHelp(true);
+    }
   };
   return (
     <div className="admin-app">
@@ -89,8 +97,8 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             <button type="button" onClick={installAdminApp}>{installPrompt ? "Install App" : "Add App"}</button>
             {showInstallHelp && (
               <div className="admin-install-help">
-                <strong>Complete installation</strong>
-                <p>If Android does not show an install prompt, open Chrome menu (⋮) and choose “Install app” or “Add to Home screen”. Confirm the installation when asked.</p>
+                <strong>Native install prompt not available yet</strong>
+                <p>Chrome has not offered the install prompt for this page yet. The app must pass Chrome's PWA checks first. Please reload this page after the updated version finishes loading; the Add App button will open Android's install confirmation as soon as Chrome makes it available.</p>
                 <button type="button" onClick={() => setShowInstallHelp(false)}>Close</button>
               </div>
             )}
