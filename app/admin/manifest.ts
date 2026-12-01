@@ -9,24 +9,13 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/admin/",
     scope: "/admin/",
     display: "standalone",
-    display_override: ["standalone", "minimal-ui"],
     orientation: "any",
     background_color: "#f3f6fb",
     theme_color: "#101b2e",
     prefer_related_applications: false,
     icons: [
-      {
-        src: "/sole-market-app-icon-v2.svg",
-        sizes: "192x192",
-        type: "image/svg+xml",
-        purpose: "any",
-      },
-      {
-        src: "/sole-market-app-icon-v2.svg",
-        sizes: "512x512",
-        type: "image/svg+xml",
-        purpose: "maskable",
-      },
-    ],
+      { src: "/sole-admin-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/sole-admin-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+    ]
   };
 }
