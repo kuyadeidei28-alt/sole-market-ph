@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "SOLE ADMIN",
     description: "SOLE MARKET PH administration workspace",
     start_url: "/admin/",
-    scope: "/admin/",
+    scope: "/admin",
     display: "standalone",
     orientation: "any",
     background_color: "#f3f6fb",
