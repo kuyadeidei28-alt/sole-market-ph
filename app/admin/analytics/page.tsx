@@ -39,7 +39,7 @@ export default function AdminAnalyticsPage() {
   const views = Math.round(3650 * factor).toLocaleString("en-PH");
   const searches = Math.round(856 * factor).toLocaleString("en-PH");
   const contacts = Math.round(215 * factor).toLocaleString("en-PH");
-  const bars = period === "7 days" ? demo.visitors : demo.visitors.map((v, i) => Math.round(v * (period === "30 days" ? 3.8 : 9.8) * (0.82 + (i % 3) * 0.1));
+  const bars = period === "7 days" ? demo.visitors : demo.visitors.map((v, i) => Math.round(v * (period === "30 days" ? 3.8 : 9.8) * (0.82 + (i % 3) * 0.1)));
 
   return (
     <main style={s.page}>
