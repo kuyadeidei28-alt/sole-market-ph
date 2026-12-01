@@ -332,20 +332,20 @@ export default function AdminReferralsPage() {
           <div style={styles.success}>{message}</div>
         )}
 
-        <section style={styles.stats}>
-          <div style={styles.stat}>
+        <section className="referral-stats-grid" style={styles.stats}>
+          <div className="referral-stat-card" style={styles.stat}>
             <p className="referral-stat-label">TOTAL PARTNERS</p><h2 className="referral-stat-value">{totalPartners}</h2>
           </div>
 
-          <div style={styles.stat}>
+          <div className="referral-stat-card" style={styles.stat}>
             <p className="referral-stat-label">DIRECT REFERRALS</p><h2 className="referral-stat-value">{totalReferrals}</h2>
           </div>
 
-          <div style={styles.stat}>
+          <div className="referral-stat-card" style={styles.stat}>
             <p className="referral-stat-label">APPROVED COMMISSIONS</p><h2 className="referral-stat-value">₱{totalApproved.toFixed(2)}</h2>
           </div>
 
-          <div style={styles.stat}>
+          <div className="referral-stat-card" style={styles.stat}>
             <p className="referral-stat-label">NET PAID COMMISSIONS</p><h2 className="referral-stat-value">₱{totalPaid.toFixed(2)}</h2>
           </div>
         </section>
@@ -557,6 +557,8 @@ export default function AdminReferralsPage() {
 .referral-field input{width:100%}
 @media(max-width:900px){.referral-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){
+  .referral-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}
+  .referral-stat-card{padding:18px 16px !important;min-width:0}
   .referral-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .referral-stat-value{font-size:clamp(19px,5vw,24px);letter-spacing:-.5px}
   .referral-stat-label{font-size:11px;line-height:1.4}
@@ -564,8 +566,9 @@ export default function AdminReferralsPage() {
   .referral-field{min-width:100%}
 }
 @media(max-width:420px){
-  .referral-stat{padding:16px 14px}
-  .referral-stat-label{font-size:10px;letter-spacing:0}
+  .referral-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  .referral-stat-card{padding:16px 14px !important}
+  .referral-stat-label{font-size:11px;line-height:1.35;letter-spacing:0;overflow-wrap:normal;word-break:normal}
   .referral-stat-value{font-size:19px}
   .referral-info-grid{gap:8px}
 }
