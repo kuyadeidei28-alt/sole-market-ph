@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { adminApi } from "@/lib/admin-api";
 
 const RECEIPT_BUCKET = "subscription-receipts";
 
@@ -114,7 +115,7 @@ export default function AdminDashboard() {
           )
           .order("created_at", { ascending: false }),
 
-        client.rpc("admin_list_pending_products"),
+        adminApi<{ products: Product[] }>("GET").then(({ products }) => ({ data: products, error: null })),
       ]);
 
       if (settingsError) throw settingsError;
@@ -247,12 +248,7 @@ export default function AdminDashboard() {
     setMessage("");
 
     try {
-      const { error } = await client.rpc(
-        "admin_approve_subscription_payment",
-        { p_payment_id: payment.id }
-      );
-
-      if (error) throw error;
+      await adminApi("POST", { action: "approve-payment", id: payment.id });
 
       setMessage(
         "Payment approved. Subscription activation was processed."
@@ -285,15 +281,7 @@ export default function AdminDashboard() {
     setMessage("");
 
     try {
-      const { error } = await client.rpc(
-        "admin_reject_subscription_payment",
-        {
-          p_payment_id: payment.id,
-          p_reason: reason.trim(),
-        }
-      );
-
-      if (error) throw error;
+      await adminApi("POST", { action: "reject-payment", id: payment.id, reason: reason.trim() });
 
       setMessage("Payment rejected successfully.");
       await loadData();
@@ -321,12 +309,7 @@ export default function AdminDashboard() {
     setMessage("");
 
     try {
-      const { error } = await client.rpc(
-        "admin_approve_product",
-        { p_product_id: product.id }
-      );
-
-      if (error) throw error;
+      await adminApi("POST", { action: "approve-product", id: product.id });
 
       setMessage(`Product "${product.title}" approved successfully.`);
       await loadData();
@@ -356,12 +339,7 @@ export default function AdminDashboard() {
     setMessage("");
 
     try {
-      const { error } = await client.rpc(
-        "admin_reject_product",
-        { p_product_id: product.id }
-      );
-
-      if (error) throw error;
+      await adminApi("POST", { action: "reject-product", id: product.id });
 
       setMessage(`Product "${product.title}" rejected successfully.`);
       await loadData();
