@@ -8,15 +8,19 @@ import type { ReactNode } from "react";
 const items = [
   { href: "/admin", label: "Overview", short: "Home", icon: "⌂" },
   { href: "/admin/verifications", label: "Seller Verifications", short: "Verify", icon: "✓" },
-  { href: "/admin/reports", label: "Reports", short: "Reports", icon: "⚑" },
+  { href: "/admin/reports", label: "Reports & Activity", short: "Activity", icon: "⚑" },
   { href: "/admin/referrals", label: "Referrals", short: "Referrals", icon: "↗" },
   { href: "/admin/announcements", label: "Announcements", short: "Updates", icon: "◉" },
-  { href: "/admin/support", label: "Support Inbox", short: "Support", icon: "✉" },
-  { href: "/admin/deletion-requests", label: "Deletion Requests", short: "Requests", icon: "⌫" },
 ];
 
 export default function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const activityItems = [
+    { href: "/admin/reports", label: "Reports", icon: "⚑" },
+    { href: "/admin/support", label: "Support", icon: "✉" },
+    { href: "/admin/deletion-requests", label: "Requests", icon: "⌫" },
+  ];
+  const showActivityTabs = activityItems.some((item) => pathname.startsWith(item.href));
   const [isStandalone, setIsStandalone] = useState(false);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null);
   const [showInstallBanner, setShowInstallBanner] = useState(false);
@@ -106,6 +110,14 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <div className="admin-topbar-title"><span className="admin-topbar-eyebrow">SOLE MARKET PH</span><strong>Management Console</strong></div>
           <div className="admin-topbar-actions"><span className="admin-secure-label"><i /> Secure admin access</span><Link href="/admin">Dashboard</Link></div>
         </header>
+        {showActivityTabs && <nav className="admin-activity-tabs" aria-label="Reports and activity sections">
+          {activityItems.map((item) => {
+            const active = pathname.startsWith(item.href);
+            return <Link key={item.href} href={item.href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>
+              <span>{item.icon}</span>{item.label}
+            </Link>;
+          })}
+        </nav>}
         <main className="admin-content">{children}</main>
         <nav className="admin-mobile-nav" aria-label="Admin mobile navigation">
           {items.map((item) => {
@@ -136,6 +148,10 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         .admin-main{margin-left:258px;min-height:100vh}.admin-topbar{height:72px;position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--admin-line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;box-sizing:border-box}
         .admin-topbar-eyebrow{display:block;color:var(--admin-blue);font-size:9px;font-weight:900;letter-spacing:1.8px;margin-bottom:4px}.admin-topbar strong{font-size:15px}.admin-topbar-actions{display:flex;align-items:center;gap:20px}.admin-secure-label{font-size:11px;color:#16865a;font-weight:800}.admin-secure-label i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20b978;margin-right:6px}.admin-topbar-actions a{font-size:12px;color:var(--admin-blue);text-decoration:none;font-weight:800}
         .admin-content{max-width:1440px;margin:0 auto;padding:30px 34px 64px;box-sizing:border-box}.admin-mobile-nav{display:none}
+        .admin-activity-tabs{display:flex;gap:8px;padding:14px 34px 0;max-width:1440px;margin:0 auto;box-sizing:border-box;flex-wrap:wrap}
+        .admin-activity-tabs a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #dfe7f2;border-radius:11px;background:#fff;color:#64748b;text-decoration:none;font-size:13px;font-weight:800;transition:all .15s}
+        .admin-activity-tabs a.active{background:#075ce5;border-color:#075ce5;color:#fff;box-shadow:0 5px 14px #075ce522}
+        .admin-activity-tabs a span{font-size:15px}
         .admin-content .top{display:none!important}.admin-content>main{padding:0!important;background:transparent!important}
         .admin-content h1{font-size:28px;line-height:1.2;font-weight:850;letter-spacing:-.7px;color:#172033;margin:0 0 10px}
         .admin-content h2{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.25px;color:#172033}
@@ -151,7 +167,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         .admin-content a{color:#075ce5}.admin-content a:hover{text-decoration:underline}
         .admin-content button:focus-visible,.admin-content a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
         @media(max-width:900px){.admin-sidebar{width:220px}.admin-main{margin-left:220px}.admin-content{padding:24px 20px 50px}.admin-topbar{padding:0 20px}}
-        @media(max-width:680px){.admin-install-dock{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));justify-content:space-between;gap:10px;padding:11px 12px}.admin-install-copy strong{font-size:12px}.admin-install-copy small{font-size:10px}.admin-install-dock>button{padding:11px 13px}.admin-install-help{left:0;right:0;width:auto}.admin-sidebar{display:none}.admin-main{margin-left:0;padding-bottom:82px}.admin-topbar{height:62px;padding:0 16px}.admin-topbar-actions{gap:10px}.admin-secure-label{font-size:9px}.admin-topbar-actions a{font-size:11px}.admin-content{padding:18px 14px 28px}.admin-mobile-nav{position:fixed;display:flex;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #e1e8f2;padding:7px 5px calc(7px + env(safe-area-inset-bottom));justify-content:flex-start;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;box-shadow:0 -8px 24px #15243a12}.admin-mobile-nav::-webkit-scrollbar{display:none}.admin-mobile-nav a{min-width:74px;flex:0 0 74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 1px;color:#718096;text-decoration:none;border-radius:9px}.admin-mobile-nav a span{font-size:17px;line-height:20px}.admin-mobile-nav a small{font-size:8px;font-weight:800;white-space:nowrap}.admin-mobile-nav a.active{color:#075ce5;background:#edf5ff}.admin-content h1{font-size:24px}.admin-content h2{font-size:17px}.admin-content .panel,.admin-content section[style*="border-radius"]{padding:16px!important}.admin-content article.card{padding:14px!important}}
+        @media(max-width:680px){.admin-activity-tabs{padding:12px 12px 0;gap:7px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.admin-activity-tabs a{justify-content:center;padding:11px 6px;font-size:12px;gap:6px;min-width:0}.admin-install-dock{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));justify-content:space-between;gap:10px;padding:11px 12px}.admin-install-copy strong{font-size:12px}.admin-install-copy small{font-size:10px}.admin-install-dock>button{padding:11px 13px}.admin-install-help{left:0;right:0;width:auto}.admin-sidebar{display:none}.admin-main{margin-left:0;padding-bottom:82px}.admin-topbar{height:62px;padding:0 16px}.admin-topbar-actions{gap:10px}.admin-secure-label{font-size:9px}.admin-topbar-actions a{font-size:11px}.admin-content{padding:18px 14px 28px}.admin-mobile-nav{position:fixed;display:flex;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #e1e8f2;padding:7px 5px calc(7px + env(safe-area-inset-bottom));justify-content:flex-start;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;box-shadow:0 -8px 24px #15243a12}.admin-mobile-nav::-webkit-scrollbar{display:none}.admin-mobile-nav a{min-width:74px;flex:0 0 74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 1px;color:#718096;text-decoration:none;border-radius:9px}.admin-mobile-nav a span{font-size:17px;line-height:20px}.admin-mobile-nav a small{font-size:8px;font-weight:800;white-space:nowrap}.admin-mobile-nav a.active{color:#075ce5;background:#edf5ff}.admin-content h1{font-size:24px}.admin-content h2{font-size:17px}.admin-content .panel,.admin-content section[style*="border-radius"]{padding:16px!important}.admin-content article.card{padding:14px!important}}
 
         /* Unified admin workspace polish */
         .admin-content{width:100%;min-width:0}
