@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -15,6 +14,24 @@ export default function Login() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
+  // Route only accounts confirmed by the database admin check to /admin.
+  // Every other signed-in account continues to the normal seller dashboard.
+  async function routeSignedInUser() {
+    if (!supabase) {
+      router.replace("/dashboard");
+      return;
+    }
+
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session?.user) return;
+
+    const { data: adminResult, error: adminError } =
+      await supabase.rpc("is_sole_market_admin");
+
+    router.replace(!adminError && adminResult === true ? "/admin" : "/dashboard");
+    router.refresh();
+  }
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const code = params.get("invite");
@@ -22,6 +39,10 @@ export default function Login() {
     if (code) {
       setInviteCode(code.trim().toUpperCase());
     }
+
+    // If an authenticated user opens /login, send them to the correct home.
+    void routeSignedInUser();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -55,9 +76,8 @@ export default function Login() {
       return;
     }
 
+    await routeSignedInUser();
     setBusy(false);
-    router.replace("/dashboard");
-    router.refresh();
   }
 
   async function signup() {

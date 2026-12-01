@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { adminApi } from "@/lib/admin-api";
 
 const RECEIPT_BUCKET = "subscription-receipts";
 
@@ -50,6 +51,8 @@ export default function AdminDashboard() {
 
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+  const [adminCheckMessage, setAdminCheckMessage] = useState("");
 
   const [enabled, setEnabled] = useState(false);
   const [monthlyPrice, setMonthlyPrice] = useState(99);
@@ -86,14 +89,17 @@ export default function AdminDashboard() {
         return;
       }
 
+      setSignedInEmail(auth.session.user.email ?? "Email unavailable");
       const { data: adminResult, error: adminError } =
         await client.rpc("is_sole_market_admin");
 
       if (adminError || adminResult !== true) {
         setIsAdmin(false);
+        setAdminCheckMessage(adminError?.message || "The signed-in account did not pass the admin check.");
         return;
       }
 
+      setAdminCheckMessage("");
       setIsAdmin(true);
 
       const [
@@ -114,7 +120,7 @@ export default function AdminDashboard() {
           )
           .order("created_at", { ascending: false }),
 
-        client.rpc("admin_list_pending_products"),
+        adminApi<{ products: Product[] }>("GET").then(({ products }) => ({ data: products, error: null })),
       ]);
 
       if (settingsError) throw settingsError;
@@ -247,12 +253,7 @@ export default function AdminDashboard() {
     setMessage("");
 
     try {
-      const { error } = await client.rpc(
-        "admin_approve_subscription_payment",
-        { p_payment_id: payment.id }
-      );
-
-      if (error) throw error;
+      await adminApi("POST", { action: "approve-payment", id: payment.id });
 
       setMessage(
         "Payment approved. Subscription activation was processed."
@@ -285,15 +286,7 @@ export default function AdminDashboard() {
     setMessage("");
 
     try {
-      const { error } = await client.rpc(
-        "admin_reject_subscription_payment",
-        {
-          p_payment_id: payment.id,
-          p_reason: reason.trim(),
-        }
-      );
-
-      if (error) throw error;
+      await adminApi("POST", { action: "reject-payment", id: payment.id, reason: reason.trim() });
 
       setMessage("Payment rejected successfully.");
       await loadData();
@@ -321,12 +314,7 @@ export default function AdminDashboard() {
     setMessage("");
 
     try {
-      const { error } = await client.rpc(
-        "admin_approve_product",
-        { p_product_id: product.id }
-      );
-
-      if (error) throw error;
+      await adminApi("POST", { action: "approve-product", id: product.id });
 
       setMessage(`Product "${product.title}" approved successfully.`);
       await loadData();
@@ -356,12 +344,7 @@ export default function AdminDashboard() {
     setMessage("");
 
     try {
-      const { error } = await client.rpc(
-        "admin_reject_product",
-        { p_product_id: product.id }
-      );
-
-      if (error) throw error;
+      await adminApi("POST", { action: "reject-product", id: product.id });
 
       setMessage(`Product "${product.title}" rejected successfully.`);
       await loadData();
@@ -384,7 +367,19 @@ export default function AdminDashboard() {
         <div style={styles.container}>
           <h1>Access Denied</h1>
           <p>This page is for SOLE MARKET PH admin only.</p>
-          <Link href="/dashboard">Back to Dashboard</Link>
+          <p><strong>Signed-in account:</strong> {signedInEmail || "Unable to read current account"}</p>
+          <p><strong>Admin check:</strong> {adminCheckMessage || "Not authorized by the admin check."}</p>
+          <button
+            type="button"
+            onClick={async () => {
+              await supabase?.auth.signOut();
+              router.replace("/login");
+            }}
+            style={{ ...styles.button, background: "#1677e8", marginTop: 12 }}
+          >
+            Sign out and switch account
+          </button>
+          <p><Link href="/dashboard">Back to Dashboard</Link></p>
         </div>
       </main>
     );
@@ -406,26 +401,14 @@ export default function AdminDashboard() {
       <div style={styles.container}>
         <header style={styles.header}>
           <div>
-            <h1 style={styles.title}>SOLE MARKET PH</h1>
-            <p style={styles.muted}>Admin Dashboard</p>
+            <p style={{ color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 2, margin: "0 0 8px" }}>MANAGEMENT CONSOLE</p>
+            <h1 style={styles.title}>Admin Dashboard</h1>
+            <p style={styles.muted}>Monitor marketplace activity and manage seller operations.</p>
           </div>
 
           <div style={styles.actions}>
-            <button
-              style={styles.refresh}
-              disabled={busy !== ""}
-              onClick={refreshDashboard}
-            >
-              Refresh
-            </button>
-
-            <Link href="/admin/referrals">Referral Management</Link>
-            <Link href="/admin/verifications">Seller Verifications</Link>
-            <Link href="/admin/reports">Reports</Link>
-            <Link href="/admin/announcements">Announcements & Push Notifications</Link>
-            <Link href="/admin/support">Support Inbox</Link>
-            <Link href="/admin/deletion-requests">Account Deletion Requests</Link>
-            <Link href="/dashboard">Seller Dashboard</Link>
+            <span style={{ color: "#64748b", fontSize: 12, fontWeight: 700 }}>Live admin overview</span>
+            <button style={styles.refresh} disabled={busy !== ""} onClick={refreshDashboard}>↻ Refresh data</button>
           </div>
         </header>
 
@@ -738,6 +721,14 @@ export default function AdminDashboard() {
           SOLE MARKET PH · Admin Dashboard
         </p>
       </div>
+      <style jsx global>{`
+        .admin-content h1{font-size:30px!important;font-weight:900!important;letter-spacing:-.8px;color:#172033}
+        .admin-content section{border:1px solid #e5eaf2!important;border-radius:20px!important;box-shadow:0 8px 28px rgba(15,35,65,.055)!important}
+        .admin-content section h2{font-size:20px;font-weight:850;letter-spacing:-.3px}
+        .admin-content button{border-radius:11px!important;font-weight:800!important}
+        .admin-content button:focus-visible,.admin-content a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+        @media(max-width:680px){.admin-content h1{font-size:25px!important}.admin-content section{padding:18px!important}.admin-content section h2{font-size:18px}}
+      `}</style>
     </main>
   );
 }
