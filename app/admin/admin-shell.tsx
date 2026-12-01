@@ -22,23 +22,21 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const [showInstallBanner, setShowInstallBanner] = useState(false);
 
   useEffect(() => {
-    setIsStandalone(window.matchMedia("(display-mode: standalone)").matches || (window.navigator as Navigator & { standalone?: boolean }).standalone === true);
+    const standalone = () =>
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+    setIsStandalone(standalone());
+
+    // Keep the admin PWA worker isolated from the marketplace service worker.
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/admin/sw.js", { scope: "/admin" })
-        .then(async (registration) => {
-          await navigator.serviceWorker.ready;
-          if (!navigator.serviceWorker.controller) {
-            await new Promise<void>((resolve) => {
-              navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true });
-              window.setTimeout(resolve, 1500);
-            });
-          }
-          console.info("SOLE ADMIN service worker ready:", registration.scope);
-        })
+      navigator.serviceWorker.register("/admin/sw.js", { scope: "/admin/" })
         .catch((error) => console.error("Admin app service worker registration failed:", error));
     }
+
     const handleBeforeInstallPrompt = (event: Event) => {
       event.preventDefault();
+      if (standalone() || window.localStorage.getItem("sole-admin-install-dismissed") === "1") return;
       setDeferredInstallPrompt(event);
       setShowInstallBanner(true);
     };
@@ -46,10 +44,9 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       setIsStandalone(true);
       setShowInstallBanner(false);
       setDeferredInstallPrompt(null);
+      window.localStorage.setItem("sole-admin-install-dismissed", "1");
     };
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-    // Do not intercept or prevent the browser's native install promotion.
-    // Chrome should display its own install banner when the PWA is eligible.
     window.addEventListener("appinstalled", handleInstalled);
     return () => {
       window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
@@ -94,9 +91,14 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             if (choice?.outcome === "accepted") {
               setShowInstallBanner(false);
               setDeferredInstallPrompt(null);
+              window.localStorage.setItem("sole-admin-install-dismissed", "1");
             }
           }}>Install</button>
-          <button type="button" className="sole-admin-install-close" aria-label="Dismiss install banner" onClick={() => setShowInstallBanner(false)}>×</button>
+          <button type="button" className="sole-admin-install-close" aria-label="Dismiss install banner" onClick={() => {
+            setShowInstallBanner(false);
+            setDeferredInstallPrompt(null);
+            window.localStorage.setItem("sole-admin-install-dismissed", "1");
+          }}>×</button>
         </div>
       )}
       <div className="admin-main">
