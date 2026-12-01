@@ -25,7 +25,7 @@ export default function manifest(): MetadataRoute.Manifest {
         src: "/sole-market-app-icon-v2.svg",
         sizes: "512x512",
         type: "image/svg+xml",
-        purpose: "any maskable",
+        purpose: "maskable",
       },
     ],
   };
