@@ -334,28 +334,24 @@ export default function AdminReferralsPage() {
 
         <section style={styles.stats}>
           <div style={styles.stat}>
-            <p>Total Partners</p>
-            <h2>{totalPartners}</h2>
+            <p className="referral-stat-label">TOTAL PARTNERS</p><h2 className="referral-stat-value">{totalPartners}</h2>
           </div>
 
           <div style={styles.stat}>
-            <p>Direct Referrals</p>
-            <h2>{totalReferrals}</h2>
+            <p className="referral-stat-label">DIRECT REFERRALS</p><h2 className="referral-stat-value">{totalReferrals}</h2>
           </div>
 
           <div style={styles.stat}>
-            <p>Approved Commissions</p>
-            <h2>₱{totalApproved.toFixed(2)}</h2>
+            <p className="referral-stat-label">APPROVED COMMISSIONS</p><h2 className="referral-stat-value">₱{totalApproved.toFixed(2)}</h2>
           </div>
 
           <div style={styles.stat}>
-            <p>Net Paid Commissions</p>
-            <h2>₱{totalPaid.toFixed(2)}</h2>
+            <p className="referral-stat-label">NET PAID COMMISSIONS</p><h2 className="referral-stat-value">₱{totalPaid.toFixed(2)}</h2>
           </div>
         </section>
 
         <section style={styles.card}>
-          <h2>Referral Program Rules</h2>
+          <h2 className="referral-section-title">Referral Program Rules</h2>
           <p>Maximum commission rate: <strong>20%</strong></p>
           <p>Rate review: <strong>Every 6 months</strong></p>
           <p>Platform service fee: <strong>10% of referral commissions</strong></p>
@@ -369,7 +365,7 @@ export default function AdminReferralsPage() {
         </section>
 
         <section style={styles.card}>
-          <h2>Referral Partners</h2>
+          <h2 className="referral-section-title">Referral Partners</h2>
 
           <div style={styles.invitePanel}>
             <p>
@@ -413,11 +409,7 @@ export default function AdminReferralsPage() {
                 key={partner.user_id}
                 style={styles.partner}
               >
-                <h3>
-                  {partner.display_name || "Unnamed Partner"}
-                </h3>
-
-                <p>{partner.email || "No email"}</p>
+                <div className="referral-partner-heading"><div><h3 className="referral-partner-name">{partner.display_name || "Unnamed Partner"}</h3><p className="referral-partner-email">{partner.email || "No email"}</p></div></div>
 
                 <p>
                   <strong>Invitation Link:</strong>{" "}
@@ -445,20 +437,7 @@ export default function AdminReferralsPage() {
                     : "Issue / Renew Invitation Link"}
                 </button>
 
-                <p>
-                  <strong>Direct Referrals:</strong>{" "}
-                  {partner.direct_referrals}
-                </p>
-
-                <p>
-                  <strong>Approved Commission:</strong>{" "}
-                  ₱{Number(partner.approved_commission).toFixed(2)}
-                </p>
-
-                <p>
-                  <strong>Net Paid Commission:</strong>{" "}
-                  ₱{Number(partner.paid_net_commission).toFixed(2)}
-                </p>
+                <div className="referral-info-grid"><div className="referral-info-cell"><strong>DIRECT REFERRALS</strong><span>{partner.direct_referrals}</span></div><div className="referral-info-cell"><strong>APPROVED COMMISSION</strong><span>₱{Number(partner.approved_commission).toFixed(2)}</span></div><div className="referral-info-cell"><strong>NET PAID COMMISSION</strong><span>₱{Number(partner.paid_net_commission).toFixed(2)}</span></div></div>
 
                 <p>
                   <strong>Last Rate Review:</strong>{" "}
@@ -470,7 +449,7 @@ export default function AdminReferralsPage() {
                 </p>
 
                 <div style={styles.rateRow}>
-                  <label>
+                  <label className="referral-field">
                     Commission Rate (%)
                     <input
                       type="number"
@@ -532,7 +511,7 @@ export default function AdminReferralsPage() {
                     </label>
                   </div>
 
-                  <label>
+                  <label className="referral-field">
                     GCash Reference Number
                     <input
                       type="text"
@@ -563,7 +542,22 @@ export default function AdminReferralsPage() {
           )}
         </section>
 
-        <footer style={styles.footer}>
+        <style jsx global>{`
+.referral-stat-label{margin:0;color:#718096;font-size:12px;font-weight:750;letter-spacing:.2px}
+.referral-stat-value{margin:9px 0 0;color:#14213a;font-size:clamp(22px,2.2vw,30px);font-weight:850;letter-spacing:-.7px;overflow-wrap:anywhere}
+.referral-section-title{margin:0;color:#14213a;font-size:19px;font-weight:850;letter-spacing:-.3px}
+.referral-partner-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.referral-partner-name{margin:0;color:#172033;font-size:18px;font-weight:850}
+.referral-partner-email{margin:4px 0 0;color:#718096;font-size:13px}
+.referral-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0}
+.referral-info-cell{background:#fff;border:1px solid #e7edf5;border-radius:11px;padding:12px;min-width:0}
+.referral-info-cell strong{display:block;color:#718096;font-size:11px;margin-bottom:6px}
+.referral-info-cell span{display:block;color:#172033;font-size:14px;font-weight:800;overflow-wrap:anywhere}
+.referral-field{display:grid;gap:6px;min-width:190px;flex:1;color:#526176;font-size:12px;font-weight:750}
+.referral-field input{width:100%}
+@media(max-width:900px){.referral-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.referral-info-grid{grid-template-columns:1fr 1fr}.referral-stat-value{font-size:22px}.referral-partner-heading{display:block}.referral-field{min-width:100%}}
+`}</style><footer style={styles.footer}>
           SOLE MARKET PH · Referral Administration
         </footer>
       </div>
@@ -572,147 +566,25 @@ export default function AdminReferralsPage() {
 }
 
 const styles: Record<string, React.CSSProperties> = {
-  page: {
-    minHeight: "100vh",
-    background: "#f4f6fb",
-    padding: 24,
-    color: "#172033",
-  },
-  container: {
-    maxWidth: 1100,
-    margin: "0 auto",
-  },
-  header: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: 12,
-  },
-  title: {
-    margin: 0,
-    fontSize: 28,
-    fontWeight: 800,
-  },
-  muted: {
-    color: "#64748b",
-    fontSize: 13,
-  },
-  actions: {
-    display: "flex",
-    alignItems: "center",
-    gap: 14,
-  },
-  stats: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))",
-    gap: 14,
-    marginTop: 20,
-  },
-  stat: {
-    background: "white",
-    padding: 18,
-    borderRadius: 12,
-    boxShadow: "0 2px 10px #0000000a",
-  },
-  card: {
-    background: "white",
-    padding: 20,
-    borderRadius: 14,
-    marginTop: 20,
-    boxShadow: "0 2px 10px #0000000a",
-  },
-  partner: {
-    borderTop: "1px solid #e5e7eb",
-    padding: "20px 0",
-    overflowWrap: "anywhere",
-  },
-  invitePanel: {
-    background: "#eff6ff",
-    border: "1px solid #bfdbfe",
-    borderRadius: 10,
-    padding: 16,
-    marginTop: 14,
-    marginBottom: 18,
-  },
-  inviteLinkBox: {
-    display: "flex",
-    alignItems: "end",
-    flexWrap: "wrap",
-    gap: 10,
-    marginTop: 10,
-  },
-  rateRow: {
-    display: "flex",
-    alignItems: "end",
-    flexWrap: "wrap",
-    gap: 12,
-    marginTop: 12,
-  },
-  input: {
-    display: "block",
-    width: "100%",
-    maxWidth: 300,
-    padding: 10,
-    marginTop: 6,
-    border: "1px solid #cbd5e1",
-    borderRadius: 8,
-    fontSize: 14,
-  },
-  button: {
-    background: "#1677e8",
-    color: "white",
-    border: 0,
-    borderRadius: 8,
-    padding: "11px 16px",
-    fontWeight: 700,
-    cursor: "pointer",
-  },
-  secondaryButton: {
-    background: "#e2e8f0",
-    color: "#172033",
-    border: 0,
-    borderRadius: 8,
-    padding: "10px 14px",
-    fontWeight: 700,
-    cursor: "pointer",
-  },
-  payout: {
-    background: "#f8fafc",
-    padding: 16,
-    borderRadius: 10,
-    marginTop: 20,
-  },
-  payButton: {
-    background: "#16834a",
-    color: "white",
-    border: 0,
-    borderRadius: 8,
-    padding: "11px 16px",
-    fontWeight: 700,
-    cursor: "pointer",
-    marginTop: 14,
-  },
-  error: {
-    background: "#fee2e2",
-    color: "#991b1b",
-    padding: 12,
-    borderRadius: 8,
-    marginTop: 16,
-    overflowWrap: "anywhere",
-  },
-  success: {
-    background: "#dcfce7",
-    color: "#166534",
-    padding: 12,
-    borderRadius: 8,
-    marginTop: 16,
-    overflowWrap: "anywhere",
-  },
-  footer: {
-    textAlign: "center",
-    color: "#64748b",
-    padding: 30,
-    fontSize: 13,
-  },
+  page:{minHeight:"100vh",background:"transparent",padding:0,color:"#172033"},
+  container:{width:"100%",maxWidth:1440,margin:"0 auto",display:"grid",gap:22},
+  header:{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:18,background:"#fff",border:"1px solid #e5eaf2",borderRadius:18,padding:"24px 26px",boxShadow:"0 8px 26px rgba(15,35,65,.045)"},
+  title:{margin:0,color:"#14213a",fontSize:27,lineHeight:1.2,fontWeight:850,letterSpacing:"-.6px"},
+  muted:{color:"#718096",fontSize:13,lineHeight:1.6,margin:"7px 0 0"},
+  actions:{display:"flex",alignItems:"center",flexWrap:"wrap",gap:10},
+  stats:{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:14},
+  stat:{minWidth:0,background:"#fff",padding:"20px 22px",borderRadius:16,border:"1px solid #e5eaf2",boxShadow:"0 6px 20px rgba(15,35,65,.04)"},
+  card:{minWidth:0,background:"#fff",padding:24,borderRadius:18,border:"1px solid #e5eaf2",boxShadow:"0 8px 26px rgba(15,35,65,.045)",display:"grid",gap:14},
+  partner:{minWidth:0,background:"#fbfcfe",border:"1px solid #e3eaf4",borderRadius:16,padding:22,marginTop:8,display:"grid",gap:10,overflowWrap:"anywhere"},
+  invitePanel:{background:"linear-gradient(135deg,#eff6ff 0%,#f8fbff 100%)",border:"1px solid #cfe1ff",borderRadius:15,padding:20,marginTop:4,marginBottom:8,display:"grid",gap:10},
+  inviteLinkBox:{display:"flex",alignItems:"end",flexWrap:"wrap",gap:10,marginTop:6},
+  rateRow:{display:"flex",alignItems:"end",flexWrap:"wrap",gap:14,marginTop:8},
+  input:{display:"block",width:"100%",maxWidth:360,boxSizing:"border-box",padding:"11px 13px",marginTop:7,border:"1px solid #d6dfeb",borderRadius:10,background:"#fff",color:"#172033",fontSize:14,minHeight:44},
+  button:{background:"#075ce5",color:"#fff",border:"1px solid #075ce5",borderRadius:10,padding:"12px 17px",minHeight:44,fontWeight:750,cursor:"pointer",boxShadow:"0 5px 12px rgba(7,92,229,.14)"},
+  secondaryButton:{background:"#fff",color:"#24517f",border:"1px solid #d5e0ee",borderRadius:10,padding:"11px 15px",minHeight:42,fontWeight:750,cursor:"pointer"},
+  payout:{background:"#f5f8fc",border:"1px solid #e1e8f1",padding:20,borderRadius:14,marginTop:10,display:"grid",gap:12},
+  payButton:{background:"#087b55",color:"#fff",border:"1px solid #087b55",borderRadius:10,padding:"12px 17px",minHeight:44,fontWeight:750,cursor:"pointer",marginTop:6},
+  error:{background:"#fff1f2",color:"#9f1239",border:"1px solid #fecdd3",padding:"13px 16px",borderRadius:12,overflowWrap:"anywhere"},
+  success:{background:"#ecfdf5",color:"#166534",border:"1px solid #bbf7d0",padding:"13px 16px",borderRadius:12,overflowWrap:"anywhere"},
+  footer:{textAlign:"center",color:"#8793a5",padding:"14px 10px 28px",fontSize:12},
 };
