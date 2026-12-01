@@ -26,8 +26,6 @@ export default function SellerVerificationPage() {
   const [readabilityConfirmed, setReadabilityConfirmed] = useState(false);
   const [status, setStatus] = useState("");
   const [reason, setReason] = useState("");
-  const [autoStatus, setAutoStatus] = useState("");
-  const [autoNotes, setAutoNotes] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -56,8 +54,6 @@ export default function SellerVerificationPage() {
         setFacebookUrl(data.facebook_url || "");
         setBusinessName(data.business_name || "");
         setRegistrationType(data.registration_type || "DTI");
-        setAutoStatus(data.automatic_check_status || "");
-        setAutoNotes(data.automatic_check_notes || "");
       }
       setLoading(false);
     }
@@ -133,15 +129,11 @@ export default function SellerVerificationPage() {
       const { data: submitted, error } = await supabase
         .from("seller_verifications")
         .insert(payload)
-        .select("automatic_check_status,automatic_check_notes")
+        .select("status")
         .single();
       if (error) throw error;
-      const finalStatus = submitted?.automatic_check_status || "needs_review";
-      const finalNotes = submitted?.automatic_check_notes || "Your documents are awaiting administrator review.";
-      setHasVerification(true); setStatus("pending"); setReason(""); setAutoStatus(finalStatus); setAutoNotes(finalNotes);
-      setMessage(finalStatus === "failed"
-        ? "Submitted for manual review. A duplicate document fingerprint was detected, so product posting remains locked."
-        : "Basic server-side checks passed. Your documents are awaiting final administrator review; identity and document authenticity are not automatically verified.");
+      setHasVerification(true); setStatus("pending"); setReason("");
+      setMessage("Your verification submission has been received and is pending review. Our system and management team will process your documents. You will be notified once the review is complete.");
     } catch (error) {
       if (idPath || businessPath) {
         await supabase.storage.from("seller-verification-docs").remove([...(idPath ? [idPath] : []), ...(businessPath ? [businessPath] : [])]);
@@ -196,9 +188,7 @@ export default function SellerVerificationPage() {
               <div>
                 <span className="verify-kicker">VERIFICATION STATUS</span>
                 <h2>{status === "verified" ? "Verified Seller" : status === "pending" ? "Pending Verification" : "Admin Review Required"}</h2>
-                <p>{status === "verified" ? "Your seller account is verified." : status === "pending" ? "Your submitted documents are awaiting review." : (reason || "Your submitted verification needs administrator review.")}</p>
-                {autoStatus && <p><strong>Automatic check:</strong> {autoStatus.toUpperCase()}</p>}
-                {autoNotes && <p className="verify-small-note">{autoNotes}</p>}
+                <p>{status === "verified" ? "Your seller account is verified." : status === "pending" ? "Your submitted documents are being processed. Please wait while our system and management team review your application." : (reason || "Your submitted verification needs administrator review.")}</p>
                 <p className="verify-lock-copy"><strong>Record locked:</strong> Submitted details and documents cannot be edited or replaced directly. This protects your verification record.</p>
               </div>
               <form className="verify-edit-form" onSubmit={requestEdit}>
