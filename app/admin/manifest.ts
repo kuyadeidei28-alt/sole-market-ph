@@ -13,8 +13,8 @@ export function GET() {
     background_color: "#f3f6fb",
     theme_color: "#101b2e",
     icons: [
-      { src: "/sole-market-logo.svg", sizes: "192x192", type: "image/svg+xml", purpose: "any" },
-      { src: "/sole-market-logo.svg", sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+      { src: "/sole-market-app-icon-v2.svg", sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+      { src: "/sole-market-app-icon-v2.svg", sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
     ]
   }, { headers: { "Content-Type": "application/manifest+json" } });
 }
