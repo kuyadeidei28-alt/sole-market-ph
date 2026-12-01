@@ -384,26 +384,14 @@ export default function AdminDashboard() {
       <div style={styles.container}>
         <header style={styles.header}>
           <div>
-            <h1 style={styles.title}>SOLE MARKET PH</h1>
-            <p style={styles.muted}>Admin Dashboard</p>
+            <p style={{ color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 2, margin: "0 0 8px" }}>MANAGEMENT CONSOLE</p>
+            <h1 style={styles.title}>Admin Dashboard</h1>
+            <p style={styles.muted}>Monitor marketplace activity and manage seller operations.</p>
           </div>
 
           <div style={styles.actions}>
-            <button
-              style={styles.refresh}
-              disabled={busy !== ""}
-              onClick={refreshDashboard}
-            >
-              Refresh
-            </button>
-
-            <Link href="/admin/referrals">Referral Management</Link>
-            <Link href="/admin/verifications">Seller Verifications</Link>
-            <Link href="/admin/reports">Reports</Link>
-            <Link href="/admin/announcements">Announcements & Push Notifications</Link>
-            <Link href="/admin/support">Support Inbox</Link>
-            <Link href="/admin/deletion-requests">Account Deletion Requests</Link>
-            <Link href="/dashboard">Seller Dashboard</Link>
+            <span style={{ color: "#64748b", fontSize: 12, fontWeight: 700 }}>Live admin overview</span>
+            <button style={styles.refresh} disabled={busy !== ""} onClick={refreshDashboard}>↻ Refresh data</button>
           </div>
         </header>
 
@@ -716,6 +704,14 @@ export default function AdminDashboard() {
           SOLE MARKET PH · Admin Dashboard
         </p>
       </div>
+      <style jsx global>{`
+        .admin-content h1{font-size:30px!important;font-weight:900!important;letter-spacing:-.8px;color:#172033}
+        .admin-content section{border:1px solid #e5eaf2!important;border-radius:20px!important;box-shadow:0 8px 28px rgba(15,35,65,.055)!important}
+        .admin-content section h2{font-size:20px;font-weight:850;letter-spacing:-.3px}
+        .admin-content button{border-radius:11px!important;font-weight:800!important}
+        .admin-content button:focus-visible,.admin-content a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+        @media(max-width:680px){.admin-content h1{font-size:25px!important}.admin-content section{padding:18px!important}.admin-content section h2{font-size:18px}}
+      `}</style>
     </main>
   );
 }
