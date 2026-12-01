@@ -13,7 +13,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin || !url.pathname.startsWith("/admin")) return;
+  if (url.origin !== self.location.origin || !(url.pathname === "/admin" || url.pathname.startsWith("/admin/"))) return;
   event.respondWith(fetch(event.request));
 });
 `;
@@ -23,7 +23,7 @@ export function GET() {
     headers: {
       "Content-Type": "application/javascript; charset=utf-8",
       "Cache-Control": "no-cache, no-store, must-revalidate",
-      "Service-Worker-Allowed": "/admin/",
+      "Service-Worker-Allowed": "/admin",
     },
   });
 }
