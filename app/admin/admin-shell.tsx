@@ -15,12 +15,8 @@ const items = [
   { href: "/admin/deletion-requests", label: "Deletion Requests", short: "Requests", icon: "⌫" },
 ];
 
-type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
-
 export default function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
-  const [showInstallHelp, setShowInstallHelp] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
 
   useEffect(() => {
@@ -39,52 +35,17 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         })
         .catch((error) => console.error("Admin app service worker registration failed:", error));
     }
-    const handleInstallPrompt = (event: Event) => {
-      event.preventDefault();
-      setInstallPrompt(event as InstallPromptEvent);
-    };
     const handleInstalled = () => {
-      setInstallPrompt(null);
       setIsStandalone(true);
-      setShowInstallHelp(false);
     };
-    window.addEventListener("beforeinstallprompt", handleInstallPrompt);
+    // Do not intercept or prevent the browser's native install promotion.
+    // Chrome should display its own install banner when the PWA is eligible.
     window.addEventListener("appinstalled", handleInstalled);
     return () => {
-      window.removeEventListener("beforeinstallprompt", handleInstallPrompt);
       window.removeEventListener("appinstalled", handleInstalled);
     };
   }, []);
 
-  const installAdminApp = async () => {
-    if (!installPrompt) {
-      const isAndroid = /Android/i.test(navigator.userAgent);
-      if (isAndroid) {
-        // Hand off from an in-app browser / Chrome Custom Tab to full Chrome.
-        const current = new URL(window.location.href);
-        const fallback = encodeURIComponent(current.href);
-        const intentUrl =
-          "intent://" + current.host + current.pathname + current.search +
-          "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
-          fallback + ";end";
-        window.location.href = intentUrl;
-        return;
-      }
-      setShowInstallHelp(true);
-      return;
-    }
-    try {
-      await installPrompt.prompt();
-      const choice = await installPrompt.userChoice;
-      if (choice.outcome === "accepted") {
-        setInstallPrompt(null);
-        setShowInstallHelp(false);
-      }
-    } catch (error) {
-      console.error("Native SOLE ADMIN install prompt failed:", error);
-      setShowInstallHelp(true);
-    }
-  };
   return (
     <div className="admin-app">
       <aside className="admin-sidebar">
@@ -114,19 +75,6 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <div className="admin-topbar-actions"><span className="admin-secure-label"><i /> Secure admin access</span><Link href="/admin">Dashboard</Link></div>
         </header>
         <main className="admin-content">{children}</main>
-        {!isStandalone && (
-          <div className="admin-install-dock" role="region" aria-label="Install SOLE ADMIN app">
-            <div className="admin-install-copy"><strong>Get SOLE ADMIN on your phone</strong><small>{installPrompt ? "Install directly on your home screen." : "Open in Chrome to install on Android."}</small></div>
-            <button type="button" onClick={installAdminApp}>{installPrompt ? "Install App" : "Open Chrome"}</button>
-            {showInstallHelp && (
-              <div className="admin-install-help">
-                <strong>Open the full Chrome browser</strong>
-                <p>This page was opened in an in-app browser. Tap “Open Chrome” to continue in the full Chrome app. Once the dashboard loads there, tap “Install App” to open Android’s installation confirmation.</p>
-                <button type="button" onClick={() => setShowInstallHelp(false)}>Close</button>
-              </div>
-            )}
-          </div>
-        )}
         <nav className="admin-mobile-nav" aria-label="Admin mobile navigation">
           {items.map((item) => {
             const active = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
