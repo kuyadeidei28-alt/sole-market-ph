@@ -18,6 +18,8 @@ const items = [
 export default function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [isStandalone, setIsStandalone] = useState(false);
+  const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null);
+  const [showInstallBanner, setShowInstallBanner] = useState(false);
 
   useEffect(() => {
     setIsStandalone(window.matchMedia("(display-mode: standalone)").matches || (window.navigator as Navigator & { standalone?: boolean }).standalone === true);
@@ -35,13 +37,22 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         })
         .catch((error) => console.error("Admin app service worker registration failed:", error));
     }
+    const handleBeforeInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      setDeferredInstallPrompt(event);
+      setShowInstallBanner(true);
+    };
     const handleInstalled = () => {
       setIsStandalone(true);
+      setShowInstallBanner(false);
+      setDeferredInstallPrompt(null);
     };
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     // Do not intercept or prevent the browser's native install promotion.
     // Chrome should display its own install banner when the PWA is eligible.
     window.addEventListener("appinstalled", handleInstalled);
     return () => {
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
       window.removeEventListener("appinstalled", handleInstalled);
     };
   }, []);
@@ -69,6 +80,25 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <Link href="/">Open Marketplace ↗</Link>
         </div>
       </aside>
+      {showInstallBanner && !isStandalone && (
+        <div className="sole-admin-install-promo" role="dialog" aria-label="Install SOLE MARKET PH Admin">
+          <div className="sole-admin-install-icon">SM</div>
+          <div className="sole-admin-install-text">
+            <strong>Install SOLE MARKET PH Admin</strong>
+            <span>Install the admin app on this device</span>
+          </div>
+          <button type="button" onClick={async () => {
+            if (!deferredInstallPrompt) return;
+            await deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice?.outcome === "accepted") {
+              setShowInstallBanner(false);
+              setDeferredInstallPrompt(null);
+            }
+          }}>Install</button>
+          <button type="button" className="sole-admin-install-close" aria-label="Dismiss install banner" onClick={() => setShowInstallBanner(false)}>×</button>
+        </div>
+      )}
       <div className="admin-main">
         <header className="admin-topbar">
           <div className="admin-topbar-title"><span className="admin-topbar-eyebrow">SOLE MARKET PH</span><strong>Management Console</strong></div>
@@ -85,6 +115,11 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         </nav>
       </div>
       <style jsx global>{`
+        .sole-admin-install-promo{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);width:min(720px,calc(100vw - 28px));z-index:1000;display:flex;align-items:center;gap:14px;padding:14px 16px;background:#101827;color:#fff;border:1px solid #26354d;border-radius:20px;box-shadow:0 16px 45px #0005;box-sizing:border-box}
+        .sole-admin-install-icon{width:58px;height:58px;flex:0 0 58px;border-radius:13px;background:#05070c;display:grid;place-items:center;color:#1685ff;font-size:19px;font-weight:950;letter-spacing:-1px}
+        .sole-admin-install-text{min-width:0;flex:1}.sole-admin-install-text strong{display:block;font-size:clamp(13px,2.5vw,18px);line-height:1.25}.sole-admin-install-text span{display:block;margin-top:5px;color:#c4cedd;font-size:clamp(11px,2vw,15px)}
+        .sole-admin-install-promo>button:not(.sole-admin-install-close){background:#087cf0;color:#fff;border:0;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:850}
+        .sole-admin-install-close{background:transparent;border:0;color:#dbe4f2;font-size:25px;line-height:1;padding:5px 3px}
         .admin-app{--admin-blue:#075ce5;--admin-ink:#172033;--admin-muted:#68768b;--admin-line:#e5eaf2;min-height:100vh;background:#f4f7fb;color:var(--admin-ink);font-family:Arial,Helvetica,sans-serif}
         .admin-sidebar{position:fixed;inset:0 auto 0 0;width:258px;background:#101b2e;color:#eaf1ff;padding:24px 16px;display:flex;flex-direction:column;z-index:30;box-sizing:border-box}
         .admin-brand{display:flex;align-items:center;gap:12px;padding:5px 8px 30px;color:#fff;text-decoration:none}
