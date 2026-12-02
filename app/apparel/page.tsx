@@ -12,7 +12,7 @@ const categories = [
   {
     title: "Shorts & Joggers",
     subtitle: "Training & casual wear",
-    image: "https://images.unsplash.com/photo-1506629905607-d9c297d9f4a4?auto=format&fit=crop&w=900&q=85",
+    image: "https://images.unsplash.com/photo-1522897355400-c4fdec73d979?auto=format&fit=crop&w=1200&q=85",
     tag: "02",
   },
   {
@@ -105,14 +105,6 @@ export default function ApparelPage() {
           ))}
         </section>
 
-        <section className="apparel-note">
-          <span className="apparel-note-mark">SM</span>
-          <div>
-            <strong>More categories. One community.</strong>
-            <p>This is a design preview. Essentials listings will be enabled after the product categories and seller posting flow are connected.</p>
-          </div>
-          <Link href="/">Explore Sneakers <span>↗</span></Link>
-        </section>
       </main>
 
       <footer className="site-footer">
@@ -157,11 +149,6 @@ export default function ApparelPage() {
         .apparel-category-details { display:flex; align-items:center; justify-content:space-between; padding:16px 17px 18px; }
         .apparel-category-details h3 { margin:0 0 5px; color:#172235; font-size:16px; font-weight:850; letter-spacing:-.25px; }
         .apparel-category-details p { margin:0; color:#738095; font-size:11px; }
-        .apparel-note { display:flex; align-items:center; gap:16px; margin-top:26px; padding:19px 21px; border:1px solid #dce8fb; border-radius:14px; background:#f5f8ff; }
-        .apparel-note-mark { display:grid; flex:0 0 42px; width:42px; height:42px; place-items:center; border-radius:11px; background:#075ce5; color:#fff; font-size:13px; font-weight:900; }
-        .apparel-note strong { color:#172235; font-size:13px; }
-        .apparel-note p { margin:4px 0 0; color:#66748a; font-size:11px; line-height:1.55; }
-        .apparel-note > a { margin-left:auto; white-space:nowrap; color:#075ce5; font-size:11px; font-weight:900; }
         @media(max-width:760px) {
           .apparel-page { padding:18px 15px 50px; }
           .apparel-hero { min-height:390px; padding:34px 25px; border-radius:18px; }
@@ -178,8 +165,6 @@ export default function ApparelPage() {
           .apparel-category-details { padding:12px; }
           .apparel-category-details h3 { font-size:13px; }
           .apparel-category-details p { font-size:10px; }
-          .apparel-note { align-items:flex-start; flex-wrap:wrap; padding:15px; }
-          .apparel-note > a { margin-left:58px; }
         }
         @media(max-width:380px) {
           .apparel-category-grid { grid-template-columns:1fr; }
