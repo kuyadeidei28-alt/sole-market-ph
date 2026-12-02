@@ -112,8 +112,8 @@ export default function Seller() {
       setMessage("Please provide the estimated arrival date for a Pre-Order listing.");
       return;
     }
-    if (photos.length > 20) {
-      setMessage("You can upload a maximum of 20 product photos.");
+    if (photos.length > 4) {
+      setMessage("You can upload a maximum of 4 product photos.");
       return;
     }
     const invalidPhoto = photos.find(file =>
@@ -370,11 +370,11 @@ export default function Seller() {
               <span className="listing-upload-symbol">↑</span>
               <strong>{photos.length ? `${photos.length} photos selected` : "Choose product photos"}</strong>
               <span>Tap to browse your device</span>
-              <small>JPG, PNG, WEBP · Maximum 5 MB each · Up to 20 photos</small>
+              <small>JPG, PNG, WEBP · Maximum 5 MB each · Up to 4 photos</small>
               <input ref={fileInputRef} id="listing-photo" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => {
                 const selected = Array.from(e.target.files || []);
                 if (selected.length > 20) {
-                  setMessage("You can upload a maximum of 20 product photos.");
+                  setMessage("You can upload a maximum of 4 product photos.");
                   e.target.value = "";
                   setPhotos([]);
                   return;
