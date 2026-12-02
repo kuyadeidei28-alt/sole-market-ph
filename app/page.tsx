@@ -5,6 +5,8 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 
+type Announcement = { id: string; title: string; body: string; url: string; created_at: string };
+
 type Product = {
   id: string;
   seller_id: string;
@@ -30,6 +32,7 @@ export default function Home() {
   const [loadError, setLoadError] = useState("");
   const [sort, setSort] = useState("newest");
   const [heroSlide, setHeroSlide] = useState(0);
+  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const heroImages = [
     "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=85",
     "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=85",
@@ -41,6 +44,30 @@ export default function Home() {
   useEffect(() => {
     const timer = window.setInterval(() => setHeroSlide(value => (value + 1) % heroImages.length), 3000);
     return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const loadAnnouncements = async () => {
+      if (!supabase) return;
+      const { data, error } = await supabase
+        .from("announcements")
+        .select("id,title,body,url,created_at")
+        .eq("published", true)
+        .order("created_at", { ascending: false })
+        .limit(8);
+      if (!error && active) setAnnouncements((data || []) as Announcement[]);
+    };
+    void loadAnnouncements();
+    const timer = window.setInterval(loadAnnouncements, 20000);
+    const channel = supabase?.channel("marketplace-announcements")
+      .on("postgres_changes", { event: "*", schema: "public", table: "announcements" }, loadAnnouncements)
+      .subscribe();
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+      if (channel) void supabase?.removeChannel(channel);
+    };
   }, []);
 
   useEffect(() => {
@@ -172,21 +199,19 @@ export default function Home() {
       </header>
 
       <main className="home-main">
-        <div className="announcement-marquee" role="region" aria-label="SOLE MARKET PH announcements">
-          <span className="announcement-label">ANNOUNCEMENT</span>
-          <div className="announcement-track-wrap">
-            <div className="announcement-track">
-              <span>WELCOME TO SOLE MARKET PH</span><i>✦</i>
-              <span>SHOP WITH CONFIDENCE FROM VERIFIED SELLERS</span><i>✦</i>
-              <span>CONNECT WITH THE FILIPINO SNEAKER COMMUNITY</span><i>✦</i>
-              <span>FIND YOUR NEXT FAVORITE PAIR</span><i>✦</i>
-              <span>WELCOME TO SOLE MARKET PH</span><i>✦</i>
-              <span>SHOP WITH CONFIDENCE FROM VERIFIED SELLERS</span><i>✦</i>
-              <span>CONNECT WITH THE FILIPINO SNEAKER COMMUNITY</span><i>✦</i>
-              <span>FIND YOUR NEXT FAVORITE PAIR</span><i>✦</i>
+        {announcements.length > 0 && (
+          <Link className="announcement-marquee" href="/announcements" role="region" aria-label="Latest SOLE MARKET PH announcements">
+            <div className="announcement-track-wrap">
+              <div className="announcement-track">
+                {[...announcements, ...announcements].map((item, index) => (
+                  <span className="announcement-message" key={item.id + "-" + index}>
+                    <strong>{item.title}</strong>{item.body ? <span className="announcement-body"> — {item.body}</span> : null}<i>✦</i>
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
+          </Link>
+        )}
         <section className="hero hero-modern hero-slideshow">
           <div className="hero-slides" aria-hidden="true">
             {heroImages.map((image, index) => (
@@ -320,15 +345,18 @@ export default function Home() {
 
 
 <style jsx>{`
-  .announcement-marquee { display:flex; align-items:center; width:100%; min-height:44px; margin:0 0 16px; overflow:hidden; border:1px solid #fecaca; border-radius:12px; background:linear-gradient(90deg,#b91c1c,#991b1b 48%,#b91c1c); box-shadow:0 5px 16px rgba(127,29,29,.10); }
-  .announcement-label { position:relative; z-index:1; display:flex; align-items:center; align-self:stretch; flex:0 0 auto; padding:0 13px; background:#b91c1c; color:#fff; font-size:9px; font-weight:900; letter-spacing:1px; white-space:nowrap; }
+  .home-main { padding-top: 8px !important; }
+  .announcement-marquee { display:flex; align-items:center; width:100%; min-height:42px; margin:0 0 8px; overflow:hidden; border:1px solid #991b1b; border-radius:10px; background:linear-gradient(90deg,#b91c1c,#991b1b 48%,#b91c1c); box-shadow:0 4px 12px rgba(127,29,29,.12); color:#fff; }
   .announcement-track-wrap { min-width:0; flex:1; overflow:hidden; }
-  .announcement-track { display:flex; align-items:center; width:max-content; gap:25px; padding-left:22px; animation:announcement-scroll 34s linear infinite; color:#ffffff; font-size:11px; font-weight:850; letter-spacing:.65px; white-space:nowrap; }
+  .announcement-track { display:flex; align-items:center; width:max-content; gap:24px; padding-left:18px; animation:announcement-scroll 34s linear infinite; color:#fff; font-size:11px; font-weight:850; letter-spacing:.45px; white-space:nowrap; }
+  .announcement-message { display:inline-flex; align-items:center; gap:10px; }
+  .announcement-message strong { color:#fff; font-weight:950; }
+  .announcement-body { color:#fee2e2; font-weight:650; }
   .announcement-track i { color:#fecaca; font-size:14px; font-style:normal; }
   .announcement-marquee:hover .announcement-track { animation-play-state:paused; }
   @keyframes announcement-scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
   @media(prefers-reduced-motion:reduce) { .announcement-track { animation:none; } }
-  @media(max-width:640px) { .announcement-marquee { min-height:40px; margin-bottom:13px; border-radius:10px; } .announcement-label { padding:0 9px; font-size:8px; letter-spacing:.65px; } .announcement-track { gap:18px; padding-left:15px; font-size:9px; letter-spacing:.4px; animation-duration:29s; } }
+  @media(max-width:640px) { .home-main { padding-top: 5px !important; } .announcement-marquee { min-height:38px; margin-bottom:6px; border-radius:9px; } .announcement-track { gap:17px; padding-left:13px; font-size:9px; letter-spacing:.25px; animation-duration:29s; } .announcement-message { gap:7px; } }
   .brand-mark-image { display:block; flex:0 0 auto; width:34px; height:34px; object-fit:contain; border-radius:8px; }
   .brand-mark-image { display:block; flex:0 0 auto; width:34px; height:34px; object-fit:contain; border-radius:8px; }
   .footer-brand .brand-mark-image { width:27px; height:27px; }
