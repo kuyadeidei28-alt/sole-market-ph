@@ -19,6 +19,13 @@ const communities = [
   },
 ];
 
+const discussionCategories = [
+  { icon: "😂", title: "Meme Tambayan", subtitle: "Reseller jokes & fun", color: "#7c22d6", background: "linear-gradient(145deg,#7620c9,#32106f)" },
+  { icon: "👟", title: "Sneaker Talk", subtitle: "Shoes, trends & reco", color: "#1688f8", background: "linear-gradient(145deg,#087bea,#06418f)" },
+  { icon: "💬", title: "Random Kwentuhan", subtitle: "Anything under the sun", color: "#13b66b", background: "linear-gradient(145deg,#079b55,#075b37)" },
+  { icon: "📦", title: "Reseller Life", subtitle: "Buyer & seller stories", color: "#e6b600", background: "linear-gradient(145deg,#d9a900,#775900)" },
+];
+
 export default function CommunityPage() {
   return (
     <main style={{ maxWidth: 980, margin: "0 auto", padding: "32px 20px 64px" }}>
@@ -115,10 +122,11 @@ export default function CommunityPage() {
           Facebook posts and group messages remain on Facebook. Website-based community posts and live chat
           can be added as a separate feature.
         </p>
+
         <div aria-disabled="true" style={{
-          display: "inline-flex", alignItems: "center", justifyContent: "center", flexWrap: "wrap",
-          gap: 9, marginTop: 18, marginRight: 18, padding: "11px 14px",
-          border: "1.5px solid #8b5cf6", borderRadius: 12, background: "#f7f2ff",
+          display: "flex", alignItems: "center", justifyContent: "center", flexWrap: "wrap",
+          gap: 9, marginTop: 18, padding: "14px 16px",
+          border: "1.5px solid #8b5cf6", borderRadius: 16, background: "#f7f2ff",
           color: "#24124b", fontWeight: 800, cursor: "not-allowed",
           boxShadow: "0 5px 14px rgba(124,58,237,.12)"
         }}>
@@ -130,15 +138,78 @@ export default function CommunityPage() {
           <span>Website Chat</span>
           <span style={{
             display: "inline-flex", alignItems: "center", justifyContent: "center",
-            padding: "4px 9px", borderRadius: 20, background: "#DC2626",
+            padding: "5px 11px", borderRadius: 20, background: "#DC2626",
             color: "#fff", fontSize: 10, fontWeight: 900, letterSpacing: ".3px",
             whiteSpace: "nowrap"
           }}>COMING SOON</span>
         </div>
-        <Link href="/" style={{ display: "inline-block", marginTop: 18, color: "#075ce5", fontWeight: 700, textDecoration: "none" }}>
+
+        <section aria-labelledby="discussion-preview-title" style={{
+          marginTop: 20, padding: "18px 16px 16px",
+          border: "1.5px solid #9bc5ff", borderRadius: 20,
+          background: "linear-gradient(145deg,#f7fbff,#eef5ff)",
+          boxShadow: "0 7px 20px rgba(7,92,229,.07)"
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+            <div aria-hidden="true" style={{
+              width: 48, height: 48, flex: "0 0 48px", display: "grid", placeItems: "center",
+              borderRadius: 14, background: "#dcecff", color: "#075ce5", fontSize: 27
+            }}>👥</div>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <h3 id="discussion-preview-title" style={{ margin: 0, color: "#111827", fontSize: "clamp(17px,3.8vw,23px)", fontWeight: 900, lineHeight: 1.2 }}>
+                Community Discussion
+              </h3>
+              <p style={{ margin: "5px 0 0", color: "#52627b", fontSize: 12, fontWeight: 600 }}>
+                Tambayan ng Sneakerheads
+              </p>
+            </div>
+            <span style={{
+              alignSelf: "flex-start", padding: "5px 10px", borderRadius: 20,
+              background: "#0878ef", color: "#fff", fontSize: 10, fontWeight: 900
+            }}>NEW</span>
+          </div>
+
+          <div className="community-discussion-categories">
+            {discussionCategories.map((category) => (
+              <div key={category.title} style={{
+                minWidth: 0, minHeight: 132, padding: "13px 7px 12px",
+                display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+                gap: 7, textAlign: "center", border: `1.5px solid ${category.color}`,
+                borderRadius: 17, background: category.background, color: "#fff",
+                boxShadow: "0 5px 12px rgba(15,23,42,.13)"
+              }}>
+                <span aria-hidden="true" style={{ fontSize: 32, lineHeight: 1.1 }}>{category.icon}</span>
+                <strong style={{ fontSize: "clamp(10px,2.7vw,15px)", lineHeight: 1.15, fontWeight: 900 }}>{category.title}</strong>
+                <span style={{ fontSize: "clamp(8px,2.1vw,11px)", lineHeight: 1.25, color: "#f4f7ff" }}>{category.subtitle}</span>
+              </div>
+            ))}
+          </div>
+          <p style={{ margin: "13px 2px 0", color: "#52627b", fontSize: 11, lineHeight: 1.5, textAlign: "center" }}>
+            Text-only discussions · No photo or video uploads
+          </p>
+        </section>
+
+        <Link href="/" style={{ display: "inline-block", marginTop: 22, color: "#075ce5", fontWeight: 700, textDecoration: "none" }}>
           ← Back to Marketplace
         </Link>
       </section>
+
+      <style>{`
+        .community-discussion-categories {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 9px;
+        }
+        @media (max-width: 420px) {
+          .community-discussion-categories { gap: 6px; }
+          .community-discussion-categories > div {
+            min-height: 120px !important;
+            padding: 10px 4px !important;
+            border-radius: 14px !important;
+          }
+          .community-discussion-categories > div > span:first-child { font-size: 27px !important; }
+        }
+      `}</style>
     </main>
   );
 }
