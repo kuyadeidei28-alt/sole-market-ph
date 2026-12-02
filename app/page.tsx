@@ -178,8 +178,10 @@ export default function Home() {
           <nav ref={mainNavRef} className="main-nav" aria-label="Main navigation">
             <Link className="nav-active" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 5 5h14l2 5.5M4 10.5V20h16v-9.5M3 10.5c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg><span>Marketplace</span></Link>
             <Link href="/community"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.4-4 2.7-6 6.5-6s6.1 2 6.5 6M15 14.5c3.5-.2 5.5 1.5 6 4.5"/></svg><span>Community</span></Link>
-            <Link href="/privacy-policy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5.5c0 5-3.2 8.5-8 10-4.8-1.5-8-5-8-10V6l8-3.5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><span>Privacy Policy</span></Link>
-            <Link href="/about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><span>About Us</span></Link>
+            <div className="main-nav-info-group" aria-label="Information and policies">
+              <Link href="/privacy-policy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5.5c0 5-3.2 8.5-8 10-4.8-1.5-8-5-8-10V6l8-3.5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><span>Privacy Policy</span></Link>
+              <Link href="/about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><span>About Us</span></Link>
+            </div>
           </nav>
           <div className="header-actions">
             <Link className="login-link" href="/login">Seller Login</Link>
