@@ -172,6 +172,21 @@ export default function Home() {
       </header>
 
       <main className="home-main">
+        <div className="announcement-marquee" role="region" aria-label="SOLE MARKET PH announcements">
+          <span className="announcement-label">ANNOUNCEMENT</span>
+          <div className="announcement-track-wrap">
+            <div className="announcement-track">
+              <span>WELCOME TO SOLE MARKET PH</span><i>✦</i>
+              <span>SHOP WITH CONFIDENCE FROM VERIFIED SELLERS</span><i>✦</i>
+              <span>CONNECT WITH THE FILIPINO SNEAKER COMMUNITY</span><i>✦</i>
+              <span>FIND YOUR NEXT FAVORITE PAIR</span><i>✦</i>
+              <span>WELCOME TO SOLE MARKET PH</span><i>✦</i>
+              <span>SHOP WITH CONFIDENCE FROM VERIFIED SELLERS</span><i>✦</i>
+              <span>CONNECT WITH THE FILIPINO SNEAKER COMMUNITY</span><i>✦</i>
+              <span>FIND YOUR NEXT FAVORITE PAIR</span><i>✦</i>
+            </div>
+          </div>
+        </div>
         <section className="hero hero-modern hero-slideshow">
           <div className="hero-slides" aria-hidden="true">
             {heroImages.map((image, index) => (
@@ -305,6 +320,16 @@ export default function Home() {
 
 
 <style jsx>{`
+  .announcement-marquee { display:flex; align-items:center; width:100%; min-height:44px; margin:0 0 16px; overflow:hidden; border:1px solid #dbe7fb; border-radius:12px; background:linear-gradient(90deg,#eff6ff,#fff 48%,#eff6ff); box-shadow:0 5px 16px rgba(15,55,110,.06); }
+  .announcement-label { position:relative; z-index:1; display:flex; align-items:center; align-self:stretch; flex:0 0 auto; padding:0 13px; background:#075ce5; color:#fff; font-size:9px; font-weight:900; letter-spacing:1px; white-space:nowrap; }
+  .announcement-track-wrap { min-width:0; flex:1; overflow:hidden; }
+  .announcement-track { display:flex; align-items:center; width:max-content; gap:25px; padding-left:22px; animation:announcement-scroll 34s linear infinite; color:#1d3558; font-size:11px; font-weight:850; letter-spacing:.65px; white-space:nowrap; }
+  .announcement-track i { color:#075ce5; font-size:14px; font-style:normal; }
+  .announcement-marquee:hover .announcement-track { animation-play-state:paused; }
+  @keyframes announcement-scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @media(prefers-reduced-motion:reduce) { .announcement-track { animation:none; } }
+  @media(max-width:640px) { .announcement-marquee { min-height:40px; margin-bottom:13px; border-radius:10px; } .announcement-label { padding:0 9px; font-size:8px; letter-spacing:.65px; } .announcement-track { gap:18px; padding-left:15px; font-size:9px; letter-spacing:.4px; animation-duration:29s; } }
+  .brand-mark-image { display:block; flex:0 0 auto; width:34px; height:34px; object-fit:contain; border-radius:8px; }
   .brand-mark-image { display:block; flex:0 0 auto; width:34px; height:34px; object-fit:contain; border-radius:8px; }
   .footer-brand .brand-mark-image { width:27px; height:27px; }
   .report-listing-btn { display:block; margin:9px auto 0; padding:5px 8px; border:0; background:transparent; color:#64748b; font-size:11px; text-decoration:underline; cursor:pointer; }
