@@ -1986,3 +1986,54 @@ html[data-theme="dark"] .subscription-monthly-card{border-color:#159bff;box-shad
     font-size: 9px !important;
   }
 }
+
+
+/* Shared information navigation group: one outer bar, two separate links. */
+.site-header .main-nav-info-group{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px;
+  border:1.5px solid #d8e3f2;
+  border-radius:19px;
+  background:#f2f6fc;
+  box-shadow:inset 0 1px 2px rgba(18,42,76,.04);
+}
+.site-header .main-nav-info-group a{
+  min-height:52px;
+  padding:10px 17px;
+  border:1px solid #dce5f1;
+  border-radius:13px;
+  background:#fff;
+  box-shadow:0 2px 5px rgba(18,42,76,.05);
+}
+.site-header .main-nav-info-group a:hover{
+  background:#eaf2ff;
+  border-color:#a9caff;
+}
+.site-header .main-nav-info-group a.nav-active{
+  background:#075ce5;
+  border-color:#075ce5;
+  color:#fff;
+}
+html[data-theme="dark"] .site-header .main-nav-info-group{
+  background:#0e1726;
+  border-color:#35445b;
+}
+html[data-theme="dark"] .site-header .main-nav-info-group a{
+  background:#1b2a40;
+  border-color:#35445b;
+  color:#f3f6fc;
+}
+html[data-theme="dark"] .site-header .main-nav-info-group a:hover{
+  background:#243b5d;
+  border-color:#4779bd;
+}
+@media(max-width:900px){
+  .site-header .main-nav-info-group{gap:5px;padding:5px;border-radius:15px}
+  .site-header .main-nav-info-group a{min-height:46px;padding:8px 11px}
+}
+@media(max-width:640px){
+  .site-header .main-nav-info-group{flex:0 0 auto;gap:4px;padding:4px;border-radius:13px}
+  .site-header .main-nav-info-group a{min-height:42px;padding:7px 9px;border-radius:10px;font-size:12px}
+}
