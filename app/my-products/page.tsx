@@ -20,6 +20,7 @@ type Product = {
   messenger_url: string;
   seller_name: string | null;
   image_url: string | null;
+  product_images?: { image_url: string; sort_order: number }[];
   status: string;
 };
 
@@ -62,7 +63,7 @@ export default function MyProducts() {
 
     const { data, error } = await supabase
       .from("products")
-      .select("*")
+      .select("*, product_images(image_url, sort_order)")
       .eq("seller_id", user.id)
       .order("created_at", { ascending: false });
 
@@ -215,6 +216,10 @@ export default function MyProducts() {
           padding: 18px;
         }
 
+
+        .my-product-gallery{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;width:100%;height:100%;padding:4px;box-sizing:border-box}
+        .my-product-gallery .product-image{min-width:0;min-height:0;border-radius:6px}
+        .my-product-gallery-more{position:absolute;right:8px;bottom:8px;padding:4px 7px;border-radius:999px;background:rgba(15,23,42,.8);color:white;font-size:11px;font-weight:800}
         .product-image {
           width: 200px;
           height: 155px;
@@ -813,12 +818,15 @@ export default function MyProducts() {
                     overflow: "hidden"
                   }}
                 >
-                  {product.image_url ? (
-                    <img
-                      className="product-image"
-                      src={product.image_url}
-                      alt={product.title}
-                    />
+                  {product.product_images && product.product_images.length > 0 ? (
+                    <div className="my-product-gallery">
+                      {[...product.product_images].sort((a,b) => a.sort_order - b.sort_order).slice(0,4).map((photo,index) => (
+                        <img key={photo.image_url} className="product-image" src={photo.image_url} alt={`${product.title} photo ${index + 1}`} />
+                      ))}
+                      {product.product_images.length > 4 && <span className="my-product-gallery-more">+{product.product_images.length - 4}</span>}
+                    </div>
+                  ) : product.image_url ? (
+                    <img className="product-image" src={product.image_url} alt={product.title} />
                   ) : (
                     <span style={{ fontSize: "42px" }}>👟</span>
                   )}
