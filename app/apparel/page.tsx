@@ -75,7 +75,7 @@ export default function ApparelPage() {
               <Link className="apparel-secondary-link" href="/">Back to Sneakers</Link>
             </div>
           </div>
-          <div className="apparel-hero-image" role="img" aria-label="Athletic clothing and lifestyle fashion" />
+          <div className="apparel-hero-image" role="img" aria-label="Athletic clothing and lifestyle fashion"><span className="apparel-coming-soon">COMING SOON</span></div>
           <div className="apparel-hero-index">SM / 02</div>
         </section>
 
@@ -130,7 +130,7 @@ export default function ApparelPage() {
         .apparel-page { max-width:1220px; margin:0 auto; padding:30px 26px 76px; }
         .apparel-hero { min-height:390px; position:relative; display:flex; align-items:center; overflow:hidden; padding:56px 58px; border-radius:24px; color:#fff; background:#08111f; isolation:isolate; }
         .apparel-hero:before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(3,9,19,.98) 0%,rgba(3,9,19,.88) 42%,rgba(3,9,19,.12) 100%); }
-        .apparel-hero-image { position:absolute; z-index:-2; inset:0 0 0 35%; background-image:url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=90"); background-size:cover; background-position:center 38%; }
+        .apparel-hero-image { position:absolute; z-index:-2; inset:0 0 0 35%; background-image:url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=90"); background-size:cover; background-position:center 38%; }\n        .apparel-coming-soon { position:absolute; right:8%; bottom:28px; display:inline-flex; align-items:center; justify-content:center; padding:11px 18px; border:1px solid rgba(255,255,255,.55); border-radius:999px; background:rgba(7,92,229,.94); color:#fff; font-size:12px; font-weight:900; letter-spacing:1.6px; box-shadow:0 8px 24px rgba(0,0,0,.28); backdrop-filter:blur(8px); }
         .apparel-hero-copy { max-width:600px; }
         .apparel-eyebrow { display:inline-flex; align-items:center; gap:9px; color:#c9d8ef; font-size:10px; font-weight:900; letter-spacing:1.8px; }
         .apparel-eyebrow span { width:8px; height:8px; border-radius:50%; background:#1688ff; box-shadow:0 0 15px #1688ff; }
@@ -163,7 +163,7 @@ export default function ApparelPage() {
         @media(max-width:760px) {
           .apparel-page { padding:18px 15px 50px; }
           .apparel-hero { min-height:390px; padding:34px 25px; border-radius:18px; }
-          .apparel-hero-image { left:18%; background-position:58% center; }
+          .apparel-hero-image { left:18%; background-position:58% center; }\n          .apparel-coming-soon { right:18px; bottom:20px; padding:9px 13px; font-size:10px; letter-spacing:1.2px; }
           .apparel-hero:before { background:linear-gradient(90deg,rgba(3,9,19,.96),rgba(3,9,19,.76) 62%,rgba(3,9,19,.28)); }
           .apparel-hero h1 { font-size:clamp(42px,10vw,60px); letter-spacing:-2px; }
           .apparel-hero-copy p { max-width:340px; font-size:13px; }
