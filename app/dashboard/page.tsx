@@ -53,8 +53,6 @@ export default function Dashboard() {
         <Link className="brand" href="/">SOLE MARKET PH</Link>
         <nav>
           <Link href="/">Marketplace</Link>
-          <Link href="/sellers">Seller Directory</Link>
-          <Link href="/settings">Profile Settings</Link>
           <button className="btn seller-dashboard-logout" onClick={logout}>Logout</button>
         </nav>
       </header>
