@@ -43,6 +43,8 @@ type Product = {
   seller_name: string | null;
   image_url: string | null;
   product_images?: { image_url: string; sort_order: number }[];
+  listing_type: "on_hand" | "pre_order";
+  estimated_arrival: string | null;
   status: string;
   created_at: string;
 };
@@ -543,6 +545,10 @@ export default function AdminDashboard() {
                   <p>
                     <strong>Category:</strong> {product.category}
                   </p>
+                  <p>
+                    <strong>Listing Type:</strong> {product.listing_type === "pre_order" ? "PRE-ORDER" : "ON HAND"}
+                  </p>
+                  {product.listing_type === "pre_order" && <p><strong>Estimated Arrival:</strong> {product.estimated_arrival ? new Date(product.estimated_arrival + "T00:00:00").toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" }) : "Not provided"}</p>}
 
                   <p>
                     <strong>Size:</strong> {product.size || "—"}
