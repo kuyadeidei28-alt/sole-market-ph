@@ -112,7 +112,7 @@ export default function Dashboard() {
             <Link className="seller-dashboard-action" href="/sellers">Browse Sellers <span>→</span></Link>
           </article>
 
-          <article className="seller-dashboard-card seller-dashboard-card-wide">
+          <article className="seller-dashboard-card">
             <span className="seller-dashboard-card-icon">↗</span>
             <span className="seller-dashboard-card-kicker">PARTNER PROGRAM</span>
             <h2>Referral Dashboard</h2>
