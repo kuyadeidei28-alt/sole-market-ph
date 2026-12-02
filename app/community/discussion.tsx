@@ -165,14 +165,14 @@ export default function CommunityDiscussion() {
   const active = categories.find((item) => item.id === activeCategory);
 
   return (
-    <section aria-labelledby="discussion-title" style={{ marginTop: 20, padding: "20px 16px", border: "1px solid #d5e3f5", borderRadius: 22, background: "linear-gradient(145deg,#f8fbff,#edf4ff)", boxShadow: "0 12px 32px rgba(15,45,90,.08)" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18 }}>
+    <section aria-labelledby="discussion-title" className="community-discussion-panel" style={{ marginTop: 20, padding: "20px 16px", border: "1px solid #d5e3f5", borderRadius: 22, background: "linear-gradient(145deg,#f8fbff,#edf4ff)", boxShadow: "0 12px 32px rgba(15,45,90,.08)", boxSizing: "border-box", width: "100%", minWidth: 0 }}>
+      <div className="community-discussion-heading" style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18 }}>
         <div aria-hidden="true" style={{ width: 48, height: 48, flex: "0 0 48px", display: "grid", placeItems: "center", borderRadius: 15, background: "linear-gradient(145deg,#1677f8,#0646ad)", color: "#fff", fontSize: 26 }}>✦</div>
         <div style={{ minWidth: 0, flex: 1 }}>
-          <h3 id="discussion-title" style={{ margin: 0, color: "#101827", fontSize: "clamp(19px,4vw,24px)", fontWeight: 900, lineHeight: 1.2 }}>SOLE HYPE Discussions</h3>
-          <p style={{ margin: "5px 0 0", color: "#52627b", fontSize: 12, fontWeight: 600 }}>Real talk. Sneaker culture. Reseller community.</p>
+          <h3 id="discussion-title" style={{ margin: 0, color: "#101827", fontSize: "clamp(19px,4.5vw,24px)", fontWeight: 900, lineHeight: 1.18, letterSpacing: "-.35px", overflowWrap: "normal" }}>SOLE HYPE Discussions</h3>
+          <p style={{ margin: "5px 0 0", color: "#52627b", fontSize: 12, fontWeight: 600, lineHeight: 1.4 }}>Real talk. Sneaker culture. Reseller community.</p>
         </div>
-        <span style={{ padding: "6px 10px", borderRadius: 20, background: "#e0f2fe", color: "#0759b8", fontSize: 10, fontWeight: 900 }}>COMMUNITY</span>
+        <span style={{ flex: "0 0 auto", padding: "6px 11px", borderRadius: 20, background: "#fee2e2", color: "#b91c1c", fontSize: 10, fontWeight: 900, letterSpacing: ".6px" }}>● LIVE</span>
       </div>
 
       <div className="community-discussion-categories">
@@ -271,6 +271,7 @@ export default function CommunityDiscussion() {
       <p style={{ margin: "12px 2px 0", color: "#64748b", fontSize: 11, textAlign: "center" }}>Verified Seller posting · Community guidelines apply · Text-only discussions</p>
       <style>{`
         .community-discussion-categories { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+        @media(max-width:640px) { .community-discussion-panel { margin-left:0!important; margin-right:0!important; width:100%!important; border-radius:16px!important; padding:16px 12px!important; } .community-discussion-heading { gap:9px!important; align-items:flex-start!important; } .community-discussion-heading h3 { font-size:clamp(18px,5vw,22px)!important; } }
         @media(max-width:420px) { .community-discussion-categories { gap:6px; } .community-discussion-categories button { min-height:108px!important; padding:8px 4px!important; border-radius:13px!important; } }
       `}</style>
     </section>
