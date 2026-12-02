@@ -49,10 +49,10 @@ export default function CommunityPage() {
       <section aria-labelledby="community-list-title" style={{ marginBottom: 28 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 12, marginBottom: 14 }}>
           <div>
-            <p style={{ color: "#64748b", fontSize: 12, fontWeight: 800, letterSpacing: 2, margin: 0 }}>DISCOVER MORE GROUPS</p>
+            <p style={{ color: "#32134f", fontSize: 12, fontWeight: 900, letterSpacing: 2, margin: 0 }}>DISCOVER MORE GROUPS</p>
             <h2 id="community-list-title" style={{ fontSize: 24, fontWeight: 850, color: "#111827", margin: "5px 0 0" }}>Sneaker Communities</h2>
           </div>
-          <span style={{ color: "#64748b", fontSize: 12, whiteSpace: "nowrap" }}>Swipe to explore →</span>
+          <span style={{ color: "#32134f", fontSize: 12, fontWeight: 800, whiteSpace: "nowrap" }}>Swipe to explore →</span>
         </div>
         <div style={{
           display: "flex",
@@ -103,18 +103,18 @@ export default function CommunityPage() {
             </article>
           ))}
         </div>
-        <p style={{ color: "#94a3b8", fontSize: 11, lineHeight: 1.5, margin: "2px 2px 0" }}>
+        <p style={{ color: "#32134f", fontSize: 12, fontWeight: 700, lineHeight: 1.6, margin: "2px 2px 0" }}>
           Member counts shown are from the screenshots provided. Automatic live updates are not connected yet.
         </p>
       </section>
 
-      <section className="community-welcome-section" style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 16, padding: 24, minWidth: 0 }}>
+      <section className="community-welcome-section" style={{ background: "#fff", color: "#182235", border: "1px solid #e2e8f0", borderRadius: 16, padding: 24, minWidth: 0, boxShadow: "0 10px 28px rgba(35,12,60,.12)" }}>
         <h2 style={{ fontSize: 24, fontWeight: 800, marginBottom: 10 }}>Welcome, sneakerheads!</h2>
-        <p style={{ color: "#475569", lineHeight: 1.7 }}>
+        <p style={{ color: "#344054", lineHeight: 1.7 }}>
           Join discussions, share your sneaker finds, ask for legit checks, and connect with fellow members
           in our public Facebook group.
         </p>
-        <p style={{ color: "#64748b", fontSize: 13, marginTop: 16 }}>
+        <p style={{ color: "#475467", fontSize: 13, marginTop: 16 }}>
           Facebook posts and group messages remain on Facebook. Community Discussion is a text-only space for sneakerheads and resellers.
         </p>
 
@@ -137,7 +137,7 @@ export default function CommunityPage() {
 
         @media (max-width: 640px) {
           .community-page-main { padding: 18px 10px 40px !important; }
-          .community-welcome-section { padding: 18px 0 22px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; }
+          .community-welcome-section { padding: 18px 14px 22px !important; border: 1px solid #e2e8f0 !important; border-radius: 16px !important; background: #fff !important; }
           .community-welcome-section > h2, .community-welcome-section > p { margin-left: 12px !important; margin-right: 12px !important; }
           .community-welcome-section > h2 { font-size: 22px !important; }
           .community-welcome-section > p { line-height: 1.55 !important; }
