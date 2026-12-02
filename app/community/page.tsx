@@ -124,13 +124,14 @@ export default function CommunityPage() {
 
       <style>{`
         body:has(.community-page-main) {
-          background:
-            radial-gradient(ellipse at 8% 18%, rgba(255,92,190,.56) 0%, transparent 38%),
-            radial-gradient(ellipse at 92% 74%, rgba(255,174,76,.55) 0%, transparent 36%),
-            linear-gradient(155deg,#4b168f 0%,#8520b4 25%,#d92caa 49%,#f65c9a 67%,#ff8a62 84%,#ffb94f 100%) !important;
-          background-attachment: fixed !important;
+          background: #ffffff !important;
+          background-image: none !important;
         }
-        .community-page-main { min-height: calc(100vh - 76px); }
+        .community-page-main {
+          background: #ffffff !important;
+          color: #182235;
+          min-height: calc(100vh - 76px);
+        }
 
         @media (max-width: 640px) {
           .community-page-main { padding: 18px 10px 40px !important; }
