@@ -422,11 +422,10 @@ export default function Home() {
     .messenger-url { gap: 6px; padding: 8px; font-size: 9px; }
     .message-seller-btn-messenger { min-height: 39px; font-size: 11px; }
     .messenger-logo { flex-basis: 20px; width: 20px; height: 20px; }
-  }
-`}
   .product-photo-gallery{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;padding:6px;box-sizing:border-box}
   .product-photo-gallery-item{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;border-radius:7px;background:#f4f6fa}
   .product-photo-more{position:absolute;right:10px;bottom:10px;padding:4px 7px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;font-size:11px;font-weight:800}
+` }
       </style>
 
       <footer className="site-footer"><div className="footer-inner"><Link className="brand footer-brand" href="/"><img className="brand-mark-image" src="/sole-market-logo.svg" alt="Sole Market PH logo" /><span>SOLE MARKET <b>PH</b></span></Link><span>Connecting shoe buyers and sellers across the Philippines.</span><nav aria-label="Legal links" style={{display:"flex",flexWrap:"wrap",gap:"12px",fontSize:11,fontWeight:700}}><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms</Link><Link href="/community-guidelines">Community Guidelines</Link><Link href="/support">Support</Link><Link href="/account-deletion">Account Deletion</Link></nav><span>© {new Date().getFullYear()} SOLE MARKET PH</span></div></footer>
