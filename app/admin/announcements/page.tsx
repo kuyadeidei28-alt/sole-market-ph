@@ -11,6 +11,7 @@ export default function AdminAnnouncementsPage() {
   const router = useRouter();
   const [loading,setLoading] = useState(true);
   const [sending,setSending] = useState(false);
+  const [deletingId,setDeletingId] = useState<string | null>(null);
   const [title,setTitle] = useState("");
   const [body,setBody] = useState("");
   const [url,setUrl] = useState("/announcements");
@@ -32,6 +33,25 @@ export default function AdminAnnouncementsPage() {
     setLoading(false);
   }
   useEffect(()=>{ void load(); },[]);
+
+  async function deleteAnnouncement(item: Announcement) {
+    if (!supabase) return;
+    if (!window.confirm("Delete this announcement permanently? It will also disappear from the website ticker.")) return;
+    setDeletingId(item.id); setError(""); setStatus("");
+    try {
+      const { error: deleteError } = await supabase
+        .from("announcements")
+        .delete()
+        .eq("id", item.id);
+      if (deleteError) throw deleteError;
+      setHistory(current => current.filter(entry => entry.id !== item.id));
+      setStatus("Announcement deleted successfully.");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Unable to delete announcement.");
+    } finally {
+      setDeletingId(null);
+    }
+  }
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
@@ -83,7 +103,15 @@ export default function AdminAnnouncementsPage() {
           <h2 style={s.subheading}>Recent announcements</h2>
           {history.length===0 ? <p style={s.muted}>No announcements yet.</p> : history.map(item=>(
             <article key={item.id} style={s.history}>
-              <div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}><strong>{item.title}</strong><small>{new Date(item.created_at).toLocaleString()}</small></div>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+                <strong>{item.title}</strong>
+                <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
+                  <small>{new Date(item.created_at).toLocaleString()}</small>
+                  <button type="button" onClick={() => void deleteAnnouncement(item)} disabled={deletingId===item.id} style={s.delete}>
+                    {deletingId===item.id ? "Deleting…" : "Delete"}
+                  </button>
+                </div>
+              </div>
               <p style={s.muted}>{item.body}</p><small>Sent: {item.sent_count} · Failed: {item.failed_count}</small>
             </article>
           ))}
@@ -110,4 +138,5 @@ const s:Record<string,React.CSSProperties>={
  error:{padding:12,borderRadius:10,background:"#fee2e2",color:"#991b1b"},
  success:{padding:12,borderRadius:10,background:"#dcfce7",color:"#166534"},
  history:{borderTop:"1px solid #e2e8f0",padding:"15px 0"},
+ delete:{border:"1px solid #fecaca",borderRadius:9,padding:"8px 12px",background:"#fff1f2",color:"#b91c1c",fontWeight:850,fontSize:12,cursor:"pointer"},
 };
