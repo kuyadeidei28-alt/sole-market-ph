@@ -42,6 +42,9 @@ type Product = {
   messenger_url: string;
   seller_name: string | null;
   image_url: string | null;
+  product_images?: { image_url: string; sort_order: number }[];
+  listing_type: "on_hand" | "pre_order";
+  estimated_arrival: string | null;
   status: string;
   created_at: string;
 };
@@ -135,7 +138,18 @@ export default function AdminDashboard() {
       const loadedPayments = (paymentRows || []) as Payment[];
       setPayments(loadedPayments);
 
-      setProducts((productRows || []) as Product[]);
+      const loadedProducts = (productRows || []) as Product[];
+      const { data: productImageRows, error: productImagesError } = loadedProducts.length
+        ? await client.from("product_images").select("product_id,image_url,sort_order").in("product_id", loadedProducts.map(product => product.id))
+        : { data: [], error: null };
+      if (productImagesError) throw productImagesError;
+      const productImagesById = new Map<string, { image_url: string; sort_order: number }[]>();
+      for (const image of productImageRows || []) {
+        const current = productImagesById.get(image.product_id) || [];
+        current.push({ image_url: image.image_url, sort_order: image.sort_order });
+        productImagesById.set(image.product_id, current);
+      }
+      setProducts(loadedProducts.map(product => ({ ...product, product_images: productImagesById.get(product.id) || [] })));
       const countResults = await Promise.allSettled([
         client.from("profiles").select("id", { count: "exact", head: true }),
         client.from("profiles").select("id", { count: "exact", head: true }).eq("role", "seller"),
@@ -419,6 +433,7 @@ export default function AdminDashboard() {
 
           <div style={styles.actions}>
             <span style={{ color: "#64748b", fontSize: 12, fontWeight: 700 }}>Live admin overview</span>
+            <Link href="/admin/analytics" style={{ ...styles.refresh, textDecoration: "none" }}>Marketplace Analytics ↗</Link>
             <button style={styles.refresh} disabled={busy !== ""} onClick={refreshDashboard}>↻ Refresh data</button>
           </div>
         </header>
@@ -507,12 +522,15 @@ export default function AdminDashboard() {
           ) : (
             products.map((product) => (
               <div key={product.id} style={styles.productItem}>
-                {product.image_url ? (
-                  <img
-                    src={product.image_url}
-                    alt={product.title}
-                    style={styles.productImage}
-                  />
+                {product.product_images && product.product_images.length > 0 ? (
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 88px)", gap: 5, alignContent: "start" }}>
+                    {[...product.product_images].sort((a,b) => a.sort_order - b.sort_order).slice(0,4).map((photo,index) => (
+                      <img key={photo.image_url} src={photo.image_url} alt={`${product.title} photo ${index + 1}`} style={{ ...styles.productImage, width: 88, height: 88 }} />
+                    ))}
+                    {product.product_images.length > 4 && <span style={{ color: "#64748b", fontSize: 11 }}>+{product.product_images.length - 4} more photos</span>}
+                  </div>
+                ) : product.image_url ? (
+                  <img src={product.image_url} alt={product.title} style={styles.productImage} />
                 ) : (
                   <div style={styles.noImage}>No Product Photo</div>
                 )}
@@ -527,6 +545,10 @@ export default function AdminDashboard() {
                   <p>
                     <strong>Category:</strong> {product.category}
                   </p>
+                  <p>
+                    <strong>Listing Type:</strong> {product.listing_type === "pre_order" ? "PRE-ORDER" : "ON HAND"}
+                  </p>
+                  {product.listing_type === "pre_order" && <p><strong>Estimated Arrival:</strong> {product.estimated_arrival ? new Date(product.estimated_arrival + "T00:00:00").toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" }) : "Not provided"}</p>}
 
                   <p>
                     <strong>Size:</strong> {product.size || "—"}

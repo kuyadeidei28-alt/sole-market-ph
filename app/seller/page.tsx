@@ -8,12 +8,14 @@ export default function Seller() {
   const [title, setTitle] = useState("");
   const [brand, setBrand] = useState("");
   const [category, setCategory] = useState("Sneakers");
+  const [listingType, setListingType] = useState<"on_hand" | "pre_order">("on_hand");
+  const [estimatedArrival, setEstimatedArrival] = useState("");
   const [size, setSize] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [messenger, setMessenger] = useState("");
   const [seller, setSeller] = useState("");
-  const [photo, setPhoto] = useState<File | null>(null);
+  const [photos, setPhotos] = useState<File[]>([]);
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
@@ -106,15 +108,20 @@ export default function Seller() {
     }
     if (submitting) return;
 
-    if (photo) {
-      if (!photo.type.startsWith("image/")) {
-        setMessage("Please select a valid image file.");
-        return;
-      }
-      if (photo.size > 5 * 1024 * 1024) {
-        setMessage("Photo must not exceed 5 MB.");
-        return;
-      }
+    if (listingType === "pre_order" && !estimatedArrival) {
+      setMessage("Please provide the estimated arrival date for a Pre-Order listing.");
+      return;
+    }
+    if (photos.length > 20) {
+      setMessage("You can upload a maximum of 20 product photos.");
+      return;
+    }
+    const invalidPhoto = photos.find(file =>
+      !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024
+    );
+    if (invalidPhoto) {
+      setMessage("Each photo must be JPG, PNG, or WEBP and must not exceed 5 MB.");
+      return;
     }
 
     setSubmitting(true);
@@ -158,20 +165,22 @@ export default function Seller() {
         return;
       }
 
-      let imageUrl: string | null = null;
-      let uploadedPath: string | null = null;
-      if (photo) {
-        const ext = photo.name.split(".").pop()?.toLowerCase() || "jpg";
-        uploadedPath = `${user.id}/${crypto.randomUUID()}.${ext}`;
+      const uploadedImages: { image_url: string; storage_path: string; sort_order: number }[] = [];
+      for (let index = 0; index < photos.length; index += 1) {
+        const file = photos[index];
+        const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+        const storagePath = `${user.id}/${crypto.randomUUID()}.${extension}`;
         const { error: uploadError } = await supabase.storage.from("product-images")
-          .upload(uploadedPath, photo, { upsert: false });
+          .upload(storagePath, file, { upsert: false, contentType: file.type });
         if (uploadError) {
+          if (uploadedImages.length) await supabase.storage.from("product-images").remove(uploadedImages.map(item => item.storage_path));
           setMessage(`Photo upload failed: ${uploadError.message}`);
           return;
         }
-        const { data } = supabase.storage.from("product-images").getPublicUrl(uploadedPath);
-        imageUrl = data.publicUrl;
+        const { data } = supabase.storage.from("product-images").getPublicUrl(storagePath);
+        uploadedImages.push({ image_url: data.publicUrl, storage_path: storagePath, sort_order: index });
       }
+      const imageUrl = uploadedImages[0]?.image_url ?? null;
 
       const { data: createdProduct, error } = await supabase.from("products").insert({
         seller_id: user.id,
@@ -184,11 +193,13 @@ export default function Seller() {
         messenger_url: messenger.trim(),
         seller_name: seller.trim() || null,
         image_url: imageUrl,
+        listing_type: listingType,
+        estimated_arrival: listingType === "pre_order" ? estimatedArrival : null,
         status: "pending"
       }).select("id,status").single();
 
       if (error) {
-        if (uploadedPath) await supabase.storage.from("product-images").remove([uploadedPath]);
+        if (uploadedImages.length) await supabase.storage.from("product-images").remove(uploadedImages.map(item => item.storage_path));
         if (error.code === "42501" || error.message.toLowerCase().includes("row-level security")) {
           setMessage("You currently do not have permission to post. Please check your seller subscription or the free posting promo.");
         } else {
@@ -197,12 +208,33 @@ export default function Seller() {
         return;
       }
 
-      setMessage(createdProduct?.status === "approved"
-        ? "Listing posted successfully! Your product is now ON HAND under the temporary free-posting mode."
-        : "Listing submitted successfully! It is pending admin review. Seller subscription and full verification are required while subscriptions are ON.");
+      if (uploadedImages.length) {
+        const { error: imageRowsError } = await supabase.from("product_images").insert(
+          uploadedImages.map(item => ({
+            product_id: createdProduct.id,
+            seller_id: user.id,
+            image_url: item.image_url,
+            storage_path: item.storage_path,
+            sort_order: item.sort_order
+          }))
+        );
+        if (imageRowsError) {
+          await supabase.from("products").delete().eq("id", createdProduct.id).eq("seller_id", user.id);
+          await supabase.storage.from("product-images").remove(uploadedImages.map(item => item.storage_path));
+          setMessage(`Product photos could not be saved: ${imageRowsError.message}. Your listing was not published.`);
+          return;
+        }
+      }
 
-      setTitle(""); setBrand(""); setCategory("Sneakers"); setSize(""); setPrice("");
-      setDescription(""); setMessenger(""); setSeller(""); setPhoto(null);
+      const listingLabel = listingType === "pre_order" ? "PRE-ORDER" : "ON HAND";
+      setMessage(createdProduct?.status === "approved"
+        ? listingType === "pre_order"
+          ? `Pre-Order listing saved with ${uploadedImages.length} photo(s). It remains hidden from buyers while the Pre-Order section is Coming Soon.`
+          : `Listing posted successfully with ${uploadedImages.length} photo(s)! Your product is now ON HAND.`
+        : `${listingLabel} listing submitted with ${uploadedImages.length} photo(s)! It is pending admin review.`);
+
+      setTitle(""); setBrand(""); setCategory("Sneakers"); setListingType("on_hand"); setEstimatedArrival(""); setSize(""); setPrice("");
+      setDescription(""); setMessenger(""); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
       setMessage("Something went wrong. Please try again.");
@@ -292,6 +324,18 @@ export default function Seller() {
                 <input id="listing-brand" value={brand} onChange={e => setBrand(e.target.value)} placeholder="e.g. Nike, Adidas, New Balance" />
               </div>
               <div className="listing-field">
+                <label htmlFor="listing-type">Listing type <em>*</em></label>
+                <select id="listing-type" required value={listingType} onChange={e => setListingType(e.target.value as "on_hand" | "pre_order")}>
+                  <option value="on_hand">On Hand — Ready stock</option>
+                  <option value="pre_order">Pre-Order — Advance order</option>
+                </select>
+                <small>Pre-Order listings stay hidden from buyers until the Pre-Order section launches.</small>
+              </div>
+              {listingType === "pre_order" && <div className="listing-field">
+                <label htmlFor="listing-eta">Estimated arrival date (ETA) <em>*</em></label>
+                <input id="listing-eta" required type="date" min={new Date().toISOString().slice(0, 10)} value={estimatedArrival} onChange={e => setEstimatedArrival(e.target.value)} />
+              </div>}
+              <div className="listing-field">
                 <label htmlFor="listing-category">Category <em>*</em></label>
                 <select id="listing-category" value={category} onChange={e => setCategory(e.target.value)}>
                   <option>Sneakers</option><option>Running</option><option>Casual</option><option>Formal</option><option>Sandals</option><option>Others</option>
@@ -320,16 +364,28 @@ export default function Seller() {
           <section className="listing-form-section listing-media-section">
             <div className="listing-section-heading">
               <span className="listing-section-icon">▧</span>
-              <div><h2>Product Photo</h2><p>Upload a clear, actual photo of the item.</p></div>
+              <div><h2>Product Photos</h2><p>Add multiple clear, actual photos of the item.</p></div>
             </div>
             <label className="listing-upload" htmlFor="listing-photo">
               <span className="listing-upload-symbol">↑</span>
-              <strong>{photo ? photo.name : "Choose product photo"}</strong>
+              <strong>{photos.length ? `${photos.length} photos selected` : "Choose product photos"}</strong>
               <span>Tap to browse your device</span>
-              <small>JPG, PNG, WEBP · Maximum 5 MB · 1 photo</small>
-              <input ref={fileInputRef} id="listing-photo" type="file" accept="image/*" onChange={e => setPhoto(e.target.files?.[0] || null)} />
+              <small>JPG, PNG, WEBP · Maximum 5 MB each · Up to 20 photos</small>
+              <input ref={fileInputRef} id="listing-photo" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => {
+                const selected = Array.from(e.target.files || []);
+                if (selected.length > 20) {
+                  setMessage("You can upload a maximum of 20 product photos.");
+                  e.target.value = "";
+                  setPhotos([]);
+                  return;
+                }
+                setPhotos(selected);
+              }} />
             </label>
-            {photo && <button className="listing-remove-photo" type="button" onClick={() => { setPhoto(null); if (fileInputRef.current) fileInputRef.current.value = ""; }}>Remove selected photo</button>}
+            {photos.length > 0 && <div style={{display:"grid",gap:6,margin:"12px 0 18px",color:"#52627a",fontSize:12,overflowWrap:"anywhere"}}>
+              {photos.map((file, index) => <span key={`${file.name}-${index}`} style={{padding:"7px 10px",border:"1px solid #e2e8f0",borderRadius:8,background:"#f8fafc"}}>{index + 1}. {file.name}</span>)}
+              <button className="listing-remove-photo" type="button" onClick={() => { setPhotos([]); if (fileInputRef.current) fileInputRef.current.value = ""; }}>Remove all photos</button>
+            </div>}
             <div className="listing-field listing-description">
               <label htmlFor="listing-description">Description</label>
               <textarea id="listing-description" rows={5} maxLength={500} value={description} onChange={e => setDescription(e.target.value)} placeholder="Add details about condition, inclusions, box, tags, and other useful information." />
@@ -345,7 +401,7 @@ export default function Seller() {
               <p>✓ &nbsp;Provide accurate brand, size, and price details.</p>
               <p>✓ &nbsp;No counterfeit, replica, or misleading listings.</p>
             </div>
-            <p className="listing-onhand-note"><strong>Listing status:</strong> New listings are automatically marked <b>On Hand</b> under the current marketplace settings.</p>
+            <p className="listing-onhand-note"><strong>Listing status:</strong> {listingType === "pre_order" ? <>This listing will be marked <b>Pre-Order</b> and remain hidden from buyers while the section is Coming Soon.</> : <>This listing will be marked <b>On Hand</b> and shown after approval.</>}</p>
           </section>
 
           <button className="listing-submit" type="submit" disabled={submitting || !signedInEmail || verificationStatus === "checking" || verificationStatus === "not_submitted" || verificationStatus === "rejected" || verificationStatus === "suspended" || verificationStatus === "unavailable" || (subscriptionModeEnabled && verificationStatus !== "verified")}>
