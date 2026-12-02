@@ -52,7 +52,7 @@ export default function ApparelPage() {
           </Link>
           <nav className="main-nav" aria-label="Main navigation">
             <Link href="/">Marketplace</Link>
-            <Link className="nav-active" href="/apparel">Apparel &amp; Accessories</Link>
+            <Link className="nav-active" href="/apparel">Essentials</Link>
             <Link href="/community">Community</Link>
             <Link className="main-nav-company-link" href="/company-legal">Company &amp; Legal</Link>
           </nav>
@@ -68,7 +68,7 @@ export default function ApparelPage() {
         <section className="apparel-hero">
           <div className="apparel-hero-copy">
             <span className="apparel-eyebrow"><span /> MORE THAN SNEAKERS</span>
-            <h1>APPAREL <em>&amp;</em><br />ACCESSORIES</h1>
+            <h1>ESSENTIALS</h1>
             <p>Explore sportswear, everyday essentials, bags, and accessories — all in one place.</p>
             <div className="apparel-hero-actions">
               <a className="apparel-primary-link" href="#categories">Explore Categories <span>↓</span></a>
@@ -87,7 +87,7 @@ export default function ApparelPage() {
           <p>From training days to everyday fits, discover more essentials from the SOLE MARKET PH community.</p>
         </section>
 
-        <section className="apparel-category-grid" aria-label="Apparel and accessories categories">
+        <section className="apparel-category-grid" aria-label="Essentials categories">
           {categories.map((category) => (
             <article className="apparel-category-card" key={category.title}>
               <div className="apparel-category-image" style={{ backgroundImage: `url("${category.image}")` }}>
@@ -108,7 +108,7 @@ export default function ApparelPage() {
           <span className="apparel-note-mark">SM</span>
           <div>
             <strong>More categories. One community.</strong>
-            <p>This is a design preview. Apparel and accessories listings will be enabled after the product categories and seller posting flow are connected.</p>
+            <p>This is a design preview. Essentials listings will be enabled after the product categories and seller posting flow are connected.</p>
           </div>
           <Link href="/">Explore Sneakers <span>↗</span></Link>
         </section>
