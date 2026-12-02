@@ -2037,3 +2037,43 @@ html[data-theme="dark"] .site-header .main-nav-info-group a:hover{
   .site-header .main-nav-info-group{flex:0 0 auto;gap:4px;padding:4px;border-radius:13px}
   .site-header .main-nav-info-group a{min-height:42px;padding:7px 9px;border-radius:10px;font-size:12px}
 }
+
+
+/* Company & Legal navigation label with two independent action bars. */
+.site-header .main-nav-info-section{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:5px;
+  flex:0 0 auto;
+}
+.site-header .main-nav-info-heading{
+  padding-left:8px;
+  color:#748197;
+  font-size:9px;
+  line-height:1.2;
+  font-weight:900;
+  letter-spacing:1.15px;
+}
+.site-header .main-nav-info-group{
+  align-self:stretch;
+}
+.site-header .main-nav-info-group a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  white-space:nowrap;
+}
+.site-header .main-nav-info-group a svg{
+  width:19px;
+  height:19px;
+  flex:0 0 19px;
+}
+html[data-theme="dark"] .site-header .main-nav-info-heading{color:#a8b6ca}
+@media(max-width:640px){
+  .site-header .main-nav-info-section{gap:4px}
+  .site-header .main-nav-info-heading{font-size:8px;letter-spacing:1px;padding-left:5px}
+  .site-header .main-nav-info-group a{gap:5px}
+  .site-header .main-nav-info-group a svg{width:16px;height:16px;flex-basis:16px}
+}
