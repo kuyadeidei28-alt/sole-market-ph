@@ -433,6 +433,7 @@ export default function AdminDashboard() {
 
           <div style={styles.actions}>
             <span style={{ color: "#64748b", fontSize: 12, fontWeight: 700 }}>Live admin overview</span>
+            <Link href="/admin/announcements" style={{ ...styles.refresh, textDecoration: "none" }}>📣 Announcements</Link>
             <Link href="/admin/analytics" style={{ ...styles.refresh, textDecoration: "none" }}>Marketplace Analytics ↗</Link>
             <button style={styles.refresh} disabled={busy !== ""} onClick={refreshDashboard}>↻ Refresh data</button>
           </div>
