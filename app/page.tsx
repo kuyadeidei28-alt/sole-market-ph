@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { trackMarketplaceEvent } from "@/lib/analytics";
@@ -30,8 +30,6 @@ export default function Home() {
   const [loadError, setLoadError] = useState("");
   const [sort, setSort] = useState("newest");
   const [heroSlide, setHeroSlide] = useState(0);
-  const [companyMenuOpen, setCompanyMenuOpen] = useState(false);
-  const mainNavRef = useRef<HTMLElement | null>(null);
   const heroImages = [
     "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=85",
     "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=85",
@@ -56,26 +54,6 @@ export default function Home() {
     }, 700);
     return () => window.clearTimeout(timer);
   }, [query]);
-
-  useEffect(() => {
-    if (window.innerWidth > 900) return;
-    const nav = mainNavRef.current;
-    if (!nav) return;
-    const links = Array.from(nav.querySelectorAll("a"));
-    if (links.length < 2) return;
-    let index = 0;
-    const timer = window.setInterval(() => {
-      const current = links[index];
-      if (current) {
-        nav.scrollTo({
-          left: Math.max(0, current.offsetLeft - nav.offsetLeft),
-          behavior: "smooth"
-        });
-      }
-      index = (index + 1) % links.length;
-    }, 3000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -176,34 +154,13 @@ export default function Home() {
             <img className="brand-mark-image" src="/sole-market-logo.svg" alt="Sole Market PH logo" />
             <span>SOLE MARKET <b>PH</b></span>
           </Link>
-          <nav ref={mainNavRef} className="main-nav" aria-label="Main navigation">
+          <nav className="main-nav" aria-label="Main navigation">
             <Link className="nav-active" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 5 5h14l2 5.5M4 10.5V20h16v-9.5M3 10.5c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg><span>Marketplace</span></Link>
             <Link href="/community"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.4-4 2.7-6 6.5-6s6.1 2 6.5 6M15 14.5c3.5-.2 5.5 1.5 6 4.5"/></svg><span>Community</span></Link>
-            <div className="main-nav-company-menu">
-              <button
-                type="button"
-                className="main-nav-company-trigger"
-                aria-expanded={companyMenuOpen}
-                aria-haspopup="true"
-                onClick={() => setCompanyMenuOpen(value => !value)}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
-                <span>Company &amp; Legal</span>
-                <svg className="company-menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
-              {companyMenuOpen && (
-                <div className="main-nav-company-dropdown" role="menu">
-                  <Link href="/privacy-policy" role="menuitem" onClick={() => setCompanyMenuOpen(false)}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5.5c0 5-3.2 8.5-8 10-4.8-1.5-8-5-8-10V6l8-3.5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
-                    <span>Privacy Policy</span>
-                  </Link>
-                  <Link href="/about" role="menuitem" onClick={() => setCompanyMenuOpen(false)}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
-                    <span>About Us</span>
-                  </Link>
-                </div>
-              )}
-            </div>
+            <Link className="main-nav-company-link" href="/company-legal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
+              <span>Company &amp; Legal</span>
+            </Link>
           </nav>
           <div className="header-actions">
             <Link className="login-link" href="/login">Seller Login</Link>
