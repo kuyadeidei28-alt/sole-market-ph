@@ -320,11 +320,11 @@ export default function Home() {
 
 
 <style jsx>{`
-  .announcement-marquee { display:flex; align-items:center; width:100%; min-height:44px; margin:0 0 16px; overflow:hidden; border:1px solid #dbe7fb; border-radius:12px; background:linear-gradient(90deg,#eff6ff,#fff 48%,#eff6ff); box-shadow:0 5px 16px rgba(15,55,110,.06); }
-  .announcement-label { position:relative; z-index:1; display:flex; align-items:center; align-self:stretch; flex:0 0 auto; padding:0 13px; background:#075ce5; color:#fff; font-size:9px; font-weight:900; letter-spacing:1px; white-space:nowrap; }
+  .announcement-marquee { display:flex; align-items:center; width:100%; min-height:44px; margin:0 0 16px; overflow:hidden; border:1px solid #fecaca; border-radius:12px; background:linear-gradient(90deg,#fff1f2,#fff 48%,#fff1f2); box-shadow:0 5px 16px rgba(127,29,29,.10); }
+  .announcement-label { position:relative; z-index:1; display:flex; align-items:center; align-self:stretch; flex:0 0 auto; padding:0 13px; background:#b91c1c; color:#fff; font-size:9px; font-weight:900; letter-spacing:1px; white-space:nowrap; }
   .announcement-track-wrap { min-width:0; flex:1; overflow:hidden; }
-  .announcement-track { display:flex; align-items:center; width:max-content; gap:25px; padding-left:22px; animation:announcement-scroll 34s linear infinite; color:#1d3558; font-size:11px; font-weight:850; letter-spacing:.65px; white-space:nowrap; }
-  .announcement-track i { color:#075ce5; font-size:14px; font-style:normal; }
+  .announcement-track { display:flex; align-items:center; width:max-content; gap:25px; padding-left:22px; animation:announcement-scroll 34s linear infinite; color:#ffffff; font-size:11px; font-weight:850; letter-spacing:.65px; white-space:nowrap; }
+  .announcement-track i { color:#b91c1c; font-size:14px; font-style:normal; }
   .announcement-marquee:hover .announcement-track { animation-play-state:paused; }
   @keyframes announcement-scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
   @media(prefers-reduced-motion:reduce) { .announcement-track { animation:none; } }
