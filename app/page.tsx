@@ -261,8 +261,14 @@ export default function Home() {
             </div>
           </div>
 
-          {loadError && <div className="notice" role="alert">{loadError}</div>}
-          {loading ? <div className="empty-state"><div className="loading-dot" /><p>Loading listings...</p></div> : filtered.length === 0 ? (
+          {loading ? <div className="empty-state"><div className="loading-dot" /><p>Loading listings...</p></div> : loadError ? (
+            <div className="empty-state" role="alert">
+              <div className="empty-icon">⚠️</div>
+              <h3>Marketplace temporarily unavailable</h3>
+              <p>{loadError}</p>
+              <button className="btn" type="button" onClick={() => window.location.reload()}>Try Again</button>
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="empty-state"><div className="empty-icon">👟</div><h3>{query ? "No shoes found" : "No On Hand listings yet"}</h3><p>{query ? "Try another shoe name, brand, or keyword." : "New seller listings appear here as On Hand after marketplace review."}</p>{query && <button className="btn" onClick={() => setQuery("")}>Clear Search</button>}</div>
           ) : (
             <div className="product-grid">
