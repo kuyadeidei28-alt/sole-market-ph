@@ -2275,3 +2275,83 @@ html[data-theme="dark"] .site-header .main-nav .main-nav-company-link:hover{
   .site-header .main-nav .main-nav-company-link{min-height:42px;padding:8px 10px;gap:6px}
   .site-header .main-nav .main-nav-company-link svg{width:16px;height:16px;flex-basis:16px}
 }
+
+
+/* GTA 6 sunset palette — Seller Dashboard preview only */
+.seller-dashboard-page {
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(255,92,190,.56) 0%, transparent 38%),
+    radial-gradient(ellipse at 92% 74%, rgba(255,174,76,.55) 0%, transparent 36%),
+    linear-gradient(155deg,#4b168f 0%,#8520b4 25%,#d92caa 49%,#f65c9a 67%,#ff8a62 84%,#ffb94f 100%) !important;
+  color:#171329;
+}
+.seller-dashboard-page::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.42;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.24),transparent 42%),
+    linear-gradient(180deg,transparent 68%,rgba(255,176,89,.2));
+}
+.seller-dashboard-top {
+  background:rgba(255,255,255,.78) !important;
+  border-bottom:1px solid rgba(255,255,255,.38) !important;
+  box-shadow:0 8px 28px rgba(50,12,85,.12);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.seller-dashboard-top .brand,
+.seller-dashboard-top nav a { color:#25143e !important; }
+.seller-dashboard-main { position:relative; z-index:1; }
+.seller-dashboard-heading {
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:24px;
+  background:rgba(255,255,255,.17);
+  box-shadow:0 12px 38px rgba(56,12,84,.12);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.seller-dashboard-heading h1,
+.seller-dashboard-heading p,
+.seller-dashboard-eyebrow { color:#211331 !important; }
+.seller-dashboard-account {
+  background:rgba(255,255,255,.82) !important;
+  border:1px solid rgba(255,255,255,.65) !important;
+  box-shadow:0 8px 24px rgba(44,12,72,.12);
+}
+.seller-dashboard-card {
+  background:rgba(255,255,255,.92) !important;
+  border:1px solid rgba(255,255,255,.78) !important;
+  box-shadow:0 14px 34px rgba(52,14,81,.16) !important;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.seller-dashboard-footer { color:#35184d !important; }
+html[data-theme="dark"] .seller-dashboard-page {
+  background:
+    radial-gradient(ellipse at 8% 18%,rgba(255,92,190,.5) 0%,transparent 38%),
+    radial-gradient(ellipse at 92% 74%,rgba(255,174,76,.48) 0%,transparent 36%),
+    linear-gradient(155deg,#351064 0%,#651486 25%,#b5218d 49%,#d94b82 67%,#e87858 84%,#eaa345 100%) !important;
+}
+html[data-theme="dark"] .seller-dashboard-heading { background:rgba(255,255,255,.16) !important; }
+html[data-theme="dark"] .seller-dashboard-heading h1,
+html[data-theme="dark"] .seller-dashboard-heading p,
+html[data-theme="dark"] .seller-dashboard-eyebrow { color:#fff !important; }
+html[data-theme="dark"] .seller-dashboard-card {
+  background:rgba(255,255,255,.94) !important;
+  color:#171329 !important;
+}
+html[data-theme="dark"] .seller-dashboard-card h2,
+html[data-theme="dark"] .seller-dashboard-card p,
+html[data-theme="dark"] .seller-dashboard-card-kicker { color:#171329 !important; }
+@media(max-width:700px) {
+  .seller-dashboard-heading { background:rgba(255,255,255,.2); }
+  .seller-dashboard-card { background:rgba(255,255,255,.95) !important; }
+}
