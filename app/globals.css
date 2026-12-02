@@ -2251,3 +2251,27 @@ html[data-theme="dark"] .company-legal-card-icon{background:#1d365b;color:#8dbbf
   .company-legal-card-icon svg{width:22px;height:22px}
   .company-legal-card-copy strong{font-size:17px}
 }
+
+
+.site-header .main-nav .main-nav-company-link{
+  display:inline-flex;align-items:center;gap:8px;min-height:48px;
+  padding:10px 14px;border:1px solid #d8e3f2;border-radius:13px;
+  background:#fff;color:#263247;white-space:nowrap;
+}
+.site-header .main-nav .main-nav-company-link:hover{
+  background:#eaf2ff;border-color:#a9caff;color:var(--blue);
+}
+.site-header .main-nav .main-nav-company-link svg{
+  width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+html[data-theme="dark"] .site-header .main-nav .main-nav-company-link{
+  background:#1b2a40;border-color:#35445b;color:#f3f6fc;
+}
+html[data-theme="dark"] .site-header .main-nav .main-nav-company-link:hover{
+  background:#243b5d;border-color:#4779bd;color:#fff;
+}
+@media(max-width:640px){
+  .site-header .main-nav .main-nav-company-link{min-height:42px;padding:8px 10px;gap:6px}
+  .site-header .main-nav .main-nav-company-link svg{width:16px;height:16px;flex-basis:16px}
+}
