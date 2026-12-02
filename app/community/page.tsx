@@ -103,9 +103,6 @@ export default function CommunityPage() {
             </article>
           ))}
         </div>
-        <p style={{ color: "#32134f", fontSize: 12, fontWeight: 700, lineHeight: 1.6, margin: "2px 2px 0" }}>
-          Member counts shown are from the screenshots provided. Automatic live updates are not connected yet.
-        </p>
       </section>
 
       <section className="community-welcome-section" style={{ background: "#fff", color: "#182235", border: "1px solid #e2e8f0", borderRadius: 16, padding: 24, minWidth: 0, boxShadow: "0 10px 28px rgba(35,12,60,.12)" }}>
