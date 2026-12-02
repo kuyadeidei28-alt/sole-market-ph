@@ -75,7 +75,8 @@ export default function ApparelPage() {
               <Link className="apparel-secondary-link" href="/">Back to Sneakers</Link>
             </div>
           </div>
-          <div className="apparel-hero-image" role="img" aria-label="Athletic clothing and lifestyle fashion" />\n          <div className="apparel-coming-soon" aria-label="Essentials coming soon">COMING SOON</div>
+          <div className="apparel-hero-image" role="img" aria-label="Athletic clothing and lifestyle fashion" />
+          <div className="apparel-coming-soon" aria-label="Essentials coming soon">COMING SOON</div>
           <div className="apparel-hero-index">SM / 02</div>
         </section>
 
