@@ -138,7 +138,7 @@ export default function AdminAnalyticsPage() {
             <span>{days} DAYS</span>
           </div>
           {loading ? <p className="analytics-empty">Loading analytics…</p> : data.daily_activity.length === 0 ? <p className="analytics-empty">No activity has been recorded yet. New visits will appear here.</p> : (
-            <div className="analytics-chart" role="img" aria-label="Daily page views bar chart">
+            <div className="analytics-chart" style={{ gridTemplateColumns: `repeat(${Math.max(1, data.daily_activity.length)}, minmax(22px, 1fr))` }} role="img" aria-label="Daily page views bar chart">
               {data.daily_activity.map(item => (
                 <div className="analytics-bar-column" key={item.day} title={`${item.day}: ${item.page_views} page views, ${item.searches} searches`}>
                   <strong>{item.page_views}</strong>
