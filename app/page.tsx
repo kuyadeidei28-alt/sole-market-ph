@@ -200,12 +200,13 @@ export default function Home() {
 
       <main className="home-main">
         {announcements.length > 0 && (
-          <Link className="announcement-marquee" href="/announcements" role="region" aria-label="Latest SOLE MARKET PH announcements">
-            <div className="announcement-track-wrap">
-              <div className="announcement-track">
+          <Link href="/announcements" role="region" aria-label="Latest SOLE MARKET PH announcements"
+            style={{ display: "block", width: "100%", minHeight: 42, margin: "0 0 6px", overflow: "hidden", border: "1px solid #991b1b", borderRadius: 10, background: "#B91C1C", color: "#FFFFFF", textDecoration: "none", boxShadow: "0 4px 12px rgba(127,29,29,.12)" }}>
+            <div style={{ width: "100%", overflow: "hidden", whiteSpace: "nowrap" }}>
+              <div className="announcement-track" style={{ display: "inline-flex", alignItems: "center", width: "max-content", gap: 24, padding: "12px 18px", color: "#FFFFFF", background: "#B91C1C", fontSize: 12, fontWeight: 800, letterSpacing: ".4px", whiteSpace: "nowrap", animation: "announcement-scroll 30s linear infinite" }}>
                 {[...announcements, ...announcements].map((item, index) => (
-                  <span className="announcement-message" key={item.id + "-" + index}>
-                    <strong>{item.title}</strong>{item.body ? <span className="announcement-body"> — {item.body}</span> : null}<i>✦</i>
+                  <span key={item.id + "-" + index} style={{ display: "inline-flex", alignItems: "center", gap: 9, color: "#FFFFFF" }}>
+                    <strong style={{ color: "#FFFFFF", fontWeight: 950 }}>{item.title}</strong>{item.body ? <span style={{ color: "#FFFFFF", opacity: 1, fontWeight: 650 }}> — {item.body}</span> : null}<span aria-hidden="true" style={{ color: "#FECACA" }}>✦</span>
                   </span>
                 ))}
               </div>
