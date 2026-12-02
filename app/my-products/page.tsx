@@ -21,6 +21,8 @@ type Product = {
   seller_name: string | null;
   image_url: string | null;
   product_images?: { image_url: string; sort_order: number }[];
+  listing_type: "on_hand" | "pre_order";
+  estimated_arrival: string | null;
   status: string;
 };
 
@@ -858,6 +860,8 @@ export default function MyProducts() {
 
                   <h3>{product.title}</h3>
                   <p style={{ color: "#64748B" }}>{product.brand}</p>
+                  <p className="product-meta">Listing Type: {product.listing_type === "pre_order" ? "PRE-ORDER" : "ON HAND"}</p>
+                  {product.listing_type === "pre_order" && <p className="product-meta">Estimated Arrival: {product.estimated_arrival ? new Date(product.estimated_arrival + "T00:00:00").toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" }) : "Not provided"}</p>}
 
                   <p className="seller-name">
                     Seller: {product.seller_name || "Seller"}
