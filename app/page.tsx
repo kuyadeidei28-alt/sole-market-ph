@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { trackMarketplaceEvent } from "@/lib/analytics";
 
 type Product = {
   id: string;
@@ -17,6 +18,7 @@ type Product = {
   messenger_url: string;
   seller_name: string | null;
   created_at?: string;
+  product_images?: { image_url: string; sort_order: number }[];
 };
 
 export default function Home() {
@@ -41,6 +43,18 @@ export default function Home() {
     const timer = window.setInterval(() => setHeroSlide(value => (value + 1) % heroImages.length), 3000);
     return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    void trackMarketplaceEvent({ eventType: "page_view", pagePath: "/" });
+  }, []);
+
+  useEffect(() => {
+    if (query.trim().length < 2) return;
+    const timer = window.setTimeout(() => {
+      void trackMarketplaceEvent({ eventType: "search", pagePath: "/", searchTerm: query.trim() });
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [query]);
 
   useEffect(() => {
     if (window.innerWidth > 900) return;
@@ -73,8 +87,9 @@ export default function Home() {
       try {
         const { data, error: productsError } = await supabase
           .from("products")
-          .select("*")
+          .select("*, product_images(image_url, sort_order)")
           .eq("status", "approved")
+          .eq("listing_type", "on_hand")
           .order("created_at", { ascending: false });
         if (productsError) throw productsError;
         if (!active) return;
@@ -254,12 +269,19 @@ export default function Home() {
               {filtered.map(p => (
                 <article className="product-card" key={p.id}>
                   <div className="product-photo-wrap">
-                    {p.image_url ? <img className="product-photo" src={p.image_url} alt={p.title} /> : <div className="product-photo-placeholder">👟</div>}
+                    {p.product_images && p.product_images.length > 0 ? (
+                      <div className="product-photo-gallery">
+                        {[...p.product_images].sort((a,b) => a.sort_order - b.sort_order).slice(0,4).map((photo,index) => (
+                          <img key={photo.image_url} className="product-photo-gallery-item" src={photo.image_url} alt={`${p.title} photo ${index + 1}`} />
+                        ))}
+                        {p.product_images.length > 4 && <span className="product-photo-more">+{p.product_images.length - 4}</span>}
+                      </div>
+                    ) : p.image_url ? <img className="product-photo" src={p.image_url} alt={p.title} /> : <div className="product-photo-placeholder">👟</div>}
                     <span className="approved-pill">✓ On Hand</span>
                   </div>
                   <div className="product-info product-info-compact">
                     <p className="product-brand">{p.brand || p.category || "SHOES"}</p>
-                    <h3>{p.title}</h3>
+                    <h3 onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
                     {p.size && <p className="product-size product-size-pill">Size Available: {p.size}</p>}
                     <div className="product-bottom product-bottom-compact">
                       <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
@@ -401,7 +423,11 @@ export default function Home() {
     .message-seller-btn-messenger { min-height: 39px; font-size: 11px; }
     .messenger-logo { flex-basis: 20px; width: 20px; height: 20px; }
   }
-`}</style>
+`}
+  .product-photo-gallery{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;padding:6px;box-sizing:border-box}
+  .product-photo-gallery-item{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;border-radius:7px;background:#f4f6fa}
+  .product-photo-more{position:absolute;right:10px;bottom:10px;padding:4px 7px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;font-size:11px;font-weight:800}
+      </style>
 
       <footer className="site-footer"><div className="footer-inner"><Link className="brand footer-brand" href="/"><img className="brand-mark-image" src="/sole-market-logo.svg" alt="Sole Market PH logo" /><span>SOLE MARKET <b>PH</b></span></Link><span>Connecting shoe buyers and sellers across the Philippines.</span><nav aria-label="Legal links" style={{display:"flex",flexWrap:"wrap",gap:"12px",fontSize:11,fontWeight:700}}><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms</Link><Link href="/community-guidelines">Community Guidelines</Link><Link href="/support">Support</Link><Link href="/account-deletion">Account Deletion</Link></nav><span>© {new Date().getFullYear()} SOLE MARKET PH</span></div></footer>
     </>
