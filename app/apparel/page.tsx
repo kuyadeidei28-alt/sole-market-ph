@@ -1,0 +1,188 @@
+"use client";
+
+import Link from "next/link";
+
+const categories = [
+  {
+    title: "Clothing",
+    subtitle: "Shirts, jerseys & tops",
+    image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85",
+    tag: "01",
+  },
+  {
+    title: "Shorts & Joggers",
+    subtitle: "Training & casual wear",
+    image: "https://images.unsplash.com/photo-1506629905607-d9c297d9f4a4?auto=format&fit=crop&w=900&q=85",
+    tag: "02",
+  },
+  {
+    title: "Bags",
+    subtitle: "Backpacks & gym bags",
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",
+    tag: "03",
+  },
+  {
+    title: "Sports Accessories",
+    subtitle: "Caps, socks & essentials",
+    image: "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=85",
+    tag: "04",
+  },
+  {
+    title: "Fitness Gear",
+    subtitle: "Workout & training gear",
+    image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85",
+    tag: "05",
+  },
+  {
+    title: "Activewear",
+    subtitle: "Performance & lifestyle",
+    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
+    tag: "06",
+  },
+];
+
+export default function ApparelPage() {
+  return (
+    <>
+      <header className="site-header">
+        <div className="header-inner">
+          <Link className="brand" href="/" aria-label="Sole Market PH home">
+            <img className="brand-mark-image" src="/sole-market-logo.svg" alt="Sole Market PH logo" />
+            <span>SOLE MARKET <b>PH</b></span>
+          </Link>
+          <nav className="main-nav" aria-label="Main navigation">
+            <Link href="/">Marketplace</Link>
+            <Link className="nav-active" href="/apparel">Apparel &amp; Accessories</Link>
+            <Link href="/community">Community</Link>
+            <Link className="main-nav-company-link" href="/company-legal">Company &amp; Legal</Link>
+          </nav>
+          <div className="header-actions">
+            <Link className="login-link" href="/login">Seller Login</Link>
+            <Link className="btn" href="/seller">+ Post a Product</Link>
+            <Link className="profile-link" href="/dashboard">My Profile</Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="apparel-page">
+        <section className="apparel-hero">
+          <div className="apparel-hero-copy">
+            <span className="apparel-eyebrow"><span /> MORE THAN SNEAKERS</span>
+            <h1>APPAREL <em>&amp;</em><br />ACCESSORIES</h1>
+            <p>Explore sportswear, everyday essentials, bags, and accessories — all in one place.</p>
+            <div className="apparel-hero-actions">
+              <a className="apparel-primary-link" href="#categories">Explore Categories <span>↓</span></a>
+              <Link className="apparel-secondary-link" href="/">Back to Sneakers</Link>
+            </div>
+          </div>
+          <div className="apparel-hero-image" role="img" aria-label="Athletic clothing and lifestyle fashion" />
+          <div className="apparel-hero-index">SM / 02</div>
+        </section>
+
+        <section className="apparel-intro" id="categories">
+          <div>
+            <span className="apparel-kicker">CURATED FOR YOUR EVERYDAY</span>
+            <h2>Find your kind of gear.</h2>
+          </div>
+          <p>From training days to everyday fits, discover more essentials from the SOLE MARKET PH community.</p>
+        </section>
+
+        <section className="apparel-category-grid" aria-label="Apparel and accessories categories">
+          {categories.map((category) => (
+            <article className="apparel-category-card" key={category.title}>
+              <div className="apparel-category-image" style={{ backgroundImage: `url("${category.image}")` }}>
+                <span className="apparel-category-number">{category.tag}</span>
+                <span className="apparel-category-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div className="apparel-category-details">
+                <div>
+                  <h3>{category.title}</h3>
+                  <p>{category.subtitle}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <section className="apparel-note">
+          <span className="apparel-note-mark">SM</span>
+          <div>
+            <strong>More categories. One community.</strong>
+            <p>This is a design preview. Apparel and accessories listings will be enabled after the product categories and seller posting flow are connected.</p>
+          </div>
+          <Link href="/">Explore Sneakers <span>↗</span></Link>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <Link className="brand footer-brand" href="/">
+            <img className="brand-mark-image" src="/sole-market-logo.svg" alt="Sole Market PH logo" />
+            <span>SOLE MARKET <b>PH</b></span>
+          </Link>
+          <span>Connecting buyers and sellers across the Philippines.</span>
+          <span>© {new Date().getFullYear()} SOLE MARKET PH</span>
+        </div>
+      </footer>
+
+      <style jsx>{`
+        .brand-mark-image { display:block; width:34px; height:34px; object-fit:contain; border-radius:8px; }
+        .apparel-page { max-width:1220px; margin:0 auto; padding:30px 26px 76px; }
+        .apparel-hero { min-height:390px; position:relative; display:flex; align-items:center; overflow:hidden; padding:56px 58px; border-radius:24px; color:#fff; background:#08111f; isolation:isolate; }
+        .apparel-hero:before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(3,9,19,.98) 0%,rgba(3,9,19,.88) 42%,rgba(3,9,19,.12) 100%); }
+        .apparel-hero-image { position:absolute; z-index:-2; inset:0 0 0 35%; background-image:url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=90"); background-size:cover; background-position:center 38%; }
+        .apparel-hero-copy { max-width:600px; }
+        .apparel-eyebrow { display:inline-flex; align-items:center; gap:9px; color:#c9d8ef; font-size:10px; font-weight:900; letter-spacing:1.8px; }
+        .apparel-eyebrow span { width:8px; height:8px; border-radius:50%; background:#1688ff; box-shadow:0 0 15px #1688ff; }
+        .apparel-hero h1 { margin:22px 0 14px; color:#fff; font-size:clamp(42px,6vw,72px); line-height:.98; letter-spacing:-3px; font-weight:900; }
+        .apparel-hero h1 em { color:#268cff; font-style:normal; }
+        .apparel-hero-copy p { max-width:460px; margin:0; color:#d2dbea; font-size:15px; line-height:1.7; }
+        .apparel-hero-actions { display:flex; align-items:center; gap:22px; margin-top:28px; flex-wrap:wrap; }
+        .apparel-primary-link { display:inline-flex; align-items:center; gap:12px; padding:13px 17px; border-radius:10px; background:#075ce5; color:#fff; font-size:12px; font-weight:850; }
+        .apparel-secondary-link { color:#e1eaf7; font-size:12px; font-weight:800; }
+        .apparel-hero-index { position:absolute; right:28px; bottom:24px; color:#fff9; font-size:10px; font-weight:900; letter-spacing:2px; }
+        .apparel-intro { display:flex; align-items:end; justify-content:space-between; gap:24px; margin:46px 0 22px; }
+        .apparel-kicker { color:#075ce5; font-size:10px; font-weight:900; letter-spacing:1.5px; }
+        .apparel-intro h2 { margin:8px 0 0; color:var(--ink); font-size:30px; letter-spacing:-1.1px; }
+        .apparel-intro > p { max-width:390px; margin:0 0 3px; color:var(--muted); font-size:13px; line-height:1.65; }
+        .apparel-category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+        .apparel-category-card { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#fff; transition:transform .2s ease,box-shadow .2s ease; }
+        .apparel-category-card:hover { transform:translateY(-3px); box-shadow:0 14px 34px #0b1b3215; }
+        .apparel-category-image { position:relative; height:210px; background-size:cover; background-position:center; }
+        .apparel-category-image:after { content:""; position:absolute; inset:45% 0 0; background:linear-gradient(transparent,rgba(4,12,24,.38)); }
+        .apparel-category-number { position:absolute; z-index:1; top:13px; left:14px; padding:6px 9px; border:1px solid #ffffff70; border-radius:7px; background:#07101b66; color:#fff; font-size:10px; font-weight:900; }
+        .apparel-category-arrow { position:absolute; z-index:1; right:14px; bottom:12px; display:grid; width:32px; height:32px; place-items:center; border-radius:50%; background:#fff; color:#075ce5; font-size:18px; }
+        .apparel-category-details { display:flex; align-items:center; justify-content:space-between; padding:16px 17px 18px; }
+        .apparel-category-details h3 { margin:0 0 5px; color:#172235; font-size:16px; font-weight:850; letter-spacing:-.25px; }
+        .apparel-category-details p { margin:0; color:#738095; font-size:11px; }
+        .apparel-note { display:flex; align-items:center; gap:16px; margin-top:26px; padding:19px 21px; border:1px solid #dce8fb; border-radius:14px; background:#f5f8ff; }
+        .apparel-note-mark { display:grid; flex:0 0 42px; width:42px; height:42px; place-items:center; border-radius:11px; background:#075ce5; color:#fff; font-size:13px; font-weight:900; }
+        .apparel-note strong { color:#172235; font-size:13px; }
+        .apparel-note p { margin:4px 0 0; color:#66748a; font-size:11px; line-height:1.55; }
+        .apparel-note > a { margin-left:auto; white-space:nowrap; color:#075ce5; font-size:11px; font-weight:900; }
+        @media(max-width:760px) {
+          .apparel-page { padding:18px 15px 50px; }
+          .apparel-hero { min-height:390px; padding:34px 25px; border-radius:18px; }
+          .apparel-hero-image { left:18%; background-position:58% center; }
+          .apparel-hero:before { background:linear-gradient(90deg,rgba(3,9,19,.96),rgba(3,9,19,.76) 62%,rgba(3,9,19,.28)); }
+          .apparel-hero h1 { font-size:clamp(42px,10vw,60px); letter-spacing:-2px; }
+          .apparel-hero-copy p { max-width:340px; font-size:13px; }
+          .apparel-intro { display:block; margin:32px 0 18px; }
+          .apparel-intro h2 { font-size:25px; }
+          .apparel-intro > p { margin-top:9px; }
+          .apparel-category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+          .apparel-category-image { height:155px; }
+          .apparel-category-details { padding:12px; }
+          .apparel-category-details h3 { font-size:13px; }
+          .apparel-category-details p { font-size:10px; }
+          .apparel-note { align-items:flex-start; flex-wrap:wrap; padding:15px; }
+          .apparel-note > a { margin-left:58px; }
+        }
+        @media(max-width:380px) {
+          .apparel-category-grid { grid-template-columns:1fr; }
+          .apparel-category-image { height:190px; }
+        }
+      `}</style>
+    </>
+  );
+}
