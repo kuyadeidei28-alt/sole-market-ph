@@ -24,6 +24,26 @@ const communities = [
 
 export default function CommunityPage() {
   return (
+    <>
+    <header className="site-header community-site-header">
+      <div className="header-inner">
+        <Link className="brand" href="/" aria-label="Sole Market PH home">
+          <img className="brand-mark-image" src="/sole-market-logo.svg" alt="Sole Market PH logo" />
+          <span>SOLE MARKET <b>PH</b></span>
+        </Link>
+        <nav className="main-nav" aria-label="Main navigation">
+          <Link href="/">Marketplace</Link>
+          <Link href="/apparel">Essentials</Link>
+          <Link className="nav-active" href="/community" aria-current="page">Community</Link>
+          <Link className="main-nav-company-link" href="/company-legal">Company &amp; Legal</Link>
+        </nav>
+        <div className="header-actions">
+          <Link className="btn" href="/seller">+ Post a Product</Link>
+          <Link className="profile-link" href="/dashboard">My Profile</Link>
+        </div>
+      </div>
+    </header>
+
     <main className="community-page-main" style={{ maxWidth: 980, margin: "0 auto", padding: "32px 20px 64px", boxSizing: "border-box" }}>
       <section style={{
         background: "#080808",
@@ -127,6 +147,7 @@ export default function CommunityPage() {
           background: #ffffff !important;
           background-image: none !important;
         }
+        .community-site-header { position: sticky !important; top: 0 !important; z-index: 1000 !important; }
         .community-page-main {
           background: #ffffff !important;
           color: #182235;
@@ -157,5 +178,6 @@ export default function CommunityPage() {
         }
       `}</style>
     </main>
+    </>
   );
 }
