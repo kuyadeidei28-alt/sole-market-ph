@@ -24,7 +24,7 @@ const communities = [
 
 export default function CommunityPage() {
   return (
-    <main style={{ maxWidth: 980, margin: "0 auto", padding: "32px 20px 64px" }}>
+    <main className="community-page-main" style={{ maxWidth: 980, margin: "0 auto", padding: "32px 20px 64px", boxSizing: "border-box" }}>
       <section style={{
         background: "#080808",
         color: "#fff",
@@ -108,7 +108,7 @@ export default function CommunityPage() {
         </p>
       </section>
 
-      <section style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 16, padding: 24 }}>
+      <section className="community-welcome-section" style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 16, padding: 24, minWidth: 0 }}>
         <h2 style={{ fontSize: 24, fontWeight: 800, marginBottom: 10 }}>Welcome, sneakerheads!</h2>
         <p style={{ color: "#475569", lineHeight: 1.7 }}>
           Join discussions, share your sneaker finds, ask for legit checks, and connect with fellow members
@@ -126,6 +126,14 @@ export default function CommunityPage() {
       </section>
 
       <style>{`
+        @media (max-width: 640px) {
+          .community-page-main { padding: 18px 10px 40px !important; }
+          .community-welcome-section { padding: 18px 0 22px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; }
+          .community-welcome-section > h2, .community-welcome-section > p { margin-left: 12px !important; margin-right: 12px !important; }
+          .community-welcome-section > h2 { font-size: 22px !important; }
+          .community-welcome-section > p { line-height: 1.55 !important; }
+          .community-welcome-section > a { margin-left: 12px !important; }
+        }
         .community-discussion-categories {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
