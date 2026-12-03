@@ -4,10 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
-export const metadata = {
-  title: "Company & Legal | SOLE MARKET PH",
-  description: "Company information and legal policies for SOLE MARKET PH."
-};
 
 export default function CompanyLegalPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
