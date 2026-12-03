@@ -281,47 +281,15 @@ export default function Seller() {
 
         {authChecked && signedInEmail && verificationStatus !== "verified" && (
           <section className={`listing-verification-notice listing-verification-${verificationStatus}`} role="status">
-            <div>
-              <strong className="listing-verification-title">
-                <span className="listing-verification-warning-icon" aria-hidden="true">⚠</span>
-                {verificationStatus === "checking" ? "Checking seller verification…" :
-                 verificationStatus === "pending" ? "Seller verification is under review" :
-                 verificationStatus === "rejected" ? "Seller verification needs correction" :
-                 verificationStatus === "suspended" ? "Seller verification is suspended" :
-                 verificationStatus === "unavailable" ? "Unable to check seller verification" :
-                 "Complete Seller Verification before posting"}
-              </strong>
-              {verificationStatus === "not_submitted" ? (
-                <div className="listing-verification-options">
-                  <p className="listing-verification-lead">Choose the seller type that matches how you sell. Prepare the required documents before continuing.</p>
-                  <div className="listing-verification-option">
-                    <strong>Personal Seller</strong>
-                    <p>For individuals selling through a personal account.</p>
-                    <ul><li>One valid government-issued ID</li></ul>
-                  </div>
-                  <div className="listing-verification-option">
-                    <strong>Business / Page Seller</strong>
-                    <p>For sellers using a business name or Facebook Page.</p>
-                    <ul><li>One valid government-issued ID</li><li>One valid business registration document (DTI, SEC, CDA, or another accepted registration)</li></ul>
-                  </div>
-                  <p className="listing-verification-footnote">Your documents will be reviewed by SOLE MARKET PH. Keep your information clear and up to date.</p>
-                </div>
-              ) : (
-                <p>
-                  {verificationStatus === "pending"
-                    ? subscriptionModeEnabled
-                      ? "Your documents have been submitted. You can post products once your seller verification is approved."
-                      : "Your documents have been submitted and are under review. Current posting access follows the active seller-posting settings."
-                    : verificationStatus === "rejected"
-                      ? "Please open Seller Verification, review the admin's feedback, and submit corrected documents."
-                      : verificationStatus === "suspended"
-                        ? "Your seller verification is suspended. Please contact SOLE MARKET PH support for assistance."
-                        : verificationStatus === "unavailable"
-                          ? "We couldn't load your verification status. Refresh this page or contact support before posting."
-                          : "We're checking your seller verification status. Please wait a moment."}
-                </p>
-              )}
-            </div>
+            <strong className="listing-verification-title">
+              <span className="listing-verification-warning-icon" aria-hidden="true">⚠</span>
+              {verificationStatus === "checking" ? "Checking Seller Verification…" :
+               verificationStatus === "pending" ? "Seller Verification Under Review" :
+               verificationStatus === "rejected" ? "Seller Verification Needs Updates" :
+               verificationStatus === "suspended" ? "Seller Verification Suspended" :
+               verificationStatus === "unavailable" ? "Seller Verification Temporarily Unavailable" :
+               "Complete Seller Verification Before Posting"}
+            </strong>
             <Link href="/verification">Open Seller Verification <span aria-hidden="true">→</span></Link>
           </section>
         )}
