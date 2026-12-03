@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 const categories = [
   {
@@ -42,6 +44,14 @@ const categories = [
 ];
 
 export default function ApparelPage() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  useEffect(() => {
+    let active = true;
+    const loadAuth = async () => { if (!supabase) return; const { data } = await supabase.auth.getUser(); if (active) setIsLoggedIn(!!data.user); };
+    void loadAuth();
+    const { data: authListener } = supabase?.auth.onAuthStateChange((_event, session) => { if (active) setIsLoggedIn(!!session?.user); }) || { data: { subscription: null } };
+    return () => { active = false; authListener?.subscription?.unsubscribe(); };
+  }, []);
   return (
     <>
       <header className="site-header">
@@ -60,7 +70,7 @@ export default function ApparelPage() {
             </Link>
           </nav>
           <div className="header-actions">
-            <Link className="login-link" href="/login">Seller Login</Link>
+            {!isLoggedIn && <Link className="login-link" href="/login">Seller Login</Link>}
             <Link className="btn" href="/seller">+ Post a Product</Link>
             <Link className="profile-link" href="/dashboard">My Profile</Link>
           </div>

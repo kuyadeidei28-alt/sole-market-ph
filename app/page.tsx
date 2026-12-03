@@ -33,6 +33,7 @@ export default function Home() {
   const [sort, setSort] = useState("newest");
   const [heroSlide, setHeroSlide] = useState(0);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const heroImages = [
     "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=85",
     "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=85",
@@ -40,6 +41,20 @@ export default function Home() {
     "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1600&q=85",
     "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=85"
   ];
+
+  useEffect(() => {
+    let active = true;
+    const loadAuth = async () => {
+      if (!supabase) return;
+      const { data } = await supabase.auth.getUser();
+      if (active) setIsLoggedIn(!!data.user);
+    };
+    void loadAuth();
+    const { data: authListener } = supabase?.auth.onAuthStateChange((_event, session) => {
+      if (active) setIsLoggedIn(!!session?.user);
+    }) || { data: { subscription: null } };
+    return () => { active = false; authListener?.subscription?.unsubscribe(); };
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => setHeroSlide(value => (value + 1) % heroImages.length), 3000);
@@ -191,7 +206,7 @@ export default function Home() {
             </Link>
           </nav>
           <div className="header-actions">
-            <Link className="login-link" href="/login">Seller Login</Link>
+            {!isLoggedIn && <Link className="login-link" href="/login">Seller Login</Link>}
             <Link className="btn" href="/seller">+ Post a Product</Link>
             <Link className="profile-link" href="/dashboard">My Profile</Link>
           </div>
