@@ -275,7 +275,7 @@ export default function Seller() {
           <section className="listing-form-section">
             <div className="listing-section-heading">
               <span className="listing-section-icon">▦</span>
-              <div><h2>Product Details</h2><p>Enter accurate information about the shoe you are selling.</p></div>
+              <div><h2>Product Details</h2><p>Provide clear and accurate details so buyers can understand your product.</p></div>
             </div>
             <div className="listing-fields">
               <div className="listing-field listing-field-full">
@@ -319,11 +319,11 @@ export default function Seller() {
               <div className="listing-field">
                 <label htmlFor="listing-messenger">Messenger link <em>*</em></label>
                 <input id="listing-messenger" required type="url" value={messenger} onChange={e => setMessenger(e.target.value)} placeholder="https://m.me/yourpage" />
-                <small>Buyers will use this link to contact you directly.</small>
+                <small>Buyers can tap this link to message you about the product.</small>
               </div>
               <div className="listing-field listing-field-full listing-courier-field">
-                <label>Available Courier</label>
-                <small>Select all delivery services you can arrange for this product. Buyers will see your selected options on the listing.</small>
+                <label>Delivery Options / Available Couriers</label>
+                <small>Choose the couriers you can use to deliver this item. You may select more than one. Your choices will appear on the product listing.</small>
                 <div className="courier-options-grid">
                   {availableCouriers.map(courier => (
                     <label className="courier-option" key={courier}>
@@ -333,7 +333,7 @@ export default function Seller() {
                     </label>
                   ))}
                 </div>
-                <small>{courierOptions.length ? `${courierOptions.length} courier option(s) selected` : "No courier selected — buyers can ask you about delivery options."}</small>
+                <small>{courierOptions.length ? `${courierOptions.length} courier option(s) selected` : "No courier selected yet. Buyers may message you to ask about delivery."}</small>
               </div>
             </div>
           </section>
@@ -341,7 +341,7 @@ export default function Seller() {
           <section className="listing-form-section listing-media-section">
             <div className="listing-section-heading">
               <span className="listing-section-icon">▧</span>
-              <div><h2>Product Photos</h2><p>Add multiple clear, actual photos of the item.</p></div>
+              <div><h2>Product Photos</h2><p>Upload clear, actual photos of the product (up to 4 images).</p></div>
             </div>
             <label className="listing-upload" htmlFor="listing-photo">
               <span className="listing-upload-symbol">↑</span>
