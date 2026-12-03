@@ -936,6 +936,16 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 .listing-verification-notice p { margin:5px 0 0; color:#475569; font-size:12px; line-height:1.5; }
 .listing-verification-notice a { flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:10px 12px; border-radius:9px; background:#075CE5; color:#fff; font-size:11px; font-weight:900; text-decoration:none; }
 .listing-verification-rejected, .listing-verification-suspended { border-color:#FECACA; background:#FEF2F2; }
+/* Clear red emphasis for sellers who have not submitted verification yet */
+.listing-verification-not_submitted {
+  background:#FFF1F2;
+  border:1px solid #FDA4AF;
+  color:#881337;
+  box-shadow:0 3px 12px rgba(190,24,93,.07);
+}
+.listing-verification-not_submitted .listing-verification-title { color:#9F1239; }
+.listing-verification-not_submitted .listing-verification-warning-icon { color:#BE123C; }
+
 .listing-verification-pending { border-color:#FDE68A; background:#FFFBEB; }
 .listing-verification-pending a { background:#075CE5; }
 .listing-submit:disabled { opacity:.5; cursor:not-allowed; filter:saturate(.65); }
