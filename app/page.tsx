@@ -106,12 +106,28 @@ export default function Home() {
         return;
       }
       try {
-        const { data, error: productsError } = await supabase
+        // Load listings with gallery images first. If the optional embedded
+        // relationship is unavailable (for example, a PostgREST schema-cache
+        // issue), fall back to the core products query so the marketplace
+        // remains usable with each product's primary image_url.
+        let { data, error: productsError } = await supabase
           .from("products")
           .select("*, product_images(image_url, sort_order)")
           .eq("status", "approved")
           .eq("listing_type", "on_hand")
           .order("created_at", { ascending: false });
+
+        if (productsError) {
+          console.warn("Marketplace gallery query failed; retrying without embedded product images:", productsError);
+          const fallback = await supabase
+            .from("products")
+            .select("*")
+            .eq("status", "approved")
+            .eq("listing_type", "on_hand")
+            .order("created_at", { ascending: false });
+          data = fallback.data;
+          productsError = fallback.error;
+        }
         if (productsError) throw productsError;
         if (!active) return;
         setProducts((data || []) as Product[]);
