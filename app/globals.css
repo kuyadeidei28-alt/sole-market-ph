@@ -2729,3 +2729,76 @@ html[data-theme="dark"] .seller-dashboard-heading{
  .sellers-directory-grid{grid-template-columns:1fr;gap:13px}
  .sellers-directory-card{padding:18px!important}
 }
+
+
+/* Referral dashboard — consistent pastel marketplace background and professional typography. */
+.referral-dashboard-page{
+  width:100%;
+  min-height:calc(100vh - 80px);
+  box-sizing:border-box;
+  padding:42px max(20px,calc((100vw - 1120px)/2)) 72px;
+  background:
+    radial-gradient(ellipse at 4% 5%, rgba(255,55,145,.38) 0%, transparent 38%),
+    radial-gradient(ellipse at 96% 8%, rgba(0,205,220,.38) 0%, transparent 39%),
+    radial-gradient(ellipse at 82% 88%, rgba(255,143,42,.34) 0%, transparent 38%),
+    radial-gradient(ellipse at 12% 92%, rgba(116,77,255,.32) 0%, transparent 42%),
+    linear-gradient(128deg,#f4b6d4 0%,#a9e8e8 34%,#ffd0a0 68%,#c8bdf8 100%);
+  color:#172033;
+  font-family:Manrope,Arial,sans-serif;
+}
+.referral-dashboard-panel{
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+  padding:clamp(22px,4vw,38px);
+  border:1px solid rgba(255,255,255,.98);
+  border-radius:20px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 14px 38px rgba(31,41,55,.09);
+  color:#172033;
+  font-family:Manrope,Arial,sans-serif;
+}
+.referral-dashboard-panel h1,.referral-dashboard-panel h2,.referral-dashboard-panel h3{
+  color:#111827;
+  font-family:Manrope,Arial,sans-serif;
+  letter-spacing:-.45px;
+}
+.referral-dashboard-panel h1{font-size:clamp(27px,3.5vw,36px);font-weight:800;margin:0 0 10px}
+.referral-dashboard-panel h2{font-size:21px;font-weight:800}
+.referral-dashboard-panel h3{font-size:15px;font-weight:750}
+.referral-dashboard-panel p{font-family:Manrope,Arial,sans-serif;line-height:1.65;color:#596579}
+.referral-dashboard-panel .muted{color:#64748b}
+.referral-dashboard-panel .card{
+  border:1px solid #e5eaf1;
+  border-radius:15px;
+  background:#fff;
+  box-shadow:0 6px 18px rgba(31,41,55,.045);
+  padding:20px;
+}
+.referral-dashboard-panel .grid{gap:16px;margin:18px 0}
+.referral-invite-card{
+  background:linear-gradient(135deg,#f7faff 0%,#fff 78%)!important;
+  border-color:#dbe7f7!important;
+}
+.referral-invite-card h2{font-size:clamp(24px,3vw,30px);letter-spacing:1px;color:#0756bd}
+.referral-dashboard-panel button{
+  min-height:44px;padding:0 18px;border:0;border-radius:10px;
+  background:#075ce5;color:#fff;font:700 14px Manrope,Arial,sans-serif;
+  cursor:pointer;box-shadow:0 5px 12px rgba(7,92,229,.16);
+}
+.referral-dashboard-panel button:hover{background:#064fc4}
+.referral-dashboard-panel .item{
+  margin-top:14px;padding:17px;border:1px solid #e5eaf1;border-radius:13px;background:#fbfcff;
+}
+.referral-dashboard-panel .item p{margin:7px 0}
+.referral-dashboard-panel .notice{
+  padding:12px 15px;border:1px solid #f3d58b;border-radius:11px;
+  background:#fff8e6;color:#79530a;
+}
+.referral-dashboard-panel .item strong{color:#26364d}
+@media(max-width:640px){
+ .referral-dashboard-page{padding:22px 12px 48px}
+ .referral-dashboard-panel{padding:20px 15px;border-radius:16px}
+ .referral-dashboard-panel .card{padding:17px}
+ .referral-dashboard-panel .grid{grid-template-columns:1fr;gap:12px}
+}
