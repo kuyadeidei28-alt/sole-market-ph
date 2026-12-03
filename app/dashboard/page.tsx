@@ -50,7 +50,13 @@ export default function Dashboard() {
   return (
     <div className="seller-dashboard-page">
       <header className="top seller-dashboard-top">
-        <Link className="brand" href="/">SOLE MARKET PH</Link>
+        <div className="seller-dashboard-brand-group">
+          <Link className="brand" href="/">SOLE MARKET PH</Link>
+          <span className="seller-dashboard-tagline" aria-label="Built for the sneaker community">
+            <span className="seller-dashboard-tagline-icon" aria-hidden="true">👟</span>
+            <span>Built for the sneaker community</span>
+          </span>
+        </div>
         <nav>
           <Link href="/">Marketplace</Link>
           <button className="btn seller-dashboard-logout" onClick={logout}>Logout</button>
