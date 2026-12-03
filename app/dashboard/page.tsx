@@ -66,7 +66,7 @@ export default function Dashboard() {
       <main className="seller-dashboard-main">
         <section className="seller-dashboard-heading">
           <div>
-            <span className="seller-dashboard-eyebrow">SOLE MARKET PH · SELLER CENTER</span>
+            <span className="seller-dashboard-eyebrow">SELLER CENTER</span>
             <h1>Seller Dashboard</h1>
             <p>Welcome back, Seller! Manage your store and listings in one place.</p>
           </div>
