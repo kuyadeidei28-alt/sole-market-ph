@@ -3062,3 +3062,19 @@ html[data-theme="dark"] .seller-dashboard-heading{
 @media (prefers-reduced-motion:reduce) {
  .product-card,.product-photo-wrap > .product-photo,.product-photo-wrap > img,.hero-shop-button { transition:none !important; }
 }
+
+
+/* Make On Hand status the high-visibility yellow badge; use green for sizes. */
+.product-photo-wrap .approved-pill {
+  background:#FFD900 !important;
+  border:1px solid #E6C200 !important;
+  color:#172033 !important;
+  font-weight:900 !important;
+  box-shadow:0 3px 10px rgba(20,30,50,.12);
+}
+.product-info-compact .product-size-pill {
+  background:#E9F8EF !important;
+  border:1px solid #BDE8CE !important;
+  color:#16834A !important;
+  font-weight:850 !important;
+}
