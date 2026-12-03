@@ -204,8 +204,25 @@ export default function SellerVerificationPage() {
             <div className="verify-layout">
               <aside className="verify-guide">
                 <h2><span>▤</span> Verification Guide</h2>
-                <div className="verify-guide-item"><span className="verify-guide-icon">♙</span><div><h3>Personal Seller</h3><p>Required: Valid government-issued ID (e.g., UMID, Driver’s License, Passport, PhilID).</p></div></div>
-                <div className="verify-guide-item"><span className="verify-guide-icon">▣</span><div><h3>Business / Page Seller</h3><p>Required: Government ID and business registration (e.g., DTI, SEC, CDA, or applicable permit).</p></div></div>
+                <div className="verify-guide-item">
+                  <span className="verify-guide-icon">♙</span>
+                  <div>
+                    <h3>Personal Seller</h3>
+                    <p>For individuals selling through a personal account.</p>
+                    <ul><li>One valid government-issued ID</li></ul>
+                  </div>
+                </div>
+                <div className="verify-guide-item">
+                  <span className="verify-guide-icon">▣</span>
+                  <div>
+                    <h3>Business / Page Seller</h3>
+                    <p>For sellers using a business name or Facebook Page.</p>
+                    <ul>
+                      <li>One valid government-issued ID</li>
+                      <li>One valid business registration document (DTI, SEC, CDA, or another accepted registration)</li>
+                    </ul>
+                  </div>
+                </div>
                 <ul>
                   <li>All information must be true and complete.</li>
                   <li>Documents must be clear and readable.</li>
