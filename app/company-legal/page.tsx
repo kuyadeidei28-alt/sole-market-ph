@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { supabase } from "@/lib/supabase";
 
 export const metadata = {
   title: "Company & Legal | SOLE MARKET PH",
@@ -6,6 +10,14 @@ export const metadata = {
 };
 
 export default function CompanyLegalPage() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  useEffect(() => {
+    let active = true;
+    const loadAuth = async () => { if (!supabase) return; const { data } = await supabase.auth.getUser(); if (active) setIsLoggedIn(!!data.user); };
+    void loadAuth();
+    const { data: authListener } = supabase?.auth.onAuthStateChange((_event, session) => { if (active) setIsLoggedIn(!!session?.user); }) || { data: { subscription: null } };
+    return () => { active = false; authListener?.subscription?.unsubscribe(); };
+  }, []);
   return (
     <>
       <header className="site-header">
@@ -24,8 +36,9 @@ export default function CompanyLegalPage() {
             </Link>
           </nav>
           <div className="header-actions">
-            <Link className="login-link" href="/login">Seller Login</Link>
+            {!isLoggedIn && <Link className="login-link" href="/login">Seller Login</Link>}
             <Link className="btn" href="/seller">+ Post a Product</Link>
+            <Link className="profile-link" href="/dashboard">My Profile</Link>
           </div>
         </div>
       </header>
