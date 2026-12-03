@@ -269,8 +269,18 @@ export default function SubscriptionPage() {
             <div className="subscription-admin-note"><span>♢</span><p>Payment submissions are manually verified by SOLE MARKET PH admin.</p></div>
           </section>
           <section className="subscription-panel subscription-history-panel">
-            <div className="subscription-panel-heading"><span>▤</span><h2>Payment History</h2></div>
-            {payments.length === 0 ? <p className="subscription-empty">No payments submitted yet.</p> : <div className="subscription-history-list">{payments.map((p) => <article key={p.id} className="subscription-payment-item"><div className="subscription-payment-top"><strong>₱{Number(p.amount).toFixed(2)}</strong><span className={`subscription-payment-status status-${String(p.status).toLowerCase()}`}>{p.status.toUpperCase()}</span></div><p><span>Method</span><strong>{p.payment_method || "—"}</strong></p><p><span>Reference</span><strong className="subscription-reference">{p.reference_number || "—"}</strong></p><small>{new Date(p.created_at).toLocaleString()}</small>{p.rejection_reason && <p className="subscription-rejection">Reason: {p.rejection_reason}</p>}</article>)}</div>}
+            <div className="subscription-panel-heading"><span>▤</span><h2>Payment & Subscription History</h2></div>
+            <p className="subscription-history-hint">Tap any record to view its details.</p>
+            {payments.length === 0 && subscriptions.length === 0 ? <p className="subscription-empty">No payment or subscription history yet.</p> : <div className="subscription-history-list">
+              {payments.map((p) => <details key={`payment-${p.id}`} className="subscription-history-record">
+                <summary><span className="subscription-history-record-icon">₱</span><span className="subscription-history-record-main"><strong>Payment · ₱{Number(p.amount).toFixed(2)}</strong><small>{new Date(p.created_at).toLocaleDateString()}</small></span><span className={`subscription-payment-status status-${String(p.status).toLowerCase()}`}>{p.status.toUpperCase()}</span><span className="subscription-history-chevron">⌄</span></summary>
+                <div className="subscription-history-record-details"><p><span>Payment method</span><strong>{p.payment_method || "—"}</strong></p><p><span>Reference number</span><strong className="subscription-reference">{p.reference_number || "—"}</strong></p><p><span>Submitted</span><strong>{new Date(p.created_at).toLocaleString()}</strong></p>{p.rejection_reason && <p className="subscription-rejection">Reason: {p.rejection_reason}</p>}</div>
+              </details>)}
+              {subscriptions.map((s) => <details key={`subscription-${s.id}`} className="subscription-history-record">
+                <summary><span className="subscription-history-record-icon">◷</span><span className="subscription-history-record-main"><strong>Subscription · {s.status.toUpperCase()}</strong><small>{s.started_at ? new Date(s.started_at).toLocaleDateString() : "Date unavailable"}</small></span><span className="subscription-history-pill">{s.status.toUpperCase()}</span><span className="subscription-history-chevron">⌄</span></summary>
+                <div className="subscription-history-record-details"><p><span>Started</span><strong>{s.started_at ? new Date(s.started_at).toLocaleString() : "—"}</strong></p><p><span>Expires</span><strong>{s.expires_at ? new Date(s.expires_at).toLocaleString() : "—"}</strong></p></div>
+              </details>)}
+            </div>}
           </section>
         </div>
         {enabled && <section className="subscription-panel subscription-payment-panel">
@@ -283,7 +293,7 @@ export default function SubscriptionPage() {
             <button className="subscription-submit" disabled={busy || pending}>{busy ? "Submitting..." : pending ? "Payment Pending Review" : "Submit Payment for Approval"}</button>{pending && <p className="subscription-empty">You already have a pending payment. Please wait for the admin decision.</p>}
           </form>
         </section>}
-        <section className="subscription-panel subscription-history-panel subscription-subhistory"><div className="subscription-panel-heading"><span>◷</span><h2>Subscription History</h2></div>{subscriptions.length === 0 ? <p className="subscription-empty">No subscription history yet.</p> : <div className="subscription-history-list">{subscriptions.map((s) => <article key={s.id} className="subscription-payment-item"><div className="subscription-payment-top"><strong>{s.status.toUpperCase()}</strong><span className="subscription-history-pill">{s.status.toUpperCase()}</span></div><p><span>Started</span><strong>{s.started_at ? new Date(s.started_at).toLocaleString() : "—"}</strong></p><p><span>Expires</span><strong>{s.expires_at ? new Date(s.expires_at).toLocaleString() : "—"}</strong></p></article>)}</div>}</section>
+
         <footer className="subscription-footer">SOLE MARKET PH · Your Shoe Marketplace</footer>
       </div>
     </main>

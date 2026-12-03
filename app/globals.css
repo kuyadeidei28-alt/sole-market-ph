@@ -2637,3 +2637,26 @@ html[data-theme="dark"] .seller-dashboard-heading{
   .subscription-page{padding:20px 12px 44px}
   .subscription-panel{background:rgba(255,255,255,.98)}
 }
+
+
+/* Compact combined payment + subscription history with tap-to-expand details. */
+.subscription-history-hint{margin:-5px 0 14px;color:#718096;font-size:12px}
+.subscription-history-record{border:1px solid #e2e8f0;border-radius:13px;background:#fcfdff;overflow:hidden}
+.subscription-history-record summary{display:flex;align-items:center;gap:10px;min-height:62px;padding:12px 14px;cursor:pointer;list-style:none}
+.subscription-history-record summary::-webkit-details-marker{display:none}
+.subscription-history-record-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:10px;background:#eef4ff;color:#2563eb;font-weight:900}
+.subscription-history-record-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.subscription-history-record-main strong{color:#172033;font-size:13px}
+.subscription-history-record-main small{color:#8491a3;font-size:11px}
+.subscription-history-chevron{color:#64748b;font-size:19px;transition:transform .18s}
+.subscription-history-record[open] .subscription-history-chevron{transform:rotate(180deg)}
+.subscription-history-record-details{padding:4px 14px 13px 58px;border-top:1px solid #edf0f5}
+.subscription-history-record-details p{display:flex;justify-content:space-between;gap:12px;margin:9px 0;color:#64748b;font-size:12px}
+.subscription-history-record-details p strong{color:#344258;text-align:right;overflow-wrap:anywhere}
+.subscription-history-record-details .subscription-rejection{display:block;color:#b91c1c}
+@media(max-width:600px){
+ .subscription-history-record summary{gap:8px;padding:11px 10px}
+ .subscription-history-record-main strong{font-size:12px}
+ .subscription-history-record-details{padding-left:48px}
+ .subscription-history-record-details p{font-size:11px}
+}
