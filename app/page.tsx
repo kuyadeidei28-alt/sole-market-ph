@@ -238,7 +238,8 @@ export default function Home() {
           <div className="hero-copy">
             <span className="eyebrow"><span className="eyebrow-dot" /> THE PHILIPPINES’ SNEAKER MARKETPLACE</span>
             <h1>Find your next<br /><span>favorite pair.</span></h1>
-            <p>Discover shoes from sellers around the Philippines. Browse listings and connect directly with sellers.</p>
+            <p>Discover shoes from sellers around the Philippines. Compare prices, check available sizes, and connect directly with sellers.</p>
+            <div className="hero-shopping-actions"><a className="hero-shop-button" href="#listings">Explore On-Hand Listings <span>↓</span></a><Link className="hero-sell-link" href="/seller">Start selling <span>↗</span></Link></div>
             <div className="hero-feature-strip" aria-label="Why shop with SOLE MARKET PH">
               <article className="hero-feature">
                 <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 53 13v17c0 14-8.5 24.5-21 31C19.5 54.5 11 44 11 30V13L32 5Z"/><path d="m21 31 8 8 16-18"/></svg>
@@ -262,9 +263,9 @@ export default function Home() {
         <section className="listings-section" id="listings">
           <div className="section-heading">
             <div>
-              <span className="section-kicker">FIND YOUR NEXT PAIR</span>
-              <h2>Browse Listings</h2>
-              <p>Explore the latest shoes posted by marketplace sellers.</p>
+              <span className="section-kicker">DISCOVER • COMPARE • CONNECT</span>
+              <h2>Find your next pair</h2>
+              <p>Browse fresh On-Hand finds from sellers across the Philippines.</p>
             </div>
           </div>
 
@@ -274,7 +275,7 @@ export default function Home() {
               <input
                 value={query}
                 onChange={e => setQuery(e.target.value)}
-                placeholder="Search shoes, brands, or keywords..."
+                placeholder="Search a shoe, brand, model, or keyword..."
                 aria-label="Search shoes, brands, or keywords"
               />
               {query && <button className="clear-search" type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
@@ -335,7 +336,7 @@ export default function Home() {
                       <>
                         <a className="messenger-url" href={p.messenger_url} target="_blank" rel="noopener noreferrer" title={p.messenger_url}>
                           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7l-1.8 1.8M13.4 10.6a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.8-1.8" /></svg>
-                          <span>{p.messenger_url}</span>
+                          <span>Open seller Messenger link</span>
                         </a>
                         <a className="message-seller-btn message-seller-btn-messenger" href={p.messenger_url} target="_blank" rel="noopener noreferrer">
                           <svg className="messenger-logo" viewBox="0 0 32 32" aria-hidden="true">
