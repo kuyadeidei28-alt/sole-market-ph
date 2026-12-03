@@ -2828,3 +2828,12 @@ html[data-theme="dark"] .seller-dashboard-heading{
 @media(max-width:640px){
   .dashboard-back-link{min-height:38px;padding:0 12px;font-size:13px!important}
 }
+
+
+/* Consistent SOLE MARKET PH brand and navigation sizing across public pages */
+.site-header .brand { display:flex !important; align-items:center !important; gap:10px !important; font-size:20px !important; line-height:1.15 !important; font-weight:800 !important; letter-spacing:-.55px !important; white-space:nowrap !important; }
+.site-header .brand-mark-image { width:38px !important; height:38px !important; flex:0 0 38px !important; object-fit:contain !important; }
+.site-header .main-nav a { display:inline-flex !important; align-items:center !important; justify-content:center !important; gap:8px !important; font-size:14px !important; line-height:1.2 !important; font-weight:650 !important; }
+.site-header .main-nav a svg { width:18px !important; height:18px !important; flex:0 0 18px !important; fill:none !important; stroke:currentColor !important; stroke-width:1.8 !important; stroke-linecap:round !important; stroke-linejoin:round !important; }
+.site-header .header-actions .login-link, .site-header .header-actions .profile-link, .site-header .header-actions .btn { font-size:13px !important; line-height:1.2 !important; font-weight:700 !important; }
+@media(max-width:900px) { .site-header .brand { font-size:18px !important; } .site-header .brand-mark-image { width:36px !important; height:36px !important; flex-basis:36px !important; } }
