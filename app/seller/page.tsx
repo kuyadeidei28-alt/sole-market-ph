@@ -290,19 +290,36 @@ export default function Seller() {
                  verificationStatus === "unavailable" ? "Unable to check seller verification" :
                  "Complete Seller Verification before posting"}
               </strong>
-              <p>
-                {verificationStatus === "pending"
-                  ? subscriptionModeEnabled
-                    ? "Your documents are submitted, but approval is required while paid seller subscriptions are enabled."
-                    : "Your documents are submitted. You can post while the current free-posting mode is active, provided the automatic document checks pass."
-                  : verificationStatus === "rejected"
-                    ? "Open Seller Verification to review the rejection reason and submit corrected documents."
-                    : verificationStatus === "suspended"
-                      ? "Please contact SOLE MARKET PH support before posting products."
-                      : verificationStatus === "unavailable"
-                        ? "Refresh the page or contact support before submitting a listing."
-                        : "Personal Seller: government ID. Business/Page Seller: government ID plus DTI, SEC, CDA, or other accepted business registration document."}
-              </p>
+              {verificationStatus === "not_submitted" ? (
+                <div className="listing-verification-options">
+                  <p className="listing-verification-lead">Choose the seller type that matches how you sell. Prepare the required documents before continuing.</p>
+                  <div className="listing-verification-option">
+                    <strong>Personal Seller</strong>
+                    <p>For individuals selling through a personal account.</p>
+                    <ul><li>One valid government-issued ID</li></ul>
+                  </div>
+                  <div className="listing-verification-option">
+                    <strong>Business / Page Seller</strong>
+                    <p>For sellers using a business name or Facebook Page.</p>
+                    <ul><li>One valid government-issued ID</li><li>One valid business registration document (DTI, SEC, CDA, or another accepted registration)</li></ul>
+                  </div>
+                  <p className="listing-verification-footnote">Your documents will be reviewed by SOLE MARKET PH. Keep your information clear and up to date.</p>
+                </div>
+              ) : (
+                <p>
+                  {verificationStatus === "pending"
+                    ? subscriptionModeEnabled
+                      ? "Your documents have been submitted. You can post products once your seller verification is approved."
+                      : "Your documents have been submitted and are under review. Current posting access follows the active seller-posting settings."
+                    : verificationStatus === "rejected"
+                      ? "Please open Seller Verification, review the admin's feedback, and submit corrected documents."
+                      : verificationStatus === "suspended"
+                        ? "Your seller verification is suspended. Please contact SOLE MARKET PH support for assistance."
+                        : verificationStatus === "unavailable"
+                          ? "We couldn't load your verification status. Refresh this page or contact support before posting."
+                          : "We're checking your seller verification status. Please wait a moment."}
+                </p>
+              )}
             </div>
             <Link href="/verification">Open Seller Verification <span aria-hidden="true">→</span></Link>
           </section>
@@ -412,6 +429,46 @@ export default function Seller() {
       </main>
 
       <style jsx>{`
+        .listing-verification-options {
+          display: grid;
+          gap: 12px;
+          margin-top: 12px;
+        }
+        .listing-verification-lead {
+          margin: 0;
+          color: #475569;
+          line-height: 1.6;
+        }
+        .listing-verification-option {
+          padding: 16px 18px;
+          border: 1px solid #dbe5f2;
+          border-radius: 14px;
+          background: #f8fbff;
+        }
+        .listing-verification-option strong {
+          display: block;
+          margin-bottom: 5px;
+          color: #14213d;
+          font-size: 16px;
+          font-weight: 750;
+        }
+        .listing-verification-option p {
+          margin: 0 0 8px;
+          color: #64748b;
+          line-height: 1.5;
+        }
+        .listing-verification-option ul {
+          margin: 0;
+          padding-left: 20px;
+          color: #26364d;
+          line-height: 1.7;
+        }
+        .listing-verification-footnote {
+          margin: 0;
+          color: #64748b;
+          font-size: 13px;
+          line-height: 1.55;
+        }
         .listing-brand-carousel {
           position: relative;
           display: grid;
