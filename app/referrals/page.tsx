@@ -134,7 +134,7 @@ export default function ReferralsPage() {
                   <strong>
                     {Number(summary.commission_rate).toFixed(2)}%
                   </strong>{" "}
-                  (maximum 20%)
+                  on every approved subscription payment and renewal
                 </p>
               </div>
 
@@ -159,10 +159,10 @@ export default function ReferralsPage() {
                 <h2>Referral Program Terms</h2>
 
                 <p>
-                  Commission is earned only on the first approved subscription
-                  payment of a directly referred seller. The rate may be
-                  reviewed every six months and adjusted prospectively,
-                  up to a maximum of 20%.
+                  A 10% commission is earned on every approved monthly subscription
+                  payment and successful renewal made by a directly referred seller.
+                  Registration alone does not earn commission. There are no
+                  second-level or override commissions.
                 </p>
 
                 <p>
