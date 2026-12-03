@@ -38,6 +38,7 @@ export default function ReferralsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [platformFeeRate, setPlatformFeeRate] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     if (!supabase) {
@@ -54,9 +55,14 @@ export default function ReferralsPage() {
       return;
     }
 
-    const { data, error: rpcError } = await supabase.rpc(
-      "get_my_referral_summary"
-    );
+    const [{ data, error: rpcError }, { data: settings, error: settingsError }] = await Promise.all([
+      supabase.rpc("get_my_referral_summary"),
+      supabase.from("subscription_settings").select("platform_fee_rate").eq("id", 1).maybeSingle(),
+    ]);
+
+    if (!settingsError && settings?.platform_fee_rate != null) {
+      setPlatformFeeRate(Number(settings.platform_fee_rate));
+    }
 
     if (rpcError) {
       setError(rpcError.message);
@@ -166,9 +172,12 @@ export default function ReferralsPage() {
                 </p>
 
                 <p>
-                  A platform service fee is deducted from accumulated referral
-                  commissions when a payout is recorded. The current rate may
-                  change as platform operating and tax costs are reviewed.
+                  A platform service fee of{" "}
+                  <strong>{platformFeeRate == null ? "loading…" : `${platformFeeRate.toFixed(2)}%`}</strong>{" "}
+                  is deducted from accumulated referral commissions when a payout
+                  is recorded. The rate may be adjusted by the platform admin as
+                  operating costs and tax obligations are reviewed. The fee applies
+                  to future payouts; previously recorded payouts are unchanged.
                 </p>
 
                 <p>
