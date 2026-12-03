@@ -2532,3 +2532,29 @@ html[data-theme="dark"] .seller-dashboard-heading{
 @media(max-width:640px){
   .company-legal-page{width:100%;padding:42px 16px 64px}
 }
+
+
+/* Seller Verification page: match the soft GTA-inspired pastel background used on Company & Legal. */
+.verify-page{
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:36px max(20px,calc((100vw - 1320px)/2)) 64px;
+  background:
+    radial-gradient(ellipse at 4% 5%, rgba(255,55,145,.48) 0%, transparent 38%),
+    radial-gradient(ellipse at 96% 8%, rgba(0,205,220,.48) 0%, transparent 39%),
+    radial-gradient(ellipse at 82% 88%, rgba(255,143,42,.42) 0%, transparent 38%),
+    radial-gradient(ellipse at 12% 92%, rgba(116,77,255,.40) 0%, transparent 42%),
+    linear-gradient(128deg,#f4b6d4 0%,#a9e8e8 34%,#ffd0a0 68%,#c8bdf8 100%);
+}
+.verify-card{
+  background:rgba(255,255,255,.97);
+  border-color:rgba(255,255,255,.98);
+  box-shadow:0 14px 38px rgba(31,41,55,.10);
+}
+@media(max-width:640px){
+  .verify-page{padding:20px 12px 44px}
+  .verify-card{background:rgba(255,255,255,.98)}
+}
