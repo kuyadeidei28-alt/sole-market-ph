@@ -14,6 +14,8 @@ export default function Seller() {
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [messenger, setMessenger] = useState("");
+  const [courierOptions, setCourierOptions] = useState<string[]>([]);
+  const availableCouriers = ["Lalamove", "J&T Express", "JRS Express", "LBC", "Flash Express", "Ninja Van", "SPX Express", "Other"];
   const [seller, setSeller] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
   const [message, setMessage] = useState("");
@@ -178,6 +180,7 @@ export default function Seller() {
         price: Number(price),
         description: description.trim() || null,
         messenger_url: messenger.trim(),
+        courier_options: courierOptions,
         seller_name: seller.trim() || null,
         image_url: imageUrl,
         listing_type: listingType,
@@ -221,7 +224,7 @@ export default function Seller() {
         : `${listingLabel} listing submitted with ${uploadedImages.length} photo(s)! It is pending admin review.`);
 
       setTitle(""); setBrand(""); setCategory("Sneakers"); setListingType("on_hand"); setEstimatedArrival(""); setSize(""); setPrice("");
-      setDescription(""); setMessenger(""); setSeller(""); setPhotos([]);
+      setDescription(""); setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
       setMessage("Something went wrong. Please try again.");
@@ -317,6 +320,20 @@ export default function Seller() {
                 <label htmlFor="listing-messenger">Messenger link <em>*</em></label>
                 <input id="listing-messenger" required type="url" value={messenger} onChange={e => setMessenger(e.target.value)} placeholder="https://m.me/yourpage" />
                 <small>Buyers will use this link to contact you directly.</small>
+              </div>
+              <div className="listing-field listing-field-full listing-courier-field">
+                <label>Available Courier</label>
+                <small>Select all delivery services you can arrange for this product. Buyers will see your selected options on the listing.</small>
+                <div className="courier-options-grid">
+                  {availableCouriers.map(courier => (
+                    <label className="courier-option" key={courier}>
+                      <input type="checkbox" checked={courierOptions.includes(courier)} onChange={event => setCourierOptions(current => event.target.checked ? [...current, courier] : current.filter(item => item !== courier))} />
+                      <span className="courier-option-check" aria-hidden="true">{courierOptions.includes(courier) ? "✓" : ""}</span>
+                      <span>{courier}</span>
+                    </label>
+                  ))}
+                </div>
+                <small>{courierOptions.length ? `${courierOptions.length} courier option(s) selected` : "No courier selected — buyers can ask you about delivery options."}</small>
               </div>
             </div>
           </section>
