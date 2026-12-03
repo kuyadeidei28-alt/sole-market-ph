@@ -41,7 +41,7 @@ export default function SellerDirectoryPage() {
   return <>
     <header className="top sellers-directory-header">
       <Link className="brand" href="/">SOLE MARKET PH</Link>
-      <nav><Link href="/">Marketplace</Link><Link href="/login">Seller Login</Link><Link className="btn" href="/seller">Post a Product</Link></nav>
+      <nav><Link className="dashboard-back-link" href="/dashboard">← Back to Dashboard</Link></nav>
     </header>
     <main className="sellers-directory-page">
       <section className="hero sellers-directory-hero">

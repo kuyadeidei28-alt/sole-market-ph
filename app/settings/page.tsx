@@ -101,7 +101,7 @@ export default function SellerSettingsPage() {
   return <>
     <header className="top">
       <Link className="brand" href="/">SOLE MARKET PH</Link>
-      <nav><Link href="/dashboard">Dashboard</Link><Link href="/sellers">Seller Directory</Link></nav>
+      <nav><Link className="dashboard-back-link" href="/dashboard">← Back to Dashboard</Link></nav>
     </header>
     <main className="seller-settings-page">
       <section className="panel seller-settings-card">
