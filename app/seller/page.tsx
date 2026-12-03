@@ -282,7 +282,8 @@ export default function Seller() {
         {authChecked && signedInEmail && verificationStatus !== "verified" && (
           <section className={`listing-verification-notice listing-verification-${verificationStatus}`} role="status">
             <div>
-              <strong>
+              <strong className="listing-verification-title">
+                <span className="listing-verification-warning-icon" aria-hidden="true">⚠</span>
                 {verificationStatus === "checking" ? "Checking seller verification…" :
                  verificationStatus === "pending" ? "Seller verification is under review" :
                  verificationStatus === "rejected" ? "Seller verification needs correction" :
@@ -429,6 +430,26 @@ export default function Seller() {
       </main>
 
       <style jsx>{`
+        .listing-verification-title {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          line-height: 1.35;
+        }
+        .listing-verification-warning-icon {
+          display: inline-flex;
+          flex: 0 0 26px;
+          width: 26px;
+          height: 26px;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid #f3c65b;
+          border-radius: 8px;
+          background: #fff7df;
+          color: #a96a00;
+          font-size: 15px;
+          line-height: 1;
+        }
         .listing-verification-options {
           display: grid;
           gap: 12px;
