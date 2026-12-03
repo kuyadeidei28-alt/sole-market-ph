@@ -20,6 +20,7 @@ type Product = {
   messenger_url: string;
   courier_options?: string[] | null;
   seller_name: string | null;
+  seller_account_name?: string | null;
   created_at?: string;
   product_images?: { image_url: string; sort_order: number }[];
 };
@@ -346,7 +347,7 @@ export default function Home() {
                     )}
                     <div className="product-bottom product-bottom-compact">
                       <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
-                      <span className="seller-label">{p.seller_name || "Marketplace seller"}</span>
+                      <div className="seller-identity"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span><span className="seller-account-name">{p.seller_account_name ? "@" + p.seller_account_name : "Account name unavailable"}</span></div>
                     </div>
                     {p.messenger_url && (
                       <>
