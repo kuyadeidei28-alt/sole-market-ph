@@ -2463,3 +2463,42 @@ html[data-theme="dark"] .seller-dashboard-heading{
   .seller-dashboard-main{width:calc(100% - 24px)}
   .seller-dashboard-account strong{font-size:12px}
 }
+
+
+/* Seller listing page: soft GTA-inspired multicolor gradient with high-contrast content. */
+.listing-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  padding: 26px max(24px, calc((100vw - 1320px) / 2)) 64px;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(255, 112, 174, .22) 0%, transparent 34%),
+    radial-gradient(ellipse at 92% 10%, rgba(74, 220, 222, .24) 0%, transparent 36%),
+    radial-gradient(ellipse at 78% 82%, rgba(255, 177, 91, .22) 0%, transparent 34%),
+    radial-gradient(ellipse at 18% 88%, rgba(135, 112, 255, .18) 0%, transparent 38%),
+    linear-gradient(128deg, #f7e8f0 0%, #e7f5f5 34%, #f8eee5 67%, #ece9fb 100%);
+}
+.listing-intro {
+  padding: 17px 19px;
+  border: 1px solid rgba(255,255,255,.88);
+  border-radius: 15px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 8px 24px rgba(31, 41, 55, .07);
+}
+.listing-form {
+  border-color: rgba(255,255,255,.96);
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 14px 38px rgba(35, 31, 58, .10);
+}
+.listing-verification-notice,
+.listing-guidelines {
+  background-color: rgba(255,255,255,.96);
+}
+.listing-top {
+  background: linear-gradient(105deg, #fff 0%, #f8f2fa 36%, #eefafa 70%, #fff7ee 100%);
+}
+@media (max-width: 600px) {
+  .listing-page { padding: 16px 12px 44px; }
+  .listing-intro { padding: 14px; }
+}
