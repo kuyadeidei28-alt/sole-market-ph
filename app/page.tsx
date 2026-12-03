@@ -154,18 +154,6 @@ export default function Home() {
   }, []);
 
 
-  async function blockSeller(product: Product) {
-    if (!supabase) return;
-    const { data: auth } = await supabase.auth.getUser();
-    if (!auth.user) { window.alert("Please log in first to hide a seller."); window.location.href = "/login"; return; }
-    if (auth.user.id === product.seller_id) return;
-    if (blockedSellerIds.includes(product.seller_id)) return;
-    if (!window.confirm("Hide this seller? Their listings will no longer appear in your marketplace view. You can manage blocks from your account settings later.")) return;
-    const { error } = await supabase.from("user_blocks").insert({ blocker_id: auth.user.id, blocked_user_id: product.seller_id });
-    if (error) { window.alert("Unable to hide this seller: " + error.message); return; }
-    setBlockedSellerIds(current => [...current, product.seller_id]);
-    window.alert("Seller hidden from your marketplace view.");
-  }
 
   async function reportProduct(product: Product) {
     if (!supabase) return;
@@ -378,7 +366,6 @@ export default function Home() {
                     {!p.messenger_url && <span className="message-seller-btn" aria-disabled="true" style={{opacity:.65,cursor:"default"}}>Seller contact unavailable</span>}
                     <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
                       <button type="button" className="report-listing-btn" onClick={() => void reportProduct(p)}>Report Listing</button>
-                      <button type="button" className="report-listing-btn" onClick={() => void blockSeller(p)}>Hide Seller</button>
                     </div>
                   </div>
                 </article>
