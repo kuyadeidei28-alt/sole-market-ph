@@ -18,6 +18,7 @@ type Product = {
   description: string | null;
   image_url: string | null;
   messenger_url: string;
+  courier_options?: string[] | null;
   seller_name: string | null;
   created_at?: string;
   product_images?: { image_url: string; sort_order: number }[];
@@ -344,6 +345,17 @@ export default function Home() {
                     <p className="product-brand">{p.brand || p.category || "SHOES"}</p>
                     <h3 onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
                     {p.size && <p className="product-size product-size-pill">Size Available: {p.size}</p>}
+                    {p.courier_options && p.courier_options.length > 0 && (
+                      <div className="listing-couriers">
+                        <div className="listing-couriers-heading">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+                          <strong>Available Courier</strong>
+                        </div>
+                        <div className="listing-courier-chips">
+                          {p.courier_options.map(courier => <span className="listing-courier-chip" key={courier}>{courier}</span>)}
+                        </div>
+                      </div>
+                    )}
                     <div className="product-bottom product-bottom-compact">
                       <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
                       <span className="seller-label">{p.seller_name || "Marketplace seller"}</span>
