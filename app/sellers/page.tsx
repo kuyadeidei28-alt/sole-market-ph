@@ -39,27 +39,27 @@ export default function SellerDirectoryPage() {
   ), [sellers, query]);
 
   return <>
-    <header className="top">
+    <header className="top sellers-directory-header">
       <Link className="brand" href="/">SOLE MARKET PH</Link>
       <nav><Link href="/">Marketplace</Link><Link href="/login">Seller Login</Link><Link className="btn" href="/seller">Post a Product</Link></nav>
     </header>
-    <main>
-      <section className="hero">
-        <h1>Find trusted marketplace sellers.</h1>
-        <p>Browse sellers with approved shoe listings and contact them directly through Messenger.</p>
-        <input aria-label="Search sellers" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search seller name, location, or store..." />
+    <main className="sellers-directory-page">
+      <section className="hero sellers-directory-hero">
+        <h1>Discover Marketplace Sellers</h1>
+        <p>Explore sellers with approved listings, learn about their stores, and connect directly through Messenger.</p>
+        <input aria-label="Search sellers" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by seller name, location, or store..." />
       </section>
-      <h2>Seller Directory</h2>
+      <div className="sellers-directory-section-heading"><h2>Marketplace Sellers</h2><span>{filtered.length} {filtered.length === 1 ? "seller" : "sellers"}</span></div>
       {error && <p className="notice" role="alert">{error}</p>}
-      {loading ? <p>Loading sellers...</p> : filtered.length === 0 ? <section className="panel"><h3>No sellers found</h3><p className="muted">Sellers appear here after they have approved listings and complete their public profile.</p></section> :
-        <div className="grid">
-          {filtered.map(s => <article className="card" key={s.seller_id} style={{padding:20}}>
-            <h2 style={{color:"#075CE5",marginTop:0}}>{s.display_name || "Marketplace Seller"}</h2>
-            <p className="muted">📍 {s.location || "Location not provided"}</p>
-            <p>{s.bio || "Seller on SOLE MARKET PH."}</p>
+      {loading ? <p className="sellers-directory-state">Loading marketplace sellers…</p> : filtered.length === 0 ? <section className="panel sellers-directory-empty"><h3>No sellers found</h3><p className="muted">Try another name or location. Sellers appear here when they have approved listings and a public profile.</p></section> :
+        <div className="grid sellers-directory-grid">
+          {filtered.map(s => <article className="card sellers-directory-card" key={s.seller_id}>
+            <h3 className="sellers-directory-name">{s.display_name || "Marketplace Seller"}</h3>
+            <p className="muted">{s.location || "Location not listed"}</p>
+            <p>{s.bio || "Part of the SOLE MARKET PH marketplace."}</p>
             <p><strong>{Number(s.product_count)} approved listings</strong></p>
             {s.latest_listing && <p className="muted">Latest listing: {new Date(s.latest_listing).toLocaleDateString()}</p>}
-            {s.messenger_url ? <a className="btn" href={s.messenger_url} target="_blank" rel="noopener noreferrer">Message Seller</a> : <p className="muted">Messenger contact not provided.</p>}
+            {s.messenger_url ? <a className="btn" href={s.messenger_url} target="_blank" rel="noopener noreferrer">Contact Seller</a> : <p className="muted">Seller contact details are not available yet.</p>}
           </article>)}
         </div>
       }
