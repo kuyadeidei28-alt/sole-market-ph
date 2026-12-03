@@ -2660,3 +2660,71 @@ html[data-theme="dark"] .seller-dashboard-heading{
  .subscription-history-record-details{padding-left:48px}
  .subscription-history-record-details p{font-size:11px}
 }
+
+
+/* Marketplace seller directory — cohesive pastel GTA-inspired background and clean cards. */
+.sellers-directory-page{
+  width:100%;
+  max-width:1200px;
+  min-height:calc(100vh - 90px);
+  margin:0 auto;
+  padding:42px 24px 76px;
+  color:#172033;
+  font-family:Manrope,Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 4% 5%, rgba(255,55,145,.38) 0%, transparent 38%),
+    radial-gradient(ellipse at 96% 8%, rgba(0,205,220,.38) 0%, transparent 39%),
+    radial-gradient(ellipse at 82% 88%, rgba(255,143,42,.34) 0%, transparent 38%),
+    radial-gradient(ellipse at 12% 92%, rgba(116,77,255,.32) 0%, transparent 42%),
+    linear-gradient(128deg,#f4b6d4 0%,#a9e8e8 34%,#ffd0a0 68%,#c8bdf8 100%);
+}
+.sellers-directory-header{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:18px max(24px,calc((100vw - 1200px)/2));
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid #e8edf4;
+  font-family:Manrope,Arial,sans-serif;
+}
+.sellers-directory-header nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.sellers-directory-header a{font-weight:700;color:#26364d;text-decoration:none}
+.sellers-directory-header a.btn{color:#fff}
+.sellers-directory-hero{
+  max-width:760px;margin:0 auto 34px;padding:30px 32px;
+  border:1px solid rgba(255,255,255,.95);border-radius:20px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 12px 32px rgba(31,41,55,.08);
+}
+.sellers-directory-hero h1{
+  margin:0 0 10px;color:#111827;font:800 clamp(27px,4vw,38px)/1.15 Manrope,Arial,sans-serif;
+  letter-spacing:-.8px;
+}
+.sellers-directory-hero p{margin:0 0 20px;color:#596579;font:400 15px/1.65 Manrope,Arial,sans-serif}
+.sellers-directory-hero input{
+  width:100%;min-height:50px;padding:0 16px;border:1px solid #cbd5e1;border-radius:11px;
+  background:#fff;color:#172033;font:500 14px Manrope,Arial,sans-serif;outline:none;
+}
+.sellers-directory-hero input:focus{border-color:#075ce5;box-shadow:0 0 0 3px rgba(7,92,229,.12)}
+.sellers-directory-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.sellers-directory-section-heading h2{margin:0;color:#172033;font:800 22px Manrope,Arial,sans-serif;letter-spacing:-.3px}
+.sellers-directory-section-heading span{color:#596579;font:600 12px Manrope,Arial,sans-serif}
+.sellers-directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.sellers-directory-card{
+  padding:22px!important;border:1px solid rgba(255,255,255,.98)!important;border-radius:17px!important;
+  background:rgba(255,255,255,.97)!important;box-shadow:0 10px 28px rgba(31,41,55,.09)!important;
+  color:#263247;font-family:Manrope,Arial,sans-serif;
+}
+.sellers-directory-name{margin:0 0 12px;color:#0756bd;font:800 19px/1.3 Manrope,Arial,sans-serif;overflow-wrap:anywhere}
+.sellers-directory-card p{margin:9px 0;color:#566276;font:400 13px/1.55 Manrope,Arial,sans-serif}
+.sellers-directory-card p strong{color:#253248;font-weight:800}
+.sellers-directory-card .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:8px;padding:0 17px;border-radius:10px;background:#075ce5;color:#fff;font:700 13px Manrope,Arial,sans-serif;text-decoration:none}
+.sellers-directory-empty{padding:24px;border:1px solid #fff;border-radius:16px;background:rgba(255,255,255,.97)}
+.sellers-directory-state{color:#46546a;font:600 14px Manrope,Arial,sans-serif}
+@media(max-width:640px){
+ .sellers-directory-page{padding:24px 14px 48px}
+ .sellers-directory-header{padding:14px;align-items:flex-start;flex-direction:column;gap:10px}
+ .sellers-directory-header nav{gap:12px;font-size:12px}
+ .sellers-directory-hero{padding:22px 18px;margin-bottom:26px;border-radius:16px}
+ .sellers-directory-section-heading h2{font-size:19px}
+ .sellers-directory-grid{grid-template-columns:1fr;gap:13px}
+ .sellers-directory-card{padding:18px!important}
+}
