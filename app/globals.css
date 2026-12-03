@@ -2558,3 +2558,54 @@ html[data-theme="dark"] .seller-dashboard-heading{
   .verify-page{padding:20px 12px 44px}
   .verify-card{background:rgba(255,255,255,.98)}
 }
+
+
+/* Seller Profile Settings: consistent typography and soft GTA-inspired pastel background. */
+.seller-settings-page{
+  min-height:calc(100vh - 72px);
+  width:100%;
+  padding:36px max(20px,calc((100vw - 980px)/2)) 64px;
+  background:
+    radial-gradient(ellipse at 4% 5%, rgba(255,55,145,.48) 0%, transparent 38%),
+    radial-gradient(ellipse at 96% 8%, rgba(0,205,220,.48) 0%, transparent 39%),
+    radial-gradient(ellipse at 82% 88%, rgba(255,143,42,.42) 0%, transparent 38%),
+    radial-gradient(ellipse at 12% 92%, rgba(116,77,255,.40) 0%, transparent 42%),
+    linear-gradient(128deg,#f4b6d4 0%,#a9e8e8 34%,#ffd0a0 68%,#c8bdf8 100%);
+  font-family:Manrope,Arial,sans-serif;
+}
+.seller-settings-card{
+  width:100%;
+  max-width:980px;
+  margin:0 auto;
+  padding:clamp(22px,4vw,36px);
+  border:1px solid rgba(255,255,255,.98);
+  border-radius:20px;
+  background:rgba(255,255,255,.97);
+  box-shadow:0 14px 38px rgba(31,41,55,.10);
+  color:#172033;
+  font-family:Manrope,Arial,sans-serif;
+}
+.seller-settings-card h1,.seller-settings-card h2{
+  color:#111827;
+  font-family:Manrope,Arial,sans-serif;
+  letter-spacing:-.6px;
+}
+.seller-settings-card h1{font-size:clamp(26px,3vw,34px);font-weight:800}
+.seller-settings-card h2{font-size:19px;font-weight:800}
+.seller-settings-card p,.seller-settings-card label{font-family:Manrope,Arial,sans-serif}
+.seller-settings-card .muted{color:#586477;line-height:1.65}
+.seller-settings-card .field input,.seller-settings-card .field textarea{
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  background:#fff;
+  color:#172033;
+  font:500 14px Manrope,Arial,sans-serif;
+}
+.seller-settings-card .field input:focus,.seller-settings-card .field textarea:focus{
+  outline:3px solid rgba(7,92,229,.14);
+  border-color:#075ce5;
+}
+@media(max-width:640px){
+  .seller-settings-page{padding:20px 12px 44px}
+  .seller-settings-card{padding:20px 15px;border-radius:16px}
+}
