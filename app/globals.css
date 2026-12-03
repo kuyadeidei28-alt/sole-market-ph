@@ -2839,169 +2839,97 @@ html[data-theme="dark"] .seller-dashboard-heading{
 @media(max-width:900px) { .site-header .brand { font-size:18px !important; } .site-header .brand-mark-image { width:36px !important; height:36px !important; flex-basis:36px !important; } }
 
 
-/* Mobile-only header spacing fix. Desktop/tablet header remains unchanged. */
+/* Final mobile header: brand and account actions share one clean row.
+   Navigation stays on its own scrollable row. Desktop styles are untouched. */
 @media (max-width: 640px) {
   .site-header .header-inner {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    justify-content: stretch;
-    gap: 10px;
-    min-width: 0;
-    padding: 12px 14px 10px;
-  }
-  .site-header .brand {
-    grid-row: 1;
-    min-width: 0;
-    width: 100%;
-    gap: 9px;
-    font-size: clamp(15px, 4.2vw, 18px);
-    letter-spacing: -.45px;
-    white-space: nowrap;
-  }
-  .site-header .brand-mark-image {
-    display: block;
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-  }
-  .site-header .header-actions {
-    grid-row: 2;
-    width: 100%;
-    min-width: 0;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 9px;
-  }
-  .site-header .header-actions .btn,
-  .site-header .header-actions .profile-link {
-    min-height: 40px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 9px 12px;
-    font-size: 12px;
-    line-height: 1.15;
-    white-space: nowrap;
-  }
-  .site-header .main-nav {
-    grid-row: 3;
-    width: 100%;
-    min-width: 0;
-    margin: 0;
-    padding: 2px 0 3px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .site-header .main-nav::-webkit-scrollbar { display: none; }
-  .site-header .main-nav a {
-    flex: 0 0 auto;
-    min-height: 40px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 9px 12px;
-    border-radius: 10px;
-    font-size: 12px;
-    line-height: 1.15;
-    white-space: nowrap;
-  }
-  .site-header .main-nav a svg {
-    flex: 0 0 18px;
-    width: 18px;
-    height: 18px;
-  }
-}
-
-
-/* Final mobile header correction: give the brand its own full-width row.
-   Keep actions and scrollable navigation on separate rows; desktop is untouched. */
-@media (max-width: 640px) {
-  .site-header .header-inner {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
     grid-template-areas:
-      "brand"
-      "actions"
-      "nav" !important;
+      "brand actions"
+      "nav nav" !important;
     align-items: center !important;
-    justify-items: stretch !important;
-    gap: 10px !important;
+    column-gap: 8px !important;
+    row-gap: 10px !important;
     width: 100% !important;
     min-width: 0 !important;
     box-sizing: border-box !important;
-    padding: 12px 14px 10px !important;
+    padding: 12px 12px 10px !important;
   }
   .site-header .brand {
     grid-area: brand !important;
     display: inline-flex !important;
-    width: max-content !important;
+    align-items: center !important;
+    justify-self: start !important;
+    width: auto !important;
     max-width: 100% !important;
     min-width: 0 !important;
+    gap: 6px !important;
     overflow: visible !important;
     white-space: nowrap !important;
-    gap: 9px !important;
-    font-size: clamp(16px, 4.4vw, 19px) !important;
-    letter-spacing: -.45px !important;
+    font-size: clamp(10px, 3.1vw, 13px) !important;
+    letter-spacing: -.35px !important;
     line-height: 1.15 !important;
   }
   .site-header .brand > span {
     display: inline !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
     overflow: visible !important;
     white-space: nowrap !important;
-    flex: 0 0 auto !important;
   }
   .site-header .brand-mark-image {
     display: block !important;
-    flex: 0 0 40px !important;
-    width: 40px !important;
-    height: 40px !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+    object-fit: contain !important;
   }
   .site-header .header-actions {
     grid-area: actions !important;
     display: flex !important;
-    width: 100% !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    justify-self: end !important;
+    width: auto !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    justify-self: stretch !important;
-    justify-content: flex-end !important;
-    align-items: center !important;
-    flex-wrap: nowrap !important;
-    gap: 8px !important;
+    gap: 6px !important;
     margin: 0 !important;
     padding: 0 !important;
   }
   .site-header .header-actions .login-link { display: none !important; }
   .site-header .header-actions .btn,
   .site-header .header-actions .profile-link {
+    display: inline-flex !important;
     flex: 0 1 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
     min-width: 0 !important;
-    min-height: 40px !important;
-    padding: 8px 11px !important;
-    font-size: 11px !important;
-    line-height: 1.15 !important;
+    min-height: 36px !important;
+    padding: 8px 9px !important;
+    border-radius: 10px !important;
+    font-size: clamp(9px, 2.65vw, 11px) !important;
+    line-height: 1.1 !important;
     white-space: nowrap !important;
+    box-sizing: border-box !important;
   }
+  .site-header .header-actions .btn { order: 1 !important; }
+  .site-header .header-actions .profile-link { order: 2 !important; }
   .site-header .main-nav {
     grid-area: nav !important;
     display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
     width: 100% !important;
-    min-width: 0 !important;
     max-width: 100% !important;
+    min-width: 0 !important;
     gap: 7px !important;
     margin: 0 !important;
-    padding: 2px 0 5px !important;
+    padding: 2px 0 4px !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
     white-space: nowrap !important;
@@ -3010,130 +2938,38 @@ html[data-theme="dark"] .seller-dashboard-heading{
   }
   .site-header .main-nav::-webkit-scrollbar { display: none !important; }
   .site-header .main-nav a {
-    flex: 0 0 auto !important;
-    min-height: 42px !important;
-    padding: 9px 11px !important;
-    font-size: 12px !important;
-    white-space: nowrap !important;
-  }
-}
-@media (max-width: 380px) {
-  .site-header .brand { font-size: 15px !important; gap: 7px !important; }
-  .site-header .brand-mark-image { flex-basis: 36px !important; width: 36px !important; height: 36px !important; }
-  .site-header .header-actions { gap: 6px !important; }
-  .site-header .header-actions .btn,
-  .site-header .header-actions .profile-link { padding: 8px 9px !important; font-size: 10px !important; }
-}
-
-
-/* Mobile header: place the two account actions in the open upper-right area.
-   Brand stays on the left; navigation remains a full-width second row.
-   Desktop layout is intentionally unchanged. */
-@media (max-width: 640px) {
-  .site-header .header-inner {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 138px !important;
-    grid-template-areas:
-      "brand actions"
-      "nav nav" !important;
-    align-items: center !important;
-    column-gap: 9px !important;
-    row-gap: 9px !important;
-    padding: 10px 12px 9px !important;
-    box-sizing: border-box !important;
-  }
-  .site-header .brand {
-    grid-area: brand !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    gap: 6px !important;
-    font-size: clamp(11px, 3.35vw, 14px) !important;
-    letter-spacing: -.4px !important;
-    overflow: hidden !important;
-  }
-  .site-header .brand > span {
-    min-width: 0 !important;
-    overflow: hidden !important;
-    text-overflow: clip !important;
-    white-space: nowrap !important;
-  }
-  .site-header .brand-mark-image {
-    width: 36px !important;
-    height: 36px !important;
-    flex: 0 0 36px !important;
-    border-radius: 10px !important;
-  }
-  .site-header .header-actions {
-    grid-area: actions !important;
-    width: 138px !important;
-    max-width: 138px !important;
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: center !important;
-    gap: 5px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  .site-header .header-actions .login-link { display: none !important; }
-  .site-header .header-actions .btn,
-  .site-header .header-actions .profile-link {
     display: inline-flex !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 34px !important;
+    flex: 0 0 auto !important;
     align-items: center !important;
     justify-content: center !important;
-    padding: 7px 6px !important;
-    border-radius: 10px !important;
-    font-size: 10px !important;
-    line-height: 1.1 !important;
-    white-space: nowrap !important;
-    order: initial !important;
-  }
-  .site-header .header-actions .btn { order: 1 !important; }
-  .site-header .header-actions .profile-link { order: 2 !important; }
-  .site-header .main-nav {
-    grid-area: nav !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 2px 0 4px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 7px !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    white-space: nowrap !important;
-    scrollbar-width: none !important;
-    -webkit-overflow-scrolling: touch;
-  }
-  .site-header .main-nav::-webkit-scrollbar { display: none !important; }
-  .site-header .main-nav a {
-    flex: 0 0 auto !important;
     min-height: 40px !important;
     padding: 8px 10px !important;
     font-size: 11px !important;
+    line-height: 1.15 !important;
     white-space: nowrap !important;
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 360px) {
   .site-header .header-inner {
-    grid-template-columns: minmax(0, 1fr) 128px !important;
-    column-gap: 7px !important;
+    column-gap: 5px !important;
+    padding-right: 9px !important;
+    padding-left: 9px !important;
   }
-  .site-header .brand { font-size: 11px !important; gap: 5px !important; }
+  .site-header .brand {
+    gap: 4px !important;
+    font-size: 9.5px !important;
+    letter-spacing: -.4px !important;
+  }
   .site-header .brand-mark-image {
-    width: 32px !important;
-    height: 32px !important;
-    flex-basis: 32px !important;
+    flex-basis: 29px !important;
+    width: 29px !important;
+    height: 29px !important;
   }
-  .site-header .header-actions {
-    width: 128px !important;
-    max-width: 128px !important;
+  .site-header .header-actions { gap: 4px !important; }
+  .site-header .header-actions .btn,
+  .site-header .header-actions .profile-link {
+    min-height: 34px !important;
+    padding: 7px 7px !important;
+    font-size: 9px !important;
   }
 }
