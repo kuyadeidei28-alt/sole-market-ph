@@ -122,3 +122,74 @@ BEGIN
   END IF;
 END;
 $function$;
+
+
+-- Ensure every valid invitee receives their own referral code at signup.
+-- Explicitly set 10% because profiles may have a legacy default of 20%.
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_code text;
+  v_referrer_id uuid;
+  v_invite_id uuid;
+  v_new_code text;
+  v_initial_partner boolean := false;
+BEGIN
+  v_code := upper(trim(coalesce(new.raw_user_meta_data ->> 'referral_code', '')));
+
+  IF v_code <> '' THEN
+    SELECT id INTO v_invite_id
+    FROM public.referral_invites
+    WHERE upper(token) = v_code AND claimed_at IS NULL
+    FOR UPDATE;
+
+    IF FOUND THEN
+      v_initial_partner := true;
+      UPDATE public.referral_invites
+      SET claimed_by = new.id, claimed_at = now()
+      WHERE id = v_invite_id;
+    ELSE
+      SELECT id INTO v_referrer_id
+      FROM public.profiles
+      WHERE upper(referral_code) = v_code AND is_referral_partner = true
+      LIMIT 1;
+
+      IF NOT FOUND THEN
+        RAISE EXCEPTION 'Invalid or already-used invitation link';
+      END IF;
+      IF v_referrer_id = new.id THEN
+        RAISE EXCEPTION 'You cannot use your own referral link';
+      END IF;
+    END IF;
+  END IF;
+
+  INSERT INTO public.profiles (id, display_name, referred_by)
+  VALUES (
+    new.id,
+    coalesce(new.raw_user_meta_data ->> 'display_name', split_part(coalesce(new.email, ''), '@', 1)),
+    v_referrer_id
+  )
+  ON CONFLICT (id) DO NOTHING;
+
+  IF v_initial_partner OR v_referrer_id IS NOT NULL THEN
+    LOOP
+      v_new_code := 'SM' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8));
+      EXIT WHEN NOT EXISTS (
+        SELECT 1 FROM public.profiles WHERE upper(referral_code) = v_new_code
+      );
+    END LOOP;
+
+    UPDATE public.profiles
+    SET is_referral_partner = true,
+        referral_code = coalesce(referral_code, v_new_code),
+        commission_rate = 10
+    WHERE id = new.id;
+  END IF;
+
+  RETURN new;
+END;
+$$;
