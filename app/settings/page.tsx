@@ -103,8 +103,8 @@ export default function SellerSettingsPage() {
       <Link className="brand" href="/">SOLE MARKET PH</Link>
       <nav><Link href="/dashboard">Dashboard</Link><Link href="/sellers">Seller Directory</Link></nav>
     </header>
-    <main>
-      <section className="panel">
+    <main className="seller-settings-page">
+      <section className="panel seller-settings-card">
         <h1>Seller Profile Settings</h1>
         <p className="muted">These details appear in the public seller directory. Do not include private information.</p>
         {error && <p className="notice" role="alert">{error}</p>}
