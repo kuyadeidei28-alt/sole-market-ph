@@ -21,7 +21,6 @@ export default function Seller() {
   const [authChecked, setAuthChecked] = useState(false);
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
   const [verificationStatus, setVerificationStatus] = useState<"checking" | "not_submitted" | "pending" | "verified" | "rejected" | "suspended" | "unavailable">("checking");
-  const [subscriptionModeEnabled, setSubscriptionModeEnabled] = useState(false);
   const [showVerificationHint, setShowVerificationHint] = useState(false);
   const [brandSlide, setBrandSlide] = useState(0);
   const shoeBrandLogos = [
@@ -63,19 +62,13 @@ export default function Seller() {
         setMessenger(current => current || profile.messenger_url || "");
       }
 
-      const [{ data: verification, error: verificationError }, { data: settings, error: settingsError }] = await Promise.all([
-        supabase!.from("seller_verifications")
-          .select("status")
-          .eq("seller_id", userId)
-          .maybeSingle(),
-        supabase!.from("subscription_settings")
-          .select("is_enabled")
-          .eq("id", 1)
-          .single()
-      ]);
+      const { data: verification, error: verificationError } = await supabase!
+        .from("seller_verifications")
+        .select("status")
+        .eq("seller_id", userId)
+        .maybeSingle();
       if (!alive) return;
-      setVerificationStatus(verificationError || settingsError ? "unavailable" : (verification?.status || "not_submitted"));
-      if (!settingsError && settings) setSubscriptionModeEnabled(Boolean(settings.is_enabled));
+      setVerificationStatus(verificationError ? "unavailable" : (verification?.status || "not_submitted"));
     }
 
     void supabase.auth.getSession().then(({ data }) => {
@@ -131,13 +124,6 @@ export default function Seller() {
       const user = auth.session?.user;
       if (authError || !user) {
         setMessage("Please log in first at the Seller Login page.");
-        return;
-      }
-
-      const { data: postingSettings, error: settingsError } = await supabase
-        .from("subscription_settings").select("is_enabled").eq("id", 1).single();
-      if (settingsError || !postingSettings) {
-        setMessage("Unable to check seller posting settings. Please try again.");
         return;
       }
 
