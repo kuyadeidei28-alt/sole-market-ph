@@ -22,6 +22,7 @@ export default function Seller() {
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
   const [verificationStatus, setVerificationStatus] = useState<"checking" | "not_submitted" | "pending" | "verified" | "rejected" | "suspended" | "unavailable">("checking");
   const [subscriptionModeEnabled, setSubscriptionModeEnabled] = useState(false);
+  const [showVerificationHint, setShowVerificationHint] = useState(false);
   const [brandSlide, setBrandSlide] = useState(0);
   const shoeBrandLogos = [
     { name: "Nike", src: "/brand-logos/nike.svg" },
@@ -160,8 +161,8 @@ export default function Seller() {
         return;
       }
 
-      if (postingSettings.is_enabled && verification.status !== "verified") {
-        setMessage("Seller Verification must be fully approved while seller subscriptions are ON.");
+      if (verification.status !== "verified") {
+        setMessage("Seller Verification must be approved before you can post a listing.");
         return;
       }
 
@@ -279,20 +280,7 @@ export default function Seller() {
           {authChecked && !signedInEmail && <Link className="listing-login-link" href="/login">Seller Login</Link>}
         </div>
 
-        {authChecked && signedInEmail && verificationStatus !== "verified" && (
-          <section className={`listing-verification-notice listing-verification-${verificationStatus}`} role="status">
-            <strong className="listing-verification-title">
-              <span className="listing-verification-warning-icon" aria-hidden="true">⚠</span>
-              {verificationStatus === "checking" ? "Checking Seller Verification…" :
-               verificationStatus === "pending" ? "Seller Verification Under Review" :
-               verificationStatus === "rejected" ? "Seller Verification Needs Updates" :
-               verificationStatus === "suspended" ? "Seller Verification Suspended" :
-               verificationStatus === "unavailable" ? "Seller Verification Temporarily Unavailable" :
-               "Complete Seller Verification Before Posting"}
-            </strong>
-            <Link href="/verification">Open Seller Verification <span aria-hidden="true">→</span></Link>
-          </section>
-        )}
+
 
         <form className="listing-form" onSubmit={submit}>
           <section className="listing-form-section">
@@ -390,14 +378,127 @@ export default function Seller() {
             <p className="listing-onhand-note"><strong>Listing status:</strong> {listingType === "pre_order" ? <>This listing will be marked <b>Pre-Order</b> and remain hidden from buyers while the section is Coming Soon.</> : <>This listing will be marked <b>On Hand</b> and shown after approval.</>}</p>
           </section>
 
-          <button className="listing-submit" type="submit" disabled={submitting || !signedInEmail || verificationStatus === "checking" || verificationStatus === "not_submitted" || verificationStatus === "rejected" || verificationStatus === "suspended" || verificationStatus === "unavailable" || (subscriptionModeEnabled && verificationStatus !== "verified")}>
-            {submitting ? "Submitting listing..." : "↑  Post Listing"}
-          </button>
+          {authChecked && signedInEmail && verificationStatus !== "verified" ? (
+            <div
+              className={`listing-submit-guard${showVerificationHint ? " listing-submit-guard-open" : ""}`}
+              onMouseEnter={() => setShowVerificationHint(true)}
+              onMouseLeave={() => setShowVerificationHint(false)}
+              onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setShowVerificationHint(false);
+              }}
+            >
+              <button
+                className="listing-submit listing-submit-locked"
+                type="button"
+                aria-disabled="true"
+                aria-describedby="seller-verification-tooltip"
+                onClick={() => setShowVerificationHint(open => !open)}
+                onFocus={() => setShowVerificationHint(true)}
+              >
+                ↑  Post Listing <span aria-hidden="true" className="listing-submit-lock-icon">⛔</span>
+              </button>
+              <div id="seller-verification-tooltip" className="listing-verification-tooltip" role="status">
+                <strong>Seller Verification Required</strong>
+                <p>{verificationStatus === "pending"
+                  ? "Your documents are being reviewed. You can post once your verification is approved."
+                  : verificationStatus === "rejected"
+                    ? "Your verification needs an update. Please review the requirements and contact Admin if needed."
+                    : verificationStatus === "suspended"
+                      ? "Your seller verification is suspended. Please contact Admin for assistance."
+                      : verificationStatus === "unavailable" || verificationStatus === "checking"
+                        ? "We can’t confirm your verification status right now. Please try again shortly."
+                        : "Complete and submit your Seller Verification to unlock product posting."}</p>
+                <Link href="/verification">Complete Seller Verification <span aria-hidden="true">→</span></Link>
+              </div>
+            </div>
+          ) : (
+            <button className="listing-submit" type="submit" disabled={submitting || !signedInEmail || verificationStatus !== "verified"}>
+              {submitting ? "Submitting listing..." : "↑  Post Listing"}
+            </button>
+          )}
           {message && <p className="listing-feedback" role="status">{message}</p>}
         </form>
       </main>
 
       <style jsx>{`
+        .listing-submit-guard {
+          position: relative;
+          width: 100%;
+        }
+        .listing-submit-locked {
+          cursor: not-allowed;
+          opacity: .62;
+          filter: saturate(.72);
+        }
+        .listing-submit-lock-icon {
+          margin-left: 8px;
+          font-size: .9em;
+        }
+        .listing-verification-tooltip {
+          position: absolute;
+          z-index: 30;
+          left: 50%;
+          bottom: calc(100% + 12px);
+          width: min(390px, calc(100vw - 48px));
+          padding: 16px 18px;
+          border: 1px solid #fecaca;
+          border-radius: 13px;
+          background: #fff;
+          box-shadow: 0 12px 32px rgba(15, 23, 42, .16);
+          color: #172033;
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transform: translate(-50%, 6px);
+          transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+        }
+        .listing-verification-tooltip::after {
+          content: "";
+          position: absolute;
+          top: 100%;
+          left: calc(50% - 7px);
+          border: 7px solid transparent;
+          border-top-color: #fff;
+        }
+        .listing-verification-tooltip strong {
+          display: block;
+          color: #b42318;
+          font-size: 15px;
+          font-weight: 750;
+        }
+        .listing-verification-tooltip p {
+          margin: 6px 0 12px;
+          color: #475569;
+          font-size: 13px;
+          line-height: 1.5;
+        }
+        .listing-verification-tooltip a {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          color: #075bd8;
+          font-size: 13px;
+          font-weight: 750;
+          text-decoration: none;
+        }
+        .listing-submit-guard:hover .listing-verification-tooltip,
+        .listing-submit-guard:focus-within .listing-verification-tooltip,
+        .listing-submit-guard-open .listing-verification-tooltip {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transform: translate(-50%, 0);
+        }
+        @media (max-width: 640px) {
+          .listing-verification-tooltip {
+            bottom: calc(100% + 10px);
+            width: min(340px, calc(100vw - 40px));
+            padding: 13px 15px;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .listing-verification-tooltip { transition: none; }
+        }
         .listing-verification-title {
           display: flex;
           align-items: center;
