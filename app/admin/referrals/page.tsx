@@ -34,6 +34,7 @@ export default function AdminReferralsPage() {
   const [periodEnd, setPeriodEnd] = useState("");
   const [references, setReferences] = useState<Record<string, string>>({});
   const [initialInviteUrl, setInitialInviteUrl] = useState("");
+  const [platformFeeRate, setPlatformFeeRate] = useState("5");
 
   const loadData = useCallback(async () => {
     const client = supabase;
@@ -65,6 +66,15 @@ export default function AdminReferralsPage() {
     }
 
     setIsAdmin(true);
+
+    const { data: settings, error: settingsError } = await client
+      .from("subscription_settings")
+      .select("platform_fee_rate")
+      .eq("id", 1)
+      .single();
+
+    if (settingsError) setError(settingsError.message);
+    else setPlatformFeeRate(String(settings.platform_fee_rate ?? 5));
 
     const { data, error: partnersError } =
       await client.rpc("admin_list_referral_partners");
@@ -203,6 +213,27 @@ export default function AdminReferralsPage() {
     setBusy("");
   }
 
+  async function savePlatformFee() {
+    const client = supabase;
+    if (!client) return;
+    const rate = Number(platformFeeRate);
+    if (!Number.isFinite(rate) || rate < 0 || rate > 100) {
+      setError("Platform fee must be between 0% and 100%.");
+      return;
+    }
+    if (!window.confirm(`Set the platform service fee to ${rate}% for future payouts?`)) return;
+    setBusy("platform-fee");
+    setError("");
+    setMessage("");
+    const { error: updateError } = await client
+      .from("subscription_settings")
+      .update({ platform_fee_rate: rate })
+      .eq("id", 1);
+    if (updateError) setError(updateError.message);
+    else setMessage("Platform service fee updated. This applies to future payouts only.");
+    setBusy("");
+  }
+
   async function markPaid(partner: Partner) {
     const client = supabase;
     if (!client) return;
@@ -231,7 +262,7 @@ export default function AdminReferralsPage() {
 
     if (
       !window.confirm(
-        `Process payout for ${partner.display_name || partner.email}?\n\nThe system will calculate the 10% platform fee from eligible commissions in the selected period.`
+        `Process payout for ${partner.display_name || partner.email}?\n\nThe system will calculate the current ${platformFeeRate}% platform fee from eligible commissions in the selected period.`
       )
     ) return;
 
@@ -354,7 +385,7 @@ export default function AdminReferralsPage() {
           <h2 className="referral-section-title">Referral Program Rules</h2>
           <p>Commission rate: <strong>10% per approved monthly payment and renewal</strong></p>
           <p>Rate review: <strong>Every 6 months</strong></p>
-          <p>Platform service fee: <strong>10% of referral commissions</strong></p>
+          <p>Platform service fee: <strong>{platformFeeRate}% of referral commissions</strong></p>
           <p>Commission: <strong>Every approved monthly subscription payment and successful renewal</strong></p>
           <p>Referral type: <strong>Direct referrals only</strong></p>
           <p>Registration: <strong>Free; referral code is optional</strong></p>
@@ -362,6 +393,18 @@ export default function AdminReferralsPage() {
             Rate changes apply prospectively. Previously earned
             commissions are not recalculated.
           </p>
+        </section>
+
+        <section style={styles.card}>
+          <h2 className="referral-section-title">Platform Service Fee</h2>
+          <p style={styles.muted}>Set the deduction applied to referral commissions when admin records a payout. Adjust this rate when platform operating or tax costs change, based on your accounting advice.</p>
+          <div style={styles.rateRow}>
+            <label className="referral-field">Platform Fee (%)
+              <input type="number" min="0" max="100" step="0.01" value={platformFeeRate} onChange={(e) => setPlatformFeeRate(e.target.value)} style={styles.input} />
+            </label>
+            <button style={styles.button} disabled={busy !== ""} onClick={() => void savePlatformFee()}>{busy === "platform-fee" ? "Saving..." : "Save Platform Fee"}</button>
+          </div>
+          <p style={styles.muted}>Changes apply only to future payouts. Previously recorded payouts remain unchanged.</p>
         </section>
 
         <section style={styles.card}>
