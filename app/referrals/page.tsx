@@ -166,9 +166,9 @@ export default function ReferralsPage() {
                 </p>
 
                 <p>
-                  A 10% platform service fee is deducted from accumulated
-                  monthly referral commissions before payout. This is not
-                  a deduction from product sales or subscription payments.
+                  A platform service fee is deducted from accumulated referral
+                  commissions when a payout is recorded. The current rate may
+                  change as platform operating and tax costs are reviewed.
                 </p>
 
                 <p>
@@ -195,7 +195,7 @@ export default function ReferralsPage() {
                       </p>
 
                       <p>
-                        10% service fee: −
+                        Platform service fee: −
                         {peso(p.platform_fee_amount)}
                       </p>
 
