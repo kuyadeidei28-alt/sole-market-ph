@@ -2837,3 +2837,89 @@ html[data-theme="dark"] .seller-dashboard-heading{
 .site-header .main-nav a svg { width:18px !important; height:18px !important; flex:0 0 18px !important; fill:none !important; stroke:currentColor !important; stroke-width:1.8 !important; stroke-linecap:round !important; stroke-linejoin:round !important; }
 .site-header .header-actions .login-link, .site-header .header-actions .profile-link, .site-header .header-actions .btn { font-size:13px !important; line-height:1.2 !important; font-weight:700 !important; }
 @media(max-width:900px) { .site-header .brand { font-size:18px !important; } .site-header .brand-mark-image { width:36px !important; height:36px !important; flex-basis:36px !important; } }
+
+
+/* Mobile-only header spacing fix. Desktop/tablet header remains unchanged. */
+@media (max-width: 640px) {
+  .site-header .header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    justify-content: stretch;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px 14px 10px;
+  }
+  .site-header .brand {
+    grid-row: 1;
+    min-width: 0;
+    width: 100%;
+    gap: 9px;
+    font-size: clamp(15px, 4.2vw, 18px);
+    letter-spacing: -.45px;
+    white-space: nowrap;
+  }
+  .site-header .brand-mark-image {
+    display: block;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+  .site-header .header-actions {
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+  }
+  .site-header .header-actions .btn,
+  .site-header .header-actions .profile-link {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    font-size: 12px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .site-header .main-nav {
+    grid-row: 3;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 0 3px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .site-header .main-nav::-webkit-scrollbar { display: none; }
+  .site-header .main-nav a {
+    flex: 0 0 auto;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .site-header .main-nav a svg {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
