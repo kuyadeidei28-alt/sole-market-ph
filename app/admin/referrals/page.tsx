@@ -180,8 +180,8 @@ export default function AdminReferralsPage() {
 
     const rate = Number(rates[partner.user_id]);
 
-    if (!Number.isFinite(rate) || rate < 0 || rate > 10) {
-      setError("Commission rate must be between 0% and 10%.");
+    if (!Number.isFinite(rate) || rate < 0 || rate > 15) {
+      setError("Commission rate must be between 0% and 15%.");
       return;
     }
 
@@ -217,7 +217,7 @@ export default function AdminReferralsPage() {
     const client = supabase;
     if (!client) return;
     const rate = Number(platformFeeRate);
-    if (!Number.isFinite(rate) || rate < 0 || rate > 100) {
+    if (!Number.isFinite(rate) || rate < 0 || rate > 150) {
       setError("Platform fee must be between 0% and 100%.");
       return;
     }
@@ -383,7 +383,7 @@ export default function AdminReferralsPage() {
 
         <section style={styles.card}>
           <h2 className="referral-section-title">Referral Program Rules</h2>
-          <p>Commission rate: <strong>10% per approved monthly payment and renewal</strong></p>
+          <p>Commission rate: <strong>15% per approved monthly payment and renewal</strong></p>
           <p>Rate review: <strong>Every 6 months</strong></p>
           <p>Platform service fee: <strong>{platformFeeRate}% of referral commissions</strong></p>
           <p>Commission: <strong>Every approved monthly subscription payment and successful renewal</strong></p>
@@ -497,7 +497,7 @@ export default function AdminReferralsPage() {
                     <input
                       type="number"
                       min="0"
-                      max="10"
+                      max="15"
                       step="0.01"
                       value={rates[partner.user_id] ?? ""}
                       onChange={(e) =>
