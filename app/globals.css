@@ -2665,10 +2665,11 @@ html[data-theme="dark"] .seller-dashboard-heading{
 /* Marketplace seller directory — cohesive pastel GTA-inspired background and clean cards. */
 .sellers-directory-page{
   width:100%;
-  max-width:1200px;
+  max-width:none;
   min-height:calc(100vh - 90px);
-  margin:0 auto;
-  padding:42px 24px 76px;
+  margin:0;
+  box-sizing:border-box;
+  padding:42px max(24px,calc((100vw - 1200px)/2)) 76px;
   color:#172033;
   font-family:Manrope,Arial,sans-serif;
   background:
