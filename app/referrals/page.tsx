@@ -89,7 +89,7 @@ export default function ReferralsPage() {
   }
 
   if (loading) {
-    return <main className="panel">Loading referral dashboard...</main>;
+    return <main className="panel referral-dashboard-panel">Loading your referral dashboard…</main>;
   }
 
   return (
@@ -105,12 +105,12 @@ export default function ReferralsPage() {
         </nav>
       </header>
 
-      <main>
-        <section className="panel">
-          <h1>My Referral Dashboard</h1>
+      <main className="referral-dashboard-page">
+        <section className="panel referral-dashboard-panel">
+          <h1>Referral Dashboard</h1>
 
           <p className="muted">
-            Invite sellers if you want. There is no referral quota or obligation.
+            Share your invitation link and track your referrals, approved commissions, and payouts in one place.
           </p>
 
           {error && (
@@ -121,17 +121,17 @@ export default function ReferralsPage() {
 
           {summary && (
             <>
-              <div className="card">
-                <p className="muted">Your invitation code</p>
+              <div className="card referral-invite-card">
+                <p className="muted">Your Referral Code</p>
 
                 <h2>{summary.referral_code}</h2>
 
                 <button type="button" onClick={copyLink}>
-                  {copied ? "Link copied!" : "Copy invitation link"}
+                  {copied ? "Link copied!" : "Copy Referral Link"}
                 </button>
 
                 <p className="muted">
-                  Your current commission rate:{" "}
+                  Current Commission Rate:{" "}
                   <strong>
                     {Number(summary.commission_rate).toFixed(2)}%
                   </strong>{" "}
@@ -141,23 +141,23 @@ export default function ReferralsPage() {
 
               <div className="grid">
                 <div className="card">
-                  <h3>Direct Referrals</h3>
+                  <h3>Total Direct Referrals</h3>
                   <h2>{summary.direct_referrals}</h2>
                 </div>
 
                 <div className="card">
-                  <h3>Approved Commission</h3>
+                  <h3>Approved Commissions</h3>
                   <h2>{peso(summary.approved_commission)}</h2>
                 </div>
 
                 <div className="card">
-                  <h3>Net Payouts Received</h3>
+                  <h3>Total Net Payouts</h3>
                   <h2>{peso(summary.paid_net_commission)}</h2>
                 </div>
               </div>
 
-              <div className="card">
-                <h2>Referral Terms</h2>
+              <div className="card referral-terms-card">
+                <h2>Referral Program Terms</h2>
 
                 <p>
                   Commission is earned only on the first approved subscription
@@ -178,7 +178,7 @@ export default function ReferralsPage() {
                 </p>
               </div>
 
-              <div className="card">
+              <div className="card referral-payout-card">
                 <h2>Payout History</h2>
 
                 {summary.payouts?.length ? (
