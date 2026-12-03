@@ -17,6 +17,7 @@ export default function Seller() {
   const [courierOptions, setCourierOptions] = useState<string[]>([]);
   const availableCouriers = ["Lalamove", "J&T Express", "JRS Express", "LBC", "Flash Express", "Ninja Van", "SPX Express", "Other"];
   const [seller, setSeller] = useState("");
+  const [sellerAccountName, setSellerAccountName] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -77,6 +78,8 @@ export default function Seller() {
       if (!alive) return;
       const user = data.session?.user;
       setSignedInEmail(user?.email || null);
+      const accountName = user ? String(user.user_metadata?.username || user.user_metadata?.user_name || user.user_metadata?.preferred_username || user.email?.split("@")[0] || "").trim() : "";
+      setSellerAccountName(accountName);
       setAuthChecked(true);
       if (user) void loadSellerProfile(user.id);
     });
@@ -85,6 +88,8 @@ export default function Seller() {
       if (!alive) return;
       const user = session?.user;
       setSignedInEmail(user?.email || null);
+      const accountName = user ? String(user.user_metadata?.username || user.user_metadata?.user_name || user.user_metadata?.preferred_username || user.email?.split("@")[0] || "").trim() : "";
+      setSellerAccountName(accountName);
       if (user) void loadSellerProfile(user.id);
     });
 
@@ -182,6 +187,7 @@ export default function Seller() {
         messenger_url: messenger.trim(),
         courier_options: courierOptions,
         seller_name: seller.trim() || null,
+        seller_account_name: sellerAccountName || null,
         image_url: imageUrl,
         listing_type: listingType,
         estimated_arrival: listingType === "pre_order" ? estimatedArrival : null,
@@ -313,8 +319,14 @@ export default function Seller() {
                 <div className="listing-price-wrap"><span>₱</span><input id="listing-price" required type="number" min="1" step="0.01" value={price} onChange={e => setPrice(e.target.value)} placeholder="e.g. 5,000" /></div>
               </div>
               <div className="listing-field">
-                <label htmlFor="listing-seller">Seller / display name</label>
-                <input id="listing-seller" value={seller} onChange={e => setSeller(e.target.value)} placeholder="Your shop or display name" />
+                <label htmlFor="listing-seller">Profile / Shop Name</label>
+                <input id="listing-seller" value={seller} onChange={e => setSeller(e.target.value)} placeholder="Enter your shop or profile name" />
+                <small>This name appears publicly on your product listing.</small>
+              </div>
+              <div className="listing-field">
+                <label>Logged-in Account Name</label>
+                <input value={sellerAccountName} readOnly aria-readonly="true" />
+                <small>Automatically taken from your signed-in account. Your email address will not be shown.</small>
               </div>
               <div className="listing-field">
                 <label htmlFor="listing-messenger">Messenger link <em>*</em></label>
