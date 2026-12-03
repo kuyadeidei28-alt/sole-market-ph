@@ -2513,11 +2513,9 @@ html[data-theme="dark"] .seller-dashboard-heading{
   min-height:calc(100vh - 100px);
   padding:64px max(20px,calc((100vw - 980px)/2)) 88px;
   background:
-    radial-gradient(ellipse at 4% 5%, rgba(255,55,145,.48) 0%, transparent 38%),
-    radial-gradient(ellipse at 96% 8%, rgba(0,205,220,.48) 0%, transparent 39%),
-    radial-gradient(ellipse at 82% 88%, rgba(255,143,42,.42) 0%, transparent 38%),
-    radial-gradient(ellipse at 12% 92%, rgba(116,77,255,.40) 0%, transparent 42%),
-    linear-gradient(128deg,#f4b6d4 0%,#a9e8e8 34%,#ffd0a0 68%,#c8bdf8 100%);
+    radial-gradient(ellipse at 8% 18%, rgba(255,92,190,.56) 0%, transparent 38%),
+    radial-gradient(ellipse at 92% 74%, rgba(255,174,76,.55) 0%, transparent 36%),
+    linear-gradient(155deg,#4b168f 0%,#8520b4 25%,#d92caa 49%,#f65c9a 67%,#ff8a62 84%,#ffb94f 100%);
 }
 .company-legal-heading h1{color:#111827}
 .company-legal-heading p{color:#374151}
