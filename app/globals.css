@@ -4723,3 +4723,21 @@ html body .product-info-compact .listing-couriers{
     margin-bottom:4px !important;
   }
 }
+
+
+/* Match courier heading and courier names to the mobile Size Available text size. */
+@media(max-width:640px) {
+  .marketplace-page .product-info-compact .listing-couriers-heading,
+  .marketplace-page .product-info-compact .listing-courier-chip {
+    font-size:10px !important;
+    line-height:1.35 !important;
+    font-weight:700 !important;
+  }
+  .marketplace-page .product-info-compact .listing-couriers-heading {
+    letter-spacing:.35px !important;
+    margin-bottom:5px !important;
+  }
+  .marketplace-page .product-info-compact .listing-courier-chip {
+    padding:5px 8px !important;
+  }
+}
