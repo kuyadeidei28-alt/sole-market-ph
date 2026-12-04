@@ -11,7 +11,7 @@ export default function ShareStoreActions() {
   function makeToken(){
     const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);
     let binary="";bytes.forEach(value=>{binary+=String.fromCharCode(value);});
-    return btoa(binary).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/g,"");
+    return btoa(binary).split("+").join("-").split("/").join("_").replace(/=+$/g,"");
   }
   async function createLink(){
     if(busy)return;
