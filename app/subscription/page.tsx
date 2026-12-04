@@ -12,11 +12,14 @@ const QR_IMAGES = [
 const QR_BUCKET = "subsciption-qr.";
 const BUCKET = "subscription-receipts";
 type PaymentMethod = "GCash" | "BPI";
+type MembershipTier = "monthly" | "silver" | "gold";
 
 export default function SubscriptionPage() {
   const [loading, setLoading] = useState(true);
   const [enabled, setEnabled] = useState(false);
-  const [price, setPrice] = useState(99);
+  const [prices, setPrices] = useState<Record<MembershipTier, number>>({ monthly: 99, silver: 299, gold: 599 });
+  const [selectedTier, setSelectedTier] = useState<MembershipTier>("monthly");
+  const price = prices[selectedTier];
   const [userId, setUserId] = useState("");
   const [reference, setReference] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("GCash");
@@ -39,11 +42,11 @@ export default function SubscriptionPage() {
     ] = await Promise.all([
       client
         .from("subscription_payments")
-        .select("id,amount,payment_method,reference_number,status,proof_url,rejection_reason,created_at,reviewed_at")
+        .select("id,amount,membership_tier,payment_method,reference_number,status,proof_url,rejection_reason,created_at,reviewed_at")
         .order("created_at", { ascending: false }),
       client
         .from("seller_subscriptions")
-        .select("id,status,started_at,expires_at,created_at")
+        .select("id,status,membership_tier,started_at,expires_at,created_at")
         .order("created_at", { ascending: false }),
     ]);
 
@@ -79,7 +82,7 @@ export default function SubscriptionPage() {
 
         const { data: settings, error: settingsError } = await client
           .from("subscription_settings")
-          .select("is_enabled,monthly_price")
+          .select("is_enabled,monthly_price,silver_price,gold_price")
           .eq("id", 1)
           .single();
 
@@ -87,7 +90,7 @@ export default function SubscriptionPage() {
         if (!alive) return;
 
         setEnabled(Boolean(settings.is_enabled));
-        setPrice(Number(settings.monthly_price ?? 99));
+        setPrices({ monthly: Number(settings.monthly_price ?? 99), silver: Number(settings.silver_price ?? 299), gold: Number(settings.gold_price ?? 599) });
 
         // QR storage is private: generate temporary signed URLs instead
         // of using the previously malformed public URLs.
@@ -192,6 +195,7 @@ export default function SubscriptionPage() {
           seller_id: userId,
           payment_method: paymentMethod,
           amount: price,
+          membership_tier: selectedTier,
           proof_url: objectPath,
           reference_number: reference.trim(),
           status: "pending",
@@ -260,12 +264,12 @@ export default function SubscriptionPage() {
         {message && <div className="subscription-alert subscription-alert-success" role="status">{message}</div>}
         <div className="subscription-overview">
           <section className="subscription-panel subscription-plan-panel">
-            <button type="button" className="subscription-monthly-card" aria-label={`Select Monthly Plan, ₱${price.toFixed(2)} per 30 days`} onClick={() => { if (!enabled) { setMessage("The Monthly Plan is selected. Subscription payments are currently disabled; please check back soon."); return; } document.querySelector(".subscription-payment-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}><span className="subscription-monthly-popular">♨ POPULAR</span><span className="subscription-monthly-eyebrow"><span aria-hidden="true">♛</span> SELLER MEMBERSHIP</span><span className="subscription-monthly-title"><span aria-hidden="true">▦</span> MONTHLY PLAN</span><span className="subscription-monthly-price">₱{price.toFixed(2)}</span><span className="subscription-monthly-period">per 30 days</span></button>
-            <div className="subscription-silver-card" aria-label="Silver Plan, coming soon, locked"><div className="subscription-silver-content"><span className="subscription-silver-eyebrow">SELLER MEMBERSHIP</span><span className="subscription-silver-title">◇ &nbsp; SILVER PLAN</span><div className="subscription-silver-price">₱299.00</div><p>per 30 days</p></div><div className="subscription-silver-lock"><span aria-hidden="true">🔒</span><strong>COMING SOON</strong><small>Silver membership is not available yet</small></div><span className="subscription-silver-ribbon">LOCKED</span></div>
-            <div className="subscription-gold-card" aria-label="Gold Plan, coming soon, locked"><div className="subscription-gold-content"><span className="subscription-gold-eyebrow">SELLER MEMBERSHIP</span><span className="subscription-gold-title">♛ &nbsp; GOLD PLAN</span><div className="subscription-gold-price">₱599.00</div><p>per 30 days</p></div><div className="subscription-gold-lock"><span aria-hidden="true">🔒</span><strong>COMING SOON</strong><small>Gold membership is not available yet</small></div><span className="subscription-gold-ribbon">LOCKED</span></div>
-            <div className="subscription-detail-row"><span className="subscription-detail-icon">▱</span><span>Subscription Status</span><strong className={current ? "subscription-status-active" : "subscription-status-inactive"}>{current ? "ACTIVE" : "INACTIVE"}</strong></div>
+            <button type="button" className={`subscription-monthly-card${selectedTier === "monthly" ? " subscription-plan-selected" : ""}`} aria-pressed={selectedTier === "monthly"} aria-label={`Select Monthly Plan, ₱${prices.monthly.toFixed(2)} per 30 days`} onClick={() => { setSelectedTier("monthly"); setMessage(""); document.querySelector(".subscription-payment-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}><span className="subscription-monthly-popular">♨ POPULAR</span><span className="subscription-monthly-eyebrow"><span aria-hidden="true">♛</span> SELLER MEMBERSHIP</span><span className="subscription-monthly-title"><span aria-hidden="true">▦</span> MONTHLY PLAN</span><span className="subscription-monthly-price">₱{prices.monthly.toFixed(2)}</span><span className="subscription-monthly-period">per 30 days</span></button>
+            <button type="button" className={`subscription-silver-card${selectedTier === "silver" ? " subscription-plan-selected" : ""}`} aria-pressed={selectedTier === "silver"} aria-label={`Select Silver Plan, ₱${prices.silver.toFixed(2)} per 30 days`} onClick={() => { setSelectedTier("silver"); setMessage(""); document.querySelector(".subscription-payment-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}><div className="subscription-silver-content"><span className="subscription-silver-eyebrow">SELLER MEMBERSHIP</span><span className="subscription-silver-title">◇ &nbsp; SILVER PLAN</span><div className="subscription-silver-price">₱{prices.silver.toFixed(2)}</div><p>per 30 days</p></div><span className="subscription-silver-ribbon">SELECT PLAN</span></button>
+            <button type="button" className={`subscription-gold-card${selectedTier === "gold" ? " subscription-plan-selected" : ""}`} aria-pressed={selectedTier === "gold"} aria-label={`Select Gold Plan, ₱${prices.gold.toFixed(2)} per 30 days`} onClick={() => { setSelectedTier("gold"); setMessage(""); document.querySelector(".subscription-payment-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}><div className="subscription-gold-content"><span className="subscription-gold-eyebrow">SELLER MEMBERSHIP</span><span className="subscription-gold-title">♛ &nbsp; GOLD PLAN</span><div className="subscription-gold-price">₱{prices.gold.toFixed(2)}</div><p>per 30 days</p></div><span className="subscription-gold-ribbon">SELECT PLAN</span></button>
+            <div className="subscription-detail-row"><span className="subscription-detail-icon">▱</span><span>Subscription Status</span><strong className={current ? "subscription-status-active" : "subscription-status-inactive"}>{current ? "ACTIVE · " + String(current.membership_tier || "monthly").toUpperCase() : "INACTIVE"}</strong></div>
             {current && <div className="subscription-detail-row"><span className="subscription-detail-icon">▦</span><span>Valid until</span><strong>{new Date(current.expires_at).toLocaleString()}</strong></div>}
-            <div className="subscription-notice"><span className="subscription-notice-icon">ⓘ</span><p>{!enabled ? "Subscription payments are currently disabled." : "Payments are reviewed manually. Your subscription activates only after admin approval."}</p></div>
+            <div className="subscription-notice"><span className="subscription-notice-icon">ⓘ</span><p>{!enabled ? "Subscription payments are currently disabled." : "Your selected plan is reviewed manually. Your membership and listing border update automatically after admin approval."}</p></div>
             <div className="subscription-admin-note"><span>♢</span><p>Payment submissions are manually verified by SOLE MARKET PH admin.</p></div>
           </section>
           <section className="subscription-panel subscription-history-panel">
@@ -273,18 +277,18 @@ export default function SubscriptionPage() {
             <p className="subscription-history-hint">Tap any record to view its details.</p>
             {payments.length === 0 && subscriptions.length === 0 ? <p className="subscription-empty">No payment or subscription history yet.</p> : <div className="subscription-history-list">
               {payments.map((p) => <details key={`payment-${p.id}`} className="subscription-history-record">
-                <summary><span className="subscription-history-record-icon">₱</span><span className="subscription-history-record-main"><strong>Payment · ₱{Number(p.amount).toFixed(2)}</strong><small>{new Date(p.created_at).toLocaleDateString()}</small></span><span className={`subscription-payment-status status-${String(p.status).toLowerCase()}`}>{p.status.toUpperCase()}</span><span className="subscription-history-chevron">⌄</span></summary>
+                <summary><span className="subscription-history-record-icon">₱</span><span className="subscription-history-record-main"><strong>{String(p.membership_tier || "monthly").toUpperCase()} PLAN · ₱{Number(p.amount).toFixed(2)}</strong><small>{new Date(p.created_at).toLocaleDateString()}</small></span><span className={`subscription-payment-status status-${String(p.status).toLowerCase()}`}>{p.status.toUpperCase()}</span><span className="subscription-history-chevron">⌄</span></summary>
                 <div className="subscription-history-record-details"><p><span>Payment method</span><strong>{p.payment_method || "—"}</strong></p><p><span>Reference number</span><strong className="subscription-reference">{p.reference_number || "—"}</strong></p><p><span>Submitted</span><strong>{new Date(p.created_at).toLocaleString()}</strong></p>{p.rejection_reason && <p className="subscription-rejection">Reason: {p.rejection_reason}</p>}</div>
               </details>)}
               {subscriptions.map((s) => <details key={`subscription-${s.id}`} className="subscription-history-record">
-                <summary><span className="subscription-history-record-icon">◷</span><span className="subscription-history-record-main"><strong>Subscription · {s.status.toUpperCase()}</strong><small>{s.started_at ? new Date(s.started_at).toLocaleDateString() : "Date unavailable"}</small></span><span className="subscription-history-pill">{s.status.toUpperCase()}</span><span className="subscription-history-chevron">⌄</span></summary>
+                <summary><span className="subscription-history-record-icon">◷</span><span className="subscription-history-record-main"><strong>{String(s.membership_tier || "monthly").toUpperCase()} · {s.status.toUpperCase()}</strong><small>{s.started_at ? new Date(s.started_at).toLocaleDateString() : "Date unavailable"}</small></span><span className="subscription-history-pill">{s.status.toUpperCase()}</span><span className="subscription-history-chevron">⌄</span></summary>
                 <div className="subscription-history-record-details"><p><span>Started</span><strong>{s.started_at ? new Date(s.started_at).toLocaleString() : "—"}</strong></p><p><span>Expires</span><strong>{s.expires_at ? new Date(s.expires_at).toLocaleString() : "—"}</strong></p></div>
               </details>)}
             </div>}
           </section>
         </div>
         {enabled && <section className="subscription-panel subscription-payment-panel">
-          <div className="subscription-panel-heading"><span>▣</span><h2>Renew Your Subscription</h2></div><p className="subscription-section-description">Scan the QR code for your selected payment method. Pay exactly ₱{price.toFixed(2)}.</p>
+          <div className="subscription-panel-heading"><span>▣</span><h2>Renew Your Subscription</h2></div><p className="subscription-section-description">Selected plan: <strong>{selectedTier.toUpperCase()}</strong>. Scan the QR code for your selected payment method and pay exactly ₱{price.toFixed(2)} for 30 days.</p>
           <div className="subscription-qr-grid">{QR_IMAGES.map((img) => <div key={img.name} className="subscription-qr-card"><h3>{img.name}</h3>{qrUrls[img.name] ? <img src={qrUrls[img.name]} alt={`${img.name} Payment QR`} /> : <p className="subscription-empty">QR code is temporarily unavailable.</p>}</div>)}</div>
           <div className="subscription-notice subscription-payment-instructions"><span className="subscription-notice-icon">ⓘ</span><p>Submit your payment details and receipt below. Do not submit until your payment is complete. Your subscription activates only after admin approval.</p></div>
           <form onSubmit={submitPayment} className="subscription-payment-form">
