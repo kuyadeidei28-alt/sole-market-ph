@@ -4488,3 +4488,92 @@ html body .product-info-compact .listing-couriers{
   color:#FFFFFF !important;
 }
 .marketplace-page .searchrow-modern input::placeholder { color:#FFFFFF !important; }
+
+
+/* Final marketplace readability pass: white canvas and high-contrast legal footer. */
+.marketplace-page .home-main {
+  background:#FFFFFF !important;
+  color:#172033 !important;
+}
+.marketplace-page .site-footer {
+  display:block !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  background:#090909 !important;
+  color:#F8FAFC !important;
+  border-top:1px solid #262626 !important;
+  padding:38px 22px 34px !important;
+}
+.marketplace-page .site-footer .footer-inner {
+  width:100% !important;
+  max-width:1180px !important;
+  margin:0 auto !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  gap:16px !important;
+  color:#E5E7EB !important;
+}
+.marketplace-page .site-footer .footer-inner > div:first-child {
+  color:#FFFFFF !important;
+  font-size:clamp(20px,3vw,30px) !important;
+  font-weight:800 !important;
+  line-height:1.4 !important;
+}
+.marketplace-page .site-footer .footer-inner p {
+  margin:0 !important;
+  max-width:980px !important;
+  color:#D1D5DB !important;
+  font-size:clamp(14px,1.8vw,17px) !important;
+  line-height:1.75 !important;
+  font-weight:500 !important;
+}
+.marketplace-page .site-footer nav {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:12px 20px !important;
+  padding-top:8px !important;
+}
+.marketplace-page .site-footer nav a,
+.marketplace-page .site-footer nav a:visited {
+  display:inline-flex !important;
+  align-items:center !important;
+  min-height:36px !important;
+  color:#FFFFFF !important;
+  font-size:13px !important;
+  line-height:1.4 !important;
+  font-weight:750 !important;
+  text-decoration:underline !important;
+  text-decoration-color:#A3A3A3 !important;
+  text-underline-offset:4px !important;
+}
+.marketplace-page .site-footer nav a:hover {
+  color:#FFD900 !important;
+  text-decoration-color:#FFD900 !important;
+}
+@media(max-width:640px) {
+  .marketplace-page .home-main {
+    padding:18px 14px 42px !important;
+  }
+  .marketplace-page .site-footer {
+    padding:30px 18px 32px !important;
+  }
+  .marketplace-page .site-footer .footer-inner {
+    gap:14px !important;
+  }
+  .marketplace-page .site-footer .footer-inner > div:first-child {
+    font-size:21px !important;
+  }
+  .marketplace-page .site-footer .footer-inner p {
+    font-size:14px !important;
+    line-height:1.7 !important;
+  }
+  .marketplace-page .site-footer nav {
+    gap:8px 16px !important;
+  }
+  .marketplace-page .site-footer nav a {
+    min-height:34px !important;
+    font-size:12px !important;
+  }
+}
