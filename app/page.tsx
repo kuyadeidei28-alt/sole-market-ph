@@ -340,10 +340,6 @@ export default function Home() {
                     </div>
                     {p.courier_options && p.courier_options.length > 0 && (
                       <div className="listing-couriers">
-                        <div className="listing-couriers-heading">
-                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
-                          <strong>Available Courier</strong>
-                        </div>
                         <div className="listing-courier-chips">
                           {p.courier_options.map(courier => <span className="listing-courier-chip" key={courier}>{courier}</span>)}
                         </div>
