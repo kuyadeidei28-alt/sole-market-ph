@@ -499,6 +499,30 @@ export default function Home() {
   .product-photo-gallery{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;padding:6px;box-sizing:border-box}
   .product-photo-gallery-item{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;border-radius:7px;background:#f4f6fa}
   .product-photo-more{position:absolute;right:10px;bottom:10px;padding:4px 7px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;font-size:11px;font-weight:800}
+
+  /* Marketplace product media: single-photo listings must use the full image area. */
+  .product-photo-wrap { position:relative !important; overflow:hidden !important; display:flex; align-items:center; justify-content:center; }
+  .product-photo-wrap > .product-photo { display:block; width:100% !important; height:100% !important; max-width:100%; max-height:100%; object-fit:contain !important; }
+  .product-photo-gallery { position:absolute; inset:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:5px; padding:8px; box-sizing:border-box; }
+  .product-photo-gallery:has(.product-photo-gallery-item:only-child) { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
+  .product-photo-gallery-item { display:block; width:100% !important; height:100% !important; min-width:0; min-height:0; max-width:100%; max-height:100%; object-fit:contain !important; border-radius:7px; background:transparent; }
+  /* Keep the courier panel compact and prevent its truck icon from inheriting oversized SVG rules. */
+  .listing-couriers { display:block; width:100%; min-width:0; margin:10px 0 12px !important; padding:12px !important; border:1px solid #dce4ee !important; border-radius:13px !important; background:#f7f9fc !important; box-sizing:border-box; }
+  .listing-couriers-heading { display:flex !important; align-items:center !important; justify-content:flex-start !important; gap:8px !important; margin:0 0 9px !important; color:#17243a !important; font-size:13px !important; line-height:1.3 !important; }
+  .listing-couriers-heading svg { display:block !important; width:20px !important; height:20px !important; min-width:20px !important; max-width:20px !important; flex:0 0 20px !important; fill:none !important; stroke:#075ce5 !important; stroke-width:1.8 !important; stroke-linecap:round !important; stroke-linejoin:round !important; }
+  .listing-courier-chips { display:flex !important; flex-wrap:wrap !important; align-items:center; gap:6px !important; min-width:0; }
+  .listing-courier-chip { display:inline-flex !important; align-items:center; justify-content:center; min-height:29px !important; max-width:100%; padding:6px 9px !important; border:1px solid #d6e4f8 !important; border-radius:8px !important; background:#fff !important; color:#17365f !important; font-size:11px !important; line-height:1.2 !important; font-weight:850 !important; overflow-wrap:anywhere; }
+  @media(max-width:640px) {
+    .product-photo-wrap { min-height:170px !important; height:auto !important; aspect-ratio:1.05 / 1 !important; padding:8px !important; }
+    .product-photo-gallery { padding:6px !important; gap:4px !important; }
+    .listing-couriers { margin:8px 0 10px !important; padding:9px !important; }
+    .listing-couriers-heading { font-size:12px !important; margin-bottom:7px !important; }
+    .listing-couriers-heading svg { width:18px !important; height:18px !important; min-width:18px !important; max-width:18px !important; flex-basis:18px !important; }
+    .listing-courier-chip { min-height:26px !important; padding:5px 7px !important; font-size:10px !important; }
+  }
+  @media(min-width:641px) {
+    .product-photo-wrap { min-height:240px !important; height:auto !important; aspect-ratio:1.18 / 1 !important; }
+  }
 ` }
       </style>
 
