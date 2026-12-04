@@ -4766,3 +4766,45 @@ html body .product-info-compact .listing-couriers{
     max-width: 100% !important;
   }
 }
+
+
+/* Desktop adaptive marketplace grid preview — mobile/tablet layout remains unchanged. */
+@media (min-width: 641px) {
+  .marketplace-page .home-main {
+    width:100% !important;
+    max-width:none !important;
+    box-sizing:border-box !important;
+    margin-inline:auto !important;
+    padding:24px clamp(18px,2.1vw,38px) 64px !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .marketplace-page .product-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:14px !important;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .marketplace-page .product-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:14px !important;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .marketplace-page .product-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:16px !important;
+  }
+}
+@media (min-width: 1440px) and (max-width: 1679px) {
+  .marketplace-page .product-grid {
+    grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+    gap:16px !important;
+  }
+}
+@media (min-width: 1680px) {
+  .marketplace-page .product-grid {
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    gap:16px !important;
+  }
+}
