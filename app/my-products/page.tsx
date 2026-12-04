@@ -167,7 +167,7 @@ export default function MyProducts() {
   }
 
   return (
-    <div className="seller-layout">
+    <div className="seller-layout my-products-dark">
       <style jsx>{`
         .seller-layout {
           display: flex;
@@ -599,6 +599,43 @@ export default function MyProducts() {
           .product-image-wrap{grid-column:1;grid-row:1;width:94px!important;height:100px!important}
           .product-info{grid-column:2;grid-row:1;padding-right:23px}
         }
+
+        /* My Products is intentionally dark-only, independent of the site theme toggle. */
+        .my-products-dark{min-height:100vh;background:#07111f!important;color:#e5edf7!important;color-scheme:dark}
+        .my-products-dark .seller-sidebar{background:#0b1727!important;border-color:#1c3048!important;color:#e5edf7}
+        .my-products-dark .seller-sidebar h2{color:#63b3ff!important}
+        .my-products-dark .seller-sidebar a{background:#12243a!important;color:#d8e7f8!important;border:1px solid #203b59}
+        .my-products-dark .seller-sidebar a[href="/my-products"]{background:#075ce5!important;color:#fff!important;border-color:#075ce5}
+        .my-products-dark .seller-sidebar a[href="/"]{background:#0e2035!important;color:#72baff!important;border-color:#1764a7}
+        .my-products-dark .seller-sidebar hr{border-top-color:#243b55!important}
+        .my-products-dark .seller-main{background:#07111f!important;color:#e5edf7!important}
+        .my-products-dark .page-heading,.my-products-dark .listing-heading h2{color:#f3f7fc!important}
+        .my-products-dark .page-subtitle,.my-products-dark .listing-count{color:#9aacc2!important}
+        .my-products-dark .stat-card{background:linear-gradient(145deg,#10243a,#0d1b2d)!important;border-color:#233d59!important;box-shadow:0 8px 22px rgba(0,0,0,.2)!important}
+        .my-products-dark .stat-icon{background:#1b3049!important;border-color:#34516e!important}
+        .my-products-dark .search-input,.my-products-dark .status-select{background:#0d1b2d!important;color:#e5edf7!important;border-color:#29415d!important}
+        .my-products-dark .search-input::placeholder{color:#8195ad}
+        .my-products-dark .status-select option{background:#0d1b2d;color:#e5edf7}
+        .my-products-dark .product-card{background:linear-gradient(145deg,#101f32,#0c1929)!important;border-color:#263e59!important;box-shadow:0 8px 22px rgba(0,0,0,.2)!important;color:#e5edf7}
+        .my-products-dark .product-image-wrap{background:#14263b!important}
+        .my-products-dark .product-image{background:#14263b!important}
+        .my-products-dark .product-info h3{color:#f2f6fc}
+        .my-products-dark .product-info p,.my-products-dark .product-meta{color:#a9bad0!important}
+        .my-products-dark .seller-name{color:#68b5ff!important}
+        .my-products-dark .product-price{color:#75baff!important}
+        .my-products-dark .product-card-menu{background:#142943!important;border-color:#34516e!important;color:#e5edf7!important}
+        .my-products-dark .empty-state{background:#0e1c2d!important;border-color:#34516e!important;color:#a9bad0!important}
+        .my-products-dark .empty-state strong{color:#f2f6fc!important}
+        .my-products-dark .inline-edit-panel{background:#10243a!important;border-color:#28639a!important;color:#e5edf7}
+        .my-products-dark .inline-edit-panel h3{color:#f2f6fc}
+        .my-products-dark .inline-edit-panel input,.my-products-dark .inline-edit-panel textarea{background:#0a1727!important;color:#e5edf7!important;border-color:#34516e!important}
+        .my-products-dark .inline-edit-panel input::placeholder,.my-products-dark .inline-edit-panel textarea::placeholder{color:#8297b0}
+        .my-products-dark .inline-edit-panel label{color:#dce8f5}
+        .my-products-dark .inline-edit-panel button[type="button"]{background:#142943!important;color:#dce8f5!important;border-color:#34516e!important}
+        .my-products-dark .mobile-menu-button{background:#075ce5!important;color:#fff!important}
+        .my-products-dark .mobile-overlay{background:rgba(0,0,0,.68)!important}
+        .my-products-dark [style*="background: rgb(229, 241, 255)"]{background:#102b49!important;color:#8ecaff!important}
+        @media(max-width:768px){.my-products-dark .seller-sidebar.mobile-open{background:#0b1727!important}}
       `}</style>
 
       {mobileMenuOpen && (
