@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { supabase } from "@/lib/supabase";
 
 const items = [
   { href: "/admin", label: "Overview", short: "Home", icon: "⌂" },
@@ -14,6 +15,7 @@ const items = [
 
 export default function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const activityItems = [
     { href: "/admin/reports", label: "Reports", icon: "⚑" },
     { href: "/admin/support", label: "Support", icon: "✉" },
@@ -24,6 +26,23 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const [isStandalone, setIsStandalone] = useState(false);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null);
   const [showInstallBanner, setShowInstallBanner] = useState(false);
+
+  useEffect(() => {
+    if (pathname === "/admin/security") return;
+    let active = true;
+    async function enforceAdminMfa() {
+      if (!supabase) { router.replace("/login"); return; }
+      const { data: session } = await supabase.auth.getSession();
+      if (!session.session?.user) { router.replace("/login"); return; }
+      const { data: isAdmin, error } = await supabase.rpc("is_sole_market_admin_identity");
+      if (!active) return;
+      if (error || isAdmin !== true) { router.replace("/dashboard"); return; }
+      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (active && aal?.currentLevel !== "aal2") router.replace("/admin/security");
+    }
+    void enforceAdminMfa();
+    return () => { active = false; };
+  }, [pathname, router]);
 
   useEffect(() => {
     const standalone = () =>
