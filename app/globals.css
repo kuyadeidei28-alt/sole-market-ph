@@ -4741,3 +4741,28 @@ html body .product-info-compact .listing-couriers{
     padding:5px 8px !important;
   }
 }
+
+
+/* Final marketplace courier sizing: match the Size Available label and keep chips fully visible. */
+@media (max-width: 640px) {
+  .marketplace-page .product-info-compact .listing-couriers-heading {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0 !important;
+    margin: 0 0 7px !important;
+  }
+  .marketplace-page .product-info-compact .listing-courier-chips {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    gap: 6px !important;
+  }
+  .marketplace-page .product-info-compact .listing-courier-chip {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+    max-width: 100% !important;
+  }
+}
