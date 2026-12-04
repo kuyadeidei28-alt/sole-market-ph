@@ -4350,7 +4350,7 @@ html body .product-info-compact .listing-couriers{
 
 /* Consistent product photography and readable card layout — final responsive system */
 .product-grid{align-items:stretch!important}
-.product-card{display:flex!important;flex-direction:column!important;height:100%!important;min-width:0!important}
+.product-grid > .product-card{display:flex!important;flex-direction:column!important;height:100%!important;min-width:0!important}
 .product-photo-wrap{
   position:relative!important;display:grid!important;place-items:center!important;
   width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
