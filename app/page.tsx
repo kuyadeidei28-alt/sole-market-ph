@@ -358,14 +358,16 @@ export default function Home() {
               {filtered.map(p => (
                 <article className={`product-card${sellerMemberships[p.seller_id] ? ` product-card-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
                   <div className="product-photo-wrap">
-                    {p.product_images && p.product_images.length > 0 ? (
-                      <div className="product-photo-gallery">
-                        {[...p.product_images].sort((a,b) => a.sort_order - b.sort_order).slice(0,4).map((photo,index) => (
-                          <img key={photo.image_url} className="product-photo-gallery-item" src={photo.image_url} alt={`${p.title} photo ${index + 1}`} />
-                        ))}
-                        {p.product_images.length > 4 && <span className="product-photo-more">+{p.product_images.length - 4}</span>}
-                      </div>
-                    ) : p.image_url ? <img className="product-photo" src={p.image_url} alt={p.title} /> : <div className="product-photo-placeholder">👟</div>}
+                    {(() => {
+                      const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
+                      const primaryPhoto = sortedPhotos[0]?.image_url || p.image_url;
+                      return primaryPhoto ? (
+                        <>
+                          <img className="product-photo" src={primaryPhoto} alt={p.title} />
+                          {sortedPhotos.length > 1 && <span className="product-photo-count">+{sortedPhotos.length - 1} more photos</span>}
+                        </>
+                      ) : <div className="product-photo-placeholder">👟</div>;
+                    })()}
                     <span className="approved-pill">✓ On Hand</span>
                   </div>
                   <div className="product-info product-info-compact">
