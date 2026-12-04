@@ -636,6 +636,48 @@ export default function MyProducts() {
         .my-products-dark .mobile-overlay{background:rgba(0,0,0,.68)!important}
         .my-products-dark [style*="background: rgb(229, 241, 255)"]{background:#102b49!important;color:#8ecaff!important}
         @media(max-width:768px){.my-products-dark .seller-sidebar.mobile-open{background:#0b1727!important}}
+
+        /* Restore the bright, high-contrast metric cards from the approved reference. */
+        .my-products-dark .stats-grid .stat-card:nth-child(1){
+          background:linear-gradient(135deg,#102e4e,#0d2540)!important;
+          border:1.5px solid #2787e8!important;
+          box-shadow:0 0 0 1px rgba(39,135,232,.12),0 8px 22px rgba(0,0,0,.22)!important;
+        }
+        .my-products-dark .stats-grid .stat-card:nth-child(2){
+          background:linear-gradient(135deg,#073b30,#092d27)!important;
+          border:1.5px solid #20b88d!important;
+          box-shadow:0 0 0 1px rgba(32,184,141,.12),0 8px 22px rgba(0,0,0,.22)!important;
+        }
+        .my-products-dark .stats-grid .stat-card:nth-child(3){
+          background:linear-gradient(135deg,#3a3010,#2c250f)!important;
+          border:1.5px solid #d6ad32!important;
+          box-shadow:0 0 0 1px rgba(214,173,50,.12),0 8px 22px rgba(0,0,0,.22)!important;
+        }
+        .my-products-dark .stats-grid .stat-card:nth-child(4){
+          background:linear-gradient(135deg,#3b1724,#2d1420)!important;
+          border:1.5px solid #df5475!important;
+          box-shadow:0 0 0 1px rgba(223,84,117,.12),0 8px 22px rgba(0,0,0,.22)!important;
+        }
+        .my-products-dark .stats-grid .stat-card:nth-child(1) .stat-number,
+        .my-products-dark .stats-grid .stat-card:nth-child(1) strong{color:#62adff!important}
+        .my-products-dark .stats-grid .stat-card:nth-child(2) .stat-number,
+        .my-products-dark .stats-grid .stat-card:nth-child(2) strong{color:#45e0b1!important}
+        .my-products-dark .stats-grid .stat-card:nth-child(3) .stat-number,
+        .my-products-dark .stats-grid .stat-card:nth-child(3) strong{color:#ffd45b!important}
+        .my-products-dark .stats-grid .stat-card:nth-child(4) .stat-number,
+        .my-products-dark .stats-grid .stat-card:nth-child(4) strong{color:#ff7898!important}
+        .my-products-dark .stats-grid .stat-icon{background:#173653!important;border-color:#3a5b7c!important}
+        .my-products-dark .stats-grid .stat-card:nth-child(1) .stat-icon{color:#62adff!important}
+        .my-products-dark .stats-grid .stat-card:nth-child(2) .stat-icon{color:#45e0b1!important}
+        .my-products-dark .stats-grid .stat-card:nth-child(3) .stat-icon{color:#ffd45b!important}
+        .my-products-dark .stats-grid .stat-card:nth-child(4) .stat-icon{color:#ff7898!important}
+        .my-products-dark .product-info h3{color:#ffffff!important}
+        .my-products-dark .product-info>p,
+        .my-products-dark .product-info .product-meta{color:#c1cede!important}
+        .my-products-dark .product-info .seller-name{color:#a9ceff!important}
+        .my-products-dark .product-price{color:#75baff!important}
+        .my-products-dark .listing-count{background:#eaf2ff;color:#50627a!important}
+        .my-products-dark .product-status{filter:saturate(1.08)}
       `}</style>
 
       {mobileMenuOpen && (
