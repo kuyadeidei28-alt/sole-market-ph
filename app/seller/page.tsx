@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 export default function Seller() {
   const [title, setTitle] = useState("");
   const [brand, setBrand] = useState("");
-  const [category, setCategory] = useState("Sneakers");
+  const [category, setCategory] = useState("Basketball Shoes");
   const [listingType, setListingType] = useState<"on_hand" | "pre_order">("on_hand");
   const [estimatedArrival, setEstimatedArrival] = useState("");
   const [size, setSize] = useState("");
@@ -229,7 +229,7 @@ export default function Seller() {
           : `Listing posted successfully with ${uploadedImages.length} photo(s)! Your product is now ON HAND.`
         : `${listingLabel} listing submitted with ${uploadedImages.length} photo(s)! It is pending admin review.`);
 
-      setTitle(""); setBrand(""); setCategory("Sneakers"); setListingType("on_hand"); setEstimatedArrival(""); setSize(""); setPrice("");
+      setTitle(""); setBrand(""); setCategory("Basketball Shoes"); setListingType("on_hand"); setEstimatedArrival(""); setSize(""); setPrice("");
       setDescription(""); setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
@@ -307,7 +307,7 @@ export default function Seller() {
               <div className="listing-field">
                 <label htmlFor="listing-category">Category <em>*</em></label>
                 <select id="listing-category" value={category} onChange={e => setCategory(e.target.value)}>
-                  <option>Sneakers</option><option>Running</option><option>Casual</option><option>Formal</option><option>Sandals</option><option>Others</option>
+                  <option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option>
                 </select>
               </div>
               <div className="listing-field">
