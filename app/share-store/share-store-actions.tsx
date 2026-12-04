@@ -53,7 +53,7 @@ export default function ShareStoreActions() {
   }
   const button={border:0,borderRadius:12,background:"linear-gradient(100deg,#7c3aed,#2563eb)",color:"#fff",fontWeight:800,padding:"15px 18px",fontSize:16,cursor:"pointer"};
   return <div>
-    <button type="button" onClick={createLink} disabled={busy} style={{...button,width:"100%",opacity:busy?.65:1}}>{busy?"Creating secure link…":"Create Private Store Link →"}</button>
+    <button type="button" onClick={createLink} disabled={busy} style={{...button,width:"100%",opacity: busy ? 0.65 : 1}}>{busy?"Creating secure link…":"Create Private Store Link →"}</button>
     {shareUrl&&<div style={{marginTop:22,padding:18,background:"#0b1220",border:"1px solid #6d28d9",borderRadius:16}}>
       <label htmlFor="private-store-link" style={{display:"block",color:"#cbd5e1",fontSize:13,marginBottom:8}}>Your private collection link</label>
       <input id="private-store-link" readOnly value={shareUrl} onFocus={e=>e.currentTarget.select()} style={{width:"100%",boxSizing:"border-box",padding:12,borderRadius:9,border:"1px solid #64748b",background:"#111827",color:"#fff"}}/>
