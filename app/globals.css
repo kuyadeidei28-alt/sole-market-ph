@@ -4012,3 +4012,57 @@ html body .seller-layout .mobile-menu-button {
   .seller-dashboard-top nav a,
   .seller-dashboard-top nav button { padding:6px 7px !important; font-size:9px !important; }
 }
+
+
+/* Hard-limit dashboard brand mark dimensions and keep compact header inline */
+.seller-dashboard-top { min-height:64px !important; height:auto !important; overflow:hidden !important; }
+.seller-dashboard-brand-group { flex:1 1 auto !important; min-width:0 !important; }
+.seller-dashboard-logo-link {
+  display:flex !important;
+  flex:0 0 42px !important;
+  width:42px !important;
+  min-width:42px !important;
+  max-width:42px !important;
+  height:42px !important;
+  min-height:42px !important;
+  max-height:42px !important;
+  overflow:hidden !important;
+}
+.seller-dashboard-logo-link img {
+  display:block !important;
+  flex:0 0 42px !important;
+  width:42px !important;
+  min-width:42px !important;
+  max-width:42px !important;
+  height:42px !important;
+  min-height:42px !important;
+  max-height:42px !important;
+  object-fit:contain !important;
+}
+@media(max-width:390px) {
+  .seller-dashboard-top {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    flex-wrap:nowrap !important;
+    min-height:56px !important;
+    padding:7px 9px !important;
+    gap:5px !important;
+  }
+  .seller-dashboard-brand-group { flex:1 1 auto !important; min-width:0 !important; gap:6px !important; }
+  .seller-dashboard-logo-link,
+  .seller-dashboard-logo-link img {
+    flex:0 0 30px !important;
+    width:30px !important;
+    min-width:30px !important;
+    max-width:30px !important;
+    height:30px !important;
+    min-height:30px !important;
+    max-height:30px !important;
+  }
+  .seller-dashboard-header-tagline { max-width:108px !important; font-size:9px !important; }
+  .seller-dashboard-top nav { flex:0 0 auto !important; justify-content:flex-end !important; flex-wrap:nowrap !important; gap:4px !important; }
+  .seller-dashboard-top nav a,
+  .seller-dashboard-top nav button { min-height:32px !important; padding:5px 6px !important; font-size:9px !important; }
+}
