@@ -52,7 +52,7 @@ export default function Dashboard() {
       <header className="top seller-dashboard-top">
         <div className="seller-dashboard-brand-group">
           <Link className="seller-dashboard-logo-link" href="/" aria-label="SOLE MARKET PH home">
-            <img src="/sole-market-logo.svg" alt="SOLE MARKET PH" />
+            <img src="/sole-market-logo.svg" alt="SOLE MARKET PH" width={42} height={42} style={{ width: 42, height: 42, maxWidth: 42, maxHeight: 42, display: "block", objectFit: "contain" }} />
           </Link>
           <span className="seller-dashboard-header-tagline">Built for the sneaker community</span>
         </div>
