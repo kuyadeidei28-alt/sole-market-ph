@@ -13,6 +13,7 @@ type Payment = {
   id: string;
   seller_id: string;
   amount: number;
+  membership_tier: "monthly" | "silver" | "gold";
   payment_method: string;
   reference_number: string | null;
   status: string;
@@ -25,6 +26,7 @@ type Subscription = {
   id: string;
   seller_id: string;
   status: string;
+  membership_tier: "monthly" | "silver" | "gold";
   started_at: string | null;
   expires_at: string | null;
   created_at: string;
@@ -121,7 +123,7 @@ export default function AdminDashboard() {
         client
           .from("subscription_payments")
           .select(
-            "id,seller_id,amount,payment_method,reference_number,status,proof_url,rejection_reason,created_at"
+            "id,seller_id,amount,membership_tier,payment_method,reference_number,status,proof_url,rejection_reason,created_at"
           )
           .order("created_at", { ascending: false }),
 
@@ -165,7 +167,7 @@ export default function AdminDashboard() {
       const { data: subscriptionRows, error: subscriptionError } =
         await client
           .from("seller_subscriptions")
-          .select("id,seller_id,status,started_at,expires_at,created_at")
+          .select("id,seller_id,status,membership_tier,started_at,expires_at,created_at")
           .order("created_at", { ascending: false });
 
       if (subscriptionError) {
@@ -265,9 +267,7 @@ export default function AdminDashboard() {
 
     if (
       !window.confirm(
-        `Approve ₱${Number(payment.amount).toFixed(
-          2
-        )} and activate the seller subscription for 30 days?`
+        `Approve ${String(payment.membership_tier || "monthly").toUpperCase()} membership (₱${Number(payment.amount).toFixed(2)}) and activate it for 30 days?`
       )
     ) {
       return;
@@ -632,6 +632,10 @@ export default function AdminDashboard() {
                 </p>
 
                 <p>
+                  <strong>Membership Plan:</strong> {String(p.membership_tier || "monthly").toUpperCase()}
+                </p>
+
+                <p>
                   <strong>Method:</strong> {p.payment_method}
                 </p>
 
@@ -727,6 +731,10 @@ export default function AdminDashboard() {
               <div key={s.id} style={styles.item}>
                 <p>
                   <strong>Seller ID:</strong> {s.seller_id}
+                </p>
+
+                <p>
+                  <strong>Membership Plan:</strong> {String(s.membership_tier || "monthly").toUpperCase()}
                 </p>
 
                 <p>
