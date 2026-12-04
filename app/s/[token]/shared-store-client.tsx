@@ -5,15 +5,16 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 type StoreProduct = { id:string; title:string; brand:string|null; category:string|null; size:string|null; price:number; description:string|null; image_url:string|null; images:string[] };
-type StoreData = { seller:{display_name:string;location:string|null;bio:string|null;messenger_url:string|null}; expires_at:string; products:StoreProduct[] };
+export type StoreData = { seller:{display_name:string;location:string|null;bio:string|null;messenger_url:string|null}; expires_at:string; products:StoreProduct[] };
 
-export default function SharedStoreClient({ token }: { token:string }) {
-  const [store,setStore]=useState<StoreData|null>(null);
-  const [loading,setLoading]=useState(true);
+export default function SharedStoreClient({ token, initialStore, initialError }: { token:string; initialStore:StoreData|null; initialError:string }) {
+  const [store,setStore]=useState<StoreData|null>(initialStore);
+  const [loading,setLoading]=useState(!initialStore && !initialError);
   const [query,setQuery]=useState("");
   const [brand,setBrand]=useState("All brands");
-  const [error,setError]=useState("");
+  const [error,setError]=useState(initialError);
   useEffect(()=>{
+    if(initialStore || initialError){setLoading(false);return;}
     let active=true;
     async function load(){
       try {
@@ -30,7 +31,7 @@ export default function SharedStoreClient({ token }: { token:string }) {
       }
     }
     load();return()=>{active=false;};
-  },[token]);
+  },[token,initialStore,initialError]);
   const brands=useMemo(()=>["All brands",...Array.from(new Set((store?.products||[]).map(p=>p.brand).filter((v):v is string=>!!v)))],[store]);
   const products=useMemo(()=> (store?.products||[]).filter(p=>(`${p.title} ${p.brand||""} ${p.category||""} ${p.size||""}`).toLowerCase().includes(query.toLowerCase())&&(brand==="All brands"||p.brand===brand)),[store,query,brand]);
   if(loading)return <main className="shared-store-state">Loading private collection…</main>;
