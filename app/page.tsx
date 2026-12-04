@@ -7,6 +7,23 @@ import { trackMarketplaceEvent } from "@/lib/analytics";
 
 type Announcement = { id: string; title: string; body: string; url: string; created_at: string };
 
+const PH_PROVINCES = [
+  "Abra", "Agusan del Norte", "Agusan del Sur", "Aklan", "Albay", "Antique", "Apayao", "Aurora",
+  "Basilan", "Bataan", "Batanes", "Batangas", "Benguet", "Biliran", "Bohol", "Bukidnon",
+  "Bulacan", "Cagayan", "Camarines Norte", "Camarines Sur", "Camiguin", "Capiz", "Catanduanes",
+  "Cavite", "Cebu", "Cotabato", "Davao de Oro", "Davao del Norte", "Davao del Sur",
+  "Davao Occidental", "Davao Oriental", "Dinagat Islands", "Eastern Samar", "Guimaras",
+  "Ifugao", "Ilocos Norte", "Ilocos Sur", "Iloilo", "Isabela", "Kalinga", "La Union",
+  "Laguna", "Lanao del Norte", "Lanao del Sur", "Leyte", "Maguindanao del Norte",
+  "Maguindanao del Sur", "Marinduque", "Masbate", "Misamis Occidental", "Misamis Oriental",
+  "Mountain Province", "Negros Occidental", "Negros Oriental", "Northern Samar", "Nueva Ecija",
+  "Nueva Vizcaya", "Occidental Mindoro", "Oriental Mindoro", "Palawan", "Pampanga",
+  "Pangasinan", "Quezon", "Quirino", "Rizal", "Romblon", "Samar", "Sarangani", "Siquijor",
+  "Sorsogon", "South Cotabato", "Southern Leyte", "Sultan Kudarat", "Sulu", "Surigao del Norte",
+  "Surigao del Sur", "Tarlac", "Tawi-Tawi", "Zambales", "Zamboanga del Norte",
+  "Zamboanga del Sur", "Zamboanga Sibugay", "Metro Manila"
+] as const;
+
 type Product = {
   id: string;
   seller_id: string;
@@ -34,7 +51,7 @@ export default function Home() {
   const [category, setCategory] = useState("All");
   const [province, setProvince] = useState("All Provinces");
   const [sellerProvinceById, setSellerProvinceById] = useState<Record<string, string>>({});
-  const [provinceOptions, setProvinceOptions] = useState<string[]>([]);
+  const provinceOptions = PH_PROVINCES as readonly string[];
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [sort, setSort] = useState("newest");
@@ -155,7 +172,6 @@ export default function Home() {
         const { data: directoryRows, error: directoryError } = await supabase.rpc("public_seller_directory");
         if (!directoryError && active) {
           const provinceMap: Record<string, string> = {};
-          const availableProvinces = new Set<string>();
           for (const seller of directoryRows || []) {
             const rawLocation = String(seller.location || "").trim();
             const provinceName = rawLocation.includes(",")
@@ -164,10 +180,8 @@ export default function Home() {
             if (!seller.seller_id || !provinceName) continue;
             const normalizedProvince = provinceName.replace(/\\s+/g, " ").trim();
             provinceMap[seller.seller_id] = normalizedProvince;
-            availableProvinces.add(normalizedProvince);
           }
           setSellerProvinceById(provinceMap);
-          setProvinceOptions(Array.from(availableProvinces).sort((a, b) => a.localeCompare(b)));
         } else if (directoryError) {
           console.warn("Seller province filter unavailable; showing all listings.", directoryError);
         }
