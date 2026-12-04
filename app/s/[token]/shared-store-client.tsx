@@ -16,11 +16,18 @@ export default function SharedStoreClient({ token }: { token:string }) {
   useEffect(()=>{
     let active=true;
     async function load(){
-      if(!supabase){setError("Store is temporarily unavailable.");setLoading(false);return;}
-      const {data,error}=await supabase.rpc("get_shared_seller_store",{p_token:token});
-      if(!active)return;
-      if(error||!data){setError("This private collection link is invalid, expired, or has been revoked.");setLoading(false);return;}
-      setStore(data as StoreData);setLoading(false);
+      try {
+        if(!supabase){if(active){setError("Store connection is unavailable. Please try again later.");setLoading(false);}return;}
+        const {data,error}=await supabase.rpc("get_shared_seller_store",{p_token:token});
+        if(!active)return;
+        if(error||!data){setError("We could not load this collection. Please ask the seller to create a new link.");setLoading(false);return;}
+        const normalized = data as StoreData;
+        if(!normalized.seller){setError("Seller information is unavailable for this link.");setLoading(false);return;}
+        normalized.products = Array.isArray(normalized.products) ? normalized.products : [];
+        setStore(normalized);setLoading(false);
+      } catch {
+        if(active){setError("Connection problem while loading this collection. Please refresh or ask the seller for a new link.");setLoading(false);}
+      }
     }
     load();return()=>{active=false;};
   },[token]);
