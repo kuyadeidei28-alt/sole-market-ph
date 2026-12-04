@@ -3779,3 +3779,10 @@ html body .seller-layout .mobile-menu-button {
 .subscription-gold-content p { color:#d7c9a7 !important; }
 .subscription-gold-ribbon { background:#f6c84f !important; color:#171108 !important; }
 
+/* Keep disabled subscription plans crisp; disabled should not fade the plan artwork */
+.subscription-monthly-card:disabled,
+.subscription-silver-card:disabled,
+.subscription-gold-card:disabled {
+  opacity: 1 !important;
+  filter: none !important;
+}
