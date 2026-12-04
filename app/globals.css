@@ -3735,3 +3735,12 @@ html body .seller-layout .mobile-menu-button {
   outline-offset:3px;
   box-shadow:0 0 0 2px rgba(214,165,43,.4),0 12px 28px rgba(202,138,4,.28),inset 0 0 36px rgba(255,195,65,.18) !important;
 }
+
+.subscription-monthly-card:disabled,
+.subscription-silver-card:disabled,
+.subscription-gold-card:disabled {
+  cursor:not-allowed;
+  opacity:.58;
+  filter:saturate(.72);
+  transform:none !important;
+}
