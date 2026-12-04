@@ -21,6 +21,7 @@ type Product = {
   courier_options?: string[] | null;
   seller_name: string | null;
   seller_account_name?: string | null;
+  seller_avatar_url?: string | null;
   created_at?: string;
   product_images?: { image_url: string; sort_order: number }[];
 };
@@ -133,7 +134,18 @@ export default function Home() {
         }
         if (productsError) throw productsError;
         if (!active) return;
-        setProducts((data || []) as Product[]);
+        const sellerIds = Array.from(new Set((data || []).map((row: any) => row.seller_id).filter(Boolean)));
+        let avatarMap: Record<string, string> = {};
+        if (sellerIds.length > 0) {
+          const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: sellerIds });
+          if (!avatarError) {
+            avatarMap = Object.fromEntries((avatarRows || []).filter((row: any) => row.avatar_url).map((row: any) => [row.seller_id, row.avatar_url]));
+          } else {
+            console.warn("Seller profile photos unavailable; showing initials fallback.", avatarError);
+          }
+        }
+        if (!active) return;
+        setProducts((data || []).map((row: any) => ({ ...row, seller_avatar_url: avatarMap[row.seller_id] || null })) as Product[]);
 
         // Read only the public tier fields for currently active memberships.
         // RLS exposes no payment details or personal seller information here.
@@ -362,7 +374,7 @@ export default function Home() {
                     {p.size && <p className="product-size product-size-pill">Size Available: {p.size}</p>}
                     <div className="product-bottom product-bottom-compact">
                       <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
-                      <div className="seller-identity"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span><span className="seller-account-name">{p.seller_account_name ? "@" + p.seller_account_name : "Account name unavailable"}</span></div>
+                      <div className="seller-identity"><div className="seller-identity-main">{p.seller_avatar_url ? <img className="seller-avatar-mini" src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="seller-avatar-mini seller-avatar-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}<div className="seller-identity-text"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span><span className="seller-account-name">{p.seller_account_name ? "@" + p.seller_account_name : "Account name unavailable"}</span></div></div></div>
                     </div>
                     {p.courier_options && p.courier_options.length > 0 && (
                       <div className="listing-couriers">
