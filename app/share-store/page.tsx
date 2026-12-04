@@ -79,63 +79,35 @@ export default function ShareStorePage() {
   }
 
   return (
-    <main className="share-store-page">
-      <header className="share-store-header">
+    <main className="share-store-page" style={{minHeight:"100vh",width:"100%",background:"linear-gradient(135deg,#24103f 0%,#101827 60%,#080b13 100%)",color:"#f8fafc",padding:"24px",boxSizing:"border-box",fontFamily:"Arial,sans-serif"}}>
+      <header className="share-store-header" style={{maxWidth:1000,margin:"0 auto 28px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:14}}>
         <Link href="/dashboard" className="share-store-brand"><img src="/sole-market-logo.svg" alt="" /> <span>SOLE MARKET <b>PH</b><small>Built for the sneaker community</small></span></Link>
         <Link href="/dashboard" className="share-store-back">← Dashboard</Link>
       </header>
-      <section className="share-store-panel">
-        <span className="share-store-kicker">SELLER TOOLS</span>
-        <h1>Share Your Stock</h1>
-        <p className="share-store-lead">Create a private link to show customers your approved, available On-Hand listings. Buyers can browse this collection for free without creating an account.</p>
-        <div className="share-store-benefits">
+      <section className="share-store-panel" style={{maxWidth:720,margin:"0 auto",background:"#1b2433",border:"1px solid #66518c",borderRadius:22,padding:"clamp(22px,5vw,42px)",boxShadow:"0 20px 60px rgba(0,0,0,.3)"}}>
+        <span className="share-store-kicker" style={{fontSize:12,letterSpacing:2,color:"#c4b5fd",fontWeight:900}}>SELLER TOOLS</span>
+        <h1 style={{fontSize:"clamp(30px,5vw,44px)",lineHeight:1.1,margin:"12px 0",color:"#fff"}}>Share Your Stock</h1>
+        <p className="share-store-lead" style={{color:"#d5deea",lineHeight:1.65}}>Create a private link to show customers your approved, available On-Hand listings. Buyers can browse this collection for free without creating an account.</p>
+        <div className="share-store-benefits" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:12,margin:"24px 0",color:"#e2e8f0",fontSize:14}}>
           <span>✓ Approved On-Hand listings only</span>
           <span>✓ Not publicly searchable</span>
           <span>✓ Expires after 30 days</span>
           <span>✓ Revoke access whenever you need</span>
         </div>
-        <button className="share-store-primary" onClick={createLink} disabled={busy}>{busy ? "Creating secure link…" : "Create Private Store Link"}</button>
-        {shareUrl && <div className="share-store-linkbox">
+        <button className="share-store-primary" style={{width:"100%",border:0,borderRadius:12,background:"linear-gradient(100deg,#7c3aed,#2563eb)",color:"#fff",fontWeight:800,padding:"15px 18px",fontSize:16,cursor:"pointer"}} onClick={createLink} disabled={busy}>{busy ? "Creating secure link…" : "Create Private Store Link"}</button>
+        {shareUrl && <div className="share-store-linkbox" style={{marginTop:22,padding:18,background:"#0b1220",border:"1px solid #6d28d9",borderRadius:16}}>
           <label htmlFor="private-store-link">Your private collection link</label>
-          <input id="private-store-link" readOnly value={shareUrl} onFocus={e => e.currentTarget.select()} />
-          <div className="share-store-actions">
-            <button onClick={shareLink}>Share via Messenger</button>
-            <button className="share-store-secondary" onClick={async () => { await navigator.clipboard.writeText(shareUrl); setMessage("Private link copied."); }}>Copy Link</button>
+          <input id="private-store-link" style={{width:"100%",boxSizing:"border-box",padding:12,borderRadius:9,border:"1px solid #64748b",background:"#111827",color:"#fff"}} readOnly value={shareUrl} onFocus={e => e.currentTarget.select()} />
+          <div className="share-store-actions" style={{display:"flex",flexWrap:"wrap",gap:10,margin:"12px 0"}}>
+            <button style={{flex:1,border:0,borderRadius:10,background:"#2563eb",color:"#fff",fontWeight:800,padding:13}} onClick={shareLink}>Share via Messenger</button>
+            <button style={{flex:1,border:0,borderRadius:10,background:"#334155",color:"#fff",fontWeight:800,padding:13}} onClick={async () => { await navigator.clipboard.writeText(shareUrl); setMessage("Private link copied."); }}>Copy Link</button>
           </div>
           <small>Valid until {expiresAt ? new Date(expiresAt).toLocaleString() : "30 days from creation"}. Use your device share menu and choose Messenger.</small>
         </div>}
-        <button className="share-store-revoke" onClick={revokeLinks} disabled={busy}>Revoke all active shared links</button>
+        <button style={{marginTop:20,background:"transparent",color:"#fca5a5",border:"1px solid #7f1d1d",borderRadius:10,padding:"10px 13px",cursor:"pointer"}} className="share-store-revoke" onClick={revokeLinks} disabled={busy}>Revoke all active shared links</button>
         {message && <p className="share-store-message" role="status">{message}</p>}
       </section>
-      <p className="share-store-note">Private links can still be forwarded by anyone who receives them. Revoke a link to immediately disable access.</p>
-      <style jsx>{`
-        .share-store-page{min-height:100vh;background:radial-gradient(circle at 10% 0%,#3b1765 0,#130d22 42%,#080b13 100%);color:#f8fafc;padding:24px;box-sizing:border-box;font-family:Arial,sans-serif}
-        .share-store-header{max-width:1000px;margin:0 auto 32px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-        .share-store-brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:900}
-        .share-store-brand img{width:42px;height:42px;object-fit:contain}
-        .share-store-brand small{display:block;font-size:11px;color:#c4b5fd;margin-top:3px}
-        .share-store-brand b{color:#60a5fa}
-        .share-store-back{color:#dbeafe;text-decoration:none;font-weight:700}
-        .share-store-panel{max-width:720px;margin:0 auto;background:rgba(255,255,255,.07);border:1px solid rgba(196,181,253,.28);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 24px 70px rgba(0,0,0,.3)}
-        .share-store-kicker{font-size:12px;letter-spacing:2px;color:#c4b5fd;font-weight:900}
-        h1{font-size:clamp(30px,5vw,44px);margin:12px 0}
-        .share-store-lead{color:#cbd5e1;line-height:1.65}
-        .share-store-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0;color:#e2e8f0;font-size:14px}
-        .share-store-primary,.share-store-actions button{border:0;border-radius:12px;background:linear-gradient(100deg,#7c3aed,#2563eb);color:white;font-weight:800;padding:14px 18px;cursor:pointer}
-        .share-store-primary{width:100%;font-size:16px}
-        button:disabled{opacity:.6;cursor:wait}
-        .share-store-linkbox{margin-top:22px;padding:18px;background:rgba(2,6,23,.55);border:1px solid #6d28d9;border-radius:16px}
-        .share-store-linkbox label,.share-store-linkbox small{display:block;color:#cbd5e1;font-size:12px;margin-bottom:8px}
-        .share-store-linkbox input{width:100%;box-sizing:border-box;padding:12px;border-radius:9px;border:1px solid #64748b;background:#0f172a;color:#fff}
-        .share-store-actions{display:flex;gap:10px;margin:12px 0}
-        .share-store-actions button{flex:1}
-        .share-store-actions .share-store-secondary{background:#334155}
-        .share-store-linkbox small{margin:8px 0 0;line-height:1.5}
-        .share-store-revoke{margin-top:20px;background:transparent;color:#fca5a5;border:1px solid #7f1d1d;border-radius:10px;padding:10px 13px;cursor:pointer}
-        .share-store-message{color:#bbf7d0;margin-top:16px}
-        .share-store-note{max-width:720px;margin:18px auto;color:#94a3b8;font-size:12px;line-height:1.5}
-        @media(max-width:560px){.share-store-page{padding:14px}.share-store-header{margin-bottom:20px}.share-store-brand img{width:34px;height:34px}.share-store-benefits{grid-template-columns:1fr}.share-store-actions{flex-direction:column}}
-      `}</style>
+      <p className="share-store-note" style={{maxWidth:720,margin:"18px auto",color:"#cbd5e1",fontSize:12,lineHeight:1.5}}>Private links can still be forwarded by anyone who receives them. Revoke a link to immediately disable access.</p>
     </main>
   );
 }
