@@ -4066,3 +4066,131 @@ html body .seller-layout .mobile-menu-button {
   .seller-dashboard-top nav a,
   .seller-dashboard-top nav button { min-height:32px !important; padding:5px 6px !important; font-size:9px !important; }
 }
+
+/* Final dashboard header consistency: fixed compact logo, single-line tagline, balanced navigation */
+.seller-dashboard-top {
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:64px !important;
+  height:auto !important;
+  padding:9px clamp(12px,3vw,26px) !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  flex-wrap:nowrap !important;
+  gap:12px !important;
+  background:rgba(255,255,255,.94) !important;
+  border-bottom:1px solid #eadff0 !important;
+  overflow:visible !important;
+}
+.seller-dashboard-brand-group {
+  display:flex !important;
+  flex:1 1 auto !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  min-width:0 !important;
+  gap:10px !important;
+}
+.seller-dashboard-logo-link {
+  display:block !important;
+  position:relative !important;
+  flex:0 0 40px !important;
+  width:40px !important;
+  min-width:40px !important;
+  max-width:40px !important;
+  height:40px !important;
+  min-height:40px !important;
+  max-height:40px !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:hidden !important;
+  border-radius:11px !important;
+  line-height:0 !important;
+}
+.seller-dashboard-logo-link img {
+  display:block !important;
+  position:static !important;
+  width:40px !important;
+  min-width:40px !important;
+  max-width:40px !important;
+  height:40px !important;
+  min-height:40px !important;
+  max-height:40px !important;
+  object-fit:cover !important;
+  margin:0 !important;
+}
+.seller-dashboard-header-tagline {
+  display:block !important;
+  flex:0 1 auto !important;
+  min-width:0 !important;
+  max-width:none !important;
+  margin:0 !important;
+  color:#25143e !important;
+  font-size:clamp(10px,1.3vw,13px) !important;
+  font-weight:850 !important;
+  line-height:1.2 !important;
+  letter-spacing:0 !important;
+  white-space:nowrap !important;
+  overflow:visible !important;
+}
+.seller-dashboard-top nav {
+  display:flex !important;
+  flex:0 0 auto !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:7px !important;
+  min-width:0 !important;
+}
+.seller-dashboard-top nav a,
+.seller-dashboard-top nav button {
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:38px !important;
+  padding:7px 11px !important;
+  font-size:12px !important;
+  line-height:1 !important;
+  white-space:nowrap !important;
+}
+@media(max-width:700px) {
+  .seller-dashboard-top { min-height:58px !important; padding:7px 10px !important; gap:7px !important; }
+  .seller-dashboard-brand-group { gap:7px !important; }
+  .seller-dashboard-logo-link,
+  .seller-dashboard-logo-link img {
+    flex:0 0 34px !important;
+    width:34px !important;
+    min-width:34px !important;
+    max-width:34px !important;
+    height:34px !important;
+    min-height:34px !important;
+    max-height:34px !important;
+  }
+  .seller-dashboard-header-tagline { font-size:10px !important; white-space:nowrap !important; }
+  .seller-dashboard-top nav { gap:5px !important; }
+  .seller-dashboard-top nav a,
+  .seller-dashboard-top nav button { min-height:34px !important; padding:6px 8px !important; font-size:10px !important; }
+}
+@media(max-width:390px) {
+  .seller-dashboard-top { padding-inline:7px !important; gap:5px !important; }
+  .seller-dashboard-brand-group { gap:5px !important; }
+  .seller-dashboard-logo-link,
+  .seller-dashboard-logo-link img {
+    flex:0 0 30px !important;
+    width:30px !important;
+    min-width:30px !important;
+    max-width:30px !important;
+    height:30px !important;
+    min-height:30px !important;
+    max-height:30px !important;
+  }
+  .seller-dashboard-header-tagline { font-size:8px !important; white-space:nowrap !important; }
+  .seller-dashboard-top nav { gap:3px !important; }
+  .seller-dashboard-top nav a,
+  .seller-dashboard-top nav button { min-height:30px !important; padding:5px 6px !important; font-size:9px !important; }
+}
+
