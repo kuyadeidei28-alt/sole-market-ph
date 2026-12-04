@@ -51,7 +51,10 @@ export default function Dashboard() {
     <div className="seller-dashboard-page">
       <header className="top seller-dashboard-top">
         <div className="seller-dashboard-brand-group">
-          <span className="seller-center-wordmark">SELLER CENTER</span>
+          <Link className="seller-dashboard-logo-link" href="/" aria-label="SOLE MARKET PH home">
+            <img src="/sole-market-logo.svg" alt="SOLE MARKET PH" />
+          </Link>
+          <span className="seller-dashboard-header-tagline">Built for the sneaker community</span>
         </div>
         <nav>
           <Link href="/">Marketplace</Link>
