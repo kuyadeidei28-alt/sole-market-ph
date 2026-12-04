@@ -334,6 +334,10 @@ export default function Home() {
                     <p className="product-brand">{p.brand || p.category || "SHOES"}</p>
                     <h3 onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
                     {p.size && <p className="product-size product-size-pill">Size Available: {p.size}</p>}
+                    <div className="product-bottom product-bottom-compact">
+                      <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
+                      <div className="seller-identity"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span><span className="seller-account-name">{p.seller_account_name ? "@" + p.seller_account_name : "Account name unavailable"}</span></div>
+                    </div>
                     {p.courier_options && p.courier_options.length > 0 && (
                       <div className="listing-couriers">
                         <div className="listing-couriers-heading">
@@ -345,10 +349,6 @@ export default function Home() {
                         </div>
                       </div>
                     )}
-                    <div className="product-bottom product-bottom-compact">
-                      <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
-                      <div className="seller-identity"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span><span className="seller-account-name">{p.seller_account_name ? "@" + p.seller_account_name : "Account name unavailable"}</span></div>
-                    </div>
                     {p.messenger_url && (
                       <>
                         <a className="messenger-url" href={p.messenger_url} target="_blank" rel="noopener noreferrer" title={p.messenger_url}>
@@ -523,6 +523,49 @@ export default function Home() {
   @media(min-width:641px) {
     .product-photo-wrap { min-height:240px !important; height:auto !important; aspect-ratio:1.18 / 1 !important; }
   }
+
+  /* Courier selector: compact horizontal swipe row, matching the product-card reference. */
+  .product-info-compact .listing-couriers {
+    display:block !important; width:100%; min-width:0; box-sizing:border-box;
+    margin:10px 0 12px !important; padding:11px 12px !important;
+    border:1px solid #dfe5ed !important; border-radius:13px !important;
+    background:#f7f8fa !important; overflow:hidden;
+  }
+  .product-info-compact .listing-couriers-heading {
+    display:flex !important; align-items:center !important; gap:8px !important;
+    margin:0 0 9px !important; color:#172033 !important;
+    font-size:14px !important; line-height:1.25 !important;
+  }
+  .product-info-compact .listing-couriers-heading svg {
+    display:block !important; width:21px !important; height:21px !important;
+    min-width:21px !important; max-width:21px !important; flex:0 0 21px !important;
+    fill:none !important; stroke:#075ce5 !important; stroke-width:1.9 !important;
+  }
+  .product-info-compact .listing-courier-chips {
+    display:flex !important; flex-flow:row nowrap !important; align-items:center;
+    gap:8px !important; width:100%; min-width:0; overflow-x:auto !important;
+    overflow-y:hidden !important; padding:1px 1px 7px !important;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin; scrollbar-color:#aabbd0 transparent;
+  }
+  .product-info-compact .listing-courier-chip {
+    display:inline-flex !important; flex:0 0 auto !important; align-items:center;
+    justify-content:center; min-height:36px !important; white-space:nowrap;
+    padding:7px 12px !important; border:1px solid #d6e0ec !important;
+    border-radius:10px !important; background:#fff !important;
+    color:#203653 !important; font-size:12px !important; line-height:1.2 !important;
+    font-weight:850 !important; scroll-snap-align:start;
+  }
+  .product-info-compact .listing-courier-chips::-webkit-scrollbar { height:4px; }
+  .product-info-compact .listing-courier-chips::-webkit-scrollbar-thumb { background:#aabbd0; border-radius:8px; }
+  @media(max-width:640px) {
+    .product-info-compact .listing-couriers { margin:9px 0 11px !important; padding:10px !important; }
+    .product-info-compact .listing-couriers-heading { font-size:12px !important; margin-bottom:8px !important; }
+    .product-info-compact .listing-couriers-heading svg { width:19px !important; height:19px !important; min-width:19px !important; max-width:19px !important; flex-basis:19px !important; }
+    .product-info-compact .listing-courier-chip { min-height:33px !important; padding:6px 10px !important; font-size:11px !important; }
+    .product-info-compact .product-bottom-compact { margin-bottom:2px; }
+  }
+
 ` }
       </style>
 
