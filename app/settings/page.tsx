@@ -13,6 +13,9 @@ export default function SellerSettingsPage() {
   const [location, setLocation] = useState("");
   const [bio, setBio] = useState("");
   const [messengerUrl, setMessengerUrl] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState("");
+  const [avatarBusy, setAvatarBusy] = useState(false);
+  const [avatarMessage, setAvatarMessage] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [deletionMessage, setDeletionMessage] = useState("");
@@ -28,7 +31,7 @@ export default function SellerSettingsPage() {
       if (authError || !auth.session?.user) { router.replace("/login"); return; }
       const { data, error: profileError } = await supabase
         .from("profiles")
-        .select("display_name,location,bio,messenger_url")
+        .select("display_name,location,bio,messenger_url,avatar_url")
         .eq("id", auth.session?.user.id)
         .maybeSingle();
       if (!alive) return;
@@ -38,6 +41,7 @@ export default function SellerSettingsPage() {
         setLocation(data.location || "");
         setBio(data.bio || "");
         setMessengerUrl(data.messenger_url || "");
+        setAvatarUrl(data.avatar_url || "");
       }
       const { data: blocks } = await supabase.from("user_blocks").select("blocked_user_id").eq("blocker_id", auth.session.user.id);
       if (alive) setBlockedUsers((blocks || []).map((row: { blocked_user_id: string }) => row.blocked_user_id));
@@ -46,6 +50,47 @@ export default function SellerSettingsPage() {
     void load();
     return () => { alive = false; };
   }, [router]);
+
+  async function uploadAvatar(file: File) {
+    if (!supabase) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Choose a JPG, PNG, or WEBP image.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Profile photo must be 5 MB or smaller.");
+      return;
+    }
+    setAvatarBusy(true); setError(""); setAvatarMessage("");
+    try {
+      const { data: auth, error: authError } = await supabase.auth.getUser();
+      if (authError || !auth.user) { router.replace("/login"); return; }
+      const bitmap = await createImageBitmap(file);
+      const side = Math.min(bitmap.width, bitmap.height);
+      const sx = Math.floor((bitmap.width - side) / 2);
+      const sy = Math.floor((bitmap.height - side) / 2);
+      const canvas = document.createElement("canvas");
+      canvas.width = 512; canvas.height = 512;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Could not process this image.");
+      context.drawImage(bitmap, sx, sy, side, side, 0, 0, 512, 512);
+      bitmap.close();
+      const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error("Could not process this image.")), "image/webp", 0.88));
+      const path = `${auth.user.id}/avatar.webp`;
+      const { error: uploadError } = await supabase.storage.from("seller-avatars").upload(path, blob, { contentType: "image/webp", upsert: true, cacheControl: "3600" });
+      if (uploadError) throw uploadError;
+      const { data: publicData } = supabase.storage.from("seller-avatars").getPublicUrl(path);
+      const nextUrl = publicData.publicUrl;
+      const { error: profileError } = await supabase.from("profiles").update({ avatar_url: nextUrl }).eq("id", auth.user.id);
+      if (profileError) throw profileError;
+      setAvatarUrl(nextUrl);
+      setAvatarMessage("Profile photo updated successfully.");
+    } catch (uploadError) {
+      setError(uploadError instanceof Error ? uploadError.message : "Unable to upload profile photo. Please try again.");
+    } finally {
+      setAvatarBusy(false);
+    }
+  }
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,7 +112,8 @@ export default function SellerSettingsPage() {
       display_name: displayName.trim() || null,
       location: location.trim() || null,
       bio: bio.trim() || null,
-      messenger_url: messengerUrl.trim() || null
+      messenger_url: messengerUrl.trim() || null,
+      avatar_url: avatarUrl || null
     }, { onConflict: "id" });
     if (saveError) setError(saveError.message);
     else setMessage("Seller profile saved successfully.");
@@ -104,11 +150,30 @@ export default function SellerSettingsPage() {
       <nav><Link className="dashboard-back-link" href="/dashboard">← Back to Dashboard</Link></nav>
     </header>
     <main className="seller-settings-page">
+      <style jsx>{`
+        .profile-photo-editor{display:flex;align-items:center;gap:18px;padding:18px;margin:20px 0 24px;border:1px solid #dbe3ef;border-radius:16px;background:#f8fafc}
+        .profile-photo-preview{width:104px;height:104px;min-width:104px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#312e81;border:3px solid #a78bfa;color:#fff;font-size:36px;font-weight:800}
+        .profile-photo-preview img{width:100%;height:100%;object-fit:cover;display:block}
+        .profile-photo-controls{min-width:0}.profile-photo-controls strong{font-size:16px}.profile-photo-controls p{margin:6px 0 10px}
+        #seller-avatar-upload{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+        .photo-upload-button{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:9px;background:#075ce5;color:#fff;font-weight:700;cursor:pointer}
+        @media(max-width:560px){.profile-photo-editor{align-items:flex-start;padding:14px;gap:14px}.profile-photo-preview{width:82px;height:82px;min-width:82px;font-size:30px}.profile-photo-controls p{font-size:12px;line-height:1.5}}
+      `}</style>
       <section className="panel seller-settings-card">
         <h1>Seller Profile Settings</h1>
         <p className="muted">These details appear in the public seller directory. Do not include private information.</p>
         {error && <p className="notice" role="alert">{error}</p>}
         {message && <p className="notice" role="status">{message}</p>}
+        <section className="profile-photo-editor" aria-label="Profile photo">
+          <div className="profile-photo-preview">{avatarUrl ? <img src={avatarUrl} alt="Your profile photo" /> : <span>{displayName.trim().slice(0,1).toUpperCase() || "S"}</span>}</div>
+          <div className="profile-photo-controls">
+            <strong>Profile Picture</strong>
+            <p className="muted">Upload a square photo. We’ll crop it to a 1:1 circle, just like Facebook. JPG, PNG, or WEBP · up to 5 MB.</p>
+            <label className="photo-upload-button" htmlFor="seller-avatar-upload">{avatarBusy ? "Uploading..." : "Upload Profile Photo"}</label>
+            <input id="seller-avatar-upload" type="file" accept="image/jpeg,image/png,image/webp" disabled={avatarBusy} onChange={e => { const file=e.target.files?.[0]; if(file) void uploadAvatar(file); e.currentTarget.value=""; }} />
+            {avatarMessage && <p className="notice" role="status">{avatarMessage}</p>}
+          </div>
+        </section>
         <form onSubmit={save}>
           <div className="field"><label htmlFor="display-name">Store / Seller Name</label><input id="display-name" maxLength={80} value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="Your store name" /></div>
           <div className="field"><label htmlFor="location">Location</label><input id="location" maxLength={120} value={location} onChange={e=>setLocation(e.target.value)} placeholder="e.g. Malolos, Bulacan" /></div>
