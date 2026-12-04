@@ -380,6 +380,7 @@ export default function Home() {
                     </div>
                     {p.courier_options && p.courier_options.length > 0 && (
                       <div className="listing-couriers">
+                        <div className="listing-couriers-heading">AVAILABLE COURIER</div>
                         <div className="listing-courier-chips">
                           {p.courier_options.map(courier => <span className="listing-courier-chip" key={courier}>{courier}</span>)}
                         </div>
