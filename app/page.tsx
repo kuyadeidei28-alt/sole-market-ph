@@ -28,6 +28,7 @@ type Product = {
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const [blockedSellerIds, setBlockedSellerIds] = useState<string[]>([]);
+  const [sellerMemberships, setSellerMemberships] = useState<Record<string, "silver" | "gold">>({});
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [loading, setLoading] = useState(true);
@@ -133,6 +134,31 @@ export default function Home() {
         if (productsError) throw productsError;
         if (!active) return;
         setProducts((data || []) as Product[]);
+
+        // Read only the public tier fields for currently active memberships.
+        // RLS exposes no payment details or personal seller information here.
+        const sellerIds = Array.from(new Set((data || []).map((row: any) => row.seller_id).filter(Boolean)));
+        if (sellerIds.length > 0) {
+          const { data: membershipRows, error: membershipError } = await supabase
+            .from("seller_subscriptions")
+            .select("seller_id,membership_tier,status,expires_at")
+            .in("seller_id", sellerIds)
+            .eq("status", "active")
+            .gt("expires_at", new Date().toISOString())
+            .order("expires_at", { ascending: false });
+
+          if (!membershipError && active) {
+            const membershipMap: Record<string, "silver" | "gold"> = {};
+            for (const row of membershipRows || []) {
+              if (!membershipMap[row.seller_id] && (row.membership_tier === "silver" || row.membership_tier === "gold")) {
+                membershipMap[row.seller_id] = row.membership_tier;
+              }
+            }
+            setSellerMemberships(membershipMap);
+          } else if (membershipError) {
+            console.warn("Membership styling unavailable; showing standard product cards.", membershipError);
+          }
+        }
 
         const { data: authData, error: authError } = await supabase.auth.getUser();
         if (!authError && authData.user) {
@@ -318,7 +344,7 @@ export default function Home() {
           ) : (
             <div className="product-grid">
               {filtered.map(p => (
-                <article className="product-card" key={p.id}>
+                <article className={`product-card${sellerMemberships[p.seller_id] ? ` product-card-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
                   <div className="product-photo-wrap">
                     {p.product_images && p.product_images.length > 0 ? (
                       <div className="product-photo-gallery">
