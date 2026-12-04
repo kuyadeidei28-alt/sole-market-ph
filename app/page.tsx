@@ -134,10 +134,10 @@ export default function Home() {
         }
         if (productsError) throw productsError;
         if (!active) return;
-        const sellerIds = Array.from(new Set((data || []).map((row: any) => row.seller_id).filter(Boolean)));
+        const avatarSellerIds = Array.from(new Set((data || []).map((row: any) => row.seller_id).filter(Boolean)));
         let avatarMap: Record<string, string> = {};
-        if (sellerIds.length > 0) {
-          const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: sellerIds });
+        if (avatarSellerIds.length > 0) {
+          const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: avatarSellerIds });
           if (!avatarError) {
             avatarMap = Object.fromEntries((avatarRows || []).filter((row: any) => row.avatar_url).map((row: any) => [row.seller_id, row.avatar_url]));
           } else {
