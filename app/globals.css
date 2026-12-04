@@ -4331,3 +4331,18 @@ html body .product-info-compact .listing-couriers{
   }
   html body .product-info-compact .seller-profile-name{font-size:10px!important}
 }
+
+
+/* GTA-inspired gradient atmosphere for the main marketplace */
+.home-main{
+  width:100%;
+  max-width:none;
+  padding:30px max(26px,calc((100vw - 1220px)/2)) 76px;
+  background:
+    radial-gradient(ellipse at 4% 2%,rgba(255,91,132,.27) 0%,transparent 34%),
+    radial-gradient(ellipse at 96% 8%,rgba(0,199,215,.25) 0%,transparent 36%),
+    radial-gradient(ellipse at 82% 94%,rgba(255,155,69,.22) 0%,transparent 38%),
+    radial-gradient(ellipse at 10% 88%,rgba(128,91,255,.22) 0%,transparent 40%),
+    linear-gradient(132deg,#f8d0df 0%,#c8d9f5 34%,#b9e9e5 68%,#ffe0bc 100%);
+}
+@media(max-width:700px){.home-main{padding:18px 14px 54px}}
