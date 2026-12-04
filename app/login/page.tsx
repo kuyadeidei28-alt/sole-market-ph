@@ -26,9 +26,9 @@ export default function Login() {
     if (!sessionData.session?.user) return;
 
     const { data: adminResult, error: adminError } =
-      await supabase.rpc("is_sole_market_admin");
+      await supabase.rpc("is_sole_market_admin_identity");
 
-    router.replace(!adminError && adminResult === true ? "/admin" : "/dashboard");
+    router.replace(!adminError && adminResult === true ? "/admin/security" : "/dashboard");
     router.refresh();
   }
 
