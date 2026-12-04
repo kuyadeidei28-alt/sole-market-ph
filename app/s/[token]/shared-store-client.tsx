@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase";
+
+type StoreProduct = { id:string; title:string; brand:string|null; category:string|null; size:string|null; price:number; description:string|null; image_url:string|null; images:string[] };
+type StoreData = { seller:{display_name:string;location:string|null;bio:string|null;messenger_url:string|null}; expires_at:string; products:StoreProduct[] };
+
+export default function SharedStoreClient({ token }: { token:string }) {
+  const [store,setStore]=useState<StoreData|null>(null);
+  const [loading,setLoading]=useState(true);
+  const [query,setQuery]=useState("");
+  const [brand,setBrand]=useState("All brands");
+  const [error,setError]=useState("");
+  useEffect(()=>{
+    let active=true;
+    async function load(){
+      if(!supabase){setError("Store is temporarily unavailable.");setLoading(false);return;}
+      const {data,error}=await supabase.rpc("get_shared_seller_store",{p_token:token});
+      if(!active)return;
+      if(error||!data){setError("This private collection link is invalid, expired, or has been revoked.");setLoading(false);return;}
+      setStore(data as StoreData);setLoading(false);
+    }
+    load();return()=>{active=false;};
+  },[token]);
+  const brands=useMemo(()=>["All brands",...Array.from(new Set((store?.products||[]).map(p=>p.brand).filter((v):v is string=>!!v)))],[store]);
+  const products=useMemo(()=> (store?.products||[]).filter(p=>(`${p.title} ${p.brand||""} ${p.category||""} ${p.size||""}`).toLowerCase().includes(query.toLowerCase())&&(brand==="All brands"||p.brand===brand)),[store,query,brand]);
+  if(loading)return <main className="shared-store-state">Loading private collection…</main>;
+  if(error||!store)return <main className="shared-store-state"><h1>Private collection unavailable</h1><p>{error}</p><Link href="/">Visit SOLE MARKET PH</Link></main>;
+  return <main className="shared-store">
+    <header className="shared-store-header"><Link href="/" className="shared-store-logo"><img src="/sole-market-logo.svg" alt="SOLE MARKET PH"/><span>SOLE MARKET <b>PH</b><small>Built for the sneaker community</small></span></Link><span className="private-badge">🔒 Private Collection</span></header>
+    <section className="shared-seller-banner"><div className="seller-avatar">{store.seller.display_name.slice(0,1).toUpperCase()}</div><div><h1>{store.seller.display_name}</h1><p>{store.seller.location||"Sneaker seller"} · Shared collection</p>{store.seller.bio&&<small>{store.seller.bio}</small>}</div></section>
+    <section className="shared-store-content">
+      <div className="shared-store-title"><div><h2>Available On-Hand</h2><p>Browse this seller’s currently approved available stock.</p></div><strong>{products.length} pairs</strong></div>
+      <div className="shared-store-filters"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search this collection…"/><select value={brand} onChange={e=>setBrand(e.target.value)}>{brands.map(b=><option key={b}>{b}</option>)}</select></div>
+      {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map(p=><article className="shared-product-card" key={p.id}><div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title}/>:<span>No photo</span>}</div><div className="shared-product-info"><h3>{p.title}</h3><strong>₱{Number(p.price).toLocaleString("en-PH")}</strong><p>{p.brand||p.category||"Sneakers"}</p><small>Sizes: {p.size||"Message seller"}</small><span className="stock-label">ON-HAND</span></div></article>)}</div>}
+      <section className="shared-store-cta"><div><h2>Want to explore more?</h2><p>Create a free account to browse the full SOLE MARKET PH marketplace and access community features.</p></div><Link href="/login">Sign Up / Login</Link></section>
+      {store.seller.messenger_url&&<a className="messenger-contact" href={store.seller.messenger_url} target="_blank" rel="noreferrer">Message seller on Messenger</a>}
+    </section>
+    <footer>SOLE MARKET PH · Built for the sneaker community · <Link href="/">Explore Marketplace</Link></footer>
+    <style jsx>{`
+      .shared-store{min-height:100vh;background:#080b13;color:#f8fafc;padding:22px;box-sizing:border-box;font-family:Arial,sans-serif}
+      .shared-store-header{max-width:1400px;margin:0 auto 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+      .shared-store-logo{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font-weight:900}.shared-store-logo img{width:42px;height:42px;object-fit:contain}.shared-store-logo b{color:#60a5fa}.shared-store-logo small{display:block;color:#cbd5e1;font-size:11px;margin-top:3px}
+      .private-badge{border:1px solid #a855f7;color:#e9d5ff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px}
+      .shared-seller-banner{max-width:1400px;margin:0 auto 18px;padding:22px;border:1px solid #475569;border-radius:18px;background:linear-gradient(100deg,#171126,#0f172a);display:flex;align-items:center;gap:16px}
+      .seller-avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#312e81;border:2px solid #a78bfa;font-size:25px;font-weight:900}.shared-seller-banner h1{margin:0 0 6px;font-size:26px}.shared-seller-banner p,.shared-seller-banner small{color:#cbd5e1;margin:0;line-height:1.5}
+      .shared-store-content{max-width:1400px;margin:auto}.shared-store-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0}.shared-store-title h2{margin:0 0 5px}.shared-store-title p{margin:0;color:#94a3b8}.shared-store-title strong{font-size:20px;color:#facc15;white-space:nowrap}
+      .shared-store-filters{display:flex;gap:10px;margin-bottom:18px}.shared-store-filters input,.shared-store-filters select{background:#111827;color:white;border:1px solid #475569;border-radius:10px;padding:12px 14px}.shared-store-filters input{flex:1;min-width:0}
+      .shared-product-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.shared-product-card{overflow:hidden;border:1px solid #475569;border-radius:13px;background:#111827;min-width:0}.shared-product-photo{height:150px;background:#1f2937;display:grid;place-items:center}.shared-product-photo img{width:100%;height:100%;object-fit:contain}.shared-product-info{padding:11px;display:flex;flex-direction:column;gap:5px}.shared-product-info h3{font-size:14px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shared-product-info strong{font-size:17px}.shared-product-info p,.shared-product-info small{margin:0;color:#cbd5e1;font-size:12px}.stock-label{align-self:flex-start;margin-top:4px;background:#15803d;color:white;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:900}
+      .shared-store-cta{margin:28px 0 12px;padding:20px;border:1px solid #6d28d9;border-radius:16px;background:#171126;display:flex;justify-content:space-between;align-items:center;gap:16px}.shared-store-cta h2{margin:0 0 5px}.shared-store-cta p{margin:0;color:#cbd5e1;line-height:1.5}.shared-store-cta a,.messenger-contact{display:inline-flex;background:#6d28d9;color:white;text-decoration:none;padding:12px 17px;border-radius:10px;font-weight:800;white-space:nowrap}.messenger-contact{background:#087cf0;margin-bottom:20px}
+      footer{max-width:1400px;margin:20px auto 0;color:#94a3b8;font-size:12px}footer a{color:#93c5fd}
+      .shared-store-state{min-height:100vh;background:#080b13;color:white;display:grid;place-content:center;text-align:center;padding:24px;box-sizing:border-box}.shared-store-state a{color:#93c5fd}
+      .empty-store{padding:40px;text-align:center;color:#cbd5e1}
+      @media(max-width:1100px){.shared-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+      @media(max-width:680px){.shared-store{padding:14px}.shared-store-header{align-items:flex-start}.private-badge{font-size:11px;padding:8px}.shared-seller-banner{padding:16px}.shared-seller-banner h1{font-size:21px}.shared-store-title{align-items:flex-start}.shared-store-filters{flex-direction:column}.shared-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shared-product-photo{height:125px}.shared-product-info{padding:9px}.shared-store-cta{display:block}.shared-store-cta a{margin-top:12px}.shared-store-logo img{width:34px;height:34px}}
+    `}</style>
+  </main>;
+}
