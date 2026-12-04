@@ -4428,3 +4428,63 @@ html body .product-info-compact .listing-couriers{
   .shared-product-info p,.shared-product-info small{font-size:11px!important}
 }
 @media(max-width:360px){.shared-product-grid{gap:8px!important}.shared-product-info{padding:8px!important}.shared-product-info h3{font-size:13px!important}.shared-product-info strong{font-size:16px!important}}
+
+
+/* Marketplace-only light surface: keep dashboards and seller tools unchanged. */
+.marketplace-page {
+  min-height:100vh;
+  background:#FFFFFF !important;
+  color:#111827 !important;
+  color-scheme:light;
+}
+.marketplace-page .site-header,
+.marketplace-page .site-footer,
+.marketplace-page .search-panel,
+.marketplace-page .product-card,
+.marketplace-page .quick-card,
+.marketplace-page .empty-state,
+.marketplace-page .panel,
+.marketplace-page .card {
+  background:#FFFFFF !important;
+  color:#111827 !important;
+  border-color:#E2E8F0 !important;
+}
+.marketplace-page .header-inner,
+.marketplace-page .home-main,
+.marketplace-page .footer-inner { color:#111827; }
+.marketplace-page .main-nav a,
+.marketplace-page .login-link,
+.marketplace-page .footer-brand,
+.marketplace-page .product-info h3,
+.marketplace-page .section-heading h2,
+.marketplace-page label,
+.marketplace-page .card h1,
+.marketplace-page .card h2,
+.marketplace-page .card h3 { color:#172033 !important; }
+.marketplace-page .muted,
+.marketplace-page .section-heading p,
+.marketplace-page .quick-card small,
+.marketplace-page .seller-label,
+.marketplace-page .product-size,
+.marketplace-page .empty-state p,
+.marketplace-page .footer-inner { color:#687386 !important; }
+.marketplace-page input,
+.marketplace-page textarea,
+.marketplace-page select {
+  background:#FFFFFF !important;
+  color:#172033 !important;
+  border-color:#D5DDE8 !important;
+}
+.marketplace-page input::placeholder,
+.marketplace-page textarea::placeholder { color:#7B8798 !important; }
+.marketplace-page .product-photo-wrap,
+.marketplace-page .placeholder,
+.marketplace-page .product-photo-placeholder { background:#F5F7FB !important; }
+.marketplace-page .product-photo { mix-blend-mode:multiply !important; }
+.marketplace-page .hero-modern { color:#FFFFFF !important; }
+.marketplace-page .searchrow-modern,
+.marketplace-page .searchrow-modern input {
+  background:#075CE5 !important;
+  color:#FFFFFF !important;
+}
+.marketplace-page .searchrow-modern input::placeholder { color:#FFFFFF !important; }
