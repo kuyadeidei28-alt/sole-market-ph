@@ -65,6 +65,7 @@ export default function Dashboard() {
             <span className="seller-dashboard-eyebrow">SELLER CENTER</span>
             <h1>Seller Dashboard</h1>
             <p>Welcome back, Seller! Manage your store and listings in one place.</p>
+            <span className="seller-dashboard-tagline">Built for the sneaker community</span>
           </div>
           <div className="seller-dashboard-account">
             <span className="seller-dashboard-avatar">SM</span>
