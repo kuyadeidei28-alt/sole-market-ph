@@ -3850,3 +3850,83 @@ html body .seller-layout .mobile-menu-button {
   .listing-courier-field .courier-options-grid { grid-template-columns:1fr !important; }
 }
 
+
+
+/* Compact responsive seller headers and restore dashboard community tagline */
+.seller-dashboard-tagline {
+  display:inline-flex;
+  align-items:center;
+  margin-top:12px;
+  padding:7px 11px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:999px;
+  background:rgba(255,255,255,.5);
+  color:#35204a;
+  font-size:12px;
+  font-weight:850;
+  letter-spacing:.35px;
+}
+@media(max-width:700px) {
+  .seller-dashboard-top {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:10px !important;
+    min-height:64px !important;
+    padding:10px 14px !important;
+  }
+  .seller-dashboard-brand-group { flex:1 1 auto !important; min-width:0 !important; }
+  .seller-center-wordmark { display:block !important; font-size:15px !important; line-height:1.2 !important; letter-spacing:.5px !important; }
+  .seller-dashboard-top nav { display:flex !important; flex:0 0 auto !important; align-items:center !important; justify-content:flex-end !important; flex-wrap:nowrap !important; gap:7px !important; }
+  .seller-dashboard-top nav a,
+  .seller-dashboard-top nav button { min-height:40px !important; padding:8px 11px !important; font-size:12px !important; white-space:nowrap !important; }
+  .seller-dashboard-main { margin-top:14px !important; }
+  .seller-dashboard-heading { gap:16px !important; margin-bottom:16px !important; padding:20px 17px !important; }
+  .seller-dashboard-heading h1 { margin:7px 0 6px !important; font-size:28px !important; }
+  .seller-dashboard-heading p { margin:0 !important; font-size:13px !important; line-height:1.45 !important; }
+  .seller-dashboard-tagline { margin-top:9px !important; font-size:11px !important; }
+  .seller-dashboard-account { width:100% !important; box-sizing:border-box !important; }
+}
+@media(max-width:380px) {
+  .seller-dashboard-top { padding-inline:10px !important; gap:6px !important; }
+  .seller-center-wordmark { font-size:13px !important; }
+  .seller-dashboard-top nav { gap:5px !important; }
+  .seller-dashboard-top nav a,
+  .seller-dashboard-top nav button { padding:7px 8px !important; font-size:11px !important; }
+}
+@media(max-width:640px) {
+  .listing-top {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    flex-wrap:nowrap !important;
+    gap:7px !important;
+    min-height:62px !important;
+    padding:10px 12px !important;
+  }
+  .listing-top .brand {
+    display:flex !important;
+    align-items:center !important;
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    font-size:13px !important;
+    gap:6px !important;
+    white-space:nowrap !important;
+  }
+  .listing-brand-mark { width:30px !important; height:30px !important; flex:0 0 30px !important; }
+  .listing-top nav { flex:0 0 auto !important; min-width:0 !important; }
+  .listing-top nav a.listing-back-marketplace {
+    padding:8px 9px !important;
+    gap:5px !important;
+    font-size:10px !important;
+    line-height:1.1 !important;
+  }
+  .listing-top nav a.listing-back-marketplace span { font-size:16px !important; }
+}
+@media(max-width:360px) {
+  .listing-top .brand { font-size:11px !important; gap:4px !important; }
+  .listing-brand-mark { width:27px !important; height:27px !important; flex-basis:27px !important; }
+  .listing-top nav a.listing-back-marketplace { padding:7px 7px !important; font-size:9px !important; }
+}
