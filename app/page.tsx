@@ -599,7 +599,21 @@ export default function Home() {
 ` }
       </style>
 
-      <footer className="site-footer"><div className="footer-inner"><Link className="brand footer-brand" href="/"><img className="brand-mark-image" src="/sole-market-logo.svg" alt="Sole Market PH logo" /><span>SOLE MARKET <b>PH</b></span></Link><span>Connecting shoe buyers and sellers across the Philippines.</span><nav aria-label="Legal links" style={{display:"flex",flexWrap:"wrap",gap:"12px",fontSize:11,fontWeight:700}}><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms</Link><Link href="/community-guidelines">Community Guidelines</Link><Link href="/support">Support</Link><Link href="/account-deletion">Account Deletion</Link></nav><span>© {new Date().getFullYear()} SOLE MARKET PH</span></div></footer>
+      <footer className="site-footer" style={{background:"#090909",color:"#F8FAFC",borderTop:"1px solid #242424",padding:"38px 22px 34px"}}>
+        <div className="footer-inner" style={{width:"100%",maxWidth:1180,margin:"0 auto",display:"flex",flexDirection:"column",alignItems:"flex-start",gap:16,color:"#E5E7EB"}}>
+          <div style={{fontSize:"clamp(20px,3vw,30px)",fontWeight:800,lineHeight:1.35,letterSpacing:"-.5px",color:"#FFFFFF"}}>© {new Date().getFullYear()} SOLE MARKET PH. All Rights Reserved.</div>
+          <p style={{margin:0,fontSize:"clamp(14px,2vw,18px)",lineHeight:1.6,color:"#D1D5DB"}}>Platform operated by SOLE MARKET PH.</p>
+          <p style={{maxWidth:980,margin:0,fontSize:"clamp(13px,1.8vw,16px)",lineHeight:1.8,color:"#C4C4C4"}}>SOLE MARKET PH is an independent marketplace and is not affiliated with, endorsed by, or officially connected to any shoe brand, manufacturer, or trademark owner.</p>
+          <p style={{maxWidth:980,margin:0,fontSize:"clamp(13px,1.8vw,16px)",lineHeight:1.8,color:"#C4C4C4"}}>All product names, logos, and trademarks are the property of their respective owners.</p>
+          <nav aria-label="Legal links" style={{display:"flex",flexWrap:"wrap",gap:"12px 18px",fontSize:12,fontWeight:700,paddingTop:8}}>
+            <Link href="/privacy" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Privacy Policy</Link>
+            <Link href="/terms" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Terms</Link>
+            <Link href="/community-guidelines" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Community Guidelines</Link>
+            <Link href="/support" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Support</Link>
+            <Link href="/account-deletion" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Account Deletion</Link>
+          </nav>
+        </div>
+      </footer>
     </div>
   );
 }
