@@ -3677,3 +3677,20 @@ html body .seller-layout .mobile-menu-button {
     line-height:1.3 !important;
   }
 }
+
+
+/* Active seller membership frame — no top plaques or extra card content. */
+.product-card-membership-silver {
+  border: 1.5px solid #aeb8c7 !important;
+  box-shadow: 0 0 0 1px rgba(214,221,232,.8), 0 5px 18px rgba(100,116,139,.16), inset 0 0 0 1px rgba(255,255,255,.9) !important;
+}
+.product-card-membership-gold {
+  border: 1.5px solid #d6a52b !important;
+  box-shadow: 0 0 0 1px rgba(255,220,125,.7), 0 5px 20px rgba(202,138,4,.2), inset 0 0 0 1px rgba(255,248,220,.9) !important;
+}
+.product-card-membership-silver:hover {
+  box-shadow: 0 0 0 1px rgba(214,221,232,.9), 0 9px 24px rgba(100,116,139,.22), inset 0 0 0 1px rgba(255,255,255,.95) !important;
+}
+.product-card-membership-gold:hover {
+  box-shadow: 0 0 0 1px rgba(255,220,125,.9), 0 9px 26px rgba(202,138,4,.28), inset 0 0 0 1px rgba(255,248,220,.95) !important;
+}
