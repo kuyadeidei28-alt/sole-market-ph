@@ -4202,3 +4202,27 @@ html body .seller-layout .mobile-menu-button {
 .seller-avatar-mini{width:38px;height:38px;min-width:38px;flex:0 0 38px;border-radius:50%;object-fit:cover;display:block;border:2px solid #dbe5f2;background:#e9e7ff}
 .seller-avatar-fallback{display:grid;place-items:center;background:#312e81;color:#fff;font-size:15px;font-weight:900}
 @media(max-width:560px){.seller-identity-main{gap:6px}.seller-avatar-mini{width:30px;height:30px;min-width:30px;flex-basis:30px}.seller-avatar-fallback{font-size:12px}}
+
+
+/* Clean seller identity and balanced price row on marketplace cards */
+.product-bottom-compact{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;align-items:center!important;column-gap:10px!important;row-gap:8px!important;margin-top:12px!important;padding:14px 0 13px!important;border-top:1px solid #e4e9f0!important}
+.product-bottom-compact>div{min-width:0}
+.product-bottom-compact .seller-identity{min-width:0;width:100%;display:flex;align-items:center;justify-content:flex-end;text-align:left;overflow:visible}
+.seller-identity-main{display:flex;align-items:center;justify-content:flex-end;gap:8px;width:100%;min-width:0}
+.seller-identity-text{display:flex;align-items:flex-start;justify-content:center;min-width:0;max-width:calc(100% - 38px);text-align:left}
+.seller-profile-name{display:block;max-width:100%;color:#263244;font-size:12px!important;font-weight:850;line-height:1.3!important;white-space:normal;overflow-wrap:break-word;word-break:normal}
+.seller-avatar-mini{width:34px;height:34px;min-width:34px;flex:0 0 34px;border:2px solid #e0e7f0}
+@media(max-width:560px){
+.product-bottom-compact{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:8px!important;padding:12px 0 12px!important}
+.product-bottom-compact .product-price{font-size:clamp(15px,4.2vw,20px)!important;white-space:nowrap}
+.seller-identity-main{gap:6px}
+.seller-identity-text{max-width:calc(100% - 34px)}
+.seller-avatar-mini{width:30px;height:30px;min-width:30px;flex-basis:30px}
+.seller-profile-name{font-size:10px!important;line-height:1.25!important}
+}
+@media(max-width:360px){
+.product-bottom-compact{column-gap:6px!important}
+.seller-avatar-mini{width:27px;height:27px;min-width:27px;flex-basis:27px}
+.seller-identity-text{max-width:calc(100% - 30px)}
+.seller-profile-name{font-size:9px!important}
+}
