@@ -4194,3 +4194,11 @@ html body .seller-layout .mobile-menu-button {
   .seller-dashboard-top nav button { min-height:30px !important; padding:5px 6px !important; font-size:9px !important; }
 }
 
+
+
+/* Seller avatar shown beside seller name on marketplace product cards */
+.seller-identity-main{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0;max-width:100%}
+.seller-identity-text{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px;min-width:0;text-align:right;overflow-wrap:anywhere}
+.seller-avatar-mini{width:38px;height:38px;min-width:38px;flex:0 0 38px;border-radius:50%;object-fit:cover;display:block;border:2px solid #dbe5f2;background:#e9e7ff}
+.seller-avatar-fallback{display:grid;place-items:center;background:#312e81;color:#fff;font-size:15px;font-weight:900}
+@media(max-width:560px){.seller-identity-main{gap:6px}.seller-avatar-mini{width:30px;height:30px;min-width:30px;flex-basis:30px}.seller-avatar-fallback{font-size:12px}}
