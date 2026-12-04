@@ -32,6 +32,9 @@ export default function Home() {
   const [sellerMemberships, setSellerMemberships] = useState<Record<string, "silver" | "gold">>({});
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
+  const [province, setProvince] = useState("All Provinces");
+  const [sellerProvinceById, setSellerProvinceById] = useState<Record<string, string>>({});
+  const [provinceOptions, setProvinceOptions] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [sort, setSort] = useState("newest");
@@ -147,6 +150,28 @@ export default function Home() {
         if (!active) return;
         setProducts((data || []).map((row: any) => ({ ...row, seller_avatar_url: avatarMap[row.seller_id] || null })) as Product[]);
 
+        // Resolve seller province from the existing public seller directory.
+        // Location remains profile-level data; exact addresses are never exposed.
+        const { data: directoryRows, error: directoryError } = await supabase.rpc("public_seller_directory");
+        if (!directoryError && active) {
+          const provinceMap: Record<string, string> = {};
+          const availableProvinces = new Set<string>();
+          for (const seller of directoryRows || []) {
+            const rawLocation = String(seller.location || "").trim();
+            const provinceName = rawLocation.includes(",")
+              ? rawLocation.split(",").slice(-1)[0].trim()
+              : rawLocation;
+            if (!seller.seller_id || !provinceName) continue;
+            const normalizedProvince = provinceName.replace(/\\s+/g, " ").trim();
+            provinceMap[seller.seller_id] = normalizedProvince;
+            availableProvinces.add(normalizedProvince);
+          }
+          setSellerProvinceById(provinceMap);
+          setProvinceOptions(Array.from(availableProvinces).sort((a, b) => a.localeCompare(b)));
+        } else if (directoryError) {
+          console.warn("Seller province filter unavailable; showing all listings.", directoryError);
+        }
+
         // Read only the public tier fields for currently active memberships.
         // RLS exposes no payment details or personal seller information here.
         const sellerIds = Array.from(new Set((data || []).map((row: any) => row.seller_id).filter(Boolean)));
@@ -225,12 +250,13 @@ export default function Home() {
     const searchable = `${p.title} ${p.brand || ""} ${p.description || ""} ${p.category || ""}`.toLowerCase();
     const matchesText = searchable.includes(query.toLowerCase().trim());
     const matchesCategory = category === "All" || p.category === category;
-    return matchesText && matchesCategory && !blockedSellerIds.includes(p.seller_id);
+    const matchesProvince = province === "All Provinces" || (sellerProvinceById[p.seller_id] || "").toLocaleLowerCase() === province.toLocaleLowerCase();
+    return matchesText && matchesCategory && matchesProvince && !blockedSellerIds.includes(p.seller_id);
   }).sort((a, b) => {
     if (sort === "price-low") return Number(a.price) - Number(b.price);
     if (sort === "price-high") return Number(b.price) - Number(a.price);
     return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
-  }), [products, query, category, sort, blockedSellerIds]);
+  }), [products, query, category, province, sellerProvinceById, sort, blockedSellerIds]);
 
   return (
     <div className="marketplace-page">
@@ -326,6 +352,7 @@ export default function Home() {
             </div>
             <div className="filter-row">
               <label className="filter-control"><span>Category</span><select value={category} onChange={e => setCategory(e.target.value)}><option>All</option><option>Sneakers</option><option>Running</option><option>Casual</option><option>Formal</option><option>Sandals</option><option>Others</option></select></label>
+              <label className="filter-control"><span>Province</span><select value={province} onChange={e => setProvince(e.target.value)}><option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
               <label className="filter-control"><span>Sort by</span><select id="sort-listings" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest first</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select></label>
               <span className="listing-count">{filtered.length} {filtered.length === 1 ? "listing" : "listings"}</span>
             </div>
