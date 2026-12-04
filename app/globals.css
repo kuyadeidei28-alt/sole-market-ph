@@ -4696,3 +4696,30 @@ html body .product-info-compact .listing-couriers{
 .marketplace-page .product-grid > .product-card .product-photo-wrap {
   background:#F7F8FA !important;
 }
+
+
+/* Small courier label that fits inside the existing courier panel. */
+.marketplace-page .product-info-compact .listing-couriers {
+  padding:8px !important;
+  margin:5px 0 9px !important;
+}
+.marketplace-page .product-info-compact .listing-couriers-heading {
+  display:block !important;
+  margin:0 0 5px !important;
+  color:#64748B !important;
+  font-size:9px !important;
+  line-height:1.2 !important;
+  font-weight:850 !important;
+  letter-spacing:.65px !important;
+  text-transform:uppercase !important;
+}
+@media(max-width:640px) {
+  .marketplace-page .product-info-compact .listing-couriers {
+    padding:7px !important;
+    margin:5px 0 8px !important;
+  }
+  .marketplace-page .product-info-compact .listing-couriers-heading {
+    font-size:8px !important;
+    margin-bottom:4px !important;
+  }
+}
