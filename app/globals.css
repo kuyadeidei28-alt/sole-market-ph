@@ -4226,3 +4226,108 @@ html body .seller-layout .mobile-menu-button {
 .seller-identity-text{max-width:calc(100% - 30px)}
 .seller-profile-name{font-size:9px!important}
 }
+
+
+/* Final compact marketplace card price/seller row */
+html body .product-info-compact .product-bottom-compact{
+  display:grid!important;
+  grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr)!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:8px 0 9px!important;
+  padding:10px 0 9px!important;
+  border-top:1px solid #e5eaf1!important;
+  border-bottom:0!important;
+}
+html body .product-info-compact .product-bottom-compact>div{min-width:0!important}
+html body .product-info-compact .product-bottom-compact .price-label{
+  display:block!important;
+  margin:0!important;
+  font-size:9px!important;
+  line-height:1.1!important;
+  letter-spacing:.8px!important;
+}
+html body .product-info-compact .product-bottom-compact .product-price{
+  margin:4px 0 0!important;
+  font-size:clamp(17px,4.8vw,22px)!important;
+  line-height:1.12!important;
+  letter-spacing:-.45px!important;
+  white-space:nowrap!important;
+}
+html body .product-info-compact .product-bottom-compact .seller-identity{
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  min-width:0!important;
+  width:100%!important;
+  text-align:left!important;
+  overflow:hidden!important;
+}
+html body .product-info-compact .seller-identity-main{
+  display:grid!important;
+  grid-template-columns:32px minmax(0,1fr)!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:7px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+html body .product-info-compact .seller-avatar-mini{
+  display:block!important;
+  width:32px!important;
+  height:32px!important;
+  min-width:32px!important;
+  max-width:32px!important;
+  flex:none!important;
+  border-radius:50%!important;
+  object-fit:cover!important;
+}
+html body .product-info-compact .seller-identity-text{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  text-align:left!important;
+  overflow:hidden!important;
+}
+html body .product-info-compact .seller-profile-name{
+  display:-webkit-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  font-size:11px!important;
+  line-height:1.22!important;
+  font-weight:850!important;
+  text-align:left!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+html body .product-info-compact .product-size-pill{
+  margin-bottom:8px!important;
+}
+html body .product-info-compact .listing-couriers{
+  margin:5px 0 9px!important;
+  padding:9px!important;
+}
+@media(max-width:390px){
+  html body .product-info-compact .product-bottom-compact{
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+    gap:6px!important;
+    margin:6px 0 8px!important;
+    padding:8px 0!important;
+  }
+  html body .product-info-compact .product-bottom-compact .product-price{
+    font-size:clamp(15px,4.4vw,19px)!important;
+  }
+  html body .product-info-compact .seller-identity-main{
+    grid-template-columns:28px minmax(0,1fr)!important;
+    gap:6px!important;
+  }
+  html body .product-info-compact .seller-avatar-mini{
+    width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;
+  }
+  html body .product-info-compact .seller-profile-name{font-size:10px!important}
+}
