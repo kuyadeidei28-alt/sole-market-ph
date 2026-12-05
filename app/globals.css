@@ -4962,3 +4962,32 @@ html body .product-info-compact .listing-couriers{
     overscroll-behavior-x: none !important;
   }
 }
+
+
+/* Final mobile navigation gesture fix.
+   Keep horizontal menu swipes inside the menu so they cannot move the page vertically.
+   Remove mandatory snapping that can pull the menu to a different item after navigation.
+   Desktop layout is intentionally unchanged. */
+@media (max-width: 760px) {
+  .site-header .main-nav {
+    touch-action: pan-x !important;
+    overscroll-behavior-x: contain !important;
+    overscroll-behavior-y: none !important;
+    scroll-snap-type: none !important;
+    scroll-snap-stop: normal !important;
+    scroll-padding-inline: 0 !important;
+    scroll-behavior: auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .site-header .main-nav a,
+  .site-header .main-nav .main-nav-company-link {
+    scroll-snap-align: none !important;
+    scroll-snap-stop: normal !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+}
