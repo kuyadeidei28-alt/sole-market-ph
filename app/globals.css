@@ -4782,3 +4782,18 @@ html body .product-info-compact .listing-couriers{
     max-width: 100% !important;
   }
 }
+
+
+/* FINAL OVERRIDE: keep all marketplace product cards outlined in the same blue as search. */
+.marketplace-page .product-grid > article.product-card,
+.marketplace-page .product-grid > article.product-card.product-card-membership-silver,
+.marketplace-page .product-grid > article.product-card.product-card-membership-gold {
+  border: 2px solid #075CE5 !important;
+  box-shadow: 0 4px 14px rgba(7,92,229,.08) !important;
+}
+.marketplace-page .product-grid > article.product-card:hover,
+.marketplace-page .product-grid > article.product-card.product-card-membership-silver:hover,
+.marketplace-page .product-grid > article.product-card.product-card-membership-gold:hover {
+  border-color: #075CE5 !important;
+  box-shadow: 0 7px 18px rgba(7,92,229,.13) !important;
+}
