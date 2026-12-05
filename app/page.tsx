@@ -741,6 +741,21 @@ export default function Home() {
     .product-info-compact .product-bottom-compact { margin-bottom:2px; }
   }
 
+  /* Make Size Available stand out with the marketplace blue palette. */
+  .marketplace-page .product-info-compact .product-size-pill {
+    display:inline-flex !important;
+    align-items:center !important;
+    background:#E4F1FF !important;
+    border:1.5px solid #2563EB !important;
+    color:#123B75 !important;
+    border-radius:11px !important;
+    font-weight:850 !important;
+  }
+  .marketplace-page .product-info-compact .product-size-pill strong,
+  .marketplace-page .product-info-compact .product-size-pill b {
+    color:#123B75 !important;
+  }
+
 ` }
       </style>
 
