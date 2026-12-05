@@ -57,7 +57,20 @@ AS $$
         )
       )
     );
-$$;
+$;
+
+-- A restricted member cannot attach new images to marketplace listings.
+DROP POLICY IF EXISTS "Sellers can add images to own products" ON public.product_images;
+CREATE POLICY "Active sellers can add images to own products"
+ON public.product_images FOR INSERT TO authenticated
+WITH CHECK (
+  seller_id = (SELECT auth.uid())
+  AND NOT private.is_member_restricted((SELECT auth.uid()))
+  AND EXISTS (
+    SELECT 1 FROM public.products p
+    WHERE p.id = product_images.product_id AND p.seller_id = (SELECT auth.uid())
+  )
+);
 
 CREATE OR REPLACE FUNCTION public.admin_list_members(p_search text DEFAULT NULL, p_limit integer DEFAULT 100)
 RETURNS TABLE (
