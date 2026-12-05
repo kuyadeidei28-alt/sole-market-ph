@@ -5127,3 +5127,19 @@ html body .product-info-compact .listing-couriers{
     font-size:10px !important;
   }
 }
+
+/* Consistent legal footer links across every page and viewport. */
+.site-footer nav[aria-label="Legal links"] a,
+.site-footer nav[aria-label="Legal links"] a:visited {
+  color:#174EA6 !important;
+  text-decoration-line:underline !important;
+  text-decoration-color:#8AA9D8 !important;
+  text-decoration-thickness:1px !important;
+  text-underline-offset:4px !important;
+  font-weight:700 !important;
+}
+.site-footer nav[aria-label="Legal links"] a:hover,
+.site-footer nav[aria-label="Legal links"] a:focus-visible {
+  color:#0B367A !important;
+  text-decoration-color:#0B367A !important;
+}
