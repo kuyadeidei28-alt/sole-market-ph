@@ -398,7 +398,7 @@ export default function Home() {
               {query && <button className="clear-search" type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
             </div>
             <div className="filter-row">
-              <label className="filter-control"><span>Category</span><select value={category} onChange={e => setCategory(e.target.value)}><option>All</option><option>Sneakers</option><option>Running</option><option>Casual</option><option>Formal</option><option>Sandals</option><option>Others</option></select></label>
+              <label className="filter-control"><span>Category</span><select value={category} onChange={e => setCategory(e.target.value)}><option>All</option><option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option></select></label>
               <div className="filter-control location-filter-group">
                 <span className="location-filter-title"><span aria-hidden="true">📍</span> Location</span>
                 <label className="location-select-label"><span className="sr-only">Province</span><select aria-label="Province" value={province} onChange={e => { setProvince(e.target.value); setCityMunicipality("All Cities / Municipalities"); }}><option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
