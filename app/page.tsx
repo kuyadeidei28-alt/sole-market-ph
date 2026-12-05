@@ -43,6 +43,14 @@ type Product = {
   product_images?: { image_url: string; sort_order: number }[];
 };
 
+function normalizeLocationName(value: string) {
+  return String(value || "")
+    .toLocaleLowerCase()
+    .replace(/^(city of|municipality of|municipality of the|city)\\s+/i, "")
+    .replace(/\\s+/g, " ")
+    .trim();
+}
+
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const [blockedSellerIds, setBlockedSellerIds] = useState<string[]>([]);
@@ -303,8 +311,8 @@ export default function Home() {
     const searchable = `${p.title} ${p.brand || ""} ${p.description || ""} ${p.category || ""}`.toLowerCase();
     const matchesText = searchable.includes(query.toLowerCase().trim());
     const matchesCategory = category === "All" || p.category === category;
-    const matchesProvince = province === "All Provinces" || (sellerProvinceById[p.seller_id] || "").toLocaleLowerCase() === province.toLocaleLowerCase();
-    const matchesCity = cityMunicipality === "All Cities / Municipalities" || (sellerCityById[p.seller_id] || "").toLocaleLowerCase() === cityMunicipality.toLocaleLowerCase();
+    const matchesProvince = province === "All Provinces" || normalizeLocationName(sellerProvinceById[p.seller_id] || "") === normalizeLocationName(province);
+    const matchesCity = cityMunicipality === "All Cities / Municipalities" || normalizeLocationName(sellerCityById[p.seller_id] || "") === normalizeLocationName(cityMunicipality);
     return matchesText && matchesCategory && matchesProvince && matchesCity && !blockedSellerIds.includes(p.seller_id);
   }).sort((a, b) => {
     if (sort === "price-low") return Number(a.price) - Number(b.price);
