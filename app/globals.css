@@ -4939,3 +4939,26 @@ html body .product-info-compact .listing-couriers{
     -webkit-tap-highlight-color: transparent !important;
   }
 }
+
+
+/* Refine mobile swipe: horizontal menu scrolls independently without blocking page gestures. */
+@media (max-width: 760px) {
+  .site-header .main-nav {
+    touch-action: auto !important;
+    overscroll-behavior-x: contain !important;
+    overscroll-behavior-y: auto !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-padding-inline: 12px !important;
+    scroll-behavior: smooth !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .site-header .main-nav a,
+  .site-header .main-nav .main-nav-company-link {
+    scroll-snap-align: center !important;
+    scroll-snap-stop: always !important;
+    flex-shrink: 0 !important;
+  }
+  html, body {
+    overscroll-behavior-x: none !important;
+  }
+}
