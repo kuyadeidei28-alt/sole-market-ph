@@ -6,11 +6,30 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { supabase } from "@/lib/supabase";
 
-const items = [
-  { href: "/admin", label: "Overview", short: "Home", icon: "⌂" },
+const desktopGroups = [
+  { label: "OVERVIEW", items: [
+    { href: "/admin", label: "Dashboard", icon: "⌂" },
+    { href: "/admin/analytics", label: "Marketplace Analytics", icon: "▥" },
+  ]},
+  { label: "MARKETPLACE & USERS", items: [
+    { href: "/admin/verifications", label: "Seller Verifications", icon: "✓" },
+    { href: "/admin/referrals", label: "Partners & Referrals", icon: "↗" },
+  ]},
+  { label: "TRUST & SUPPORT", items: [
+    { href: "/admin/reports", label: "Reported Listings", icon: "⚑" },
+    { href: "/admin/support", label: "Support Inbox", icon: "✉" },
+    { href: "/admin/deletion-requests", label: "Deletion Requests", icon: "⌫" },
+    { href: "/admin/announcements", label: "Announcements", icon: "◉" },
+  ]},
+  { label: "SECURITY", items: [
+    { href: "/admin/security", label: "Admin Security", icon: "◇" },
+  ]},
+];
+const mobileItems = [
+  { href: "/admin", label: "Dashboard", short: "Home", icon: "⌂" },
   { href: "/admin/verifications", label: "Seller Verifications", short: "Verify", icon: "✓" },
   { href: "/admin/reports", label: "Reports & Activity", short: "Activity", icon: "⚑" },
-  { href: "/admin/referrals", label: "Referrals", short: "Referrals", icon: "↗" },
+  { href: "/admin/referrals", label: "Partners & Referrals", short: "Referrals", icon: "↗" },
 ];
 
 export default function AdminShell({ children }: { children: ReactNode }) {
@@ -84,15 +103,17 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <span className="admin-brand-mark">SM</span>
           <span><strong>SOLE MARKET PH</strong><small>ADMIN WORKSPACE</small></span>
         </Link>
-        <div className="admin-nav-label">MANAGEMENT</div>
         <nav className="admin-nav" aria-label="Admin navigation">
-          {items.map((item) => {
-            const active = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
-            return <Link key={item.href} href={item.href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>
-              <span className="admin-nav-icon">{item.icon}</span><span>{item.label}</span>
-              {active && <span className="admin-nav-indicator" />}
-            </Link>;
-          })}
+          {desktopGroups.map((group) => <div className="admin-nav-group" key={group.label}>
+            <div className="admin-nav-label">{group.label}</div>
+            {group.items.map((item) => {
+              const active = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
+              return <Link key={item.href} href={item.href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>
+                <span className="admin-nav-icon">{item.icon}</span><span>{item.label}</span>
+                {active && <span className="admin-nav-indicator" />}
+              </Link>;
+            })}
+          </div>)}
         </nav>
         <div className="admin-sidebar-footer">
           <div><span className="admin-status-dot" /> Secure admin workspace</div>
@@ -139,7 +160,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         </nav>}
         <main className="admin-content">{children}</main>
         <nav className="admin-mobile-nav" aria-label="Admin mobile navigation">
-          {items.map((item) => {
+          {mobileItems.map((item) => {
             const active = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
             return <Link key={item.href} href={item.href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>
               <span>{item.icon}</span><small>{item.short}</small>
@@ -158,7 +179,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         .admin-brand{display:flex;align-items:center;gap:12px;padding:5px 8px 30px;color:#fff;text-decoration:none}
         .admin-brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#1682ff,#0752c9);display:grid;place-items:center;font-weight:950;letter-spacing:-1px;box-shadow:0 8px 20px #0068df55}
         .admin-brand strong{display:block;font-size:14px;letter-spacing:.4px}.admin-brand small{display:block;color:#91a5c5;font-size:9px;letter-spacing:2px;margin-top:5px;font-weight:800}
-        .admin-nav-label{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#7186a8;padding:0 12px 11px}
+        .admin-nav-group{display:grid;gap:6px;margin-bottom:16px}.admin-nav-label{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#7186a8;padding:0 12px 11px}
         .admin-nav{display:grid;gap:6px}.admin-nav a{position:relative;display:flex;align-items:center;gap:12px;padding:12px;border-radius:11px;color:#b8c6dc;text-decoration:none;font-size:13px;font-weight:700;transition:background .16s,color .16s}
         .admin-nav a:hover{background:#1b2d49;color:#fff}.admin-nav a.active{background:linear-gradient(90deg,#075ce5,#1479f5);color:#fff;box-shadow:0 7px 18px #075ce544}
         .admin-nav-icon{width:20px;text-align:center;font-size:17px}.admin-nav-indicator{margin-left:auto;width:6px;height:6px;border-radius:50%;background:#fff}
