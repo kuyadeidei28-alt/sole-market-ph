@@ -50,8 +50,15 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [province, setProvince] = useState("All Provinces");
+  const [cityMunicipality, setCityMunicipality] = useState("All Cities / Municipalities");
   const [sellerProvinceById, setSellerProvinceById] = useState<Record<string, string>>({});
+  const [sellerCityById, setSellerCityById] = useState<Record<string, string>>({});
   const provinceOptions = PH_PROVINCES as readonly string[];
+  const cityMunicipalityOptions = Array.from(new Set(
+    Object.entries(sellerCityById)
+      .filter(([sellerId, city]) => city && (province === "All Provinces" || sellerProvinceById[sellerId]?.toLocaleLowerCase() === province.toLocaleLowerCase()))
+      .map(([, city]) => city)
+  )).sort((a, b) => a.localeCompare(b));
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [sort, setSort] = useState("newest");
@@ -172,16 +179,18 @@ export default function Home() {
         const { data: directoryRows, error: directoryError } = await supabase.rpc("public_seller_directory");
         if (!directoryError && active) {
           const provinceMap: Record<string, string> = {};
+          const cityMap: Record<string, string> = {};
           for (const seller of directoryRows || []) {
             const rawLocation = String(seller.location || "").trim();
-            const provinceName = rawLocation.includes(",")
-              ? rawLocation.split(",").slice(-1)[0].trim()
-              : rawLocation;
-            if (!seller.seller_id || !provinceName) continue;
-            const normalizedProvince = provinceName.replace(/\\s+/g, " ").trim();
-            provinceMap[seller.seller_id] = normalizedProvince;
+            const parts = rawLocation.split(",").map((part: string) => part.replace(/\\s+/g, " ").trim()).filter(Boolean);
+            if (!seller.seller_id || parts.length === 0) continue;
+            const provinceName = parts.length > 1 ? parts[parts.length - 1] : parts[0];
+            const cityName = parts.length > 1 ? parts[parts.length - 2] : "";
+            provinceMap[seller.seller_id] = provinceName;
+            if (cityName) cityMap[seller.seller_id] = cityName;
           }
           setSellerProvinceById(provinceMap);
+          setSellerCityById(cityMap);
         } else if (directoryError) {
           console.warn("Seller province filter unavailable; showing all listings.", directoryError);
         }
@@ -265,12 +274,13 @@ export default function Home() {
     const matchesText = searchable.includes(query.toLowerCase().trim());
     const matchesCategory = category === "All" || p.category === category;
     const matchesProvince = province === "All Provinces" || (sellerProvinceById[p.seller_id] || "").toLocaleLowerCase() === province.toLocaleLowerCase();
-    return matchesText && matchesCategory && matchesProvince && !blockedSellerIds.includes(p.seller_id);
+    const matchesCity = cityMunicipality === "All Cities / Municipalities" || (sellerCityById[p.seller_id] || "").toLocaleLowerCase() === cityMunicipality.toLocaleLowerCase();
+    return matchesText && matchesCategory && matchesProvince && matchesCity && !blockedSellerIds.includes(p.seller_id);
   }).sort((a, b) => {
     if (sort === "price-low") return Number(a.price) - Number(b.price);
     if (sort === "price-high") return Number(b.price) - Number(a.price);
     return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
-  }), [products, query, category, province, sellerProvinceById, sort, blockedSellerIds]);
+  }), [products, query, category, province, cityMunicipality, sellerProvinceById, sellerCityById, sort, blockedSellerIds]);
 
   return (
     <div className="marketplace-page">
@@ -366,7 +376,8 @@ export default function Home() {
             </div>
             <div className="filter-row">
               <label className="filter-control"><span>Category</span><select value={category} onChange={e => setCategory(e.target.value)}><option>All</option><option>Sneakers</option><option>Running</option><option>Casual</option><option>Formal</option><option>Sandals</option><option>Others</option></select></label>
-              <label className="filter-control"><span>Province</span><select value={province} onChange={e => setProvince(e.target.value)}><option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
+              <label className="filter-control"><span>Province</span><select value={province} onChange={e => { setProvince(e.target.value); setCityMunicipality("All Cities / Municipalities"); }}><option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
+              <label className="filter-control"><span>City / Municipality</span><select value={cityMunicipality} onChange={e => setCityMunicipality(e.target.value)}><option>All Cities / Municipalities</option>{cityMunicipalityOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
               <label className="filter-control"><span>Sort by</span><select id="sort-listings" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest first</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select></label>
               <span className="listing-count">{filtered.length} {filtered.length === 1 ? "listing" : "listings"}</span>
             </div>
