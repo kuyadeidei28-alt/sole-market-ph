@@ -94,7 +94,7 @@ export default function AdminAnnouncementsPage() {
           <textarea value={body} onChange={e=>setBody(e.target.value)} maxLength={240} required rows={4} placeholder="Write your announcement…" style={s.textarea}/>
           <label style={s.label}>Open this page when tapped</label>
           <select value={url} onChange={e=>setUrl(e.target.value)} style={s.input}>
-            <option value="/announcements">Announcement page</option><option value="/">Marketplace home</option><option value="/community">Community</option><option value="/sellers">Seller Directory</option>
+            <option value="/announcements">Announcement page</option><option value="/">Marketplace home</option><option value="/community">Community</option>
           </select>
           <button disabled={sending || !title.trim() || !body.trim()} style={s.send}>{sending ? "Sending notifications…" : "📣 Publish & Send to All Subscribers"}</button>
           <p style={s.note}>Only users who enabled notifications on their device receive a push. The announcement is also saved on the website.</p>
