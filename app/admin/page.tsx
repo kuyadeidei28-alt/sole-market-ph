@@ -544,6 +544,9 @@ export default function AdminDashboard() {
             <Link href="/admin/activity-logs" style={styles.actionTile}>
               <span>Admin Activity Log</span><strong>Open</strong><small>Review administrative changes and timestamps</small>
             </Link>
+            <Link href="/admin/roles" style={styles.actionTile}>
+              <span>Roles & Permissions</span><strong>Open</strong><small>Review Owner, Moderator and Support access</small>
+            </Link>
           </div>
         </section>
 
@@ -825,7 +828,6 @@ export default function AdminDashboard() {
           <div style={styles.missingGrid}>
             <div style={styles.missingItem}><strong>Member Account Management</strong><span>Search accounts and safely suspend, restrict or restore accounts with reasons</span></div>
             <div style={styles.missingItem}><strong>System Health Monitor</strong><span>Show Supabase connectivity, storage status, API failures and recent application errors</span></div>
-            <div style={styles.missingItem}><strong>Admin Roles & Permissions</strong><span>Separate owner, moderator and support access instead of giving every admin the same controls</span></div>
             <div style={styles.missingItem}><strong>Automatic Admin Alerts</strong><span>Notify admins about urgent reports, repeated failed actions and growing review queues</span></div>
             <div style={styles.missingItem}><strong>Data Export & Reports</strong><span>Download authorized marketplace, seller and payment summaries for record keeping</span></div>
           </div>
