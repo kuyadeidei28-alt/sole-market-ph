@@ -20,6 +20,7 @@ export default function Seller() {
   const [sellerAccountName, setSellerAccountName] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
   const [message, setMessage] = useState("");
+  const [successStatus, setSuccessStatus] = useState<"pending" | "approved" | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
@@ -218,9 +219,8 @@ export default function Seller() {
         }
       }
 
-      setMessage(createdProduct?.status === "approved"
-        ? `Listing posted successfully with ${uploadedImages.length} photo(s)! Your product is now ON HAND.`
-        : `ON HAND listing submitted with ${uploadedImages.length} photo(s)! It is pending admin review.`);
+      setMessage("");
+      setSuccessStatus(createdProduct?.status === "approved" ? "approved" : "pending");
 
       setTitle(""); setBrand(""); setCategory("Basketball Shoes"); setListingType("on_hand"); setEstimatedArrival(""); setSize(""); setPrice("");
       setDescription(""); setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
@@ -462,6 +462,58 @@ export default function Seller() {
           {message && <p className="listing-feedback" role="status">{message}</p>}
         </form>
       </main>
+
+      {successStatus && (
+        <div
+          role="presentation"
+          onClick={() => setSuccessStatus(null)}
+          style={{position:"fixed",inset:0,zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:16,background:"rgba(15,23,42,.62)",backdropFilter:"blur(7px)"}}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="listing-success-title"
+            onClick={event => event.stopPropagation()}
+            style={{position:"relative",width:"min(100%,560px)",maxHeight:"min(92vh,850px)",overflowY:"auto",border:"1px solid #E9D5FF",borderRadius:24,background:"#FFFFFF",padding:"28px 22px 22px",boxShadow:"0 28px 90px rgba(15,23,42,.32)",textAlign:"center",color:"#172033"}}
+          >
+            <button type="button" aria-label="Close" onClick={() => setSuccessStatus(null)} style={{position:"absolute",right:15,top:13,width:36,height:36,border:0,borderRadius:18,background:"#F3F4F6",color:"#475569",fontSize:22,cursor:"pointer"}}>×</button>
+            <div aria-hidden="true" style={{width:76,height:76,margin:"2px auto 15px",borderRadius:38,display:"grid",placeItems:"center",background:"#EAF9EF",border:"5px solid #C7F0D3",color:"#16A34A",fontSize:43,fontWeight:800}}>✓</div>
+            <h2 id="listing-success-title" style={{margin:"0 0 8px",fontSize:28,lineHeight:1.15,fontWeight:850,letterSpacing:"-.6px"}}>Listing Submitted!</h2>
+            <p style={{margin:"0 0 20px",fontSize:14,lineHeight:1.55,color:"#64748B"}}>Your product listing has been successfully submitted.</p>
+
+            <div style={{display:"flex",alignItems:"center",gap:13,padding:"15px 16px",marginBottom:14,border:"1px solid #A7E3B5",borderRadius:15,background:"#F0FFF4",textAlign:"left"}}>
+              <span aria-hidden="true" style={{width:42,height:42,flex:"0 0 42px",display:"grid",placeItems:"center",borderRadius:12,background:"#DCFCE7",color:"#16A34A",fontSize:25}}>◷</span>
+              <div>
+                <strong style={{display:"block",fontSize:15,color:"#166534",marginBottom:3}}>Review & Approval</strong>
+                <p style={{margin:0,fontSize:13,lineHeight:1.5,color:"#365B45"}}>{successStatus === "approved" ? "Your listing is approved and visible in the marketplace." : <>Our team aims to review your listing within <strong>5 minutes</strong>.</>}</p>
+              </div>
+            </div>
+
+            <div style={{padding:16,border:"1px solid #E9D5FF",borderRadius:15,background:"#FCFAFF",textAlign:"left"}}>
+              <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:8}}>
+                <span aria-hidden="true" style={{width:34,height:34,display:"grid",placeItems:"center",borderRadius:10,background:"#F3E8FF",color:"#7E22CE",fontSize:19}}>☷</span>
+                <strong style={{fontSize:16}}>Next Step</strong>
+              </div>
+              <p style={{margin:"0 0 13px",fontSize:13,lineHeight:1.55,color:"#475569"}}>Go to your Dashboard and open <strong style={{color:"#7E22CE"}}>My Products</strong> to check your listing status.</p>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:9}}>
+                <div style={{padding:11,borderRadius:12,background:"#ECFDF3",border:"1px solid #BBF7D0"}}>
+                  <strong style={{display:"block",fontSize:13,color:"#15803D",marginBottom:4}}>✓ Approved</strong>
+                  <span style={{fontSize:11,lineHeight:1.4,color:"#3F654B"}}>Live and visible in the marketplace.</span>
+                </div>
+                <div style={{padding:11,borderRadius:12,background:"#FFFBEB",border:"1px solid #FDE68A"}}>
+                  <strong style={{display:"block",fontSize:13,color:"#A16207",marginBottom:4}}>◷ Pending</strong>
+                  <span style={{fontSize:11,lineHeight:1.4,color:"#785B25"}}>Still waiting for admin review.</span>
+                </div>
+              </div>
+            </div>
+
+            <Link href="/my-products" onClick={() => setSuccessStatus(null)} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:10,width:"100%",minHeight:54,marginTop:18,padding:"13px 16px",borderRadius:13,background:"linear-gradient(110deg,#6D28D9,#7E22CE)",color:"#FFFFFF",fontSize:15,fontWeight:800,textDecoration:"none",boxShadow:"0 8px 20px rgba(109,40,217,.22)"}}>
+              ▦ &nbsp; Go to My Products <span aria-hidden="true">→</span>
+            </Link>
+            <button type="button" onClick={() => setSuccessStatus(null)} style={{width:"100%",minHeight:48,marginTop:9,padding:"11px 16px",borderRadius:13,border:"1px solid #D8B4FE",background:"#FFFFFF",color:"#6D28D9",fontSize:14,fontWeight:750,cursor:"pointer"}}>＋ &nbsp; Post Another Listing</button>
+          </section>
+        </div>
+      )}
 
       <style jsx>{`
         .listing-submit-guard {
