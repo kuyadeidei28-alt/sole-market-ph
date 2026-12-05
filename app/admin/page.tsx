@@ -67,6 +67,7 @@ export default function AdminDashboard() {
   const [products, setProducts] = useState<Product[]>([]);
   const [overview, setOverview] = useState({ members: 0, sellers: 0, listings: 0, verifiedSellers: 0 });
   const [overviewWarning, setOverviewWarning] = useState("");
+  const [opsCounts, setOpsCounts] = useState({ verifications: null as number | null, reports: null as number | null, support: null as number | null, deletionRequests: null as number | null });
 
   const [proofUrls, setProofUrls] = useState<Record<string, string>>({});
   const [subscriptionWarning, setSubscriptionWarning] = useState("");
@@ -161,6 +162,25 @@ export default function AdminDashboard() {
       const countValues = countResults.map((result) => result.status === "fulfilled" && !result.value.error ? result.value.count ?? 0 : null);
       setOverview({ members: countValues[0] ?? 0, sellers: countValues[1] ?? 0, listings: countValues[2] ?? 0, verifiedSellers: countValues[3] ?? 0 });
       setOverviewWarning(countValues.some((value) => value === null) ? "Some totals are unavailable because of database permissions or query errors." : "");
+
+      // Reuse the same admin-only read RPCs used by each management page.
+      // A failed queue is shown as unavailable, never as a false zero.
+      const queueResults = await Promise.allSettled([
+        client.rpc("admin_list_seller_verifications"),
+        client.rpc("admin_list_marketplace_reports"),
+        client.rpc("admin_list_support_requests"),
+        client.rpc("admin_list_account_deletion_requests"),
+      ]);
+      const pendingCount = (result: PromiseSettledResult<{ data: unknown; error: { message: string } | null }>) => {
+        if (result.status !== "fulfilled" || result.value.error || !Array.isArray(result.value.data)) return null;
+        return result.value.data.filter((row) => row && typeof row === "object" && (row as { status?: string }).status === "pending").length;
+      };
+      setOpsCounts({
+        verifications: pendingCount(queueResults[0]),
+        reports: pendingCount(queueResults[1]),
+        support: pendingCount(queueResults[2]),
+        deletionRequests: pendingCount(queueResults[3]),
+      });
 
       // Load subscriptions separately so a subscription-table
       // permission error does not stop payment management.
@@ -493,7 +513,38 @@ export default function AdminDashboard() {
           </div>
         </section>
 
-        {/* ADMIN OPERATIONS SUMMARY */}
+        {/* ADMIN ACTION CENTER */}
+        <section style={styles.card}>
+          <div style={styles.sectionHeader}>
+            <div>
+              <h2>Admin Action Center</h2>
+              <p style={styles.muted}>Start with the items that need review. Counts come from the admin queues.</p>
+            </div>
+            <span style={{ ...styles.pendingBadge, background: "#eaf3ff", color: "#075ce5" }}>WORK QUEUE</span>
+          </div>
+          <div style={styles.actionGrid}>
+            <Link href="/admin/verifications" style={styles.actionTile}>
+              <span>Seller verification</span><strong>{opsCounts.verifications ?? "—"}</strong><small>Applications waiting for review</small>
+            </Link>
+            <Link href="/admin/reports" style={styles.actionTile}>
+              <span>Reported listings</span><strong>{opsCounts.reports ?? "—"}</strong><small>Buyer reports awaiting action</small>
+            </Link>
+            <Link href="/admin/support" style={styles.actionTile}>
+              <span>Support inbox</span><strong>{opsCounts.support ?? "—"}</strong><small>Requests awaiting response</small>
+            </Link>
+            <Link href="/admin/deletion-requests" style={styles.actionTile}>
+              <span>Deletion requests</span><strong>{opsCounts.deletionRequests ?? "—"}</strong><small>Privacy requests to process</small>
+            </Link>
+            <Link href="/admin/referrals" style={styles.actionTile}>
+              <span>Partners & referrals</span><strong>Open</strong><small>Manage partners, commissions and payouts</small>
+            </Link>
+            <Link href="/admin/announcements" style={styles.actionTile}>
+              <span>Announcements</span><strong>Open</strong><small>Publish marketplace updates</small>
+            </Link>
+          </div>
+        </section>
+
+                {/* ADMIN OPERATIONS SUMMARY */}
         <section style={styles.stats}>
           <div style={styles.stat}><p>Pending Payments</p><h2>{pendingPayments.length}</h2></div>
           <div style={styles.stat}><p>Active Subscriptions</p><h2>{active.length}</h2></div>
@@ -759,6 +810,26 @@ export default function AdminDashboard() {
           )}
         </section>
 
+        {/* ADMIN CAPABILITY GAPS */}
+        <section style={styles.card}>
+          <div style={styles.sectionHeader}>
+            <div>
+              <h2>Admin Features Still To Build</h2>
+              <p style={styles.muted}>These controls are not yet available in the current admin workspace. They are shown separately so no one mistakes them for working features.</p>
+            </div>
+            <span style={{ ...styles.pendingBadge, background: "#fff7ed", color: "#9a3412" }}>NOT YET AVAILABLE</span>
+          </div>
+          <div style={styles.missingGrid}>
+            <div style={styles.missingItem}><strong>Admin Activity Log</strong><span>Record who approved, rejected, edited or changed settings, with date and time</span></div>
+            <div style={styles.missingItem}><strong>Member Account Management</strong><span>Search accounts and safely suspend, restrict or restore accounts with reasons</span></div>
+            <div style={styles.missingItem}><strong>System Health Monitor</strong><span>Show Supabase connectivity, storage status, API failures and recent application errors</span></div>
+            <div style={styles.missingItem}><strong>Admin Roles & Permissions</strong><span>Separate owner, moderator and support access instead of giving every admin the same controls</span></div>
+            <div style={styles.missingItem}><strong>Automatic Admin Alerts</strong><span>Notify admins about urgent reports, repeated failed actions and growing review queues</span></div>
+            <div style={styles.missingItem}><strong>Data Export & Reports</strong><span>Download authorized marketplace, seller and payment summaries for record keeping</span></div>
+          </div>
+          <p style={{ ...styles.muted, marginTop: 14 }}>These should be implemented with server-side authorization, audit records and tests before being enabled for admins.</p>
+        </section>
+
         <p style={styles.footer}>
           SOLE MARKET PH · Admin Dashboard
         </p>
@@ -872,6 +943,38 @@ const styles: Record<string, React.CSSProperties> = {
     lineHeight: 1.35,
   },
 
+  missingGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+    gap: 10,
+    marginTop: 16,
+  },
+  missingItem: {
+    display: "grid",
+    gap: 6,
+    padding: 14,
+    border: "1px dashed #d7dee9",
+    borderRadius: 11,
+    background: "#fbfcfe",
+    minWidth: 0,
+  },
+  actionGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+    gap: 10,
+    marginTop: 16,
+  },
+  actionTile: {
+    display: "grid",
+    gap: 6,
+    padding: 15,
+    border: "1px solid #e2e8f0",
+    borderRadius: 12,
+    background: "#fbfdff",
+    color: "#172033",
+    textDecoration: "none",
+    minWidth: 0,
+  },
   stats: {
     display: "grid",
     gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
