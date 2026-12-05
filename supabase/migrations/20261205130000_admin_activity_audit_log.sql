@@ -41,7 +41,7 @@ BEGIN
   );
 
   IF TG_OP = 'UPDATE' THEN
-    SELECT coalesce(array_agg(n.key ORDER BY n.key), '{}'::text[])
+    SELECT coalesce(array_agg(coalesce(n.key, o.key) ORDER BY coalesce(n.key, o.key)), '{}'::text[])
       INTO v_changed_columns
     FROM jsonb_each(v_new) AS n(key, value)
     FULL JOIN jsonb_each(v_old) AS o(key, value) USING (key)
