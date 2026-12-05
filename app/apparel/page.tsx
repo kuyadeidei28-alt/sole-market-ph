@@ -148,7 +148,7 @@ export default function ApparelPage() {
           box-sizing:border-box;
           background:#FFFFFF;
           border-top:1px solid #E5E7EB;
-          padding:38px 22px 34px;
+          padding:22px 22px 20px;
         }
         .apparel-footer-inner {
           width:100%;
@@ -159,7 +159,7 @@ export default function ApparelPage() {
           flex-direction:column;
           align-items:flex-start;
           justify-content:flex-start;
-          gap:16px;
+          gap:9px;
           color:#475569;
           font-size:14px;
         }
@@ -167,8 +167,8 @@ export default function ApparelPage() {
           width:100%;
           max-width:1000px;
           color:#475569;
-          font-size:clamp(13px,1.8vw,16px);
-          line-height:1.8;
+          font-size:clamp(12px,1.25vw,14px);
+          line-height:1.5;
           text-align:left;
         }
         .apparel-footer-legal strong {
@@ -182,9 +182,9 @@ export default function ApparelPage() {
         }
         .apparel-footer-legal p {
           margin:0 0 14px;
-          color:#64748B;
-          font-size:clamp(13px,1.8vw,16px);
-          line-height:1.8;
+          color:#475569;
+          font-size:clamp(12px,1.25vw,14px);
+          line-height:1.5;
           text-align:left;
         }
         .apparel-footer-links {
@@ -192,26 +192,26 @@ export default function ApparelPage() {
           flex-wrap:wrap;
           justify-content:flex-start;
           align-items:center;
-          gap:12px 20px;
-          padding-top:8px;
+          gap:4px 15px;
+          padding-top:3px;
         }
         .apparel-footer-links a {
           color:#174EA6;
-          font-size:clamp(12px,1.25vw,14px);
+          font-size:11px;
           font-weight:800;
           text-decoration:underline;
           text-underline-offset:4px;
-          min-height:30px;
+          min-height:25px;
         }
         .apparel-footer-links a:hover { color:#0B367A; }
         @media(max-width:640px) {
-          .apparel-site-footer { padding:30px 18px 32px; }
-          .apparel-footer-inner { gap:14px; }
-          .apparel-footer-legal { font-size:13px; line-height:1.7; }
+          .apparel-site-footer { padding:19px 16px 18px; }
+          .apparel-footer-inner { gap:8px; }
+          .apparel-footer-legal { font-size:11px; line-height:1.48; }
           .apparel-footer-legal strong { font-size:16px; line-height:1.3; margin-bottom:12px; }
-          .apparel-footer-legal p { font-size:13px; line-height:1.7; margin-bottom:12px; }
-          .apparel-footer-links { gap:8px 16px; padding-top:4px; }
-          .apparel-footer-links a { font-size:12px; min-height:28px; }
+          .apparel-footer-legal p { font-size:11px; line-height:1.48; margin-bottom:12px; }
+          .apparel-footer-links { gap:3px 12px; padding-top:3px; }
+          .apparel-footer-links a { font-size:10px; min-height:24px; }
         }
         .brand-mark-image { display:block; width:34px; height:34px; object-fit:contain; border-radius:8px; }
         .apparel-page { max-width:1220px; margin:0 auto; padding:30px 26px 76px; }
