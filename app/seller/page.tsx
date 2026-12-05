@@ -342,7 +342,7 @@ export default function Seller() {
                     </ol>
                     <p style={{margin:0,color:"#64748B"}}><strong>Tip:</strong> Test your link first to make sure buyers can open it and send you a message.</p>
                   </div>
-                </details>      </details>
+                </details>
               </div>
               <div className="listing-field listing-field-full listing-courier-field">
                 <label>Delivery Options / Available Couriers</label>
