@@ -4807,7 +4807,7 @@ html body .product-info-compact .listing-couriers{
 }
 
 
-/* SOLE MARKET PH — consistent mobile navigation across all public pages */
+/* SOLE MARKET PH — one-line swipe navigation across all public pages */
 @media (max-width: 760px) {
   .site-header .header-inner {
     display: flex !important;
@@ -4842,42 +4842,55 @@ html body .product-info-compact .listing-couriers{
   }
   .site-header .main-nav {
     order: 3 !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-    justify-content: stretch !important;
-    gap: 6px !important;
+    display: flex !important;
+    flex: 0 0 100% !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
     width: 100% !important;
-    min-width: 100% !important;
+    min-width: 0 !important;
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 3px 0 2px !important;
-    overflow: visible !important;
-    white-space: normal !important;
+    padding: 4px 0 7px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+    overscroll-behavior-x: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    touch-action: pan-x !important;
   }
+  .site-header .main-nav::-webkit-scrollbar { display: none !important; }
   .site-header .main-nav a,
   .site-header .main-nav .main-nav-company-link {
-    display: flex !important;
-    flex: initial !important;
-    min-width: 0 !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
     min-height: 42px !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 5px !important;
-    padding: 7px 4px !important;
-    border-radius: 10px !important;
-    font-size: 11px !important;
-    line-height: 1.15 !important;
+    gap: 7px !important;
+    padding: 9px 14px !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 11px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
     text-align: center !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+  }
+  .site-header .main-nav a.nav-active {
+    color: #FFFFFF !important;
+    background: #075CE5 !important;
+    border-color: #075CE5 !important;
   }
   .site-header .main-nav a svg,
   .site-header .main-nav .main-nav-company-link svg {
     display: block !important;
-    flex: 0 0 17px !important;
-    width: 17px !important;
-    height: 17px !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
   }
 }
 @media (max-width: 380px) {
@@ -4886,5 +4899,5 @@ html body .product-info-compact .listing-couriers{
   .site-header .header-actions .btn,
   .site-header .header-actions .profile-link { padding: 7px 8px !important; font-size: 9px !important; }
   .site-header .main-nav a,
-  .site-header .main-nav .main-nav-company-link { font-size: 10px !important; gap: 4px !important; }
+  .site-header .main-nav .main-nav-company-link { font-size: 11px !important; padding-left: 12px !important; padding-right: 12px !important; }
 }
