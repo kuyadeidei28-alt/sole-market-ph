@@ -109,8 +109,8 @@ export default function Seller() {
     }
     if (submitting) return;
 
-    if (listingType === "pre_order" && !estimatedArrival) {
-      setMessage("Please provide the estimated arrival date for a Pre-Order listing.");
+    if (listingType === "pre_order") {
+      setMessage("Pre-Order is not available yet. Please choose On Hand — Ready stock.");
       return;
     }
     if (photos.length > 4) {
@@ -296,9 +296,9 @@ export default function Seller() {
                 <label htmlFor="listing-type">Listing type <em>*</em></label>
                 <select id="listing-type" required value={listingType} onChange={e => setListingType(e.target.value as "on_hand" | "pre_order")}>
                   <option value="on_hand">On Hand — Ready stock</option>
-                  <option value="pre_order">Pre-Order — Advance order</option>
+                  <option value="pre_order" disabled>Pre-Order — Advance order (NOT AVAILABLE YET)</option>
                 </select>
-                <small>Pre-Order listings stay hidden from buyers until the Pre-Order section launches.</small>
+                <small>Pre-Order is coming soon and cannot be selected or submitted yet.</small>
               </div>
               {listingType === "pre_order" && <div className="listing-field">
                 <label htmlFor="listing-eta">Estimated arrival date (ETA) <em>*</em></label>
