@@ -349,7 +349,7 @@ export default function Seller() {
                       <li>Use your profile link if personal profile messaging is supported by your setup.</li>
                     </ol>
                   </div>
-                </details>      </details>
+                </details>
               </div>
               <div className="listing-field listing-field-full listing-courier-field">
                 <label>Delivery Options / Available Couriers</label>
