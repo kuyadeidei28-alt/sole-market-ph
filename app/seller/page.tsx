@@ -179,7 +179,7 @@ export default function Seller() {
         category,
         size: size.trim() || null,
         price: Number(price),
-        description: description.trim() || null,
+        description: null,
         messenger_url: messenger.trim(),
         courier_options: courierOptions,
         seller_name: seller.trim() || null,
@@ -396,11 +396,6 @@ export default function Seller() {
               {photos.map((file, index) => <span key={`${file.name}-${index}`} style={{padding:"7px 10px",border:"1px solid #e2e8f0",borderRadius:8,background:"#f8fafc"}}>{index + 1}. {file.name}</span>)}
               <button className="listing-remove-photo" type="button" onClick={() => { setPhotos([]); if (fileInputRef.current) fileInputRef.current.value = ""; }}>Remove all photos</button>
             </div>}
-            <div className="listing-field listing-description">
-              <label htmlFor="listing-description">Description</label>
-              <textarea id="listing-description" rows={5} maxLength={500} value={description} onChange={e => setDescription(e.target.value)} placeholder="Add details about condition, inclusions, box, tags, and other useful information." />
-              <small className="listing-counter">{description.length}/500</small>
-            </div>
           </section>
 
           <section className="listing-guidelines">
