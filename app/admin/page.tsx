@@ -541,6 +541,9 @@ export default function AdminDashboard() {
             <Link href="/admin/announcements" style={styles.actionTile}>
               <span>Announcements</span><strong>Open</strong><small>Publish marketplace updates</small>
             </Link>
+            <Link href="/admin/activity-logs" style={styles.actionTile}>
+              <span>Admin Activity Log</span><strong>Open</strong><small>Review administrative changes and timestamps</small>
+            </Link>
           </div>
         </section>
 
@@ -820,7 +823,6 @@ export default function AdminDashboard() {
             <span style={{ ...styles.pendingBadge, background: "#fff7ed", color: "#9a3412" }}>NOT YET AVAILABLE</span>
           </div>
           <div style={styles.missingGrid}>
-            <div style={styles.missingItem}><strong>Admin Activity Log</strong><span>Record who approved, rejected, edited or changed settings, with date and time</span></div>
             <div style={styles.missingItem}><strong>Member Account Management</strong><span>Search accounts and safely suspend, restrict or restore accounts with reasons</span></div>
             <div style={styles.missingItem}><strong>System Health Monitor</strong><span>Show Supabase connectivity, storage status, API failures and recent application errors</span></div>
             <div style={styles.missingItem}><strong>Admin Roles & Permissions</strong><span>Separate owner, moderator and support access instead of giving every admin the same controls</span></div>
