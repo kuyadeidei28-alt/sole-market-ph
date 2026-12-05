@@ -7,7 +7,6 @@ export default function ChatPage() {
         <Link className="brand" href="/">SOLE MARKET PH</Link>
         <nav>
           <Link href="/">Marketplace</Link>
-          <Link href="/sellers">Sellers</Link>
           <Link href="/community">Community</Link>
         </nav>
       </header>
