@@ -53,12 +53,20 @@ export default function Home() {
   const [cityMunicipality, setCityMunicipality] = useState("All Cities / Municipalities");
   const [sellerProvinceById, setSellerProvinceById] = useState<Record<string, string>>({});
   const [sellerCityById, setSellerCityById] = useState<Record<string, string>>({});
+  const [officialCityMunicipalities, setOfficialCityMunicipalities] = useState<Array<{ name: string; province: string; region: string }>>([]);
   const provinceOptions = PH_PROVINCES as readonly string[];
-  const cityMunicipalityOptions = Array.from(new Set(
-    Object.entries(sellerCityById)
+  const cityMunicipalityOptions = Array.from(new Set([
+    ...officialCityMunicipalities
+      .filter(item => {
+        if (province === "All Provinces") return true;
+        if (province === "Metro Manila") return /national capital region|ncr/i.test(item.region);
+        return item.province.toLocaleLowerCase() === province.toLocaleLowerCase();
+      })
+      .map(item => item.name),
+    ...Object.entries(sellerCityById)
       .filter(([sellerId, city]) => city && (province === "All Provinces" || sellerProvinceById[sellerId]?.toLocaleLowerCase() === province.toLocaleLowerCase()))
       .map(([, city]) => city)
-  )).sort((a, b) => a.localeCompare(b));
+  ])).sort((a, b) => a.localeCompare(b));
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [sort, setSort] = useState("newest");
@@ -72,6 +80,28 @@ export default function Home() {
     "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1600&q=85",
     "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=85"
   ];
+
+  useEffect(() => {
+    let active = true;
+    const loadOfficialCityMunicipalities = async () => {
+      try {
+        const response = await fetch("https://psgc.cloud/api/v2/cities-municipalities");
+        if (!response.ok) throw new Error("PSGC location list unavailable");
+        const payload = await response.json();
+        const rows = Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : [];
+        const normalized = rows.map((item: any) => ({
+          name: String(item.name || "").trim(),
+          province: String(typeof item.province === "string" ? item.province : item.province?.name || "").trim(),
+          region: String(typeof item.region === "string" ? item.region : item.region?.name || "").trim()
+        })).filter((item: {name:string}) => item.name);
+        if (active && normalized.length) setOfficialCityMunicipalities(normalized);
+      } catch (error) {
+        console.warn("Official city/municipality list could not be loaded; using seller location records.", error);
+      }
+    };
+    void loadOfficialCityMunicipalities();
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     let active = true;
