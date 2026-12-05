@@ -47,13 +47,13 @@ BEGIN
     FULL JOIN jsonb_each(v_old) AS o(key, value) USING (key)
     WHERE n.value IS DISTINCT FROM o.value;
   ELSIF TG_OP = 'INSERT' THEN
-    SELECT coalesce(array_agg(k ORDER BY k), '{}'::text[])
+    SELECT coalesce(array_agg(key_name ORDER BY key_name), '{}'::text[])
       INTO v_changed_columns
-    FROM jsonb_object_keys(v_new) AS k;
+    FROM jsonb_object_keys(v_new) AS keys(key_name);
   ELSE
     SELECT coalesce(array_agg(k ORDER BY k), '{}'::text[])
       INTO v_changed_columns
-    FROM jsonb_object_keys(v_old) AS k;
+    FROM jsonb_object_keys(v_old) AS keys(key_name);
   END IF;
 
   INSERT INTO private.admin_activity_logs
