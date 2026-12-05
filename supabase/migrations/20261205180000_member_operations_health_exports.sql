@@ -24,7 +24,6 @@ AS $$
   );
 $$;
 REVOKE ALL ON FUNCTION private.is_member_restricted(uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION private.is_member_restricted(uuid) TO authenticated;
 
 -- Preserve existing seller verification and subscription rules, adding only suspension.
 CREATE OR REPLACE FUNCTION private.sole_market_can_submit_product(p_seller_id uuid)
