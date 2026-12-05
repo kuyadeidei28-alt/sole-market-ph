@@ -321,25 +321,35 @@ export default function Seller() {
                 <label htmlFor="listing-messenger">Messenger link <em>*</em></label>
                 <input id="listing-messenger" required type="url" value={messenger} onChange={e => setMessenger(e.target.value)} placeholder="https://m.me/yourpage" />
                 <small>Buyers can tap this link to message you about the product.</small>
-                <details className="messenger-link-help" style={{marginTop:10,border:"1px solid #D8E5F8",borderRadius:12,background:"#F3F8FF",padding:"11px 13px"}}>
-                  <summary style={{cursor:"pointer",color:"#174EA6",fontWeight:800,fontSize:13}}>How to get my Messenger link? <span aria-hidden="true">＋</span></summary>
-                  <div style={{marginTop:12,color:"#334155",fontSize:12,lineHeight:1.65}}>
-                    <strong style={{display:"block",color:"#172033",marginBottom:5}}>If you use a Facebook Page</strong>
-                    <ol style={{margin:"0 0 12px",paddingLeft:19}}>
+                <details className="messenger-link-help" style={{marginTop:12,border:"1px solid #D8E5F8",borderRadius:16,background:"#EFF6FF",padding:"16px 18px"}}>
+                  <summary style={{cursor:"pointer",listStyle:"none",color:"#172033",fontWeight:900,fontSize:16,lineHeight:1.4}}>
+                    <span style={{display:"inline-flex",alignItems:"center",gap:9}}>
+                      <span aria-hidden="true" style={{color:"#2563EB",fontSize:18}}>ⓘ</span>
+                      HOW TO GET YOUR MESSENGER LINK
+                    </span>
+                  </summary>
+                  <div style={{marginTop:16,color:"#172033",fontSize:14,lineHeight:1.65}}>
+                    <strong style={{display:"block",fontSize:16,marginBottom:8}}>Option 1: Facebook Page</strong>
+                    <ol style={{margin:"0 0 14px",paddingLeft:24}}>
                       <li>Open your Facebook Page.</li>
-                      <li>Find your Page username (the name after facebook.com/).</li>
-                      <li>Your Messenger link is <strong>https://m.me/YourPageUsername</strong>.</li>
-                      <li>Replace “YourPageUsername” with your actual Page username, then paste the link above.</li>
+                      <li>Tap the three dots (•••).</li>
+                      <li>Find and copy your Page link.</li>
+                      <li>Get your Page username.</li>
+                      <li>Your Messenger link format is:</li>
                     </ol>
-                    <strong style={{display:"block",color:"#172033",marginBottom:5}}>If you use a personal account</strong>
-                    <ol style={{margin:"0 0 10px",paddingLeft:19}}>
-                      <li>Open Messenger and go to your profile/settings.</li>
-                      <li>Check whether your account has a shareable profile link or username.</li>
-                      <li>Copy the available Messenger link and paste it above. If no shareable link is available, use your Facebook Page link instead.</li>
+                    <div style={{background:"#FFFFFF",borderRadius:12,padding:"12px 13px",margin:"0 0 18px",overflowWrap:"anywhere"}}>
+                      <strong style={{display:"block",color:"#174EA6",fontSize:15}}>https://m.me/YourPageUsername</strong>
+                      <span style={{display:"block",textAlign:"right",marginTop:7,color:"#2563EB",fontSize:11,fontWeight:800}}>EXAMPLE ONLY</span>
+                    </div>
+                    <strong style={{display:"block",fontSize:16,marginBottom:8}}>Option 2: Personal Facebook Account</strong>
+                    <ol style={{margin:"0 0 4px",paddingLeft:24}}>
+                      <li>Open your Facebook profile.</li>
+                      <li>Tap the three dots (•••).</li>
+                      <li>Select Copy link.</li>
+                      <li>Use your profile link if personal profile messaging is supported by your setup.</li>
                     </ol>
-                    <p style={{margin:0,color:"#64748B"}}><strong>Tip:</strong> Test your link first to make sure buyers can open it and send you a message.</p>
                   </div>
-                </details>
+                </details>      </details>
               </div>
               <div className="listing-field listing-field-full listing-courier-field">
                 <label>Delivery Options / Available Couriers</label>
