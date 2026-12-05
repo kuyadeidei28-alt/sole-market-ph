@@ -293,7 +293,7 @@ export default function Home() {
   }
 
   const filtered = useMemo(() => products.filter(p => {
-    const searchable = `${p.title} ${p.brand || ""} ${p.description || ""} ${p.category || ""}`.toLowerCase();
+    const searchable = `${p.title} ${p.brand || ""} ${p.description || ""} ${p.category || ""} ${p.seller_name || ""} ${p.seller_account_name || ""}`.toLowerCase();
     const matchesText = searchable.includes(query.toLowerCase().trim());
     const matchesCategory = category === "All" || p.category === category;
     const matchesProvince = province === "All Provinces" || normalizeLocationName(sellerProvinceById[p.seller_id] || "") === normalizeLocationName(province);
@@ -393,7 +393,7 @@ export default function Home() {
               <input
                 value={query}
                 onChange={e => setQuery(e.target.value)}
-                placeholder="Search a shoe, brand, model, or keyword..."
+                placeholder="Search shoes, brands, models, or seller names..."
                 aria-label="Search shoes, brands, or keywords"
               />
               {query && <button className="clear-search" type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
