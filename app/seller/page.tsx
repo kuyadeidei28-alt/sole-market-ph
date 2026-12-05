@@ -321,6 +321,25 @@ export default function Seller() {
                 <label htmlFor="listing-messenger">Messenger link <em>*</em></label>
                 <input id="listing-messenger" required type="url" value={messenger} onChange={e => setMessenger(e.target.value)} placeholder="https://m.me/yourpage" />
                 <small>Buyers can tap this link to message you about the product.</small>
+                <details className="messenger-link-help" style={{marginTop:10,border:"1px solid #D8E5F8",borderRadius:12,background:"#F3F8FF",padding:"11px 13px"}}>
+                  <summary style={{cursor:"pointer",color:"#174EA6",fontWeight:800,fontSize:13}}>How to get my Messenger link? <span aria-hidden="true">＋</span></summary>
+                  <div style={{marginTop:12,color:"#334155",fontSize:12,lineHeight:1.65}}>
+                    <strong style={{display:"block",color:"#172033",marginBottom:5}}>If you use a Facebook Page</strong>
+                    <ol style={{margin:"0 0 12px",paddingLeft:19}}>
+                      <li>Open your Facebook Page.</li>
+                      <li>Find your Page username (the name after facebook.com/).</li>
+                      <li>Your Messenger link is <strong>https://m.me/YourPageUsername</strong>.</li>
+                      <li>Replace “YourPageUsername” with your actual Page username, then paste the link above.</li>
+                    </ol>
+                    <strong style={{display:"block",color:"#172033",marginBottom:5}}>If you use a personal account</strong>
+                    <ol style={{margin:"0 0 10px",paddingLeft:19}}>
+                      <li>Open Messenger and go to your profile/settings.</li>
+                      <li>Check whether your account has a shareable profile link or username.</li>
+                      <li>Copy the available Messenger link and paste it above. If no shareable link is available, use your Facebook Page link instead.</li>
+                    </ol>
+                    <p style={{margin:0,color:"#64748B"}}><strong>Tip:</strong> Test your link first to make sure buyers can open it and send you a message.</p>
+                  </div>
+                </details>
               </div>
               <div className="listing-field listing-field-full listing-courier-field">
                 <label>Delivery Options / Available Couriers</label>
