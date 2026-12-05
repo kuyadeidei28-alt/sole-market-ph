@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 const plans = [
@@ -15,6 +15,11 @@ const fieldStyle = { width: "100%", boxSizing: "border-box" as const, border: "1
 const labelStyle = { display: "grid", gap: 7, color: "#334155", fontSize: 12, fontWeight: 800 as const };
 
 export default function PartnersPage() {
+  useEffect(() => {
+    // Start the Partners page at the same top position as the other public pages.
+    window.scrollTo(0, 0);
+  }, []);
+
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -54,7 +59,7 @@ export default function PartnersPage() {
   }
 
   return (
-    <main style={{ minHeight: "100vh", background: "#f3f6fb", color: "#0f172a" }}>
+    <main className="partners-page" style={{ minHeight: "100vh", width: "100%", maxWidth: "100%", margin: 0, background: "#f3f6fb", color: "#0f172a" }}>
       <header className="site-header">
         <div className="header-inner">
           <Link className="brand" href="/" aria-label="Sole Market PH home">
@@ -77,14 +82,14 @@ export default function PartnersPage() {
           </div>
         </div>
       </header>
-      <section style={{ background: "linear-gradient(135deg,#071426 0%,#0b2342 58%,#102f58 100%)", color: "#fff", padding: "clamp(42px,7vw,82px) 22px 58px" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
+      <section className="partners-hero" style={{ width: "100%", background: "linear-gradient(135deg,#071426 0%,#0b2342 58%,#102f58 100%)", color: "#fff", padding: "clamp(42px,7vw,82px) clamp(18px,4vw,48px) 58px" }}>
+        <div style={{ width: "100%", maxWidth: 1440, margin: "0 auto" }}>
           <span style={{ color: "#93c5fd", fontSize: 11, fontWeight: 900, letterSpacing: 2 }}>✦ COMMUNITY • BRANDS • BUSINESSES</span>
           <h1 style={{ margin: "14px 0", fontSize: "clamp(34px,6vw,58px)", lineHeight: 1.04, letterSpacing: "-2px", fontWeight: 950 }}>SOLE MARKET <span style={{ color: "#60a5fa" }}>PARTNERS</span></h1>
           <p style={{ maxWidth: 720, margin: 0, color: "#d7e5f6", fontSize: "clamp(15px,2vw,18px)", lineHeight: 1.8 }}>A dedicated space for sneaker businesses, brands, communities, and sponsors to connect with the Filipino sneaker community.</p>
         </div>
       </section>
-      <section style={{ maxWidth: 1180, margin: "0 auto", padding: "38px 22px 72px" }}>
+      <section className="partners-content" style={{ width: "100%", maxWidth: 1440, margin: "0 auto", padding: "38px clamp(18px,4vw,48px) 72px" }}>
         <div style={{ marginBottom: 24 }}>
           <span style={{ color: "#2563eb", fontSize: 10, fontWeight: 950, letterSpacing: 1.8 }}>PARTNERSHIP OPTIONS</span>
           <h2 style={{ margin: "8px 0", fontSize: "clamp(25px,4vw,34px)", letterSpacing: "-1px" }}>Choose how to partner with us</h2>
@@ -126,7 +131,7 @@ export default function PartnersPage() {
         </section>
         <p style={{ margin: "18px 0 0", color: "#94a3b8", fontSize: 11, lineHeight: 1.6 }}>Introductory proposal rates only. Final prices, benefits, and program availability are subject to confirmation by SOLE MARKET PH.</p>
       </section>
-      <footer style={{ background: "#090f1a", color: "#cbd5e1", padding: "25px 22px", fontSize: 12 }}><div style={{ maxWidth: 1180, margin: "0 auto", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12 }}><span>© {new Date().getFullYear()} SOLE MARKET PH. All Rights Reserved.</span><Link href="/" style={{ color: "#bfdbfe" }}>Back to Marketplace</Link></div></footer>
+      <footer className="partners-footer" style={{ width: "100%", background: "#090f1a", color: "#cbd5e1", padding: "25px clamp(18px,4vw,48px)", fontSize: 12 }}><div style={{ width: "100%", maxWidth: 1440, margin: "0 auto", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12 }}><span>© {new Date().getFullYear()} SOLE MARKET PH. All Rights Reserved.</span><Link href="/" style={{ color: "#bfdbfe" }}>Back to Marketplace</Link></div></footer>
     </main>
   );
 }
