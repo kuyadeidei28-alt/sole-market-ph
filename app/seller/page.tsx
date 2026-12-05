@@ -416,7 +416,7 @@ export default function Seller() {
                 <span aria-hidden="true" style={{fontSize:18,flex:"0 0 auto"}}>＋</span>
               </summary>
               <p style={{margin:"10px 0 0",fontSize:13,lineHeight:1.6}}>
-                Use a genuine account and provide a working Messenger link and accurate product information. Dummy or misleading accounts, invalid or unreachable Messenger links, and false, inaccurate, or deceptive listings may be flagged by our system for review. Confirmed violations can result in a <strong>permanent ban</strong> from SOLE MARKET PH, which may also apply to associated personal accounts and Facebook Pages.
+                Using a dummy account, providing an incorrect Messenger link, or submitting false/misleading product listings will be automatically detected by our system and will result in a <strong>Permanent Ban</strong> of your account, including your related Personal and Facebook Page accounts.
               </p>
             </details>
           </section>
