@@ -377,6 +377,40 @@ export default function Home() {
           </div>
         </section>
 
+        <section aria-labelledby="partners-heading" style={{ margin: "22px 0 30px", padding: "clamp(20px,3vw,34px)", borderRadius: 22, background: "linear-gradient(135deg,#071426 0%,#0b2342 58%,#102f58 100%)", color: "#fff", border: "1px solid #1e4774", boxShadow: "0 16px 38px rgba(3,18,38,.16)" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 18, marginBottom: 22 }}>
+            <div style={{ maxWidth: 680 }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 7, color: "#93c5fd", fontSize: 11, fontWeight: 900, letterSpacing: 2 }}>✦ COMMUNITY • BRANDS • BUSINESSES</span>
+              <h2 id="partners-heading" style={{ margin: "9px 0 8px", color: "#fff", fontSize: "clamp(25px,4vw,36px)", lineHeight: 1.1, fontWeight: 950, letterSpacing: "-1px" }}>SOLE MARKET <span style={{ color: "#60a5fa" }}>PARTNERS</span></h2>
+              <p style={{ margin: 0, color: "#d7e5f6", fontSize: 14, lineHeight: 1.7 }}>A dedicated space for sneaker businesses, brands, communities, and sponsors to connect with the Filipino sneaker community.</p>
+            </div>
+            <span style={{ padding: "8px 12px", border: "1px solid rgba(147,197,253,.35)", borderRadius: 999, color: "#bfdbfe", fontSize: 11, fontWeight: 850, letterSpacing: ".5px" }}>PARTNERSHIP PROGRAM PREVIEW</span>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,215px),1fr))", gap: 12 }}>
+            {[
+              { name: "Community Partner", price: "FREE", note: "For sneaker groups, collectors, and local communities.", perks: ["Community introduction", "Partner listing", "Link to your community"], accent: "#cbd5e1" },
+              { name: "Featured Partner", price: "₱299", note: "For growing sneaker shops and related businesses.", perks: ["Featured partner card", "Business description and links", "Monthly visibility"], accent: "#93c5fd" },
+              { name: "Premium Partner", price: "₱599", note: "For established brands and businesses seeking more exposure.", perks: ["Priority featured placement", "Expanded partner profile", "Monthly visibility"], accent: "#c4b5fd", popular: true },
+              { name: "Official Sponsor", price: "₱1,500", note: "For campaigns, events, and major community supporters.", perks: ["Sponsor highlight", "Campaign / event feature", "Premium brand exposure"], accent: "#fcd34d" }
+            ].map((plan) => (
+              <article key={plan.name} style={{ position: "relative", display: "flex", flexDirection: "column", minWidth: 0, padding: 18, borderRadius: 16, border: plan.popular ? "1px solid #8b9cf6" : "1px solid rgba(191,219,254,.2)", background: plan.popular ? "linear-gradient(155deg,rgba(49,46,129,.55),rgba(15,35,64,.94))" : "rgba(255,255,255,.055)" }}>
+                {plan.popular && <span style={{ position: "absolute", top: 12, right: 12, padding: "5px 8px", borderRadius: 99, background: "#c4b5fd", color: "#20134c", fontSize: 9, fontWeight: 950, letterSpacing: ".6px" }}>POPULAR</span>}
+                <h3 style={{ margin: "0 0 9px", paddingRight: plan.popular ? 62 : 0, color: plan.accent, fontSize: 15, fontWeight: 900 }}>{plan.name}</h3>
+                <div style={{ color: "#fff", fontSize: 29, fontWeight: 950, letterSpacing: "-1px" }}>{plan.price}<span style={{ marginLeft: 5, color: "#a9bfd8", fontSize: 11, fontWeight: 700 }}>{plan.price === "FREE" ? " " : "/ month"}</span></div>
+                <p style={{ minHeight: 54, margin: "8px 0 13px", color: "#d2dfef", fontSize: 12, lineHeight: 1.55 }}>{plan.note}</p>
+                <div style={{ height: 1, background: "rgba(191,219,254,.18)", marginBottom: 12 }} />
+                <ul style={{ display: "grid", gap: 8, margin: 0, padding: 0, listStyle: "none", color: "#edf5ff", fontSize: 11, lineHeight: 1.4 }}>
+                  {plan.perks.map((perk) => <li key={perk}><span style={{ marginRight: 7, color: "#60a5fa", fontWeight: 950 }}>✓</span>{perk}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 18, paddingTop: 16, borderTop: "1px solid rgba(191,219,254,.18)" }}>
+            <p style={{ margin: 0, color: "#cbd9e9", fontSize: 11, lineHeight: 1.6 }}>All applications are subject to manual admin review. Pricing and benefits are introductory proposal rates and may be updated before launch.</p>
+            <span style={{ display: "inline-flex", alignItems: "center", padding: "10px 14px", borderRadius: 10, background: "#2563eb", color: "#fff", fontSize: 11, fontWeight: 900 }}>APPLICATIONS OPENING SOON</span>
+          </div>
+        </section>
+
         <section className="listings-section" id="listings">
           <div className="section-heading">
             <div>
