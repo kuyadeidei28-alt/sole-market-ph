@@ -376,8 +376,11 @@ export default function Home() {
             </div>
             <div className="filter-row">
               <label className="filter-control"><span>Category</span><select value={category} onChange={e => setCategory(e.target.value)}><option>All</option><option>Sneakers</option><option>Running</option><option>Casual</option><option>Formal</option><option>Sandals</option><option>Others</option></select></label>
-              <label className="filter-control"><span>Province</span><select value={province} onChange={e => { setProvince(e.target.value); setCityMunicipality("All Cities / Municipalities"); }}><option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
-              <label className="filter-control"><span>City / Municipality</span><select value={cityMunicipality} onChange={e => setCityMunicipality(e.target.value)}><option>All Cities / Municipalities</option>{cityMunicipalityOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
+              <div className="filter-control location-filter-group">
+                <span className="location-filter-title"><span aria-hidden="true">📍</span> Location</span>
+                <label className="location-select-label"><span className="sr-only">Province</span><select aria-label="Province" value={province} onChange={e => { setProvince(e.target.value); setCityMunicipality("All Cities / Municipalities"); }}><option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
+                <label className="location-select-label"><span className="sr-only">City or Municipality</span><select aria-label="City or Municipality" value={cityMunicipality} onChange={e => setCityMunicipality(e.target.value)}><option>All Cities / Municipalities</option>{cityMunicipalityOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
+              </div>
               <label className="filter-control"><span>Sort by</span><select id="sort-listings" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest first</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select></label>
               <span className="listing-count">{filtered.length} {filtered.length === 1 ? "listing" : "listings"}</span>
             </div>
@@ -461,6 +464,71 @@ export default function Home() {
 
 
 <style jsx>{`
+  .location-filter-group {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+    padding:7px 10px;
+    border:1px solid var(--line);
+    border-radius:11px;
+    background:rgba(255,255,255,.72);
+  }
+  .location-filter-title {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    flex:0 0 auto;
+    padding-right:10px;
+    border-right:1px solid var(--line);
+    color:var(--ink);
+    font-size:11px;
+    font-weight:850;
+    white-space:nowrap;
+  }
+  .location-select-label { display:block; min-width:0; }
+  .location-select-label select {
+    display:block;
+    width:100%;
+    min-width:140px;
+    max-width:210px;
+    padding:9px 26px 9px 10px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:var(--surface,#fff);
+    color:var(--ink);
+    font-size:12px;
+  }
+  .sr-only {
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  @media(max-width:640px) {
+    .filter-row { gap:9px; }
+    .location-filter-group {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+      width:100%;
+      box-sizing:border-box;
+      padding:9px;
+    }
+    .location-filter-title {
+      grid-column:1 / -1;
+      padding:0 0 7px;
+      border-right:0;
+      border-bottom:1px solid var(--line);
+      font-size:12px;
+    }
+    .location-select-label select {
+      min-width:0;
+      max-width:none;
+      width:100%;
+      box-sizing:border-box;
+      padding:10px 24px 10px 9px;
+      font-size:11px;
+    }
+  }
   .home-main { padding-top: 8px !important; }
   .announcement-marquee { display:flex; align-items:center; width:100%; min-height:42px; margin:0 0 8px; overflow:hidden; border:1px solid #991b1b; border-radius:10px; background:linear-gradient(90deg,#b91c1c,#991b1b 48%,#b91c1c); box-shadow:0 4px 12px rgba(127,29,29,.12); color:#fff; }
   .announcement-track-wrap { min-width:0; flex:1; overflow:hidden; }
