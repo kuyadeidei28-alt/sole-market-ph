@@ -4991,39 +4991,3 @@ html body .product-info-compact .listing-couriers{
     white-space: nowrap !important;
   }
 }
-
-
-/* Compact Company & Legal shortcut placed beside the SOLE MARKET PH brand. */
-.site-header .header-company-link{
-  display:inline-flex;
-  flex:0 0 42px;
-  width:42px;
-  height:42px;
-  min-height:42px;
-  align-items:center;
-  justify-content:center;
-  margin-left:10px;
-  border:1px solid #c9dcf7;
-  border-radius:13px;
-  background:#075ce5;
-  color:#fff;
-  box-shadow:0 5px 14px rgba(7,92,229,.14);
-  text-decoration:none;
-}
-.site-header .header-company-link svg{
-  display:block;
-  width:23px;
-  height:23px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:2;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.site-header .header-company-link:hover{background:#064fc5;color:#fff}
-.site-header .header-company-link.nav-active{background:#064fc5;outline:2px solid #bfdbfe;outline-offset:2px}
-html[data-theme="dark"] .site-header .header-company-link{background:#075ce5;border-color:#397ee8;color:#fff}
-@media(max-width:640px){
-  .site-header .header-company-link{flex-basis:36px;width:36px;height:36px;min-height:36px;margin-left:5px;border-radius:11px}
-  .site-header .header-company-link svg{width:20px;height:20px}
-}
