@@ -4901,3 +4901,41 @@ html body .product-info-compact .listing-couriers{
   .site-header .main-nav a,
   .site-header .main-nav .main-nav-company-link { font-size: 11px !important; padding-left: 12px !important; padding-right: 12px !important; }
 }
+
+
+/* Prevent mobile horizontal menu swipes from stretching or shifting the page. */
+@media (max-width: 760px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+    overscroll-behavior-x: none !important;
+  }
+  body {
+    overscroll-behavior-y: none !important;
+  }
+  .site-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: clip !important;
+    overscroll-behavior: none !important;
+  }
+  .site-header .header-inner {
+    width: 100% !important;
+    max-width: 1220px !important;
+    box-sizing: border-box !important;
+    overflow: clip !important;
+  }
+  .site-header .main-nav {
+    box-sizing: border-box !important;
+    overscroll-behavior: contain !important;
+    touch-action: pan-x !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    scroll-snap-type: x proximity !important;
+  }
+  .site-header .main-nav a {
+    scroll-snap-align: start !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+}
