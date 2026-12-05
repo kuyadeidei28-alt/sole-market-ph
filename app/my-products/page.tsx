@@ -219,8 +219,11 @@ export default function MyProducts() {
         }
 
 
-        .my-product-gallery{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;width:100%;height:100%;padding:4px;box-sizing:border-box}
-        .my-product-gallery .product-image{min-width:0;min-height:0;border-radius:6px}
+        .my-product-gallery{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;width:100%;height:100%;padding:4px;box-sizing:border-box;min-width:0;min-height:0}
+        .my-product-gallery--1-photos{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+        .my-product-gallery--2-photos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+        .my-product-gallery--3-photos,.my-product-gallery--4-photos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+        .my-product-gallery .product-image{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;object-position:center;border-radius:7px;background:#101b2c}
         .my-product-gallery-more{position:absolute;right:8px;bottom:8px;padding:4px 7px;border-radius:999px;background:rgba(15,23,42,.8);color:white;font-size:11px;font-weight:800}
         .product-image {
           width: 200px;
@@ -900,7 +903,7 @@ export default function MyProducts() {
                   }}
                 >
                   {product.product_images && product.product_images.length > 0 ? (
-                    <div className="my-product-gallery">
+                    <div className={`my-product-gallery my-product-gallery--${Math.min(product.product_images.length, 4)}-photos`}>
                       {[...product.product_images].sort((a,b) => a.sort_order - b.sort_order).slice(0,4).map((photo,index) => (
                         <img key={photo.image_url} className="product-image" src={photo.image_url} alt={`${product.title} photo ${index + 1}`} />
                       ))}
