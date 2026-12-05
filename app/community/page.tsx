@@ -127,41 +127,78 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      <section className="community-welcome-section" style={{ background: "#fff", color: "#182235", border: "1px solid #e2e8f0", borderRadius: 16, padding: 24, minWidth: 0, boxShadow: "0 10px 28px rgba(35,12,60,.12)" }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, marginBottom: 10 }}>Welcome, sneakerheads!</h2>
-        <p style={{ color: "#344054", lineHeight: 1.7 }}>
-          Join discussions, share your sneaker finds, ask for legit checks, and connect with fellow members
-          in our public Facebook group.
-        </p>
-        <p style={{ color: "#475467", fontSize: 13, marginTop: 16 }}>
-          Facebook posts and group messages remain on Facebook.
-        </p>
+      <section aria-label="SOLE HYPE Discussions coming soon" className="community-coming-soon-card" style={{
+        background: "#FFFFFF",
+        color: "#182235",
+        border: "1px solid #E2E8F0",
+        borderRadius: 18,
+        padding: "clamp(18px, 4vw, 28px)",
+        minWidth: 0,
+        boxShadow: "0 8px 24px rgba(15,23,42,.07)"
+      }}>
+        <div style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 14,
+          marginBottom: 22
+        }}>
+          <span aria-hidden="true" style={{
+            width: 58,
+            height: 58,
+            flex: "0 0 58px",
+            display: "grid",
+            placeItems: "center",
+            borderRadius: 15,
+            background: "#FEE2E2",
+            color: "#B91C1C",
+            fontSize: 30
+          }}>☏</span>
+          <span aria-hidden="true" style={{ width: 3, alignSelf: "stretch", borderRadius: 3, background: "#CBD5E1" }} />
+          <div style={{ minWidth: 0 }}>
+            <h2 style={{ margin: 0, color: "#111827", fontSize: "clamp(20px, 5vw, 27px)", fontWeight: 900, lineHeight: 1.15 }}>SOLE HYPE</h2>
+            <p style={{ margin: "3px 0 0", color: "#111827", fontSize: "clamp(19px, 4.6vw, 25px)", fontWeight: 850, lineHeight: 1.2 }}>Discussions</p>
+            <p style={{ margin: "6px 0 0", color: "#667085", fontSize: "clamp(12px, 3vw, 14px)", lineHeight: 1.45 }}>Real talk. Sneaker culture. Reseller community.</p>
+          </div>
+        </div>
 
         <div role="status" aria-label="Discussions coming soon" style={{
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
+          gap: 9,
           width: "100%",
           boxSizing: "border-box",
-          marginTop: 22,
-          padding: "17px 18px",
-          borderRadius: 12,
-          background: "#DC2626",
+          padding: "20px 14px",
+          borderRadius: 15,
+          background: "linear-gradient(110deg,#DC2626 0%,#B91C1C 100%)",
           color: "#FFFFFF",
           textAlign: "center",
-          fontSize: "clamp(15px, 3.8vw, 19px)",
-          fontWeight: 900,
-          letterSpacing: ".7px",
-          lineHeight: 1.35,
-          boxShadow: "0 5px 14px rgba(185,28,28,.18)"
+          boxShadow: "0 5px 14px rgba(185,28,28,.16)"
         }}>
-          DISCUSSIONS — COMING SOON
+          <span aria-hidden="true" style={{ fontSize: 25, lineHeight: 1 }}>💬</span>
+          <strong style={{ color: "#FFFFFF", fontSize: "clamp(17px, 4.5vw, 23px)", fontWeight: 900, letterSpacing: ".4px", lineHeight: 1.2 }}>DISCUSSIONS</strong>
+          <span style={{
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "6px 17px",
+            borderRadius: 999,
+            background: "#FFFFFF",
+            color: "#B91C1C",
+            fontSize: 12,
+            fontWeight: 900,
+            letterSpacing: ".7px"
+          }}>COMING SOON</span>
         </div>
+      </section>
 
-        <Link href="/" style={{ display: "inline-block", marginTop: 22, color: "#075ce5", fontWeight: 700, textDecoration: "none" }}>
+      <div style={{ marginTop: 18 }}>
+        <Link href="/" style={{ display: "inline-block", color: "#075ce5", fontWeight: 700, textDecoration: "none" }}>
           ← Back to Marketplace
         </Link>
-      </section>
+      </div>
+
 
       <style>{`
         body:has(.community-page-main) {
