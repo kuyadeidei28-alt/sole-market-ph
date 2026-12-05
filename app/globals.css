@@ -4797,3 +4797,11 @@ html body .product-info-compact .listing-couriers{
   border-color: #075CE5 !important;
   box-shadow: 0 7px 18px rgba(7,92,229,.13) !important;
 }
+
+
+/* SOLE MARKET PH marketplace price accent — premium deep purple. */
+.marketplace-page .product-price,
+.marketplace-page .product-info .product-price,
+.marketplace-page .product-info-compact .product-price {
+  color:#6B21A8 !important;
+}
