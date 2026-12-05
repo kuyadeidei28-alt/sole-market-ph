@@ -30,8 +30,7 @@ const navigation = [
   ["⌂", "Dashboard", "/dashboard"],
   ["◇", "My Products", "/my-products"],
   ["＋", "Post a Product", "/seller"],
-  ["⚙", "Profile Settings", "/settings"],
-  ["⌕", "Seller Directory", "/sellers"]
+  ["⚙", "Profile Settings", "/settings"]
 ];
 
 export default function MyProducts() {
