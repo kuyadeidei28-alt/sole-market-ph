@@ -12,6 +12,7 @@ const desktopGroups = [
     { href: "/admin/analytics", label: "Marketplace Analytics", icon: "▥" },
   ]},
   { label: "MARKETPLACE & USERS", items: [
+    { href: "/admin/members", label: "Member Management", icon: "♙" },
     { href: "/admin/verifications", label: "Seller Verifications", icon: "✓" },
     { href: "/admin/referrals", label: "Partners & Referrals", icon: "↗" },
   ]},
@@ -20,6 +21,11 @@ const desktopGroups = [
     { href: "/admin/support", label: "Support Inbox", icon: "✉" },
     { href: "/admin/deletion-requests", label: "Deletion Requests", icon: "⌫" },
     { href: "/admin/announcements", label: "Announcements", icon: "◉" },
+  ]},
+  { label: "OPERATIONS", items: [
+    { href: "/admin/health", label: "System Health", icon: "◉" },
+    { href: "/admin/alerts", label: "Admin Alerts", icon: "⚑" },
+    { href: "/admin/exports", label: "Data Exports", icon: "⇩" },
   ]},
   { label: "SECURITY", items: [
     { href: "/admin/activity-logs", label: "Admin Activity Log", icon: "≡" },
