@@ -173,12 +173,12 @@ export default function ApparelPage() {
         }
         .apparel-footer-legal strong {
           display:block;
-          margin:0 0 16px;
+          margin:0 0 12px;
           color:#111827;
-          font-size:clamp(20px,3vw,30px);
-          line-height:1.35;
+          font-size:clamp(16px,1.8vw,21px);
+          line-height:1.3;
           font-weight:800;
-          letter-spacing:-.5px;
+          letter-spacing:-.2px;
         }
         .apparel-footer-legal p {
           margin:0 0 14px;
@@ -208,7 +208,7 @@ export default function ApparelPage() {
           .apparel-site-footer { padding:30px 18px 32px; }
           .apparel-footer-inner { gap:14px; }
           .apparel-footer-legal { font-size:13px; line-height:1.7; }
-          .apparel-footer-legal strong { font-size:21px; margin-bottom:12px; }
+          .apparel-footer-legal strong { font-size:16px; line-height:1.3; margin-bottom:12px; }
           .apparel-footer-legal p { font-size:13px; line-height:1.7; margin-bottom:12px; }
           .apparel-footer-links { gap:8px 16px; padding-top:4px; }
           .apparel-footer-links a { font-size:12px; min-height:28px; }
