@@ -407,6 +407,15 @@ export default function Seller() {
               <p>✓ &nbsp;No counterfeit, replica, or misleading listings.</p>
             </div>
             <p className="listing-onhand-note"><strong>Listing status:</strong> This listing will be marked <b>On Hand</b> and shown after approval. Pre-Order is coming soon and is not available yet.</p>
+            <div role="note" className="listing-account-warning" style={{marginTop:16,padding:"15px 16px",border:"1px solid #F3A6AD",borderLeft:"4px solid #DC2626",borderRadius:12,background:"#FFF5F5",color:"#7F1D1D"}}>
+              <div style={{display:"flex",alignItems:"center",gap:8,fontWeight:900,fontSize:15,marginBottom:7,color:"#B91C1C"}}>
+                <span aria-hidden="true" style={{fontSize:18}}>⚠</span>
+                <span>IMPORTANT ACCOUNT & LISTING WARNING</span>
+              </div>
+              <p style={{margin:0,fontSize:13,lineHeight:1.6}}>
+                Use a genuine account and provide a working Messenger link and accurate product information. Dummy or misleading accounts, invalid or unreachable Messenger links, and false, inaccurate, or deceptive listings may be flagged by our system for review. Confirmed violations can result in a <strong>permanent ban</strong> from SOLE MARKET PH, which may also apply to associated personal accounts and Facebook Pages.
+              </p>
+            </div>
           </section>
 
           {authChecked && signedInEmail && verificationStatus !== "verified" ? (
