@@ -120,18 +120,45 @@ export default function ApparelPage() {
 
       </main>
 
-      <footer className="site-footer">
-        <div className="footer-inner">
+      <footer className="site-footer apparel-site-footer">
+        <div className="footer-inner apparel-footer-inner">
           <Link className="brand footer-brand" href="/">
             <img className="brand-mark-image" src="/sole-market-logo.svg" alt="Sole Market PH logo" />
             <span>SOLE MARKET <b>PH</b></span>
           </Link>
-          <span>Connecting buyers and sellers across the Philippines.</span>
-          <span>© {new Date().getFullYear()} SOLE MARKET PH</span>
+          <span className="apparel-footer-tagline">Connecting buyers and sellers across the Philippines.</span>
+          <div className="apparel-footer-legal">
+            <strong>© {new Date().getFullYear()} SOLE MARKET PH. All Rights Reserved.</strong>
+            <p>Platform operated by SOLE MARKET PH.</p>
+            <p>SOLE MARKET PH is an independent marketplace and is not affiliated with, endorsed by, or officially connected to any shoe brand, manufacturer, or trademark owner.</p>
+            <p>All product names, logos, and trademarks are the property of their respective owners.</p>
+          </div>
+          <nav className="apparel-footer-links" aria-label="Legal and support links">
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/community-guidelines">Community Guidelines</Link>
+            <Link href="/support">Support</Link>
+            <Link href="/account-deletion">Account Deletion</Link>
+          </nav>
         </div>
       </footer>
 
       <style jsx>{`
+        .apparel-site-footer { margin-top:0; }
+        .apparel-footer-inner { display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
+        .apparel-footer-tagline { color:var(--muted); font-size:14px; }
+        .apparel-footer-legal { max-width:1000px; color:var(--muted); font-size:14px; line-height:1.7; }
+        .apparel-footer-legal strong { display:block; margin-bottom:10px; color:var(--ink); font-size:clamp(18px,2.2vw,24px); line-height:1.35; }
+        .apparel-footer-legal p { margin:0 0 12px; }
+        .apparel-footer-links { display:flex; flex-wrap:wrap; gap:12px 24px; padding-top:4px; }
+        .apparel-footer-links a { color:#174f91; font-size:14px; font-weight:800; text-decoration:underline; text-underline-offset:5px; }
+        @media(max-width:760px) {
+          .apparel-footer-inner { gap:16px; }
+          .apparel-footer-legal { font-size:13px; line-height:1.65; }
+          .apparel-footer-legal strong { font-size:19px; }
+          .apparel-footer-links { gap:12px 18px; }
+          .apparel-footer-links a { font-size:13px; }
+        }
         .brand-mark-image { display:block; width:34px; height:34px; object-fit:contain; border-radius:8px; }
         .apparel-page { max-width:1220px; margin:0 auto; padding:30px 26px 76px; }
         .apparel-hero { min-height:390px; position:relative; display:flex; align-items:center; overflow:hidden; padding:56px 58px; border-radius:24px; color:#fff; background:#08111f; isolation:isolate; }
