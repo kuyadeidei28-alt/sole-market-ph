@@ -1,5 +1,4 @@
 import Link from "next/link";
-import CommunityDiscussion from "./discussion";
 
 const FACEBOOK_GROUP_URL = "https://www.facebook.com/share/g/19rvbpYqBp/";
 
@@ -135,10 +134,29 @@ export default function CommunityPage() {
           in our public Facebook group.
         </p>
         <p style={{ color: "#475467", fontSize: 13, marginTop: 16 }}>
-          Facebook posts and group messages remain on Facebook. Community Discussion is a text-only space for sneakerheads and resellers.
+          Facebook posts and group messages remain on Facebook.
         </p>
 
-        <CommunityDiscussion />
+        <div role="status" aria-label="Discussions coming soon" style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: "100%",
+          boxSizing: "border-box",
+          marginTop: 22,
+          padding: "17px 18px",
+          borderRadius: 12,
+          background: "#DC2626",
+          color: "#FFFFFF",
+          textAlign: "center",
+          fontSize: "clamp(15px, 3.8vw, 19px)",
+          fontWeight: 900,
+          letterSpacing: ".7px",
+          lineHeight: 1.35,
+          boxShadow: "0 5px 14px rgba(185,28,28,.18)"
+        }}>
+          DISCUSSIONS — COMING SOON
+        </div>
 
         <Link href="/" style={{ display: "inline-block", marginTop: 22, color: "#075ce5", fontWeight: 700, textDecoration: "none" }}>
           ← Back to Marketplace
