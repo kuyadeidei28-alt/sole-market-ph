@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { fetchPHCityMunicipalities, normalizeLocationName, type PHCityMunicipality } from "@/lib/philippine-locations";
 
 export default function SellerSettingsPage() {
   const router = useRouter();
@@ -11,6 +12,10 @@ export default function SellerSettingsPage() {
   const [saving, setSaving] = useState(false);
   const [displayName, setDisplayName] = useState("");
   const [location, setLocation] = useState("");
+  const [locationOptions, setLocationOptions] = useState<PHCityMunicipality[]>([]);
+  const [selectedProvince, setSelectedProvince] = useState("");
+  const [selectedCity, setSelectedCity] = useState("");
+  const [locationLoadError, setLocationLoadError] = useState("");
   const [bio, setBio] = useState("");
   const [messengerUrl, setMessengerUrl] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
@@ -22,6 +27,37 @@ export default function SellerSettingsPage() {
   const [deletionBusy, setDeletionBusy] = useState(false);
   const [blockedUsers, setBlockedUsers] = useState<string[]>([]);
   const [blockMessage, setBlockMessage] = useState("");
+
+  useEffect(() => {
+    let alive = true;
+    void fetchPHCityMunicipalities()
+      .then(rows => { if (alive) setLocationOptions(rows); })
+      .catch(error => {
+        if (alive) setLocationLoadError(error instanceof Error ? error.message : "Unable to load official location choices.");
+      });
+    return () => { alive = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!locationOptions.length || !location.trim() || selectedProvince || selectedCity) return;
+    const parts = location.split(",").map(part => part.trim()).filter(Boolean);
+    const oldCity = parts.length > 1 ? parts[parts.length - 2] : parts[0];
+    const oldProvince = parts.length > 1 ? parts[parts.length - 1] : "";
+    const match = locationOptions.find(item =>
+      normalizeLocationName(item.name) === normalizeLocationName(oldCity) &&
+      (!oldProvince || normalizeLocationName(item.province) === normalizeLocationName(oldProvince))
+    );
+    if (match) {
+      setSelectedProvince(match.province);
+      setSelectedCity(match.name);
+    }
+  }, [locationOptions, location, selectedProvince, selectedCity]);
+
+  const locationProvinceOptions = Array.from(new Set(locationOptions.map(item => item.province))).sort((a, b) => a.localeCompare(b));
+  const locationCityOptions = locationOptions
+    .filter(item => item.province === selectedProvince)
+    .map(item => item.name)
+    .sort((a, b) => a.localeCompare(b));
 
   useEffect(() => {
     let alive = true;
@@ -106,17 +142,24 @@ export default function SellerSettingsPage() {
         return;
       }
     }
+    if ((selectedProvince && !selectedCity) || (!selectedProvince && selectedCity)) {
+      setError("Please select both Province and City / Municipality, or leave the location unchanged.");
+      return;
+    }
+    const canonicalLocation = selectedProvince && selectedCity
+      ? `${selectedCity}, ${selectedProvince}`
+      : location.trim();
     setSaving(true); setError(""); setMessage("");
     const { error: saveError } = await supabase.from("profiles").upsert({
       id: auth.session?.user.id,
       display_name: displayName.trim() || null,
-      location: location.trim() || null,
+      location: canonicalLocation || null,
       bio: bio.trim() || null,
       messenger_url: messengerUrl.trim() || null,
       avatar_url: avatarUrl || null
     }, { onConflict: "id" });
     if (saveError) setError(saveError.message);
-    else setMessage("Seller profile saved successfully.");
+    else { setLocation(canonicalLocation); setMessage("Seller profile saved successfully. Your marketplace location is now standardized."); }
     setSaving(false);
   }
 
@@ -151,6 +194,10 @@ export default function SellerSettingsPage() {
     </header>
     <main className="seller-settings-page">
       <style jsx>{`
+        .seller-location-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .seller-location-fields select{width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172033;font:inherit}
+        .seller-location-fields select:disabled{background:#f1f5f9;color:#94a3b8}
+        @media(max-width:560px){.seller-location-fields{grid-template-columns:1fr}}
         .profile-photo-editor{display:flex;align-items:center;gap:18px;padding:18px;margin:20px 0 24px;border:1px solid #dbe3ef;border-radius:16px;background:#f8fafc}
         .profile-photo-preview{width:104px;height:104px;min-width:104px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#312e81;border:3px solid #a78bfa;color:#fff;font-size:36px;font-weight:800}
         .profile-photo-preview img{width:100%;height:100%;object-fit:cover;display:block}
@@ -176,7 +223,29 @@ export default function SellerSettingsPage() {
         </section>
         <form onSubmit={save}>
           <div className="field"><label htmlFor="display-name">Store / Seller Name</label><input id="display-name" maxLength={80} value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="Your store name" /></div>
-          <div className="field"><label htmlFor="location">Location</label><input id="location" maxLength={120} value={location} onChange={e=>setLocation(e.target.value)} placeholder="e.g. Malolos, Bulacan" /></div>
+          <div className="field">
+            <label htmlFor="seller-province">Store Location</label>
+            <p className="muted" style={{margin:"4px 0 10px",fontSize:13}}>Choose the official province and city/municipality. Buyers will use these same location names when searching.</p>
+            {locationLoadError ? (
+              <>
+                <p className="notice" role="alert">{locationLoadError}</p>
+                <input id="location" maxLength={120} value={location} onChange={e=>setLocation(e.target.value)} placeholder="City / Municipality, Province" />
+              </>
+            ) : (
+              <div className="seller-location-fields">
+                <select id="seller-province" value={selectedProvince} onChange={e=>{setSelectedProvince(e.target.value);setSelectedCity("");}} disabled={!locationOptions.length}>
+                  <option value="">Select Province</option>
+                  {locationProvinceOptions.map(name=><option key={name} value={name}>{name}</option>)}
+                </select>
+                <select id="seller-city" value={selectedCity} onChange={e=>setSelectedCity(e.target.value)} disabled={!selectedProvince || !locationOptions.length}>
+                  <option value="">Select City / Municipality</option>
+                  {locationCityOptions.map(name=><option key={name} value={name}>{name}</option>)}
+                </select>
+              </div>
+            )}
+            {location && !selectedProvince && !locationLoadError && <p className="muted" style={{fontSize:12,marginTop:8}}>Your current location is saved as “{location}”. Select the official province and city/municipality above to standardize it for buyer search.</p>}
+            <p className="muted" style={{fontSize:12,marginTop:8}}>Saved format: City / Municipality, Province</p>
+          </div>
           <div className="field"><label htmlFor="messenger">Messenger Link</label><input id="messenger" type="url" maxLength={500} value={messengerUrl} onChange={e=>setMessengerUrl(e.target.value)} placeholder="https://m.me/yourpage" /></div>
           <div className="field"><label htmlFor="bio">About Your Store</label><textarea id="bio" rows={5} maxLength={500} value={bio} onChange={e=>setBio(e.target.value)} placeholder="Tell buyers about your store..." /></div>
           <button type="submit" disabled={saving}>{saving ? "Saving..." : "Save Profile"}</button>
