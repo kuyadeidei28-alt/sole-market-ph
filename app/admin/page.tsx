@@ -810,6 +810,26 @@ export default function AdminDashboard() {
           )}
         </section>
 
+        {/* ADMIN CAPABILITY GAPS */}
+        <section style={styles.card}>
+          <div style={styles.sectionHeader}>
+            <div>
+              <h2>Admin Features Still To Build</h2>
+              <p style={styles.muted}>These controls are not yet available in the current admin workspace. They are shown separately so no one mistakes them for working features.</p>
+            </div>
+            <span style={{ ...styles.pendingBadge, background: "#fff7ed", color: "#9a3412" }}>NOT YET AVAILABLE</span>
+          </div>
+          <div style={styles.missingGrid}>
+            <div style={styles.missingItem}><strong>Admin Activity Log</strong><span>Record who approved, rejected, edited or changed settings, with date and time</span></div>
+            <div style={styles.missingItem}><strong>Member Account Management</strong><span>Search accounts and safely suspend, restrict or restore accounts with reasons</span></div>
+            <div style={styles.missingItem}><strong>System Health Monitor</strong><span>Show Supabase connectivity, storage status, API failures and recent application errors</span></div>
+            <div style={styles.missingItem}><strong>Admin Roles & Permissions</strong><span>Separate owner, moderator and support access instead of giving every admin the same controls</span></div>
+            <div style={styles.missingItem}><strong>Automatic Admin Alerts</strong><span>Notify admins about urgent reports, repeated failed actions and growing review queues</span></div>
+            <div style={styles.missingItem}><strong>Data Export & Reports</strong><span>Download authorized marketplace, seller and payment summaries for record keeping</span></div>
+          </div>
+          <p style={{ ...styles.muted, marginTop: 14 }}>These should be implemented with server-side authorization, audit records and tests before being enabled for admins.</p>
+        </section>
+
         <p style={styles.footer}>
           SOLE MARKET PH · Admin Dashboard
         </p>
@@ -923,6 +943,21 @@ const styles: Record<string, React.CSSProperties> = {
     lineHeight: 1.35,
   },
 
+  missingGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+    gap: 10,
+    marginTop: 16,
+  },
+  missingItem: {
+    display: "grid",
+    gap: 6,
+    padding: 14,
+    border: "1px dashed #d7dee9",
+    borderRadius: 11,
+    background: "#fbfcfe",
+    minWidth: 0,
+  },
   actionGrid: {
     display: "grid",
     gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
