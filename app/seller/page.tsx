@@ -467,50 +467,50 @@ export default function Seller() {
         <div
           role="presentation"
           onClick={() => setSuccessStatus(null)}
-          style={{position:"fixed",inset:0,zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:16,background:"rgba(15,23,42,.62)",backdropFilter:"blur(7px)"}}
+          style={{position:"fixed",inset:0,zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:12,background:"rgba(3,5,15,.82)",backdropFilter:"blur(9px)"}}
         >
           <section
             role="dialog"
             aria-modal="true"
             aria-labelledby="listing-success-title"
             onClick={event => event.stopPropagation()}
-            style={{position:"relative",width:"min(100%,560px)",maxHeight:"min(92vh,850px)",overflowY:"auto",border:"1px solid #E9D5FF",borderRadius:24,background:"#FFFFFF",padding:"28px 22px 22px",boxShadow:"0 28px 90px rgba(15,23,42,.32)",textAlign:"center",color:"#172033"}}
+            style={{position:"relative",width:"min(100%,620px)",maxHeight:"min(94vh,900px)",overflowY:"auto",border:"2px solid #9333EA",borderRadius:25,background:"radial-gradient(ellipse at 0% 0%,rgba(126,34,206,.22),transparent 35%),linear-gradient(145deg,#090B18 0%,#101426 55%,#090B18 100%)",padding:"24px 20px 20px",boxShadow:"0 0 36px rgba(168,85,247,.24),0 28px 90px rgba(0,0,0,.55)",textAlign:"center",color:"#F8FAFC"}}
           >
-            <button type="button" aria-label="Close" onClick={() => setSuccessStatus(null)} style={{position:"absolute",right:15,top:13,width:36,height:36,border:0,borderRadius:18,background:"#F3F4F6",color:"#475569",fontSize:22,cursor:"pointer"}}>×</button>
-            <div aria-hidden="true" style={{width:76,height:76,margin:"2px auto 15px",borderRadius:38,display:"grid",placeItems:"center",background:"#EAF9EF",border:"5px solid #C7F0D3",color:"#16A34A",fontSize:43,fontWeight:800}}>✓</div>
-            <h2 id="listing-success-title" style={{margin:"0 0 8px",fontSize:28,lineHeight:1.15,fontWeight:850,letterSpacing:"-.6px"}}>Listing Submitted!</h2>
-            <p style={{margin:"0 0 20px",fontSize:14,lineHeight:1.55,color:"#64748B"}}>Your product listing has been successfully submitted.</p>
+            <button type="button" aria-label="Close" onClick={() => setSuccessStatus(null)} style={{position:"absolute",right:13,top:12,width:36,height:36,border:0,borderRadius:18,background:"rgba(148,163,184,.12)",color:"#E2E8F0",fontSize:23,cursor:"pointer"}}>×</button>
+            <div aria-hidden="true" style={{width:82,height:82,margin:"3px auto 13px",borderRadius:44,display:"grid",placeItems:"center",background:"radial-gradient(circle,#16A34A 0%,#04752D 72%)",border:"5px solid #86EFAC",boxShadow:"0 0 0 8px rgba(34,197,94,.12),0 0 28px rgba(34,197,94,.4)",color:"#FFFFFF",fontSize:48,fontWeight:900}}>✓</div>
+            <h2 id="listing-success-title" style={{margin:"0 0 7px",fontSize:29,lineHeight:1.15,fontWeight:850,letterSpacing:"-.7px"}}>Listing <span style={{color:"#D946EF"}}>Submitted!</span></h2>
+            <p style={{margin:"0 0 20px",fontSize:14,lineHeight:1.55,color:"#CBD5E1"}}>Your product listing has been successfully posted.</p>
 
-            <div style={{display:"flex",alignItems:"center",gap:13,padding:"15px 16px",marginBottom:14,border:"1px solid #A7E3B5",borderRadius:15,background:"#F0FFF4",textAlign:"left"}}>
-              <span aria-hidden="true" style={{width:42,height:42,flex:"0 0 42px",display:"grid",placeItems:"center",borderRadius:12,background:"#DCFCE7",color:"#16A34A",fontSize:25}}>◷</span>
-              <div>
-                <strong style={{display:"block",fontSize:15,color:"#166534",marginBottom:3}}>Review & Approval</strong>
-                <p style={{margin:0,fontSize:13,lineHeight:1.5,color:"#365B45"}}>{successStatus === "approved" ? "Your listing is approved and visible in the marketplace." : <>Our team aims to review your listing within <strong>5 minutes</strong>.</>}</p>
+            <div style={{display:"flex",alignItems:"center",gap:13,padding:"15px 14px",marginBottom:14,border:"2px solid #A855F7",borderRadius:17,background:"linear-gradient(110deg,rgba(88,28,135,.22),rgba(15,23,42,.72))",boxShadow:"0 0 17px rgba(168,85,247,.12)",textAlign:"left"}}>
+              <span aria-hidden="true" style={{width:48,height:48,flex:"0 0 48px",display:"grid",placeItems:"center",borderRadius:13,background:"rgba(126,34,206,.28)",color:"#D8B4FE",fontSize:29}}>◴</span>
+              <div style={{minWidth:0}}>
+                <strong style={{display:"block",fontSize:17,color:"#F8FAFC",marginBottom:4}}>Review & Approval</strong>
+                <p style={{margin:0,fontSize:13,lineHeight:1.5,color:"#E2E8F0"}}>Your listing will be reviewed and approved within <strong style={{display:"inline-block",whiteSpace:"nowrap",borderRadius:20,padding:"3px 9px",background:"#FACC15",color:"#171717",fontSize:13}}>3–5 minutes.</strong></p>
               </div>
             </div>
 
-            <div style={{padding:16,border:"1px solid #E9D5FF",borderRadius:15,background:"#FCFAFF",textAlign:"left"}}>
-              <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:8}}>
-                <span aria-hidden="true" style={{width:34,height:34,display:"grid",placeItems:"center",borderRadius:10,background:"#F3E8FF",color:"#7E22CE",fontSize:19}}>☷</span>
-                <strong style={{fontSize:16}}>Next Step</strong>
+            <div style={{padding:15,border:"1px solid #343653",borderRadius:17,background:"rgba(15,18,35,.82)",textAlign:"left"}}>
+              <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:8}}>
+                <span aria-hidden="true" style={{width:38,height:38,display:"grid",placeItems:"center",borderRadius:12,background:"rgba(126,34,206,.3)",color:"#D8B4FE",fontSize:22}}>◇</span>
+                <strong style={{fontSize:19,color:"#F8FAFC"}}>Next Step</strong>
               </div>
-              <p style={{margin:"0 0 13px",fontSize:13,lineHeight:1.55,color:"#475569"}}>Go to your Dashboard and open <strong style={{color:"#7E22CE"}}>My Products</strong> to check your listing status.</p>
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:9}}>
-                <div style={{padding:11,borderRadius:12,background:"#ECFDF3",border:"1px solid #BBF7D0"}}>
-                  <strong style={{display:"block",fontSize:13,color:"#15803D",marginBottom:4}}>✓ Approved</strong>
-                  <span style={{fontSize:11,lineHeight:1.4,color:"#3F654B"}}>Live and visible in the marketplace.</span>
+              <p style={{margin:"0 0 13px",fontSize:14,lineHeight:1.55,color:"#E2E8F0"}}>Go to your Dashboard and open <strong style={{color:"#D946EF"}}>My Products</strong> to check the status of your listing.</p>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:9}}>
+                <div style={{padding:11,borderRadius:13,background:"rgba(20,83,45,.32)",border:"1.5px solid #22C55E"}}>
+                  <strong style={{display:"block",fontSize:14,color:"#86EFAC",marginBottom:4}}>✓ Approved</strong>
+                  <span style={{fontSize:12,lineHeight:1.4,color:"#E2E8F0"}}>Your listing is live and visible in the marketplace.</span>
                 </div>
-                <div style={{padding:11,borderRadius:12,background:"#FFFBEB",border:"1px solid #FDE68A"}}>
-                  <strong style={{display:"block",fontSize:13,color:"#A16207",marginBottom:4}}>◷ Pending</strong>
-                  <span style={{fontSize:11,lineHeight:1.4,color:"#785B25"}}>Still waiting for admin review.</span>
+                <div style={{padding:11,borderRadius:13,background:"rgba(113,63,18,.28)",border:"1.5px solid #EAB308"}}>
+                  <strong style={{display:"block",fontSize:14,color:"#FACC15",marginBottom:4}}>◷ Pending</strong>
+                  <span style={{fontSize:12,lineHeight:1.4,color:"#E2E8F0"}}>Your listing is under review (usually within 3–5 minutes).</span>
                 </div>
               </div>
             </div>
 
-            <Link href="/my-products" onClick={() => setSuccessStatus(null)} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:10,width:"100%",minHeight:54,marginTop:18,padding:"13px 16px",borderRadius:13,background:"linear-gradient(110deg,#6D28D9,#7E22CE)",color:"#FFFFFF",fontSize:15,fontWeight:800,textDecoration:"none",boxShadow:"0 8px 20px rgba(109,40,217,.22)"}}>
+            <Link href="/my-products" onClick={() => setSuccessStatus(null)} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:10,width:"100%",minHeight:57,marginTop:17,padding:"13px 14px",border:"2px solid #C084FC",borderRadius:15,background:"linear-gradient(100deg,#7E22CE,#6B21A8,#7E22CE)",color:"#FFFFFF",fontSize:17,fontWeight:850,textDecoration:"none",boxShadow:"0 0 22px rgba(168,85,247,.3)"}}>
               ▦ &nbsp; Go to My Products <span aria-hidden="true">→</span>
             </Link>
-            <button type="button" onClick={() => setSuccessStatus(null)} style={{width:"100%",minHeight:48,marginTop:9,padding:"11px 16px",borderRadius:13,border:"1px solid #D8B4FE",background:"#FFFFFF",color:"#6D28D9",fontSize:14,fontWeight:750,cursor:"pointer"}}>＋ &nbsp; Post Another Listing</button>
+            <button type="button" onClick={() => setSuccessStatus(null)} style={{width:"100%",minHeight:49,marginTop:9,padding:"11px 14px",borderRadius:15,border:"1.5px solid #A78BFA",background:"rgba(15,23,42,.62)",color:"#F8FAFC",fontSize:15,fontWeight:750,cursor:"pointer"}}>＋ &nbsp; Post Another Listing</button>
           </section>
         </div>
       )}
