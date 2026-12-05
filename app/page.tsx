@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { trackMarketplaceEvent } from "@/lib/analytics";
+import { fetchPHCityMunicipalities, normalizeLocationName } from "@/lib/philippine-locations";
 
 type Announcement = { id: string; title: string; body: string; url: string; created_at: string };
 
@@ -42,14 +43,6 @@ type Product = {
   created_at?: string;
   product_images?: { image_url: string; sort_order: number }[];
 };
-
-function normalizeLocationName(value: string) {
-  return String(value || "")
-    .toLocaleLowerCase()
-    .replace(/^(city of|municipality of|municipality of the|city)\\s+/i, "")
-    .replace(/\\s+/g, " ")
-    .trim();
-}
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -93,18 +86,10 @@ export default function Home() {
     let active = true;
     const loadOfficialCityMunicipalities = async () => {
       try {
-        const response = await fetch("https://psgc.cloud/api/v2/cities-municipalities");
-        if (!response.ok) throw new Error("PSGC location list unavailable");
-        const payload = await response.json();
-        const rows = Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : [];
-        const normalized = rows.map((item: any) => ({
-          name: String(item.name || "").trim(),
-          province: String(typeof item.province === "string" ? item.province : item.province?.name || "").trim(),
-          region: String(typeof item.region === "string" ? item.region : item.region?.name || "").trim()
-        })).filter((item: {name:string}) => item.name);
-        if (active && normalized.length) setOfficialCityMunicipalities(normalized);
+        const locations = await fetchPHCityMunicipalities();
+        if (active) setOfficialCityMunicipalities(locations);
       } catch (error) {
-        console.warn("Official city/municipality list could not be loaded; using seller location records.", error);
+        console.warn("Official city/municipality list unavailable; using saved seller locations.", error);
       }
     };
     void loadOfficialCityMunicipalities();
