@@ -55,16 +55,26 @@ export default function PartnersPage() {
 
   return (
     <main style={{ minHeight: "100vh", background: "#f3f6fb", color: "#0f172a" }}>
-      <header style={{ position: "sticky", top: 0, zIndex: 20, background: "rgba(255,255,255,.96)", borderBottom: "1px solid #e2e8f0", backdropFilter: "blur(12px)" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", minHeight: 68, padding: "0 22px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, color: "#0f172a", textDecoration: "none", fontSize: 15, fontWeight: 950, letterSpacing: "-.3px" }}>
-            <img src="/sole-market-logo.svg" alt="" style={{ width: 34, height: 34, objectFit: "contain" }} /> SOLE MARKET <span style={{ color: "#2563eb" }}>PH</span>
+      <header className="site-header">
+        <div className="header-inner">
+          <Link className="brand" href="/" aria-label="Sole Market PH home">
+            <img className="brand-mark-image" src="/sole-market-logo.svg" alt="Sole Market PH logo" />
+            <span>SOLE MARKET <b>PH</b></span>
           </Link>
-          <nav aria-label="Partners navigation" style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 12, fontWeight: 800 }}>
-            <Link href="/" style={{ color: "#475569", textDecoration: "none" }}>Marketplace</Link>
-            <span style={{ color: "#2563eb" }}>Partners</span>
-            <Link href="/community" style={{ color: "#475569", textDecoration: "none" }}>Community</Link>
+          <nav className="main-nav" aria-label="Main navigation">
+            <Link href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 5 5h14l2 5.5M4 10.5V20h16v-9.5M3 10.5c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg><span>Marketplace</span></Link>
+            <Link href="/apparel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 12 2l4 2 4 2-2 5-2-1v10H8V10l-2 1-2-5 4-2Z"/></svg><span>Essentials</span></Link>
+            <Link href="/community"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.4-4 2.7-6 6.5-6s6.1 2 6.5 6M15 14.5c3.5-.2 5.5 1.5 6 4.5"/></svg><span>Community</span></Link>
+            <Link className="nav-active" href="/partners"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6"/></svg><span>Partners</span></Link>
+            <Link className="main-nav-company-link" href="/company-legal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
+              <span>Company &amp; Legal</span>
+            </Link>
           </nav>
+          <div className="header-actions">
+            <Link className="btn" href="/seller">+ Post a Product</Link>
+            <Link className="profile-link" href="/dashboard">My Profile</Link>
+          </div>
         </div>
       </header>
       <section style={{ background: "linear-gradient(135deg,#071426 0%,#0b2342 58%,#102f58 100%)", color: "#fff", padding: "clamp(42px,7vw,82px) 22px 58px" }}>
