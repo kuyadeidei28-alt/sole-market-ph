@@ -302,11 +302,6 @@ export default function Seller() {
                 <div className="listing-price-wrap"><span>₱</span><input id="listing-price" required type="number" min="1" step="0.01" value={price} onChange={e => setPrice(e.target.value)} placeholder="e.g. 5,000" /></div>
               </div>
               <div className="listing-field">
-                <label htmlFor="listing-seller">Profile / Shop Name</label>
-                <input id="listing-seller" value={seller} onChange={e => setSeller(e.target.value)} placeholder="Enter your shop or profile name" />
-                <small>This name appears publicly on your product listing.</small>
-              </div>
-              <div className="listing-field">
                 <label htmlFor="listing-messenger">Messenger link <em>*</em></label>
                 <input id="listing-messenger" required type="url" value={messenger} onChange={e => setMessenger(e.target.value)} placeholder="https://m.me/yourpage" />
                 <small>Buyers can tap this link to message you about the product.</small>
