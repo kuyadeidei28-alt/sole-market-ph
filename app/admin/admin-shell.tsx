@@ -22,6 +22,7 @@ const desktopGroups = [
     { href: "/admin/announcements", label: "Announcements", icon: "◉" },
   ]},
   { label: "SECURITY", items: [
+    { href: "/admin/activity-logs", label: "Admin Activity Log", icon: "≡" },
     { href: "/admin/security", label: "Admin Security", icon: "◇" },
   ]},
 ];
