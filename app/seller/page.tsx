@@ -8,7 +8,7 @@ export default function Seller() {
   const [title, setTitle] = useState("");
   const [brand, setBrand] = useState("");
   const [category, setCategory] = useState("Basketball Shoes");
-  const [listingType, setListingType] = useState<"on_hand" | "pre_order">("on_hand");
+  const [listingType, setListingType] = useState<"on_hand">("on_hand");
   const [estimatedArrival, setEstimatedArrival] = useState("");
   const [size, setSize] = useState("");
   const [price, setPrice] = useState("");
@@ -109,10 +109,6 @@ export default function Seller() {
     }
     if (submitting) return;
 
-    if (listingType === "pre_order") {
-      setMessage("Pre-Order is not available yet. Please choose On Hand — Ready stock.");
-      return;
-    }
     if (photos.length > 4) {
       setMessage("You can upload a maximum of 4 product photos.");
       return;
@@ -189,8 +185,8 @@ export default function Seller() {
         seller_name: seller.trim() || null,
         seller_account_name: sellerAccountName || null,
         image_url: imageUrl,
-        listing_type: listingType,
-        estimated_arrival: listingType === "pre_order" ? estimatedArrival : null,
+        listing_type: "on_hand",
+        estimated_arrival: null,
         status: "pending"
       }).select("id,status").single();
 
@@ -222,12 +218,9 @@ export default function Seller() {
         }
       }
 
-      const listingLabel = listingType === "pre_order" ? "PRE-ORDER" : "ON HAND";
       setMessage(createdProduct?.status === "approved"
-        ? listingType === "pre_order"
-          ? `Pre-Order listing saved with ${uploadedImages.length} photo(s). It remains hidden from buyers while the Pre-Order section is Coming Soon.`
-          : `Listing posted successfully with ${uploadedImages.length} photo(s)! Your product is now ON HAND.`
-        : `${listingLabel} listing submitted with ${uploadedImages.length} photo(s)! It is pending admin review.`);
+        ? `Listing posted successfully with ${uploadedImages.length} photo(s)! Your product is now ON HAND.`
+        : `ON HAND listing submitted with ${uploadedImages.length} photo(s)! It is pending admin review.`);
 
       setTitle(""); setBrand(""); setCategory("Basketball Shoes"); setListingType("on_hand"); setEstimatedArrival(""); setSize(""); setPrice("");
       setDescription(""); setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
@@ -294,16 +287,12 @@ export default function Seller() {
               </div>
               <div className="listing-field">
                 <label htmlFor="listing-type">Listing type <em>*</em></label>
-                <select id="listing-type" required value={listingType} onChange={e => setListingType(e.target.value as "on_hand" | "pre_order")}>
+                <select id="listing-type" required value={listingType} onChange={() => setListingType("on_hand")}>
                   <option value="on_hand">On Hand — Ready stock</option>
                   <option value="pre_order" disabled>Pre-Order — Advance order (NOT AVAILABLE YET)</option>
                 </select>
                 <small>Pre-Order is coming soon and cannot be selected or submitted yet.</small>
               </div>
-              {listingType === "pre_order" && <div className="listing-field">
-                <label htmlFor="listing-eta">Estimated arrival date (ETA) <em>*</em></label>
-                <input id="listing-eta" required type="date" min={new Date().toISOString().slice(0, 10)} value={estimatedArrival} onChange={e => setEstimatedArrival(e.target.value)} />
-              </div>}
               <div className="listing-field">
                 <label htmlFor="listing-category">Category <em>*</em></label>
                 <select id="listing-category" value={category} onChange={e => setCategory(e.target.value)}>
@@ -390,7 +379,7 @@ export default function Seller() {
               <p>✓ &nbsp;Provide accurate brand, size, and price details.</p>
               <p>✓ &nbsp;No counterfeit, replica, or misleading listings.</p>
             </div>
-            <p className="listing-onhand-note"><strong>Listing status:</strong> {listingType === "pre_order" ? <>This listing will be marked <b>Pre-Order</b> and remain hidden from buyers while the section is Coming Soon.</> : <>This listing will be marked <b>On Hand</b> and shown after approval.</>}</p>
+            <p className="listing-onhand-note"><strong>Listing status:</strong> This listing will be marked <b>On Hand</b> and shown after approval. Pre-Order is coming soon and is not available yet.</p>
           </section>
 
           {authChecked && signedInEmail && verificationStatus !== "verified" ? (
