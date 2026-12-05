@@ -458,7 +458,7 @@ export default function Home() {
                       <div className="seller-identity"><div className="seller-identity-main">{p.seller_avatar_url ? <img className="seller-avatar-mini" src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="seller-avatar-mini seller-avatar-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}<div className="seller-identity-text"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span></div></div></div>
                     </div>
                     {p.courier_options && p.courier_options.length > 0 && (
-                      <div className="listing-couriers">
+                      <div className="listing-couriers" style={{ border: "1.5px solid #DC2626" }}>
                         <div className="listing-couriers-heading">AVAILABLE COURIER</div>
                         <div className="listing-courier-chips">
                           {p.courier_options.map(courier => <span className="listing-courier-chip" key={courier}>{courier}</span>)}
