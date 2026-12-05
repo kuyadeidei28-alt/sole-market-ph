@@ -4991,3 +4991,9 @@ html body .product-info-compact .listing-couriers{
     white-space: nowrap !important;
   }
 }
+
+
+/* Red outline for the seller's Available Courier panel on marketplace cards. */
+.marketplace-page .listing-couriers {
+  border: 1.5px solid #DC2626 !important;
+}
