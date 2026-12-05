@@ -3634,8 +3634,8 @@ html body .seller-layout .mobile-menu-button {
   min-width:0 !important;
   margin:4px 0 7px !important;
   padding:0 !important;
-  border:0 !important;
-  border-radius:0 !important;
+  border:1.5px solid #DC2626 !important;
+  border-radius:12px !important;
   background:transparent !important;
   overflow:hidden !important;
 }
