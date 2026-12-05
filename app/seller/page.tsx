@@ -352,7 +352,7 @@ export default function Seller() {
                     </ol>
                     <p style={{margin:"14px 0 0",color:"#64748B"}}>Make sure your link is correct and accessible before submitting your listing.</p>
                   </div>
-                </details>      </details>
+                </details>
               </div>
               <div className="listing-field listing-field-full listing-courier-field">
                 <label>Delivery Options / Available Couriers</label>
