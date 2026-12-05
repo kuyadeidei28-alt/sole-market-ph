@@ -118,14 +118,6 @@ export default function Dashboard() {
           </article>
 
           <article className="seller-dashboard-card">
-            <span className="seller-dashboard-card-icon">⌖</span>
-            <span className="seller-dashboard-card-kicker">COMMUNITY</span>
-            <h2>Seller Directory</h2>
-            <p>Discover sellers and browse their approved listings.</p>
-            <Link className="seller-dashboard-action" href="/sellers">Browse Sellers <span>→</span></Link>
-          </article>
-
-          <article className="seller-dashboard-card">
             <span className="seller-dashboard-card-icon">↗</span>
             <span className="seller-dashboard-card-kicker">PARTNER PROGRAM</span>
             <h2>Referral Dashboard</h2>
