@@ -256,7 +256,7 @@ export default function Seller() {
 
         <div className="listing-intro">
           <div>
-            <h2>Create a Product Listing</h2>
+            <h2>Create a Product Listing for Free</h2>
             <p>
               {authChecked
                 ? signedInEmail
