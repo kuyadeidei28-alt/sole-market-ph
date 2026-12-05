@@ -4997,3 +4997,10 @@ html body .product-info-compact .listing-couriers{
 .marketplace-page .listing-couriers {
   border: 1.5px solid #DC2626 !important;
 }
+
+
+/* Final override: keep the Available Courier panel outline red in compact marketplace cards. */
+.marketplace-page .product-info-compact .listing-couriers {
+  border: 1.5px solid #DC2626 !important;
+  border-radius: 15px !important;
+}
