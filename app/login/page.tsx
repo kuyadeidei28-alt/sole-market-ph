@@ -31,7 +31,25 @@ export default function Login() {
     const params = new URLSearchParams(window.location.search);
     const redirect = params.get("redirect") || "";
     const safeSharedStorePath = /^\/s\/[A-Za-z0-9_-]{40,100}$/.test(redirect) || /^\/seller-stock\/[0-9a-fA-F-]{36}$/.test(redirect) ? redirect : null;
-    router.replace(!adminError && adminResult === true ? "/admin/security" : safeSharedStorePath || "/dashboard");
+
+    if (!adminError && adminResult === true) {
+      router.replace("/admin/security");
+      router.refresh();
+      return;
+    }
+
+    // Require every regular seller to complete verification and receive approval.
+    const { data: verification, error: verificationError } = await supabase
+      .from("seller_verifications")
+      .select("status")
+      .eq("seller_id", sessionData.session.user.id)
+      .maybeSingle();
+
+    if (verificationError || verification?.status !== "verified") {
+      router.replace("/verification");
+    } else {
+      router.replace(safeSharedStorePath || "/dashboard");
+    }
     router.refresh();
   }
 
@@ -115,7 +133,7 @@ export default function Login() {
       setMessage(error.message);
     } else {
       setMessage(
-        "Account created successfully! Check your email if confirmation is enabled, then log in."
+        "Account created successfully! Check your email if confirmation is enabled. After logging in, complete Seller Verification and wait for Admin approval before accessing seller tools."
       );
     }
   }
