@@ -30,7 +30,7 @@ export default function Login() {
 
     const params = new URLSearchParams(window.location.search);
     const redirect = params.get("redirect") || "";
-    const safeSharedStorePath = /^\/s\/[A-Za-z0-9_-]{40,100}$/.test(redirect) ? redirect : null;
+    const safeSharedStorePath = /^\/s\/[A-Za-z0-9_-]{40,100}$/.test(redirect) || /^\/seller-stock\/[0-9a-fA-F-]{36}$/.test(redirect) ? redirect : null;
     router.replace(!adminError && adminResult === true ? "/admin/security" : safeSharedStorePath || "/dashboard");
     router.refresh();
   }
