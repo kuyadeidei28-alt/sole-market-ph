@@ -20,9 +20,9 @@ export default function ShareStorePage() {
       <section style={{maxWidth:720,margin:"0 auto",background:"#1b2433",border:"1px solid #66518c",borderRadius:22,padding:"clamp(22px,5vw,42px)",boxShadow:"0 20px 60px rgba(0,0,0,.3)"}}>
         <span style={{fontSize:12,letterSpacing:2,color:"#c4b5fd",fontWeight:900}}>SELLER TOOLS</span>
         <h1 style={{fontSize:"clamp(30px,5vw,44px)",lineHeight:1.1,margin:"12px 0",color:"#fff"}}>Share Your Stock</h1>
-        <p style={{color:"#d5deea",lineHeight:1.65}}>Create a private link to show customers your approved, available On-Hand listings. Buyers can browse this collection for free without creating an account.</p>
+        <p style={{color:"#d5deea",lineHeight:1.65}}>Create a private link to share your approved On-Hand listings. Only sellers with an active Silver membership can create links. Buyers must sign up and log in to view a shared collection.</p>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:12,margin:"24px 0",color:"#e2e8f0",fontSize:14}}>
-          <span>✓ Approved On-Hand listings only</span><span>✓ Not publicly searchable</span><span>✓ Expires after 30 days</span><span>✓ Revoke access whenever you need</span>
+          <span>✓ Approved On-Hand listings only</span><span>✓ Silver membership required</span><span>✓ Buyers must log in</span><span>✓ Expires after 30 days</span><span>✓ Revoke access whenever you need</span>
         </div>
         <ShareStoreActions />
       </section>
