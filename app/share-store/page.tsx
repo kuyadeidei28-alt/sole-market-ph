@@ -20,9 +20,17 @@ export default function ShareStorePage() {
       <section style={{maxWidth:720,margin:"0 auto",background:"#1b2433",border:"1px solid #66518c",borderRadius:22,padding:"clamp(22px,5vw,42px)",boxShadow:"0 20px 60px rgba(0,0,0,.3)"}}>
         <span style={{fontSize:12,letterSpacing:2,color:"#c4b5fd",fontWeight:900}}>SELLER TOOLS</span>
         <h1 style={{fontSize:"clamp(30px,5vw,44px)",lineHeight:1.1,margin:"12px 0",color:"#fff"}}>Share Your Stock</h1>
-        <p style={{color:"#d5deea",lineHeight:1.65}}>Create a private link to share your approved On-Hand listings. Only sellers with an active Silver membership can create links. Buyers must sign up and log in to view a shared collection.</p>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:12,margin:"24px 0",color:"#e2e8f0",fontSize:14}}>
-          <span>✓ Approved On-Hand listings only</span><span>✓ Silver membership required</span><span>✓ Buyers must log in</span><span>✓ Expires after 30 days</span><span>✓ Revoke access whenever you need</span>
+        <p style={{color:"#d5deea",lineHeight:1.65}}>Create a private, time-limited link to share your approved On-Hand collection with customers through Messenger.</p>
+        <div style={{display:"flex",alignItems:"flex-start",gap:12,margin:"22px 0 18px",padding:"16px 18px",border:"1px solid rgba(96,165,250,.55)",borderLeft:"4px solid #60a5fa",borderRadius:12,background:"rgba(37,99,235,.12)"}}>
+          <span aria-hidden="true" style={{fontSize:20,lineHeight:1}}>✦</span>
+          <div>
+            <strong style={{display:"block",color:"#fff",fontSize:15,marginBottom:5}}>Exclusive Silver Member Feature</strong>
+            <p style={{margin:0,color:"#d5deea",fontSize:14,lineHeight:1.55}}>An active Silver membership is required to create and manage a Private Store Link. New sellers and users who have not subscribed to Silver yet can view the feature details, but must subscribe to Silver first to unlock access.</p>
+            <Link href="/subscription" style={{display:"inline-flex",alignItems:"center",gap:6,marginTop:10,color:"#93c5fd",fontSize:14,fontWeight:800,textDecoration:"none"}}>View Silver Membership <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:12,margin:"20px 0 24px",color:"#e2e8f0",fontSize:14}}>
+          <span>✓ Approved On-Hand listings only</span><span>✓ Active Silver membership required</span><span>✓ Buyers must log in</span><span>✓ Expires after 30 days</span><span>✓ Revoke access whenever you need</span>
         </div>
         <ShareStoreActions />
       </section>
