@@ -940,13 +940,13 @@ export default function MyProducts() {
             >
               ＋ Post a Product
             </Link>
-            <button
-              type="button"
+            <Link
               className="share-stock-button"
-              onClick={() => setMessage("Private stock sharing is not enabled yet. Your listings remain private.")}
+              href="/share-store"
+              aria-label="Open private Share Your Stock tools"
             >
               <span aria-hidden="true">♧</span> Share Your Stock
-            </button>
+            </Link>
           </div>
         </div>
 
