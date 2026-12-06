@@ -795,12 +795,14 @@ export default function MyProducts() {
           color:#fff!important;
         }
         .my-products-dark .mobile-overlay{background:rgba(10,2,22,.78)!important}
-        .seller-header-actions{display:flex;align-items:stretch;gap:12px;flex:0 0 auto}
-        .seller-header-actions .post-button,.share-stock-button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:1;padding:12px 18px!important;border-radius:12px!important;font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap;box-sizing:border-box;text-decoration:none}
+        .seller-header-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:15px!important;flex-wrap:wrap!important;width:100%;margin-bottom:18px}
+        .seller-header-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:10px!important;flex:0 1 440px!important;min-width:0!important}
+        .seller-header-actions .post-button,.seller-header-actions .share-stock-button{width:100%!important;min-width:0!important;min-height:52px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;padding:11px 12px!important;border-radius:13px!important;font-size:14px!important;font-weight:800!important;line-height:1.2!important;white-space:normal!important;text-align:center!important;box-sizing:border-box!important;text-decoration:none!important}
         .my-products-dark .seller-header-actions .post-button{background:linear-gradient(110deg,#087cf0,#064de5)!important;border:1.5px solid #2994ff!important;color:#fff!important;box-shadow:0 5px 16px rgba(0,103,255,.22)!important}
-        .my-products-dark .share-stock-button{background:linear-gradient(110deg,#5b16c8,#8b12d9)!important;border:1.5px solid #d58aff!important;color:#fff!important;box-shadow:0 5px 16px rgba(155,40,220,.2);cursor:pointer}
-        .my-products-dark .share-stock-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-        @media(max-width:768px){.seller-header-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:10px}.seller-header-actions .post-button,.share-stock-button{width:100%;min-width:0;min-height:48px;padding:10px 8px!important;font-size:clamp(11px,3.2vw,14px);white-space:normal;text-align:center}}
+        .my-products-dark .seller-header-actions .share-stock-button{background:linear-gradient(110deg,#5b16c8,#8b12d9)!important;border:1.5px solid #d58aff!important;color:#fff!important;box-shadow:0 5px 16px rgba(155,40,220,.2)!important;cursor:pointer}
+        .my-products-dark .seller-header-actions .share-stock-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+        @media(max-width:768px){.seller-header-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important}.seller-header-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:none!important;flex:1 1 auto!important;gap:9px!important}.seller-header-actions .post-button,.seller-header-actions .share-stock-button{min-height:58px!important;padding:10px 8px!important;font-size:clamp(12px,3.3vw,14px)!important}}
+        @media(max-width:380px){.seller-header-actions{grid-template-columns:1fr!important}.seller-header-actions .post-button,.seller-header-actions .share-stock-button{min-height:48px!important}}
 
       `}</style>
 
@@ -906,16 +908,7 @@ export default function MyProducts() {
           ☰ Menu
         </button>
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "15px",
-            marginBottom: "18px"
-          }}
-        >
+        <div className="seller-header-row">
           <div>
             <h1 className="page-heading" style={{ fontSize: "32px", margin: 0 }}>
               ◇ My Products
@@ -944,6 +937,7 @@ export default function MyProducts() {
               className="share-stock-button"
               href="/share-store"
               aria-label="Open private Share Your Stock tools"
+              style={{background:"linear-gradient(110deg,#5b16c8,#8b12d9)",border:"1.5px solid #d58aff",color:"#fff",boxShadow:"0 5px 16px rgba(155,40,220,.2)",borderRadius:"13px",padding:"11px 12px",minHeight:"52px",display:"inline-flex",alignItems:"center",justifyContent:"center",gap:"9px",fontSize:"14px",fontWeight:800,lineHeight:1.2,textDecoration:"none",boxSizing:"border-box",width:"100%",minWidth:0,whiteSpace:"normal",textAlign:"center"}}
             >
               <span aria-hidden="true">♧</span> Share Your Stock
             </Link>
