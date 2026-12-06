@@ -5295,3 +5295,30 @@ html body .product-info-compact .listing-couriers{
   .subscription-benefit-plan strong { font-size:9px; }
   .subscription-benefit-details li { font-size:9px; }
 }
+
+/* Payment & Subscription History accordion: collapsed until its heading is tapped. */
+.subscription-history-toggle {
+  display:flex !important;
+  align-items:center !important;
+  width:100% !important;
+  margin:0 !important;
+  padding:0 0 13px !important;
+  border:0 !important;
+  list-style:none !important;
+  cursor:pointer !important;
+  user-select:none;
+}
+.subscription-history-toggle::-webkit-details-marker { display:none !important; }
+.subscription-history-toggle::marker { content:"" !important; }
+.subscription-history-toggle h2 { flex:1 1 auto; }
+.subscription-history-panel-chevron {
+  flex:0 0 auto;
+  margin-left:auto;
+  color:#64748b !important;
+  font-size:22px !important;
+  line-height:1;
+  transition:transform .18s ease;
+}
+.subscription-history-panel[open] .subscription-history-toggle { margin-bottom:15px !important; }
+.subscription-history-panel[open] .subscription-history-panel-chevron { transform:rotate(180deg); }
+.subscription-history-content { display:block; }
