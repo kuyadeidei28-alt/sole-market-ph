@@ -802,7 +802,8 @@ export default function MyProducts() {
         .my-products-dark .seller-header-actions .share-stock-button{background:linear-gradient(110deg,#5b16c8,#8b12d9)!important;border:1.5px solid #d58aff!important;color:#fff!important;box-shadow:0 5px 16px rgba(155,40,220,.2)!important;cursor:pointer}
         .my-products-dark .seller-header-actions .share-stock-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
         @media(max-width:768px){.seller-header-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important}.seller-header-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:none!important;flex:1 1 auto!important;gap:9px!important}.seller-header-actions .post-button,.seller-header-actions .share-stock-button{min-height:58px!important;padding:10px 8px!important;font-size:clamp(12px,3.3vw,14px)!important}}
-        @media(max-width:380px){.seller-header-actions{grid-template-columns:1fr!important}.seller-header-actions .post-button,.seller-header-actions .share-stock-button{min-height:48px!important}}
+        /* Keep the two primary actions side by side on narrow phones too. */
+        @media(max-width:380px){.seller-header-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.seller-header-actions .post-button,.seller-header-actions .share-stock-button{min-height:48px!important;padding:9px 5px!important;font-size:12px!important;white-space:normal!important}}
 
       `}</style>
 
