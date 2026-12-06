@@ -475,6 +475,9 @@ export default function Home() {
                     </a>
                     )}
                     {!p.messenger_url && <span className="message-seller-btn" aria-disabled="true" style={{opacity:.65,cursor:"default"}}>Seller contact unavailable</span>}
+                    {sellerMemberships[p.seller_id] === "silver" && (
+                      <Link className="seller-stock-link" href={`/seller-stock/${p.seller_id}`}>View Seller's Stock <span>→</span></Link>
+                    )}
                     <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
                       <button type="button" className="report-listing-btn" onClick={() => void reportProduct(p)}>Report Listing</button>
                     </div>
@@ -553,6 +556,8 @@ export default function Home() {
       font-size:11px;
     }
   }
+  .seller-stock-link { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; box-sizing:border-box; margin-top:8px; padding:10px 12px; border:1px solid #2563eb; border-radius:10px; background:#eff6ff; color:#1d4ed8; text-decoration:none; font-size:12px; font-weight:850; }
+  .seller-stock-link:hover { background:#dbeafe; }
   .home-main { padding-top: 8px !important; }
   .announcement-marquee { display:flex; align-items:center; width:100%; min-height:42px; margin:0 0 8px; overflow:hidden; border:1px solid #991b1b; border-radius:10px; background:linear-gradient(90deg,#b91c1c,#991b1b 48%,#b91c1c); box-shadow:0 4px 12px rgba(127,29,29,.12); color:#fff; }
   .announcement-track-wrap { min-width:0; flex:1; overflow:hidden; }
