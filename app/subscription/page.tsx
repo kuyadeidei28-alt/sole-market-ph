@@ -17,7 +17,7 @@ type MembershipTier = "monthly" | "silver" | "gold";
 export default function SubscriptionPage() {
   const [loading, setLoading] = useState(true);
   const [enabled, setEnabled] = useState(false);
-  const [prices, setPrices] = useState<Record<MembershipTier, number>>({ monthly: 99, silver: 299, gold: 599 });
+  const [prices, setPrices] = useState<Record<MembershipTier, number>>({ monthly: 99, silver: 295, gold: 590 });
   const [selectedTier, setSelectedTier] = useState<MembershipTier>("monthly");
   const price = prices[selectedTier];
   const [userId, setUserId] = useState("");
@@ -90,7 +90,7 @@ export default function SubscriptionPage() {
         if (!alive) return;
 
         setEnabled(Boolean(settings.is_enabled));
-        setPrices({ monthly: Number(settings.monthly_price ?? 99), silver: Number(settings.silver_price ?? 299), gold: Number(settings.gold_price ?? 599) });
+        setPrices({ monthly: Number(settings.monthly_price ?? 99), silver: Number(settings.silver_price ?? 295), gold: Number(settings.gold_price ?? 590) });
 
         // QR storage is private: generate temporary signed URLs instead
         // of using the previously malformed public URLs.
@@ -267,6 +267,22 @@ export default function SubscriptionPage() {
             <button type="button" className={`subscription-monthly-card${selectedTier === "monthly" ? " subscription-plan-selected" : ""}`} aria-pressed={selectedTier === "monthly"} disabled={!enabled} aria-label={`Select Monthly Plan, ₱${prices.monthly.toFixed(2)} per 30 days`} onClick={() => { setSelectedTier("monthly"); setMessage(""); document.querySelector(".subscription-payment-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}><span className="subscription-monthly-popular">♨ POPULAR</span><span className="subscription-monthly-eyebrow"><span aria-hidden="true">♛</span> SELLER MEMBERSHIP</span><span className="subscription-monthly-title"><span aria-hidden="true">▦</span> MONTHLY PLAN</span><span className="subscription-monthly-price">₱{prices.monthly.toFixed(2)}</span><span className="subscription-monthly-period">per 30 days</span></button>
             <button type="button" className={`subscription-silver-card${selectedTier === "silver" ? " subscription-plan-selected" : ""}`} aria-pressed={selectedTier === "silver"} disabled={!enabled} aria-label={`Select Silver Plan, ₱${prices.silver.toFixed(2)} per 30 days`} onClick={() => { setSelectedTier("silver"); setMessage(""); document.querySelector(".subscription-payment-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}><div className="subscription-silver-content"><span className="subscription-silver-eyebrow">SELLER MEMBERSHIP</span><span className="subscription-silver-title">◇ &nbsp; SILVER PLAN</span><div className="subscription-silver-price">₱{prices.silver.toFixed(2)}</div><p>per 30 days</p></div><span className="subscription-silver-ribbon">SELECT PLAN</span></button>
             <button type="button" className={`subscription-gold-card${selectedTier === "gold" ? " subscription-plan-selected" : ""}`} aria-pressed={selectedTier === "gold"} disabled={!enabled} aria-label={`Select Gold Plan, ₱${prices.gold.toFixed(2)} per 30 days`} onClick={() => { setSelectedTier("gold"); setMessage(""); document.querySelector(".subscription-payment-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}><div className="subscription-gold-content"><span className="subscription-gold-eyebrow">SELLER MEMBERSHIP</span><span className="subscription-gold-title">♛ &nbsp; GOLD PLAN</span><div className="subscription-gold-price">₱{prices.gold.toFixed(2)}</div><p>per 30 days</p></div><span className="subscription-gold-ribbon">SELECT PLAN</span></button>
+            <section className="subscription-benefits" aria-labelledby="subscription-benefits-title">
+              <div className="subscription-benefits-heading"><span aria-hidden="true">▱</span><div><h2 id="subscription-benefits-title">Membership Plans &amp; Benefits</h2><p>Alamin ang inclusions ng bawat plan at piliin ang swak sa iyong needs.</p></div></div>
+              <article className="subscription-benefit-card subscription-benefit-monthly">
+                <div className="subscription-benefit-plan"><span className="subscription-benefit-icon">▦</span><div><h3>Monthly Plan</h3><p>Standard Seller Membership</p><strong>₱{prices.monthly.toFixed(2)} / 30 days</strong></div></div>
+                <div className="subscription-benefit-details"><b className="subscription-benefit-label">Included Benefits:</b><ul><li>Standard seller membership</li><li>Product listing gamit ang basic features</li><li>Access sa seller dashboard at order management</li></ul></div>
+              </article>
+              <article className="subscription-benefit-card subscription-benefit-silver">
+                <div className="subscription-benefit-plan"><span className="subscription-benefit-icon">◇</span><div><h3>Silver Plan</h3><p>Enhanced Seller Membership</p><strong>₱{prices.silver.toFixed(2)} / 30 days</strong></div></div>
+                <div className="subscription-benefit-details"><b className="subscription-benefit-label">✓ Lahat ng benefits ng Monthly Plan, plus:</b><ul><li><strong>Exclusive Private Store Link</strong> <span className="subscription-exclusive">🔒 EXCLUSIVE</span></li><li>Gumawa at mamahala ng sariling private stock collection</li><li>Silver membership badge sa iyong listings</li></ul></div>
+              </article>
+              <article className="subscription-benefit-card subscription-benefit-gold">
+                <div className="subscription-benefit-plan"><span className="subscription-benefit-icon">♛</span><div><h3>Gold Plan</h3><p>Premium Seller Membership</p><strong>₱{prices.gold.toFixed(2)} / 30 days</strong></div></div>
+                <div className="subscription-benefit-details"><b className="subscription-benefit-label">✓ Lahat ng benefits ng Silver Plan, plus:</b><ul><li>Gold membership badge sa iyong listings</li><li>Mas mataas na visibility sa marketplace</li><li>Priority support mula sa admin team</li><li>Access sa future premium features</li></ul></div>
+              </article>
+              <div className="subscription-benefits-note"><span aria-hidden="true">ⓘ</span><p><strong>Mahalagang Paalala:</strong> Ang Silver Plan ay upgrade ng Monthly Plan, at ang Gold Plan ay upgrade ng Silver Plan. Ibig sabihin, kasama na ang lahat ng benefits ng mas mababang plan.</p></div>
+            </section>
             <div className="subscription-detail-row"><span className="subscription-detail-icon">▱</span><span>Subscription Status</span><strong className={current ? "subscription-status-active" : "subscription-status-inactive"}>{current ? "ACTIVE · " + String(current.membership_tier || "monthly").toUpperCase() : "INACTIVE"}</strong></div>
             {current && <div className="subscription-detail-row"><span className="subscription-detail-icon">▦</span><span>Valid until</span><strong>{new Date(current.expires_at).toLocaleString()}</strong></div>}
             <div className="subscription-notice"><span className="subscription-notice-icon">ⓘ</span><p>{!enabled ? "Subscription payments are currently disabled." : "Your selected plan is reviewed manually. Your membership and listing border update automatically after admin approval."}</p></div>
