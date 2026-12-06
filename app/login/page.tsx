@@ -123,9 +123,11 @@ export default function Login() {
     if (error) {
       setMessage(error.message);
     } else {
-      setMessage(
-        "Account created successfully! Check your email if confirmation is enabled. After logging in, complete Seller Verification and wait for Admin approval before accessing seller tools."
-      );
+      // New registrations should land on the public marketplace, not the
+      // seller dashboard or verification form. Email confirmation may still
+      // be required before the user can log in to seller tools.
+      router.replace("/");
+      router.refresh();
     }
   }
 
