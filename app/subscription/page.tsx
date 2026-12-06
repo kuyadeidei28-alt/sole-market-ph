@@ -288,8 +288,9 @@ export default function SubscriptionPage() {
             <div className="subscription-notice"><span className="subscription-notice-icon">ⓘ</span><p>{!enabled ? "Subscription payments are currently disabled." : "Your selected plan is reviewed manually. Your membership and listing border update automatically after admin approval."}</p></div>
             <div className="subscription-admin-note"><span>♢</span><p>Payment submissions are manually verified by SOLE MARKET PH admin.</p></div>
           </section>
-          <section className="subscription-panel subscription-history-panel">
-            <div className="subscription-panel-heading"><span>▤</span><h2>Payment & Subscription History</h2></div>
+          <details className="subscription-panel subscription-history-panel">
+            <summary className="subscription-panel-heading subscription-history-toggle"><span>▤</span><h2>Payment & Subscription History</h2><span className="subscription-history-panel-chevron">⌄</span></summary>
+            <div className="subscription-history-content">
             <p className="subscription-history-hint">Tap any record to view its details.</p>
             {payments.length === 0 && subscriptions.length === 0 ? <p className="subscription-empty">No payment or subscription history yet.</p> : <div className="subscription-history-list">
               {payments.map((p) => <details key={`payment-${p.id}`} className="subscription-history-record">
@@ -301,7 +302,8 @@ export default function SubscriptionPage() {
                 <div className="subscription-history-record-details"><p><span>Started</span><strong>{s.started_at ? new Date(s.started_at).toLocaleString() : "—"}</strong></p><p><span>Expires</span><strong>{s.expires_at ? new Date(s.expires_at).toLocaleString() : "—"}</strong></p></div>
               </details>)}
             </div>}
-          </section>
+            </div>
+          </details>
         </div>
         {enabled && <section className="subscription-panel subscription-payment-panel">
           <div className="subscription-panel-heading"><span>▣</span><h2>Renew Your Subscription</h2></div><p className="subscription-section-description">Selected plan: <strong>{selectedTier.toUpperCase()}</strong>. Scan the QR code for your selected payment method and pay exactly ₱{price.toFixed(2)} for 30 days.</p>
