@@ -795,13 +795,14 @@ export default function MyProducts() {
           color:#fff!important;
         }
         .my-products-dark .mobile-overlay{background:rgba(10,2,22,.78)!important}
-      `}        .seller-header-actions{display:flex;align-items:stretch;gap:12px;flex:0 0 auto}
+        .seller-header-actions{display:flex;align-items:stretch;gap:12px;flex:0 0 auto}
         .seller-header-actions .post-button,.share-stock-button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:1;padding:12px 18px!important;border-radius:12px!important;font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap;box-sizing:border-box}
         .my-products-dark .seller-header-actions .post-button{background:linear-gradient(110deg,#087cf0,#064de5)!important;border:1.5px solid #2994ff!important;color:#fff!important;box-shadow:0 5px 16px rgba(0,103,255,.22)!important}
         .my-products-dark .share-stock-button{background:linear-gradient(110deg,#5b16c8,#8b12d9)!important;border:1.5px solid #d58aff!important;color:#fff!important;box-shadow:0 5px 16px rgba(155,40,220,.2);cursor:pointer}
         .my-products-dark .share-stock-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
         @media(max-width:768px){.seller-header-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:10px}.seller-header-actions .post-button,.share-stock-button{width:100%;min-width:0;min-height:48px;padding:10px 8px!important;font-size:clamp(11px,3.2vw,14px);white-space:normal;text-align:center}}
-</style>
+
+      `}</style>
 
       {mobileMenuOpen && (
         <button
