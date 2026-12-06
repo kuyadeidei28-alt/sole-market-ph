@@ -283,8 +283,22 @@ export default function SubscriptionPage() {
               </article>
               <div className="subscription-benefits-note"><span aria-hidden="true">ⓘ</span><p><strong>Mahalagang Paalala:</strong> Ang Silver Plan ay upgrade ng Monthly Plan, at ang Gold Plan ay upgrade ng Silver Plan. Ibig sabihin, kasama na ang lahat ng benefits ng mas mababang plan.</p></div>
             </section>
-            <div className="subscription-detail-row"><span className="subscription-detail-icon">▱</span><span>Subscription Status</span><strong className={current ? "subscription-status-active" : "subscription-status-inactive"}>{current ? "ACTIVE · " + String(current.membership_tier || "monthly").toUpperCase() : "INACTIVE"}</strong></div>
-            {current && <div className="subscription-detail-row"><span className="subscription-detail-icon">▦</span><span>Valid until</span><strong>{new Date(current.expires_at).toLocaleString()}</strong></div>}
+            <details className="subscription-detail-row" style={{display:"block",padding:"14px 0",borderBottom:"1px solid #e2e8f0"}}>
+              <summary style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,cursor:"pointer",listStyle:"none",flexWrap:"wrap"}}>
+                <span style={{display:"flex",alignItems:"center",gap:10,minWidth:0}}>
+                  <span className="subscription-detail-icon">▱</span>
+                  <span>Subscription Status</span>
+                </span>
+                <span style={{display:"flex",alignItems:"center",gap:10}}>
+                  <strong className={current ? "subscription-status-active" : "subscription-status-inactive"}>{current ? "ACTIVE · " + String(current.membership_tier || "monthly").toUpperCase() : "INACTIVE"}</strong>
+                  <span aria-hidden="true" style={{color:"#64748b",fontSize:18}}>⌄</span>
+                </span>
+              </summary>
+              <div style={{margin:"14px 0 2px 30px",padding:"12px 14px",borderRadius:10,background:"#f8fafc",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:8}}>
+                <span style={{color:"#64748b",fontSize:14}}>Valid until</span>
+                <strong style={{fontSize:14,color:"#172033"}}>{current ? new Date(current.expires_at).toLocaleString() : "No active subscription"}</strong>
+              </div>
+            </details>
             <div className="subscription-notice"><span className="subscription-notice-icon">ⓘ</span><p>{!enabled ? "Subscription payments are currently disabled." : "Your selected plan is reviewed manually. Your membership and listing border update automatically after admin approval."}</p></div>
             <div className="subscription-admin-note"><span>♢</span><p>Payment submissions are manually verified by SOLE MARKET PH admin.</p></div>
           </section>
