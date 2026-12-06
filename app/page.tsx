@@ -556,8 +556,10 @@ export default function Home() {
       font-size:11px;
     }
   }
-  .seller-stock-link { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; box-sizing:border-box; margin-top:8px; padding:10px 12px; border:1px solid #2563eb; border-radius:10px; background:#eff6ff; color:#1d4ed8; text-decoration:none; font-size:12px; font-weight:850; }
-  .seller-stock-link:hover { background:#dbeafe; }
+  .seller-stock-link { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; box-sizing:border-box; min-height:43px; margin-top:8px; padding:9px 10px; border:1.5px solid #075CE5; border-radius:10px; background:#FFFFFF; color:#075CE5; text-decoration:none; font-size:13px; line-height:1.2; font-weight:800; }
+  .seller-stock-link:hover { background:#EFF6FF; border-color:#064FC4; }
+  .seller-stock-link span { font-size:17px; line-height:1; }
+  @media(max-width:640px) { .seller-stock-link { min-height:39px; font-size:11px; } }
   .home-main { padding-top: 8px !important; }
   .announcement-marquee { display:flex; align-items:center; width:100%; min-height:42px; margin:0 0 8px; overflow:hidden; border:1px solid #991b1b; border-radius:10px; background:linear-gradient(90deg,#b91c1c,#991b1b 48%,#b91c1c); box-shadow:0 4px 12px rgba(127,29,29,.12); color:#fff; }
   .announcement-track-wrap { min-width:0; flex:1; overflow:hidden; }
