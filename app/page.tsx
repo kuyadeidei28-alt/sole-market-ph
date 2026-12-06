@@ -401,8 +401,7 @@ export default function Home() {
             </div>
 
             <div className="marketplace-filter-line marketplace-category-line">
-              <label className="marketplace-filter-heading" htmlFor="marketplace-category">Select Category</label>
-              <select id="marketplace-category" className="marketplace-filter-select" value={category} onChange={e => setCategory(e.target.value)}>
+              <select id="marketplace-category" aria-label="Category" className="marketplace-filter-select" value={category} onChange={e => setCategory(e.target.value)}>
                 <option value="All">All Categories</option>
                 <option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option>
               </select>
@@ -427,8 +426,7 @@ export default function Home() {
             </section>
 
             <div className="marketplace-filter-line marketplace-sort-line">
-              <label className="marketplace-filter-heading" htmlFor="sort-listings">Sort Listings</label>
-              <select id="sort-listings" className="marketplace-filter-select" value={sort} onChange={e => setSort(e.target.value)}>
+              <select id="sort-listings" aria-label="Sort listings" className="marketplace-filter-select" value={sort} onChange={e => setSort(e.target.value)}>
                 <option value="newest">Newest First</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option>
               </select>
             </div>
@@ -849,6 +847,10 @@ export default function Home() {
     align-items:center !important;
     gap:16px !important;
     min-width:0;
+  }
+  .marketplace-page .marketplace-category-line,
+  .marketplace-page .marketplace-sort-line {
+    grid-template-columns:minmax(0,1fr) !important;
   }
   .marketplace-page .marketplace-filter-heading {
     color:#172033 !important;
