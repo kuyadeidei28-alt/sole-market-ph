@@ -275,7 +275,7 @@ export default function SubscriptionPage() {
               </article>
               <article className="subscription-benefit-card subscription-benefit-silver">
                 <div className="subscription-benefit-plan"><span className="subscription-benefit-icon">◇</span><div><h3>Silver Plan</h3><p>Enhanced Seller Membership</p><strong>₱{prices.silver.toFixed(2)} / 30 days</strong></div></div>
-                <div className="subscription-benefit-details"><b className="subscription-benefit-label">✓ Lahat ng benefits ng Monthly Plan, plus:</b><ul><li><strong>Exclusive Private Store Link</strong> <span className="subscription-exclusive">🔒 EXCLUSIVE</span></li><li>Gumawa at mamahala ng sariling private stock collection</li><li>Silver membership badge sa iyong listings</li></ul></div>
+                <div className="subscription-benefit-details"><b className="subscription-benefit-label">✓ Lahat ng benefits ng Monthly Plan, plus:</b><ul><li><strong>Share Your Available Stock</strong> <span className="subscription-exclusive">🔒 EXCLUSIVE</span></li><li>Gumawa at mamahala ng sariling store link para maibahagi ang available products sa customers</li><li>Silver membership badge sa iyong listings</li></ul></div>
               </article>
               <article className="subscription-benefit-card subscription-benefit-gold">
                 <div className="subscription-benefit-plan"><span className="subscription-benefit-icon">♛</span><div><h3>Gold Plan</h3><p>Premium Seller Membership</p><strong>₱{prices.gold.toFixed(2)} / 30 days</strong></div></div>
