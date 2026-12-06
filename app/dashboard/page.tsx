@@ -94,10 +94,10 @@ export default function Dashboard() {
 
           <article className="seller-dashboard-card">
             <span className="seller-dashboard-card-icon">↗</span>
-            <span className="seller-dashboard-card-kicker">SHARE YOUR STOCK</span>
-            <h2>Private Store Link</h2>
-            <p>Create a private, expiring link to share your approved On-Hand collection with customers through Messenger.</p>
-            <Link className="seller-dashboard-action" href="/share-store">Create Share Link <span>→</span></Link>
+            <span className="seller-dashboard-card-kicker">SELLER TOOLS</span>
+            <h2>Share Your Available Stock</h2>
+            <p>Share your approved On-Hand shoes with customers through one store link.</p>
+            <Link className="seller-dashboard-action" href="/share-store">Create My Store Link <span>→</span></Link>
           </article>
 
           <article className="seller-dashboard-card seller-dashboard-subscription-card">
