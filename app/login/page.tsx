@@ -38,18 +38,9 @@ export default function Login() {
       return;
     }
 
-    // Require every regular seller to complete verification and receive approval.
-    const { data: verification, error: verificationError } = await supabase
-      .from("seller_verifications")
-      .select("status")
-      .eq("seller_id", sessionData.session.user.id)
-      .maybeSingle();
-
-    if (verificationError || verification?.status !== "verified") {
-      router.replace("/verification");
-    } else {
-      router.replace(safeSharedStorePath || "/dashboard");
-    }
+    // Keep regular sellers in their dashboard. Product submission is gated
+    // separately on the Post Product page until verification is approved.
+    router.replace(safeSharedStorePath || "/dashboard");
     router.refresh();
   }
 
