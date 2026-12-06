@@ -28,7 +28,10 @@ export default function Login() {
     const { data: adminResult, error: adminError } =
       await supabase.rpc("is_sole_market_admin_identity");
 
-    router.replace(!adminError && adminResult === true ? "/admin/security" : "/dashboard");
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get("redirect") || "";
+    const safeSharedStorePath = /^\/s\/[A-Za-z0-9_-]{40,100}$/.test(redirect) || /^\/seller-stock\/[0-9a-fA-F-]{36}$/.test(redirect) ? redirect : null;
+    router.replace(!adminError && adminResult === true ? "/admin/security" : safeSharedStorePath || "/dashboard");
     router.refresh();
   }
 

@@ -22,19 +22,25 @@ function normalizeCategory(value:string|null|undefined){
   return "Others";
 }
 
-export default function SharedStoreClient({ token, initialStore, initialError }: { token:string; initialStore:StoreData|null; initialError:string }) {
+export default function SharedStoreClient({ token, sellerId, initialStore, initialError }: { token:string; sellerId?:string; initialStore:StoreData|null; initialError:string }) {
   const [store,setStore]=useState<StoreData|null>(initialStore);
   const [loading,setLoading]=useState(!initialStore && !initialError);
   const [query,setQuery]=useState("");
   const [category,setCategory]=useState("All categories");
   const [error,setError]=useState(initialError);
+  const [authRequired,setAuthRequired]=useState(false);
   useEffect(()=>{
     if(initialStore || initialError){setLoading(false);return;}
     let active=true;
     async function load(){
       try {
         if(!supabase){if(active){setError("Store connection is unavailable. Please try again later.");setLoading(false);}return;}
-        const {data,error}=await supabase.rpc("get_shared_seller_store",{p_token:token});
+        const {data:authData,error:authError}=await supabase.auth.getSession();
+        if(authError)throw authError;
+        if(!authData.session?.user){if(active){setAuthRequired(true);setLoading(false);}return;}
+        const {data,error}=sellerId
+          ? await supabase.rpc("get_marketplace_seller_stock",{p_seller_id:sellerId})
+          : await supabase.rpc("get_shared_seller_store",{p_token:token});
         if(!active)return;
         if(error||!data){setError("We could not load this collection. Please ask the seller to create a new link.");setLoading(false);return;}
         const normalized = data as StoreData;
@@ -46,18 +52,19 @@ export default function SharedStoreClient({ token, initialStore, initialError }:
       }
     }
     load();return()=>{active=false;};
-  },[token,initialStore,initialError]);
+  },[token,sellerId,initialStore,initialError]);
   const products=useMemo(()=> (store?.products||[]).filter(p=>(`${p.title} ${p.brand||""} ${p.category||""} ${p.size||""}`).toLowerCase().includes(query.toLowerCase())&&(category==="All categories"||normalizeCategory(p.category)===category)),[store,query,category]);
   if(loading)return <main className="shared-store-state">Loading private collection…</main>;
+  if(authRequired)return <main className="shared-store-state"><h1>Sign in to view this stock</h1><p>This private seller collection is available only to registered SOLE MARKET PH buyers. Please sign up or log in to continue.</p><Link href={`/login?redirect=${encodeURIComponent(`/s/${token}`)}`}>Sign Up / Log In</Link><p><Link href="/">Back to SOLE MARKET PH</Link></p></main>;
   if(error||!store)return <main className="shared-store-state"><h1>Private collection unavailable</h1><p>{error}</p><Link href="/">Visit SOLE MARKET PH</Link></main>;
   return <main className="shared-store">
     <header className="shared-store-header"><Link href="/" className="shared-store-logo"><span className="shared-store-logo-mark"><img src="/sole-market-logo.svg" alt="SOLE MARKET PH" /></span><span className="shared-store-brand-copy"><span className="shared-store-brand-name">SOLE MARKET <b>PH</b></span><small>Built for the sneaker community</small></span></Link><span className="private-badge">🔒 Private Collection</span></header>
     <section className="shared-seller-banner"><div className="seller-avatar">{store.seller.avatar_url?<img src={store.seller.avatar_url} alt={`${store.seller.display_name} profile`} />:<span>{store.seller.display_name.slice(0,1).toUpperCase()}</span>}</div><div><h1>{store.seller.display_name}</h1><p>{store.seller.location||"Sneaker seller"} · Shared collection</p>{store.seller.bio&&<small>{store.seller.bio}</small>}</div></section>
     <section className="shared-store-content">
-      <div className="shared-store-title"><div><h2>Available On-Hand</h2><p>Browse this seller’s currently approved available stock.</p></div><strong>{products.length} pairs</strong></div>
+      <div className="shared-store-title"><div><h2>Available On-Hand</h2><p>Browse this Silver member’s currently approved available stock.</p></div><strong>{products.length} pairs</strong></div>
       <div className="shared-store-filters"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search this collection…"/><select aria-label="Filter by shoe category" value={category} onChange={e=>setCategory(e.target.value)}><option>All categories</option>{STORE_CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></div>
       {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map(p=><article className="shared-product-card" key={p.id}><div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title}/>:<span className="shared-no-photo">No product photo</span>}</div><div className="shared-product-info"><h3>{p.title}</h3><strong>₱{Number(p.price).toLocaleString("en-PH")}</strong><p>{p.brand||p.category||"Sneakers"}</p><small>Sizes: {p.size||"Message seller"}</small><span className="stock-label">ON-HAND</span></div></article>)}</div>}
-      <section className="shared-store-cta"><div><h2>Want to explore more?</h2><p>Create a free account to browse the full SOLE MARKET PH marketplace and access community features.</p></div><Link href="/login">Sign Up / Login</Link></section>
+      <section className="shared-store-cta"><div><h2>Want to explore more?</h2><p>You are viewing a private stock link shared by a Silver member. Keep your SOLE MARKET PH account signed in to view this collection.</p></div><Link href="/login">Account</Link></section>
       {store.seller.messenger_url&&<a className="messenger-contact" href={store.seller.messenger_url} target="_blank" rel="noreferrer">Message seller on Messenger</a>}
     </section>
     <footer>SOLE MARKET PH · Built for the sneaker community · <Link href="/">Explore Marketplace</Link></footer>
