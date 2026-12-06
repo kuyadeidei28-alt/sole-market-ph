@@ -937,10 +937,10 @@ export default function MyProducts() {
             <Link
               className="share-stock-button"
               href="/share-store"
-              aria-label="Open private Share Your Stock tools"
+              aria-label="Open Share Your Available Stock tools"
               style={{background:"linear-gradient(110deg,#5b16c8,#8b12d9)",border:"1.5px solid #d58aff",color:"#fff",boxShadow:"0 5px 16px rgba(155,40,220,.2)",borderRadius:"13px",padding:"11px 12px",minHeight:"52px",display:"inline-flex",alignItems:"center",justifyContent:"center",gap:"9px",fontSize:"14px",fontWeight:800,lineHeight:1.2,textDecoration:"none",boxSizing:"border-box",width:"100%",minWidth:0,whiteSpace:"normal",textAlign:"center"}}
             >
-              <span aria-hidden="true">♧</span> Share Your Stock
+              <span aria-hidden="true">♧</span> Share Available Stock
             </Link>
           </div>
         </div>
