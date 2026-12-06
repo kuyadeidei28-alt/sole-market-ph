@@ -388,26 +388,53 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="search-panel">
-            <div className="searchrow searchrow-modern">
+          <div className="search-panel marketplace-search-panel">
+            <div className="searchrow searchrow-modern marketplace-search-input">
               <span className="search-icon" aria-hidden="true">⌕</span>
               <input
                 value={query}
                 onChange={e => setQuery(e.target.value)}
-                placeholder="Search shoes, brands, models, or seller names..."
-                aria-label="Search shoes, brands, or keywords"
+                placeholder="Search shoes, brands, or sellers..."
+                aria-label="Search shoes, brands, models, or sellers"
               />
               {query && <button className="clear-search" type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
             </div>
-            <div className="filter-row">
-              <label className="filter-control"><span>Category</span><select value={category} onChange={e => setCategory(e.target.value)}><option>All</option><option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option></select></label>
-              <div className="filter-control location-filter-group">
-                <span className="location-filter-title"><span aria-hidden="true">📍</span> Location</span>
-                <label className="location-select-label"><span className="sr-only">Province</span><select aria-label="Province" value={province} onChange={e => { setProvince(e.target.value); setCityMunicipality("All Cities / Municipalities"); }}><option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
-                <label className="location-select-label"><span className="sr-only">City or Municipality</span><select aria-label="City or Municipality" value={cityMunicipality} onChange={e => setCityMunicipality(e.target.value)}><option>All Cities / Municipalities</option>{cityMunicipalityOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
+
+            <div className="marketplace-filter-line marketplace-category-line">
+              <label className="marketplace-filter-heading" htmlFor="marketplace-category">Select Category</label>
+              <select id="marketplace-category" className="marketplace-filter-select" value={category} onChange={e => setCategory(e.target.value)}>
+                <option value="All">All Categories</option>
+                <option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option>
+              </select>
+            </div>
+
+            <section className="marketplace-location-panel" aria-labelledby="marketplace-location-heading">
+              <h3 id="marketplace-location-heading"><span aria-hidden="true">📍</span> Location</h3>
+              <div className="marketplace-location-fields">
+                <label className="marketplace-location-field">
+                  <span>Province</span>
+                  <select className="marketplace-filter-select" aria-label="Province" value={province} onChange={e => { setProvince(e.target.value); setCityMunicipality("All Cities / Municipalities"); }}>
+                    <option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}
+                  </select>
+                </label>
+                <label className="marketplace-location-field">
+                  <span>City / Municipality</span>
+                  <select className="marketplace-filter-select" aria-label="City or Municipality" value={cityMunicipality} onChange={e => setCityMunicipality(e.target.value)}>
+                    <option>All Cities</option>{cityMunicipalityOptions.map(name => <option key={name} value={name}>{name}</option>)}
+                  </select>
+                </label>
               </div>
-              <label className="filter-control"><span>Sort by</span><select id="sort-listings" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest first</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select></label>
-              <span className="listing-count">{filtered.length} {filtered.length === 1 ? "listing" : "listings"}</span>
+            </section>
+
+            <div className="marketplace-filter-line marketplace-sort-line">
+              <label className="marketplace-filter-heading" htmlFor="sort-listings">Sort Listings</label>
+              <select id="sort-listings" className="marketplace-filter-select" value={sort} onChange={e => setSort(e.target.value)}>
+                <option value="newest">Newest First</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option>
+              </select>
+            </div>
+
+            <div className="marketplace-filter-footer">
+              <span className="listing-count">{filtered.length} {filtered.length === 1 ? "Product Found" : "Products Found"}</span>
             </div>
           </div>
 
@@ -770,6 +797,139 @@ export default function Home() {
   .marketplace-page .product-info-compact .product-size-pill strong,
   .marketplace-page .product-info-compact .product-size-pill b {
     color:#123B75 !important;
+  }
+
+  /* Marketplace search and filters: clear labels, consistent controls, compact responsive layout. */
+  .marketplace-page .marketplace-search-panel {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr);
+    gap:18px !important;
+    padding:22px !important;
+    border:2px solid #075CE5 !important;
+    border-radius:22px !important;
+    background:#fff !important;
+    box-shadow:0 8px 24px rgba(7,92,229,.08) !important;
+  }
+  .marketplace-page .marketplace-search-input {
+    display:flex !important;
+    align-items:center !important;
+    min-height:68px !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    padding:0 20px !important;
+    border:0 !important;
+    border-radius:18px !important;
+    background:#075CE5 !important;
+    box-shadow:none !important;
+  }
+  .marketplace-page .marketplace-search-input .search-icon {
+    color:#fff !important;
+    font-size:30px !important;
+    line-height:1 !important;
+  }
+  .marketplace-page .marketplace-search-input input {
+    min-width:0 !important;
+    width:100% !important;
+    min-height:64px !important;
+    padding:12px 14px !important;
+    border:0 !important;
+    outline:none !important;
+    background:transparent !important;
+    color:#fff !important;
+    font-size:16px !important;
+    font-weight:650 !important;
+    box-shadow:none !important;
+  }
+  .marketplace-page .marketplace-search-input input::placeholder { color:rgba(255,255,255,.88) !important; opacity:1; }
+  .marketplace-page .marketplace-search-input .clear-search { color:#fff !important; }
+  .marketplace-page .marketplace-filter-line {
+    display:grid !important;
+    grid-template-columns:minmax(145px,.38fr) minmax(0,1fr);
+    align-items:center !important;
+    gap:16px !important;
+    min-width:0;
+  }
+  .marketplace-page .marketplace-filter-heading {
+    color:#172033 !important;
+    font-size:16px !important;
+    font-weight:850 !important;
+  }
+  .marketplace-page .marketplace-filter-select {
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:58px !important;
+    box-sizing:border-box !important;
+    padding:12px 16px !important;
+    border:1.5px solid #D7DEE8 !important;
+    border-radius:13px !important;
+    background:#fff !important;
+    color:#172033 !important;
+    font-size:15px !important;
+    font-weight:650 !important;
+  }
+  .marketplace-page .marketplace-location-panel {
+    min-width:0;
+    padding:15px !important;
+    border:1.5px solid #DCE5F1 !important;
+    border-radius:16px !important;
+    background:#F8FBFF !important;
+  }
+  .marketplace-page .marketplace-location-panel h3 {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:0 0 13px !important;
+    padding:0 0 11px !important;
+    border-bottom:1px solid #DCE5F1;
+    color:#172033 !important;
+    font-size:16px !important;
+    font-weight:850 !important;
+  }
+  .marketplace-page .marketplace-location-panel h3 span { font-size:18px; }
+  .marketplace-page .marketplace-location-fields {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .marketplace-page .marketplace-location-field { display:grid; gap:7px; min-width:0; }
+  .marketplace-page .marketplace-location-field > span {
+    color:#334155;
+    font-size:13px;
+    font-weight:750;
+  }
+  .marketplace-page .marketplace-filter-footer { display:flex; justify-content:flex-start; }
+  .marketplace-page .marketplace-filter-footer .listing-count {
+    display:inline-flex !important;
+    align-items:center;
+    width:auto !important;
+    min-height:42px;
+    margin:0 !important;
+    padding:9px 16px !important;
+    border:0 !important;
+    border-radius:999px !important;
+    background:#EAF2FF !important;
+    color:#1555A8 !important;
+    font-size:15px !important;
+    font-weight:850 !important;
+  }
+  @media(max-width:640px) {
+    .marketplace-page .marketplace-search-panel { gap:13px !important; padding:13px !important; border-radius:17px !important; }
+    .marketplace-page .marketplace-search-input { min-height:54px !important; padding:0 12px !important; border-radius:13px !important; }
+    .marketplace-page .marketplace-search-input input { min-height:52px !important; padding:9px 8px !important; font-size:13px !important; }
+    .marketplace-page .marketplace-search-input .search-icon { font-size:25px !important; }
+    .marketplace-page .marketplace-filter-line { grid-template-columns:minmax(0,1fr); gap:7px !important; }
+    .marketplace-page .marketplace-filter-heading { font-size:13px !important; }
+    .marketplace-page .marketplace-filter-select { min-height:48px !important; padding:10px 12px !important; border-radius:11px !important; font-size:13px !important; }
+    .marketplace-page .marketplace-location-panel { padding:11px !important; border-radius:13px !important; }
+    .marketplace-page .marketplace-location-panel h3 { margin-bottom:10px !important; padding-bottom:9px !important; font-size:14px !important; }
+    .marketplace-page .marketplace-location-fields { gap:8px; }
+    .marketplace-page .marketplace-location-field > span { font-size:11px; }
+    .marketplace-page .marketplace-filter-footer .listing-count { min-height:36px; padding:8px 13px !important; font-size:13px !important; }
+  }
+  @media(max-width:360px) {
+    .marketplace-page .marketplace-location-fields { grid-template-columns:minmax(0,1fr); }
   }
 
 ` }
