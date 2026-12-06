@@ -915,18 +915,18 @@ export default function Home() {
     font-weight:850 !important;
   }
   @media(max-width:640px) {
-    .marketplace-page .marketplace-search-panel { gap:13px !important; padding:13px !important; border-radius:17px !important; }
+    .marketplace-page .marketplace-search-panel { gap:12px !important; padding:13px !important; border-radius:17px !important; }
     .marketplace-page .marketplace-search-input { min-height:54px !important; padding:0 12px !important; border-radius:13px !important; }
     .marketplace-page .marketplace-search-input input { min-height:52px !important; padding:9px 8px !important; font-size:13px !important; }
     .marketplace-page .marketplace-search-input .search-icon { font-size:25px !important; }
-    .marketplace-page .marketplace-filter-line { grid-template-columns:minmax(0,1fr); gap:7px !important; }
+    .marketplace-page .marketplace-filter-line { grid-template-columns:minmax(100px,.38fr) minmax(0,1fr); align-items:center !important; gap:10px !important; }
     .marketplace-page .marketplace-filter-heading { font-size:13px !important; }
-    .marketplace-page .marketplace-filter-select { min-height:48px !important; padding:10px 12px !important; border-radius:11px !important; font-size:13px !important; }
-    .marketplace-page .marketplace-location-panel { padding:11px !important; border-radius:13px !important; }
-    .marketplace-page .marketplace-location-panel h3 { margin-bottom:10px !important; padding-bottom:9px !important; font-size:14px !important; }
+    .marketplace-page .marketplace-filter-select { min-height:46px !important; padding:9px 11px !important; border-radius:11px !important; font-size:13px !important; }
+    .marketplace-page .marketplace-location-panel { padding:10px !important; border-radius:13px !important; }
+    .marketplace-page .marketplace-location-panel h3 { margin-bottom:9px !important; padding-bottom:8px !important; font-size:14px !important; }
     .marketplace-page .marketplace-location-fields { gap:8px; }
-    .marketplace-page .marketplace-location-field > span { font-size:11px; }
-    .marketplace-page .marketplace-filter-footer .listing-count { min-height:36px; padding:8px 13px !important; font-size:13px !important; }
+    .marketplace-page .marketplace-location-field > span { font-size:10px; }
+    .marketplace-page .marketplace-filter-footer .listing-count { min-height:34px; padding:7px 12px !important; font-size:12px !important; }
   }
   @media(max-width:360px) {
     .marketplace-page .marketplace-location-fields { grid-template-columns:minmax(0,1fr); }
