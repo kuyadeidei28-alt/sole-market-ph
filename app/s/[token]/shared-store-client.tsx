@@ -22,7 +22,7 @@ function normalizeCategory(value:string|null|undefined){
   return "Others";
 }
 
-export default function SharedStoreClient({ token, initialStore, initialError }: { token:string; initialStore:StoreData|null; initialError:string }) {
+export default function SharedStoreClient({ token, sellerId, initialStore, initialError }: { token:string; sellerId?:string; initialStore:StoreData|null; initialError:string }) {
   const [store,setStore]=useState<StoreData|null>(initialStore);
   const [loading,setLoading]=useState(!initialStore && !initialError);
   const [query,setQuery]=useState("");
@@ -38,7 +38,9 @@ export default function SharedStoreClient({ token, initialStore, initialError }:
         const {data:authData,error:authError}=await supabase.auth.getSession();
         if(authError)throw authError;
         if(!authData.session?.user){if(active){setAuthRequired(true);setLoading(false);}return;}
-        const {data,error}=await supabase.rpc("get_shared_seller_store",{p_token:token});
+        const {data,error}=sellerId
+          ? await supabase.rpc("get_marketplace_seller_stock",{p_seller_id:sellerId})
+          : await supabase.rpc("get_shared_seller_store",{p_token:token});
         if(!active)return;
         if(error||!data){setError("We could not load this collection. Please ask the seller to create a new link.");setLoading(false);return;}
         const normalized = data as StoreData;
@@ -50,7 +52,7 @@ export default function SharedStoreClient({ token, initialStore, initialError }:
       }
     }
     load();return()=>{active=false;};
-  },[token,initialStore,initialError]);
+  },[token,sellerId,initialStore,initialError]);
   const products=useMemo(()=> (store?.products||[]).filter(p=>(`${p.title} ${p.brand||""} ${p.category||""} ${p.size||""}`).toLowerCase().includes(query.toLowerCase())&&(category==="All categories"||normalizeCategory(p.category)===category)),[store,query,category]);
   if(loading)return <main className="shared-store-state">Loading private collection…</main>;
   if(authRequired)return <main className="shared-store-state"><h1>Sign in to view this stock</h1><p>This private seller collection is available only to registered SOLE MARKET PH buyers. Please sign up or log in to continue.</p><Link href={`/login?redirect=${encodeURIComponent(`/s/${token}`)}`}>Sign Up / Log In</Link><p><Link href="/">Back to SOLE MARKET PH</Link></p></main>;
