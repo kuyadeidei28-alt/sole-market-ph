@@ -26,6 +26,18 @@ export default function Dashboard() {
         return;
       }
 
+      // Defense-in-depth: block dashboard access until seller verification is approved.
+      const { data: verification, error: verificationError } = await supabase
+        .from("seller_verifications")
+        .select("status")
+        .eq("seller_id", session.user.id)
+        .maybeSingle();
+
+      if (verificationError || verification?.status !== "verified") {
+        router.replace("/verification");
+        return;
+      }
+
       setEmail(session.user.email || "");
       setLoading(false);
     }
