@@ -477,16 +477,13 @@ export default function Home() {
                     )}
                     {!p.messenger_url && <span className="message-seller-btn" aria-disabled="true" style={{opacity:.65,cursor:"default"}}>Seller contact unavailable</span>}
                     {sellerMemberships[p.seller_id] === "silver" ? (
-                      <Link
-                        className="seller-stock-link"
-                        href={`/seller-stock/${p.seller_id}`}
-                        style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, width:"100%", minHeight:43, boxSizing:"border-box", marginTop:8, padding:"9px 10px", border:"1.5px solid #075CE5", borderRadius:10, background:"#075CE5", color:"#FFFFFF", textDecoration:"none", fontSize:13, lineHeight:1.2, fontWeight:800, whiteSpace:"nowrap" }}
-                      >View Seller's Stock <span style={{fontSize:17,lineHeight:1}}>→</span></Link>
+                      <Link className="message-seller-btn message-seller-btn-messenger seller-stock-action" href={`/seller-stock/${p.seller_id}`}>
+                        <span>View Seller's Stock</span><span className="message-arrow">→</span>
+                      </Link>
                     ) : (
-                      <div className="seller-stock-link seller-stock-link-disabled" aria-disabled="true" aria-label="View Seller's Stock. Active Silver membership required." title="Active Silver membership required"
-                        style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, width:"100%", minHeight:43, boxSizing:"border-box", marginTop:8, padding:"9px 10px", border:"1.5px solid #075CE5", borderRadius:10, background:"#075CE5", color:"#FFFFFF", fontSize:13, lineHeight:1.2, fontWeight:800, whiteSpace:"nowrap", opacity:.78, cursor:"not-allowed" }}>
-                        <svg viewBox="0 0 24 24" aria-hidden="true" style={{width:15,height:15,flex:"0 0 15px",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round"}}><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
-                        <span className="seller-stock-link-label">View Seller's Stock</span>
+                      <div className="message-seller-btn message-seller-btn-messenger seller-stock-action seller-stock-action-disabled" aria-disabled="true" aria-label="View Seller's Stock. Active Silver membership required." title="Active Silver membership required">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                        <span>View Seller's Stock</span>
                       </div>
                     )}
                     <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
@@ -567,13 +564,11 @@ export default function Home() {
       font-size:11px;
     }
   }
-  .seller-stock-link { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; box-sizing:border-box; min-height:43px; margin-top:8px; padding:9px 10px; border:1.5px solid #075CE5; border-radius:10px; background:#075CE5; color:#FFFFFF; text-decoration:none; font-size:13px; line-height:1.2; font-weight:800; white-space:nowrap; }
-  .seller-stock-link:hover { background:#064FC4; border-color:#064FC4; }
-  .seller-stock-link:not(.seller-stock-link-disabled) > span { font-size:17px; line-height:1; }
-  .seller-stock-link-disabled { background:#075CE5; border-color:#075CE5; color:#FFFFFF; cursor:not-allowed; opacity:.78; }
-  .seller-stock-link-disabled svg { width:15px; height:15px; flex:0 0 15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .seller-stock-link-disabled .seller-stock-link-label { font-size:inherit; line-height:inherit; }
-  @media(max-width:640px) { .seller-stock-link { min-height:39px; font-size:11px; gap:7px; padding:8px 7px; } .seller-stock-link-disabled svg { width:13px; height:13px; flex-basis:13px; } }
+  /* Reuse the exact Message Seller button system for consistent card actions. */
+  .seller-stock-action { width:100%; box-sizing:border-box; text-decoration:none; }
+  .seller-stock-action-disabled { display:flex; align-items:center; justify-content:center; cursor:not-allowed; opacity:.78; }
+  .seller-stock-action-disabled svg { width:20px; height:20px; flex:0 0 20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  @media(max-width:640px) { .seller-stock-action-disabled svg { width:18px; height:18px; flex-basis:18px; } }
   .home-main { padding-top: 8px !important; }
   .announcement-marquee { display:flex; align-items:center; width:100%; min-height:42px; margin:0 0 8px; overflow:hidden; border:1px solid #991b1b; border-radius:10px; background:linear-gradient(90deg,#b91c1c,#991b1b 48%,#b91c1c); box-shadow:0 4px 12px rgba(127,29,29,.12); color:#fff; }
   .announcement-track-wrap { min-width:0; flex:1; overflow:hidden; }
