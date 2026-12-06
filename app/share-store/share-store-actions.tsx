@@ -26,8 +26,8 @@ export default function ShareStoreActions() {
       if(error)throw error;
       setShareUrl(window.location.origin+"/s/"+token);
       setExpiresAt(String(data));
-      setMessage("Your private collection link is ready. It expires in 30 days.");
-    }catch(error){setMessage(error instanceof Error?error.message:"Unable to create your private link.");}
+      setMessage("Your Silver member private collection link is ready. Buyers must log in to view it. It expires in 30 days.");
+    }catch(error){setMessage(error instanceof Error?error.message:"Unable to create your private link. An active Silver membership is required.");}
     finally{setBusy(false);}
   }
   async function shareLink(){
