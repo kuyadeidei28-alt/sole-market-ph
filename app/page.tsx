@@ -407,8 +407,7 @@ export default function Home() {
               </select>
             </div>
 
-            <section className="marketplace-location-panel" aria-labelledby="marketplace-location-heading">
-              <h3 id="marketplace-location-heading"><span aria-hidden="true">📍</span> Location</h3>
+            <section className="marketplace-location-panel" aria-label="Location filters">
               <div className="marketplace-location-fields">
                 <label className="marketplace-location-field">
                   <span>Province</span>
@@ -873,23 +872,11 @@ export default function Home() {
   }
   .marketplace-page .marketplace-location-panel {
     min-width:0;
-    padding:15px !important;
+    padding:13px !important;
     border:1.5px solid #DCE5F1 !important;
     border-radius:16px !important;
     background:#F8FBFF !important;
   }
-  .marketplace-page .marketplace-location-panel h3 {
-    display:flex;
-    align-items:center;
-    gap:9px;
-    margin:0 0 13px !important;
-    padding:0 0 11px !important;
-    border-bottom:1px solid #DCE5F1;
-    color:#172033 !important;
-    font-size:16px !important;
-    font-weight:850 !important;
-  }
-  .marketplace-page .marketplace-location-panel h3 span { font-size:18px; }
   .marketplace-page .marketplace-location-fields {
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -925,7 +912,6 @@ export default function Home() {
     .marketplace-page .marketplace-filter-heading { font-size:13px !important; }
     .marketplace-page .marketplace-filter-select { min-height:46px !important; padding:9px 11px !important; border-radius:11px !important; font-size:13px !important; }
     .marketplace-page .marketplace-location-panel { padding:10px !important; border-radius:13px !important; }
-    .marketplace-page .marketplace-location-panel h3 { margin-bottom:9px !important; padding-bottom:8px !important; font-size:14px !important; }
     .marketplace-page .marketplace-location-fields { gap:8px; }
     .marketplace-page .marketplace-location-field > span { font-size:10px; }
     .marketplace-page .marketplace-filter-footer .listing-count { min-height:34px; padding:7px 12px !important; font-size:12px !important; }
