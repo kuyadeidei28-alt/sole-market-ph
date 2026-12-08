@@ -978,7 +978,7 @@ export default function Home() {
         .marketplace-footer-legal strong { display:block; margin:0 0 12px; color:#111827; font-size:clamp(16px,1.8vw,21px); line-height:1.3; font-weight:800; letter-spacing:-.2px; }
         .marketplace-footer-legal p { margin:0 0 14px; color:#475569; font-size:clamp(12px,1.25vw,14px); line-height:1.5; text-align:left; }
         .marketplace-footer-links { display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:center; gap:4px 15px; padding-top:3px; }
-        .marketplace-footer-links a { color:#174EA6; font-size:11px; font-weight:800; text-decoration:underline; text-underline-offset:4px; min-height:25px; }
+        .marketplace-footer-links a { color:#174EA6 !important; font-size:12px !important; font-weight:800 !important; text-decoration:underline !important; text-underline-offset:4px; min-height:25px; }
         .marketplace-footer-links a:hover { color:#0B367A; }
         @media(max-width:640px) {
           .marketplace-about-accordion { padding-left:20px !important; padding-right:20px !important; }
@@ -988,7 +988,7 @@ export default function Home() {
           .marketplace-footer-legal strong { font-size:16px; line-height:1.3; margin-bottom:12px; }
           .marketplace-footer-legal p { font-size:11px; line-height:1.48; margin-bottom:12px; }
           .marketplace-footer-links { gap:3px 12px; padding-top:3px; }
-          .marketplace-footer-links a { font-size:10px; min-height:23px; }
+          .marketplace-footer-links a { font-size:11px !important; min-height:23px; }
         }
       `}</style>
       <footer className="site-footer marketplace-footer-dark">
@@ -1000,11 +1000,11 @@ export default function Home() {
             <p>All product names, logos, and trademarks are the property of their respective owners.</p>
           </div>
           <nav className="marketplace-footer-links" aria-label="Legal and support links">
-            <Link href="/privacy">Privacy Policy</Link>
-            <Link href="/terms">Terms</Link>
-            <Link href="/community-guidelines">Community Guidelines</Link>
-            <Link href="/support">Support</Link>
-            <Link href="/account-deletion">Account Deletion</Link>
+            <Link href="/privacy" style={{color:"#174EA6",fontSize:12,fontWeight:800,textDecoration:"underline",textUnderlineOffset:4,lineHeight:1.5,whiteSpace:"nowrap"}}>Privacy Policy</Link>
+            <Link href="/terms" style={{color:"#174EA6",fontSize:12,fontWeight:800,textDecoration:"underline",textUnderlineOffset:4,lineHeight:1.5,whiteSpace:"nowrap"}}>Terms</Link>
+            <Link href="/community-guidelines" style={{color:"#174EA6",fontSize:12,fontWeight:800,textDecoration:"underline",textUnderlineOffset:4,lineHeight:1.5,whiteSpace:"nowrap"}}>Community Guidelines</Link>
+            <Link href="/support" style={{color:"#174EA6",fontSize:12,fontWeight:800,textDecoration:"underline",textUnderlineOffset:4,lineHeight:1.5,whiteSpace:"nowrap"}}>Support</Link>
+            <Link href="/account-deletion" style={{color:"#174EA6",fontSize:12,fontWeight:800,textDecoration:"underline",textUnderlineOffset:4,lineHeight:1.5,whiteSpace:"nowrap"}}>Account Deletion</Link>
           </nav>
         </div>
       </footer>
