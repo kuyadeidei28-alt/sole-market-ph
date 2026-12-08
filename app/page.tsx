@@ -941,7 +941,7 @@ export default function Home() {
 ` }
       </style>
 
-      <section aria-label="Who We Are" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"12px 22px 0",background:"#090909",color:"#F8FAFC"}}>
+      <section className="marketplace-about-accordion" aria-label="Who We Are" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"10px 22px 0",background:"#090909",color:"#F8FAFC"}}>
         <div style={{maxWidth:980}}>
           <button type="button" aria-expanded={showAbout} aria-controls="footer-about-content" onClick={() => setShowAbout(value => !value)} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:14,width:"100%",padding:"13px 0",border:0,borderTop:"1px solid #303030",background:"transparent",color:"#F8FAFC",textAlign:"left",cursor:"pointer"}}>
             <span style={{display:"flex",flexDirection:"column",gap:4}}>
@@ -969,13 +969,25 @@ export default function Home() {
           )}
         </div>
       </section>
-      <footer className="site-footer" style={{background:"#090909",color:"#F8FAFC",borderTop:"1px solid #242424",padding:"38px 22px 34px"}}>
-        <div className="footer-inner" style={{width:"100%",maxWidth:1180,margin:"0 auto",display:"flex",flexDirection:"column",alignItems:"flex-start",gap:16,color:"#E5E7EB"}}>
-          <div style={{fontSize:"clamp(20px,3vw,30px)",fontWeight:800,lineHeight:1.35,letterSpacing:"-.5px",color:"#FFFFFF"}}>© {new Date().getFullYear()} SOLE MARKET PH. All Rights Reserved.</div>
-          <p style={{margin:0,fontSize:"clamp(14px,2vw,18px)",lineHeight:1.6,color:"#D1D5DB"}}>Platform operated by SOLE MARKET PH.</p>
-          <p style={{maxWidth:980,margin:0,fontSize:"clamp(13px,1.8vw,16px)",lineHeight:1.8,color:"#C4C4C4"}}>SOLE MARKET PH is an independent marketplace and is not affiliated with, endorsed by, or officially connected to any shoe brand, manufacturer, or trademark owner.</p>
+      <style jsx>{`
+        .marketplace-about-accordion { margin-top:0 !important; }
+        .marketplace-about-accordion button { border-top:1px solid #292929 !important; border-radius:0 !important; }
+        .marketplace-footer-dark { background:#090909 !important; color:#F8FAFC !important; border-top:1px solid #292929 !important; margin-top:0 !important; }
+        .marketplace-footer-inner { padding:0 !important; align-items:flex-start !important; justify-content:flex-start !important; }
+        .marketplace-footer-dark nav a { color:#DCEBFF !important; text-decoration:none !important; text-underline-offset:4px; }
+        .marketplace-footer-dark nav a:hover { color:#FFFFFF !important; text-decoration:underline !important; }
+        @media(max-width:640px) {
+          .marketplace-about-accordion { padding-left:20px !important; padding-right:20px !important; }
+          .marketplace-footer-dark { padding:22px 20px 28px !important; }
+        }
+      `}</style>
+      <footer className="site-footer marketplace-footer-dark" style={{background:"#090909",color:"#F8FAFC",borderTop:"1px solid #242424",padding:"24px 22px 30px"}}>
+        <div className="footer-inner marketplace-footer-inner" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"0",display:"flex",flexDirection:"column",alignItems:"flex-start",justifyContent:"flex-start",gap:12,color:"#E5E7EB"}}>
+          <div style={{fontSize:"clamp(17px,2.5vw,22px)",fontWeight:800,lineHeight:1.35,letterSpacing:"-.5px",color:"#FFFFFF"}}>© {new Date().getFullYear()} SOLE MARKET PH. All Rights Reserved.</div>
+          <p style={{margin:0,fontSize:"14px",lineHeight:1.55,color:"#D1D5DB"}}>Platform operated by SOLE MARKET PH.</p>
+          <p style={{maxWidth:980,margin:0,fontSize:"13px",lineHeight:1.7,color:"#C4C4C4"}}>SOLE MARKET PH is an independent marketplace and is not affiliated with, endorsed by, or officially connected to any shoe brand, manufacturer, or trademark owner.</p>
           <p style={{maxWidth:980,margin:0,fontSize:"clamp(13px,1.8vw,16px)",lineHeight:1.8,color:"#C4C4C4"}}>All product names, logos, and trademarks are the property of their respective owners.</p>
-          <nav aria-label="Legal links" style={{display:"flex",flexWrap:"wrap",gap:"12px 18px",fontSize:12,fontWeight:700,paddingTop:8}}>
+          <nav aria-label="Legal links" style={{display:"flex",flexWrap:"wrap",gap:"10px 16px",fontSize:12,fontWeight:700,paddingTop:5}}>
             <Link href="/privacy" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Privacy Policy</Link>
             <Link href="/terms" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Terms</Link>
             <Link href="/community-guidelines" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Community Guidelines</Link>
