@@ -5341,3 +5341,30 @@ html body .product-info-compact .listing-couriers{
 .selling-tag-option input { width:14px; height:14px; margin:0; accent-color:#087bff; }
 .selling-tag-option input:disabled { opacity:.35; }
 @media(max-width:640px) { .product-condition-tags { gap:4px; margin:7px 0 8px; } .product-condition-badge, .product-selling-tag { min-height:21px; padding:4px 6px; font-size:8px; } .selling-tags-options { gap:6px; padding:8px; } .selling-tag-option { padding:7px 6px; font-size:10px; } }
+
+
+/* Homepage legal footer links: enforce the same blue underlined treatment as Essentials. */
+.site-footer.marketplace-footer-dark .marketplace-footer-links a,
+.site-footer.marketplace-footer-dark .marketplace-footer-links a:link,
+.site-footer.marketplace-footer-dark .marketplace-footer-links a:visited {
+  color:#174EA6 !important;
+  font-size:12px !important;
+  font-weight:800 !important;
+  text-decoration-line:underline !important;
+  text-decoration-color:#8AA9D8 !important;
+  text-decoration-thickness:1px !important;
+  text-underline-offset:4px !important;
+  line-height:1.5 !important;
+}
+.site-footer.marketplace-footer-dark .marketplace-footer-links a:hover,
+.site-footer.marketplace-footer-dark .marketplace-footer-links a:focus-visible {
+  color:#0B367A !important;
+  text-decoration-color:#0B367A !important;
+}
+@media(max-width:640px) {
+  .site-footer.marketplace-footer-dark .marketplace-footer-links a,
+  .site-footer.marketplace-footer-dark .marketplace-footer-links a:link,
+  .site-footer.marketplace-footer-dark .marketplace-footer-links a:visited {
+    font-size:11px !important;
+  }
+}
