@@ -113,8 +113,8 @@ export default function Seller() {
       setMessage("Please select the shoe condition before submitting your listing.");
       return;
     }
-    if (sellingTags.length > 2 || sellingTags.some(tag => !availableSellingTags.includes(tag))) {
-      setMessage("You may select up to two valid selling tags.");
+    if (sellingTags.length > 1 || sellingTags.some(tag => !availableSellingTags.includes(tag))) {
+      setMessage("You may select only one valid selling tag.");
       return;
     }
 
@@ -360,20 +360,20 @@ export default function Seller() {
                 </select>
               </div>
               <div className="listing-field listing-field-full listing-tags-field">
-                <label>Selling Tags <span>(Optional · Choose up to 2)</span></label>
+                <label>Selling Tag <span>(Optional · Choose 1)</span></label>
                 <details className="selling-tags-dropdown">
-                  <summary>{sellingTags.length ? `${sellingTags.length} tag(s) selected` : "Select selling tags"} <span aria-hidden="true">⌄</span></summary>
+                  <summary>{sellingTags.length ? `${sellingTags.length} tag selected` : "Select selling tags"} <span aria-hidden="true">⌄</span></summary>
                   <div className="selling-tags-options">
                     {availableSellingTags.map(tag => {
                       const selected = sellingTags.includes(tag);
                       return <label key={tag} className={selected ? "selling-tag-option selected" : "selling-tag-option"}>
-                        <input type="checkbox" checked={selected} disabled={!selected && sellingTags.length >= 2} onChange={e => setSellingTags(current => e.target.checked ? (current.length < 2 ? [...current, tag] : current) : current.filter(item => item !== tag))} />
+                        <input type="checkbox" checked={selected} disabled={!selected && sellingTags.length >= 1} onChange={e => setSellingTags(current => e.target.checked ? (current.length < 1 ? [...current, tag] : current) : current.filter(item => item !== tag))} />
                         <span>{tag}</span>
                       </label>;
                     })}
                   </div>
                 </details>
-                <small>{sellingTags.length}/2 tags selected. You can leave this blank.</small>
+                <small>{sellingTags.length}/1 tag selected. You can leave this blank.</small>
               </div>
               </div>
               <div className="listing-field listing-field-full listing-courier-field">
