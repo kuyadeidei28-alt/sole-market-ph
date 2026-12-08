@@ -5322,3 +5322,22 @@ html body .product-info-compact .listing-couriers{
 .subscription-history-panel[open] .subscription-history-toggle { margin-bottom:15px !important; }
 .subscription-history-panel[open] .subscription-history-panel-chevron { transform:rotate(180deg); }
 .subscription-history-content { display:block; }
+
+
+/* Compact shoe condition and seller-selected tags on marketplace cards. */
+.product-condition-tags { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:8px 0 9px; min-width:0; }
+.product-condition-badge, .product-selling-tag { display:inline-flex; align-items:center; max-width:100%; min-height:23px; padding:4px 8px; border-radius:999px; font-size:9px; line-height:1.15; font-weight:850; overflow-wrap:anywhere; }
+.product-condition-badge { border:1px solid #b9e4c9; background:#eaf8ef; color:#17643a; }
+.product-selling-tag { border:1px solid #c8dcfb; background:#edf5ff; color:#174a91; }
+.listing-condition-field select, .selling-tags-dropdown { width:100%; box-sizing:border-box; }
+.selling-tags-field > label span { color:#718096; font-size:11px; font-weight:650; }
+.selling-tags-dropdown { position:relative; }
+.selling-tags-dropdown > summary { display:flex; align-items:center; justify-content:space-between; min-height:44px; box-sizing:border-box; padding:10px 12px; border:1px solid #CCD3DF; border-radius:9px; background:#fff; color:#25324a; font-size:13px; font-weight:650; cursor:pointer; list-style:none; }
+.selling-tags-dropdown > summary::-webkit-details-marker { display:none; }
+.selling-tags-dropdown[open] > summary { border-color:#087bff; border-bottom-left-radius:0; border-bottom-right-radius:0; }
+.selling-tags-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; padding:10px; border:1px solid #087bff; border-top:0; border-radius:0 0 10px 10px; background:#fff; }
+.selling-tag-option { display:flex; align-items:center; gap:7px; min-width:0; padding:8px; border:1px solid #d9e2ef; border-radius:8px; color:#25324a; font-size:11px; font-weight:750; cursor:pointer; }
+.selling-tag-option.selected { border-color:#087bff; background:#eef5ff; color:#075ce5; }
+.selling-tag-option input { width:14px; height:14px; margin:0; accent-color:#087bff; }
+.selling-tag-option input:disabled { opacity:.35; }
+@media(max-width:640px) { .product-condition-tags { gap:4px; margin:7px 0 8px; } .product-condition-badge, .product-selling-tag { min-height:21px; padding:4px 6px; font-size:8px; } .selling-tags-options { gap:6px; padding:8px; } .selling-tag-option { padding:7px 6px; font-size:10px; } }

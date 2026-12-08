@@ -37,6 +37,8 @@ type Product = {
   image_url: string | null;
   messenger_url: string | null;
   courier_options?: string[] | null;
+  shoe_condition?: string | null;
+  selling_tags?: string[] | null;
   seller_name: string | null;
   seller_account_name?: string | null;
   seller_avatar_url?: string | null;
@@ -491,6 +493,12 @@ export default function Home() {
                       <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
                       <div className="seller-identity"><div className="seller-identity-main">{p.seller_avatar_url ? <img className="seller-avatar-mini" src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="seller-avatar-mini seller-avatar-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}<div className="seller-identity-text"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span></div></div></div>
                     </div>
+                    {(p.shoe_condition || (p.selling_tags && p.selling_tags.length > 0)) && (
+                      <div className="product-condition-tags" aria-label="Shoe condition and selling tags">
+                        {p.shoe_condition && <span className="product-condition-badge">{p.shoe_condition}</span>}
+                        {(p.selling_tags || []).slice(0, 2).map(tag => <span className="product-selling-tag" key={tag}>{tag}</span>)}
+                      </div>
+                    )}
                     {p.courier_options && p.courier_options.length > 0 && (
                       <div className="listing-couriers" style={{ border: "1.5px solid #DC2626" }}>
                         <div className="listing-couriers-heading">AVAILABLE COURIER</div>
