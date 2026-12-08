@@ -23,7 +23,7 @@ export default function Seller() {
   const allSelectedSizes = [...selectedSizes, ...customSizes];
   function addCustomSize() {
     const value = customSize.trim().replace(/^US\s*/i, "").replace(/^EU\s*/i, "").replace(/^UK\s*/i, "");
-    if (!value || !/^\d+(?:\\.\d+)?$/.test(value) || allSelectedSizes.includes(value)) return;
+    if (!value || !/^\d+(?:\.\d+)?$/.test(value) || allSelectedSizes.includes(value)) return;
     setCustomSizes(current => [...current, value]);
     setCustomSize("");
   }
@@ -347,7 +347,7 @@ export default function Seller() {
                   <input aria-label="Custom shoe size" inputMode="decimal" value={customSize} onChange={e => setCustomSize(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addCustomSize(); } }} placeholder="Add custom size (e.g. 17, 18, 18.5)" />
                   <button type="button" onClick={addCustomSize} disabled={!customSize.trim()}>+ Add</button>
                 </div>
-                {customSize.trim() && !/^\d+(?:\\.\d+)?$/.test(customSize.trim()) && <small style={{color:"#B91C1C"}}>Enter a number only, such as 17 or 18.5.</small>}
+                {customSize.trim() && !/^\d+(?:\.\d+)?$/.test(customSize.trim()) && <small style={{color:"#B91C1C"}}>Enter a number only, such as 17 or 18.5.</small>}
                 <div className="listing-selected-sizes"><strong>Selected:</strong> {allSelectedSizes.length ? allSelectedSizes.join(", ") : "No sizes selected yet"}</div>
               </div>
               <div className="listing-field">
