@@ -932,7 +932,7 @@ export default function Home() {
 ` }
       </style>
 
-      <section aria-labelledby="footer-about-title" style={{width:"100%",maxWidth:1180,margin:"0 auto 28px",padding:"0 22px",color:"#F8FAFC"}}>
+      <section aria-labelledby="footer-about-title" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"30px 22px 0",background:"#090909",color:"#F8FAFC"}}>
         <div style={{maxWidth:980}}>
           <span style={{display:"block",marginBottom:8,color:"#60A5FA",fontSize:11,fontWeight:900,letterSpacing:"1.8px"}}>WHO WE ARE</span>
           <h2 id="footer-about-title" style={{margin:"0 0 10px",color:"#FFFFFF",fontSize:"clamp(22px,3vw,30px)",fontWeight:850,letterSpacing:"-.5px"}}>About SOLE MARKET PH</h2>
