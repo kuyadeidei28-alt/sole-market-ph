@@ -35,7 +35,7 @@ type Product = {
   price: number;
   description: string | null;
   image_url: string | null;
-  messenger_url: string;
+  messenger_url: string | null;
   courier_options?: string[] | null;
   seller_name: string | null;
   seller_account_name?: string | null;
@@ -186,16 +186,29 @@ export default function Home() {
         if (!active) return;
         const avatarSellerIds = Array.from(new Set((data || []).map((row: any) => row.seller_id).filter(Boolean)));
         let avatarMap: Record<string, string> = {};
+        let messengerMap: Record<string, string> = {};
         if (avatarSellerIds.length > 0) {
           const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: avatarSellerIds });
           if (!avatarError) {
             avatarMap = Object.fromEntries((avatarRows || []).filter((row: any) => row.avatar_url).map((row: any) => [row.seller_id, row.avatar_url]));
+            messengerMap = Object.fromEntries(
+              (avatarRows || [])
+                .filter((row: any) => typeof row.messenger_url === "string" && row.messenger_url.trim())
+                .map((row: any) => [row.seller_id, row.messenger_url.trim()])
+            );
           } else {
-            console.warn("Seller profile photos unavailable; showing initials fallback.", avatarError);
+            console.warn("Public seller contact details unavailable; Message Seller buttons will remain disabled.", avatarError);
           }
         }
         if (!active) return;
-        setProducts((data || []).map((row: any) => ({ ...row, seller_avatar_url: avatarMap[row.seller_id] || null })) as Product[]);
+        // Seller Profile is the single source of truth. Ignore any stale
+        // product-level messenger_url values so every listing for one seller
+        // always opens the exact link currently saved in that seller's profile.
+        setProducts((data || []).map((row: any) => ({
+          ...row,
+          messenger_url: messengerMap[row.seller_id] || null,
+          seller_avatar_url: avatarMap[row.seller_id] || null
+        })) as Product[]);
 
         // Resolve seller province from the existing public seller directory.
         // Location remains profile-level data; exact addresses are never exposed.
