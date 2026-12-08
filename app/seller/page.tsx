@@ -10,7 +10,23 @@ export default function Seller() {
   const [category, setCategory] = useState("Basketball Shoes");
   const [listingType, setListingType] = useState<"on_hand">("on_hand");
   const [estimatedArrival, setEstimatedArrival] = useState("");
-  const [size, setSize] = useState("");
+  const [sizeSystem, setSizeSystem] = useState<"US Men" | "US Women" | "EU" | "UK">("US Men");
+  const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
+  const [customSize, setCustomSize] = useState("");
+  const [customSizes, setCustomSizes] = useState<string[]>([]);
+  const standardSizes: Record<typeof sizeSystem, string[]> = {
+    "US Men": Array.from({ length: 23 }, (_, i) => String(4 + i * 0.5)),
+    "US Women": Array.from({ length: 17 }, (_, i) => String(5 + i * 0.5)),
+    EU: Array.from({ length: 16 }, (_, i) => String(35 + i)),
+    UK: Array.from({ length: 23 }, (_, i) => String(3 + i * 0.5))
+  };
+  const allSelectedSizes = [...selectedSizes, ...customSizes];
+  function addCustomSize() {
+    const value = customSize.trim().replace(/^US\\s*/i, "").replace(/^EU\\s*/i, "").replace(/^UK\\s*/i, "");
+    if (!value || !/^\\d+(?:\\.\\d+)?$/.test(value) || allSelectedSizes.includes(value)) return;
+    setCustomSizes(current => [...current, value]);
+    setCustomSize("");
+  }
   const [price, setPrice] = useState("");
   const [shoeCondition, setShoeCondition] = useState("");
   const [sellingTags, setSellingTags] = useState<string[]>([]);
@@ -109,6 +125,11 @@ export default function Seller() {
     }
     if (submitting) return;
 
+    if (allSelectedSizes.length === 0) {
+      setMessage("Please select at least one available shoe size.");
+      return;
+    }
+
     if (!shoeConditions.includes(shoeCondition)) {
       setMessage("Please select the shoe condition before submitting your listing.");
       return;
@@ -186,7 +207,7 @@ export default function Seller() {
         title: title.trim(),
         brand: brand.trim() || null,
         category,
-        size: size.trim() || null,
+        size: `${sizeSystem}: ${allSelectedSizes.join(", ")}`,
         price: Number(price),
         shoe_condition: shoeCondition,
         selling_tags: sellingTags,
@@ -231,7 +252,7 @@ export default function Seller() {
       setMessage("");
       setSuccessStatus(createdProduct?.status === "approved" ? "approved" : "pending");
 
-      setTitle(""); setBrand(""); setCategory("Basketball Shoes"); setListingType("on_hand"); setEstimatedArrival(""); setSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
+      setTitle(""); setBrand(""); setCategory("Basketball Shoes"); setListingType("on_hand"); setEstimatedArrival(""); setSelectedSizes([]); setCustomSizes([]); setCustomSize(""); setSizeSystem("US Men"); setPrice(""); setShoeCondition(""); setSellingTags([]);
       setDescription(""); setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
@@ -308,9 +329,26 @@ export default function Seller() {
                   <option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option>
                 </select>
               </div>
-              <div className="listing-field">
-                <label htmlFor="listing-size">Size</label>
-                <input id="listing-size" value={size} onChange={e => setSize(e.target.value)} placeholder="e.g. US 9 / EU 42" />
+              <div className="listing-field listing-field-full">
+                <label>Available Sizes <em>*</em></label>
+                <small style={{display:"block",marginBottom:10}}>Choose a size system, then select all sizes available for this product.</small>
+                <div role="group" aria-label="Shoe size system" className="listing-size-systems">
+                  {(["US Men", "US Women", "EU", "UK"] as const).map(system => (
+                    <button key={system} type="button" aria-pressed={sizeSystem === system} onClick={() => { setSizeSystem(system); setSelectedSizes([]); setCustomSizes([]); setCustomSize(""); }} className={sizeSystem === system ? "listing-size-system active" : "listing-size-system"}>{system}</button>
+                  ))}
+                </div>
+                <div className="listing-size-grid" aria-label={sizeSystem + " sizes"}>
+                  {standardSizes[sizeSystem].map(value => {
+                    const active = selectedSizes.includes(value);
+                    return <button key={value} type="button" aria-pressed={active} onClick={() => setSelectedSizes(current => active ? current.filter(item => item !== value) : [...current, value])} className={active ? "listing-size-option active" : "listing-size-option"}>{value}{active && <span aria-hidden="true"> ✓</span>}</button>;
+                  })}
+                </div>
+                <div className="listing-custom-size">
+                  <input aria-label="Custom shoe size" inputMode="decimal" value={customSize} onChange={e => setCustomSize(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addCustomSize(); } }} placeholder="Add custom size (e.g. 17, 18, 18.5)" />
+                  <button type="button" onClick={addCustomSize} disabled={!customSize.trim()}>+ Add</button>
+                </div>
+                {customSize.trim() && !/^\\d+(?:\\.\\d+)?$/.test(customSize.trim()) && <small style={{color:"#B91C1C"}}>Enter a number only, such as 17 or 18.5.</small>}
+                <div className="listing-selected-sizes"><strong>Selected:</strong> {allSelectedSizes.length ? allSelectedSizes.join(", ") : "No sizes selected yet"}</div>
               </div>
               <div className="listing-field">
                 <label htmlFor="listing-price">Price in PHP <em>*</em></label>
@@ -538,6 +576,18 @@ export default function Seller() {
       )}
 
       <style jsx>{`
+        .listing-size-systems { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:8px 0 12px; }
+        .listing-size-system { min-height:42px; padding:8px 5px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:13px; font-weight:750; cursor:pointer; }
+        .listing-size-system.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
+        .listing-size-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
+        .listing-size-option { min-height:42px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:14px; font-weight:700; cursor:pointer; }
+        .listing-size-option.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
+        .listing-custom-size { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:12px; }
+        .listing-custom-size input { width:100%; min-width:0; min-height:44px; border:1px solid #cbd5e1; border-radius:10px; padding:10px 12px; font:inherit; }
+        .listing-custom-size button { border:0; border-radius:10px; padding:0 15px; background:#7e22ce; color:#fff; font-weight:800; }
+        .listing-custom-size button:disabled { opacity:.45; }
+        .listing-selected-sizes { margin-top:10px; padding:11px 12px; border:1px solid #e9d5ff; border-radius:10px; background:#faf5ff; color:#581c87; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+        @media (max-width:380px) { .listing-size-systems { grid-template-columns:repeat(2,minmax(0,1fr)); } .listing-size-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
         .listing-submit-guard {
           position: relative;
           width: 100%;
