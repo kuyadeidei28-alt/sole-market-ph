@@ -12,6 +12,10 @@ export default function Seller() {
   const [estimatedArrival, setEstimatedArrival] = useState("");
   const [size, setSize] = useState("");
   const [price, setPrice] = useState("");
+  const [shoeCondition, setShoeCondition] = useState("");
+  const [sellingTags, setSellingTags] = useState<string[]>([]);
+  const shoeConditions = ["Deadstock", "Brand New", "Like New", "Mint Condition", "Excellent Condition", "Good Condition", "Used / Pre-owned", "B-Grade", "Display Pair"];
+  const availableSellingTags = ["Steal Deal", "Below SRP", "No Box", "OG All", "Sale", "Clearance"];
   const [description, setDescription] = useState("");
   const [messenger, setMessenger] = useState("");
   const [courierOptions, setCourierOptions] = useState<string[]>([]);
@@ -105,6 +109,15 @@ export default function Seller() {
     }
     if (submitting) return;
 
+    if (!shoeConditions.includes(shoeCondition)) {
+      setMessage("Please select the shoe condition before submitting your listing.");
+      return;
+    }
+    if (sellingTags.length > 2 || sellingTags.some(tag => !availableSellingTags.includes(tag))) {
+      setMessage("You may select up to two valid selling tags.");
+      return;
+    }
+
     if (photos.length > 4) {
       setMessage("You can upload a maximum of 4 product photos.");
       return;
@@ -175,6 +188,8 @@ export default function Seller() {
         category,
         size: size.trim() || null,
         price: Number(price),
+        shoe_condition: shoeCondition,
+        selling_tags: sellingTags,
         description: null,
         messenger_url: messenger.trim(),
         courier_options: courierOptions,
@@ -216,7 +231,7 @@ export default function Seller() {
       setMessage("");
       setSuccessStatus(createdProduct?.status === "approved" ? "approved" : "pending");
 
-      setTitle(""); setBrand(""); setCategory("Basketball Shoes"); setListingType("on_hand"); setEstimatedArrival(""); setSize(""); setPrice("");
+      setTitle(""); setBrand(""); setCategory("Basketball Shoes"); setListingType("on_hand"); setEstimatedArrival(""); setSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
       setDescription(""); setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
@@ -300,6 +315,29 @@ export default function Seller() {
               <div className="listing-field">
                 <label htmlFor="listing-price">Price in PHP <em>*</em></label>
                 <div className="listing-price-wrap"><span>₱</span><input id="listing-price" required type="number" min="1" step="0.01" value={price} onChange={e => setPrice(e.target.value)} placeholder="e.g. 5,000" /></div>
+              </div>
+              <div className="listing-field listing-field-full listing-condition-field">
+                <label htmlFor="listing-condition">Shoe Condition <em>*</em></label>
+                <select id="listing-condition" required value={shoeCondition} onChange={e => setShoeCondition(e.target.value)}>
+                  <option value="">Select shoe condition</option>
+                  {shoeConditions.map(condition => <option key={condition} value={condition}>{condition}</option>)}
+                </select>
+              </div>
+              <div className="listing-field listing-field-full listing-tags-field">
+                <label>Selling Tags <span>(Optional · Choose up to 2)</span></label>
+                <details className="selling-tags-dropdown">
+                  <summary>{sellingTags.length ? `${sellingTags.length} tag(s) selected` : "Select selling tags"} <span aria-hidden="true">⌄</span></summary>
+                  <div className="selling-tags-options">
+                    {availableSellingTags.map(tag => {
+                      const selected = sellingTags.includes(tag);
+                      return <label key={tag} className={selected ? "selling-tag-option selected" : "selling-tag-option"}>
+                        <input type="checkbox" checked={selected} disabled={!selected && sellingTags.length >= 2} onChange={e => setSellingTags(current => e.target.checked ? (current.length < 2 ? [...current, tag] : current) : current.filter(item => item !== tag))} />
+                        <span>{tag}</span>
+                      </label>;
+                    })}
+                  </div>
+                </details>
+                <small>{sellingTags.length}/2 tags selected. You can leave this blank.</small>
               </div>
               <div className="listing-field">
                 <label htmlFor="listing-messenger">Messenger link <em>*</em></label>
