@@ -47,6 +47,7 @@ type Product = {
 };
 
 export default function Home() {
+  const [showAbout, setShowAbout] = useState(false);
   const [products, setProducts] = useState<Product[]>([]);
   const [blockedSellerIds, setBlockedSellerIds] = useState<string[]>([]);
   const [sellerMemberships, setSellerMemberships] = useState<Record<string, "silver" | "gold">>({});
@@ -940,7 +941,7 @@ export default function Home() {
 ` }
       </style>
 
-      <section aria-labelledby="footer-about-title" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"30px 22px 0",background:"#090909",color:"#F8FAFC"}}>
+      <section aria-labelledby="footer-about-title" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"12px 22px 0",background:"#090909",color:"#F8FAFC"}}>
         <div style={{maxWidth:980}}>
           <span style={{display:"block",marginBottom:8,color:"#60A5FA",fontSize:11,fontWeight:900,letterSpacing:"1.8px"}}>WHO WE ARE</span>
           <h2 id="footer-about-title" style={{margin:"0 0 10px",color:"#FFFFFF",fontSize:"clamp(22px,3vw,30px)",fontWeight:850,letterSpacing:"-.5px"}}>About SOLE MARKET PH</h2>
@@ -956,6 +957,8 @@ export default function Home() {
             </div>
           </div>
           <p style={{margin:"16px 0 0",paddingTop:13,borderTop:"1px solid #303030",color:"#AEB8C6",fontSize:12,lineHeight:1.65}}>SOLE MARKET PH connects buyers and independent sellers. We do not own, sell, or ship the products listed on the platform.</p>
+          </div>
+          {/if}
         </div>
       </section>
       <footer className="site-footer" style={{background:"#090909",color:"#F8FAFC",borderTop:"1px solid #242424",padding:"38px 22px 34px"}}>
