@@ -22,6 +22,11 @@ const rules = [
     icon: "shield"
   },
   {
+    title: "Fair and Transparent Pricing",
+    text: "Set prices freely and make sure the displayed price is accurate and clear. Do not use fake original prices, misleading discounts, hidden charges, bait pricing, or false claims about another seller’s prices. Sellers may price the same or similar products differently; lower prices alone are not a violation. Keep price discussions respectful and do not harass, pressure, or publicly shame other members over pricing.",
+    icon: "scale"
+  },
+  {
     title: "Respect Privacy",
     text: "Do not publish another person’s government ID, phone number, address, private messages, or other personal information without a lawful basis and permission.",
     icon: "lock"
