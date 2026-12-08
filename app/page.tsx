@@ -941,24 +941,32 @@ export default function Home() {
 ` }
       </style>
 
-      <section aria-labelledby="footer-about-title" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"12px 22px 0",background:"#090909",color:"#F8FAFC"}}>
+      <section aria-label="Who We Are" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"12px 22px 0",background:"#090909",color:"#F8FAFC"}}>
         <div style={{maxWidth:980}}>
-          <span style={{display:"block",marginBottom:8,color:"#60A5FA",fontSize:11,fontWeight:900,letterSpacing:"1.8px"}}>WHO WE ARE</span>
-          <h2 id="footer-about-title" style={{margin:"0 0 10px",color:"#FFFFFF",fontSize:"clamp(22px,3vw,30px)",fontWeight:850,letterSpacing:"-.5px"}}>About SOLE MARKET PH</h2>
-          <p style={{margin:"0 0 16px",color:"#D1D5DB",fontSize:14,lineHeight:1.75}}>SOLE MARKET PH is a Philippine sneaker marketplace built to make buying and selling shoes easier, safer, and more convenient by connecting buyers with sellers nationwide. Buyers can contact sellers directly through Facebook Messenger to ask questions and discuss their purchases.</p>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:18}}>
-            <div>
-              <h3 style={{margin:"0 0 6px",color:"#FFFFFF",fontSize:15,fontWeight:800}}>Our Mission</h3>
-              <p style={{margin:0,color:"#C4C4C4",fontSize:13,lineHeight:1.7}}>To promote transparency, build trust, and create a reliable marketplace for the Filipino sneaker community.</p>
+          <button type="button" aria-expanded={showAbout} aria-controls="footer-about-content" onClick={() => setShowAbout(value => !value)} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:14,width:"100%",padding:"13px 0",border:0,borderTop:"1px solid #303030",background:"transparent",color:"#F8FAFC",textAlign:"left",cursor:"pointer"}}>
+            <span style={{display:"flex",flexDirection:"column",gap:4}}>
+              <span style={{color:"#60A5FA",fontSize:10,fontWeight:900,letterSpacing:"1.6px"}}>WHO WE ARE</span>
+              <span style={{fontSize:16,fontWeight:800}}>About SOLE MARKET PH</span>
+            </span>
+            <span aria-hidden="true" style={{fontSize:22,color:"#60A5FA",fontWeight:700}}>{showAbout ? "−" : "+"}</span>
+          </button>
+          {showAbout && (
+            <div id="footer-about-content" style={{padding:"12px 0 18px"}}>
+              <h2 style={{margin:"0 0 10px",color:"#FFFFFF",fontSize:"clamp(22px,3vw,30px)",fontWeight:850,letterSpacing:"-.5px"}}>About SOLE MARKET PH</h2>
+              <p style={{margin:"0 0 16px",color:"#D1D5DB",fontSize:14,lineHeight:1.75}}>SOLE MARKET PH is a Philippine sneaker marketplace built to make buying and selling shoes easier, safer, and more convenient by connecting buyers with sellers nationwide. Buyers can contact sellers directly through Facebook Messenger to ask questions and discuss their purchases.</p>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:18}}>
+                <div>
+                  <h3 style={{margin:"0 0 6px",color:"#FFFFFF",fontSize:15,fontWeight:800}}>Our Mission</h3>
+                  <p style={{margin:0,color:"#C4C4C4",fontSize:13,lineHeight:1.7}}>To promote transparency, build trust, and create a reliable marketplace for the Filipino sneaker community.</p>
+                </div>
+                <div>
+                  <h3 style={{margin:"0 0 6px",color:"#FFFFFF",fontSize:15,fontWeight:800}}>Our Vision</h3>
+                  <p style={{margin:0,color:"#C4C4C4",fontSize:13,lineHeight:1.7}}>To become one of the Philippines’ trusted online marketplaces for authentic shoes, where buyers and sellers connect with confidence and convenience.</p>
+                </div>
+              </div>
+              <p style={{margin:"16px 0 0",paddingTop:13,borderTop:"1px solid #303030",color:"#AEB8C6",fontSize:12,lineHeight:1.65}}>SOLE MARKET PH connects buyers and independent sellers. We do not own, sell, or ship the products listed on the platform.</p>
             </div>
-            <div>
-              <h3 style={{margin:"0 0 6px",color:"#FFFFFF",fontSize:15,fontWeight:800}}>Our Vision</h3>
-              <p style={{margin:0,color:"#C4C4C4",fontSize:13,lineHeight:1.7}}>To become one of the Philippines’ trusted online marketplaces for authentic shoes, where buyers and sellers connect with confidence and convenience.</p>
-            </div>
-          </div>
-          <p style={{margin:"16px 0 0",paddingTop:13,borderTop:"1px solid #303030",color:"#AEB8C6",fontSize:12,lineHeight:1.65}}>SOLE MARKET PH connects buyers and independent sellers. We do not own, sell, or ship the products listed on the platform.</p>
-          </div>
-          {/if}
+          )}
         </div>
       </section>
       <footer className="site-footer" style={{background:"#090909",color:"#F8FAFC",borderTop:"1px solid #242424",padding:"38px 22px 34px"}}>
