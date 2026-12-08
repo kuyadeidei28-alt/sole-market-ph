@@ -316,29 +316,6 @@ export default function Seller() {
                 <label htmlFor="listing-price">Price in PHP <em>*</em></label>
                 <div className="listing-price-wrap"><span>₱</span><input id="listing-price" required type="number" min="1" step="0.01" value={price} onChange={e => setPrice(e.target.value)} placeholder="e.g. 5,000" /></div>
               </div>
-              <div className="listing-field listing-field-full listing-condition-field">
-                <label htmlFor="listing-condition">Shoe Condition <em>*</em></label>
-                <select id="listing-condition" required value={shoeCondition} onChange={e => setShoeCondition(e.target.value)}>
-                  <option value="">Select shoe condition</option>
-                  {shoeConditions.map(condition => <option key={condition} value={condition}>{condition}</option>)}
-                </select>
-              </div>
-              <div className="listing-field listing-field-full listing-tags-field">
-                <label>Selling Tags <span>(Optional · Choose up to 2)</span></label>
-                <details className="selling-tags-dropdown">
-                  <summary>{sellingTags.length ? `${sellingTags.length} tag(s) selected` : "Select selling tags"} <span aria-hidden="true">⌄</span></summary>
-                  <div className="selling-tags-options">
-                    {availableSellingTags.map(tag => {
-                      const selected = sellingTags.includes(tag);
-                      return <label key={tag} className={selected ? "selling-tag-option selected" : "selling-tag-option"}>
-                        <input type="checkbox" checked={selected} disabled={!selected && sellingTags.length >= 2} onChange={e => setSellingTags(current => e.target.checked ? (current.length < 2 ? [...current, tag] : current) : current.filter(item => item !== tag))} />
-                        <span>{tag}</span>
-                      </label>;
-                    })}
-                  </div>
-                </details>
-                <small>{sellingTags.length}/2 tags selected. You can leave this blank.</small>
-              </div>
               <div className="listing-field">
                 <label htmlFor="listing-messenger">Messenger link <em>*</em></label>
                 <input id="listing-messenger" required type="url" value={messenger} onChange={e => setMessenger(e.target.value)} placeholder="https://m.me/yourpage" />
@@ -375,6 +352,29 @@ export default function Seller() {
                     <p style={{margin:"14px 0 0",color:"#64748B"}}>Make sure your link is correct and accessible before submitting your listing.</p>
                   </div>
                 </details>
+              <div className="listing-field listing-field-full listing-condition-field">
+                <label htmlFor="listing-condition">Shoe Condition <em>*</em></label>
+                <select id="listing-condition" required value={shoeCondition} onChange={e => setShoeCondition(e.target.value)}>
+                  <option value="">Select shoe condition</option>
+                  {shoeConditions.map(condition => <option key={condition} value={condition}>{condition}</option>)}
+                </select>
+              </div>
+              <div className="listing-field listing-field-full listing-tags-field">
+                <label>Selling Tags <span>(Optional · Choose up to 2)</span></label>
+                <details className="selling-tags-dropdown">
+                  <summary>{sellingTags.length ? `${sellingTags.length} tag(s) selected` : "Select selling tags"} <span aria-hidden="true">⌄</span></summary>
+                  <div className="selling-tags-options">
+                    {availableSellingTags.map(tag => {
+                      const selected = sellingTags.includes(tag);
+                      return <label key={tag} className={selected ? "selling-tag-option selected" : "selling-tag-option"}>
+                        <input type="checkbox" checked={selected} disabled={!selected && sellingTags.length >= 2} onChange={e => setSellingTags(current => e.target.checked ? (current.length < 2 ? [...current, tag] : current) : current.filter(item => item !== tag))} />
+                        <span>{tag}</span>
+                      </label>;
+                    })}
+                  </div>
+                </details>
+                <small>{sellingTags.length}/2 tags selected. You can leave this blank.</small>
+              </div>
               </div>
               <div className="listing-field listing-field-full listing-courier-field">
                 <label>Delivery Options / Available Couriers</label>
