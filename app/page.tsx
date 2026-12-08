@@ -941,54 +941,54 @@ export default function Home() {
 ` }
       </style>
 
-      <section className="marketplace-about-accordion" aria-label="Who We Are" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"10px 22px 0",background:"#090909",color:"#F8FAFC"}}>
+      <section className="marketplace-about-accordion" aria-label="Who We Are" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"10px 22px 0",background:"#FFFFFF",color:"#172033"}}>
         <div style={{maxWidth:980}}>
-          <button type="button" aria-expanded={showAbout} aria-controls="footer-about-content" onClick={() => setShowAbout(value => !value)} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:14,width:"100%",padding:"13px 0",border:0,borderTop:"1px solid #303030",background:"transparent",color:"#F8FAFC",textAlign:"left",cursor:"pointer"}}>
+          <button type="button" aria-expanded={showAbout} aria-controls="footer-about-content" onClick={() => setShowAbout(value => !value)} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:14,width:"100%",padding:"13px 0",border:0,borderTop:"1px solid #E5E7EB",background:"transparent",color:"#172033",textAlign:"left",cursor:"pointer"}}>
             <span style={{display:"flex",flexDirection:"column",gap:4}}>
-              <span style={{color:"#60A5FA",fontSize:10,fontWeight:900,letterSpacing:"1.6px"}}>WHO WE ARE</span>
+              <span style={{color:"#2563EB",fontSize:10,fontWeight:900,letterSpacing:"1.6px"}}>WHO WE ARE</span>
               <span style={{fontSize:16,fontWeight:800}}>About SOLE MARKET PH</span>
             </span>
-            <span aria-hidden="true" style={{fontSize:22,color:"#60A5FA",fontWeight:700}}>{showAbout ? "−" : "+"}</span>
+            <span aria-hidden="true" style={{fontSize:22,color:"#2563EB",fontWeight:700}}>{showAbout ? "−" : "+"}</span>
           </button>
           {showAbout && (
             <div id="footer-about-content" style={{padding:"12px 0 18px"}}>
-              <h2 style={{margin:"0 0 10px",color:"#FFFFFF",fontSize:"clamp(22px,3vw,30px)",fontWeight:850,letterSpacing:"-.5px"}}>About SOLE MARKET PH</h2>
-              <p style={{margin:"0 0 16px",color:"#D1D5DB",fontSize:14,lineHeight:1.75}}>SOLE MARKET PH is a Philippine sneaker marketplace built to make buying and selling shoes easier, safer, and more convenient by connecting buyers with sellers nationwide. Buyers can contact sellers directly through Facebook Messenger to ask questions and discuss their purchases.</p>
+              <h2 style={{margin:"0 0 10px",color:"#172033",fontSize:"clamp(22px,3vw,30px)",fontWeight:850,letterSpacing:"-.5px"}}>About SOLE MARKET PH</h2>
+              <p style={{margin:"0 0 16px",color:"#4B5563",fontSize:14,lineHeight:1.75}}>SOLE MARKET PH is a Philippine sneaker marketplace built to make buying and selling shoes easier, safer, and more convenient by connecting buyers with sellers nationwide. Buyers can contact sellers directly through Facebook Messenger to ask questions and discuss their purchases.</p>
               <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:18}}>
                 <div>
-                  <h3 style={{margin:"0 0 6px",color:"#FFFFFF",fontSize:15,fontWeight:800}}>Our Mission</h3>
-                  <p style={{margin:0,color:"#C4C4C4",fontSize:13,lineHeight:1.7}}>To promote transparency, build trust, and create a reliable marketplace for the Filipino sneaker community.</p>
+                  <h3 style={{margin:"0 0 6px",color:"#172033",fontSize:15,fontWeight:800}}>Our Mission</h3>
+                  <p style={{margin:0,color:"#4B5563",fontSize:13,lineHeight:1.7}}>To promote transparency, build trust, and create a reliable marketplace for the Filipino sneaker community.</p>
                 </div>
                 <div>
                   <h3 style={{margin:"0 0 6px",color:"#FFFFFF",fontSize:15,fontWeight:800}}>Our Vision</h3>
                   <p style={{margin:0,color:"#C4C4C4",fontSize:13,lineHeight:1.7}}>To become one of the Philippines’ trusted online marketplaces for authentic shoes, where buyers and sellers connect with confidence and convenience.</p>
                 </div>
               </div>
-              <p style={{margin:"16px 0 0",paddingTop:13,borderTop:"1px solid #303030",color:"#AEB8C6",fontSize:12,lineHeight:1.65}}>SOLE MARKET PH connects buyers and independent sellers. We do not own, sell, or ship the products listed on the platform.</p>
+              <p style={{margin:"16px 0 0",paddingTop:13,borderTop:"1px solid #E5E7EB",color:"#64748B",fontSize:12,lineHeight:1.65}}>SOLE MARKET PH connects buyers and independent sellers. We do not own, sell, or ship the products listed on the platform.</p>
             </div>
           )}
         </div>
       </section>
       <style jsx>{`
-        .marketplace-about-accordion { margin-top:0 !important; }
-        .marketplace-about-accordion button { border-top:1px solid #292929 !important; border-radius:0 !important; }
-        .marketplace-footer-dark { background:#090909 !important; color:#F8FAFC !important; border-top:1px solid #292929 !important; margin-top:0 !important; }
+        .marketplace-about-accordion { margin-top:0 !important; background:#FFFFFF !important; color:#172033 !important; }
+        .marketplace-about-accordion button { border-top:1px solid #E5E7EB !important; border-radius:0 !important; color:#172033 !important; }
+        .marketplace-footer-dark { background:#FFFFFF !important; color:#172033 !important; border-top:1px solid #E5E7EB !important; margin-top:0 !important; }
         .marketplace-footer-inner { padding:0 !important; align-items:flex-start !important; justify-content:flex-start !important; }
-        .marketplace-footer-dark nav a { color:#DCEBFF !important; text-decoration:none !important; text-underline-offset:4px; }
-        .marketplace-footer-dark nav a:hover { color:#FFFFFF !important; text-decoration:underline !important; }
+        .marketplace-footer-dark nav a { color:#1D4ED8 !important; text-decoration:none !important; text-underline-offset:4px; }
+        .marketplace-footer-dark nav a:hover { color:#1E40AF !important; text-decoration:underline !important; }
         @media(max-width:640px) {
           .marketplace-about-accordion { padding-left:20px !important; padding-right:20px !important; }
           .marketplace-footer-dark { padding:22px 20px 28px !important; }
         }
       `}</style>
-      <footer className="site-footer marketplace-footer-dark" style={{background:"#090909",color:"#F8FAFC",borderTop:"1px solid #242424",padding:"24px 22px 30px"}}>
+      <footer className="site-footer marketplace-footer-dark" style={{background:"#FFFFFF",color:"#172033",borderTop:"1px solid #E5E7EB",padding:"24px 22px 30px"}}>
         <div className="footer-inner marketplace-footer-inner" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"0",display:"flex",flexDirection:"column",alignItems:"flex-start",justifyContent:"flex-start",gap:12,color:"#E5E7EB"}}>
-          <div style={{fontSize:"clamp(17px,2.5vw,22px)",fontWeight:800,lineHeight:1.35,letterSpacing:"-.5px",color:"#FFFFFF"}}>© {new Date().getFullYear()} SOLE MARKET PH. All Rights Reserved.</div>
-          <p style={{margin:0,fontSize:"14px",lineHeight:1.55,color:"#D1D5DB"}}>Platform operated by SOLE MARKET PH.</p>
-          <p style={{maxWidth:980,margin:0,fontSize:"13px",lineHeight:1.7,color:"#C4C4C4"}}>SOLE MARKET PH is an independent marketplace and is not affiliated with, endorsed by, or officially connected to any shoe brand, manufacturer, or trademark owner.</p>
-          <p style={{maxWidth:980,margin:0,fontSize:"clamp(13px,1.8vw,16px)",lineHeight:1.8,color:"#C4C4C4"}}>All product names, logos, and trademarks are the property of their respective owners.</p>
+          <div style={{fontSize:"clamp(17px,2.5vw,22px)",fontWeight:800,lineHeight:1.35,letterSpacing:"-.5px",color:"#172033"}}>© {new Date().getFullYear()} SOLE MARKET PH. All Rights Reserved.</div>
+          <p style={{margin:0,fontSize:"14px",lineHeight:1.55,color:"#4B5563"}}>Platform operated by SOLE MARKET PH.</p>
+          <p style={{maxWidth:980,margin:0,fontSize:"13px",lineHeight:1.7,color:"#4B5563"}}>SOLE MARKET PH is an independent marketplace and is not affiliated with, endorsed by, or officially connected to any shoe brand, manufacturer, or trademark owner.</p>
+          <p style={{maxWidth:980,margin:0,fontSize:"clamp(13px,1.8vw,16px)",lineHeight:1.8,color:"#4B5563"}}>All product names, logos, and trademarks are the property of their respective owners.</p>
           <nav aria-label="Legal links" style={{display:"flex",flexWrap:"wrap",gap:"10px 16px",fontSize:12,fontWeight:700,paddingTop:5}}>
-            <Link href="/privacy" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Privacy Policy</Link>
+            <Link href="/privacy" style={{color:"#1D4ED8",textDecoration:"none",textUnderlineOffset:4}}>Privacy Policy</Link>
             <Link href="/terms" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Terms</Link>
             <Link href="/community-guidelines" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Community Guidelines</Link>
             <Link href="/support" style={{color:"#FFFFFF",textDecoration:"underline",textUnderlineOffset:4}}>Support</Link>
