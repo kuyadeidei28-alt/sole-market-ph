@@ -960,8 +960,8 @@ export default function Home() {
                   <p style={{margin:0,color:"#4B5563",fontSize:13,lineHeight:1.7}}>To promote transparency, build trust, and create a reliable marketplace for the Filipino sneaker community.</p>
                 </div>
                 <div>
-                  <h3 style={{margin:"0 0 6px",color:"#FFFFFF",fontSize:15,fontWeight:800}}>Our Vision</h3>
-                  <p style={{margin:0,color:"#C4C4C4",fontSize:13,lineHeight:1.7}}>To become one of the Philippines’ trusted online marketplaces for authentic shoes, where buyers and sellers connect with confidence and convenience.</p>
+                  <h3 style={{margin:"0 0 6px",color:"#172033",fontSize:15,fontWeight:800}}>Our Vision</h3>
+                  <p style={{margin:0,color:"#4B5563",fontSize:13,lineHeight:1.7}}>To become one of the Philippines’ trusted online marketplaces for authentic shoes, where buyers and sellers connect with confidence and convenience.</p>
                 </div>
               </div>
               <p style={{margin:"16px 0 0",paddingTop:13,borderTop:"1px solid #E5E7EB",color:"#64748B",fontSize:12,lineHeight:1.65}}>SOLE MARKET PH connects buyers and independent sellers. We do not own, sell, or ship the products listed on the platform.</p>
