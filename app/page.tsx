@@ -331,11 +331,7 @@ export default function Home() {
             <Link className="nav-active" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 5 5h14l2 5.5M4 10.5V20h16v-9.5M3 10.5c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg><span>Marketplace</span></Link>
             <Link href="/apparel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 12 2l4 2 4 2-2 5-2-1v10H8V10l-2 1-2-5 4-2Z"/></svg><span>Essentials</span></Link>
             <Link href="/community"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.4-4 2.7-6 6.5-6s6.1 2 6.5 6M15 14.5c3.5-.2 5.5 1.5 6 4.5"/></svg><span>Community</span></Link>
-            
-                      <Link className="main-nav-company-link" href="/company-legal">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
-              <span>Company &amp; Legal</span>
-            </Link>
+
           </nav>
           <div className="header-actions">
             {!isLoggedIn && <Link className="login-link" href="/login">Seller Login</Link>}
@@ -936,6 +932,24 @@ export default function Home() {
 ` }
       </style>
 
+      <section aria-labelledby="footer-about-title" style={{width:"100%",maxWidth:1180,margin:"0 auto 28px",padding:"0 22px",color:"#F8FAFC"}}>
+        <div style={{maxWidth:980}}>
+          <span style={{display:"block",marginBottom:8,color:"#60A5FA",fontSize:11,fontWeight:900,letterSpacing:"1.8px"}}>WHO WE ARE</span>
+          <h2 id="footer-about-title" style={{margin:"0 0 10px",color:"#FFFFFF",fontSize:"clamp(22px,3vw,30px)",fontWeight:850,letterSpacing:"-.5px"}}>About SOLE MARKET PH</h2>
+          <p style={{margin:"0 0 16px",color:"#D1D5DB",fontSize:14,lineHeight:1.75}}>SOLE MARKET PH is a Philippine sneaker marketplace built to make buying and selling shoes easier, safer, and more convenient by connecting buyers with sellers nationwide. Buyers can contact sellers directly through Facebook Messenger to ask questions and discuss their purchases.</p>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:18}}>
+            <div>
+              <h3 style={{margin:"0 0 6px",color:"#FFFFFF",fontSize:15,fontWeight:800}}>Our Mission</h3>
+              <p style={{margin:0,color:"#C4C4C4",fontSize:13,lineHeight:1.7}}>To promote transparency, build trust, and create a reliable marketplace for the Filipino sneaker community.</p>
+            </div>
+            <div>
+              <h3 style={{margin:"0 0 6px",color:"#FFFFFF",fontSize:15,fontWeight:800}}>Our Vision</h3>
+              <p style={{margin:0,color:"#C4C4C4",fontSize:13,lineHeight:1.7}}>To become one of the Philippines’ trusted online marketplaces for authentic shoes, where buyers and sellers connect with confidence and convenience.</p>
+            </div>
+          </div>
+          <p style={{margin:"16px 0 0",paddingTop:13,borderTop:"1px solid #303030",color:"#AEB8C6",fontSize:12,lineHeight:1.65}}>SOLE MARKET PH connects buyers and independent sellers. We do not own, sell, or ship the products listed on the platform.</p>
+        </div>
+      </section>
       <footer className="site-footer" style={{background:"#090909",color:"#F8FAFC",borderTop:"1px solid #242424",padding:"38px 22px 34px"}}>
         <div className="footer-inner" style={{width:"100%",maxWidth:1180,margin:"0 auto",display:"flex",flexDirection:"column",alignItems:"flex-start",gap:16,color:"#E5E7EB"}}>
           <div style={{fontSize:"clamp(20px,3vw,30px)",fontWeight:800,lineHeight:1.35,letterSpacing:"-.5px",color:"#FFFFFF"}}>© {new Date().getFullYear()} SOLE MARKET PH. All Rights Reserved.</div>
