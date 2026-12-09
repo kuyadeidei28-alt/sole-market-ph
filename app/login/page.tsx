@@ -13,6 +13,8 @@ export default function Login() {
   const [inviteCode, setInviteCode] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [verificationPending, setVerificationPending] = useState(false);
+  const [verificationCode, setVerificationCode] = useState("");
 
   // Route only accounts confirmed by the database admin check to /admin.
   // Every other signed-in account continues to the normal seller dashboard.
@@ -30,7 +32,7 @@ export default function Login() {
 
     const params = new URLSearchParams(window.location.search);
     const redirect = params.get("redirect") || "";
-    const safeSharedStorePath = /^\/s\/[A-Za-z0-9_-]{40,100}$/.test(redirect) || /^\/seller-stock\/[0-9a-fA-F-]{36}$/.test(redirect) ? redirect : null;
+    const safeSharedStorePath = /^\\/s\\/[A-Za-z0-9_-]{40,100}$/.test(redirect) || /^\\/seller-stock\\/[0-9a-fA-F-]{36}$/.test(redirect) ? redirect : null;
 
     if (!adminError && adminResult === true) {
       router.replace("/admin/security");
@@ -38,8 +40,6 @@ export default function Login() {
       return;
     }
 
-    // Keep regular sellers in their dashboard. Product submission is gated
-    // separately on the Post Product page until verification is approved.
     router.replace(safeSharedStorePath || "/dashboard");
     router.refresh();
   }
@@ -48,11 +48,8 @@ export default function Login() {
     const params = new URLSearchParams(window.location.search);
     const code = params.get("invite");
 
-    if (code) {
-      setInviteCode(code.trim().toUpperCase());
-    }
+    if (code) setInviteCode(code.trim().toUpperCase());
 
-    // If an authenticated user opens /login, send them to the correct home.
     void routeSignedInUser();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -74,13 +71,28 @@ export default function Login() {
     });
 
     if (error) {
+      // Existing accounts that have not confirmed their email get the same
+      // one-time signup confirmation flow as newly registered accounts.
+      if (/email not confirmed|email_not_confirmed/i.test(error.message)) {
+        const { error: resendError } = await supabase.auth.resend({
+          type: "signup",
+          email: email.trim(),
+        });
+        setBusy(false);
+        if (resendError) {
+          setMessage(resendError.message);
+          return;
+        }
+        setVerificationPending(true);
+        setMessage("We sent a verification code to your email. Enter it below to finish verifying your account.");
+        return;
+      }
+
       setBusy(false);
       setMessage(error.message);
       return;
     }
 
-    // Confirm the session is available in persistent browser storage before
-    // navigating away from the login page.
     const { data: persisted } = await supabase.auth.getSession();
     if (!persisted.session?.user && !data.session?.user) {
       setBusy(false);
@@ -99,16 +111,14 @@ export default function Login() {
     }
 
     if (!email.trim() || password.length < 6) {
-      setMessage(
-        "Enter a valid email and a password with at least 6 characters."
-      );
+      setMessage("Enter a valid email and a password with at least 6 characters.");
       return;
     }
 
     setBusy(true);
     setMessage("");
 
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
@@ -122,13 +132,63 @@ export default function Login() {
 
     if (error) {
       setMessage(error.message);
-    } else {
-      // New registrations should land on the public marketplace, not the
-      // seller dashboard or verification form. Email confirmation may still
-      // be required before the user can log in to seller tools.
-      router.replace("/");
-      router.refresh();
+      return;
     }
+
+    if (data.session) {
+      setMessage("Email confirmation is not enabled yet. Please contact the Sole Market PH administrator.");
+      return;
+    }
+
+    setVerificationPending(true);
+    setMessage("A 6-digit verification code has been sent to your email. Enter it below to activate your seller account.");
+  }
+
+  async function verifyEmail(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (!supabase) {
+      setMessage("Supabase is not configured.");
+      return;
+    }
+
+    if (!/^\\d{6}$/.test(verificationCode.trim())) {
+      setMessage("Enter the 6-digit verification code from your email.");
+      return;
+    }
+
+    setBusy(true);
+    setMessage("");
+
+    const { error } = await supabase.auth.verifyOtp({
+      email: email.trim(),
+      token: verificationCode.trim(),
+      type: "signup",
+    });
+
+    if (error) {
+      setBusy(false);
+      setMessage("That code is invalid or expired. Please check the code or request a new one.");
+      return;
+    }
+
+    await routeSignedInUser();
+    setBusy(false);
+  }
+
+  async function resendVerificationCode() {
+    if (!supabase) return;
+
+    setBusy(true);
+    setMessage("");
+
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email: email.trim(),
+    });
+
+    setBusy(false);
+    setMessage(error ? error.message : "A new verification code has been sent to your email.");
   }
 
   return (
@@ -137,7 +197,6 @@ export default function Login() {
         <Link className="brand" href="/">
           SOLE MARKET PH
         </Link>
-
         <nav>
           <Link href="/">Marketplace</Link>
         </nav>
@@ -145,76 +204,107 @@ export default function Login() {
 
       <main>
         <section className="panel">
-          <h1>Seller account</h1>
+          <h1>{verificationPending ? "Verify your email" : "Seller account"}</h1>
 
           <p className="muted">
-            Create an account or log in to submit shoe listings.
+            {verificationPending
+              ? "Enter the 6-digit code sent to your Gmail to verify your account."
+              : "Create an account or log in to submit shoe listings."}
           </p>
 
-          {inviteCode && (
+          {inviteCode && !verificationPending && (
             <p className="notice" role="status">
               Invitation code detected. Your referral code is pre-filled.
             </p>
           )}
 
-          <form onSubmit={submit}>
-            <div className="field">
-              <label htmlFor="email">Email</label>
-              <input
-                id="email"
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
+          {verificationPending ? (
+            <form onSubmit={verifyEmail}>
+              <div className="field">
+                <label htmlFor="verificationCode">6-digit verification code</label>
+                <input
+                  id="verificationCode"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  required
+                  placeholder="Enter code"
+                  value={verificationCode}
+                  onChange={(e) => setVerificationCode(e.target.value.replace(/\\D/g, "").slice(0, 6))}
+                />
+                <small>Sent to {email.trim()}</small>
+              </div>
 
-            <div className="field">
-              <label htmlFor="password">Password</label>
-              <input
-                id="password"
-                type="password"
-                required
-                minLength={6}
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
+              <button type="submit" disabled={busy || verificationCode.length !== 6}>
+                {busy ? "Verifying..." : "Verify email"}
+              </button>{" "}
+              <button
+                type="button"
+                className="secondary"
+                disabled={busy}
+                onClick={resendVerificationCode}
+              >
+                Resend code
+              </button>
+              <p className="muted">
+                Already verified? <button type="button" className="secondary" onClick={() => { setVerificationPending(false); setVerificationCode(""); setMessage(""); }}>Back to login</button>
+              </p>
+            </form>
+          ) : (
+            <form onSubmit={submit}>
+              <div className="field">
+                <label htmlFor="email">Email</label>
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
 
-            <div className="field">
-              <label htmlFor="referralCode">
-                Referral code (optional)
-              </label>
-              <input
-                id="referralCode"
-                type="text"
-                autoComplete="off"
-                placeholder="Enter a referral code if you have one"
-                value={inviteCode}
-                onChange={(e) =>
-                  setInviteCode(e.target.value.toUpperCase())
-                }
-              />
-              <small>
-                You can register without a referral code.
-              </small>
-            </div>
+              <div className="field">
+                <label htmlFor="password">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  required
+                  minLength={6}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
 
-            <button type="submit" disabled={busy}>
-              {busy ? "Please wait..." : "Log in"}
-            </button>{" "}
+              <div className="field">
+                <label htmlFor="referralCode">Referral code (optional)</label>
+                <input
+                  id="referralCode"
+                  type="text"
+                  autoComplete="off"
+                  placeholder="Enter a referral code if you have one"
+                  value={inviteCode}
+                  onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
+                />
+                <small>You can register without a referral code.</small>
+              </div>
 
-            <button
-              type="button"
-              className="secondary"
-              disabled={busy}
-              onClick={signup}
-            >
-              {busy ? "Please wait..." : "Create account"}
-            </button>
-          </form>
+              <button type="submit" disabled={busy}>
+                {busy ? "Please wait..." : "Log in"}
+              </button>{" "}
+              <button
+                type="button"
+                className="secondary"
+                disabled={busy}
+                onClick={signup}
+              >
+                {busy ? "Please wait..." : "Create account"}
+              </button>
+            </form>
+          )}
 
           {message && (
             <p className="notice" role="status">
