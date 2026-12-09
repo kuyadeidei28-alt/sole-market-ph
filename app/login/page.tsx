@@ -25,7 +25,28 @@ export default function Login() {
     }
 
     const { data: sessionData } = await supabase.auth.getSession();
-    if (!sessionData.session?.user) return;
+    const currentUser = sessionData.session?.user;
+    if (!currentUser) return;
+
+    // Defense in depth: never route an account whose email is not confirmed.
+    if (!currentUser.email_confirmed_at) {
+      const pendingEmail = currentUser.email || "";
+      await supabase.auth.signOut();
+      if (pendingEmail) {
+        setEmail(pendingEmail);
+        const { error: resendError } = await supabase.auth.resend({
+          type: "signup",
+          email: pendingEmail,
+        });
+        setVerificationPending(!resendError);
+        setMessage(
+          resendError
+            ? "Your email is not verified. Please request a new verification code."
+            : "Your email is not verified. We sent a 6-digit code. Enter it below before continuing."
+        );
+      }
+      return;
+    }
 
     const { data: adminResult, error: adminError } =
       await supabase.rpc("is_sole_market_admin_identity");
@@ -90,6 +111,23 @@ export default function Login() {
 
       setBusy(false);
       setMessage(error.message);
+      return;
+    }
+
+    const signedInUser = data.user;
+    if (signedInUser && !signedInUser.email_confirmed_at) {
+      await supabase.auth.signOut();
+      const { error: resendError } = await supabase.auth.resend({
+        type: "signup",
+        email: email.trim(),
+      });
+      setBusy(false);
+      if (resendError) {
+        setMessage("Your email is not verified. Please request a new verification code.");
+        return;
+      }
+      setVerificationPending(true);
+      setMessage("Your email is not verified. We sent a 6-digit code. Enter it below before continuing.");
       return;
     }
 
