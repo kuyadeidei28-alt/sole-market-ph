@@ -32,7 +32,7 @@ export default function Login() {
 
     const params = new URLSearchParams(window.location.search);
     const redirect = params.get("redirect") || "";
-    const safeSharedStorePath = /^\\/s\\/[A-Za-z0-9_-]{40,100}$/.test(redirect) || /^\\/seller-stock\\/[0-9a-fA-F-]{36}$/.test(redirect) ? redirect : null;
+    const safeSharedStorePath = /^\/s\/[A-Za-z0-9_-]{40,100}$/.test(redirect) || /^\/seller-stock\/[0-9a-fA-F-]{36}$/.test(redirect) ? redirect : null;
 
     if (!adminError && adminResult === true) {
       router.replace("/admin/security");
@@ -152,7 +152,7 @@ export default function Login() {
       return;
     }
 
-    if (!/^\\d{6}$/.test(verificationCode.trim())) {
+    if (!/^\d{6}$/.test(verificationCode.trim())) {
       setMessage("Enter the 6-digit verification code from your email.");
       return;
     }
@@ -232,7 +232,7 @@ export default function Login() {
                   required
                   placeholder="Enter code"
                   value={verificationCode}
-                  onChange={(e) => setVerificationCode(e.target.value.replace(/\\D/g, "").slice(0, 6))}
+                  onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 />
                 <small>Sent to {email.trim()}</small>
               </div>
