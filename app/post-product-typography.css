@@ -1,0 +1,85 @@
+/* Post a Product typography: match the shared SOLE MARKET PH design system.
+   DM Sans is used for interface/body copy; Manrope is used for headings.
+   Font sizing is left intact on mobile to preserve the existing responsive layout. */
+.listing-top,
+.listing-page {
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif !important;
+}
+
+.listing-page h1,
+.listing-page h2,
+.listing-page h3,
+.listing-page h4,
+.listing-top .brand {
+  font-family: 'Manrope', 'DM Sans', Arial, sans-serif !important;
+  font-weight: 800;
+  letter-spacing: -0.45px;
+}
+
+.listing-page p,
+.listing-page label,
+.listing-page small,
+.listing-page input,
+.listing-page select,
+.listing-page textarea,
+.listing-page button,
+.listing-page a {
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif !important;
+}
+
+.listing-intro h2,
+.listing-section-heading h2 {
+  font-family: 'Manrope', 'DM Sans', Arial, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.6px !important;
+}
+
+.listing-field label {
+  font-weight: 750 !important;
+}
+
+@media (min-width: 1024px) {
+  .listing-intro h2 {
+    font-size: 30px !important;
+    line-height: 1.2 !important;
+  }
+
+  .listing-intro p {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+
+  .listing-section-heading h2 {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+  }
+
+  .listing-section-heading p {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+
+  .listing-field label {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+
+  .listing-field input,
+  .listing-field select,
+  .listing-field textarea {
+    font-size: 14px !important;
+  }
+
+  .listing-field small,
+  .listing-selected-sizes {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .listing-size-system,
+  .listing-size-option,
+  .listing-custom-size button {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+  }
+}
