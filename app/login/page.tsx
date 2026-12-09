@@ -163,7 +163,7 @@ export default function Login() {
     const { error } = await supabase.auth.verifyOtp({
       email: email.trim(),
       token: verificationCode.trim(),
-      type: "signup",
+      type: "email",
     });
 
     if (error) {
