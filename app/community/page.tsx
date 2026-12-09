@@ -19,6 +19,16 @@ const communities = [
   },
 ];
 
+const featuredPages = [
+  { name: "Hera Kicks", category: "Footwear Store", followers: "1.3K followers", image: "/featured-pages/hera-kicks.svg", url: "https://www.facebook.com/share/1AK92h4uay/", verified: false },
+  { name: "Hype Classic Ph 2.0", category: "Footwear Store", followers: "9.8K followers", image: "/featured-pages/hype-classic-ph-2.svg", url: "https://www.facebook.com/share/1CWhiyGguQ/", verified: false },
+  { name: "Cop Me.", category: "Footwear Store", followers: "30K followers", image: "/featured-pages/cop-me.svg", url: "https://www.facebook.com/COPMEDOPE", verified: true },
+  { name: "Foot Action", category: "Footwear Store", followers: "7.7K followers", image: "/featured-pages/foot-action.svg", url: "https://www.facebook.com/share/19YdPEfFco/", verified: true },
+  { name: "27Kicks", category: "Footwear Store", followers: "117K followers", image: "/featured-pages/27kicks.svg", url: "https://www.facebook.com/share/1JRv8AicXV/", verified: true },
+  { name: "SOLE EVERYDAY", category: "Footwear Store", followers: "3.2K followers", image: "/featured-pages/sole-everyday.svg", url: "https://www.facebook.com/share/1A3AxuHVmv/", verified: true },
+];
+
+
 
 
 export default function CommunityPage() {
@@ -119,6 +129,78 @@ export default function CommunityPage() {
                   Join Community on Facebook
                 </a>
               </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+
+      <section id="featured-facebook-pages" aria-labelledby="featured-facebook-pages-title" style={{ marginBottom: 28 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 12, marginBottom: 8 }}>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 25, height: 25, borderRadius: "50%", background: "#1877F2", color: "#fff", fontWeight: 900, fontSize: 17 }}>f</span>
+              <p style={{ color: "#32134f", fontSize: 12, fontWeight: 900, letterSpacing: 2, margin: 0 }}>FEATURED FACEBOOK PAGES</p>
+            </div>
+            <h2 id="featured-facebook-pages-title" style={{ fontSize: 21, fontWeight: 850, color: "#111827", margin: "7px 0 0" }}>Follow Sneaker Stores</h2>
+          </div>
+          <span style={{ color: "#32134f", fontSize: 11, fontWeight: 800, whiteSpace: "nowrap" }}>Swipe to explore →</span>
+        </div>
+        <p style={{ color: "#64748b", fontSize: 13, lineHeight: 1.45, margin: "0 0 13px" }}>Follow featured footwear pages for updates, new arrivals, and deals.</p>
+        <div style={{
+          display: "flex",
+          gap: 10,
+          overflowX: "auto",
+          padding: "2px 2px 12px",
+          scrollSnapType: "x mandatory",
+          WebkitOverflowScrolling: "touch"
+        }}>
+          {featuredPages.map((page) => (
+            <article key={page.name} style={{
+              flex: "0 0 158px",
+              minWidth: 0,
+              minHeight: 214,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+              background: "#fff",
+              border: "1px solid #e2e8f0",
+              borderRadius: 16,
+              padding: "13px 10px 11px",
+              boxSizing: "border-box",
+              scrollSnapAlign: "start",
+              boxShadow: "0 3px 12px rgba(15,23,42,.045)"
+            }}>
+              <img src={page.image} alt={page.name + " Facebook Page profile"} width={72} height={72} loading="lazy" style={{ width: 72, height: 72, borderRadius: "50%", objectFit: "cover", border: "1px solid #e2e8f0", background: "#fff" }} />
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4, minHeight: 34, marginTop: 8 }}>
+                <h3 style={{ color: "#111827", fontSize: 13, lineHeight: 1.2, fontWeight: 850, margin: 0 }}>{page.name}</h3>
+                {page.verified && <span title="Facebook verified badge shown on the supplied screenshot" aria-label="Facebook verified" style={{ color: "#1877F2", fontSize: 14, lineHeight: 1, fontWeight: 900 }}>✓</span>}
+              </div>
+              <p style={{ color: "#64748b", fontSize: 11, margin: "2px 0 4px" }}>{page.category}</p>
+              <p style={{ color: "#475569", fontSize: 11, fontWeight: 750, margin: "0 0 10px" }}>{page.followers}</p>
+              <a href={page.url} target="_blank" rel="noopener noreferrer" style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 5,
+                width: "100%",
+                marginTop: "auto",
+                boxSizing: "border-box",
+                border: "1px solid #1877F2",
+                borderRadius: 9,
+                background: "#fff",
+                color: "#075ce5",
+                padding: "8px 5px",
+                fontSize: 10,
+                lineHeight: 1.2,
+                fontWeight: 850,
+                textDecoration: "none",
+                whiteSpace: "nowrap"
+              }}>
+                <span aria-hidden="true" style={{ display: "inline-grid", placeItems: "center", width: 15, height: 15, borderRadius: "50%", background: "#1877F2", color: "#fff", fontSize: 11, fontWeight: 900 }}>f</span>
+                Follow on Facebook
+              </a>
             </article>
           ))}
         </div>
