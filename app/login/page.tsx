@@ -42,7 +42,7 @@ export default function Login() {
         setMessage(
           resendError
             ? "Your email is not verified. Please request a new verification code."
-            : "Your email is not verified. We sent a 6-digit code. Enter it below before continuing."
+            : "Your email is not verified. We sent a confirmation link. Open the email and tap the link before logging in."
         );
       }
       return;
@@ -105,7 +105,7 @@ export default function Login() {
           return;
         }
         setVerificationPending(true);
-        setMessage("We sent a verification code to your email. Enter it below to finish verifying your account.");
+        setMessage("We sent a confirmation link to your email. Open it to verify your account, then log in.");
         return;
       }
 
@@ -123,11 +123,11 @@ export default function Login() {
       });
       setBusy(false);
       if (resendError) {
-        setMessage("Your email is not verified. Please request a new verification code.");
+        setMessage("Your email is not verified. Please request a new confirmation email.");
         return;
       }
       setVerificationPending(true);
-      setMessage("Your email is not verified. We sent a 6-digit code. Enter it below before continuing.");
+      setMessage("Your email is not verified. We sent a confirmation link. Open it before logging in.");
       return;
     }
 
@@ -160,6 +160,7 @@ export default function Login() {
       email: email.trim(),
       password,
       options: {
+        emailRedirectTo: `${window.location.origin}/login?verified=1`,
         data: inviteCode.trim()
           ? { referral_code: inviteCode.trim().toUpperCase() }
           : {},
@@ -179,7 +180,7 @@ export default function Login() {
     }
 
     setVerificationPending(true);
-    setMessage("A 6-digit verification code has been sent to your email. Enter it below to activate your seller account.");
+    setMessage("Check your email and tap the confirmation link to verify your account. After confirming, return here and log in.");
   }
 
   async function verifyEmail(e: React.FormEvent<HTMLFormElement>) {
@@ -226,7 +227,7 @@ export default function Login() {
     });
 
     setBusy(false);
-    setMessage(error ? error.message : "A new verification code has been sent to your email.");
+    setMessage(error ? error.message : "A new confirmation email has been sent. Open the link inside to verify your account.");
   }
 
   return (
@@ -246,7 +247,7 @@ export default function Login() {
 
           <p className="muted">
             {verificationPending
-              ? "Enter the 6-digit code sent to your Gmail to verify your account."
+              ? "Open the confirmation link sent to your email. After confirming, return here to log in."
               : "Create an account or log in to submit shoe listings."}
           </p>
 
@@ -257,39 +258,19 @@ export default function Login() {
           )}
 
           {verificationPending ? (
-            <form onSubmit={verifyEmail}>
-              <div className="field">
-                <label htmlFor="verificationCode">6-digit verification code</label>
-                <input
-                  id="verificationCode"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  pattern="[0-9]{6}"
-                  maxLength={6}
-                  required
-                  placeholder="Enter code"
-                  value={verificationCode}
-                  onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                />
-                <small>Sent to {email.trim()}</small>
-              </div>
-
-              <button type="submit" disabled={busy || verificationCode.length !== 6}>
-                {busy ? "Verifying..." : "Verify email"}
-              </button>{" "}
-              <button
-                type="button"
-                className="secondary"
-                disabled={busy}
-                onClick={resendVerificationCode}
-              >
-                Resend code
-              </button>
-              <p className="muted">
-                Already verified? <button type="button" className="secondary" onClick={() => { setVerificationPending(false); setVerificationCode(""); setMessage(""); }}>Back to login</button>
+            <div>
+              <p className="notice" role="status">
+                Check your inbox (and spam folder) for the Sole Market PH confirmation email.
+                Tap the confirmation link to activate your account.
               </p>
-            </form>
+              <button type="button" disabled={busy} onClick={resendVerificationCode}>
+                {busy ? "Sending..." : "Resend confirmation email"}
+              </button>{" "}
+              <button type="button" className="secondary" disabled={busy}
+                onClick={() => { setVerificationPending(false); setMessage(""); }}>
+                Back to login
+              </button>
+            </div>
           ) : (
             <form onSubmit={submit}>
               <div className="field">
