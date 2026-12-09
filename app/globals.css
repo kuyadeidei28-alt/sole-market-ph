@@ -5368,3 +5368,141 @@ html body .product-info-compact .listing-couriers{
     font-size:11px !important;
   }
 }
+
+
+/* Desktop-only marketplace readability and four-column layout.
+   Keep the mobile/tablet featured hero and existing small-screen rules untouched. */
+@media (min-width: 1024px) {
+  .marketplace-page .header-inner,
+  .marketplace-page .home-main,
+  .marketplace-page .footer-inner {
+    width: 100% !important;
+    max-width: 1680px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .marketplace-page .header-inner {
+    padding-left: clamp(30px, 3.2vw, 58px) !important;
+    padding-right: clamp(30px, 3.2vw, 58px) !important;
+    gap: 30px !important;
+  }
+
+  .marketplace-page .home-main {
+    padding: 30px clamp(30px, 3.2vw, 58px) 76px !important;
+  }
+
+  .marketplace-page .main-nav {
+    gap: clamp(22px, 2.2vw, 36px) !important;
+  }
+
+  .marketplace-page .main-nav a,
+  .marketplace-page .login-link,
+  .marketplace-page .header-actions .profile-link {
+    font-size: 15px !important;
+  }
+
+  .marketplace-page .header-actions .btn {
+    font-size: 14px !important;
+    padding: 13px 18px !important;
+  }
+
+  .marketplace-page .section-heading h2 {
+    font-size: 34px !important;
+    line-height: 1.2 !important;
+  }
+
+  .marketplace-page .section-heading p {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+
+  .marketplace-page .section-kicker {
+    font-size: 12px !important;
+  }
+
+  .marketplace-page .search-panel {
+    padding: 20px !important;
+    margin-bottom: 25px !important;
+  }
+
+  .marketplace-page .marketplace-search-input input {
+    font-size: 16px !important;
+  }
+
+  .marketplace-page .marketplace-filter-select,
+  .marketplace-page .marketplace-filter-line select,
+  .marketplace-page .filter-control,
+  .marketplace-page .filter-control select {
+    font-size: 14px !important;
+  }
+
+  .marketplace-page .listing-count {
+    font-size: 13px !important;
+  }
+
+  .marketplace-page .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+  }
+
+  .marketplace-page .product-card {
+    min-width: 0 !important;
+  }
+
+  .marketplace-page .product-photo-wrap {
+    height: clamp(205px, 17vw, 270px) !important;
+    min-height: clamp(205px, 17vw, 270px) !important;
+    max-height: clamp(205px, 17vw, 270px) !important;
+    flex-basis: auto !important;
+    padding: 16px !important;
+  }
+
+  .marketplace-page .product-info,
+  .marketplace-page .product-info-compact {
+    padding: 17px !important;
+  }
+
+  .marketplace-page .product-brand {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  .marketplace-page .product-info h3 {
+    min-height: 2.7em !important;
+    font-size: 17px !important;
+    line-height: 1.4 !important;
+  }
+
+  .marketplace-page .product-size,
+  .marketplace-page .product-size-pill {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+
+  .marketplace-page .price-label {
+    font-size: 10px !important;
+  }
+
+  .marketplace-page .product-price {
+    font-size: 23px !important;
+    line-height: 1.2 !important;
+  }
+
+  .marketplace-page .seller-label,
+  .marketplace-page .product-bottom-compact .seller-label {
+    max-width: 58% !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  .marketplace-page .message-seller-btn {
+    min-height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  .marketplace-page .product-condition-badge,
+  .marketplace-page .product-selling-tag {
+    font-size: 10px !important;
+  }
+}
