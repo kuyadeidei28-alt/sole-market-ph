@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./post-product-typography.css";
 import ThemeProvider from "./theme-provider";
 import IOSInstallPrompt from "./ios-install-prompt";
 
