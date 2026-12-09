@@ -83,7 +83,7 @@ export default function CommunityPage() {
           </div>
           <span style={{ color: "#32134f", fontSize: 12, fontWeight: 800, whiteSpace: "nowrap" }}>Swipe to explore →</span>
         </div>
-        <div style={{
+        <div className="community-groups-track" style={{
           display: "flex",
           gap: 16,
           overflowX: "auto",
@@ -147,7 +147,7 @@ export default function CommunityPage() {
           <span style={{ color: "#32134f", fontSize: 11, fontWeight: 800, whiteSpace: "nowrap" }}>Swipe to explore →</span>
         </div>
         <p style={{ color: "#64748b", fontSize: 13, lineHeight: 1.45, margin: "0 0 13px" }}>Follow featured footwear pages for updates, new arrivals, and deals.</p>
-        <div style={{
+        <div className="community-featured-track" style={{
           display: "flex",
           gap: 10,
           overflowX: "auto",
