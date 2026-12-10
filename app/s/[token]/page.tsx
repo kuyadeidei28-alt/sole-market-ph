@@ -10,5 +10,5 @@ export const metadata = {
 // browser client. Never fetch private stock with the public/anon server key.
 export default async function SharedStorePage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
-  return <SharedStoreClient token={token} initialStore={null} initialError="" />;
+  return <SharedStoreClient token={token} publicView initialStore={null} initialError="" />;
 }
