@@ -4,10 +4,12 @@
  <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EDF5"/></linearGradient>
 </defs>
 <rect width="512" height="512" rx="34" fill="#030407"/>
+<g transform="translate(184.3 184.3) scale(0.28)">
 <path fill="url(#blue)" d="M256 35 438 140v91L256 126 142 192l115 66 91-52 63 36-155 90L72 225v-86z"/>
 <path fill="#030407" d="m256 126 180 104-62 36-118-68-61 35-62-36z"/>
 <path fill="#fff" d="m103 151 153-88 0 39-153 89z" opacity=".96"/>
 <path fill="url(#white)" d="m72 239 184 106 184-106v151l-62 36V348l-122 71-122-71v78l-62-36z"/>
 <path fill="#030407" d="m134 275 122 70 122-70v73l-122 71-122-71z"/>
 <path fill="url(#blue)" d="m131 365 62 36v76l-62-36zM319 401l62-36v76l-62 36z"/>
+</g>
 </svg>
