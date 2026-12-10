@@ -29,6 +29,34 @@ export default function SharedStoreClient({ token, sellerId, initialStore, initi
   const [category,setCategory]=useState("All categories");
   const [error,setError]=useState(initialError);
   const [authRequired,setAuthRequired]=useState(false);
+  const [copyNotice,setCopyNotice]=useState("");
+  async function copyShareLink(url:string,label:string){
+    try{
+      if(navigator.clipboard?.writeText){
+        await navigator.clipboard.writeText(url);
+      }else{
+        const field=document.createElement("textarea");
+        field.value=url;
+        field.setAttribute("readonly","");
+        field.style.position="fixed";
+        field.style.opacity="0";
+        document.body.appendChild(field);
+        field.select();
+        const copied=document.execCommand("copy");
+        field.remove();
+        if(!copied) throw new Error("Clipboard copy failed");
+      }
+      setCopyNotice(label+" copied!");
+      window.setTimeout(()=>setCopyNotice(""),2400);
+    }catch{
+      setCopyNotice("Unable to copy. Please copy the link from your browser.");
+      window.setTimeout(()=>setCopyNotice(""),3200);
+    }
+  }
+  function collectionUrl(){
+    return `${window.location.origin}/s/${token}`;
+  }
+
   useEffect(()=>{
     if(initialStore || initialError){setLoading(false);return;}
     let active=true;
@@ -62,8 +90,13 @@ export default function SharedStoreClient({ token, sellerId, initialStore, initi
     <section className="shared-seller-banner"><div className="seller-avatar">{store.seller.avatar_url?<img src={store.seller.avatar_url} alt={`${store.seller.display_name} profile`} />:<span>{store.seller.display_name.slice(0,1).toUpperCase()}</span>}</div><div><h1>{store.seller.display_name}</h1><p>{store.seller.location||"Sneaker seller"} · Shared collection</p>{store.seller.bio&&<small>{store.seller.bio}</small>}</div></section>
     <section className="shared-store-content">
       <div className="shared-store-title"><div><h2>Available On-Hand</h2><p>Browse this Silver member’s currently approved available stock.</p></div><strong>{products.length} pairs</strong></div>
+      <div className="shared-collection-share">
+        <div className="shared-collection-share-copy"><span className="shared-link-icon" aria-hidden="true">↗</span><div><strong>Share Collection Link</strong><small>Share this available stock with buyers</small></div></div>
+        <button type="button" className="shared-copy-collection" onClick={()=>void copyShareLink(collectionUrl(),"Collection link")}><span aria-hidden="true">▣</span> Copy Link</button>
+      </div>
+      {copyNotice&&<div className="shared-copy-toast" role="status" aria-live="polite">{copyNotice}</div>}
       <div className="shared-store-filters"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search this collection…"/><select aria-label="Filter by shoe category" value={category} onChange={e=>setCategory(e.target.value)}><option>All categories</option>{STORE_CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></div>
-      {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map(p=><article className="shared-product-card" key={p.id}><div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title}/>:<span className="shared-no-photo">No product photo</span>}</div><div className="shared-product-info"><h3>{p.title}</h3><strong>₱{Number(p.price).toLocaleString("en-PH")}</strong><p>{p.brand||p.category||"Sneakers"}</p><small>Sizes: {p.size||"Message seller"}</small><span className="stock-label">ON-HAND</span>{store.seller.messenger_url&&<a className="shared-product-message" href={store.seller.messenger_url} target="_blank" rel="noopener noreferrer" aria-label={`Message seller about ${p.title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.86-9.5 8.63 0 2.72 1.39 5.15 3.56 6.73v3.64l3.31-1.82c.84.22 1.72.33 2.63.33 5.25 0 9.5-3.86 9.5-8.63S17.25 2.5 12 2.5Z" fill="currentColor"/><path d="m6.9 13.9 4.1-4.35 2.45 1.98 3.75-1.98-4.1 4.35-2.45-1.98-3.75 1.98Z" fill="#087cf0"/></svg><span>Message Seller</span><span className="shared-message-arrow">↗</span></a>}</div></article>)}</div>}
+      {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map(p=><article className="shared-product-card" id={`product-${p.id}`} key={p.id}><div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title}/>:<span className="shared-no-photo">No product photo</span>}</div><div className="shared-product-info"><h3>{p.title}</h3><strong>₱{Number(p.price).toLocaleString("en-PH")}</strong><p>{p.brand||p.category||"Sneakers"}</p><small>Sizes: {p.size||"Message seller"}</small><span className="stock-label">ON-HAND</span>{store.seller.messenger_url&&<a className="shared-product-message" href={store.seller.messenger_url} target="_blank" rel="noopener noreferrer" aria-label={`Message seller about ${p.title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.86-9.5 8.63 0 2.72 1.39 5.15 3.56 6.73v3.64l3.31-1.82c.84.22 1.72.33 2.63.33 5.25 0 9.5-3.86 9.5-8.63S17.25 2.5 12 2.5Z" fill="currentColor"/><path d="m6.9 13.9 4.1-4.35 2.45 1.98 3.75-1.98-4.1 4.35-2.45-1.98-3.75 1.98Z" fill="#087cf0"/></svg><span>Message Seller</span><span className="shared-message-arrow">↗</span></a>}<button type="button" className="shared-copy-product" onClick={()=>void copyShareLink(`${collectionUrl()}#product-${encodeURIComponent(p.id)}`,"Product link")}><span aria-hidden="true">↗</span> Copy Product Link</button></div></article>)}</div>}
       <section className="shared-store-cta"><div><h2>Want to explore more?</h2><p>You are viewing available shoes shared by a Silver member. Keep your SOLE MARKET PH account signed in to browse this collection.</p></div><Link href="/login">Account</Link></section>
       {store.seller.messenger_url&&<a className="messenger-contact" href={store.seller.messenger_url} target="_blank" rel="noreferrer">Message seller on Messenger</a>}
     </section>
@@ -78,6 +111,10 @@ export default function SharedStoreClient({ token, sellerId, initialStore, initi
       .shared-store-content{max-width:1400px;margin:auto}.shared-store-title{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin:0 0 13px}.shared-store-title h2{margin:0 0 5px;line-height:1.15;font-size:clamp(23px,3vw,32px)}.shared-store-title p{margin:0;color:#aebbd0;line-height:1.4;max-width:650px;font-size:14px}.shared-store-title strong{font-size:19px;color:#facc15;white-space:nowrap;padding-top:2px}
       .shared-store-filters{display:flex;align-items:stretch;gap:10px;margin-bottom:16px}.shared-store-filters input,.shared-store-filters select{min-height:48px;box-sizing:border-box;background:#111827;color:white;border:1px solid #475569;border-radius:12px;padding:11px 14px;line-height:1.3;font-size:15px}.shared-store-filters input{flex:1 1 0%;width:100%;min-width:0}.shared-store-filters select{width:260px;min-width:220px;flex:0 0 260px;cursor:pointer}
       .shared-product-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}.shared-product-card{overflow:hidden;border:1px solid rgba(191,208,255,.32);border-radius:14px;background:rgba(13,22,48,.96);min-width:0;box-shadow:0 8px 22px rgba(5,8,28,.18)}.shared-product-photo{height:160px;background:rgba(235,238,248,.98);display:grid;place-items:center}.shared-product-photo img{width:100%;height:100%;object-fit:contain}.shared-product-info{padding:10px;display:flex;flex-direction:column;gap:5px}.shared-product-info h3{font-size:14px;line-height:1.25;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shared-product-info strong{font-size:17px;color:#facc15;line-height:1.2}.shared-product-info p,.shared-product-info small{margin:0;color:#cbd5e1;font-size:12px;line-height:1.3}.stock-label{align-self:flex-start;margin-top:3px;background:#15803d;color:white;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:900}
+      .shared-collection-share{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:10px 12px;border:1.5px solid #a855f7;border-radius:14px;background:rgba(15,23,42,.82);box-shadow:0 8px 22px rgba(5,8,28,.14)}
+      .shared-collection-share-copy{display:flex;align-items:center;gap:10px;min-width:0}.shared-link-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:rgba(168,85,247,.18);color:#e9d5ff;font-size:22px;font-weight:900}.shared-collection-share-copy div{display:flex;flex-direction:column;gap:3px;min-width:0}.shared-collection-share-copy strong{font-size:14px;line-height:1.2}.shared-collection-share-copy small{font-size:11px;line-height:1.3;color:#cbd5e1}
+      .shared-copy-collection,.shared-copy-product{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 13px;border:1px solid #a855f7;border-radius:10px;background:#7e22ce;color:white;font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer}.shared-copy-collection:hover{background:#6b21a8}.shared-copy-product{width:100%;margin-top:7px;background:transparent;color:#f3e8ff;border-width:1.5px}.shared-copy-product:hover{background:rgba(168,85,247,.18)}
+      .shared-copy-toast{position:fixed;z-index:30;left:50%;bottom:22px;transform:translateX(-50%);max-width:calc(100vw - 28px);padding:11px 16px;border:1px solid #22c55e;border-radius:12px;background:#052e24;color:#f0fdf4;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px;font-weight:800;text-align:center}
       .shared-product-message{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:39px;box-sizing:border-box;margin-top:7px;padding:8px 9px;border-radius:9px;background:#087cf0;color:#fff;text-decoration:none;font-size:12px;font-weight:800;line-height:1.2}.shared-product-message svg{width:18px;height:18px;flex:0 0 18px}.shared-message-arrow{font-size:15px;line-height:1}
       .shared-store-cta{margin:18px 0 10px;padding:18px;border:1px solid rgba(231,180,255,.55);border-radius:16px;background:rgba(35,20,67,.92);display:flex;justify-content:space-between;align-items:center;gap:14px}.shared-store-cta h2{margin:0 0 7px;line-height:1.2}.shared-store-cta p{margin:0;color:#cbd5e1;line-height:1.5;max-width:680px}.shared-store-cta a,.messenger-contact{display:inline-flex;background:#6d28d9;color:white;text-decoration:none;padding:11px 16px;border-radius:10px;font-weight:800;white-space:nowrap}.messenger-contact{background:#087cf0;margin-bottom:18px}
       footer{max-width:1400px;margin:18px auto 0;color:#94a3b8;font-size:12px}footer a{color:#93c5fd}
@@ -102,6 +139,12 @@ export default function SharedStoreClient({ token, sellerId, initialStore, initi
         .shared-store-title h2{font-size:24px;margin-bottom:4px}
         .shared-store-title p{font-size:13px;line-height:1.35}
         .shared-store-title strong{font-size:16px}
+        .shared-collection-share{gap:8px;padding:9px 10px;margin-bottom:12px}
+        .shared-collection-share-copy{gap:8px}.shared-link-icon{width:30px;height:30px;flex-basis:30px;font-size:19px}
+        .shared-collection-share-copy strong{font-size:12px}.shared-collection-share-copy small{font-size:10px}
+        .shared-copy-collection{min-height:38px;padding:7px 10px;font-size:11px}
+        .shared-copy-product{min-height:36px;padding:7px 6px;font-size:10px}
+        .shared-copy-toast{bottom:16px;font-size:12px}
         .shared-store-filters{flex-direction:row;align-items:stretch;gap:8px;margin-bottom:13px}
         .shared-store-filters input,.shared-store-filters select{min-height:44px;padding:10px 11px;font-size:13px;border-radius:11px}
         .shared-store-filters input{flex:1 1 58%;width:58%}
