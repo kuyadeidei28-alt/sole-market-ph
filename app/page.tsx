@@ -374,7 +374,7 @@ export default function Home() {
             <div className="hero-feature-strip" aria-label="Why shop with SOLE MARKET PH">
               <article className="hero-feature">
                 <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 53 13v17c0 14-8.5 24.5-21 31C19.5 54.5 11 44 11 30V13L32 5Z"/><path d="m21 31 8 8 16-18"/></svg>
-                <h2>Authentic Deals</h2>
+                <h2>ORIGINAL ITEMS ONLY</h2>
                 <p>Shop with confidence from verified sellers.</p>
               </article>
               <article className="hero-feature">
