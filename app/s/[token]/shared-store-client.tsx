@@ -82,6 +82,12 @@ export default function SharedStoreClient({ token, sellerId, initialStore, initi
     load();return()=>{active=false;};
   },[token,sellerId,initialStore,initialError]);
   const products=useMemo(()=> (store?.products||[]).filter(p=>(`${p.title} ${p.brand||""} ${p.category||""} ${p.size||""}`).toLowerCase().includes(query.toLowerCase())&&(category==="All categories"||normalizeCategory(p.category)===category)),[store,query,category]);
+  useEffect(()=>{
+    if(!store || typeof window==="undefined" || !window.location.hash) return;
+    const targetId=decodeURIComponent(window.location.hash.slice(1));
+    window.setTimeout(()=>document.getElementById(targetId)?.scrollIntoView({behavior:"smooth",block:"center"}),350);
+  },[store]);
+
   if(loading)return <main className="shared-store-state">Loading shared collection…</main>;
   if(authRequired)return <main className="shared-store-state"><h1>Sign in to view this stock</h1><p>This seller’s shared collection is available only to registered SOLE MARKET PH buyers. Please sign up or log in to continue.</p><Link href={`/login?redirect=${encodeURIComponent(`/s/${token}`)}`}>Sign Up / Log In</Link><p><Link href="/">Back to SOLE MARKET PH</Link></p></main>;
   if(error||!store)return <main className="shared-store-state"><h1>Collection unavailable</h1><p>{error}</p><Link href="/">Visit SOLE MARKET PH</Link></main>;
