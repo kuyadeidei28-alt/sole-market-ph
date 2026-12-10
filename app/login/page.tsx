@@ -15,6 +15,8 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [verificationPending, setVerificationPending] = useState(false);
   const [verificationCode, setVerificationCode] = useState("");
+  const [isCreateAccount, setIsCreateAccount] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   // Route only accounts confirmed by the database admin check to /admin.
   // Every other signed-in account continues to the normal seller dashboard.
@@ -232,104 +234,113 @@ export default function Login() {
 
   return (
     <>
-      <header className="top">
-        <Link className="brand" href="/">
-          SOLE MARKET PH
+      <header className="top seller-auth-header">
+        <Link className="seller-auth-brand" href="/" aria-label="Sole Market PH home">
+          <img src="/sole-market-ph-logo.svg" alt="" />
+          <span><strong>SOLE MARKET PH</strong><small>Built for the sneaker community</small></span>
         </Link>
-        <nav>
-          <Link href="/">Marketplace</Link>
+        <nav className="seller-auth-nav">
+          <Link href="/">Marketplace <span aria-hidden="true">↗</span></Link>
         </nav>
       </header>
 
-      <main>
-        <section className="panel">
-          <h1>{verificationPending ? "Verify your email" : "Seller account"}</h1>
-
-          <p className="muted">
-            {verificationPending
-              ? "Open the confirmation link sent to your email. After confirming, return here to log in."
-              : "Create an account or log in to submit shoe listings."}
-          </p>
-
-          {inviteCode && !verificationPending && (
-            <p className="notice" role="status">
-              Invitation code detected. Your referral code is pre-filled.
-            </p>
-          )}
-
-          {verificationPending ? (
+      <main className="seller-auth-main">
+        <section className="seller-auth-panel">
+          <div className="seller-auth-hero">
+            <div className="seller-auth-hero-icon" aria-hidden="true">▣</div>
             <div>
-              <p className="notice" role="status">
-                Check your inbox (and spam folder) for the Sole Market PH confirmation email.
-                Tap the confirmation link to activate your account.
+              <span className="seller-auth-eyebrow">SOLE MARKET PH SELLER CENTER</span>
+              <h1>{verificationPending ? "Verify your email" : "Seller Account"}</h1>
+              <p>
+                {verificationPending
+                  ? "Open the confirmation link sent to your email. After confirming, return here to log in."
+                  : "Create an account or log in to submit shoe listings and manage your store."}
               </p>
-              <button type="button" disabled={busy} onClick={resendVerificationCode}>
-                {busy ? "Sending..." : "Resend confirmation email"}
-              </button>{" "}
-              <button type="button" className="secondary" disabled={busy}
-                onClick={() => { setVerificationPending(false); setMessage(""); }}>
-                Back to login
-              </button>
             </div>
-          ) : (
-            <form onSubmit={submit}>
-              <div className="field">
-                <label htmlFor="email">Email</label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
+            <div className="seller-auth-shoe-art" aria-hidden="true">SNEAKER<br/>COMMUNITY</div>
+          </div>
+
+          <div className="seller-auth-form-wrap">
+            {verificationPending ? (
+              <div className="seller-auth-verification">
+                <p className="notice" role="status">
+                  Check your inbox (and spam folder) for the Sole Market PH confirmation email.
+                  Tap the confirmation link to activate your account.
+                </p>
+                <button type="button" className="seller-auth-primary" disabled={busy} onClick={resendVerificationCode}>
+                  {busy ? "Sending..." : "Resend confirmation email"}
+                </button>
+                <button type="button" className="seller-auth-secondary" disabled={busy}
+                  onClick={() => { setVerificationPending(false); setMessage(""); }}>
+                  Back to login
+                </button>
               </div>
+            ) : (
+              <>
+                {inviteCode && (
+                  <p className="notice" role="status">
+                    Invitation code detected. Your referral code is pre-filled.
+                  </p>
+                )}
+                <div className="seller-auth-tabs" role="tablist" aria-label="Seller account access">
+                  <button type="button" role="tab" aria-selected={!isCreateAccount}
+                    className={!isCreateAccount ? "active" : ""}
+                    onClick={() => { setIsCreateAccount(false); setMessage(""); }}>
+                    Log In
+                  </button>
+                  <button type="button" role="tab" aria-selected={isCreateAccount}
+                    className={isCreateAccount ? "active" : ""}
+                    onClick={() => { setIsCreateAccount(true); setMessage(""); }}>
+                    Create Account
+                  </button>
+                </div>
 
-              <div className="field">
-                <label htmlFor="password">Password</label>
-                <input
-                  id="password"
-                  type="password"
-                  required
-                  minLength={6}
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div>
+                <form className="seller-auth-form" onSubmit={isCreateAccount ? (e) => { e.preventDefault(); void signup(); } : submit}>
+                  <div className="field">
+                    <label htmlFor="email">Email</label>
+                    <input id="email" type="email" required autoComplete="email"
+                      placeholder="Enter your email" value={email}
+                      onChange={(e) => setEmail(e.target.value)} />
+                  </div>
 
-              <div className="field">
-                <label htmlFor="referralCode">Referral code (optional)</label>
-                <input
-                  id="referralCode"
-                  type="text"
-                  autoComplete="off"
-                  placeholder="Enter a referral code if you have one"
-                  value={inviteCode}
-                  onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
-                />
-                <small>You can register without a referral code.</small>
-              </div>
+                  <div className="field">
+                    <label htmlFor="password">Password</label>
+                    <div className="seller-auth-password">
+                      <input id="password" type={showPassword ? "text" : "password"} required minLength={6}
+                        autoComplete={isCreateAccount ? "new-password" : "current-password"}
+                        placeholder="Enter your password" value={password}
+                        onChange={(e) => setPassword(e.target.value)} />
+                      <button type="button" aria-label={showPassword ? "Hide password" : "Show password"}
+                        onClick={() => setShowPassword((v) => !v)}>{showPassword ? "Hide" : "Show"}</button>
+                    </div>
+                  </div>
 
-              <button type="submit" disabled={busy}>
-                {busy ? "Please wait..." : "Log in"}
-              </button>{" "}
-              <button
-                type="button"
-                className="secondary"
-                disabled={busy}
-                onClick={signup}
-              >
-                {busy ? "Please wait..." : "Create account"}
-              </button>
-            </form>
-          )}
+                  {isCreateAccount && (
+                    <div className="field">
+                      <label htmlFor="referralCode">Referral Code <span>(Optional)</span></label>
+                      <input id="referralCode" type="text" autoComplete="off"
+                        placeholder="Enter a referral code if you have one"
+                        value={inviteCode} onChange={(e) => setInviteCode(e.target.value.toUpperCase())} />
+                      <small>You can register without a referral code.</small>
+                    </div>
+                  )}
 
-          {message && (
-            <p className="notice" role="status">
-              {message}
-            </p>
-          )}
+                  <button type="submit" className="seller-auth-primary" disabled={busy}>
+                    {busy ? "Please wait..." : isCreateAccount ? "Create Account" : "Log In"}
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </form>
+                <p className="seller-auth-switch">
+                  {isCreateAccount ? "Already have an account?" : "New to Sole Market PH?"}
+                  <button type="button" onClick={() => { setIsCreateAccount((v) => !v); setMessage(""); }}>
+                    {isCreateAccount ? "Log In" : "Create an Account"}
+                  </button>
+                </p>
+              </>
+            )}
+
+            {message && <p className="notice seller-auth-message" role="status">{message}</p>}
+          </div>
         </section>
       </main>
     </>
