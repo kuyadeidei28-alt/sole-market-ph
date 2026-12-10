@@ -354,11 +354,21 @@ export default function Login() {
                           value={inviteCode} onChange={(e) => setInviteCode(e.target.value.toUpperCase())} />
                         <small>You can register without a referral code.</small>
                       </div>
-                      <label className="seller-auth-terms">
-                        <input type="checkbox" checked={acceptedTerms}
+                      <div className="seller-auth-terms">
+                        <input id="acceptTerms" type="checkbox" checked={acceptedTerms}
                           onChange={(e) => setAcceptedTerms(e.target.checked)} required />
-                        <span>I agree to the <strong>Terms of Service</strong> and <strong>Privacy Policy</strong> of Sole Market PH.</span>
-                      </label>
+                        <span>
+                          <label htmlFor="acceptTerms">I agree to the</label>{" "}
+                          <Link href="/terms-of-service" target="_blank" rel="noopener noreferrer"
+                            style={{ color: "#54218a", fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 3 }}>
+                            Terms of Service
+                          </Link>{" "}and{" "}
+                          <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer"
+                            style={{ color: "#54218a", fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 3 }}>
+                            Privacy Policy
+                          </Link>{" "}of Sole Market PH.
+                        </span>
+                      </div>
                       <p className="seller-auth-email-note">After registration, check your inbox (and spam folder) and verify your email to activate your seller account.</p>
                     </>
                   )}
