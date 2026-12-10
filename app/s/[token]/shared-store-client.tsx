@@ -54,7 +54,8 @@ export default function SharedStoreClient({ token, sellerId, initialStore, initi
     }
   }
   function collectionUrl(){
-    return `${window.location.origin}/s/${token}`;
+    const path = sellerId ? `/seller-stock/${sellerId}` : `/s/${token}`;
+    return `${window.location.origin}${path}`;
   }
 
   useEffect(()=>{
