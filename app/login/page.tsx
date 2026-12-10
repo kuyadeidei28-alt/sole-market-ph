@@ -236,7 +236,6 @@ export default function Login() {
     <>
       <header className="top seller-auth-header">
         <Link className="seller-auth-brand" href="/" aria-label="Sole Market PH home">
-          <img src="/sole-market-ph-logo.svg" alt="" />
           <span><strong>SOLE MARKET PH</strong><small>Built for the sneaker community</small></span>
         </Link>
         <nav className="seller-auth-nav">
