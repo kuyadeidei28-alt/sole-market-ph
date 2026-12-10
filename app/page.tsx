@@ -375,7 +375,7 @@ export default function Home() {
               <article className="hero-feature">
                 <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 53 13v17c0 14-8.5 24.5-21 31C19.5 54.5 11 44 11 30V13L32 5Z"/><path d="m21 31 8 8 16-18"/></svg>
                 <h2>Original Items Only</h2>
-                <p>Shop with confidence from verified sellers.</p>
+                <p>Only original items are allowed. Counterfeit and replica products are not permitted.</p>
               </article>
               <article className="hero-feature">
                 <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="25" cy="19" r="10"/><circle cx="46" cy="23" r="7"/><path d="M5 55c1-13 8-20 20-20s19 7 20 20M42 38c9 0 15 6 17 15"/></svg>
