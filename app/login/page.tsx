@@ -10,6 +10,8 @@ export default function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [inviteCode, setInviteCode] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -152,6 +154,14 @@ export default function Login() {
 
     if (!email.trim() || password.length < 6) {
       setMessage("Enter a valid email and a password with at least 6 characters.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setMessage("Your passwords do not match. Please check and try again.");
+      return;
+    }
+    if (!acceptedTerms) {
+      setMessage("Please agree to the Terms of Service and Privacy Policy to continue.");
       return;
     }
 
@@ -315,13 +325,39 @@ export default function Login() {
                   </div>
 
                   {isCreateAccount && (
-                    <div className="field">
-                      <label htmlFor="referralCode">Referral Code <span>(Optional)</span></label>
-                      <input id="referralCode" type="text" autoComplete="off"
-                        placeholder="Enter a referral code if you have one"
-                        value={inviteCode} onChange={(e) => setInviteCode(e.target.value.toUpperCase())} />
-                      <small>You can register without a referral code.</small>
-                    </div>
+                    <>
+                      <div className="field">
+                        <label htmlFor="confirmPassword">Confirm Password</label>
+                        <div className="seller-auth-password">
+                          <input id="confirmPassword" type={showPassword ? "text" : "password"} required minLength={6}
+                            autoComplete="new-password" placeholder="Re-enter your password"
+                            value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+                        </div>
+                      </div>
+                      {password.length > 0 && (
+                        <div className="seller-auth-strength" aria-live="polite">
+                          <div className="seller-auth-strength-track">
+                            {[1, 2, 3, 4].map((level) => (
+                              <span key={level} className={passwordStrength >= level ? "filled" : ""} />
+                            ))}
+                          </div>
+                          <small>Password strength: <strong>{passwordStrengthLabel}</strong>. Use 8+ characters with uppercase, lowercase, a number, and a symbol.</small>
+                        </div>
+                      )}
+                      <div className="field">
+                        <label htmlFor="referralCode">Referral Code <span>(Optional)</span></label>
+                        <input id="referralCode" type="text" autoComplete="off"
+                          placeholder="Enter a referral code if you have one"
+                          value={inviteCode} onChange={(e) => setInviteCode(e.target.value.toUpperCase())} />
+                        <small>You can register without a referral code.</small>
+                      </div>
+                      <label className="seller-auth-terms">
+                        <input type="checkbox" checked={acceptedTerms}
+                          onChange={(e) => setAcceptedTerms(e.target.checked)} required />
+                        <span>I agree to the <strong>Terms of Service</strong> and <strong>Privacy Policy</strong> of Sole Market PH.</span>
+                      </label>
+                      <p className="seller-auth-email-note">After registration, check your inbox (and spam folder) and verify your email to activate your seller account.</p>
+                    </>
                   )}
 
                   <button type="submit" className="seller-auth-primary" disabled={busy}>
