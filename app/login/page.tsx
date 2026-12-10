@@ -242,6 +242,9 @@ export default function Login() {
     setMessage(error ? error.message : "A new confirmation email has been sent. Open the link inside to verify your account.");
   }
 
+  const passwordStrength = password.length === 0 ? 0 : [password.length >= 8, /[A-Z]/.test(password) && /[a-z]/.test(password), /\d/.test(password), /[^A-Za-z0-9]/.test(password)].filter(Boolean).length;
+  const passwordStrengthLabel = passwordStrength <= 1 ? "Weak" : passwordStrength <= 2 ? "Fair" : passwordStrength === 3 ? "Good" : "Strong";
+
   return (
     <>
       <header className="top seller-auth-header">
