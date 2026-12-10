@@ -357,17 +357,19 @@ export default function Login() {
                       <div className="seller-auth-terms">
                         <input id="acceptTerms" type="checkbox" checked={acceptedTerms}
                           onChange={(e) => setAcceptedTerms(e.target.checked)} required />
-                        <span>
-                          <label htmlFor="acceptTerms">I agree to the</label>{" "}
-                          <Link href="/terms-of-service" target="_blank" rel="noopener noreferrer"
-                            style={{ color: "#54218a", fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 3 }}>
-                            Terms of Service
-                          </Link>{" "}and{" "}
-                          <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer"
-                            style={{ color: "#54218a", fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 3 }}>
-                            Privacy Policy
-                          </Link>{" "}of Sole Market PH.
-                        </span>
+                        <label htmlFor="acceptTerms">I agree to the Terms and Conditions of Sole Market PH.</label>
+                      </div>
+                      <div className="seller-auth-policy-links" aria-label="Legal policies">
+                        <Link className="seller-auth-policy-link" href="/terms-of-service" target="_blank" rel="noopener noreferrer">
+                          <span className="seller-auth-policy-icon" aria-hidden="true">▤</span>
+                          <span>Terms of Service</span>
+                          <span className="seller-auth-policy-arrow" aria-hidden="true">›</span>
+                        </Link>
+                        <Link className="seller-auth-policy-link" href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+                          <span className="seller-auth-policy-icon" aria-hidden="true">◇</span>
+                          <span>Privacy Policy</span>
+                          <span className="seller-auth-policy-arrow" aria-hidden="true">›</span>
+                        </Link>
                       </div>
                       <p className="seller-auth-email-note">After registration, check your inbox (and spam folder) and verify your email to activate your seller account.</p>
                     </>
