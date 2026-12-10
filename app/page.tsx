@@ -508,6 +508,7 @@ export default function Home() {
                         </div>
                       </div>
                     )}
+                    <div className="product-card-actions">
                     {p.messenger_url && (
                       <a className="message-seller-btn message-seller-btn-messenger" href={p.messenger_url} target="_blank" rel="noopener noreferrer">
                           <svg className="messenger-logo" viewBox="0 0 32 32" aria-hidden="true">
@@ -528,6 +529,7 @@ export default function Home() {
                         <span>View Seller's Stock</span>
                       </div>
                     )}
+                    </div>
                     <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
                       <button type="button" className="report-listing-btn" onClick={() => void reportProduct(p)}>Report Listing</button>
                     </div>
