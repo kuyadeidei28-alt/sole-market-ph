@@ -5660,3 +5660,20 @@ html body .product-info-compact .listing-couriers{
  .seller-auth-hero h1{font-size:24px}
  .seller-auth-form-wrap{padding:17px 14px 20px}
 }
+
+/* Seller registration enhancements */
+.seller-auth-strength{margin:-8px 0 18px}
+.seller-auth-strength-track{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:7px}
+.seller-auth-strength-track span{height:5px;border-radius:99px;background:#e8e2ef}
+.seller-auth-strength-track span.filled{background:linear-gradient(90deg,#7c32c4,#4a1688)}
+.seller-auth-strength small{display:block;color:#746a83;font-size:12px;line-height:1.45}
+.seller-auth-strength small strong{color:#55218a}
+.seller-auth-terms{display:flex;align-items:flex-start;gap:10px;margin:2px 0 14px;color:#625873;font-size:13px;line-height:1.5;cursor:pointer}
+.seller-auth-terms input{appearance:auto!important;display:block!important;flex:0 0 18px;width:18px!important;height:18px!important;min-height:18px!important;margin:1px 0 0!important;padding:0!important;accent-color:#6423a5}
+.seller-auth-terms strong{color:#54218a}
+.seller-auth-email-note{margin:0 0 16px;padding:11px 13px;border:1px solid #e7dff0;border-radius:10px;background:#faf7fd;color:#675978;font-size:12px;line-height:1.5}
+@media(max-width:640px){
+ .seller-auth-strength{margin:-7px 0 15px}
+ .seller-auth-terms{font-size:12px;gap:8px}
+ .seller-auth-email-note{font-size:11px;padding:10px 11px}
+}
