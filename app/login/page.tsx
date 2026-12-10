@@ -360,12 +360,12 @@ export default function Login() {
                         <label htmlFor="acceptTerms">I agree to the Terms and Conditions of Sole Market PH.</label>
                       </div>
                       <div className="seller-auth-policy-links" aria-label="Legal policies">
-                        <Link className="seller-auth-policy-link" href="/terms-of-service" target="_blank" rel="noopener noreferrer">
+                        <Link className="seller-auth-policy-link" href="/terms-of-service">
                           <span className="seller-auth-policy-icon" aria-hidden="true">▤</span>
                           <span>Terms of Service</span>
                           <span className="seller-auth-policy-arrow" aria-hidden="true">›</span>
                         </Link>
-                        <Link className="seller-auth-policy-link" href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+                        <Link className="seller-auth-policy-link" href="/privacy-policy">
                           <span className="seller-auth-policy-icon" aria-hidden="true">◇</span>
                           <span>Privacy Policy</span>
                           <span className="seller-auth-policy-arrow" aria-hidden="true">›</span>
