@@ -53,9 +53,24 @@ export default function SharedStoreClient({ token, sellerId, initialStore, initi
       window.setTimeout(()=>setCopyNotice(""),3200);
     }
   }
-  function collectionUrl(){
-    const path = sellerId ? `/seller-stock/${sellerId}` : `/s/${token}`;
-    return `${window.location.origin}${path}`;
+  async function collectionUrl(){
+    if(!sellerId) return `${window.location.origin}/s/${token}`;
+    if(!supabase) throw new Error("Store connection is unavailable.");
+    const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    const bytes=crypto.getRandomValues(new Uint8Array(48));
+    const publicToken=Array.from(bytes,b=>alphabet[b&63]).join("");
+    const {error}=await supabase.rpc("create_seller_store_link",{p_token:publicToken});
+    if(error) throw error;
+    return `${window.location.origin}/s/${publicToken}`;
+  }
+  async function copyCollectionLink(label:string, suffix=""){
+    try{
+      const url=await collectionUrl();
+      await copyShareLink(url+suffix,label);
+    }catch{
+      setCopyNotice("Unable to create a public link. Please check your Silver membership and try again.");
+      window.setTimeout(()=>setCopyNotice(""),3500);
+    }
   }
 
   useEffect(()=>{
@@ -101,11 +116,11 @@ export default function SharedStoreClient({ token, sellerId, initialStore, initi
       <div className="shared-store-title"><div><h2>Available On-Hand</h2><p>Browse this Silver member’s currently approved available stock.</p></div><strong>{products.length} pairs</strong></div>
       <div className="shared-collection-share">
         <div className="shared-collection-share-copy"><span className="shared-link-icon" aria-hidden="true">↗</span><div><strong>Share Collection Link</strong><small>Share this available stock with buyers</small></div></div>
-        <button type="button" className="shared-copy-collection" onClick={()=>void copyShareLink(collectionUrl(),"Collection link")}><span aria-hidden="true">▣</span> Copy Link</button>
+        <button type="button" className="shared-copy-collection" onClick={()=>void copyCollectionLink("Collection link")}><span aria-hidden="true">▣</span> Copy Link</button>
       </div>
       {copyNotice&&<div className="shared-copy-toast" role="status" aria-live="polite">{copyNotice}</div>}
       <div className="shared-store-filters"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search this collection…"/><select aria-label="Filter by shoe category" value={category} onChange={e=>setCategory(e.target.value)}><option>All categories</option>{STORE_CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></div>
-      {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map(p=><article className="shared-product-card" id={`product-${p.id}`} key={p.id}><div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title}/>:<span className="shared-no-photo">No product photo</span>}</div><div className="shared-product-info"><h3>{p.title}</h3><strong>₱{Number(p.price).toLocaleString("en-PH")}</strong><p>{p.brand||p.category||"Sneakers"}</p><small>Sizes: {p.size||"Message seller"}</small><span className="stock-label">ON-HAND</span>{store.seller.messenger_url&&<a className="shared-product-message" href={store.seller.messenger_url} target="_blank" rel="noopener noreferrer" aria-label={`Message seller about ${p.title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.86-9.5 8.63 0 2.72 1.39 5.15 3.56 6.73v3.64l3.31-1.82c.84.22 1.72.33 2.63.33 5.25 0 9.5-3.86 9.5-8.63S17.25 2.5 12 2.5Z" fill="currentColor"/><path d="m6.9 13.9 4.1-4.35 2.45 1.98 3.75-1.98-4.1 4.35-2.45-1.98-3.75 1.98Z" fill="#087cf0"/></svg><span>Message Seller</span><span className="shared-message-arrow">↗</span></a>}<button type="button" className="shared-copy-product" onClick={()=>void copyShareLink(`${collectionUrl()}#product-${encodeURIComponent(p.id)}`,"Product link")}><span aria-hidden="true">↗</span> Copy Product Link</button></div></article>)}</div>}
+      {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map(p=><article className="shared-product-card" id={`product-${p.id}`} key={p.id}><div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title}/>:<span className="shared-no-photo">No product photo</span>}</div><div className="shared-product-info"><h3>{p.title}</h3><strong>₱{Number(p.price).toLocaleString("en-PH")}</strong><p>{p.brand||p.category||"Sneakers"}</p><small>Sizes: {p.size||"Message seller"}</small><span className="stock-label">ON-HAND</span>{store.seller.messenger_url&&<a className="shared-product-message" href={store.seller.messenger_url} target="_blank" rel="noopener noreferrer" aria-label={`Message seller about ${p.title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.86-9.5 8.63 0 2.72 1.39 5.15 3.56 6.73v3.64l3.31-1.82c.84.22 1.72.33 2.63.33 5.25 0 9.5-3.86 9.5-8.63S17.25 2.5 12 2.5Z" fill="currentColor"/><path d="m6.9 13.9 4.1-4.35 2.45 1.98 3.75-1.98-4.1 4.35-2.45-1.98-3.75 1.98Z" fill="#087cf0"/></svg><span>Message Seller</span><span className="shared-message-arrow">↗</span></a>}<button type="button" className="shared-copy-product" onClick={()=>void copyCollectionLink("Product link",`#product-${encodeURIComponent(p.id)}`)}><span aria-hidden="true">↗</span> Copy Product Link</button></div></article>)}</div>}
       <section className="shared-store-cta"><div><h2>Want to Discover More Shoes?</h2><p>Sign up for free and explore more sneaker collections from trusted sellers across the Philippines.</p><small>Already have an account? <Link href="/login">Log in</Link></small></div><Link href="/login" className="shared-store-signup">Sign Up for Free</Link></section>
       {store.seller.messenger_url&&<a className="messenger-contact" href={store.seller.messenger_url} target="_blank" rel="noreferrer">Message seller on Messenger</a>}
     </section>
