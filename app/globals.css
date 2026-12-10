@@ -5668,12 +5668,18 @@ html body .product-info-compact .listing-couriers{
 .seller-auth-strength-track span.filled{background:linear-gradient(90deg,#7c32c4,#4a1688)}
 .seller-auth-strength small{display:block;color:#746a83;font-size:12px;line-height:1.45}
 .seller-auth-strength small strong{color:#55218a}
-.seller-auth-terms{display:flex;align-items:flex-start;gap:10px;margin:2px 0 14px;color:#625873;font-size:13px;line-height:1.5;cursor:pointer}
+.seller-auth-terms{display:flex;align-items:flex-start;gap:10px;margin:2px 0 12px;color:#20182b;font-size:13px;font-weight:600;line-height:1.5;cursor:pointer}
 .seller-auth-terms input{appearance:auto!important;display:block!important;flex:0 0 18px;width:18px!important;height:18px!important;min-height:18px!important;margin:1px 0 0!important;padding:0!important;accent-color:#6423a5}
-.seller-auth-terms strong{color:#54218a}
+.seller-auth-terms label{cursor:pointer}
+.seller-auth-policy-links{display:grid;gap:8px;margin:0 0 14px}
+.seller-auth-policy-link{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border:1px solid #e7dff0;border-radius:11px;background:#fff;color:#6423a5;text-decoration:none;font-size:13px;font-weight:750;line-height:1.35;box-shadow:0 2px 7px rgba(57,25,84,.04)}
+.seller-auth-policy-link:focus-visible{outline:2px solid #6423a5;outline-offset:2px}
+.seller-auth-policy-icon{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#f5effb;color:#6423a5;font-size:17px}
+.seller-auth-policy-arrow{margin-left:auto;font-size:23px;line-height:1}
 .seller-auth-email-note{margin:0 0 16px;padding:11px 13px;border:1px solid #e7dff0;border-radius:10px;background:#faf7fd;color:#675978;font-size:12px;line-height:1.5}
 @media(max-width:640px){
  .seller-auth-strength{margin:-7px 0 15px}
  .seller-auth-terms{font-size:12px;gap:8px}
+ .seller-auth-policy-link{min-height:42px;padding:8px 10px;font-size:12px}
  .seller-auth-email-note{font-size:11px;padding:10px 11px}
 }
