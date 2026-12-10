@@ -11,20 +11,22 @@ const desktopGroups = [
     { href: "/admin", label: "Dashboard", icon: "⌂" },
     { href: "/admin/analytics", label: "Marketplace Analytics", icon: "▥" },
   ]},
-  { label: "MARKETPLACE & USERS", items: [
-    { href: "/admin/verifications", label: "Seller Verifications", icon: "✓" },
+  { label: "MARKETPLACE", items: [
+    { href: "/admin#pending-products", label: "Product Reviews", icon: "▣" },
+    { href: "/admin#subscription-control", label: "Subscription Control", icon: "♛" },
+    { href: "/admin/verifications", label: "Seller Verification", icon: "✓" },
     { href: "/admin/referrals", label: "Partners & Referrals", icon: "↗" },
   ]},
-  { label: "TRUST & SUPPORT", items: [
-    { href: "/admin/reports", label: "Reported Listings", icon: "⚑" },
+  { label: "COMMUNITY & SUPPORT", items: [
+    { href: "/admin/announcements", label: "Announcements", icon: "◉" },
+    { href: "/admin/reports", label: "Reports & Bans", icon: "⚑" },
     { href: "/admin/support", label: "Support Inbox", icon: "✉" },
     { href: "/admin/deletion-requests", label: "Deletion Requests", icon: "⌫" },
-    { href: "/admin/announcements", label: "Announcements", icon: "◉" },
   ]},
-  { label: "SECURITY", items: [
-    { href: "/admin/activity-logs", label: "Admin Activity Log", icon: "≡" },
+  { label: "SYSTEM & SECURITY", items: [
+    { href: "/admin/activity-logs", label: "Activity Logs", icon: "≡" },
     { href: "/admin/roles", label: "Roles & Permissions", icon: "♙" },
-    { href: "/admin/security", label: "Admin Security", icon: "◇" },
+    { href: "/admin/security", label: "Security Settings", icon: "◇" },
   ]},
 ];
 const mobileItems = [
@@ -245,6 +247,72 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           .admin-mobile-nav a small{font-size:10px;letter-spacing:-.1px}
           .admin-content table{display:block;overflow-x:auto;white-space:nowrap}
         }
+
+        /* SOLE MARKET PH responsive purple admin refresh */
+        .admin-app{--admin-purple:#5b21b6;--admin-purple-2:#7c3aed;--admin-purple-soft:#f2eaff;--admin-ink:#151b2e;background:#f5f6fb;color:var(--admin-ink);font-family:Inter,'DM Sans',Arial,sans-serif}
+        .admin-sidebar{background:linear-gradient(180deg,#11172b 0%,#0c1223 100%);width:258px;padding:22px 14px}
+        .admin-brand-mark{background:linear-gradient(145deg,#8b5cf6,#5b21b6);box-shadow:0 8px 20px #7c3aed44}
+        .admin-nav-label{color:#9b8ac4}
+        .admin-nav a{color:#d0cbe0;border-radius:10px;padding:11px 12px}
+        .admin-nav a:hover{background:#292044;color:#fff}
+        .admin-nav a.active{background:linear-gradient(100deg,#5b21b6,#7c3aed);box-shadow:0 8px 20px #5b21b644;color:#fff}
+        .admin-topbar{height:76px;padding:0 32px}
+        .admin-topbar-eyebrow{color:#6d28d9}
+        .admin-topbar-actions a{color:#5b21b6}
+        .admin-activity-tabs a.active{background:#6d28d9;border-color:#6d28d9;box-shadow:0 5px 14px #6d28d922}
+        .admin-content{max-width:1600px;padding:30px 30px 72px}
+        .admin-content h1{color:#171b2c}
+        .admin-content a{color:#5b21b6}
+        .admin-content button:focus-visible,.admin-content a:focus-visible,.admin-content input:focus-visible,.admin-content select:focus-visible,.admin-content textarea:focus-visible{outline-color:#c4b5fd}
+        .admin-dashboard{min-height:100vh!important;background:transparent!important;padding:0!important;color:#171b2c!important}
+        .admin-dashboard>div{max-width:none!important;margin:0!important}
+        .admin-dashboard .dashboard-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:0 0 22px;border-bottom:1px solid #e6e8f0}
+        .admin-dashboard .dashboard-hero>div:first-child{max-width:680px}
+        .admin-dashboard .dashboard-hero h1{font-size:clamp(27px,3vw,38px)!important;letter-spacing:-1.1px!important;margin:0 0 8px!important}
+        .admin-dashboard .dashboard-hero p{font-size:14px;color:#6c7487}
+        .admin-dashboard .dashboard-panel{background:#fff!important;border:1px solid #e7e8f0!important;border-radius:19px!important;padding:22px!important;margin:18px 0!important;box-shadow:0 8px 28px #17203a0a!important}
+        .admin-dashboard .subscription-panel{border-left:4px solid #7c3aed!important}
+        .admin-dashboard .overviewGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+        .admin-dashboard .overviewGrid>div{background:linear-gradient(145deg,#fff,#faf8ff)!important;border:1px solid #ece7f6!important;border-radius:15px!important;padding:18px!important;min-width:0}
+        .admin-dashboard .overviewGrid strong{color:#171b2c!important;font-size:clamp(24px,2.2vw,32px)!important}
+        .admin-dashboard .overviewGrid span:first-child{color:#7b8497!important}
+        .admin-dashboard .actionGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+        .admin-dashboard .actionGrid a{background:#fbfaff!important;border:1px solid #e8ddff!important;border-radius:14px!important;padding:17px!important;transition:transform .18s,box-shadow .18s}
+        .admin-dashboard .actionGrid a:hover{transform:translateY(-2px);box-shadow:0 10px 22px #5b21b61c;text-decoration:none}
+        .admin-dashboard .actionGrid a strong{color:#6d28d9;font-size:22px}
+        .admin-dashboard .dashboard-metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0!important}
+        .admin-dashboard .dashboard-metrics>div{border:1px solid #e8e4f1!important;border-radius:15px!important;background:#fff!important;padding:17px!important;box-shadow:0 5px 18px #17203a08}
+        .admin-dashboard .dashboard-metrics h2{color:#6d28d9!important;font-size:26px!important}
+        .admin-dashboard .dashboard-panel h2{display:flex;align-items:center;gap:8px}
+        .admin-dashboard .productItem{border-color:#eceaf2}
+        .admin-dashboard button{border-radius:10px!important}
+        .admin-dashboard button[style*="22c55e"],.admin-dashboard button[style*="16834a"]{background:#16834a}
+        .admin-dashboard .dashboard-panel img{border-radius:12px;object-fit:cover}
+        @media(max-width:1100px){.admin-dashboard .overviewGrid,.admin-dashboard .dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-dashboard .actionGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:680px){
+          .admin-sidebar{display:none}.admin-main{margin-left:0;padding-bottom:84px}
+          .admin-topbar{height:64px;padding:0 14px}.admin-topbar-title strong{font-size:14px}
+          .admin-secure-label{font-size:9px}.admin-topbar-actions{gap:8px}
+          .admin-content{padding:18px 12px 30px}
+          .admin-dashboard .dashboard-hero{display:block;padding-bottom:14px}
+          .admin-dashboard .dashboard-hero h1{font-size:25px!important}
+          .admin-dashboard .dashboard-hero p{font-size:13px;line-height:1.55}
+          .admin-dashboard .dashboard-panel{padding:16px!important;border-radius:15px!important;margin:12px 0!important}
+          .admin-dashboard .overviewGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+          .admin-dashboard .overviewGrid>div{padding:13px!important;min-height:108px}
+          .admin-dashboard .overviewGrid strong{font-size:23px!important}
+          .admin-dashboard .actionGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+          .admin-dashboard .actionGrid a{padding:13px!important}
+          .admin-dashboard .dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+          .admin-dashboard .dashboard-metrics>div{padding:13px!important}
+          .admin-dashboard .productItem{display:flex;flex-direction:column;gap:12px}
+          .admin-dashboard .productDetails{min-width:0;width:100%}
+          .admin-dashboard .productImage{width:100%!important;max-width:220px;height:180px!important}
+          .admin-dashboard .dashboard-panel button{min-height:42px}
+          .admin-mobile-nav{background:#fff;border-top:1px solid #e8e4f1;box-shadow:0 -8px 24px #20143b12}
+          .admin-mobile-nav a.active{color:#6d28d9;background:#f2eaff}
+        }
+
       `}</style>
     </div>
   );

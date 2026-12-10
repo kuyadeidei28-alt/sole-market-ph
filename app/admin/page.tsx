@@ -442,9 +442,9 @@ export default function AdminDashboard() {
   );
 
   return (
-    <main style={styles.page}>
+    <main style={styles.page} className="admin-dashboard">
       <div style={styles.container}>
-        <header style={styles.header}>
+        <header style={styles.header} className="dashboard-hero">
           <div>
             <p style={{ color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 2, margin: "0 0 8px" }}>MANAGEMENT CONSOLE</p>
             <h1 style={styles.title}>Admin Dashboard</h1>
@@ -467,7 +467,7 @@ export default function AdminDashboard() {
         )}
 
         {/* SUBSCRIPTION CONTROL */}
-        <section style={styles.card}>
+        <section id="subscription-control" className="dashboard-panel subscription-panel" style={styles.card}>
           <h2>Subscription Control</h2>
 
           <p>
@@ -499,13 +499,13 @@ export default function AdminDashboard() {
         </section>
 
         {/* LIVE MARKETPLACE OVERVIEW */}
-        <section style={styles.card}>
+        <section className="dashboard-panel overview-panel" style={styles.card}>
           <div style={styles.sectionHeader}>
             <div><h2>Live Marketplace Overview</h2><p style={styles.muted}>Actual totals loaded from the marketplace database.</p></div>
             <span style={{ ...styles.pendingBadge, background: "#dcfce7", color: "#166534" }}>● Live data</span>
           </div>
           {overviewWarning && <p style={styles.warning}>{overviewWarning}</p>}
-          <div style={styles.overviewGrid}>
+          <div className="overviewGrid" style={styles.overviewGrid}>
             <div style={styles.overviewStat}><span style={styles.overviewLabel}>TOTAL MEMBERS</span><strong style={styles.overviewNumber}>{overview.members.toLocaleString("en-PH")}</strong><span style={styles.overviewHint}>Registered accounts</span></div>
             <div style={styles.overviewStat}><span style={styles.overviewLabel}>TOTAL SELLERS</span><strong style={styles.overviewNumber}>{overview.sellers.toLocaleString("en-PH")}</strong><span style={styles.overviewHint}>Seller accounts</span></div>
             <div style={styles.overviewStat}><span style={styles.overviewLabel}>TOTAL LISTINGS</span><strong style={styles.overviewNumber}>{overview.listings.toLocaleString("en-PH")}</strong><span style={styles.overviewHint}>Marketplace products</span></div>
@@ -514,7 +514,7 @@ export default function AdminDashboard() {
         </section>
 
         {/* ADMIN ACTION CENTER */}
-        <section style={styles.card}>
+        <section className="dashboard-panel quick-actions-panel" style={styles.card}>
           <div style={styles.sectionHeader}>
             <div>
               <h2>Admin Action Center</h2>
@@ -522,7 +522,7 @@ export default function AdminDashboard() {
             </div>
             <span style={{ ...styles.pendingBadge, background: "#eaf3ff", color: "#075ce5" }}>WORK QUEUE</span>
           </div>
-          <div style={styles.actionGrid}>
+          <div className="actionGrid" style={styles.actionGrid}>
             <Link href="/admin/verifications" style={styles.actionTile}>
               <span>Seller verification</span><strong>{opsCounts.verifications ?? "—"}</strong><small>Applications waiting for review</small>
             </Link>
@@ -551,7 +551,7 @@ export default function AdminDashboard() {
         </section>
 
                 {/* ADMIN OPERATIONS SUMMARY */}
-        <section style={styles.stats}>
+        <section className="dashboard-metrics" style={styles.stats}>
           <div style={styles.stat}><p>Pending Payments</p><h2>{pendingPayments.length}</h2></div>
           <div style={styles.stat}><p>Active Subscriptions</p><h2>{active.length}</h2></div>
           <div style={styles.stat}><p>Total Payments</p><h2>{payments.length}</h2></div>
@@ -559,7 +559,7 @@ export default function AdminDashboard() {
         </section>
 
         {/* PRODUCT APPROVAL */}
-        <section style={styles.card}>
+        <section id="pending-products" className="dashboard-panel" style={styles.card}>
           <div style={styles.sectionHeader}>
             <div>
               <h2>Pending Products</h2>
@@ -579,21 +579,21 @@ export default function AdminDashboard() {
             </p>
           ) : (
             products.map((product) => (
-              <div key={product.id} style={styles.productItem}>
+              <div key={product.id} className="productItem" style={styles.productItem}>
                 {product.product_images && product.product_images.length > 0 ? (
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 88px)", gap: 5, alignContent: "start" }}>
                     {[...product.product_images].sort((a,b) => a.sort_order - b.sort_order).slice(0,4).map((photo,index) => (
-                      <img key={photo.image_url} src={photo.image_url} alt={`${product.title} photo ${index + 1}`} style={{ ...styles.productImage, width: 88, height: 88 }} />
+                      <img key={photo.image_url} src={photo.image_url} alt={`${product.title} photo ${index + 1}`} className="productImage" style={{ ...styles.productImage, width: 88, height: 88 }} />
                     ))}
                     {product.product_images.length > 4 && <span style={{ color: "#64748b", fontSize: 11 }}>+{product.product_images.length - 4} more photos</span>}
                   </div>
                 ) : product.image_url ? (
-                  <img src={product.image_url} alt={product.title} style={styles.productImage} />
+                  <img src={product.image_url} alt={product.title} className="productImage" style={styles.productImage} />
                 ) : (
                   <div style={styles.noImage}>No Product Photo</div>
                 )}
 
-                <div style={styles.productDetails}>
+                <div className="productDetails" style={styles.productDetails}>
                   <h3 style={styles.productTitle}>{product.title}</h3>
 
                   <p>
@@ -674,7 +674,7 @@ export default function AdminDashboard() {
         </section>
 
         {/* PAYMENT SUBMISSIONS */}
-        <section style={styles.card}>
+        <section id="payment-submissions" className="dashboard-panel" style={styles.card}>
           <h2>Payment Submissions</h2>
 
           {payments.length === 0 ? (
@@ -776,7 +776,7 @@ export default function AdminDashboard() {
         </section>
 
         {/* SELLER SUBSCRIPTIONS */}
-        <section style={styles.card}>
+        <section id="seller-subscriptions" className="dashboard-panel" style={styles.card}>
           <h2>Seller Subscriptions</h2>
 
           {subscriptions.length === 0 ? (
@@ -817,7 +817,7 @@ export default function AdminDashboard() {
         </section>
 
         {/* ADMIN CAPABILITY GAPS */}
-        <section style={styles.card}>
+        <section className="dashboard-panel" style={styles.card}>
           <div style={styles.sectionHeader}>
             <div>
               <h2>Admin Features Still To Build</h2>
