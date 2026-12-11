@@ -281,6 +281,11 @@ export default function Login() {
       <main className="seller-auth-main">
         <section className="seller-auth-panel">
           <div className="seller-auth-hero">
+            <div className="seller-auth-hero-slideshow" aria-hidden="true">
+              <div className="seller-auth-hero-slide seller-auth-hero-slide-one"><span className="hero-slide-shoe hero-slide-shoe-left">👟</span><span className="hero-slide-city">SNEAKER CULTURE</span><span className="hero-slide-shoe hero-slide-shoe-right">👟</span></div>
+              <div className="seller-auth-hero-slide seller-auth-hero-slide-two"><span className="hero-slide-athlete">🏀</span><span className="hero-slide-city">GAME. STYLE. COMMUNITY.</span><span className="hero-slide-ball">🏀</span></div>
+              <div className="seller-auth-hero-slide seller-auth-hero-slide-three"><span className="hero-slide-shoe hero-slide-shoe-left">👟</span><span className="hero-slide-city">BUILT FOR SNEAKERHEADS</span><span className="hero-slide-shoe hero-slide-shoe-right">👟</span></div>
+            </div>
             <div className="seller-auth-hero-icon" aria-hidden="true">▣</div>
             <div>
               <span className="seller-auth-eyebrow">SOLE MARKET PH SELLER CENTER</span>
