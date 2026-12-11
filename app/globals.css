@@ -5850,3 +5850,21 @@ html body .product-info-compact .listing-couriers{
     line-height:1.15 !important;
   }
 }
+
+/* Tighten the title-to-condition-tags gap on marketplace product cards. */
+.marketplace-page .product-info-compact h3 {
+  margin-bottom:3px !important;
+}
+.marketplace-page .product-info-compact .product-condition-tags {
+  margin:2px 0 8px !important;
+  gap:5px !important;
+}
+@media (max-width:640px) {
+  .marketplace-page .product-info-compact h3 {
+    margin-bottom:2px !important;
+  }
+  .marketplace-page .product-info-compact .product-condition-tags {
+    margin:1px 0 7px !important;
+    gap:4px !important;
+  }
+}
