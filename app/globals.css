@@ -5793,3 +5793,41 @@ html body .product-info-compact .listing-couriers{
   position:relative;
   z-index:2;
 }
+
+/* Keep seller transaction preference badges on one compact line in marketplace cards. */
+.marketplace-page .seller-transaction-badges {
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:6px !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin:10px 0 !important;
+  overflow-x:auto !important;
+  scrollbar-width:none !important;
+}
+.marketplace-page .seller-transaction-badges::-webkit-scrollbar { display:none !important; }
+.marketplace-page .seller-transaction-badge {
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:5px !important;
+  min-height:30px !important;
+  padding:5px 8px !important;
+  border-radius:999px !important;
+  white-space:nowrap !important;
+  font-size:10px !important;
+  line-height:1 !important;
+  font-weight:850 !important;
+}
+@media (max-width:640px) {
+  .marketplace-page .seller-transaction-badges { gap:4px !important; margin:8px 0 !important; }
+  .marketplace-page .seller-transaction-badge {
+    min-height:27px !important;
+    padding:5px 6px !important;
+    gap:3px !important;
+    font-size:8px !important;
+    letter-spacing:-.1px !important;
+  }
+}
