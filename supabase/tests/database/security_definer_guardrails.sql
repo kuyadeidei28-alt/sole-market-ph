@@ -1,9 +1,11 @@
 -- Regression guardrails for the reviewed SECURITY DEFINER RPC surface.
 -- Read-only: safe to run against production or a staging database.
--- Expected current state: 29 authenticated SECURITY DEFINER functions, zero anon-executable.
+-- Expected current state: 9 authenticated SECURITY DEFINER functions and one
+-- intentionally public lookup (public_seller_avatars) returning only published seller contact/avatar fields.
 DO $checks$
 DECLARE
   v_count integer;
+  v_anon_count integer;
 BEGIN
   IF EXISTS (
     SELECT 1
@@ -12,12 +14,18 @@ BEGIN
     WHERE n.nspname = 'public'
       AND p.prosecdef
       AND has_function_privilege('anon', p.oid, 'EXECUTE')
+      AND NOT (p.proname = 'public_seller_avatars'
+               AND pg_get_function_identity_arguments(p.oid) = 'p_seller_ids uuid[]')
   ) THEN
-    RAISE EXCEPTION 'A public SECURITY DEFINER function is executable by anon.';
+    RAISE EXCEPTION 'An unexpected public SECURITY DEFINER function is executable by anon.';
   END IF;
 
-  IF has_function_privilege('anon', 'public.public_seller_directory()', 'EXECUTE') THEN
-    RAISE EXCEPTION 'public_seller_directory must remain unavailable to anon.';
+  IF NOT has_function_privilege('anon', 'public.public_seller_avatars(uuid[])', 'EXECUTE') THEN
+    RAISE EXCEPTION 'The published seller avatar/contact lookup must remain available to anon.';
+  END IF;
+
+  IF has_function_privilege('anon', 'public.get_shared_seller_store(text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'get_shared_seller_store must require an authenticated buyer.';
   END IF;
 
   IF EXISTS (
@@ -43,12 +51,19 @@ BEGIN
     AND p.prosecdef
     AND has_function_privilege('authenticated', p.oid, 'EXECUTE');
 
-  IF v_count <> 29 THEN
-    RAISE EXCEPTION 'Reviewed SECURITY DEFINER RPC count changed: expected 29, found %.', v_count;
+  IF v_count <> 9 THEN
+    RAISE EXCEPTION 'Reviewed SECURITY DEFINER RPC count changed: expected 9, found %.', v_count;
   END IF;
 
-  IF coalesce((SELECT is_enabled FROM public.subscription_settings WHERE id = 1), true) THEN
-    RAISE EXCEPTION 'Seller subscriptions must remain OFF during this security work.';
+  SELECT count(*) INTO v_anon_count
+  FROM pg_proc p
+  JOIN pg_namespace n ON n.oid = p.pronamespace
+  WHERE n.nspname = 'public'
+    AND p.prosecdef
+    AND has_function_privilege('anon', p.oid, 'EXECUTE');
+
+  IF v_anon_count <> 1 THEN
+    RAISE EXCEPTION 'Expected exactly one explicitly public SECURITY DEFINER lookup, found %.', v_anon_count;
   END IF;
 END;
 $checks$;
