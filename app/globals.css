@@ -6686,3 +6686,10 @@ html body .marketplace-page .product-bottom-compact .product-price {
     font-size:11px;
   }
 }
+
+/* Seller Collection only: yellow ON-HAND badge to match Marketplace. */
+.shared-store .shared-product-info .stock-label {
+  background-color: #facc15 !important;
+  color: #172033 !important;
+  border: 1px solid #eab308 !important;
+}
