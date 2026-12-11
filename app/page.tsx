@@ -481,6 +481,7 @@ export default function Home() {
             <div className="product-grid">
               {filtered.map(p => (
                 <article className={`product-card${sellerMemberships[p.seller_id] ? ` product-card-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
+                  <span className="approved-pill">✓ On Hand</span>
                   <div className="product-photo-wrap">
                     {(() => {
                       const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
@@ -492,7 +493,6 @@ export default function Home() {
                         </>
                       ) : <div className="product-photo-placeholder">👟</div>;
                     })()}
-                    <span className="approved-pill">✓ On Hand</span>
                   </div>
                   <div className="product-info product-info-compact">
                     <p className="product-brand">{p.brand || p.category || "SHOES"}</p>
@@ -1322,6 +1322,39 @@ export default function Home() {
     }
     .marketplace-page .seller-transaction-badge .seller-transaction-check {
       font-size:14px !important;
+    }
+  }
+
+
+  /* On-hand status sits at the product-card corner, never on top of the shoe photo. */
+  .marketplace-page .product-card { position:relative !important; }
+  .marketplace-page .product-card > .approved-pill {
+    position:absolute !important;
+    top:10px !important;
+    left:14px !important;
+    right:auto !important;
+    z-index:4 !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:max-content !important;
+    max-width:calc(100% - 28px) !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    white-space:nowrap !important;
+  }
+  .marketplace-page .product-card > .product-photo-wrap {
+    margin-top:50px !important;
+  }
+  @media(max-width:640px) {
+    .marketplace-page .product-card > .approved-pill {
+      top:9px !important;
+      left:12px !important;
+      padding:6px 9px !important;
+      font-size:9px !important;
+    }
+    .marketplace-page .product-card > .product-photo-wrap {
+      margin-top:44px !important;
     }
   }
 
