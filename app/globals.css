@@ -5916,3 +5916,28 @@ html body .marketplace-page .product-info-compact .listing-courier-chip {
   color:#174A80 !important;
   box-shadow:none !important;
 }
+
+/* HARD OVERRIDE: courier panel was retaining the legacy gray background shorthand. */
+html body .marketplace-page .product-info-compact div.listing-couriers,
+html body .product-info-compact div.listing-couriers {
+  background:#E8F3FF !important;
+  background-color:#E8F3FF !important;
+  background-image:none !important;
+  border:1.5px solid #9CCBFF !important;
+  border-radius:15px !important;
+  color:#173F70 !important;
+  box-shadow:none !important;
+}
+html body .marketplace-page .product-info-compact div.listing-couriers .listing-couriers-heading,
+html body .product-info-compact div.listing-couriers .listing-couriers-heading {
+  color:#173F70 !important;
+}
+html body .marketplace-page .product-info-compact div.listing-couriers .listing-courier-chip,
+html body .product-info-compact div.listing-couriers .listing-courier-chip {
+  background:#F8FBFF !important;
+  background-color:#F8FBFF !important;
+  background-image:none !important;
+  border:1.5px solid #9CCBFF !important;
+  color:#174A80 !important;
+  box-shadow:none !important;
+}
