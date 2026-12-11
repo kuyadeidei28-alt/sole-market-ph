@@ -5602,7 +5602,7 @@ html body .product-info-compact .listing-couriers{
 .seller-auth-hero{position:relative;display:flex;align-items:center;gap:22px;min-height:205px;padding:36px 42px;background:linear-gradient(115deg,#35106c 0%,#6123a3 56%,#a45be5 100%);color:#fff;overflow:hidden}
 .seller-auth-hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-72px;top:-105px;box-shadow:0 0 0 25px rgba(255,255,255,.045),0 0 0 55px rgba(255,255,255,.035)}
 .seller-auth-hero-icon{display:grid;place-items:center;width:72px;height:72px;flex:0 0 72px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);font-size:34px;color:white}
-.seller-auth-hero>div:nth-child(2){position:relative;z-index:1;max-width:620px}
+.seller-auth-hero>div:nth-child(3){position:relative;z-index:2;max-width:620px}
 .seller-auth-eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:900;color:#e9d7ff}
 .seller-auth-hero h1{margin:8px 0 8px!important;color:#fff!important;font-family:Manrope,sans-serif;font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-1.1px}
 .seller-auth-hero p{max-width:580px;margin:0;color:#f0e8fa;font-size:16px;line-height:1.55}
