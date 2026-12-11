@@ -254,8 +254,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         .shared-product-info h3{font-size:12px}
         .shared-product-info strong{font-size:15px}
       }
-    `}
-      /* Simple premium product cards inspired by the approved reference. */
+/* Simple premium product cards inspired by the approved reference. */
       .shared-product-card{display:flex!important;flex-direction:column!important;gap:0!important;overflow:hidden!important;border:1px solid rgba(167,139,250,.42)!important;border-radius:17px!important;background:#f8f9ff!important;color:#111827!important;box-shadow:0 7px 20px rgba(5,8,28,.2)!important}
       .shared-product-status{display:flex;align-items:center;min-height:35px;padding:8px 11px 5px;background:#f8f9ff;box-sizing:border-box}
       .shared-product-card .stock-label{display:inline-flex;align-items:center;align-self:auto;margin:0;padding:5px 10px;border-radius:999px;background:#facc15;color:#172033;font-size:10px;font-weight:900;line-height:1.1;letter-spacing:.2px}
@@ -289,7 +288,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         .shared-product-message svg{width:17px!important;height:17px!important;flex-basis:17px!important}
       }
       @media(max-width:360px){.shared-product-grid{gap:8px!important}.shared-product-info h3{font-size:12px!important}.shared-product-price strong{font-size:16px}.shared-product-message{font-size:9px!important}}
-
-</style>
+    `}
+      </style>
   </main>;
 }
