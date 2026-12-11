@@ -29,6 +29,7 @@ export default function Login() {
   const [verificationCode, setVerificationCode] = useState("");
   const [isCreateAccount, setIsCreateAccount] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [policyUrl, setPolicyUrl] = useState<"/terms-of-service" | "/privacy-policy" | null>(null);
 
   function changeAccountMode(createAccount: boolean) {
     setIsCreateAccount(createAccount);
@@ -381,16 +382,16 @@ export default function Login() {
                         <label htmlFor="acceptTerms">I agree to the Terms and Conditions of Sole Market PH.</label>
                       </div>
                       <div className="seller-auth-policy-links" aria-label="Legal policies">
-                        <Link className="seller-auth-policy-link" href="/terms-of-service" target="_blank" rel="noopener noreferrer">
+                        <button type="button" className="seller-auth-policy-link" onClick={() => setPolicyUrl("/terms-of-service")}>
                           <span className="seller-auth-policy-icon" aria-hidden="true">▤</span>
                           <span>Terms of Service</span>
                           <span className="seller-auth-policy-arrow" aria-hidden="true">›</span>
-                        </Link>
-                        <Link className="seller-auth-policy-link" href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+                        </button>
+                        <button type="button" className="seller-auth-policy-link" onClick={() => setPolicyUrl("/privacy-policy")}>
                           <span className="seller-auth-policy-icon" aria-hidden="true">◇</span>
                           <span>Privacy Policy</span>
                           <span className="seller-auth-policy-arrow" aria-hidden="true">›</span>
-                        </Link>
+                        </button>
                       </div>
                       <p className="seller-auth-email-note">After registration, check your inbox (and spam folder) and verify your email to activate your seller account.</p>
                     </>
@@ -414,6 +415,23 @@ export default function Login() {
           </div>
         </section>
       </main>
+
+      {policyUrl && (
+        <div role="dialog" aria-modal="true" aria-label={policyUrl === "/terms-of-service" ? "Terms of Service" : "Privacy Policy"}
+          style={{ position: "fixed", inset: 0, zIndex: 10000, background: "rgba(8, 15, 30, 0.78)", display: "flex", flexDirection: "column", padding: "max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom))" }}>
+          <div style={{ width: "100%", maxWidth: 980, margin: "0 auto", display: "flex", flexDirection: "column", flex: 1, minHeight: 0, background: "#fff", borderRadius: 14, overflow: "hidden" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderBottom: "1px solid #e5e7eb", color: "#111827" }}>
+              <strong>{policyUrl === "/terms-of-service" ? "Terms of Service" : "Privacy Policy"}</strong>
+              <button type="button" onClick={() => setPolicyUrl(null)} aria-label="Close policy and return to Create Account"
+                style={{ border: 0, borderRadius: 8, padding: "9px 14px", background: "#111827", color: "#fff", fontWeight: 600 }}>
+                Close ✕
+              </button>
+            </div>
+            <iframe title={policyUrl === "/terms-of-service" ? "Terms of Service" : "Privacy Policy"} src={policyUrl}
+              style={{ width: "100%", flex: 1, minHeight: 0, border: 0, background: "#fff" }} />
+          </div>
+        </div>
+      )}
     </>
   );
 }
