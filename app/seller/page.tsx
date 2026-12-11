@@ -39,8 +39,8 @@ export default function Seller() {
     setCustomSize("");
   }
   function addCustomSize() {
-    const value = customSize.trim().replace(/^(US\\s*Men|US\\s*Women|EU|UK)\\s*/i, "");
-    if (!value || !/^\\d+(?:\\.\\d+)?$/.test(value) || sizeSelections[activeSizeSystem].includes(value)) return;
+    const value = customSize.trim().replace(/^(US\s*Men|US\s*Women|EU|UK)\s*/i, "");
+    if (!value || !/^\d+(?:\.\d+)?$/.test(value) || sizeSelections[activeSizeSystem].includes(value)) return;
     setSizeSelections(current => ({ ...current, [activeSizeSystem]: [...current[activeSizeSystem], value] }));
     setCustomSize("");
   }
