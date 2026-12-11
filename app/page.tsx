@@ -42,6 +42,8 @@ type Product = {
   seller_name: string | null;
   seller_account_name?: string | null;
   seller_avatar_url?: string | null;
+  seller_video_call_open?: boolean;
+  seller_vouch_verification_open?: boolean;
   created_at?: string;
   product_images?: { image_url: string; sort_order: number }[];
 };
@@ -190,10 +192,14 @@ export default function Home() {
         const avatarSellerIds = Array.from(new Set((data || []).map((row: any) => row.seller_id).filter(Boolean)));
         let avatarMap: Record<string, string> = {};
         let messengerMap: Record<string, string> = {};
+        let videoCallMap: Record<string, boolean> = {};
+        let vouchMap: Record<string, boolean> = {};
         if (avatarSellerIds.length > 0) {
           const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: avatarSellerIds });
           if (!avatarError) {
             avatarMap = Object.fromEntries((avatarRows || []).filter((row: any) => row.avatar_url).map((row: any) => [row.seller_id, row.avatar_url]));
+            videoCallMap = Object.fromEntries((avatarRows || []).map((row: any) => [row.seller_id, row.video_call_open === true]));
+            vouchMap = Object.fromEntries((avatarRows || []).map((row: any) => [row.seller_id, row.vouch_verification_open === true]));
             messengerMap = Object.fromEntries(
               (avatarRows || [])
                 .filter((row: any) => typeof row.messenger_url === "string" && row.messenger_url.trim())
@@ -210,7 +216,9 @@ export default function Home() {
         setProducts((data || []).map((row: any) => ({
           ...row,
           messenger_url: messengerMap[row.seller_id] || null,
-          seller_avatar_url: avatarMap[row.seller_id] || null
+          seller_avatar_url: avatarMap[row.seller_id] || null,
+          seller_video_call_open: videoCallMap[row.seller_id] === true,
+          seller_vouch_verification_open: vouchMap[row.seller_id] === true
         })) as Product[]);
 
         // Resolve seller province from the existing public seller directory.
@@ -494,6 +502,10 @@ export default function Home() {
                       <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
                       <div className="seller-identity"><div className="seller-identity-main">{p.seller_avatar_url ? <img className="seller-avatar-mini" src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="seller-avatar-mini seller-avatar-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}<div className="seller-identity-text"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span></div></div></div>
                     </div>
+                    {(p.seller_video_call_open || p.seller_vouch_verification_open) && <div className="seller-transaction-badges" aria-label="Seller-declared transaction preferences">
+                      {p.seller_video_call_open && <span className="seller-transaction-badge"><span aria-hidden="true">▣</span> VIDEO CALL: YES</span>}
+                      {p.seller_vouch_verification_open && <span className="seller-transaction-badge"><span aria-hidden="true">✓</span> VOUCH: YES</span>}
+                    </div>}
                     {(p.shoe_condition || (p.selling_tags && p.selling_tags.length > 0)) && (
                       <div className="product-condition-tags" aria-label="Shoe condition and selling tags">
                         {p.shoe_condition && <span className="product-condition-badge">{p.shoe_condition}</span>}
@@ -608,6 +620,10 @@ export default function Home() {
     }
   }
   /* Reuse the exact Message Seller button system for consistent card actions. */
+  .seller-transaction-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+  .seller-transaction-badge{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:25px;padding:4px 8px;border:1px solid #86d7a4;border-radius:999px;background:#f0fdf4;color:#166534;font-size:10px;font-weight:850;line-height:1.1;letter-spacing:.1px}
+  .seller-transaction-badge span{font-size:12px;font-weight:950}
+  @media(max-width:640px){.seller-transaction-badges{gap:5px;margin:7px 0 1px}.seller-transaction-badge{font-size:9px;min-height:23px;padding:4px 7px}}
   .seller-stock-action { width:100%; box-sizing:border-box; text-decoration:none; }
   .seller-stock-action-disabled { display:flex; align-items:center; justify-content:center; cursor:not-allowed; opacity:.78; }
   .seller-stock-action-disabled svg { width:20px; height:20px; flex:0 0 20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
