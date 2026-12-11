@@ -5897,3 +5897,22 @@ html body .product-info-compact .listing-couriers{
   color:#174A80 !important;
   box-shadow:none !important;
 }
+
+/* Force courier panel to use the approved blue information-box theme. */
+html body .marketplace-page .product-info-compact .listing-couriers {
+  background-color:#E8F3FF !important;
+  background-image:none !important;
+  border:1.5px solid #B7D8FF !important;
+  border-radius:15px !important;
+  color:#173F70 !important;
+  box-shadow:none !important;
+}
+html body .marketplace-page .product-info-compact .listing-couriers-heading {
+  color:#173F70 !important;
+}
+html body .marketplace-page .product-info-compact .listing-courier-chip {
+  background-color:#F8FBFF !important;
+  border:1.5px solid #9CCBFF !important;
+  color:#174A80 !important;
+  box-shadow:none !important;
+}
