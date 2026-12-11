@@ -1036,15 +1036,21 @@ export default function Home() {
     min-width:0; margin:7px 0 10px;
   }
   .marketplace-page .seller-transaction-badge {
-    display:inline-flex; flex:1 1 0; min-width:0; min-height:36px;
-    align-items:center; justify-content:center; gap:5px; padding:6px 9px;
+    display:inline-flex; flex:0 1 auto; width:max-content; max-width:100%;
+    min-width:max-content; min-height:36px; box-sizing:border-box;
+    align-items:center; justify-content:center; gap:7px; padding:6px 10px;
     border:1.5px solid #8DB7E8; border-radius:999px; background:#EFF6FF;
     color:#244A75; font-size:12px; line-height:1.15; font-weight:850;
-    white-space:nowrap;
+    white-space:nowrap; overflow:visible;
   }
-  .marketplace-page .seller-transaction-badge .seller-transaction-label { font-size:12px; }
+  .marketplace-page .seller-transaction-badge .seller-transaction-label {
+    display:inline-block; flex:0 0 auto; min-width:max-content;
+    position:static; margin:0; white-space:nowrap; font-size:12px;
+  }
   .marketplace-page .seller-transaction-badge .seller-transaction-check {
-    color:#0874E8; font-size:16px; line-height:1; font-weight:950;
+    display:inline-block; flex:0 0 auto; position:static; margin:0;
+    transform:none; color:#0874E8; font-size:16px; line-height:1;
+    font-weight:950; white-space:nowrap;
   }
   .marketplace-page .product-info-compact .listing-couriers {
     width:100%; min-width:0; box-sizing:border-box; margin:8px 0 11px;
@@ -1103,10 +1109,15 @@ export default function Home() {
     .marketplace-page .seller-profile-name { font-size:9px; line-height:1.2; }
     .marketplace-page .seller-transaction-badges { gap:5px; margin:6px 0 9px; }
     .marketplace-page .seller-transaction-badge {
-      min-height:32px; gap:3px; padding:5px 6px; font-size:10px;
+      flex:0 1 auto; min-width:max-content; min-height:32px;
+      gap:5px; padding:5px 8px; font-size:10px;
     }
-    .marketplace-page .seller-transaction-badge .seller-transaction-label { font-size:10px; }
-    .marketplace-page .seller-transaction-badge .seller-transaction-check { font-size:14px; }
+    .marketplace-page .seller-transaction-badge .seller-transaction-label {
+      flex:0 0 auto; min-width:max-content; font-size:10px;
+    }
+    .marketplace-page .seller-transaction-badge .seller-transaction-check {
+      flex:0 0 auto; font-size:14px;
+    }
     .marketplace-page .product-info-compact .listing-couriers { margin:7px 0 9px; padding:9px; }
     .marketplace-page .product-info-compact .listing-couriers-heading { margin-bottom:7px; font-size:10px; }
     .marketplace-page .product-info-compact .listing-courier-chips { gap:5px; }
