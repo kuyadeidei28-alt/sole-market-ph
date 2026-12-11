@@ -122,17 +122,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
             </div>}
       {copyNotice&&<div className="shared-copy-toast" role="status" aria-live="polite">{copyNotice}</div>}
       <div className="shared-store-filters"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search this collection…"/><select aria-label="Filter by shoe category" value={category} onChange={e=>setCategory(e.target.value)}><option>All categories</option>{STORE_CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></div>
-      {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map((p,index)=><article className="shared-product-card" id={`product-${p.id}`} key={p.id}>
-  <div className="shared-product-status"><span className="stock-label">✓ ON-HAND</span></div>
-  <div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title} loading={index<2?"eager":"lazy"} decoding="async" fetchPriority={index===0?"high":"auto"}/>:<span className="shared-no-photo">No product photo</span>}</div>
-  <div className="shared-product-info">
-    <div className="shared-product-brand">{p.brand||p.category||"Sneakers"}</div>
-    <h3>{p.title}</h3>
-    <div className="shared-product-size"><span className="shared-size-icon" aria-hidden="true">⌁</span><span><small>SIZE AVAILABLE</small><strong>{p.size||"Message seller"}</strong></span></div>
-    <div className="shared-product-price"><strong>₱{Number(p.price).toLocaleString("en-PH")}</strong></div>
-    {store.seller.messenger_url&&<a className="shared-product-message" href={store.seller.messenger_url} target="_blank" rel="noopener noreferrer" aria-label={`Message seller about ${p.title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.86-9.5 8.63 0 2.72 1.39 5.15 3.56 6.73v3.64l3.31-1.82c.84.22 1.72.33 2.63.33 5.25 0 9.5-3.86 9.5-8.63S17.25 2.5 12 2.5Z" fill="currentColor"/><path d="m6.9 13.9 4.1-4.35 2.45 1.98 3.75-1.98-4.1 4.35-2.45-1.98-3.75 1.98Z" fill="#087cf0"/></svg><span>Message Seller</span><span className="shared-message-arrow">↗</span></a>}
-  </div>
-</article>)}</div>}
+      {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map((p,index)=><article className="shared-product-card" id={`product-${p.id}`} key={p.id}><div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title} loading={index<2?"eager":"lazy"} decoding="async" fetchPriority={index===0?"high":"auto"}/>:<span className="shared-no-photo">No product photo</span>}</div><div className="shared-product-info"><h3>{p.title}</h3><strong>₱{Number(p.price).toLocaleString("en-PH")}</strong><p>{p.brand||p.category||"Sneakers"}</p><small>Sizes: {p.size||"Message seller"}</small><span className="stock-label">ON-HAND</span>{store.seller.messenger_url&&<a className="shared-product-message" href={store.seller.messenger_url} target="_blank" rel="noopener noreferrer" aria-label={`Message seller about ${p.title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.86-9.5 8.63 0 2.72 1.39 5.15 3.56 6.73v3.64l3.31-1.82c.84.22 1.72.33 2.63.33 5.25 0 9.5-3.86 9.5-8.63S17.25 2.5 12 2.5Z" fill="currentColor"/><path d="m6.9 13.9 4.1-4.35 2.45 1.98 3.75-1.98-4.1 4.35-2.45-1.98-3.75 1.98Z" fill="#087cf0"/></svg><span>Message Seller</span><span className="shared-message-arrow">↗</span></a>}</div></article>)}</div>}
       <section className="shared-store-cta">
         <div className="shared-store-cta-copy">
           <h2>Want to Discover More Shoes?</h2>
@@ -254,41 +244,6 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         .shared-product-info h3{font-size:12px}
         .shared-product-info strong{font-size:15px}
       }
-/* Simple premium product cards inspired by the approved reference. */
-      .shared-product-card{display:flex!important;flex-direction:column!important;gap:0!important;overflow:hidden!important;border:1px solid rgba(167,139,250,.42)!important;border-radius:17px!important;background:#f8f9ff!important;color:#111827!important;box-shadow:0 7px 20px rgba(5,8,28,.2)!important}
-      .shared-product-status{display:flex;align-items:center;min-height:35px;padding:8px 11px 5px;background:#f8f9ff;box-sizing:border-box}
-      .shared-product-card .stock-label{display:inline-flex;align-items:center;align-self:auto;margin:0;padding:5px 10px;border-radius:999px;background:#facc15;color:#172033;font-size:10px;font-weight:900;line-height:1.1;letter-spacing:.2px}
-      .shared-product-photo{height:auto!important;aspect-ratio:1.24 / 1!important;min-height:0!important;width:100%;padding:4px 8px;box-sizing:border-box;overflow:hidden;display:flex!important;align-items:center!important;justify-content:center!important;background:#f8f9ff!important}
-      .shared-product-photo img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center!important}
-      .shared-product-info{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;padding:0 11px 11px!important;background:#f8f9ff!important;color:#111827!important;opacity:1!important}
-      .shared-product-brand{margin:0 -11px!important;padding:6px 11px!important;background:linear-gradient(90deg,#31205d,#7950b8 72%,#eee8ff)!important;color:#fff!important;font-size:10px!important;font-weight:900!important;line-height:1.2!important;letter-spacing:.55px!important;text-transform:uppercase}
-      .shared-product-info h3{display:block!important;position:relative!important;min-height:0!important;height:auto!important;margin:2px 0 3px!important;padding:0!important;color:#111827!important;-webkit-text-fill-color:#111827!important;opacity:1!important;visibility:visible!important;font-size:15px!important;font-weight:850!important;line-height:1.3!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
-      .shared-product-size{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;min-height:54px!important;padding:8px!important;border:1px solid #d6d9e7!important;border-radius:10px!important;background:#fff!important;color:#273449!important;opacity:1!important}
-      .shared-size-icon{flex:0 0 auto!important;color:#56318d!important;-webkit-text-fill-color:#56318d!important;font-size:19px!important;font-weight:900!important;line-height:1!important}
-      .shared-product-size>span:last-child{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
-      .shared-product-size small{display:block!important;margin:0!important;color:#64748b!important;-webkit-text-fill-color:#64748b!important;font-size:8px!important;font-weight:850!important;line-height:1.2!important;letter-spacing:.55px!important;opacity:1!important}
-      .shared-product-size strong{display:block!important;color:#1e293b!important;-webkit-text-fill-color:#1e293b!important;font-size:12px!important;font-weight:800!important;line-height:1.3!important;overflow-wrap:anywhere!important;opacity:1!important}
-      .shared-product-price{margin:0 -11px!important;padding:8px 11px!important;background:linear-gradient(100deg,#21163d 0%,#453078 78%,#8554c7 100%)!important}
-      .shared-product-price strong{display:block!important;color:#facc15!important;-webkit-text-fill-color:#facc15!important;font-size:20px!important;font-weight:950!important;line-height:1.1!important;opacity:1!important}
-      .shared-product-message{min-height:40px!important;margin:0!important;padding:8px 10px!important;border-radius:10px!important;background:#087cf0!important;color:#fff!important;font-size:12px!important;font-weight:850!important;line-height:1.2!important}
-      .shared-product-message svg{width:19px!important;height:19px!important;flex:0 0 19px!important}
-      @media(max-width:680px){
-        .shared-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-        .shared-product-card{border-radius:15px!important}
-        .shared-product-status{min-height:32px;padding:7px 9px 4px}
-        .shared-product-card .stock-label{font-size:9px;padding:5px 8px}
-        .shared-product-photo{aspect-ratio:1.16 / 1!important;padding:3px 5px}
-        .shared-product-info{padding:0 9px 9px!important;gap:6px!important;background:#f8f9ff!important;color:#111827!important}
-        .shared-product-brand{margin:0 -9px;padding:5px 9px;font-size:9px}
-        .shared-product-info h3{font-size:13px!important;min-height:0!important;margin:2px 0 3px!important;color:#111827!important;-webkit-text-fill-color:#111827!important}
-        .shared-product-size{padding:7px!important;gap:6px!important;background:#fff!important}
-        .shared-product-size small{font-size:7px!important;color:#64748b!important;-webkit-text-fill-color:#64748b!important}.shared-product-size strong{font-size:10px!important;color:#1e293b!important;-webkit-text-fill-color:#1e293b!important}
-        .shared-product-price{margin:0 -9px!important;padding:7px 9px!important}.shared-product-price strong{font-size:17px!important;color:#facc15!important;-webkit-text-fill-color:#facc15!important}
-        .shared-product-message{min-height:37px!important;font-size:10px!important;gap:5px!important}
-        .shared-product-message svg{width:17px!important;height:17px!important;flex-basis:17px!important}
-      }
-      @media(max-width:360px){.shared-product-grid{gap:8px!important}.shared-product-info h3{font-size:12px!important}.shared-product-price strong{font-size:16px}.shared-product-message{font-size:9px!important}}
-    `}
-      </style>
+    `}</style>
   </main>;
 }
