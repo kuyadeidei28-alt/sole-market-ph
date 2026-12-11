@@ -113,7 +113,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
   if(error||!store)return <main className="shared-store-state"><h1>Collection unavailable</h1><p>{error}</p><Link href="/">Visit SOLE MARKET PH</Link></main>;
   return <main className="shared-store">
     <header className="shared-store-header"><Link href="/" className="shared-store-logo"><span className="shared-store-logo-mark"><img src="/sole-market-logo.svg" alt="SOLE MARKET PH" /></span><span className="shared-store-brand-copy"><span className="shared-store-brand-name">SOLE MARKET <b>PH</b></span><small>Built for the sneaker community</small></span></Link><span className="private-badge">Seller Collection</span></header>
-    <section className="shared-seller-banner"><div className="seller-avatar">{store.seller.avatar_url?<img src={store.seller.avatar_url} alt={`${store.seller.display_name} profile`} />:<span>{store.seller.display_name.slice(0,1).toUpperCase()}</span>}</div><div className="shared-seller-details"><h1>{store.seller.display_name}</h1><p>{store.seller.location||"Sneaker seller"} · Shared collection</p>{store.seller.bio&&<small>{store.seller.bio}</small>}{(store.seller.video_call_open||store.seller.vouch_verification_open)&&<div className="shared-seller-preferences" aria-label="Seller-declared transaction preferences">{store.seller.video_call_open&&<span>▣ VIDEO CALL: YES</span>}{store.seller.vouch_verification_open&&<span>✓ VOUCH: YES</span>}</div>}<small className="shared-seller-reminder">Buyers may request a video call or vouch before proceeding. Always verify before payment.</small></div></section>
+    <section className="shared-seller-banner" aria-label="Seller profile"><div className="seller-avatar">{store.seller.avatar_url?<img src={store.seller.avatar_url} alt={`${store.seller.display_name} profile`} />:<span>{store.seller.display_name.slice(0,1).toUpperCase()}</span>}</div><div className="shared-seller-details"><span className="shared-seller-eyebrow">SELLER PROFILE</span><h1>{store.seller.display_name}</h1><p><span aria-hidden="true">⌖</span> {store.seller.location||"Sneaker seller"} <span className="shared-seller-dot">·</span> <span className="shared-seller-collection-tag">Shared collection</span></p>{store.seller.bio&&<small className="shared-seller-bio">{store.seller.bio}</small>}{(store.seller.video_call_open||store.seller.vouch_verification_open)&&<div className="shared-seller-preferences" aria-label="Seller-declared transaction preferences">{store.seller.video_call_open&&<span>▣ VIDEO CALL: YES</span>}{store.seller.vouch_verification_open&&<span>✓ VOUCH: YES</span>}</div>}</div><small className="shared-seller-reminder"><span aria-hidden="true">ⓘ</span><span>Buyers may request a video call or vouch before proceeding. Always verify before payment.</span></small></section>
     <section className="shared-store-content">
       <div className="shared-store-title"><div><h2>Available On-Hand</h2><p>Browse this Silver member’s currently approved available stock.</p></div><strong>{products.length} pairs</strong></div>
       {sellerId&&isSellerOwner&&!publicView&&<div className="shared-collection-share">
@@ -202,6 +202,40 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         .shared-store-cta-button svg{width:28px;height:28px}
         .shared-store-cta-button b{font-size:25px}
       }
+
+      /* Premium seller profile panel: stronger hierarchy, balanced spacing and consistent marketplace colors. */
+      .shared-seller-banner{position:relative;max-width:1400px;margin:0 auto 22px;padding:22px 24px 18px;border:1.5px solid rgba(167,139,250,.72);border-radius:24px;background:linear-gradient(115deg,rgba(27,20,54,.98) 0%,rgba(15,23,48,.98) 58%,rgba(26,35,76,.98) 100%);box-shadow:0 12px 30px rgba(5,8,28,.2),inset 0 1px 0 rgba(255,255,255,.07);display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;column-gap:20px;row-gap:15px}
+      .seller-avatar{width:100px;height:100px;min-width:100px;flex:0 0 100px;border:3px solid #a78bfa;box-shadow:0 0 0 5px rgba(139,92,246,.13),0 8px 22px rgba(0,0,0,.22);background:linear-gradient(135deg,#312e81,#1d4ed8)}
+      .shared-seller-details{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+      .shared-seller-eyebrow{display:inline-flex;align-items:center;margin:0 0 5px;color:#c4b5fd;font-size:10px;line-height:1.2;font-weight:900;letter-spacing:1.15px}
+      .shared-seller-banner h1{margin:0 0 7px;font-size:clamp(22px,3vw,29px);line-height:1.15;letter-spacing:-.35px;font-weight:900;color:#fff;overflow-wrap:anywhere}
+      .shared-seller-banner p{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:0;color:#dbe4f4;font-size:15px;line-height:1.4}
+      .shared-seller-banner p [aria-hidden="true"]{color:#c084fc;font-size:19px;font-weight:900}
+      .shared-seller-dot{color:#8b9bb5}.shared-seller-collection-tag{color:#c4b5fd;font-size:12px;font-weight:750}
+      .shared-seller-bio{display:block;margin-top:8px;color:#cbd5e1;font-size:13px;line-height:1.45}
+      .shared-seller-preferences{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+      .shared-seller-preferences span{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 12px;border:1px solid rgba(74,222,128,.72);border-radius:999px;background:rgba(20,83,45,.36);color:#bbf7d0;font-size:11px;font-weight:900;line-height:1.2;letter-spacing:.15px}
+      .shared-seller-reminder{grid-column:1 / -1;display:flex!important;align-items:flex-start;gap:9px;margin:0!important;padding:12px 14px;border:1px solid rgba(148,163,184,.22);border-radius:13px;background:rgba(8,15,34,.45);color:#d2dbea!important;font-size:12px!important;line-height:1.45!important}
+      .shared-seller-reminder [aria-hidden="true"]{flex:0 0 auto;color:#c4b5fd;font-size:17px;line-height:1}
+      @media(max-width:680px){
+        .shared-seller-banner{grid-template-columns:76px minmax(0,1fr);column-gap:13px;row-gap:12px;padding:17px 15px 14px;margin-bottom:19px;border-radius:20px}
+        .seller-avatar{width:74px;height:74px;min-width:74px;flex-basis:74px;border-width:2px;box-shadow:0 0 0 4px rgba(139,92,246,.12),0 6px 16px rgba(0,0,0,.2)}
+        .shared-seller-eyebrow{font-size:9px;letter-spacing:.95px;margin-bottom:4px}
+        .shared-seller-banner h1{font-size:20px;margin-bottom:5px;line-height:1.16}
+        .shared-seller-banner p{font-size:12px;line-height:1.35;gap:4px}
+        .shared-seller-banner p [aria-hidden="true"]{font-size:16px}
+        .shared-seller-collection-tag{font-size:10px}.shared-seller-bio{font-size:11px;margin-top:6px}
+        .shared-seller-preferences{gap:6px;margin-top:9px}
+        .shared-seller-preferences span{min-height:30px;padding:6px 9px;font-size:9px}
+        .shared-seller-reminder{padding:10px 11px;font-size:10px!important;line-height:1.4!important}
+      }
+      @media(max-width:380px){
+        .shared-seller-banner{grid-template-columns:64px minmax(0,1fr);column-gap:10px;padding:14px 12px}
+        .seller-avatar{width:62px;height:62px;min-width:62px;flex-basis:62px}
+        .shared-seller-banner h1{font-size:18px}.shared-seller-banner p{font-size:11px}
+        .shared-seller-preferences span{font-size:8px;padding:5px 7px}
+      }
+
       @media(max-width:360px){
         .shared-store{padding-left:11px;padding-right:11px}
         .shared-store-brand-name{font-size:13px}
