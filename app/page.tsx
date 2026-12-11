@@ -1384,6 +1384,37 @@ export default function Home() {
   }
 
 
+  /* Responsive product image fitting: enlarge the visible photo area without cropping or stretching. */
+  .marketplace-page .product-photo-wrap {
+    width:auto !important;
+    height:auto !important;
+    min-height:0 !important;
+    aspect-ratio:1.28 / 1 !important;
+    padding:5px !important;
+    box-sizing:border-box !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    overflow:hidden !important;
+  }
+  .marketplace-page .product-photo-wrap > .product-photo {
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    max-width:100% !important;
+    max-height:100% !important;
+    object-fit:contain !important;
+    object-position:center center !important;
+    flex:0 1 auto !important;
+  }
+  @media(max-width:640px) {
+    .marketplace-page .product-photo-wrap {
+      aspect-ratio:1.22 / 1 !important;
+      padding:4px !important;
+    }
+  }
+
+
 ` }
       </style>
 
