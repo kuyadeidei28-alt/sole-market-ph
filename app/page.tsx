@@ -1205,6 +1205,127 @@ export default function Home() {
   }
 
 
+  /* Preserve seller identity and keep both verification badges on one row. */
+  .marketplace-page .product-bottom-compact {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px !important;
+  }
+  .marketplace-page .product-bottom-compact > div:first-child {
+    flex:1 1 auto !important;
+    min-width:0 !important;
+  }
+  .marketplace-page .product-bottom-compact .seller-identity {
+    display:block !important;
+    flex:0 1 54% !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:54% !important;
+    visibility:visible !important;
+  }
+  .marketplace-page .seller-identity-main {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    gap:6px !important;
+    min-width:0 !important;
+  }
+  .marketplace-page .seller-identity-text {
+    display:block !important;
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    visibility:visible !important;
+  }
+  .marketplace-page .seller-profile-name {
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    color:#263449 !important;
+    font-size:11px !important;
+    line-height:1.2 !important;
+    font-weight:800 !important;
+    overflow-wrap:anywhere !important;
+    word-break:normal !important;
+    visibility:visible !important;
+    opacity:1 !important;
+  }
+  .marketplace-page .seller-transaction-badges {
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:6px !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:7px 0 10px !important;
+  }
+  .marketplace-page .seller-transaction-badge {
+    display:inline-flex !important;
+    flex:1 1 0 !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:5px !important;
+    box-sizing:border-box !important;
+    padding:6px 5px !important;
+    white-space:nowrap !important;
+  }
+  .marketplace-page .seller-transaction-badge .seller-transaction-label {
+    flex:0 1 auto !important;
+    min-width:0 !important;
+    font-size:clamp(9px, 2.7vw, 11px) !important;
+    white-space:nowrap !important;
+  }
+  .marketplace-page .seller-transaction-badge .seller-transaction-check {
+    flex:0 0 auto !important;
+    width:auto !important;
+    min-width:0 !important;
+    font-size:15px !important;
+  }
+  @media(max-width:640px) {
+    .marketplace-page .product-bottom-compact {
+      flex-wrap:nowrap !important;
+      gap:5px !important;
+    }
+    .marketplace-page .product-bottom-compact .product-price {
+      font-size:clamp(17px, 5vw, 20px) !important;
+    }
+    .marketplace-page .product-bottom-compact .seller-identity {
+      flex-basis:53% !important;
+      max-width:53% !important;
+    }
+    .marketplace-page .seller-avatar-mini {
+      flex:0 0 30px !important;
+      width:30px !important;
+      height:30px !important;
+    }
+    .marketplace-page .seller-profile-name {
+      font-size:9px !important;
+      line-height:1.2 !important;
+    }
+    .marketplace-page .seller-transaction-badges {
+      flex-wrap:nowrap !important;
+      gap:5px !important;
+    }
+    .marketplace-page .seller-transaction-badge {
+      min-height:32px !important;
+      padding:5px 4px !important;
+      gap:4px !important;
+    }
+    .marketplace-page .seller-transaction-badge .seller-transaction-label {
+      font-size:9px !important;
+    }
+    .marketplace-page .seller-transaction-badge .seller-transaction-check {
+      font-size:14px !important;
+    }
+  }
+
+
 ` }
       </style>
 
