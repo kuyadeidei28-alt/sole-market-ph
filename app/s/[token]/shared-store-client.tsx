@@ -260,16 +260,16 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
       .shared-product-card .stock-label{display:inline-flex;align-items:center;align-self:auto;margin:0;padding:5px 10px;border-radius:999px;background:#facc15;color:#172033;font-size:10px;font-weight:900;line-height:1.1;letter-spacing:.2px}
       .shared-product-photo{height:auto!important;aspect-ratio:1.24 / 1!important;min-height:0!important;width:100%;padding:4px 8px;box-sizing:border-box;overflow:hidden;display:flex!important;align-items:center!important;justify-content:center!important;background:#f8f9ff!important}
       .shared-product-photo img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center!important}
-      .shared-product-info{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:0 11px 11px!important;background:#f8f9ff;color:#111827}
-      .shared-product-brand{margin:0 -11px;padding:6px 11px;background:linear-gradient(90deg,#31205d,#7950b8 72%,#eee8ff);color:#fff;font-size:10px;font-weight:900;line-height:1.2;letter-spacing:.55px;text-transform:uppercase}
-      .shared-product-info h3{margin:1px 0 0!important;color:#111827!important;font-size:15px!important;font-weight:850!important;line-height:1.2!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.4em}
-      .shared-product-size{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 8px;border:1px solid #d6d9e7;border-radius:10px;background:#fff;color:#273449}
-      .shared-size-icon{flex:0 0 auto;color:#56318d;font-size:19px;font-weight:900;line-height:1}
-      .shared-product-size>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
-      .shared-product-size small{margin:0;color:#64748b;font-size:8px;font-weight:850;line-height:1.1;letter-spacing:.55px}
-      .shared-product-size strong{color:#1e293b;font-size:11px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
-      .shared-product-price{margin:0 -11px;padding:8px 11px;background:linear-gradient(100deg,#21163d 0%,#453078 78%,#8554c7 100%)}
-      .shared-product-price strong{display:block;color:#facc15;font-size:20px;font-weight:950;line-height:1.1}
+      .shared-product-info{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;padding:0 11px 11px!important;background:#f8f9ff!important;color:#111827!important;opacity:1!important}
+      .shared-product-brand{margin:0 -11px!important;padding:6px 11px!important;background:linear-gradient(90deg,#31205d,#7950b8 72%,#eee8ff)!important;color:#fff!important;font-size:10px!important;font-weight:900!important;line-height:1.2!important;letter-spacing:.55px!important;text-transform:uppercase}
+      .shared-product-info h3{display:block!important;position:relative!important;min-height:0!important;height:auto!important;margin:2px 0 3px!important;padding:0!important;color:#111827!important;-webkit-text-fill-color:#111827!important;opacity:1!important;visibility:visible!important;font-size:15px!important;font-weight:850!important;line-height:1.3!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+      .shared-product-size{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;min-height:54px!important;padding:8px!important;border:1px solid #d6d9e7!important;border-radius:10px!important;background:#fff!important;color:#273449!important;opacity:1!important}
+      .shared-size-icon{flex:0 0 auto!important;color:#56318d!important;-webkit-text-fill-color:#56318d!important;font-size:19px!important;font-weight:900!important;line-height:1!important}
+      .shared-product-size>span:last-child{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+      .shared-product-size small{display:block!important;margin:0!important;color:#64748b!important;-webkit-text-fill-color:#64748b!important;font-size:8px!important;font-weight:850!important;line-height:1.2!important;letter-spacing:.55px!important;opacity:1!important}
+      .shared-product-size strong{display:block!important;color:#1e293b!important;-webkit-text-fill-color:#1e293b!important;font-size:12px!important;font-weight:800!important;line-height:1.3!important;overflow-wrap:anywhere!important;opacity:1!important}
+      .shared-product-price{margin:0 -11px!important;padding:8px 11px!important;background:linear-gradient(100deg,#21163d 0%,#453078 78%,#8554c7 100%)!important}
+      .shared-product-price strong{display:block!important;color:#facc15!important;-webkit-text-fill-color:#facc15!important;font-size:20px!important;font-weight:950!important;line-height:1.1!important;opacity:1!important}
       .shared-product-message{min-height:40px!important;margin:0!important;padding:8px 10px!important;border-radius:10px!important;background:#087cf0!important;color:#fff!important;font-size:12px!important;font-weight:850!important;line-height:1.2!important}
       .shared-product-message svg{width:19px!important;height:19px!important;flex:0 0 19px!important}
       @media(max-width:680px){
@@ -278,12 +278,12 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         .shared-product-status{min-height:32px;padding:7px 9px 4px}
         .shared-product-card .stock-label{font-size:9px;padding:5px 8px}
         .shared-product-photo{aspect-ratio:1.16 / 1!important;padding:3px 5px}
-        .shared-product-info{padding:0 9px 9px!important;gap:6px}
+        .shared-product-info{padding:0 9px 9px!important;gap:6px!important;background:#f8f9ff!important;color:#111827!important}
         .shared-product-brand{margin:0 -9px;padding:5px 9px;font-size:9px}
-        .shared-product-info h3{font-size:13px!important;min-height:2.35em}
-        .shared-product-size{padding:6px 7px;gap:6px}
-        .shared-product-size small{font-size:7px}.shared-product-size strong{font-size:10px}
-        .shared-product-price{margin:0 -9px;padding:7px 9px}.shared-product-price strong{font-size:17px}
+        .shared-product-info h3{font-size:13px!important;min-height:0!important;margin:2px 0 3px!important;color:#111827!important;-webkit-text-fill-color:#111827!important}
+        .shared-product-size{padding:7px!important;gap:6px!important;background:#fff!important}
+        .shared-product-size small{font-size:7px!important;color:#64748b!important;-webkit-text-fill-color:#64748b!important}.shared-product-size strong{font-size:10px!important;color:#1e293b!important;-webkit-text-fill-color:#1e293b!important}
+        .shared-product-price{margin:0 -9px!important;padding:7px 9px!important}.shared-product-price strong{font-size:17px!important;color:#facc15!important;-webkit-text-fill-color:#facc15!important}
         .shared-product-message{min-height:37px!important;font-size:10px!important;gap:5px!important}
         .shared-product-message svg{width:17px!important;height:17px!important;flex-basis:17px!important}
       }
