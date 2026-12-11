@@ -30,16 +30,6 @@ export default function Login() {
   const [isCreateAccount, setIsCreateAccount] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [policyUrl, setPolicyUrl] = useState<"/terms-of-service" | "/privacy-policy" | null>(null);
-  const [brandSlide, setBrandSlide] = useState(0);
-  const brandSlides = ["brand", "benefits"] as const;
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setBrandSlide(current => (current + 1) % brandSlides.length);
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, []);
-
   function changeAccountMode(createAccount: boolean) {
     setIsCreateAccount(createAccount);
     setMessage("");
@@ -290,28 +280,6 @@ export default function Login() {
       <main className="seller-auth-main">
         <section className="seller-auth-panel">
           <div className="seller-auth-hero">
-            <div className="seller-auth-brand-carousel sm-brand-carousel" aria-label="Sole Market PH introduction and benefits">
-              {brandSlides.map((slide, index) => (
-                <div key={slide} className={"seller-auth-brand-slide sm-brand-slide" + (brandSlide === index ? " seller-auth-brand-slide-active sm-brand-slide-active" : "")} aria-hidden={brandSlide !== index}>
-                  <div className="sm-brand-slide-content">
-                  {slide === "brand" ? (
-                    <div className="sm-brand-intro">
-                      <img src="/sole-market-logo.svg" alt="Sole Market PH" />
-                      <span>BUILT FOR THE SNEAKER COMMUNITY.</span>
-                    </div>
-                  ) : (
-                    <div className="sm-benefits-content" aria-label="Sole Market PH benefits">
-                      <div className="sm-benefit-row"><span className="sm-benefit-icon">🛒</span><div><strong>BUY &amp; SELL SNEAKERS</strong><small>A dedicated marketplace for the sneaker community.</small></div></div>
-                      <div className="sm-benefit-row"><span className="sm-benefit-icon">✓</span><div><strong>VERIFIED SELLER PROCESS</strong><small>Seller verification and document review for safer trading.</small></div></div>
-                      <div className="sm-benefit-row"><span className="sm-benefit-icon">◎</span><div><strong>SNEAKER COMMUNITY</strong><small>Connect with buyers, sellers, and sneaker enthusiasts nationwide.</small></div></div>
-                      <div className="sm-benefit-row"><span className="sm-benefit-icon">♧</span><div><strong>MARKETPLACE UPDATES</strong><small>Get announcements, new features, and community updates.</small></div></div>
-                      <div className="sm-benefit-row"><span className="sm-benefit-icon">▣</span><div><strong>CONVENIENT MARKETPLACE</strong><small>Access Sole Market PH on mobile and desktop.</small></div></div>
-                    </div>
-                  )}
-                </div>
-                </div>
-              ))}
-            </div>
             <div className="seller-auth-hero-icon" aria-hidden="true">▣</div>
             <div>
               <span className="seller-auth-eyebrow">SOLE MARKET PH SELLER CENTER</span>
