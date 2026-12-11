@@ -19,6 +19,8 @@ export default function SellerSettingsPage() {
   const [bio, setBio] = useState("");
   const [messengerUrl, setMessengerUrl] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
+  const [videoCallOpen, setVideoCallOpen] = useState(false);
+  const [vouchVerificationOpen, setVouchVerificationOpen] = useState(false);
   const [avatarBusy, setAvatarBusy] = useState(false);
   const [avatarMessage, setAvatarMessage] = useState("");
   const [message, setMessage] = useState("");
@@ -67,7 +69,7 @@ export default function SellerSettingsPage() {
       if (authError || !auth.session?.user) { router.replace("/login"); return; }
       const { data, error: profileError } = await supabase
         .from("profiles")
-        .select("display_name,location,bio,messenger_url,avatar_url")
+        .select("display_name,location,bio,messenger_url,avatar_url,video_call_open,vouch_verification_open")
         .eq("id", auth.session?.user.id)
         .maybeSingle();
       if (!alive) return;
@@ -78,6 +80,8 @@ export default function SellerSettingsPage() {
         setBio(data.bio || "");
         setMessengerUrl(data.messenger_url || "");
         setAvatarUrl(data.avatar_url || "");
+        setVideoCallOpen(data.video_call_open === true);
+        setVouchVerificationOpen(data.vouch_verification_open === true);
       }
       const { data: blocks } = await supabase.from("user_blocks").select("blocked_user_id").eq("blocker_id", auth.session.user.id);
       if (alive) setBlockedUsers((blocks || []).map((row: { blocked_user_id: string }) => row.blocked_user_id));
@@ -156,7 +160,9 @@ export default function SellerSettingsPage() {
       location: canonicalLocation || null,
       bio: bio.trim() || null,
       messenger_url: messengerUrl.trim() || null,
-      avatar_url: avatarUrl || null
+      avatar_url: avatarUrl || null,
+      video_call_open: videoCallOpen,
+      vouch_verification_open: vouchVerificationOpen
     }, { onConflict: "id" });
     if (saveError) setError(saveError.message);
     else { setLocation(canonicalLocation); setMessage("Seller profile saved successfully. Your marketplace location is now standardized."); }
@@ -198,6 +204,18 @@ export default function SellerSettingsPage() {
         .seller-location-fields select{width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172033;font:inherit}
         .seller-location-fields select:disabled{background:#f1f5f9;color:#94a3b8}
         @media(max-width:560px){.seller-location-fields{grid-template-columns:1fr}}
+        .seller-transaction-preferences{margin:22px 0;padding:18px;border:1px solid #dbe3ef;border-radius:15px;background:#f8fafc}
+        .seller-transaction-preferences h2{margin:0 0 6px;font-size:18px;color:#172033}
+        .seller-transaction-preferences>p{font-size:13px;line-height:1.5}
+        .seller-preference-option{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border:1px solid #dbe3ef;border-radius:12px;background:#fff;cursor:pointer}
+        .seller-preference-option input{width:18px;height:18px;accent-color:#6d28d9;flex:0 0 18px}
+        .seller-preference-option span{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+        .seller-preference-option strong{font-size:14px;color:#172033}
+        .seller-preference-option small{font-size:12px;color:#64748b;line-height:1.4}
+        .seller-preference-option b{font-size:11px;padding:5px 9px;border-radius:999px}
+        .preference-yes{background:#dcfce7;color:#166534}.preference-no{background:#e2e8f0;color:#475569}
+        .preference-disclaimer{margin:12px 0 0!important;font-size:11px!important}
+        @media(max-width:560px){.seller-preference-option{gap:9px;padding:10px}.seller-preference-option strong{font-size:13px}.seller-preference-option small{font-size:11px}.seller-transaction-preferences{padding:13px}}
         .profile-photo-editor{display:flex;align-items:center;gap:18px;padding:18px;margin:20px 0 24px;border:1px solid #dbe3ef;border-radius:16px;background:#f8fafc}
         .profile-photo-preview{width:104px;height:104px;min-width:104px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#312e81;border:3px solid #a78bfa;color:#fff;font-size:36px;font-weight:800}
         .profile-photo-preview img{width:100%;height:100%;object-fit:cover;display:block}
@@ -247,6 +265,21 @@ export default function SellerSettingsPage() {
             <p className="muted" style={{fontSize:12,marginTop:8}}>Saved format: City / Municipality, Province</p>
           </div>
           <div className="field"><label htmlFor="messenger">Messenger Link</label><input id="messenger" type="url" maxLength={500} value={messengerUrl} onChange={e=>setMessengerUrl(e.target.value)} placeholder="https://m.me/yourpage" /></div>
+          <section className="seller-transaction-preferences" aria-labelledby="transaction-preferences-heading">
+            <h2 id="transaction-preferences-heading">Seller Transaction Preferences</h2>
+            <p className="muted">Let buyers know whether you are open to a quick video call or vouch verification before a deal. These choices appear publicly on your marketplace listings and seller collection.</p>
+            <label className="seller-preference-option">
+              <input type="checkbox" checked={videoCallOpen} onChange={e=>setVideoCallOpen(e.target.checked)} />
+              <span><strong>Open for Video Call</strong><small>Buyers may ask for a video call before proceeding.</small></span>
+              <b className={videoCallOpen ? "preference-yes" : "preference-no"}>{videoCallOpen ? "YES" : "NO"}</b>
+            </label>
+            <label className="seller-preference-option">
+              <input type="checkbox" checked={vouchVerificationOpen} onChange={e=>setVouchVerificationOpen(e.target.checked)} />
+              <span><strong>Open for Vouch Verification</strong><small>Buyers may request your available vouch references.</small></span>
+              <b className={vouchVerificationOpen ? "preference-yes" : "preference-no"}>{vouchVerificationOpen ? "YES" : "NO"}</b>
+            </label>
+            <p className="muted preference-disclaimer">These are seller-declared preferences, not a SOLE MARKET PH verification or authenticity guarantee.</p>
+          </section>
           <div className="field"><label htmlFor="bio">About Your Store</label><textarea id="bio" rows={5} maxLength={500} value={bio} onChange={e=>setBio(e.target.value)} placeholder="Tell buyers about your store..." /></div>
           <button type="submit" disabled={saving}>{saving ? "Saving..." : "Save Profile"}</button>
         </form>
