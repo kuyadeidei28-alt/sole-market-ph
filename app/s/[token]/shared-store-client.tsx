@@ -64,10 +64,10 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
     if(error) throw error;
     return `${window.location.origin}/s/${publicToken}`;
   }
-  async function copyCollectionLink(label:string, suffix=""){
+  async function copyCollectionLink(label:string){
     try{
       const url=await collectionUrl();
-      await copyShareLink(url+suffix,label);
+      await copyShareLink(url,label);
     }catch{
       setCopyNotice("Unable to create a public link. Please check your Silver membership and try again.");
       window.setTimeout(()=>setCopyNotice(""),3500);
@@ -122,7 +122,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
             </div>}
       {copyNotice&&<div className="shared-copy-toast" role="status" aria-live="polite">{copyNotice}</div>}
       <div className="shared-store-filters"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search this collection…"/><select aria-label="Filter by shoe category" value={category} onChange={e=>setCategory(e.target.value)}><option>All categories</option>{STORE_CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></div>
-      {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map(p=><article className="shared-product-card" id={`product-${p.id}`} key={p.id}><div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title}/>:<span className="shared-no-photo">No product photo</span>}</div><div className="shared-product-info"><h3>{p.title}</h3><strong>₱{Number(p.price).toLocaleString("en-PH")}</strong><p>{p.brand||p.category||"Sneakers"}</p><small>Sizes: {p.size||"Message seller"}</small><span className="stock-label">ON-HAND</span>{store.seller.messenger_url&&<a className="shared-product-message" href={store.seller.messenger_url} target="_blank" rel="noopener noreferrer" aria-label={`Message seller about ${p.title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.86-9.5 8.63 0 2.72 1.39 5.15 3.56 6.73v3.64l3.31-1.82c.84.22 1.72.33 2.63.33 5.25 0 9.5-3.86 9.5-8.63S17.25 2.5 12 2.5Z" fill="currentColor"/><path d="m6.9 13.9 4.1-4.35 2.45 1.98 3.75-1.98-4.1 4.35-2.45-1.98-3.75 1.98Z" fill="#087cf0"/></svg><span>Message Seller</span><span className="shared-message-arrow">↗</span></a>}{sellerId&&isSellerOwner&&!publicView&&<button type="button" className="shared-copy-product" onClick={()=>void copyCollectionLink("Product link",`#product-${encodeURIComponent(p.id)}`)}><span aria-hidden="true">↗</span> Copy Product Link</button>}</div></article>)}</div>}
+      {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map(p=><article className="shared-product-card" id={`product-${p.id}`} key={p.id}><div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title}/>:<span className="shared-no-photo">No product photo</span>}</div><div className="shared-product-info"><h3>{p.title}</h3><strong>₱{Number(p.price).toLocaleString("en-PH")}</strong><p>{p.brand||p.category||"Sneakers"}</p><small>Sizes: {p.size||"Message seller"}</small><span className="stock-label">ON-HAND</span>{store.seller.messenger_url&&<a className="shared-product-message" href={store.seller.messenger_url} target="_blank" rel="noopener noreferrer" aria-label={`Message seller about ${p.title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.86-9.5 8.63 0 2.72 1.39 5.15 3.56 6.73v3.64l3.31-1.82c.84.22 1.72.33 2.63.33 5.25 0 9.5-3.86 9.5-8.63S17.25 2.5 12 2.5Z" fill="currentColor"/><path d="m6.9 13.9 4.1-4.35 2.45 1.98 3.75-1.98-4.1 4.35-2.45-1.98-3.75 1.98Z" fill="#087cf0"/></svg><span>Message Seller</span><span className="shared-message-arrow">↗</span></a>}</div></article>)}</div>}
       <section className="shared-store-cta">
         <div className="shared-store-cta-copy">
           <h2>Want to Discover More Shoes?</h2>
