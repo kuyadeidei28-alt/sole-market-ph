@@ -5718,3 +5718,31 @@ html body .product-info-compact .listing-couriers{
  .seller-auth-hero .seller-auth-brand-logo{width:48%;height:70%;opacity:.17}
 }
 @media(prefers-reduced-motion:reduce){.seller-auth-hero .seller-auth-brand-slide{transition:none}}
+
+
+/* Shared Sole Market PH two-slide black brand/benefits carousel */
+.sm-brand-carousel{background:#000!important;color:#fff!important;position:relative;overflow:hidden}
+.sm-brand-slide{inset:0;display:flex;align-items:center;justify-content:center;padding:18px 22px;opacity:0;transform:scale(.985);transition:opacity .65s ease,transform .65s ease;pointer-events:none}
+.sm-brand-slide-active{opacity:1;transform:scale(1)}
+.sm-brand-slide-content{width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-width:0}
+.sm-brand-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;width:100%;height:100%}
+.sm-brand-intro img{width:clamp(54px,9vw,88px);height:clamp(54px,9vw,88px);object-fit:contain}
+.sm-brand-intro strong{font-size:clamp(19px,3vw,30px);font-weight:900;letter-spacing:.04em;color:#fff}
+.sm-brand-intro span{font-size:clamp(9px,1.25vw,13px);font-weight:800;letter-spacing:.22em;color:#dbeafe}
+.sm-benefits-content{width:min(100%,1000px);display:grid;gap:clamp(7px,1.1vw,13px);padding:4px 2%;margin:auto}
+.sm-benefit-row{display:grid;grid-template-columns:clamp(30px,4vw,44px) minmax(0,1fr);align-items:center;gap:12px;min-width:0}
+.sm-benefit-icon{display:flex;align-items:center;justify-content:center;width:clamp(28px,3.7vw,42px);height:clamp(28px,3.7vw,42px);border:2px solid #08a9f4;border-radius:11px;color:#fff;font-size:clamp(17px,2vw,23px);font-weight:900}
+.sm-benefit-row strong{display:block;color:#fff;font-size:clamp(10px,1.65vw,17px);line-height:1.12;font-weight:900;letter-spacing:.01em}
+.sm-benefit-row small{display:block;color:#e5e7eb;font-size:clamp(8px,1.2vw,12px);line-height:1.25;margin-top:3px}
+@media(max-width:640px){
+ .sm-brand-slide{padding:10px 12px}
+ .sm-benefits-content{gap:7px;padding:2px 1%}
+ .sm-benefit-row{grid-template-columns:30px minmax(0,1fr);gap:8px}
+ .sm-benefit-icon{width:28px;height:28px;border-radius:8px;font-size:15px}
+ .sm-benefit-row strong{font-size:10px}
+ .sm-benefit-row small{font-size:8px;line-height:1.18}
+ .sm-brand-intro img{width:58px;height:58px}
+ .sm-brand-intro strong{font-size:19px}
+ .sm-brand-intro span{font-size:8px;letter-spacing:.16em}
+}
+@media(prefers-reduced-motion:reduce){.sm-brand-slide{transition:none}}
