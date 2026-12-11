@@ -751,6 +751,27 @@ export default function Seller() {
         @media (prefers-reduced-motion: reduce) {
           .listing-brand-slide { transition: none; }
         }
+
+        /* Compact shoe-size picker: reduce vertical space without removing any size options. */
+        .listing-size-systems { gap:6px; margin:6px 0 9px; }
+        .listing-size-system { min-height:36px; padding:6px 5px; border-radius:9px; font-size:12px; }
+        .listing-size-system.active { border-width:1.5px; }
+        .listing-size-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+        .listing-size-option { min-height:34px; padding:4px 2px; border-radius:8px; font-size:12px; line-height:1.1; }
+        .listing-size-option.active { border-width:1.5px; }
+        .listing-custom-size { gap:7px; margin-top:9px; }
+        .listing-custom-size input { min-height:39px; padding:8px 10px; font-size:13px; }
+        .listing-custom-size button { min-height:39px; padding:0 12px; font-size:13px; }
+        .listing-selected-sizes { margin-top:8px; padding:8px 10px; font-size:12px; line-height:1.4; }
+        @media (max-width:680px) {
+          .listing-size-systems { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:6px 0 9px; }
+          .listing-size-system { min-height:36px; font-size:12px; }
+          .listing-size-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+          .listing-size-option { min-height:34px; font-size:12px; }
+          .listing-custom-size { margin-top:9px; }
+          .listing-custom-size input,.listing-custom-size button { min-height:39px; font-size:12px; }
+          .listing-selected-sizes { padding:8px 10px; font-size:12px; }
+        }
       `}</style>
     </>
   );
