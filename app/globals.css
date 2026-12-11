@@ -5694,3 +5694,13 @@ html body .product-info-compact .listing-couriers{
 .seller-auth-hero-icon,.seller-auth-hero>div:nth-child(3){position:relative;z-index:2}
 @keyframes sellerHeroSlide{0%,3%{opacity:0}7%,27%{opacity:.58}32%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.seller-auth-hero-slide{animation:none}.seller-auth-hero-slide-one{opacity:.58}}
+
+
+/* Seller Account uses the same black rotating brand-logo carousel as Post a Product. */
+.seller-auth-brand-carousel{position:relative;display:grid;place-items:center;min-height:150px;height:clamp(145px,20vw,205px);overflow:hidden;padding:20px;margin:0;border-bottom:1px solid #202020;background:#000;color:#fff}
+.seller-auth-brand-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transform:scale(.94);transition:opacity 650ms ease,transform 650ms ease;pointer-events:none}
+.seller-auth-brand-slide-active{opacity:1;transform:scale(1)}
+.seller-auth-brand-logo{display:block;width:min(54%,230px);height:min(68%,130px);object-fit:contain}
+.seller-auth-hero{border-radius:0}
+@media(max-width:640px){.seller-auth-brand-carousel{min-height:130px;height:155px}.seller-auth-brand-logo{width:min(62%,210px);height:112px}}
+@media(prefers-reduced-motion:reduce){.seller-auth-brand-slide{transition:none}}
