@@ -5685,19 +5685,12 @@ html body .product-info-compact .listing-couriers{
 }
 
 
-/* Animated sneaker/sports atmosphere for the seller account hero */
-.seller-auth-hero-slideshow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(110deg,rgba(38,7,79,.22),rgba(113,24,177,.12))}
-.seller-auth-hero-slide{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 13px;opacity:0;animation:sellerHeroSlide 15s infinite ease-in-out;background:radial-gradient(ellipse at 50% 100%,rgba(236,62,255,.32),transparent 55%)}
-.seller-auth-hero-slide-one{animation-delay:0s;background-image:linear-gradient(110deg,rgba(28,5,66,.14),rgba(199,35,255,.16)),repeating-linear-gradient(135deg,transparent 0 70px,rgba(255,255,255,.045) 71px 73px)}
-.seller-auth-hero-slide-two{animation-delay:5s;background-image:radial-gradient(ellipse at 50% 100%,rgba(255,54,197,.32),transparent 60%),linear-gradient(120deg,rgba(30,4,72,.15),rgba(180,48,255,.1))}
-.seller-auth-hero-slide-three{animation-delay:10s;background-image:radial-gradient(ellipse at 50% 100%,rgba(115,90,255,.35),transparent 60%),linear-gradient(120deg,rgba(30,4,72,.12),rgba(240,60,190,.12))}
-.hero-slide-shoe{position:absolute;bottom:10px;font-size:clamp(48px,9vw,100px);line-height:1;filter:drop-shadow(0 8px 10px rgba(10,0,35,.35));opacity:.82}
-.hero-slide-shoe-left{left:18px;transform:rotate(-22deg)}
-.hero-slide-shoe-right{right:18px;transform:scaleX(-1) rotate(-22deg)}
-.hero-slide-athlete{position:absolute;right:8%;bottom:5px;font-size:clamp(66px,12vw,126px);line-height:1;filter:drop-shadow(0 8px 12px rgba(10,0,35,.35));opacity:.55}
-.hero-slide-ball{position:absolute;left:12%;bottom:20px;font-size:clamp(38px,7vw,74px);opacity:.55}
-.hero-slide-city{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:rgba(255,255,255,.34);font-size:clamp(8px,1.2vw,12px);font-weight:900;letter-spacing:3px;white-space:nowrap}
-.seller-auth-hero-icon,.seller-auth-hero>div:nth-child(2),.seller-auth-shoe-art{z-index:2}
-@keyframes sellerHeroSlide{0%,3%{opacity:0;transform:scale(1.025)}7%,27%{opacity:1;transform:scale(1)}32%,100%{opacity:0;transform:scale(1.02)}}
-@media(prefers-reduced-motion:reduce){.seller-auth-hero-slide{animation:none}.seller-auth-hero-slide-one{opacity:1}}
-@media(max-width:640px){.seller-auth-hero-slide{padding:0 12px 10px}.hero-slide-shoe-left{left:6px}.hero-slide-shoe-right{right:6px}.hero-slide-city{bottom:12px;letter-spacing:1.8px}.hero-slide-athlete{right:3%;font-size:72px}.hero-slide-ball{left:5%;font-size:38px}}
+/* Real generated sneaker/sports artwork slideshow */
+.seller-auth-hero-slideshow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#35106c}
+.seller-auth-hero-slide{position:absolute;inset:0;opacity:0;background-image:linear-gradient(90deg,rgba(39,8,78,.30),rgba(58,10,100,.10) 50%,rgba(39,8,78,.30)),url('/seller-hero-sprite.webp');background-repeat:no-repeat;background-size:100% 300%;animation:sellerHeroSlide 15s infinite ease-in-out}
+.seller-auth-hero-slide-one{background-position:center top;animation-delay:0s}
+.seller-auth-hero-slide-two{background-position:center center;animation-delay:5s}
+.seller-auth-hero-slide-three{background-position:center bottom;animation-delay:10s}
+.seller-auth-hero-icon,.seller-auth-hero>div:nth-child(3){position:relative;z-index:2}
+@keyframes sellerHeroSlide{0%,3%{opacity:0}7%,27%{opacity:.58}32%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.seller-auth-hero-slide{animation:none}.seller-auth-hero-slide-one{opacity:.58}}
