@@ -206,7 +206,7 @@ export default function Seller() {
         title: title.trim(),
         brand: brand.trim() || null,
         category,
-        size: selectedSizeSystems.map(system => system + ": " + sizeSelections[system].join(", ")).join(" | "),
+        size: selectedSizeSystems.filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sizeSelections[system].join(", ")).join(" | "),
         price: Number(price),
         shoe_condition: shoeCondition,
         selling_tags: sellingTags,
@@ -338,7 +338,7 @@ export default function Seller() {
                       if (!selected) toggleSizeSystem(system);
                       else if (active) toggleSizeSystem(system);
                       else setActiveSizeSystem(system);
-                    }} className={selected ? "listing-size-system active" : "listing-size-system"}>{selected ? "✓ " : ""}{system}</button>;
+                    }} className={active ? "listing-size-system active" : selected ? "listing-size-system selected" : "listing-size-system"}>{selected ? "✓ " : ""}{system}</button>;
                   })}
                 </div>
                 <div className="listing-size-grid" aria-label={activeSizeSystem + " sizes"}>
@@ -347,6 +347,7 @@ export default function Seller() {
                     return <button key={value} type="button" aria-pressed={active} onClick={() => setSizeSelections(current => ({ ...current, [activeSizeSystem]: active ? current[activeSizeSystem].filter(item => item !== value) : [...current[activeSizeSystem], value] }))} className={active ? "listing-size-option active" : "listing-size-option"}>{value}{active && <span aria-hidden="true"> ✓</span>}</button>;
                   })}
                 </div>
+                <small style={{display:"block",marginTop:8,marginBottom:-3}}>Custom size for: <strong>{activeSizeSystem}</strong></small>
                 <div className="listing-custom-size">
                   <input aria-label="Custom shoe size" inputMode="decimal" value={customSize} onChange={e => setCustomSize(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addCustomSize(); } }} placeholder="Add custom size (e.g. 17, 18, 18.5)" />
                   <button type="button" onClick={addCustomSize} disabled={!customSize.trim()}>+ Add</button>
@@ -582,7 +583,7 @@ export default function Seller() {
       <style jsx>{`
         .listing-size-systems { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:8px 0 12px; }
         .listing-size-system { min-height:42px; padding:8px 5px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:13px; font-weight:750; cursor:pointer; }
-        .listing-size-system.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
+        .listing-size-system.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }\n        .listing-size-system.selected { border-color:#a78bfa; background:#faf5ff; color:#6b21a8; }\n
         .listing-size-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
         .listing-size-option { min-height:42px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:14px; font-weight:700; cursor:pointer; }
         .listing-size-option.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
