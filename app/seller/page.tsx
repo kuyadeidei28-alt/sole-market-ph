@@ -583,7 +583,8 @@ export default function Seller() {
       <style jsx>{`
         .listing-size-systems { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:8px 0 12px; }
         .listing-size-system { min-height:42px; padding:8px 5px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:13px; font-weight:750; cursor:pointer; }
-        .listing-size-system.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }\n        .listing-size-system.selected { border-color:#a78bfa; background:#faf5ff; color:#6b21a8; }\n
+        .listing-size-system.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
+        .listing-size-system.selected { border-color:#a78bfa; background:#faf5ff; color:#6b21a8; }\n
         .listing-size-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
         .listing-size-option { min-height:42px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:14px; font-weight:700; cursor:pointer; }
         .listing-size-option.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
