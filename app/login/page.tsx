@@ -298,7 +298,8 @@ export default function Login() {
 
       <main className="seller-auth-main">
         <section className="seller-auth-panel">
-          <div className="seller-auth-brand-carousel" aria-label="Featured shoe brands">
+          <div className="seller-auth-hero">
+            <div className="seller-auth-brand-carousel" aria-label="Featured shoe brands">
               {shoeBrandLogos.map((brand, index) => (
                 <div
                   key={brand.name}
@@ -308,8 +309,7 @@ export default function Login() {
                   <img className="seller-auth-brand-logo" src={brand.src} alt={brand.name + " logo"} />
                 </div>
               ))}
-          </div>
-          <div className="seller-auth-hero">
+            </div>
             <div className="seller-auth-hero-icon" aria-hidden="true">▣</div>
             <div>
               <span className="seller-auth-eyebrow">SOLE MARKET PH SELLER CENTER</span>
