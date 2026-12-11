@@ -6341,3 +6341,113 @@ html body .marketplace-page .product-bottom-compact .product-price {
     font-size:10px !important;
   }
 }
+
+
+/* Marketplace mobile cleanup: prevent clipped content and keep seller badges on one line. */
+@media (max-width:640px) {
+  .marketplace-page .product-info-compact,
+  .marketplace-page .product-info-compact * {
+    min-width:0 !important;
+    box-sizing:border-box !important;
+  }
+
+  /* Video call + vouch stay together on one readable row. */
+  .marketplace-page .seller-transaction-badges {
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:4px !important;
+    width:100% !important;
+    overflow:visible !important;
+  }
+  .marketplace-page .seller-transaction-badge {
+    display:inline-flex !important;
+    flex:1 1 0 !important;
+    min-width:0 !important;
+    max-width:calc(50% - 2px) !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:4px !important;
+    padding:6px 4px !important;
+    font-size:clamp(7px,2.15vw,9px) !important;
+    letter-spacing:-.15px !important;
+    white-space:nowrap !important;
+    overflow:visible !important;
+  }
+
+  /* Courier heading and courier names must remain fully visible. */
+  .marketplace-page .product-info-compact .listing-couriers {
+    width:100% !important;
+    max-width:100% !important;
+    overflow:hidden !important;
+    padding:0 7px 8px !important;
+  }
+  .marketplace-page .product-info-compact .listing-couriers-heading {
+    justify-content:center !important;
+    width:100% !important;
+    margin:0 -7px 8px !important;
+    padding:8px 3px !important;
+    font-size:clamp(9px,2.6vw,11px) !important;
+    letter-spacing:-.2px !important;
+    white-space:nowrap !important;
+    overflow:visible !important;
+  }
+  .marketplace-page .product-info-compact .listing-couriers-heading::before {
+    content:none !important;
+  }
+  .marketplace-page .product-info-compact .listing-courier-chips {
+    display:flex !important;
+    flex-flow:row wrap !important;
+    align-items:stretch !important;
+    gap:6px !important;
+    width:100% !important;
+    overflow:visible !important;
+    padding:0 !important;
+  }
+  .marketplace-page .product-info-compact .listing-courier-chip {
+    flex:0 1 auto !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+    font-size:clamp(9px,2.6vw,10px) !important;
+    padding:7px 8px !important;
+  }
+
+  /* Keep both action labels readable without forcing words outside the card. */
+  .marketplace-page .product-info-compact .message-seller-btn-messenger {
+    width:100% !important;
+    min-width:0 !important;
+    white-space:nowrap !important;
+    gap:5px !important;
+    padding:8px 5px !important;
+    font-size:clamp(9px,2.8vw,11px) !important;
+  }
+  .marketplace-page .product-info-compact .seller-stock-action {
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:5px !important;
+    width:100% !important;
+    min-width:0 !important;
+    padding:8px 5px !important;
+    font-size:clamp(9px,2.65vw,10px) !important;
+    line-height:1.1 !important;
+    white-space:nowrap !important;
+  }
+  .marketplace-page .product-info-compact .seller-stock-action span {
+    min-width:0 !important;
+    white-space:nowrap !important;
+  }
+  .marketplace-page .product-info-compact .seller-stock-action .message-arrow {
+    flex:0 0 auto !important;
+  }
+  .marketplace-page .product-bottom-compact .seller-profile-name {
+    overflow:visible !important;
+    -webkit-line-clamp:2 !important;
+    overflow-wrap:anywhere !important;
+    font-size:clamp(9px,2.6vw,10px) !important;
+  }
+}
