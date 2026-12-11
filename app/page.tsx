@@ -509,8 +509,8 @@ export default function Home() {
                       <div className="seller-identity"><div className="seller-identity-main">{p.seller_avatar_url ? <img className="seller-avatar-mini" src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="seller-avatar-mini seller-avatar-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}<div className="seller-identity-text"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span></div></div></div>
                     </div>
                     {(p.seller_video_call_open || p.seller_vouch_verification_open) && <div className="seller-transaction-badges" aria-label="Seller-declared transaction preferences">
-                      {p.seller_video_call_open && <span className="seller-transaction-badge"><span aria-hidden="true">▣</span> VIDEO CALL: YES</span>}
-                      {p.seller_vouch_verification_open && <span className="seller-transaction-badge"><span aria-hidden="true">✓</span> VOUCH: YES</span>}
+                      {p.seller_video_call_open && <span className="seller-transaction-badge"><span className="seller-transaction-label">VIDEO CALL:</span><span className="seller-transaction-check" aria-label="Available">✓</span></span>}
+                      {p.seller_vouch_verification_open && <span className="seller-transaction-badge"><span className="seller-transaction-label">VOUCH:</span><span className="seller-transaction-check" aria-label="Available">✓</span></span>}
                     </div>}
                     {p.courier_options && p.courier_options.length > 0 && (
                       <div className="listing-couriers courier-panel-approved-blue">
