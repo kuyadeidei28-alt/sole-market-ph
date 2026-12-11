@@ -6009,3 +6009,12 @@ html body main.home-main .product-info-compact div.listing-couriers.courier-pane
   color: #174A80 !important;
   box-shadow: none !important;
 }
+
+
+/* Marketplace product prices: bold premium red accent requested. */
+html body .marketplace-page .product-price,
+html body .marketplace-page .product-info .product-price,
+html body .marketplace-page .product-info-compact .product-price,
+html body .marketplace-page .product-bottom-compact .product-price {
+  color: #D71920 !important;
+}
