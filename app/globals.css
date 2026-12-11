@@ -5831,3 +5831,22 @@ html body .product-info-compact .listing-couriers{
     letter-spacing:-.1px !important;
   }
 }
+
+/* Match seller preference badge typography to Brand New / Below SRP tags. */
+.marketplace-page .seller-transaction-badge {
+  font-size:11px !important;
+  line-height:1.15 !important;
+  font-weight:850 !important;
+}
+@media (max-width:640px) {
+  .marketplace-page .seller-transaction-badges {
+    gap:4px !important;
+  }
+  .marketplace-page .seller-transaction-badge {
+    min-height:25px !important;
+    padding:4px 6px !important;
+    gap:4px !important;
+    font-size:11px !important;
+    line-height:1.15 !important;
+  }
+}
