@@ -5987,3 +5987,25 @@ html body .marketplace-page .product-info-compact .listing-courier-chip {
   color:#174A80 !important;
   border-radius:9px !important;
 }
+
+/* FINAL FIX: unique marketplace courier panel class, independent of legacy rules. */
+html body main.home-main .product-info-compact div.listing-couriers.courier-panel-approved-blue {
+  background: #E8F3FF !important;
+  background-color: #E8F3FF !important;
+  background-image: none !important;
+  border: 1.5px solid #4F91DF !important;
+  border-color: #4F91DF !important;
+  border-radius: 15px !important;
+  box-shadow: none !important;
+}
+html body main.home-main .product-info-compact div.listing-couriers.courier-panel-approved-blue .listing-couriers-heading {
+  color: #173F70 !important;
+}
+html body main.home-main .product-info-compact div.listing-couriers.courier-panel-approved-blue .listing-courier-chip {
+  background: #F8FBFF !important;
+  background-color: #F8FBFF !important;
+  border: 1.5px solid #4F91DF !important;
+  border-color: #4F91DF !important;
+  color: #174A80 !important;
+  box-shadow: none !important;
+}
