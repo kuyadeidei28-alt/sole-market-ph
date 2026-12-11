@@ -1359,6 +1359,31 @@ export default function Home() {
   }
 
 
+  /* Keep the On Hand status in its own top-left row, never over the shoe photo. */
+  .marketplace-page .product-card > .approved-pill {
+    position:relative !important;
+    inset:auto !important;
+    align-self:flex-start !important;
+    display:inline-flex !important;
+    width:max-content !important;
+    max-width:calc(100% - 28px) !important;
+    box-sizing:border-box !important;
+    margin:10px 0 0 14px !important;
+    z-index:1 !important;
+  }
+  .marketplace-page .product-card > .product-photo-wrap {
+    margin-top:8px !important;
+  }
+  @media(max-width:640px) {
+    .marketplace-page .product-card > .approved-pill {
+      margin:9px 0 0 12px !important;
+    }
+    .marketplace-page .product-card > .product-photo-wrap {
+      margin-top:7px !important;
+    }
+  }
+
+
 ` }
       </style>
 
