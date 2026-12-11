@@ -5672,7 +5672,7 @@ html body .product-info-compact .listing-couriers{
 .seller-auth-terms input{appearance:auto!important;display:block!important;flex:0 0 18px;width:18px!important;height:18px!important;min-height:18px!important;margin:1px 0 0!important;padding:0!important;accent-color:#6423a5}
 .seller-auth-terms label{cursor:pointer}
 .seller-auth-policy-links{display:grid;gap:8px;margin:0 0 14px}
-.seller-auth-policy-link{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border:1px solid #e7dff0;border-radius:11px;background:#fff;color:#6423a5;text-decoration:none;font-size:13px;font-weight:750;line-height:1.35;box-shadow:0 2px 7px rgba(57,25,84,.04)}
+.seller-auth-policy-link{appearance:none!important;-webkit-appearance:none!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-height:44px!important;height:44px!important;margin:0!important;padding:7px 12px!important;border:1px solid #e7dff0!important;border-radius:11px!important;background:#fff!important;color:#6423a5!important;text-decoration:none!important;text-align:left!important;font-family:inherit!important;font-size:13px!important;font-weight:750!important;line-height:1.35!important;box-shadow:0 2px 7px rgba(57,25,84,.04)!important;cursor:pointer!important}
 .seller-auth-policy-link:focus-visible{outline:2px solid #6423a5;outline-offset:2px}
 .seller-auth-policy-icon{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#f5effb;color:#6423a5;font-size:17px}
 .seller-auth-policy-arrow{margin-left:auto;font-size:23px;line-height:1}
@@ -5680,6 +5680,6 @@ html body .product-info-compact .listing-couriers{
 @media(max-width:640px){
  .seller-auth-strength{margin:-7px 0 15px}
  .seller-auth-terms{font-size:12px;gap:8px}
- .seller-auth-policy-link{min-height:42px;padding:8px 10px;font-size:12px}
+ .seller-auth-policy-link{min-height:40px!important;height:40px!important;padding:6px 10px!important;font-size:12px!important}
  .seller-auth-email-note{font-size:11px;padding:10px 11px}
 }
