@@ -3632,11 +3632,15 @@ html body .seller-layout .mobile-menu-button {
   display:block !important;
   width:100% !important;
   min-width:0 !important;
+  box-sizing:border-box !important;
   margin:4px 0 7px !important;
-  padding:0 !important;
-  border:1.5px solid #DC2626 !important;
+  padding:9px !important;
+  border:1.5px solid #4F91DF !important;
   border-radius:12px !important;
-  background:transparent !important;
+  background:#E8F3FF !important;
+  background-color:#E8F3FF !important;
+  background-image:none !important;
+  box-shadow:none !important;
   overflow:hidden !important;
 }
 .product-info-compact .listing-courier-chips {
@@ -4995,14 +4999,18 @@ html body .product-info-compact .listing-couriers{
 
 /* Red outline for the seller's Available Courier panel on marketplace cards. */
 .marketplace-page .listing-couriers {
-  border: 1.5px solid #DC2626 !important;
+  border: 1.5px solid #4F91DF !important;
+  background:#E8F3FF !important;
+  background-color:#E8F3FF !important;
 }
 
 
 /* Final override: keep the Available Courier panel outline red in compact marketplace cards. */
 .marketplace-page .product-info-compact .listing-couriers {
-  border: 1.5px solid #DC2626 !important;
+  border: 1.5px solid #4F91DF !important;
   border-radius: 15px !important;
+  background:#E8F3FF !important;
+  background-color:#E8F3FF !important;
 }
 
 
