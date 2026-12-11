@@ -30,6 +30,24 @@ export default function Login() {
   const [isCreateAccount, setIsCreateAccount] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [policyUrl, setPolicyUrl] = useState<"/terms-of-service" | "/privacy-policy" | null>(null);
+  const [brandSlide, setBrandSlide] = useState(0);
+  const shoeBrandLogos = [
+    { name: "Nike", src: "/brand-logos/nike.svg" },
+    { name: "adidas", src: "/brand-logos/adidas.svg" },
+    { name: "Jordan", src: "/brand-logos/jordan.svg" },
+    { name: "New Balance", src: "/brand-logos/newbalance.svg" },
+    { name: "Puma", src: "/brand-logos/puma.svg" },
+    { name: "Reebok", src: "/brand-logos/reebok.svg" },
+    { name: "Under Armour", src: "/brand-logos/underarmour.svg" },
+    { name: "Li-Ning", src: "/brand-logos/lining.svg" },
+  ];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setBrandSlide(current => (current + 1) % shoeBrandLogos.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   function changeAccountMode(createAccount: boolean) {
     setIsCreateAccount(createAccount);
@@ -281,10 +299,16 @@ export default function Login() {
       <main className="seller-auth-main">
         <section className="seller-auth-panel">
           <div className="seller-auth-hero">
-            <div className="seller-auth-hero-slideshow" aria-hidden="true">
-              <div className="seller-auth-hero-slide seller-auth-hero-slide-one" />
-              <div className="seller-auth-hero-slide seller-auth-hero-slide-two" />
-              <div className="seller-auth-hero-slide seller-auth-hero-slide-three" />
+            <div className="seller-auth-brand-carousel" aria-label="Featured shoe brands">
+              {shoeBrandLogos.map((brand, index) => (
+                <div
+                  key={brand.name}
+                  className={"seller-auth-brand-slide" + (brandSlide === index ? " seller-auth-brand-slide-active" : "")}
+                  aria-hidden={brandSlide !== index}
+                >
+                  <img className="seller-auth-brand-logo" src={brand.src} alt={brand.name + " logo"} />
+                </div>
+              ))}
             </div>
             <div className="seller-auth-hero-icon" aria-hidden="true">▣</div>
             <div>
@@ -296,7 +320,6 @@ export default function Login() {
                   : "Create an account or log in to submit shoe listings and manage your store."}
               </p>
             </div>
-            <div className="seller-auth-shoe-art" aria-hidden="true">SNEAKER<br/>COMMUNITY</div>
           </div>
 
           <div className="seller-auth-form-wrap">
