@@ -5941,3 +5941,41 @@ html body .product-info-compact div.listing-couriers .listing-courier-chip {
   color:#174A80 !important;
   box-shadow:none !important;
 }
+
+/* Marketplace: crisp, consistent blue outlines for every information box. */
+html body .marketplace-page .product-info-compact .product-condition-badge,
+html body .marketplace-page .product-info-compact .product-selling-tag,
+html body .marketplace-page .product-info-compact .seller-transaction-badge,
+html body .marketplace-page .product-info-compact .product-size-pill,
+html body .marketplace-page .product-info-compact .listing-couriers,
+html body .marketplace-page .product-info-compact .listing-courier-chip {
+  border:1.5px solid #4F91DF !important;
+  box-shadow:none !important;
+  outline:none !important;
+}
+html body .marketplace-page .product-info-compact .product-condition-badge,
+html body .marketplace-page .product-info-compact .product-selling-tag,
+html body .marketplace-page .product-info-compact .seller-transaction-badge {
+  background:#E8F3FF !important;
+  color:#174A80 !important;
+}
+html body .marketplace-page .product-info-compact .product-size-pill {
+  background:#E5F1FF !important;
+  color:#174A80 !important;
+}
+html body .marketplace-page .product-info-compact .listing-couriers {
+  background:#E8F3FF !important;
+  background-color:#E8F3FF !important;
+  background-image:none !important;
+  border-radius:15px !important;
+  color:#173F70 !important;
+}
+html body .marketplace-page .product-info-compact .listing-couriers-heading {
+  color:#173F70 !important;
+}
+html body .marketplace-page .product-info-compact .listing-courier-chip {
+  background:#F8FBFF !important;
+  background-color:#F8FBFF !important;
+  color:#174A80 !important;
+  border-radius:9px !important;
+}
