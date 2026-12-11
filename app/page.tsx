@@ -1140,6 +1140,71 @@ export default function Home() {
     .marketplace-page .product-bottom-compact .product-price { font-size:22px; }
   }
 
+  /* Final override: keep verification labels and checks in separate grid columns. */
+  .marketplace-page .seller-transaction-badges {
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    gap:8px !important;
+    min-width:0 !important;
+  }
+  .marketplace-page .seller-transaction-badge {
+    display:inline-grid !important;
+    grid-template-columns:max-content 16px !important;
+    grid-auto-flow:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    justify-items:center !important;
+    column-gap:8px !important;
+    width:max-content !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    flex:0 0 auto !important;
+    box-sizing:border-box !important;
+    padding:7px 11px !important;
+    overflow:visible !important;
+    white-space:nowrap !important;
+  }
+  .marketplace-page .seller-transaction-badge .seller-transaction-label {
+    display:block !important;
+    position:static !important;
+    grid-column:1 !important;
+    grid-row:1 !important;
+    min-width:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    white-space:nowrap !important;
+    line-height:1.2 !important;
+    letter-spacing:0 !important;
+  }
+  .marketplace-page .seller-transaction-badge .seller-transaction-check {
+    display:block !important;
+    position:static !important;
+    grid-column:2 !important;
+    grid-row:1 !important;
+    width:16px !important;
+    min-width:16px !important;
+    margin:0 !important;
+    padding:0 !important;
+    transform:none !important;
+    text-align:center !important;
+    line-height:1 !important;
+    font-size:16px !important;
+  }
+  @media(max-width:640px) {
+    .marketplace-page .seller-transaction-badge {
+      column-gap:7px !important;
+      padding:6px 9px !important;
+    }
+    .marketplace-page .seller-transaction-badge .seller-transaction-label {
+      font-size:10px !important;
+    }
+    .marketplace-page .seller-transaction-badge .seller-transaction-check {
+      font-size:15px !important;
+    }
+  }
+
+
 ` }
       </style>
 
