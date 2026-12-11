@@ -1415,6 +1415,78 @@ export default function Home() {
   }
 
 
+  /* Compact courier details: secondary information should not dominate product cards. */
+  .marketplace-page .product-info-compact .listing-couriers {
+    width:100% !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+    margin:7px 0 9px !important;
+    padding:7px 8px !important;
+    border:1px solid #c9dbee !important;
+    border-radius:11px !important;
+    background:#f5f9ff !important;
+    overflow:hidden !important;
+  }
+  .marketplace-page .product-info-compact .listing-couriers-heading {
+    display:block !important;
+    margin:0 0 5px !important;
+    color:#526b88 !important;
+    font-size:9px !important;
+    line-height:1.15 !important;
+    font-weight:800 !important;
+    text-align:left !important;
+    letter-spacing:.35px !important;
+  }
+  .marketplace-page .product-info-compact .listing-couriers-heading svg {
+    display:none !important;
+  }
+  .marketplace-page .product-info-compact .listing-courier-chips {
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:6px !important;
+    width:100% !important;
+    min-width:0 !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    padding:0 0 3px !important;
+    scrollbar-width:none !important;
+    -webkit-overflow-scrolling:touch !important;
+  }
+  .marketplace-page .product-info-compact .listing-courier-chips::-webkit-scrollbar {
+    display:none !important;
+  }
+  .marketplace-page .product-info-compact .listing-courier-chip {
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    min-height:27px !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:5px 9px !important;
+    border:1px solid #c8d9ec !important;
+    border-radius:8px !important;
+    background:#fff !important;
+    color:#355779 !important;
+    font-size:10px !important;
+    line-height:1.1 !important;
+    font-weight:750 !important;
+    white-space:nowrap !important;
+    overflow-wrap:normal !important;
+  }
+  @media(min-width:641px) {
+    .marketplace-page .product-info-compact .listing-couriers {
+      padding:8px 9px !important;
+    }
+    .marketplace-page .product-info-compact .listing-courier-chip {
+      font-size:11px !important;
+      min-height:29px !important;
+    }
+  }
+
+
 ` }
       </style>
 
