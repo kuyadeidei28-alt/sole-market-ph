@@ -5,14 +5,24 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
+// Keep the in-progress signup draft in memory while navigating to legal pages.
+// This avoids storing passwords or other form data in browser storage.
+const signupDraft = {
+  email: "",
+  password: "",
+  confirmPassword: "",
+  acceptedTerms: false,
+  inviteCode: "",
+};
+
 export default function Login() {
   const router = useRouter();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [acceptedTerms, setAcceptedTerms] = useState(false);
-  const [inviteCode, setInviteCode] = useState("");
+  const [email, setEmail] = useState(signupDraft.email);
+  const [password, setPassword] = useState(signupDraft.password);
+  const [confirmPassword, setConfirmPassword] = useState(signupDraft.confirmPassword);
+  const [acceptedTerms, setAcceptedTerms] = useState(signupDraft.acceptedTerms);
+  const [inviteCode, setInviteCode] = useState(signupDraft.inviteCode);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [verificationPending, setVerificationPending] = useState(false);
@@ -345,7 +355,7 @@ export default function Login() {
                         <div className="seller-auth-password">
                           <input id="confirmPassword" type={showPassword ? "text" : "password"} required minLength={6}
                             autoComplete="new-password" placeholder="Re-enter your password"
-                            value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+                            value={confirmPassword} onChange={(e) => { signupDraft.confirmPassword = e.target.value; setConfirmPassword(e.target.value); }} />
                         </div>
                       </div>
                       {password.length > 0 && (
@@ -362,12 +372,12 @@ export default function Login() {
                         <label htmlFor="referralCode">Referral Code <span>(Optional)</span></label>
                         <input id="referralCode" type="text" autoComplete="off"
                           placeholder="Enter a referral code if you have one"
-                          value={inviteCode} onChange={(e) => setInviteCode(e.target.value.toUpperCase())} />
+                          value={inviteCode} onChange={(e) => { const value = e.target.value.toUpperCase(); signupDraft.inviteCode = value; setInviteCode(value); }} />
                         <small>You can register without a referral code.</small>
                       </div>
                       <div className="seller-auth-terms">
                         <input id="acceptTerms" type="checkbox" checked={acceptedTerms}
-                          onChange={(e) => setAcceptedTerms(e.target.checked)} required />
+                          onChange={(e) => { signupDraft.acceptedTerms = e.target.checked; setAcceptedTerms(e.target.checked); }} required />
                         <label htmlFor="acceptTerms">I agree to the Terms and Conditions of Sole Market PH.</label>
                       </div>
                       <div className="seller-auth-policy-links" aria-label="Legal policies">
