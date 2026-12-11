@@ -20,6 +20,16 @@ export default function Login() {
   const [isCreateAccount, setIsCreateAccount] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
+  function changeAccountMode(createAccount: boolean) {
+    setIsCreateAccount(createAccount);
+    setMessage("");
+    const params = new URLSearchParams(window.location.search);
+    if (createAccount) params.set("mode", "signup");
+    else params.delete("mode");
+    const query = params.toString();
+    router.replace(query ? `/login?${query}` : "/login", { scroll: false });
+  }
+
   // Route only accounts confirmed by the database admin check to /admin.
   // Every other signed-in account continues to the normal seller dashboard.
   async function routeSignedInUser() {
@@ -74,6 +84,7 @@ export default function Login() {
     const code = params.get("invite");
 
     if (code) setInviteCode(code.trim().toUpperCase());
+    if (params.get("mode") === "signup") setIsCreateAccount(true);
 
     void routeSignedInUser();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -297,12 +308,12 @@ export default function Login() {
                 <div className="seller-auth-tabs" role="tablist" aria-label="Seller account access">
                   <button type="button" role="tab" aria-selected={!isCreateAccount}
                     className={!isCreateAccount ? "active" : ""}
-                    onClick={() => { setIsCreateAccount(false); setMessage(""); }}>
+                    onClick={() => changeAccountMode(false)}>
                     Log In
                   </button>
                   <button type="button" role="tab" aria-selected={isCreateAccount}
                     className={isCreateAccount ? "active" : ""}
-                    onClick={() => { setIsCreateAccount(true); setMessage(""); }}>
+                    onClick={() => changeAccountMode(true)}>
                     Create Account
                   </button>
                 </div>
@@ -382,7 +393,7 @@ export default function Login() {
                 </form>
                 <p className="seller-auth-switch">
                   {isCreateAccount ? "Already have an account?" : "New to Sole Market PH?"}
-                  <button type="button" onClick={() => { setIsCreateAccount((v) => !v); setMessage(""); }}>
+                  <button type="button" onClick={() => changeAccountMode(!isCreateAccount)}>
                     {isCreateAccount ? "Log In" : "Create an Account"}
                   </button>
                 </p>
