@@ -5596,7 +5596,7 @@ html body .product-info-compact .listing-couriers{
 .seller-auth-brand span{display:flex;flex-direction:column;gap:3px;min-width:0}
 .seller-auth-brand strong{font-family:Manrope,sans-serif;font-size:clamp(17px,2.2vw,23px);font-weight:900;letter-spacing:-.7px;color:#17112b;line-height:1.1}
 .seller-auth-brand small{font-size:10px;font-weight:800;letter-spacing:1.35px;text-transform:uppercase;color:#67518e}
-.seller-auth-nav a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 18px;border:1.5px solid #48217e;border-radius:12px;color:#35145f!important;font-size:14px;font-weight:800;background:#fff}
+.seller-auth-nav a{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 54px 10px 22px;border:0;border-radius:14px;color:#fff!important;font-size:14px;font-weight:850;letter-spacing:.1px;background:linear-gradient(112deg,#321078 0%,#7110a8 34%,#d41491 67%,#ff8748 100%);box-shadow:0 7px 18px rgba(126,27,154,.22);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}.seller-auth-nav a:after{content:'🌴';position:absolute;z-index:-1;right:7px;bottom:-5px;font-size:30px;line-height:1;filter:drop-shadow(0 1px 2px rgba(35,0,55,.25));opacity:.95}.seller-auth-nav a span{position:relative;z-index:1;font-size:18px;color:#fff!important}.seller-auth-nav a:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(126,27,154,.28)}
 .seller-auth-main{width:100%;max-width:1000px;margin:0 auto;padding:42px 24px 76px!important}
 .seller-auth-panel{max-width:100%;margin:0 auto!important;padding:0!important;overflow:hidden;border:1px solid #e9e2f4!important;border-radius:26px!important;background:#fff!important;box-shadow:0 22px 65px rgba(50,24,90,.10)}
 .seller-auth-hero{position:relative;display:flex;align-items:center;gap:22px;min-height:205px;padding:36px 42px;background:linear-gradient(115deg,#35106c 0%,#6123a3 56%,#a45be5 100%);color:#fff;overflow:hidden}
@@ -5633,7 +5633,7 @@ html body .product-info-compact .listing-couriers{
  .seller-auth-brand img{width:42px;height:42px;flex-basis:42px}
  .seller-auth-brand strong{font-size:16px}
  .seller-auth-brand small{font-size:8px;letter-spacing:.8px}
- .seller-auth-nav a{min-height:40px;padding:8px 11px;font-size:11px}
+ .seller-auth-nav a{min-height:44px;padding:9px 48px 9px 17px;font-size:12px;border-radius:12px}.seller-auth-nav a:after{right:6px;font-size:27px}
  .seller-auth-main{padding:22px 14px 52px!important}
  .seller-auth-panel{border-radius:20px!important}
  .seller-auth-hero{min-height:166px;padding:24px 20px;gap:13px}
@@ -5655,7 +5655,7 @@ html body .product-info-compact .listing-couriers{
 @media(max-width:360px){
  .seller-auth-brand strong{font-size:14px}
  .seller-auth-brand small{font-size:7px}
- .seller-auth-nav a{padding:7px 9px;font-size:10px}
+ .seller-auth-nav a{padding:8px 44px 8px 14px;font-size:11px}.seller-auth-nav a:after{font-size:24px}
  .seller-auth-hero{padding:20px 15px}
  .seller-auth-hero h1{font-size:24px}
  .seller-auth-form-wrap{padding:17px 14px 20px}
