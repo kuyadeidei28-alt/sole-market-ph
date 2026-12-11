@@ -497,6 +497,12 @@ export default function Home() {
                   <div className="product-info product-info-compact">
                     <p className="product-brand">{p.brand || p.category || "SHOES"}</p>
                     <h3 onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
+                    {(p.shoe_condition || (p.selling_tags && p.selling_tags.length > 0)) && (
+                      <div className="product-condition-tags" aria-label="Shoe condition and selling tags">
+                        {p.shoe_condition && <span className="product-condition-badge">{p.shoe_condition}</span>}
+                        {(p.selling_tags || []).slice(0, 2).map(tag => <span className="product-selling-tag" key={tag}>{tag}</span>)}
+                      </div>
+                    )}
                     {p.size && <p className="product-size product-size-pill">Size Available: {p.size}</p>}
                     <div className="product-bottom product-bottom-compact">
                       <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
@@ -506,12 +512,6 @@ export default function Home() {
                       {p.seller_video_call_open && <span className="seller-transaction-badge"><span aria-hidden="true">▣</span> VIDEO CALL: YES</span>}
                       {p.seller_vouch_verification_open && <span className="seller-transaction-badge"><span aria-hidden="true">✓</span> VOUCH: YES</span>}
                     </div>}
-                    {(p.shoe_condition || (p.selling_tags && p.selling_tags.length > 0)) && (
-                      <div className="product-condition-tags" aria-label="Shoe condition and selling tags">
-                        {p.shoe_condition && <span className="product-condition-badge">{p.shoe_condition}</span>}
-                        {(p.selling_tags || []).slice(0, 2).map(tag => <span className="product-selling-tag" key={tag}>{tag}</span>)}
-                      </div>
-                    )}
                     {p.courier_options && p.courier_options.length > 0 && (
                       <div className="listing-couriers" style={{ border: "1.5px solid #DC2626" }}>
                         <div className="listing-couriers-heading">AVAILABLE COURIER</div>
