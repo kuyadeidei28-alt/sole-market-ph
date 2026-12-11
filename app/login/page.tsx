@@ -297,7 +297,6 @@ export default function Login() {
                   {slide === "brand" ? (
                     <div className="sm-brand-intro">
                       <img src="/sole-market-logo.svg" alt="Sole Market PH" />
-                      <strong>SOLE MARKET PH</strong>
                       <span>BUILT FOR THE SNEAKER COMMUNITY.</span>
                     </div>
                   ) : (
