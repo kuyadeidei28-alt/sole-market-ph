@@ -6596,3 +6596,45 @@ html body .marketplace-page .product-bottom-compact .product-price {
     font-size:15px !important;
   }
 }
+
+
+/* Keep seller preference labels in clean sentence case and prevent overlap. */
+.marketplace-page .seller-transaction-badges {
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  gap:6px !important;
+  width:100% !important;
+}
+.marketplace-page .seller-transaction-badge {
+  display:inline-flex !important;
+  flex:1 1 0 !important;
+  min-width:0 !important;
+  max-width:none !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:5px !important;
+  padding:7px 5px !important;
+  text-transform:none !important;
+  white-space:nowrap !important;
+  overflow:visible !important;
+  font-size:clamp(9px,1vw,11px) !important;
+  letter-spacing:0 !important;
+}
+.marketplace-page .seller-transaction-label {
+  text-transform:none !important;
+  white-space:nowrap !important;
+}
+.marketplace-page .seller-transaction-check {
+  color:#075CE5 !important;
+  font-size:15px !important;
+  flex:0 0 auto !important;
+}
+@media(max-width:640px) {
+  .marketplace-page .seller-transaction-badges { gap:5px !important; }
+  .marketplace-page .seller-transaction-badge {
+    padding:7px 3px !important;
+    font-size:clamp(8px,2.5vw,10px) !important;
+    gap:3px !important;
+  }
+}
