@@ -481,18 +481,20 @@ export default function Home() {
             <div className="product-grid product-grid-rebuilt">
               {filtered.map(p => (
                 <article className={`product-card product-card-rebuilt${sellerMemberships[p.seller_id] ? ` product-card-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
-                  <div className="rebuilt-product-photo">
+                  <div className="rebuilt-photo-column">
                     <span className="rebuilt-on-hand">✓ ON HAND</span>
-                    {(() => {
-                      const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
-                      const primaryPhoto = sortedPhotos[0]?.image_url || p.image_url;
-                      return primaryPhoto ? (
-                        <>
-                          <img className="rebuilt-product-image" src={primaryPhoto} alt={p.title} loading="lazy" />
-                          {sortedPhotos.length > 1 && <span className="rebuilt-photo-count">+{sortedPhotos.length - 1} photos</span>}
-                        </>
-                      ) : <div className="rebuilt-photo-placeholder">👟</div>;
-                    })()}
+                    <div className="rebuilt-product-photo">
+                      {(() => {
+                        const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
+                        const primaryPhoto = sortedPhotos[0]?.image_url || p.image_url;
+                        return primaryPhoto ? (
+                          <>
+                            <img className="rebuilt-product-image" src={primaryPhoto} alt={p.title} loading="lazy" />
+                            {sortedPhotos.length > 1 && <span className="rebuilt-photo-count">+{sortedPhotos.length - 1} photos</span>}
+                          </>
+                        ) : <div className="rebuilt-photo-placeholder">👟</div>;
+                      })()}
+                    </div>
                   </div>
 
                   <div className="rebuilt-product-details">
@@ -2127,10 +2129,11 @@ export default function Home() {
     background:#fff!important;box-sizing:border-box!important;box-shadow:0 2px 8px rgba(20,64,120,.045)!important;
     overflow:hidden!important;
   }
-  .rebuilt-product-photo{position:relative;min-width:0;min-height:180px;aspect-ratio:4/3;align-self:stretch;overflow:hidden;border-radius:13px;background:#f1f3f5}
+  .rebuilt-photo-column{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;min-height:0}
+  .rebuilt-product-photo{position:relative;flex:1 1 auto;width:100%;min-width:0;min-height:180px;aspect-ratio:4/3;align-self:stretch;overflow:hidden;border-radius:13px;background:#f1f3f5}
   .rebuilt-product-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
   .rebuilt-photo-placeholder{display:grid;place-items:center;width:100%;height:100%;font-size:42px;color:#9aa7b5}
-  .rebuilt-on-hand{position:absolute;top:10px;left:10px;z-index:2;padding:7px 12px;border-radius:999px;background:#ffdf00;color:#172033;font-size:12px;font-weight:950;box-shadow:0 2px 8px #0002}
+  .rebuilt-on-hand{position:static;display:inline-flex;align-items:center;align-self:flex-start;z-index:2;padding:5px 10px;border-radius:999px;background:#ffdf00;color:#172033;font-size:11px;line-height:1.1;font-weight:950;box-shadow:0 2px 8px #0002}
   .rebuilt-photo-count{position:absolute;right:8px;bottom:8px;padding:4px 8px;border-radius:999px;background:#101828cc;color:#fff;font-size:10px;font-weight:800}
   .rebuilt-product-details{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:8px;min-width:0;padding:2px 0}
   .rebuilt-brand{margin:0;color:#1262c4;font-size:14px;line-height:1.1;font-weight:950;letter-spacing:.25px}
@@ -2173,8 +2176,9 @@ export default function Home() {
   @media(max-width:640px){
     .product-grid-rebuilt{gap:12px}
     .product-card-rebuilt{grid-template-columns:minmax(112px,34%) minmax(0,1fr)!important;gap:10px!important;padding:9px!important;border-radius:17px!important}
-    .rebuilt-product-photo{grid-column:1;grid-row:1;align-self:start;aspect-ratio:4/5;min-height:0;margin-top:27px}
-    .rebuilt-on-hand{top:8px;left:7px;padding:6px 8px;font-size:9px}
+    .rebuilt-photo-column{grid-column:1;grid-row:1;align-self:start;gap:6px}
+    .rebuilt-product-photo{align-self:start;aspect-ratio:4/5;min-height:0;margin-top:0}
+    .rebuilt-on-hand{padding:5px 8px;font-size:9px}
     .rebuilt-product-details{grid-column:2;grid-row:1;gap:7px;justify-content:flex-start;padding:0}
     .rebuilt-brand{font-size:11px;text-align:left;align-self:flex-start}
     .rebuilt-title{font-size:15px;line-height:1.2}
@@ -2208,11 +2212,11 @@ export default function Home() {
       overflow:hidden!important;
     }
     .marketplace-page .product-card-rebuilt .rebuilt-product-photo{
-      grid-column:1!important;grid-row:1!important;
       width:100%!important;min-width:0!important;
-      margin:27px 0 0!important;
+      margin:0!important;
       aspect-ratio:4/5!important;
     }
+    .marketplace-page .product-card-rebuilt .rebuilt-photo-column{grid-column:1!important;grid-row:1!important;width:100%!important;min-width:0!important;gap:6px!important}
     .marketplace-page .product-card-rebuilt .rebuilt-product-details{
       grid-column:2!important;grid-row:1!important;min-width:0!important;gap:6px!important;
     }
@@ -2246,7 +2250,9 @@ export default function Home() {
       flex:0 0 auto!important;scroll-snap-align:start!important;
     }
     .marketplace-page .product-card-rebuilt .rebuilt-stock-button,
-    .marketplace-page .product-card-rebuilt .rebuilt-message-button{min-height:43px!important}
+    .marketplace-page .product-card-rebuilt .rebuilt-message-button{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:100%!important;min-width:0!important;min-height:43px!important;padding:7px 6px!important;box-sizing:border-box!important;font-size:11px!important;line-height:1.15!important;font-weight:850!important;white-space:normal!important;text-align:center!important;overflow-wrap:anywhere!important}
+    .marketplace-page .product-card-rebuilt .rebuilt-stock-button .rebuilt-lock-icon{flex:0 0 auto!important;font-size:14px!important;line-height:1!important}
+    .marketplace-page .product-card-rebuilt .rebuilt-stock-button span:last-child{display:inline!important;min-width:0!important;font-size:inherit!important;line-height:inherit!important;white-space:normal!important}
     .marketplace-page .product-card-rebuilt .rebuilt-report-button{justify-self:end!important}
   }
 
