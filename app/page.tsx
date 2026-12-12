@@ -516,10 +516,22 @@ export default function Home() {
                     )}
                     {p.size && (
                       <div className="rebuilt-sizes">
-                        <strong>Size:</strong>
-                        {String(p.size).split("|").map((part, index) => (
-                          <span key={index}>{part.trim()}</span>
-                        ))}
+                        <strong>👟 Size Available:</strong>
+                        <div className="rebuilt-size-rows">
+                          {String(p.size).split("|").map((part, index) => {
+                            const [rawSystem, ...rawValues] = part.split(":");
+                            const system = rawValues.length ? rawSystem.trim() : "Sizes";
+                            const sizes = (rawValues.length ? rawValues.join(":") : part).split(",").map(value => value.trim()).filter(Boolean);
+                            return (
+                              <div className="rebuilt-size-row" key={`${p.id}-${system}-${index}`}>
+                                <span className="rebuilt-size-system">{system}</span>
+                                <div className="rebuilt-size-values">
+                                  {sizes.map(size => <span className="rebuilt-size-chip" key={size}>{size}</span>)}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
                     )}
                     <div className="rebuilt-price-seller">
@@ -2140,8 +2152,14 @@ export default function Home() {
   .rebuilt-title{margin:0;color:#111827;font-size:21px;line-height:1.15;font-weight:900;overflow-wrap:anywhere;cursor:pointer}
   .rebuilt-tags{display:flex;flex-flow:row nowrap;align-items:center;gap:5px;min-width:0;max-width:100%;overflow:hidden;white-space:nowrap}
   .rebuilt-tags span:not(.rebuilt-tag-separator){display:inline!important;flex:0 0 auto!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#163d68;font-size:12px;line-height:1.2;font-weight:850;white-space:nowrap}\n  .rebuilt-tags .rebuilt-tag-separator{display:inline!important;flex:0 0 auto!important;min-height:0;padding:0 1px;border:0;border-radius:0;background:transparent;color:#8b98a8;font-size:12px;font-weight:700}\n  .rebuilt-tag-check{color:#1262c4;font-size:15px;font-weight:950}
-  .rebuilt-sizes{display:flex;flex-direction:column;gap:4px;min-width:0;color:#111827;font-size:14px;line-height:1.35;font-weight:750;overflow-wrap:anywhere}
+  .rebuilt-sizes{display:flex;flex-direction:column;gap:6px;min-width:0;color:#111827;font-size:14px;line-height:1.35;font-weight:750;overflow-wrap:anywhere}
   .rebuilt-sizes strong{font-size:14px;font-weight:950}
+  .rebuilt-size-rows{display:flex;flex-direction:column;min-width:0;border:1px solid #d9e0e8;border-radius:11px;overflow:hidden;background:#fff}
+  .rebuilt-size-row{display:grid;grid-template-columns:minmax(95px,118px) minmax(0,1fr);align-items:center;gap:7px;min-width:0;padding:6px 8px}
+  .rebuilt-size-row+.rebuilt-size-row{border-top:1px solid #d9e0e8}
+  .rebuilt-size-system{min-width:0;color:#172033;font-size:12px;font-weight:850;overflow-wrap:anywhere}
+  .rebuilt-size-values{display:flex;flex-flow:row wrap;align-items:center;gap:5px;min-width:0}
+  .rebuilt-size-chip{display:inline-flex;align-items:center;justify-content:center;min-width:31px;min-height:29px;padding:4px 7px;border:1px solid #d6dce4;border-radius:18px;background:#fff;color:#111827;font-size:11px;font-weight:850;line-height:1;box-sizing:border-box}
   .rebuilt-price-seller{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;margin-top:auto;padding-top:8px;border-top:1px solid #e5eaf0}
   .rebuilt-price{flex:0 0 auto;margin:0;color:#d9272e;font-size:27px;line-height:1;font-weight:950;white-space:nowrap}
   .rebuilt-seller{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0;color:#253247;font-size:13px;font-weight:800}
@@ -2184,8 +2202,12 @@ export default function Home() {
     .rebuilt-title{font-size:15px;line-height:1.2}
     .rebuilt-tags{gap:3px;overflow:hidden}
     .rebuilt-tags span:not(.rebuilt-tag-separator){font-size:8.5px!important;letter-spacing:-.15px!important}\n    .rebuilt-tags .rebuilt-tag-separator{font-size:9px;padding:0}
-    .rebuilt-sizes{gap:3px;font-size:11px;line-height:1.35}
+    .rebuilt-sizes{gap:4px;font-size:11px;line-height:1.3}
     .rebuilt-sizes strong{font-size:11px}
+    .rebuilt-size-row{grid-template-columns:minmax(70px,82px) minmax(0,1fr);gap:4px;padding:5px}
+    .rebuilt-size-system{font-size:9px}
+    .rebuilt-size-values{gap:3px}
+    .rebuilt-size-chip{min-width:25px;min-height:24px;padding:3px 5px;font-size:9px}
     .rebuilt-price-seller{gap:5px;padding-top:6px}
     .rebuilt-price{font-size:19px}
     .rebuilt-seller{gap:4px;font-size:9px}
