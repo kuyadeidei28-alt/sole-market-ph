@@ -2252,7 +2252,7 @@ export default function Home() {
     .marketplace-page .product-card-rebuilt .rebuilt-stock-button,
     .marketplace-page .product-card-rebuilt .rebuilt-message-button{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:100%!important;min-width:0!important;min-height:43px!important;padding:7px 6px!important;box-sizing:border-box!important;border:1px solid #075ce5!important;border-radius:11px!important;background:#075ce5!important;color:#fff!important;font-size:11px!important;line-height:1.15!important;font-weight:850!important;white-space:normal!important;text-align:center!important;overflow-wrap:anywhere!important;opacity:1!important}
     .marketplace-page .product-card-rebuilt .rebuilt-stock-button .rebuilt-lock-icon{flex:0 0 auto!important;font-size:14px!important;line-height:1!important}
-    .marketplace-page .product-card-rebuilt .rebuilt-stock-button span:last-child{display:inline!important;min-width:0!important;font-size:inherit!important;line-height:inherit!important;white-space:normal!important}
+    .marketplace-page .product-card-rebuilt .rebuilt-stock-button span:last-child{display:inline!important;flex:0 1 auto!important;min-width:0!important;font-size:11px!important;font-weight:850!important;line-height:1.15!important;letter-spacing:0!important;white-space:nowrap!important;text-align:center!important}
     .marketplace-page .product-card-rebuilt .rebuilt-report-button{justify-self:end!important}
   }
 
