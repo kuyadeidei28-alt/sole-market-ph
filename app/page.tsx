@@ -539,12 +539,12 @@ export default function Home() {
                       </div>
                     )}
                     {sellerMemberships[p.seller_id] === "silver" ? (
-                      <Link className="rebuilt-stock-button" href={`/seller-stock/${p.seller_id}`}>
-                        <span className="rebuilt-lock-icon">♙</span><span>View Seller's Stock</span>
+                      <Link className="rebuilt-message-button rebuilt-stock-button" href={`/seller-stock/${p.seller_id}`} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:9,width:"100%",minWidth:0,minHeight:47,padding:"9px 12px",boxSizing:"border-box",border:"1px solid #075ce5",borderRadius:11,background:"#075ce5",color:"#fff",fontSize:14,lineHeight:1.15,fontWeight:900,textAlign:"center",textDecoration:"none",whiteSpace:"normal"}}>
+                        <span className="rebuilt-lock-icon" style={{fontSize:17,lineHeight:1,flex:"0 0 auto"}}>♙</span><span>View Seller's Stock</span>
                       </Link>
                     ) : (
-                      <div className="rebuilt-stock-button is-disabled" aria-disabled="true" aria-label="View Seller's Stock. Active Silver membership required." title="Active Silver membership required">
-                        <span className="rebuilt-lock-icon">♙</span><span>View Seller's Stock</span>
+                      <div className="rebuilt-message-button rebuilt-stock-button is-disabled" aria-disabled="true" aria-label="View Seller's Stock. Active Silver membership required." title="Active Silver membership required" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:9,width:"100%",minWidth:0,minHeight:47,padding:"9px 12px",boxSizing:"border-box",border:"1px solid #075ce5",borderRadius:11,background:"#075ce5",color:"#fff",fontSize:14,lineHeight:1.15,fontWeight:900,textAlign:"center",whiteSpace:"normal",opacity:1}}>
+                        <span className="rebuilt-lock-icon" style={{fontSize:17,lineHeight:1,flex:"0 0 auto"}}>♙</span><span>View Seller's Stock</span>
                       </div>
                     )}
                     {p.messenger_url ? (
