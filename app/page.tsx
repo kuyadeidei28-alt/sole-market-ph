@@ -482,91 +482,66 @@ export default function Home() {
               {filtered.map(p => (
                 <article className={`product-card${sellerMemberships[p.seller_id] ? ` product-card-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
                   <span className="approved-pill">✓ On Hand</span>
-                  <div className="product-top-row">
-                    <div className="product-photo-wrap">
-                      {(() => {
-                        const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
-                        const primaryPhoto = sortedPhotos[0]?.image_url || p.image_url;
-                        return primaryPhoto ? (
-                          <>
-                            <img className="product-photo" src={primaryPhoto} alt={p.title} />
-                            {sortedPhotos.length > 1 && <span className="product-photo-count">+{sortedPhotos.length - 1} more photos</span>}
-                          </>
-                        ) : <div className="product-photo-placeholder">👟</div>;
-                      })()}
-                    </div>
-                    <div className="product-primary-details">
-                      <p className="product-brand">{p.brand || p.category || "SHOES"}</p>
-                      <h3 onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
-                      {(p.shoe_condition || (p.selling_tags && p.selling_tags.length > 0)) && (
-                        <div className="product-condition-tags" aria-label="Shoe condition and selling tags">
-                          {p.shoe_condition && <span className="product-condition-badge">{p.shoe_condition}</span>}
-                          {(p.selling_tags || []).slice(0, 2).map(tag => <span className="product-selling-tag" key={tag}>{tag}</span>)}
-                        </div>
-                      )}
-                      {p.size && (
-                        <div className="product-size-groups">
-                          <strong className="product-size-heading">👟 Size Available:</strong>
-                          <div className="product-size-rows">
-                            {p.size.split("|").map((group, index) => {
-                              const [rawSystem, ...rawValues] = group.split(":");
-                              const system = rawValues.length ? rawSystem.trim() : "Available sizes";
-                              const values = (rawValues.length ? rawValues.join(":") : group).split(",").map(value => value.trim()).filter(Boolean);
-                              return (
-                                <div className="product-size-row" key={`${p.id}-${system}-${index}`}>
-                                  <span className="product-size-system">{system}</span>
-                                  <div className="product-size-values">
-                                    {values.map(value => <span className="product-size-chip" key={value}>{value}</span>)}
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
-                    </div>
+                  <div className="product-photo-wrap">
+                    {(() => {
+                      const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
+                      const primaryPhoto = sortedPhotos[0]?.image_url || p.image_url;
+                      return primaryPhoto ? (
+                        <>
+                          <img className="product-photo" src={primaryPhoto} alt={p.title} />
+                          {sortedPhotos.length > 1 && <span className="product-photo-count">+{sortedPhotos.length - 1} more photos</span>}
+                        </>
+                      ) : <div className="product-photo-placeholder">👟</div>;
+                    })()}
                   </div>
-                  <div className="product-secondary-details">
+                  <div className="product-info product-info-compact">
+                    <p className="product-brand">{p.brand || p.category || "SHOES"}</p>
+                    <h3 onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
+                    {(p.shoe_condition || (p.selling_tags && p.selling_tags.length > 0)) && (
+                      <div className="product-condition-tags" aria-label="Shoe condition and selling tags">
+                        {p.shoe_condition && <span className="product-condition-badge">{p.shoe_condition}</span>}
+                        {(p.selling_tags || []).slice(0, 2).map(tag => <span className="product-selling-tag" key={tag}>{tag}</span>)}
+                      </div>
+                    )}
+                    {p.size && <p className="product-size product-size-pill">Size Available: {p.size}</p>}
                     <div className="product-bottom product-bottom-compact">
                       <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
                       <div className="seller-identity"><div className="seller-identity-main">{p.seller_avatar_url ? <img className="seller-avatar-mini" src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="seller-avatar-mini seller-avatar-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}<div className="seller-identity-text"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span></div></div></div>
                     </div>
                     {(p.seller_video_call_open || p.seller_vouch_verification_open) && <div className="seller-transaction-badges" aria-label="Seller-declared transaction preferences">
-                      {p.seller_video_call_open && <span className="seller-transaction-badge"><span className="seller-transaction-label">Video call</span><span className="seller-transaction-check" aria-label="Available">✓</span></span>}
-                      {p.seller_vouch_verification_open && <span className="seller-transaction-badge"><span className="seller-transaction-label">Vouch</span><span className="seller-transaction-check" aria-label="Available">✓</span></span>}
+                      {p.seller_video_call_open && <span className="seller-transaction-badge"><span className="seller-transaction-label">Video call:</span><span className="seller-transaction-check" aria-label="Available">✓</span></span>}
+                      {p.seller_vouch_verification_open && <span className="seller-transaction-badge"><span className="seller-transaction-label">Vouch:</span><span className="seller-transaction-check" aria-label="Available">✓</span></span>}
                     </div>}
                     {p.courier_options && p.courier_options.length > 0 && (
                       <div className="listing-couriers courier-panel-approved-blue">
-                        <div className="listing-couriers-heading">DELIVERY OPTIONS</div>
+                        <div className="listing-couriers-heading">AVAILABLE COURIER</div>
                         <div className="listing-courier-chips">
                           {p.courier_options.map(courier => <span className="listing-courier-chip" key={courier}>{courier}</span>)}
                         </div>
                       </div>
                     )}
-                    <div className="product-card-actions">
-                      {sellerMemberships[p.seller_id] === "silver" ? (
-                        <Link className="message-seller-btn message-seller-btn-messenger seller-stock-action" href={`/seller-stock/${p.seller_id}`}>
-                          <span>View Seller's Stock</span><span className="message-arrow">↗</span>
-                        </Link>
-                      ) : (
-                        <div className="message-seller-btn message-seller-btn-messenger seller-stock-action seller-stock-action-disabled" aria-disabled="true" aria-label="View Seller's Stock. Active Silver membership required." title="Active Silver membership required">
-                          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
-                          <span>View Seller's Stock</span>
-                        </div>
-                      )}
-                      {p.messenger_url ? (
-                        <a className="message-seller-btn message-seller-btn-messenger" href={p.messenger_url} target="_blank" rel="noopener noreferrer">
+                    
+                    {p.messenger_url && (
+                      <a className="message-seller-btn message-seller-btn-messenger" href={p.messenger_url} target="_blank" rel="noopener noreferrer">
                           <svg className="messenger-logo" viewBox="0 0 32 32" aria-hidden="true">
                             <path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/>
                             <path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/>
                           </svg>
                           <span>Message Seller</span><span className="message-arrow">↗</span>
-                        </a>
-                      ) : (
-                        <span className="message-seller-btn message-seller-btn-unavailable" aria-disabled="true">Seller contact unavailable</span>
-                      )}
-                    </div>
-                    <div className="product-report-row">
+                    </a>
+                    )}
+                    {!p.messenger_url && <span className="message-seller-btn" aria-disabled="true" style={{opacity:.65,cursor:"default"}}>Seller contact unavailable</span>}
+                    {sellerMemberships[p.seller_id] === "silver" ? (
+                      <Link className="message-seller-btn message-seller-btn-messenger seller-stock-action" href={`/seller-stock/${p.seller_id}`}>
+                        <span>View Seller's Stock</span><span className="message-arrow">→</span>
+                      </Link>
+                    ) : (
+                      <div className="message-seller-btn message-seller-btn-messenger seller-stock-action seller-stock-action-disabled" aria-disabled="true" aria-label="View Seller's Stock. Active Silver membership required." title="Active Silver membership required">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                        <span>View Seller's Stock</span>
+                      </div>
+                    )}
+                    <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
                       <button type="button" className="report-listing-btn" onClick={() => void reportProduct(p)}>Report Listing</button>
                     </div>
                   </div>
