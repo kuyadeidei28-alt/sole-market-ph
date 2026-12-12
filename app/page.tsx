@@ -1650,6 +1650,106 @@ export default function Home() {
     .marketplace-page .product-bottom-compact .seller-profile-name{font-size:7px!important}
   }
 
+
+  /* Final mobile card balance: give details full width below title, remove stretched blank tracks. */
+  .marketplace-page .product-card{
+    grid-template-columns:minmax(0,30%) minmax(0,70%)!important;
+    min-height:0!important;
+    align-items:stretch!important;
+  }
+  .marketplace-page .product-card>.product-photo-wrap{
+    min-height:100%!important;
+    height:100%!important;
+    align-self:stretch!important;
+  }
+  .marketplace-page .product-card>.product-info-compact{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,.92fr)!important;
+    grid-template-rows:repeat(5,min-content)!important;
+    grid-auto-rows:min-content!important;
+    align-content:center!important;
+    align-items:center!important;
+    row-gap:7px!important;
+    min-height:0!important;
+  }
+  .marketplace-page .product-info-compact>.product-brand{grid-column:1!important;grid-row:1!important}
+  .marketplace-page .product-info-compact>h3{grid-column:1!important;grid-row:2!important;overflow-wrap:anywhere!important}
+  .marketplace-page .product-info-compact>.seller-transaction-badges{grid-column:2!important;grid-row:1!important;justify-content:flex-end!important;overflow:visible!important}
+  .marketplace-page .product-info-compact>.listing-couriers{
+    grid-column:2!important;grid-row:2!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;gap:5px!important;
+    width:100%!important;min-width:0!important;min-height:0!important;
+    padding:5px 6px!important;box-sizing:border-box!important;
+  }
+  .marketplace-page .product-info-compact>.listing-couriers .listing-couriers-heading{
+    flex:0 0 auto!important;margin:0!important;white-space:nowrap!important;
+    font-size:8px!important;line-height:1!important;
+  }
+  .marketplace-page .product-info-compact>.listing-couriers .listing-courier-chips{
+    display:flex!important;flex:1 1 auto!important;min-width:0!important;
+    flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    gap:4px!important;white-space:nowrap!important;scrollbar-width:none!important;
+  }
+  .marketplace-page .product-info-compact>.listing-couriers .listing-courier-chip{
+    flex:0 0 auto!important;white-space:nowrap!important;
+    min-height:22px!important;padding:3px 6px!important;font-size:8px!important;
+  }
+  .marketplace-page .product-info-compact>.product-condition-tags{
+    grid-column:1 / -1!important;grid-row:3!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+    overflow-y:hidden!important;gap:6px!important;padding:2px 0!important;
+    scrollbar-width:thin!important;
+  }
+  .marketplace-page .product-info-compact>.product-condition-tags .product-condition-badge,
+  .marketplace-page .product-info-compact>.product-condition-tags .product-selling-tag{
+    flex:0 0 auto!important;white-space:nowrap!important;
+    min-height:25px!important;padding:4px 9px!important;font-size:9px!important;
+  }
+  .marketplace-page .product-info-compact>.product-size-pill{
+    grid-column:1 / -1!important;grid-row:4!important;
+    width:100%!important;white-space:normal!important;margin:0!important;
+    padding:2px 0!important;font-size:11px!important;line-height:1.25!important;
+  }
+  .marketplace-page .product-info-compact>.product-bottom-compact{
+    grid-column:1 / -1!important;grid-row:5!important;
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:flex-start!important;
+    gap:12px!important;width:100%!important;min-width:0!important;
+    margin:0!important;padding:5px 0 0!important;overflow:visible!important;
+  }
+  .marketplace-page .product-bottom-compact>div:first-child{flex:0 0 auto!important}
+  .marketplace-page .product-bottom-compact .product-price{font-size:19px!important;white-space:nowrap!important}
+  .marketplace-page .product-bottom-compact .seller-identity{flex:1 1 auto!important;min-width:0!important;max-width:none!important}
+  .marketplace-page .product-bottom-compact .seller-identity-main{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important}
+  .marketplace-page .product-bottom-compact .seller-profile-name{
+    display:block!important;max-width:none!important;width:auto!important;
+    white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+    font-size:10px!important;line-height:1.15!important;
+  }
+  .marketplace-page .product-info-compact>.seller-stock-action{grid-column:2!important;grid-row:3!important;align-self:center!important}
+  .marketplace-page .product-info-compact>.message-seller-btn:not(.seller-stock-action){grid-column:2!important;grid-row:4!important;align-self:center!important}
+  .marketplace-page .product-info-compact>div:has(>.report-listing-btn){grid-column:2!important;grid-row:5!important;align-self:center!important;justify-self:center!important;margin:0!important}
+  @media(max-width:760px){
+    .marketplace-page .product-card{grid-template-columns:minmax(0,30%) minmax(0,70%)!important;padding:8px!important}
+    .marketplace-page .product-card>.product-photo-wrap{min-height:160px!important}
+    .marketplace-page .product-info-compact{column-gap:7px!important;row-gap:6px!important;padding:3px 2px 3px 8px!important}
+    .marketplace-page .product-info-compact>.product-condition-tags{grid-column:1 / -1!important}
+    .marketplace-page .product-info-compact>.product-size-pill{grid-column:1 / -1!important}
+    .marketplace-page .product-bottom-compact{gap:9px!important}
+    .marketplace-page .product-bottom-compact .product-price{font-size:17px!important}
+    .marketplace-page .product-bottom-compact .seller-avatar-mini{width:25px!important;height:25px!important;flex-basis:25px!important}
+    .marketplace-page .product-bottom-compact .seller-profile-name{font-size:9px!important}
+  }
+  @media(max-width:390px){
+    .marketplace-page .product-card{grid-template-columns:minmax(0,29%) minmax(0,71%)!important}
+    .marketplace-page .product-info-compact{column-gap:5px!important;padding-left:6px!important}
+    .marketplace-page .product-info-compact>h3{font-size:13px!important}
+    .marketplace-page .product-bottom-compact .product-price{font-size:15px!important}
+    .marketplace-page .product-bottom-compact .seller-profile-name{font-size:8px!important}
+  }
+
       `}
 </style>
       <footer className="site-footer marketplace-footer-dark">
