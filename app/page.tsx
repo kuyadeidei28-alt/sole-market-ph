@@ -495,6 +495,7 @@ export default function Home() {
                     })()}
                   </div>
                   <div className="product-info product-info-compact">
+                    <div className="product-primary-details">
                     <p className="product-brand">{p.brand || p.category || "SHOES"}</p>
                     <h3 onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
                     {(p.shoe_condition || (p.selling_tags && p.selling_tags.length > 0)) && (
@@ -504,6 +505,8 @@ export default function Home() {
                       </div>
                     )}
                     {p.size && <p className="product-size product-size-pill">Size Available: {p.size}</p>}
+                    </div>
+                    <div className="product-secondary-details">
                     <div className="product-bottom product-bottom-compact">
                       <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
                       <div className="seller-identity"><div className="seller-identity-main">{p.seller_avatar_url ? <img className="seller-avatar-mini" src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="seller-avatar-mini seller-avatar-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}<div className="seller-identity-text"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span></div></div></div>
@@ -543,6 +546,7 @@ export default function Home() {
                     )}
                     <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
                       <button type="button" className="report-listing-btn" onClick={() => void reportProduct(p)}>Report Listing</button>
+                    </div>
                     </div>
                   </div>
                 </article>
