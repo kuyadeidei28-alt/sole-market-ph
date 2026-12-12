@@ -2072,6 +2072,143 @@ export default function Home() {
           :global(.marketplace-page .product-primary-details h3) { font-size:10px !important; }
         }
 
+
+        /* Final compact landscape card refinement: keep photo and details side-by-side,
+           while reducing the vertical footprint of every listing. */
+        @media (max-width:640px) {
+          :global(.marketplace-page .product-card) {
+            padding:27px 6px 6px !important;
+            gap:5px !important;
+            border-width:1.5px !important;
+            border-radius:12px !important;
+          }
+          :global(.marketplace-page .product-card > .product-top-row) {
+            grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) !important;
+            align-items:center !important;
+            gap:5px !important;
+          }
+          :global(.marketplace-page .product-card .product-photo-wrap) {
+            aspect-ratio:1 / 1 !important;
+            padding:2px !important;
+            border-radius:8px !important;
+          }
+          :global(.marketplace-page .product-primary-details) { gap:3px !important; }
+          :global(.marketplace-page .product-primary-details .product-brand) { font-size:8px !important; }
+          :global(.marketplace-page .product-primary-details h3) {
+            font-size:clamp(10px,2.7vw,12px) !important;
+            line-height:1.08 !important;
+          }
+          :global(.marketplace-page .product-primary-details .product-condition-tags) {
+            gap:3px !important;
+          }
+          :global(.marketplace-page .product-primary-details .product-condition-badge),
+          :global(.marketplace-page .product-primary-details .product-selling-tag) {
+            min-height:18px !important;
+            padding:3px 5px !important;
+            font-size:7px !important;
+          }
+          :global(.marketplace-page .product-primary-details .product-size-pill) {
+            padding:4px 5px !important;
+            font-size:7.5px !important;
+            line-height:1.12 !important;
+          }
+          :global(.marketplace-page .product-card > .product-secondary-details) {
+            gap:5px !important;
+            padding-top:5px !important;
+          }
+          :global(.marketplace-page .product-secondary-details .product-bottom-compact) {
+            grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+            gap:3px !important;
+            padding-bottom:1px !important;
+          }
+          :global(.marketplace-page .product-bottom-compact .price-label) {
+            font-size:7px !important;
+            margin-bottom:1px !important;
+          }
+          :global(.marketplace-page .product-bottom-compact .product-price) {
+            font-size:clamp(13px,3.7vw,16px) !important;
+            letter-spacing:-.4px !important;
+          }
+          :global(.marketplace-page .product-bottom-compact .seller-identity-main) {
+            grid-template-columns:20px minmax(0,1fr) !important;
+            gap:3px !important;
+          }
+          :global(.marketplace-page .product-bottom-compact .seller-avatar-mini) {
+            width:20px !important;
+            height:20px !important;
+            min-width:20px !important;
+          }
+          :global(.marketplace-page .product-bottom-compact .seller-profile-name) {
+            font-size:7px !important;
+            line-height:1.05 !important;
+            overflow-wrap:anywhere !important;
+          }
+          :global(.marketplace-page .product-secondary-details .seller-transaction-badges) {
+            gap:4px !important;
+          }
+          :global(.marketplace-page .product-secondary-details .seller-transaction-badge) {
+            min-height:25px !important;
+            padding:3px 2px !important;
+            font-size:7px !important;
+            gap:2px !important;
+          }
+          :global(.marketplace-page .product-secondary-details .seller-transaction-check) {
+            font-size:9px !important;
+          }
+          :global(.marketplace-page .product-secondary-details .listing-couriers) {
+            padding:5px !important;
+            border-radius:8px !important;
+          }
+          :global(.marketplace-page .product-secondary-details .listing-couriers-heading) {
+            margin-bottom:4px !important;
+            padding-bottom:3px !important;
+            font-size:7px !important;
+          }
+          :global(.marketplace-page .product-secondary-details .listing-courier-chips) {
+            gap:3px !important;
+          }
+          :global(.marketplace-page .product-secondary-details .listing-courier-chip) {
+            min-height:20px !important;
+            padding:3px 5px !important;
+            font-size:7px !important;
+          }
+          :global(.marketplace-page .product-secondary-details > a.message-seller-btn-messenger),
+          :global(.marketplace-page .product-secondary-details > .seller-stock-action),
+          :global(.marketplace-page .product-secondary-details > span.message-seller-btn) {
+            min-height:31px !important;
+            padding:4px 2px !important;
+            gap:2px !important;
+            font-size:7px !important;
+            letter-spacing:-.15px !important;
+            overflow:hidden !important;
+          }
+          :global(.marketplace-page .product-secondary-details .messenger-logo),
+          :global(.marketplace-page .product-secondary-details .seller-stock-action svg) {
+            width:11px !important;
+            height:11px !important;
+            flex:0 0 11px !important;
+          }
+          :global(.marketplace-page .product-secondary-details .message-arrow) {
+            display:none !important;
+          }
+          :global(.marketplace-page .product-secondary-details .report-listing-btn) {
+            padding:1px 3px !important;
+            font-size:7px !important;
+          }
+        }
+        @media (max-width:380px) {
+          :global(.marketplace-page .product-card > .product-top-row) {
+            grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) !important;
+            gap:4px !important;
+          }
+          :global(.marketplace-page .product-primary-details h3) { font-size:10px !important; }
+          :global(.marketplace-page .product-secondary-details > a.message-seller-btn-messenger),
+          :global(.marketplace-page .product-secondary-details > .seller-stock-action),
+          :global(.marketplace-page .product-secondary-details > span.message-seller-btn) {
+            font-size:6.5px !important;
+          }
+        }
+
       `}</style>
       <footer className="site-footer marketplace-footer-dark">
         <div className="marketplace-footer-inner">
