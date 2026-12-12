@@ -1493,7 +1493,7 @@ export default function Home() {
   }
 
 
-` }
+      `}
       </style>
 
       <section className="marketplace-about-accordion" aria-label="Who We Are" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"10px 22px 0",background:"#FFFFFF",color:"#172033"}}>
@@ -2116,7 +2116,6 @@ export default function Home() {
     }
   }
 
-      `}
   /* Rebuilt marketplace product cards – desktop reference layout with responsive mobile adaptation. */
   .product-grid-rebuilt{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
   .product-card-rebuilt{
