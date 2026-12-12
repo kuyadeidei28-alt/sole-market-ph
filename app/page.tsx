@@ -478,72 +478,78 @@ export default function Home() {
           ) : filtered.length === 0 ? (
             <div className="empty-state"><div className="empty-icon">👟</div><h3>{query ? "No shoes found" : "No On Hand listings yet"}</h3><p>{query ? "Try another shoe name, brand, or keyword." : "New seller listings appear here as On Hand after marketplace review."}</p>{query && <button className="btn" onClick={() => setQuery("")}>Clear Search</button>}</div>
           ) : (
-            <div className="product-grid">
+            <div className="product-grid product-grid-rebuilt">
               {filtered.map(p => (
-                <article className={`product-card${sellerMemberships[p.seller_id] ? ` product-card-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
-                  <span className="approved-pill">✓ On Hand</span>
-                  <div className="product-photo-wrap">
+                <article className={`product-card product-card-rebuilt${sellerMemberships[p.seller_id] ? ` product-card-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
+                  <div className="rebuilt-product-photo">
+                    <span className="rebuilt-on-hand">✓ ON HAND</span>
                     {(() => {
                       const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
                       const primaryPhoto = sortedPhotos[0]?.image_url || p.image_url;
                       return primaryPhoto ? (
                         <>
-                          <img className="product-photo" src={primaryPhoto} alt={p.title} />
-                          {sortedPhotos.length > 1 && <span className="product-photo-count">+{sortedPhotos.length - 1} more photos</span>}
+                          <img className="rebuilt-product-image" src={primaryPhoto} alt={p.title} loading="lazy" />
+                          {sortedPhotos.length > 1 && <span className="rebuilt-photo-count">+{sortedPhotos.length - 1} photos</span>}
                         </>
-                      ) : <div className="product-photo-placeholder">👟</div>;
+                      ) : <div className="rebuilt-photo-placeholder">👟</div>;
                     })()}
                   </div>
-                  <div className="product-info product-info-compact">
-                    <p className="product-brand">{p.brand || p.category || "SHOES"}</p>
-                    <h3 onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
+
+                  <div className="rebuilt-product-details">
+                    <p className="rebuilt-brand">{p.brand || p.category || "SHOES"}</p>
+                    <h3 className="rebuilt-title" onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
                     {(p.shoe_condition || (p.selling_tags && p.selling_tags.length > 0)) && (
-                      <div className="product-condition-tags" aria-label="Shoe condition and selling tags">
-                        {p.shoe_condition && <span className="product-condition-badge">{p.shoe_condition}</span>}
-                        {(p.selling_tags || []).slice(0, 2).map(tag => <span className="product-selling-tag" key={tag}>{tag}</span>)}
+                      <div className="rebuilt-tags" aria-label="Shoe condition and selling tags">
+                        {p.shoe_condition && <span>{p.shoe_condition}</span>}
+                        {(p.selling_tags || []).slice(0, 2).map(tag => <span key={tag}>{tag}</span>)}
                       </div>
                     )}
-                    {p.size && <p className="product-size product-size-pill">Size Available: {p.size}</p>}
-                    <div className="product-bottom product-bottom-compact">
-                      <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
-                      <div className="seller-identity"><div className="seller-identity-main">{p.seller_avatar_url ? <img className="seller-avatar-mini" src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="seller-avatar-mini seller-avatar-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}<div className="seller-identity-text"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span></div></div></div>
+                    {p.size && (
+                      <div className="rebuilt-sizes">
+                        <strong>Size:</strong>
+                        {String(p.size).split("|").map((part, index) => (
+                          <span key={index}>{part.trim()}</span>
+                        ))}
+                      </div>
+                    )}
+                    <div className="rebuilt-price-seller">
+                      <p className="rebuilt-price">₱{Number(p.price).toLocaleString("en-PH")}</p>
+                      <div className="rebuilt-seller">
+                        {p.seller_avatar_url ? <img src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="rebuilt-seller-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}
+                        <span title={p.seller_name || "Marketplace seller"}>{p.seller_name || "Marketplace seller"}</span>
+                      </div>
                     </div>
-                    {(p.seller_video_call_open || p.seller_vouch_verification_open) && <div className="seller-transaction-badges" aria-label="Seller-declared transaction preferences">
-                      {p.seller_video_call_open && <span className="seller-transaction-badge"><span className="seller-transaction-label">Video call:</span><span className="seller-transaction-check" aria-label="Available">✓</span></span>}
-                      {p.seller_vouch_verification_open && <span className="seller-transaction-badge"><span className="seller-transaction-label">Vouch:</span><span className="seller-transaction-check" aria-label="Available">✓</span></span>}
-                    </div>}
-                    {p.courier_options && p.courier_options.length > 0 && (
-                      <div className="listing-couriers courier-panel-approved-blue">
-                        <div className="listing-couriers-heading">AVAILABLE COURIER</div>
-                        <div className="listing-courier-chips">
-                          {p.courier_options.map(courier => <span className="listing-courier-chip" key={courier}>{courier}</span>)}
-                        </div>
+                  </div>
+
+                  <div className="rebuilt-product-actions">
+                    {(p.seller_video_call_open || p.seller_vouch_verification_open) && (
+                      <div className="rebuilt-trust-row" aria-label="Seller-declared transaction preferences">
+                        {p.seller_video_call_open && <span><b>▣</b> Video call: <strong>✓</strong></span>}
+                        {p.seller_vouch_verification_open && <span><b>◇</b> Vouch: <strong>✓</strong></span>}
                       </div>
                     )}
-                    
-                    {p.messenger_url && (
-                      <a className="message-seller-btn message-seller-btn-messenger" href={p.messenger_url} target="_blank" rel="noopener noreferrer">
-                          <svg className="messenger-logo" viewBox="0 0 32 32" aria-hidden="true">
-                            <path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/>
-                            <path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/>
-                          </svg>
-                          <span>Message Seller</span><span className="message-arrow">↗</span>
-                    </a>
+                    {p.courier_options && p.courier_options.length > 0 && (
+                      <div className="rebuilt-couriers">
+                        <strong>Courier:</strong>
+                        <div>{p.courier_options.map(courier => <span key={courier}>{courier}</span>)}</div>
+                      </div>
                     )}
-                    {!p.messenger_url && <span className="message-seller-btn" aria-disabled="true" style={{opacity:.65,cursor:"default"}}>Seller contact unavailable</span>}
                     {sellerMemberships[p.seller_id] === "silver" ? (
-                      <Link className="message-seller-btn message-seller-btn-messenger seller-stock-action" href={`/seller-stock/${p.seller_id}`}>
-                        <span>View Seller's Stock</span><span className="message-arrow">→</span>
+                      <Link className="rebuilt-stock-button" href={`/seller-stock/${p.seller_id}`}>
+                        <span className="rebuilt-lock-icon">♙</span><span>View Seller's Stock</span>
                       </Link>
                     ) : (
-                      <div className="message-seller-btn message-seller-btn-messenger seller-stock-action seller-stock-action-disabled" aria-disabled="true" aria-label="View Seller's Stock. Active Silver membership required." title="Active Silver membership required">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
-                        <span>View Seller's Stock</span>
+                      <div className="rebuilt-stock-button is-disabled" aria-disabled="true" aria-label="View Seller's Stock. Active Silver membership required." title="Active Silver membership required">
+                        <span className="rebuilt-lock-icon">♙</span><span>View Seller's Stock</span>
                       </div>
                     )}
-                    <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
-                      <button type="button" className="report-listing-btn" onClick={() => void reportProduct(p)}>Report Listing</button>
-                    </div>
+                    {p.messenger_url ? (
+                      <a className="rebuilt-message-button" href={p.messenger_url} target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/><path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/></svg>
+                        <span>Message Seller</span><b>↗</b>
+                      </a>
+                    ) : <span className="rebuilt-message-button is-disabled" aria-disabled="true">Seller contact unavailable</span>}
+                    <button type="button" className="rebuilt-report-button" onClick={() => void reportProduct(p)}>Report Listing</button>
                   </div>
                 </article>
               ))}
@@ -2111,6 +2117,88 @@ export default function Home() {
   }
 
       `}
+  /* Rebuilt marketplace product cards – desktop reference layout with responsive mobile adaptation. */
+  .product-grid-rebuilt{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .product-card-rebuilt{
+    display:grid!important;grid-template-columns:minmax(245px,30%) minmax(260px,1.08fr) minmax(250px,.92fr)!important;
+    align-items:stretch!important;gap:16px!important;width:100%!important;min-width:0!important;
+    padding:12px!important;border:1.5px solid #2872C8!important;border-radius:18px!important;
+    background:#fff!important;box-sizing:border-box!important;box-shadow:0 2px 8px rgba(20,64,120,.045)!important;
+    overflow:hidden!important;
+  }
+  .rebuilt-product-photo{position:relative;min-width:0;min-height:180px;aspect-ratio:4/3;align-self:stretch;overflow:hidden;border-radius:13px;background:#f1f3f5}
+  .rebuilt-product-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+  .rebuilt-photo-placeholder{display:grid;place-items:center;width:100%;height:100%;font-size:42px;color:#9aa7b5}
+  .rebuilt-on-hand{position:absolute;top:10px;left:10px;z-index:2;padding:7px 12px;border-radius:999px;background:#ffdf00;color:#172033;font-size:12px;font-weight:950;box-shadow:0 2px 8px #0002}
+  .rebuilt-photo-count{position:absolute;right:8px;bottom:8px;padding:4px 8px;border-radius:999px;background:#101828cc;color:#fff;font-size:10px;font-weight:800}
+  .rebuilt-product-details{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:8px;min-width:0;padding:2px 0}
+  .rebuilt-brand{margin:0;color:#1262c4;font-size:14px;line-height:1.1;font-weight:950;letter-spacing:.25px}
+  .rebuilt-title{margin:0;color:#111827;font-size:21px;line-height:1.15;font-weight:900;overflow-wrap:anywhere;cursor:pointer}
+  .rebuilt-tags{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+  .rebuilt-tags span{display:inline-flex;align-items:center;min-height:29px;padding:5px 12px;border:1.5px solid #5e9ed7;border-radius:999px;background:#eff7ff;color:#163d68;font-size:12px;line-height:1;font-weight:850;white-space:nowrap}
+  .rebuilt-sizes{display:flex;flex-direction:column;gap:4px;min-width:0;color:#111827;font-size:14px;line-height:1.35;font-weight:750;overflow-wrap:anywhere}
+  .rebuilt-sizes strong{font-size:14px;font-weight:950}
+  .rebuilt-price-seller{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;margin-top:auto;padding-top:8px;border-top:1px solid #e5eaf0}
+  .rebuilt-price{flex:0 0 auto;margin:0;color:#d9272e;font-size:27px;line-height:1;font-weight:950;white-space:nowrap}
+  .rebuilt-seller{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0;color:#253247;font-size:13px;font-weight:800}
+  .rebuilt-seller img,.rebuilt-seller-fallback{width:34px;height:34px;min-width:34px;border-radius:50%;object-fit:cover}
+  .rebuilt-seller-fallback{display:grid;place-items:center;background:#e8f1fb;color:#1456a0;font-weight:900}
+  .rebuilt-seller>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rebuilt-product-actions{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+  .rebuilt-trust-row{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0}
+  .rebuilt-trust-row>span{display:inline-flex;align-items:center;gap:5px;color:#152238;font-size:12px;font-weight:850;white-space:nowrap}
+  .rebuilt-trust-row b{color:#1262c4;font-size:17px}
+  .rebuilt-trust-row strong{color:#1262c4;font-size:18px}
+  .rebuilt-couriers{display:flex;align-items:center;gap:8px;min-width:0}
+  .rebuilt-couriers>strong{flex:0 0 auto;color:#26364c;font-size:12px;font-weight:900}
+  .rebuilt-couriers>div{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:thin}
+  .rebuilt-couriers span{flex:0 0 auto;padding:8px 12px;border:1px solid #d4dce6;border-radius:999px;background:#fff;color:#172b46;font-size:11px;font-weight:800;white-space:nowrap}
+  .rebuilt-stock-button,.rebuilt-message-button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-width:0;min-height:47px;padding:9px 12px;border-radius:11px;box-sizing:border-box;text-align:center;text-decoration:none;font-size:14px;line-height:1.15;font-weight:900}
+  .rebuilt-stock-button{border:1.5px solid #78a9d4;background:#eaf5ff;color:#155ba7}
+  .rebuilt-stock-button.is-disabled{opacity:.78;cursor:not-allowed}
+  .rebuilt-lock-icon{font-size:19px;line-height:1}
+  .rebuilt-message-button{border:1px solid #075ce5;background:#075ce5;color:#fff}
+  .rebuilt-message-button svg{width:19px;height:19px;flex:0 0 19px}
+  .rebuilt-message-button b{font-size:17px}
+  .rebuilt-message-button.is-disabled{opacity:.6;cursor:not-allowed}
+  .rebuilt-report-button{align-self:flex-end;padding:2px 0;border:0;background:transparent;color:#657181;font-size:11px;font-weight:750;text-decoration:underline;cursor:pointer}
+  @media(max-width:900px){
+    .product-card-rebuilt{grid-template-columns:minmax(180px,30%) minmax(0,1fr) minmax(190px,.9fr)!important;gap:12px!important;padding:10px!important}
+    .rebuilt-title{font-size:18px}
+    .rebuilt-price{font-size:23px}
+    .rebuilt-trust-row>span{font-size:10px}
+    .rebuilt-couriers{flex-wrap:wrap}
+  }
+  @media(max-width:640px){
+    .product-grid-rebuilt{gap:12px}
+    .product-card-rebuilt{grid-template-columns:minmax(112px,34%) minmax(0,1fr)!important;gap:10px!important;padding:9px!important;border-radius:17px!important}
+    .rebuilt-product-photo{grid-column:1;grid-row:1;align-self:start;aspect-ratio:4/5;min-height:0;margin-top:27px}
+    .rebuilt-on-hand{top:8px;left:7px;padding:6px 8px;font-size:9px}
+    .rebuilt-product-details{grid-column:2;grid-row:1;gap:7px;justify-content:flex-start;padding:0}
+    .rebuilt-brand{font-size:11px;text-align:right}
+    .rebuilt-title{font-size:15px;line-height:1.2}
+    .rebuilt-tags{gap:5px}
+    .rebuilt-tags span{min-height:24px;padding:4px 7px;font-size:9px}
+    .rebuilt-sizes{gap:3px;font-size:11px;line-height:1.35}
+    .rebuilt-sizes strong{font-size:11px}
+    .rebuilt-price-seller{gap:5px;padding-top:6px}
+    .rebuilt-price{font-size:19px}
+    .rebuilt-seller{gap:4px;font-size:9px}
+    .rebuilt-seller img,.rebuilt-seller-fallback{width:24px;height:24px;min-width:24px}
+    .rebuilt-product-actions{grid-column:2;grid-row:2;gap:7px}
+    .rebuilt-trust-row>span{font-size:9px}
+    .rebuilt-trust-row b{font-size:14px}
+    .rebuilt-trust-row strong{font-size:15px}
+    .rebuilt-couriers{gap:5px}
+    .rebuilt-couriers>strong{font-size:10px}
+    .rebuilt-couriers>div{gap:4px}
+    .rebuilt-couriers span{padding:6px 8px;font-size:9px}
+    .rebuilt-stock-button,.rebuilt-message-button{min-height:39px;padding:7px 8px;font-size:10px}
+    .rebuilt-lock-icon{font-size:15px}
+    .rebuilt-message-button svg{width:15px;height:15px;flex-basis:15px}
+    .rebuilt-report-button{font-size:9px}
+  }
+
 </style>
       <footer className="site-footer marketplace-footer-dark">
         <div className="marketplace-footer-inner">
