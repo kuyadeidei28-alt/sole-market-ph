@@ -2196,6 +2196,42 @@ export default function Home() {
     .rebuilt-lock-icon{font-size:15px}
     .rebuilt-message-button svg{width:15px;height:15px;flex-basis:15px}
     .rebuilt-report-button{font-size:9px}
+    /* Mobile card: details stay beside the photo; actions use the full card width. */
+    .marketplace-page .product-card.product-card-rebuilt{
+      grid-template-columns:minmax(104px,32%) minmax(0,1fr)!important;
+      grid-template-rows:auto auto!important;
+      align-items:start!important;
+      min-height:0!important;
+      height:auto!important;
+      overflow:hidden!important;
+    }
+    .marketplace-page .product-card-rebuilt .rebuilt-product-photo{
+      grid-column:1!important;grid-row:1!important;
+      width:100%!important;min-width:0!important;
+      margin:27px 0 0!important;
+      aspect-ratio:4/5!important;
+    }
+    .marketplace-page .product-card-rebuilt .rebuilt-product-details{
+      grid-column:2!important;grid-row:1!important;min-width:0!important;
+    }
+    .marketplace-page .product-card-rebuilt .rebuilt-product-actions{
+      grid-column:1/-1!important;grid-row:2!important;
+      display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+      align-items:center!important;gap:8px!important;width:100%!important;
+      padding-top:9px!important;border-top:1px solid #e5eaf0!important;
+    }
+    .marketplace-page .product-card-rebuilt .rebuilt-trust-row,
+    .marketplace-page .product-card-rebuilt .rebuilt-couriers,
+    .marketplace-page .product-card-rebuilt .rebuilt-report-button{grid-column:1/-1!important}
+    .marketplace-page .product-card-rebuilt .rebuilt-trust-row{justify-content:flex-start!important;gap:18px!important;flex-wrap:wrap!important}
+    .marketplace-page .product-card-rebuilt .rebuilt-couriers{align-items:flex-start!important;flex-direction:column!important;gap:5px!important}
+    .marketplace-page .product-card-rebuilt .rebuilt-couriers>div{
+      display:flex!important;flex-wrap:wrap!important;overflow:visible!important;
+      white-space:normal!important;width:100%!important;
+    }
+    .marketplace-page .product-card-rebuilt .rebuilt-stock-button,
+    .marketplace-page .product-card-rebuilt .rebuilt-message-button{min-height:43px!important}
+    .marketplace-page .product-card-rebuilt .rebuilt-report-button{justify-self:end!important}
   }
 
       `}
