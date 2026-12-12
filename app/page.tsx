@@ -1568,7 +1568,6 @@ export default function Home() {
     }
   }
 
-      `}
   /* Screenshot-matched horizontal marketplace cards on mobile. */
   @media(max-width:640px) {
     .marketplace-page .product-grid {
@@ -1910,7 +1909,7 @@ export default function Home() {
       white-space:nowrap !important;
     }
   }
-
+      `}
 </style>
       <footer className="site-footer marketplace-footer-dark">
         <div className="marketplace-footer-inner">
