@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { trackMarketplaceEvent } from "@/lib/analytics";
@@ -501,10 +501,10 @@ export default function Home() {
                       <div className="rebuilt-tags" aria-label="Product condition, selling tags, and seller options">
                         {p.shoe_condition && <span>{p.shoe_condition}</span>}
                         {(p.selling_tags || []).slice(0, 2).map((tag, index) => (
-                          <React.Fragment key={tag}>
+                          <Fragment key={tag}>
                             {(p.shoe_condition || index > 0) && <span className="rebuilt-tag-separator" aria-hidden="true">|</span>}
                             <span>{tag}</span>
-                          </React.Fragment>
+                          </Fragment>
                         ))}
                         {p.seller_video_call_open && <><span className="rebuilt-tag-separator" aria-hidden="true">|</span><span>Video Call <b className="rebuilt-tag-check">✓</b></span></>}
                         {p.seller_vouch_verification_open && <><span className="rebuilt-tag-separator" aria-hidden="true">|</span><span>Vouch <b className="rebuilt-tag-check">✓</b></span></>}
