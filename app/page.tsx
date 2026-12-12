@@ -499,15 +499,17 @@ export default function Home() {
                     <h3 className="rebuilt-title" onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
                     {(p.shoe_condition || (p.selling_tags && p.selling_tags.length > 0) || p.seller_video_call_open || p.seller_vouch_verification_open) && (
                       <div className="rebuilt-tags" aria-label="Product condition, selling tags, and seller options">
-                        {p.shoe_condition && <span>{p.shoe_condition}</span>}
-                        {(p.selling_tags || []).slice(0, 2).map((tag, index) => (
-                          <Fragment key={tag}>
-                            {(p.shoe_condition || index > 0) && <span className="rebuilt-tag-separator" aria-hidden="true">|</span>}
+                        {[
+                          p.shoe_condition,
+                          ...(p.selling_tags || []).slice(0, 2),
+                          p.seller_video_call_open ? "Video Call ✓" : null,
+                          p.seller_vouch_verification_open ? "Vouch ✓" : null
+                        ].filter(Boolean).map((tag, index) => (
+                          <Fragment key={String(tag) + index}>
+                            {index > 0 && <span className="rebuilt-tag-separator" aria-hidden="true">|</span>}
                             <span>{tag}</span>
                           </Fragment>
                         ))}
-                        {p.seller_video_call_open && <><span className="rebuilt-tag-separator" aria-hidden="true">|</span><span>Video Call <b className="rebuilt-tag-check">✓</b></span></>}
-                        {p.seller_vouch_verification_open && <><span className="rebuilt-tag-separator" aria-hidden="true">|</span><span>Vouch <b className="rebuilt-tag-check">✓</b></span></>}
                       </div>
                     )}
                     {p.size && (
@@ -530,7 +532,7 @@ export default function Home() {
                   <div className="rebuilt-product-actions">
                     {p.courier_options && p.courier_options.length > 0 && (
                       <div className="rebuilt-couriers">
-                        <strong>Courier:</strong>
+                        <strong>Delivery Options:</strong>
                         <div>{p.courier_options.map(courier => <span key={courier}>{courier}</span>)}</div>
                       </div>
                     )}
@@ -2133,8 +2135,8 @@ export default function Home() {
   .rebuilt-product-details{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:8px;min-width:0;padding:2px 0}
   .rebuilt-brand{margin:0;color:#1262c4;font-size:14px;line-height:1.1;font-weight:950;letter-spacing:.25px}
   .rebuilt-title{margin:0;color:#111827;font-size:21px;line-height:1.15;font-weight:900;overflow-wrap:anywhere;cursor:pointer}
-  .rebuilt-tags{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
-  .rebuilt-tags span:not(.rebuilt-tag-separator){display:inline-flex;align-items:center;min-height:29px;padding:5px 10px;border:1.5px solid #5e9ed7;border-radius:999px;background:#eff7ff;color:#163d68;font-size:12px;line-height:1;font-weight:850;white-space:nowrap}\n  .rebuilt-tags .rebuilt-tag-separator{display:inline-flex;align-items:center;min-height:0;padding:0 1px;border:0;border-radius:0;background:transparent;color:#8b98a8;font-size:15px;font-weight:700}\n  .rebuilt-tag-check{color:#1262c4;font-size:15px;font-weight:950}
+  .rebuilt-tags{display:flex;flex-flow:row nowrap;align-items:center;gap:5px;min-width:0;max-width:100%;overflow:hidden;white-space:nowrap}
+  .rebuilt-tags span:not(.rebuilt-tag-separator){display:inline!important;flex:0 0 auto!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#163d68;font-size:12px;line-height:1.2;font-weight:850;white-space:nowrap}\n  .rebuilt-tags .rebuilt-tag-separator{display:inline!important;flex:0 0 auto!important;min-height:0;padding:0 1px;border:0;border-radius:0;background:transparent;color:#8b98a8;font-size:12px;font-weight:700}\n  .rebuilt-tag-check{color:#1262c4;font-size:15px;font-weight:950}
   .rebuilt-sizes{display:flex;flex-direction:column;gap:4px;min-width:0;color:#111827;font-size:14px;line-height:1.35;font-weight:750;overflow-wrap:anywhere}
   .rebuilt-sizes strong{font-size:14px;font-weight:950}
   .rebuilt-price-seller{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;margin-top:auto;padding-top:8px;border-top:1px solid #e5eaf0}
@@ -2176,8 +2178,8 @@ export default function Home() {
     .rebuilt-product-details{grid-column:2;grid-row:1;gap:7px;justify-content:flex-start;padding:0}
     .rebuilt-brand{font-size:11px;text-align:left;align-self:flex-start}
     .rebuilt-title{font-size:15px;line-height:1.2}
-    .rebuilt-tags{gap:5px}
-    .rebuilt-tags span:not(.rebuilt-tag-separator){min-height:24px;padding:4px 7px;font-size:9px}\n    .rebuilt-tags .rebuilt-tag-separator{font-size:12px;padding:0}
+    .rebuilt-tags{gap:3px;overflow:hidden}
+    .rebuilt-tags span:not(.rebuilt-tag-separator){font-size:8.5px!important;letter-spacing:-.15px!important}\n    .rebuilt-tags .rebuilt-tag-separator{font-size:9px;padding:0}
     .rebuilt-sizes{gap:3px;font-size:11px;line-height:1.35}
     .rebuilt-sizes strong{font-size:11px}
     .rebuilt-price-seller{gap:5px;padding-top:6px}
