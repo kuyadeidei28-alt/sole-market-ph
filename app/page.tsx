@@ -482,19 +482,19 @@ export default function Home() {
               {filtered.map(p => (
                 <article className={`product-card${sellerMemberships[p.seller_id] ? ` product-card-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
                   <span className="approved-pill">✓ On Hand</span>
-                  <div className="product-photo-wrap">
-                    {(() => {
-                      const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
-                      const primaryPhoto = sortedPhotos[0]?.image_url || p.image_url;
-                      return primaryPhoto ? (
-                        <>
-                          <img className="product-photo" src={primaryPhoto} alt={p.title} />
-                          {sortedPhotos.length > 1 && <span className="product-photo-count">+{sortedPhotos.length - 1} more photos</span>}
-                        </>
-                      ) : <div className="product-photo-placeholder">👟</div>;
-                    })()}
-                  </div>
-                  <div className="product-info product-info-compact">
+                  <div className="product-top-row">
+                    <div className="product-photo-wrap">
+                      {(() => {
+                        const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
+                        const primaryPhoto = sortedPhotos[0]?.image_url || p.image_url;
+                        return primaryPhoto ? (
+                          <>
+                            <img className="product-photo" src={primaryPhoto} alt={p.title} />
+                            {sortedPhotos.length > 1 && <span className="product-photo-count">+{sortedPhotos.length - 1} more photos</span>}
+                          </>
+                        ) : <div className="product-photo-placeholder">👟</div>;
+                      })()}
+                    </div>
                     <div className="product-primary-details">
                     <p className="product-brand">{p.brand || p.category || "SHOES"}</p>
                     <h3 onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
@@ -506,7 +506,8 @@ export default function Home() {
                     )}
                     {p.size && <p className="product-size product-size-pill">Size Available: {p.size}</p>}
                     </div>
-                    <div className="product-secondary-details">
+                  </div>
+                  <div className="product-secondary-details">
                     <div className="product-bottom product-bottom-compact">
                       <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
                       <div className="seller-identity"><div className="seller-identity-main">{p.seller_avatar_url ? <img className="seller-avatar-mini" src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="seller-avatar-mini seller-avatar-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}<div className="seller-identity-text"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span></div></div></div>
@@ -548,7 +549,6 @@ export default function Home() {
                       <button type="button" className="report-listing-btn" onClick={() => void reportProduct(p)}>Report Listing</button>
                     </div>
                     </div>
-                  </div>
                 </article>
               ))}
             </div>
