@@ -2174,7 +2174,7 @@ export default function Home() {
     .rebuilt-product-photo{grid-column:1;grid-row:1;align-self:start;aspect-ratio:4/5;min-height:0;margin-top:27px}
     .rebuilt-on-hand{top:8px;left:7px;padding:6px 8px;font-size:9px}
     .rebuilt-product-details{grid-column:2;grid-row:1;gap:7px;justify-content:flex-start;padding:0}
-    .rebuilt-brand{font-size:11px;text-align:right}
+    .rebuilt-brand{font-size:11px;text-align:left;align-self:flex-start}
     .rebuilt-title{font-size:15px;line-height:1.2}
     .rebuilt-tags{gap:5px}
     .rebuilt-tags span{min-height:24px;padding:4px 7px;font-size:9px}
@@ -2212,8 +2212,14 @@ export default function Home() {
       aspect-ratio:4/5!important;
     }
     .marketplace-page .product-card-rebuilt .rebuilt-product-details{
-      grid-column:2!important;grid-row:1!important;min-width:0!important;
+      grid-column:2!important;grid-row:1!important;min-width:0!important;gap:6px!important;
     }
+    .marketplace-page .product-card-rebuilt .rebuilt-title{font-size:15px!important;line-height:1.18!important;overflow-wrap:anywhere!important;}
+    .marketplace-page .product-card-rebuilt .rebuilt-sizes{font-size:11px!important;line-height:1.3!important;gap:3px!important;}
+    .marketplace-page .product-card-rebuilt .rebuilt-price-seller{justify-content:space-between!important;gap:6px!important;}
+    .marketplace-page .product-card-rebuilt .rebuilt-seller{max-width:56%!important;}
+    .marketplace-page .product-card-rebuilt .rebuilt-couriers span{padding:5px 9px!important;font-size:9px!important;}
+    .marketplace-page .product-card-rebuilt .rebuilt-trust-row{padding-bottom:2px!important;}
     .marketplace-page .product-card-rebuilt .rebuilt-product-actions{
       grid-column:1/-1!important;grid-row:2!important;
       display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
