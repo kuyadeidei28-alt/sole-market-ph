@@ -2014,6 +2014,102 @@ export default function Home() {
     }
   }
 
+
+  /* Hard reset mobile seller actions: each action occupies its own grid row. */
+  @media (max-width:640px) {
+    .marketplace-page .product-card .product-info-compact > a.message-seller-btn-messenger:not(.seller-stock-action),
+    .marketplace-page .product-card .product-info-compact > span.message-seller-btn,
+    .marketplace-page .product-card .product-info-compact > .seller-stock-action,
+    .marketplace-page .product-card .product-info-compact > .seller-stock-action-disabled {
+      position:static !important;
+      inset:auto !important;
+      top:auto !important;
+      right:auto !important;
+      bottom:auto !important;
+      left:auto !important;
+      float:none !important;
+      transform:none !important;
+      translate:none !important;
+      display:flex !important;
+      grid-column:3 !important;
+      width:100% !important;
+      min-width:0 !important;
+      max-width:100% !important;
+      height:auto !important;
+      max-height:none !important;
+      margin:0 !important;
+      box-sizing:border-box !important;
+      align-self:stretch !important;
+      justify-self:stretch !important;
+      overflow:visible !important;
+      z-index:1 !important;
+    }
+    .marketplace-page .product-card .product-info-compact > .seller-stock-action,
+    .marketplace-page .product-card .product-info-compact > .seller-stock-action-disabled {
+      grid-row:3 !important;
+      min-height:44px !important;
+      padding:7px 5px !important;
+      border:1.5px solid #8CB9E3 !important;
+      border-radius:12px !important;
+      background:#EDF6FF !important;
+      color:#285B91 !important;
+      box-shadow:none !important;
+      font-size:10px !important;
+      line-height:1.15 !important;
+      font-weight:850 !important;
+      white-space:normal !important;
+      text-align:center !important;
+    }
+    .marketplace-page .product-card .product-info-compact > a.message-seller-btn-messenger:not(.seller-stock-action),
+    .marketplace-page .product-card .product-info-compact > span.message-seller-btn {
+      grid-row:4 !important;
+      min-height:44px !important;
+      padding:7px 5px !important;
+      border:0 !important;
+      border-radius:12px !important;
+      background:#075CE5 !important;
+      color:#fff !important;
+      box-shadow:none !important;
+      font-size:10px !important;
+      line-height:1.15 !important;
+      font-weight:900 !important;
+      white-space:normal !important;
+      text-align:center !important;
+    }
+    .marketplace-page .product-card .product-info-compact > .seller-stock-action > span,
+    .marketplace-page .product-card .product-info-compact > a.message-seller-btn-messenger:not(.seller-stock-action) > span {
+      position:static !important;
+      display:inline !important;
+      flex:0 1 auto !important;
+      min-width:0 !important;
+      width:auto !important;
+      height:auto !important;
+      margin:0 !important;
+      padding:0 !important;
+      transform:none !important;
+      white-space:normal !important;
+      text-align:center !important;
+      line-height:1.15 !important;
+      overflow-wrap:anywhere !important;
+    }
+    .marketplace-page .product-card .product-info-compact > .seller-stock-action .message-arrow,
+    .marketplace-page .product-card .product-info-compact > a.message-seller-btn-messenger:not(.seller-stock-action) .message-arrow {
+      position:static !important;
+      flex:0 0 auto !important;
+      transform:none !important;
+      margin:0 !important;
+    }
+    .marketplace-page .product-card .product-info-compact > .seller-stock-action > svg,
+    .marketplace-page .product-card .product-info-compact > a.message-seller-btn-messenger:not(.seller-stock-action) > svg {
+      position:static !important;
+      flex:0 0 17px !important;
+      width:17px !important;
+      height:17px !important;
+      transform:none !important;
+      margin:0 !important;
+    }
+  }
+
       `}
 </style>
       <footer className="site-footer marketplace-footer-dark">
