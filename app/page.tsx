@@ -503,7 +503,7 @@ export default function Home() {
                         {(p.selling_tags || []).slice(0, 2).map(tag => <span className="product-selling-tag" key={tag}>{tag}</span>)}
                       </div>
                     )}
-                    {p.size && <p className="product-size product-size-pill">Size Available: {p.size}</p>}
+                    {p.size && <p className="product-size product-size-pill">Size: {p.size}</p>}
                     <div className="product-bottom product-bottom-compact">
                       <div><span className="price-label">PRICE</span><p className="product-price">₱{Number(p.price).toLocaleString("en-PH")}</p></div>
                       <div className="seller-identity"><div className="seller-identity-main">{p.seller_avatar_url ? <img className="seller-avatar-mini" src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="seller-avatar-mini seller-avatar-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}<div className="seller-identity-text"><span className="seller-profile-name">{p.seller_name || "Marketplace seller"}</span></div></div></div>
@@ -514,7 +514,7 @@ export default function Home() {
                     </div>}
                     {p.courier_options && p.courier_options.length > 0 && (
                       <div className="listing-couriers courier-panel-approved-blue">
-                        <div className="listing-couriers-heading">AVAILABLE COURIER</div>
+                        <div className="listing-couriers-heading">COURIER:</div>
                         <div className="listing-courier-chips">
                           {p.courier_options.map(courier => <span className="listing-courier-chip" key={courier}>{courier}</span>)}
                         </div>
@@ -1606,6 +1606,50 @@ export default function Home() {
     .marketplace-page .product-info-compact>h3{font-size:12px!important}
     .marketplace-page .product-bottom-compact .product-price{font-size:15px!important}
   }
+
+  /* Follow-up polish: compact one-line labels and actions; retain every existing control. */
+  .marketplace-page .product-card{grid-template-columns:minmax(0,31%) minmax(0,69%)!important}
+  .marketplace-page .product-card>.product-photo-wrap{min-height:180px!important}
+  .marketplace-page .product-info-compact{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;grid-template-rows:auto auto auto auto auto auto!important;row-gap:4px!important}
+  .marketplace-page .product-info-compact>.product-brand{grid-column:1!important;grid-row:1!important}
+  .marketplace-page .product-info-compact>h3{grid-column:1!important;grid-row:2!important}
+  .marketplace-page .product-info-compact>.product-condition-tags{grid-column:1!important;grid-row:3!important;flex-wrap:nowrap!important;overflow-x:auto!important;white-space:nowrap!important}
+  .marketplace-page .product-info-compact>.product-size-pill{grid-column:1!important;grid-row:4!important;white-space:normal!important}
+  .marketplace-page .product-info-compact>.product-bottom-compact{grid-column:1!important;grid-row:5!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;white-space:nowrap!important;overflow:hidden!important}
+  .marketplace-page .product-bottom-compact>div:first-child{flex:0 0 auto!important}
+  .marketplace-page .product-bottom-compact .product-price{white-space:nowrap!important}
+  .marketplace-page .product-bottom-compact .seller-identity{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+  .marketplace-page .product-bottom-compact .seller-identity-main{flex-wrap:nowrap!important;min-width:0!important}
+  .marketplace-page .product-bottom-compact .seller-profile-name{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+  .marketplace-page .product-info-compact>.seller-transaction-badges{grid-column:2!important;grid-row:1!important;justify-content:flex-end!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important}
+  .marketplace-page .product-info-compact>.listing-couriers{grid-column:2!important;grid-row:2!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:6px!important;min-height:0!important;padding:5px 6px!important}
+  .marketplace-page .product-info-compact>.listing-couriers .listing-couriers-heading{margin:0!important;white-space:nowrap!important;font-size:9px!important}
+  .marketplace-page .product-info-compact>.listing-couriers .listing-courier-chips{min-width:0!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:none!important}
+  .marketplace-page .product-info-compact>.listing-couriers .listing-courier-chip{flex:0 0 auto!important;white-space:nowrap!important}
+  .marketplace-page .product-info-compact>.seller-stock-action{grid-column:2!important;grid-row:3!important;align-self:center!important}
+  .marketplace-page .product-info-compact>.message-seller-btn:not(.seller-stock-action){grid-column:2!important;grid-row:4!important;align-self:center!important}
+  .marketplace-page .product-info-compact>div:has(>.report-listing-btn){grid-column:2!important;grid-row:5!important;align-self:start!important;justify-self:center!important;margin:0!important}
+  .marketplace-page .product-info-compact>.message-seller-btn{min-height:31px!important}
+  .marketplace-page .product-info-compact .report-listing-btn{padding:2px 6px!important}
+  @media(max-width:760px){
+    .marketplace-page .product-card{grid-template-columns:minmax(0,31%) minmax(0,69%)!important;min-height:166px!important;padding:7px!important}
+    .marketplace-page .product-card>.product-photo-wrap{min-height:150px!important}
+    .marketplace-page .product-info-compact{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;column-gap:6px!important;row-gap:4px!important;padding-left:7px!important}
+    .marketplace-page .product-info-compact>.listing-couriers{grid-template-columns:auto minmax(0,1fr)!important;gap:4px!important;padding:4px!important}
+    .marketplace-page .product-info-compact>.listing-couriers .listing-couriers-heading{font-size:7px!important;letter-spacing:0!important}
+    .marketplace-page .product-info-compact>.listing-couriers .listing-courier-chip{min-height:20px!important;padding:3px 5px!important;font-size:8px!important}
+    .marketplace-page .product-bottom-compact .product-price{font-size:16px!important}
+    .marketplace-page .product-bottom-compact .seller-avatar-mini{width:22px!important;height:22px!important;flex-basis:22px!important}
+    .marketplace-page .product-bottom-compact .seller-profile-name{font-size:8px!important}
+    .marketplace-page .product-info-compact>.message-seller-btn{min-height:28px!important}
+  }
+  @media(max-width:390px){
+    .marketplace-page .product-card{grid-template-columns:minmax(0,30%) minmax(0,70%)!important}
+    .marketplace-page .product-info-compact{grid-template-columns:minmax(0,1fr) minmax(0,.95fr)!important;column-gap:4px!important}
+    .marketplace-page .product-bottom-compact .product-price{font-size:14px!important}
+    .marketplace-page .product-bottom-compact .seller-profile-name{font-size:7px!important}
+  }
+
       `}
 </style>
       <footer className="site-footer marketplace-footer-dark">
