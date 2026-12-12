@@ -2232,8 +2232,16 @@ export default function Home() {
     .marketplace-page .product-card-rebuilt .rebuilt-trust-row{justify-content:flex-start!important;gap:18px!important;flex-wrap:wrap!important}
     .marketplace-page .product-card-rebuilt .rebuilt-couriers{align-items:flex-start!important;flex-direction:column!important;gap:5px!important}
     .marketplace-page .product-card-rebuilt .rebuilt-couriers>div{
-      display:flex!important;flex-wrap:wrap!important;overflow:visible!important;
-      white-space:normal!important;width:100%!important;
+      display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+      gap:7px!important;width:100%!important;min-width:0!important;
+      overflow-x:auto!important;overflow-y:hidden!important;
+      white-space:nowrap!important;scroll-snap-type:x mandatory!important;
+      -webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;
+      padding:2px 2px 7px!important;
+    }
+    .marketplace-page .product-card-rebuilt .rebuilt-couriers>div::-webkit-scrollbar{display:none!important}
+    .marketplace-page .product-card-rebuilt .rebuilt-couriers span{
+      flex:0 0 auto!important;scroll-snap-align:start!important;
     }
     .marketplace-page .product-card-rebuilt .rebuilt-stock-button,
     .marketplace-page .product-card-rebuilt .rebuilt-message-button{min-height:43px!important}
