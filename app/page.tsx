@@ -2191,6 +2191,53 @@ export default function Home() {
     }
   }
 
+
+  /* Final action-button polish: stock and messenger actions share one consistent size. */
+  .marketplace-page .product-info-compact>.seller-stock-action,
+  .marketplace-page .product-info-compact>.message-seller-btn:not(.seller-stock-action){
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;
+    box-sizing:border-box!important;padding:8px 9px!important;gap:7px!important;
+    border-radius:12px!important;font-size:11px!important;line-height:1.1!important;
+    font-weight:800!important;white-space:nowrap!important;text-align:center!important;
+  }
+  .marketplace-page .product-info-compact>.seller-stock-action span,
+  .marketplace-page .product-info-compact>.message-seller-btn:not(.seller-stock-action) span{
+    min-width:0!important;white-space:nowrap!important;
+  }
+  .marketplace-page .product-info-compact>.seller-stock-action svg,
+  .marketplace-page .product-info-compact>.message-seller-btn:not(.seller-stock-action) svg{
+    flex:0 0 17px!important;width:17px!important;height:17px!important;
+  }
+  .marketplace-page .product-info-compact>.seller-stock-action .message-arrow,
+  .marketplace-page .product-info-compact>.message-seller-btn:not(.seller-stock-action) .message-arrow{
+    flex:0 0 auto!important;font-size:13px!important;line-height:1!important;
+  }
+  .marketplace-page .product-info-compact>.seller-stock-action-disabled{
+    opacity:.82!important;cursor:not-allowed!important;
+  }
+  .marketplace-page .product-info-compact>div:has(>.report-listing-btn){
+    margin-top:1px!important;
+  }
+  .marketplace-page .product-info-compact .report-listing-btn{
+    font-size:10px!important;line-height:1.2!important;padding:4px 8px!important;
+  }
+  @media(max-width:760px){
+    .marketplace-page .product-info-compact>.seller-stock-action,
+    .marketplace-page .product-info-compact>.message-seller-btn:not(.seller-stock-action){
+      height:42px!important;min-height:42px!important;padding:7px 5px!important;
+      gap:4px!important;font-size:9px!important;border-radius:11px!important;
+    }
+    .marketplace-page .product-info-compact>.seller-stock-action svg,
+    .marketplace-page .product-info-compact>.message-seller-btn:not(.seller-stock-action) svg{
+      flex-basis:15px!important;width:15px!important;height:15px!important;
+    }
+    .marketplace-page .product-info-compact>.seller-stock-action .message-arrow,
+    .marketplace-page .product-info-compact>.message-seller-btn:not(.seller-stock-action) .message-arrow{
+      font-size:11px!important;
+    }
+  }
+
       `}
 </style>
       <footer className="site-footer marketplace-footer-dark">
