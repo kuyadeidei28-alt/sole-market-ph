@@ -2238,7 +2238,46 @@ export default function Home() {
     }
   }
 
-      `}
+
+  /* Mobile card action fix: prevent the stock link label from overflowing its right column. */
+  .marketplace-page .product-card>.product-info-compact>.seller-stock-action,
+  .marketplace-page .product-card>.product-info-compact>.message-seller-btn:not(.seller-stock-action){
+    grid-column:3!important;justify-self:stretch!important;align-self:stretch!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;overflow:hidden!important;
+  }
+  .marketplace-page .product-card>.product-info-compact>.seller-stock-action{
+    gap:4px!important;padding-left:5px!important;padding-right:5px!important;
+  }
+  .marketplace-page .product-card>.product-info-compact>.seller-stock-action span:first-of-type{
+    flex:1 1 auto!important;min-width:0!important;text-align:center!important;
+    white-space:nowrap!important;letter-spacing:-.25px!important;
+  }
+  .marketplace-page .product-card>.product-info-compact>.seller-stock-action svg{
+    flex:0 0 14px!important;width:14px!important;height:14px!important;
+  }
+  @media(max-width:760px){
+    .marketplace-page .product-card>.product-info-compact>.seller-stock-action{
+      height:42px!important;min-height:42px!important;max-height:42px!important;
+      padding:6px 4px!important;gap:3px!important;font-size:8px!important;
+      border-radius:11px!important;
+    }
+    .marketplace-page .product-card>.product-info-compact>.seller-stock-action span:first-of-type{
+      font-size:8px!important;letter-spacing:-.35px!important;
+    }
+    .marketplace-page .product-card>.product-info-compact>.seller-stock-action .message-arrow{
+      display:none!important;
+    }
+  }
+  @media(max-width:390px){
+    .marketplace-page .product-card>.product-info-compact>.seller-stock-action{
+      font-size:7.5px!important;padding-left:3px!important;padding-right:3px!important;
+    }
+    .marketplace-page .product-card>.product-info-compact>.seller-stock-action span:first-of-type{
+      font-size:7.5px!important;letter-spacing:-.45px!important;
+    }
+  }
+\n      `}
 </style>
       <footer className="site-footer marketplace-footer-dark">
         <div className="marketplace-footer-inner">
