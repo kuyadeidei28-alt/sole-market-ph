@@ -2198,7 +2198,8 @@ export default function Home() {
     .rebuilt-report-button{font-size:9px}
   }
 
-</style>
+      `}
+      </style>
       <footer className="site-footer marketplace-footer-dark">
         <div className="marketplace-footer-inner">
           <div className="marketplace-footer-legal">
