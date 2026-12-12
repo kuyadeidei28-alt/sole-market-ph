@@ -7073,7 +7073,7 @@ html body .marketplace-page .product-bottom-compact .product-price {
 
 /* FINAL MOBILE CARD REBUILD — align with the approved two-column reference.
    The 560–767px range is included because some Android browsers report a wider CSS viewport. */
-@media (min-width:560px) and (max-width:767px) {
+@media (min-width:560px) and (max-width:1024px) {
   .marketplace-page .product-grid {
     display:grid !important;
     grid-template-columns:repeat(2,minmax(0,1fr)) !important;
