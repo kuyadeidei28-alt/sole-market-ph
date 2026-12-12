@@ -500,7 +500,7 @@ export default function Home() {
                     {(p.shoe_condition || (p.selling_tags && p.selling_tags.length > 0)) && (
                       <div className="product-condition-tags" aria-label="Shoe condition and selling tags">
                         {p.shoe_condition && <span className="product-condition-badge">{p.shoe_condition}</span>}
-                        {(p.selling_tags || []).slice(0, 2).map(tag => <span className="product-selling-tag" key={tag}>{tag}</span>)}
+                        {(p.selling_tags || []).map(tag => <span className="product-selling-tag" key={tag}>{tag}</span>)}
                       </div>
                     )}
                     {p.size && <p className="product-size product-size-pill">Size: {p.size}</p>}
@@ -2014,6 +2014,58 @@ export default function Home() {
     .marketplace-page .product-bottom-compact .product-price{font-size:14px!important}
     .marketplace-page .product-bottom-compact .seller-avatar-mini{width:20px!important;height:20px!important;flex-basis:20px!important}
     .marketplace-page .product-bottom-compact .seller-profile-name{font-size:7px!important}
+  }
+
+
+  /* Mobile finishing pass: show every tag and courier without clipping. */
+  .marketplace-page .product-info-compact>.product-condition-tags{
+    display:flex!important;flex-wrap:wrap!important;overflow:visible!important;
+    white-space:normal!important;align-items:center!important;gap:5px!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    padding:3px 0!important;
+  }
+  .marketplace-page .product-info-compact>.product-condition-tags .product-condition-badge,
+  .marketplace-page .product-info-compact>.product-condition-tags .product-selling-tag{
+    display:inline-flex!important;flex:0 0 auto!important;max-width:100%!important;
+    white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+  }
+  .marketplace-page .product-info-compact>.listing-couriers{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;gap:6px!important;width:100%!important;
+    min-width:0!important;overflow:hidden!important;
+  }
+  .marketplace-page .product-info-compact>.listing-couriers .listing-couriers-heading{
+    flex:0 0 auto!important;white-space:nowrap!important;
+  }
+  .marketplace-page .product-info-compact>.listing-couriers .listing-courier-chips{
+    display:flex!important;flex:1 1 0!important;min-width:0!important;width:0!important;
+    flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
+    overflow-x:auto!important;overflow-y:hidden!important;gap:5px!important;
+    white-space:nowrap!important;scrollbar-width:thin!important;
+  }
+  .marketplace-page .product-info-compact>.listing-couriers .listing-courier-chip{
+    display:inline-flex!important;flex:0 0 auto!important;white-space:nowrap!important;
+    visibility:visible!important;opacity:1!important;
+  }
+  .marketplace-page .product-card>.product-photo-wrap>.product-photo{
+    width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+    object-fit:contain!important;object-position:center!important;
+  }
+  @media(max-width:760px){
+    .marketplace-page .product-card{
+      grid-template-columns:minmax(0,30%) minmax(0,35%) minmax(0,35%)!important;
+      align-items:stretch!important;row-gap:5px!important;
+    }
+    .marketplace-page .product-info-compact>.product-condition-tags{
+      flex-wrap:wrap!important;overflow:visible!important;grid-column:2!important;
+    }
+    .marketplace-page .product-info-compact>.product-condition-tags .product-condition-badge,
+    .marketplace-page .product-info-compact>.product-condition-tags .product-selling-tag{
+      min-height:23px!important;padding:4px 6px!important;font-size:8px!important;
+    }
+    .marketplace-page .product-info-compact>.listing-couriers .listing-courier-chip{
+      min-height:21px!important;padding:4px 6px!important;font-size:8px!important;
+    }
   }
 
       `}
