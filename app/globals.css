@@ -7938,3 +7938,111 @@ html body .marketplace-page .product-bottom-compact .product-price {
     min-width:25px !important;
   }
 }
+
+
+/* Mobile product-card refinement: tighter status spacing, larger hero photo, one-line couriers */
+@media (max-width: 1024px) {
+  .marketplace-page .product-card {
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:flex-start !important;
+    gap:5px !important;
+    padding:8px !important;
+  }
+  .marketplace-page .product-card > .approved-pill {
+    top:7px !important;
+    left:8px !important;
+  }
+  .marketplace-page .product-card > .product-top-row {
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr) !important;
+    align-items:start !important;
+    gap:7px !important;
+    padding-top:29px !important;
+    margin-top:0 !important;
+    min-height:0 !important;
+  }
+  .marketplace-page .product-card > .product-top-row > .product-photo-wrap {
+    width:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    height:auto !important;
+    aspect-ratio:1 / 1 !important;
+    align-self:start !important;
+    padding:3px !important;
+    background:#f3f6fa !important;
+    border:1px solid #e3eaf2 !important;
+    border-radius:11px !important;
+    overflow:hidden !important;
+  }
+  .marketplace-page .product-card > .product-top-row > .product-photo-wrap .product-photo {
+    width:100% !important;
+    height:100% !important;
+    min-height:0 !important;
+    object-fit:cover !important;
+    object-position:center 48% !important;
+    border-radius:8px !important;
+  }
+  .marketplace-page .product-card > .product-top-row > .product-primary-details {
+    align-self:start !important;
+    justify-content:flex-start !important;
+    padding-top:0 !important;
+    margin-top:0 !important;
+    gap:4px !important;
+  }
+  .marketplace-page .product-primary-details .product-brand,
+  .marketplace-page .product-primary-details h3 {
+    text-align:left !important;
+  }
+  .marketplace-page .product-primary-details .product-size-pill {
+    background:#e8f3ff !important;
+    border-color:#397ed0 !important;
+    color:#214b75 !important;
+  }
+  .marketplace-page .product-secondary-details > .listing-couriers {
+    min-width:0 !important;
+    overflow:hidden !important;
+    padding:7px !important;
+  }
+  .marketplace-page .product-secondary-details .listing-courier-chips {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    gap:5px !important;
+    width:100% !important;
+    min-width:0 !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    white-space:nowrap !important;
+    scrollbar-width:none !important;
+    -webkit-overflow-scrolling:touch !important;
+    padding-bottom:2px !important;
+  }
+  .marketplace-page .product-secondary-details .listing-courier-chips::-webkit-scrollbar {
+    display:none !important;
+    height:0 !important;
+  }
+  .marketplace-page .product-secondary-details .listing-courier-chip {
+    flex:0 0 auto !important;
+    width:auto !important;
+    max-width:none !important;
+    white-space:nowrap !important;
+    overflow-wrap:normal !important;
+    min-height:27px !important;
+    padding:5px 8px !important;
+    font-size:9px !important;
+  }
+}
+@media (max-width: 380px) {
+  .marketplace-page .product-card > .product-top-row {
+    grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr) !important;
+    gap:5px !important;
+    padding-top:27px !important;
+  }
+  .marketplace-page .product-card > .product-top-row > .product-photo-wrap {
+    aspect-ratio:1 / 1 !important;
+  }
+  .marketplace-page .product-secondary-details .listing-courier-chip {
+    padding:5px 7px !important;
+    font-size:8px !important;
+  }
+}
