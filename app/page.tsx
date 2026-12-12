@@ -2149,6 +2149,48 @@ export default function Home() {
     }
   }
 
+
+  /* Final mobile refinement: keep Brand New + Below SRP fully visible on one line. */
+  @media(max-width:760px){
+    .marketplace-page .product-card{
+      grid-template-columns:minmax(0,27%) minmax(0,43%) minmax(0,30%)!important;
+      column-gap:5px!important;
+    }
+    .marketplace-page .product-info-compact>.product-condition-tags{
+      grid-column:2!important;
+      display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+      justify-content:flex-start!important;align-items:center!important;
+      gap:5px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+      overflow:visible!important;white-space:nowrap!important;
+      padding:3px 0!important;
+    }
+    .marketplace-page .product-info-compact>.product-condition-tags .product-condition-badge,
+    .marketplace-page .product-info-compact>.product-condition-tags .product-selling-tag{
+      flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+      white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+      padding:4px 7px!important;font-size:8px!important;line-height:1!important;
+    }
+    .marketplace-page .product-info-compact>.message-seller-btn:not(.seller-stock-action){
+      min-height:44px!important;height:44px!important;
+      padding:8px 7px!important;font-size:10px!important;line-height:1.1!important;
+      gap:5px!important;white-space:nowrap!important;
+    }
+  }
+  @media(max-width:390px){
+    .marketplace-page .product-card{
+      grid-template-columns:minmax(0,26%) minmax(0,44%) minmax(0,30%)!important;
+      column-gap:4px!important;
+    }
+    .marketplace-page .product-info-compact>.product-condition-tags{gap:4px!important}
+    .marketplace-page .product-info-compact>.product-condition-tags .product-condition-badge,
+    .marketplace-page .product-info-compact>.product-condition-tags .product-selling-tag{
+      padding:4px 5px!important;font-size:7px!important;
+    }
+    .marketplace-page .product-info-compact>.message-seller-btn:not(.seller-stock-action){
+      min-height:42px!important;height:42px!important;font-size:9px!important;padding:7px 5px!important;
+    }
+  }
+
       `}
 </style>
       <footer className="site-footer marketplace-footer-dark">
