@@ -1539,7 +1539,7 @@ export default function Home() {
           .marketplace-footer-links { gap:3px 12px; padding-top:3px; }
           .marketplace-footer-links a { font-size:11px !important; min-height:23px; }
         }
-      `}
+
   /* Reference-matched horizontal marketplace cards. Layout-only overrides; preserve all product data and actions. */
   .marketplace-page .product-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
   .marketplace-page .product-card{position:relative!important;display:grid!important;grid-template-columns:minmax(0,31%) minmax(0,36%) minmax(0,33%)!important;grid-template-rows:repeat(5,minmax(0,auto))!important;align-items:center!important;column-gap:14px!important;row-gap:5px!important;min-width:0!important;min-height:210px!important;height:auto!important;padding:12px!important;overflow:hidden!important;border:1.5px solid #2470d8!important;border-radius:20px!important;background:#fff!important;box-shadow:0 3px 12px rgba(20,64,120,.06)!important;box-sizing:border-box!important}
@@ -1603,6 +1603,7 @@ export default function Home() {
     .marketplace-page .product-info-compact>.message-seller-btn{font-size:8px!important}
   }
 
+      `}
 </style>
       <footer className="site-footer marketplace-footer-dark">
         <div className="marketplace-footer-inner">
