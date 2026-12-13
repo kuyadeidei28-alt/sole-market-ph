@@ -667,7 +667,7 @@ export default function Home() {
                               const canConvert=gender!=="other" && !!getBrandSizeSource(p.brand || "");
                               const shown=originalSizes.map(size=>({original:size,display:canConvert?convertBrandSize(p.brand || "",sourceGender,size,sizeDisplaySystem):null})).filter(item=>sizeDisplaySystem==="US"||!canConvert||item.display!==null);
                               return <div className={`smp-v2-size-row smp-v2-size-${gender}`} key={`${p.id}-${system}-${index}`}>
-                                <strong className="smp-v2-size-label"><span aria-hidden="true">{gender==="women"?"♀":gender==="men"?"♂":gender==="youth"?"♟":"•"}</span>{gender==="other"?system:gender==="youth"?"Youth":sourceGender}</strong>
+                                <strong className="smp-v2-size-label"><span aria-hidden="true">{gender==="women"?"♀":gender==="men"?"♂":"•"}</span>{gender==="other"?system:sourceGender}</strong>
                                 <div className="smp-v2-size-chips">{shown.map(item=><span className="smp-v2-size-chip" key={item.original} title={sizeDisplaySystem==="US"?item.original:`US ${sourceGender} ${item.original}`}>{sizeDisplaySystem==="US"?item.original:formatBrandDisplaySize(item.display) ?? item.original}{sizeDisplaySystem!=="US"&&item.display?<small style={{display:"block",fontSize:8,fontWeight:700,opacity:.7}}>US {item.original}</small>:null}</span>)}</div>
                               </div>;
                             })}
