@@ -2555,7 +2555,9 @@ export default function Home() {
     .smp-v2-tag b{font-size:9px!important}
     .smp-v2-main-content{grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;gap:7px!important}
     .smp-v2-photo-wrap{aspect-ratio:1/1!important}
-    .smp-v2-size-section{gap:4px!important}
+    .smp-v2-size-section{gap:4px!important;align-self:start!important;height:fit-content!important;min-height:0!important}
+    .smp-v2-size-table{height:fit-content!important;min-height:0!important;flex:0 0 auto!important;align-self:start!important}
+    .smp-v2-size-row{height:auto!important;min-height:0!important;flex:0 0 auto!important}
     .smp-v2-size-heading{font-size:11px!important;line-height:1.15!important}
     /* Restore previous compact size chips and original rounded-circle appearance. */
     .smp-v2-size-row{grid-template-columns:minmax(0,25%) minmax(0,1fr)!important;gap:3px!important;padding:5px 4px!important}
