@@ -45,7 +45,7 @@ export const shoeSizeCharts: Record<string, BrandChart> = {
 
 export function formatBrandDisplaySize(value: string | null): string | null {
   if (!value) return null;
-  const match = value.match(/^(\\d+)\\s+(1|2)\\/3$/);
+  const match = value.match(/^(\d+)\s+(1|2)\/3$/);
   if (!match) return value;
   const whole = Number(match[1]);
   const fraction = match[2] === "1" ? 1 / 3 : 2 / 3;
