@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 export default function Seller() {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Basketball Shoes");
+  const [brand, setBrand] = useState("Nike");
   const [listingType, setListingType] = useState<"on_hand">("on_hand");
   const [estimatedArrival, setEstimatedArrival] = useState("");
   type ShoeSizeSystem = "US Men" | "US Women" | "EU" | "UK";
@@ -204,7 +205,7 @@ export default function Seller() {
       const { data: createdProduct, error } = await supabase.from("products").insert({
         seller_id: user.id,
         title: title.trim(),
-        brand: null,
+        brand,
         category,
         size: selectedSizeSystems.filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sizeSelections[system].join(", ")).join(" | "),
         price: Number(price),
@@ -251,7 +252,7 @@ export default function Seller() {
       setMessage("");
       setSuccessStatus(createdProduct?.status === "approved" ? "approved" : "pending");
 
-      setTitle(""); setCategory("Basketball Shoes"); setListingType("on_hand"); setEstimatedArrival(""); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
+      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setListingType("on_hand"); setEstimatedArrival(""); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
       setDescription(""); setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
@@ -323,11 +324,18 @@ export default function Seller() {
                   <option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option>
                 </select>
               </div>
+              <div className="listing-field">
+                <label htmlFor="listing-brand">Shoe Brand <em>*</em></label>
+                <select id="listing-brand" required value={brand} onChange={e => setBrand(e.target.value)}>
+                  <option>Nike</option><option>Jordan</option><option>adidas</option><option>New Balance</option><option>ASICS</option><option>PUMA</option><option>Converse</option><option>Under Armour</option><option>Vans</option><option>Others</option>
+                </select>
+                <small>Brand-specific conversions are shown when a verified chart is available.</small>
+              </div>
               <div className="listing-field listing-field-full">
                 <label>Available Sizes <em>*</em></label>
-                <small style={{display:"block",marginBottom:10}}>Choose one or more size systems. Switch between them to select available sizes.</small>
+                <small style={{display:"block",marginBottom:10}}>Select the actual US sizes available. Choose Men, Women, or both. Verified UK/EU equivalents will be shown to buyers when available.</small>
                 <div role="group" aria-label="Select shoe size systems" className="listing-size-systems">
-                  {(["US Men", "US Women", "EU", "UK"] as const).map(system => {
+                  {(["US Men", "US Women"] as const).map(system => {
                     const selected = selectedSizeSystems.includes(system);
                     const active = activeSizeSystem === system;
                     return <button key={system} type="button" aria-pressed={selected} onClick={() => {
