@@ -4,8 +4,8 @@ export type FormattedSizeGroup = { system: string; values: string[] };
  * Formats stored shoe sizes for display only. The original database value is
  * never modified, so sellers' exact selected sizes remain intact.
  *
- * Consecutive integer-only runs use a step of 1; groups containing half sizes
- * use a step of 0.5. Runs of three or more values become a compact range.
+ * Consecutive runs are grouped using a consistent 0.5 or 1-size step.
+ * Runs of three or more values become a compact range.
  */
 export function formatSizeGroups(sizeValue: string | null | undefined): FormattedSizeGroup[] {
   if (!sizeValue?.trim()) return [];
