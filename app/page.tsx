@@ -2212,17 +2212,22 @@ export default function Home() {
   .smp-v2-courier-list{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:100%!important;min-width:0!important;margin:0!important}
   .smp-v2-courier-list span{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;min-height:30px!important;margin:0!important;padding:6px 10px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#26364c!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
   .smp-v2-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:9px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
-  .smp-v2-actions .smp-v2-stock-button,.smp-v2-actions .smp-v2-message-button{
+  .smp-v2-actions .smp-v2-stock-button,
+  .smp-v2-actions .smp-v2-message-button,
+  .smp-v2-actions div.smp-v2-stock-button[aria-disabled="true"]{
     display:flex!important;position:static!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
     gap:7px!important;width:100%!important;height:auto!important;min-width:0!important;min-height:46px!important;
     margin:0!important;padding:8px 9px!important;box-sizing:border-box!important;
     border:1px solid #075ce5!important;border-radius:11px!important;background:#075ce5!important;color:#fff!important;
-    font-size:12px!important;font-weight:900!important;line-height:1.15!important;text-align:center!important;
+    font-family:inherit!important;font-size:12px!important;font-weight:900!important;line-height:1.15!important;text-align:center!important;
     text-decoration:none!important;white-space:normal!important;box-shadow:none!important;transform:none!important;
+    opacity:1!important;filter:none!important;cursor:default!important;
   }
   .smp-v2-actions .smp-v2-stock-button span,.smp-v2-actions .smp-v2-message-button svg{flex:0 0 auto!important}
   .smp-v2-actions .smp-v2-message-button svg{width:17px!important;height:17px!important}
-  .smp-v2-actions .smp-v2-disabled{opacity:1!important;filter:saturate(.85)!important;cursor:not-allowed!important}
+  .smp-v2-actions .smp-v2-disabled{opacity:1!important;filter:none!important;cursor:not-allowed!important;background:#075ce5!important;color:#fff!important;border-color:#075ce5!important}
+  .smp-v2-actions .smp-v2-stock-button span{font-size:17px!important;line-height:1!important;color:#fff!important}
+  .smp-v2-actions .smp-v2-stock-button:focus-visible,.smp-v2-actions .smp-v2-message-button:focus-visible{outline:3px solid #93c5fd!important;outline-offset:2px!important}
   .smp-v2-report-button{align-self:flex-end!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#657181!important;font-size:10px!important;font-weight:750!important;text-decoration:underline!important;cursor:pointer!important}
   @media(min-width:900px){
     .smp-v2-product-card{padding:17px!important;gap:12px!important}
