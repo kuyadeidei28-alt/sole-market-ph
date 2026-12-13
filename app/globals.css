@@ -6763,3 +6763,23 @@ html body .marketplace-page .product-bottom-compact .product-price {
  .smp-v2-actions .smp-v2-stock-button.smp-v2-disabled,
  .smp-v2-actions button.smp-v2-stock-button:disabled{min-height:50px!important;font-size:14px!important}
 }
+
+
+/* Delivery options: single-line horizontal swipe/slide row on phone and desktop. */
+.smp-v2-delivery{width:100%!important;min-width:0!important;overflow:hidden!important}
+.smp-v2-courier-list{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;
+ gap:8px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;
+ scroll-snap-type:x proximity!important;scrollbar-width:none!important;
+ -webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;
+ cursor:grab!important;padding:2px 1px 6px!important;
+}
+.smp-v2-courier-list:active{cursor:grabbing!important}
+.smp-v2-courier-list::-webkit-scrollbar{display:none!important}
+.smp-v2-courier-list>span{
+ flex:0 0 auto!important;white-space:nowrap!important;scroll-snap-align:start!important;
+}
+@media(min-width:641px){
+ .smp-v2-courier-list{gap:9px!important}
+}
