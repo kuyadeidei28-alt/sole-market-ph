@@ -531,97 +531,79 @@ export default function Home() {
           ) : filtered.length === 0 ? (
             <div className="empty-state"><div className="empty-icon">👟</div><h3>{query ? "No shoes found" : "No On Hand listings yet"}</h3><p>{query ? "Try another shoe name, brand, or keyword." : "New seller listings appear here as On Hand after marketplace review."}</p>{query && <button className="btn" onClick={() => setQuery("")}>Clear Search</button>}</div>
           ) : (
-            <div className="product-grid product-grid-rebuilt">
-              {filtered.map(p => (
-                <article className={`product-card product-card-rebuilt${sellerMemberships[p.seller_id] ? ` product-card-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
-                  <div className="rebuilt-photo-column">
-                    <span className="rebuilt-on-hand">✓ ON HAND</span>
-                    <div className="rebuilt-product-photo">
-                      {(() => {
-                        const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
-                        const primaryPhoto = sortedPhotos[0]?.image_url || p.image_url;
-                        return primaryPhoto ? (
-                          <>
-                            <img className="rebuilt-product-image" src={primaryPhoto} alt={p.title} loading="lazy" />
-                            {sortedPhotos.length > 1 && <span className="rebuilt-photo-count">+{sortedPhotos.length - 1} photos</span>}
-                          </>
-                        ) : <div className="rebuilt-photo-placeholder">👟</div>;
-                      })()}
+            <div className="smp-card-grid">
+              {filtered.map(p => {
+                const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
+                const primaryPhoto = sortedPhotos[0]?.image_url || p.image_url;
+                const productTags = [
+                  p.shoe_condition,
+                  ...(p.selling_tags || []).slice(0, 2),
+                  p.seller_video_call_open ? "Video Call ✓" : null,
+                  p.seller_vouch_verification_open ? "Vouch ✓" : null
+                ].filter(Boolean);
+                return (
+                  <article className={`smp-product-card${sellerMemberships[p.seller_id] ? ` smp-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
+                    <header className="smp-card-heading">
+                      <span className="smp-status-badge">✓ ON HAND</span>
+                      <h3 className="smp-product-title" onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
+                    </header>
+                    {productTags.length > 0 && <div className="smp-tag-list" aria-label="Product and seller details">
+                      {productTags.map((tag,index) => {
+                        const t=String(tag).toLowerCase();
+                        const kind=t.includes("video")?"video":t.includes("vouch")?"vouch":t.includes("brand")||t.includes("pre-loved")?"condition":"selling";
+                        return <span className={`smp-tag smp-tag-${kind}`} key={String(tag)+index}><b aria-hidden="true">{kind==="video"?"▣":kind==="vouch"?"◇":"◆"}</b>{tag}</span>;
+                      })}
+                    </div>}
+                    <div className="smp-main-content">
+                      <div className="smp-photo-wrap">
+                        {primaryPhoto ? <img className="smp-product-image" src={primaryPhoto} alt={p.title} loading="lazy"/> : <div className="smp-photo-empty">👟</div>}
+                        {sortedPhotos.length>1 && <span className="smp-photo-count">+{sortedPhotos.length-1} photos</span>}
+                      </div>
+                      <section className="smp-size-section">
+                        {p.size ? <>
+                          <h4 className="smp-size-heading">👟 Size Available</h4>
+                          <div className="smp-size-table">
+                            {String(p.size).split("|").map((part,index)=>{
+                              const [rawSystem,...rawValues]=part.split(":");
+                              const system=rawValues.length?rawSystem.trim():"Sizes";
+                              const sizes=(rawValues.length?rawValues.join(":"):part).split(",").map(value=>value.trim()).filter(Boolean);
+                              const gender=system.toLowerCase().includes("women")?"women":system.toLowerCase().includes("men")?"men":"other";
+                              return <div className={`smp-size-row smp-size-${gender}`} key={`${p.id}-${system}-${index}`}>
+                                <strong className="smp-size-label"><span aria-hidden="true">{gender==="women"?"♀":gender==="men"?"♂":"•"}</span>{system}</strong>
+                                <div className="smp-size-chips">{sizes.map(size=><span className="smp-size-chip" key={size}>{size}</span>)}</div>
+                              </div>;
+                            })}
+                          </div>
+                        </> : <div className="smp-no-sizes">Size details available from seller</div>}
+                      </section>
                     </div>
-                  </div>
-
-                  <div className="rebuilt-product-details">
-                    <h3 className="rebuilt-title" onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
-                    {(p.shoe_condition || (p.selling_tags && p.selling_tags.length > 0) || p.seller_video_call_open || p.seller_vouch_verification_open) && (
-                      <div className="rebuilt-tags" aria-label="Product condition, selling tags, and seller options">
-                        {[
-                          p.shoe_condition,
-                          ...(p.selling_tags || []).slice(0, 2),
-                          p.seller_video_call_open ? "Video Call ✓" : null,
-                          p.seller_vouch_verification_open ? "Vouch ✓" : null
-                        ].filter(Boolean).map((tag, index) => (
-                          <Fragment key={String(tag) + index}>
-                            {index > 0 && <span className="rebuilt-tag-separator" aria-hidden="true">|</span>}
-                            <span className={`rebuilt-tag-pill ${String(tag).toLowerCase().includes("video") ? "tag-video" : String(tag).toLowerCase().includes("vouch") ? "tag-vouch" : String(tag).toLowerCase().includes("brand") || String(tag).toLowerCase().includes("pre-loved") ? "tag-condition" : "tag-selling"}`}><b aria-hidden="true">{String(tag).toLowerCase().includes("video") ? "▣" : String(tag).toLowerCase().includes("vouch") ? "◇" : "◆"}</b>{tag}</span>
-                          </Fragment>
-                        ))}
-                      </div>
-                    )}
-                    {p.size && (
-                      <div className="rebuilt-sizes">
-                        <strong>👟 Size Available:</strong>
-                        <div className="rebuilt-size-rows">
-                          {String(p.size).split("|").map((part, index) => {
-                            const [rawSystem, ...rawValues] = part.split(":");
-                            const system = rawValues.length ? rawSystem.trim() : "Sizes";
-                            const sizes = (rawValues.length ? rawValues.join(":") : part).split(",").map(value => value.trim()).filter(Boolean);
-                            return (
-                              <div className="rebuilt-size-row" key={`${p.id}-${system}-${index}`}>
-                                <span className="rebuilt-size-system">{system}</span>
-                                <div className="rebuilt-size-values">
-                                  {sizes.map(size => <span className="rebuilt-size-chip" key={size}>{size}</span>)}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-                    <div className="rebuilt-price-seller">
-                      <p className="rebuilt-price">₱{Number(p.price).toLocaleString("en-PH")}</p>
-                      <div className="rebuilt-seller">
-                        {p.seller_avatar_url ? <img src={p.seller_avatar_url} alt="" loading="lazy" /> : <span className="rebuilt-seller-fallback">{(p.seller_name || "S").trim().slice(0,1).toUpperCase()}</span>}
-                        <span title={p.seller_name || "Marketplace seller"}>{p.seller_name || "Marketplace seller"}</span>
+                    <div className="smp-price-row">
+                      <p className="smp-price">₱{Number(p.price).toLocaleString("en-PH")}</p>
+                      <div className="smp-seller">
+                        {p.seller_avatar_url?<img src={p.seller_avatar_url} alt="" loading="lazy"/>:<span className="smp-seller-fallback">{(p.seller_name||"S").trim().slice(0,1).toUpperCase()}</span>}
+                        <span title={p.seller_name||"Marketplace seller"}>{p.seller_name||"Marketplace seller"}</span>
                       </div>
                     </div>
-                  </div>
-
-                  <div className="rebuilt-product-actions">
-                    {p.courier_options && p.courier_options.length > 0 && (
-                      <div className="rebuilt-couriers">
-                        <strong>Delivery Options:</strong>
-                        <div>{p.courier_options.map(courier => <span key={courier}>{courier}</span>)}</div>
+                    <footer className="smp-card-footer">
+                      {p.courier_options&&p.courier_options.length>0&&<div className="smp-delivery">
+                        <strong>♧ Delivery Options</strong>
+                        <div className="smp-courier-list">{p.courier_options.map(courier=><span key={courier}>{courier}</span>)}</div>
+                      </div>}
+                      <div className="smp-actions">
+                        {sellerMemberships[p.seller_id]==="silver"?(
+                          <Link className="smp-stock-button" href={`/seller-stock/${p.seller_id}`}><span aria-hidden="true">◇</span>View Seller's Stock</Link>
+                        ):(
+                          <div className="smp-stock-button smp-disabled" aria-disabled="true" title="Active Silver membership required"><span aria-hidden="true">◇</span>View Seller's Stock</div>
+                        )}
+                        {p.messenger_url?(
+                          <a className="smp-message-button" href={p.messenger_url} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/><path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/></svg>Message Seller ↗</a>
+                        ):<span className="smp-message-button smp-disabled" aria-disabled="true">Seller contact unavailable</span>}
                       </div>
-                    )}
-                    {sellerMemberships[p.seller_id] === "silver" ? (
-                      <Link className="rebuilt-message-button rebuilt-stock-button" href={`/seller-stock/${p.seller_id}`} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:9,width:"100%",minWidth:0,minHeight:47,padding:"9px 12px",boxSizing:"border-box",border:"1px solid #075ce5",borderRadius:11,background:"#075ce5",color:"#fff",fontSize:14,lineHeight:1.15,fontWeight:900,textAlign:"center",textDecoration:"none",whiteSpace:"normal"}}>
-                        <span className="rebuilt-lock-icon" style={{fontSize:17,lineHeight:1,flex:"0 0 auto"}}>♙</span><span style={{display:"inline-block",flex:"0 1 auto",minWidth:0,fontSize:"inherit",fontWeight:"inherit",lineHeight:"inherit",whiteSpace:"nowrap",letterSpacing:0}}>View Seller's Stock</span>
-                      </Link>
-                    ) : (
-                      <div className="rebuilt-message-button rebuilt-stock-button is-disabled" aria-disabled="true" aria-label="View Seller's Stock. Active Silver membership required." title="Active Silver membership required" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:9,width:"100%",minWidth:0,minHeight:47,padding:"9px 12px",boxSizing:"border-box",border:"1px solid #075ce5",borderRadius:11,background:"#075ce5",color:"#fff",fontSize:14,lineHeight:1.15,fontWeight:900,textAlign:"center",whiteSpace:"normal",opacity:1}}>
-                        <span className="rebuilt-lock-icon" style={{fontSize:17,lineHeight:1,flex:"0 0 auto"}}>♙</span><span style={{display:"inline-block",flex:"0 1 auto",minWidth:0,fontSize:"inherit",fontWeight:"inherit",lineHeight:"inherit",whiteSpace:"nowrap",letterSpacing:0}}>View Seller's Stock</span>
-                      </div>
-                    )}
-                    {p.messenger_url ? (
-                      <a className="rebuilt-message-button" href={p.messenger_url} target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/><path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/></svg>
-                        <span>Message Seller</span><b>↗</b>
-                      </a>
-                    ) : <span className="rebuilt-message-button is-disabled" aria-disabled="true">Seller contact unavailable</span>}
-                    <button type="button" className="rebuilt-report-button" onClick={() => void reportProduct(p)}>Report Listing</button>
-                  </div>
-                </article>
-              ))}
+                      <button type="button" className="smp-report-button" onClick={()=>void reportProduct(p)}>Report Listing</button>
+                    </footer>
+                  </article>
+                );
+              })}
             </div>
           )}
         </section>
@@ -2185,225 +2167,91 @@ export default function Home() {
     }
   }
 
-  /* Rebuilt marketplace product cards – desktop reference layout with responsive mobile adaptation. */
-  .product-grid-rebuilt{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-  .product-card-rebuilt{
-    display:grid!important;grid-template-columns:minmax(245px,30%) minmax(260px,1.08fr) minmax(250px,.92fr)!important;
-    align-items:stretch!important;gap:16px!important;width:100%!important;min-width:0!important;
-    padding:12px!important;border:1.5px solid #2872C8!important;border-radius:18px!important;
-    background:#fff!important;box-sizing:border-box!important;box-shadow:0 2px 8px rgba(20,64,120,.045)!important;
-    overflow:hidden!important;
+  /* SOLE MARKET PH product card — rebuilt cleanly for desktop and mobile. */
+  .smp-card-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+  .smp-product-card{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;padding:16px;border:1px solid #d8e3f1;border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(22,58,105,.07);overflow:hidden}
+  .smp-card-heading{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
+  .smp-status-badge{display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;background:#ffdf00;color:#172033;font-size:12px;font-weight:950;line-height:1;white-space:nowrap}
+  .smp-product-title{margin:0;color:#111827;font-size:clamp(20px,2vw,25px);font-weight:900;line-height:1.18;overflow-wrap:anywhere;cursor:pointer}
+  .smp-tag-list{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+  .smp-tag{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:6px 10px;border:1px solid #e5eaf1;border-radius:999px;background:#f8fafc;color:#26364c;font-size:12px;font-weight:800;line-height:1.1;white-space:nowrap}
+  .smp-tag b{color:#075ce5;font-size:13px}
+  .smp-tag-video,.smp-tag-vouch{background:#f0f6ff;border-color:#dce9fb;color:#174b91}
+  .smp-main-content{display:grid;grid-template-columns:minmax(190px,32%) minmax(0,1fr);gap:14px;align-items:stretch;min-width:0}
+  .smp-photo-wrap{position:relative;min-width:0;min-height:220px;aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:#f2f5f9}
+  .smp-product-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+  .smp-photo-empty{display:grid;place-items:center;width:100%;height:100%;font-size:42px;color:#9aa7b5}
+  .smp-photo-count{position:absolute;right:8px;bottom:8px;padding:5px 8px;border-radius:999px;background:#101828cc;color:#fff;font-size:10px;font-weight:800}
+  .smp-size-section{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .smp-size-heading{margin:0;color:#172033;font-size:16px;font-weight:900;line-height:1.2}
+  .smp-size-table{display:flex;flex-direction:column;min-width:0;border-radius:14px;background:#f6f8fb;overflow:hidden}
+  .smp-size-row{display:grid;grid-template-columns:minmax(125px,25%) minmax(0,1fr);align-items:center;gap:8px;min-width:0;padding:12px}
+  .smp-size-row+.smp-size-row{border-top:1px solid #e7ecf3}
+  .smp-size-label{display:flex;align-items:center;gap:8px;min-width:0;color:#23344c;font-size:14px;font-weight:900;overflow-wrap:anywhere}
+  .smp-size-label span{font-size:21px;color:#075ce5;line-height:1}
+  .smp-size-women .smp-size-label span,.smp-size-women .smp-size-label{color:#c21865}
+  .smp-size-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+  .smp-size-chip{display:inline-flex;align-items:center;justify-content:center;min-width:39px;min-height:34px;padding:6px 9px;border:1px solid #dce2ea;border-radius:999px;background:#fff;color:#172033;font-size:12px;font-weight:850;line-height:1}
+  .smp-no-sizes{padding:12px;border-radius:12px;background:#f6f8fb;color:#687386;font-size:12px}
+  .smp-price-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding-top:12px;border-top:1px solid #edf0f4}
+  .smp-price{margin:0;padding:10px 16px;border-radius:12px;background:#eaf4ff;color:#0755c9;font-size:clamp(25px,2.6vw,32px);font-weight:950;line-height:1;white-space:nowrap}
+  .smp-seller{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;color:#253247;font-size:13px;font-weight:850}
+  .smp-seller img,.smp-seller-fallback{width:36px;height:36px;min-width:36px;border-radius:50%;object-fit:cover}
+  .smp-seller-fallback{display:grid;place-items:center;background:#e8f1fb;color:#1456a0;font-weight:900}
+  .smp-seller>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .smp-card-footer{display:flex;flex-direction:column;gap:12px;min-width:0;padding-top:11px;border-top:1px solid #edf0f4}
+  .smp-delivery{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .smp-delivery>strong{color:#26364c;font-size:14px;font-weight:900}
+  .smp-courier-list{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+  .smp-courier-list span{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #dce2ea;border-radius:999px;background:#fff;color:#26364c;font-size:12px;font-weight:800;white-space:nowrap}
+  .smp-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-width:0}
+  .smp-stock-button,.smp-message-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0;min-height:50px;padding:10px 12px;border:1px solid #075ce5;border-radius:12px;background:#fff;color:#0755c9;text-align:center;text-decoration:none;font-size:14px;font-weight:900;line-height:1.15}
+  .smp-message-button{background:#075ce5;color:#fff}
+  .smp-message-button svg{width:19px;height:19px;flex:0 0 19px}
+  .smp-disabled{opacity:.55;cursor:not-allowed}
+  .smp-report-button{align-self:flex-end;padding:2px 0;border:0;background:transparent;color:#657181;font-size:11px;font-weight:750;text-decoration:underline;cursor:pointer}
+  @media(min-width:900px){
+    .smp-product-card{grid-template-columns:minmax(0,1fr);gap:13px;padding:18px}
+    .smp-main-content{grid-template-columns:minmax(230px,30%) minmax(0,1fr);gap:18px}
+    .smp-photo-wrap{min-height:280px}
+    .smp-size-row{grid-template-columns:minmax(150px,24%) minmax(0,1fr);padding:14px}
+    .smp-size-chip{min-width:42px;min-height:36px;font-size:13px}
+    .smp-tag{font-size:13px}
+    .smp-actions{gap:12px}
   }
-  .rebuilt-photo-column{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;min-height:0}
-  .rebuilt-product-photo{position:relative;flex:1 1 auto;width:100%;min-width:0;min-height:180px;aspect-ratio:4/3;align-self:stretch;overflow:hidden;border-radius:13px;background:#f1f3f5}
-  .rebuilt-product-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-  .rebuilt-photo-placeholder{display:grid;place-items:center;width:100%;height:100%;font-size:42px;color:#9aa7b5}
-  /* Clean marketplace product cards: balanced photo/details with a full-width action footer. */
-  .product-grid-rebuilt{display:grid;grid-template-columns:1fr;gap:18px}
-  .product-card-rebuilt{display:grid;grid-template-columns:minmax(210px,30%) minmax(0,1fr)!important;grid-template-rows:auto auto!important;align-items:start;gap:18px!important;padding:16px!important;border:1.5px solid #1764d5!important;border-radius:22px!important;background:#fff!important;box-shadow:0 8px 24px rgba(20,67,125,.08)!important;overflow:hidden}
-  .rebuilt-photo-column{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
-  .rebuilt-on-hand{position:static;display:inline-flex;align-items:center;align-self:flex-start;padding:7px 13px;border-radius:999px;background:#ffdf00;color:#172033;font-size:13px;line-height:1.1;font-weight:950;box-shadow:0 2px 8px #0002}
-  .rebuilt-product-photo{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:16px;background:#f3f6fa}
-  .rebuilt-product-image{display:block;width:100%;height:100%;object-fit:cover}
-  .rebuilt-photo-count{position:absolute;right:8px;bottom:8px;padding:5px 9px;border-radius:999px;background:#101828cc;color:#fff;font-size:11px;font-weight:800}
-  .rebuilt-product-details{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0;padding:2px 0}
-  .rebuilt-title{margin:0;color:#111827;font-size:clamp(19px,2vw,25px);line-height:1.18;font-weight:900;overflow-wrap:anywhere;cursor:pointer}
-  .rebuilt-tags{display:flex;flex-flow:row wrap;align-items:center;gap:7px;min-width:0;max-width:100%;white-space:normal;overflow:visible}
-  .rebuilt-tags .rebuilt-tag-separator{display:none!important}
-  .rebuilt-tags .rebuilt-tag-pill{display:inline-flex!important;align-items:center;gap:6px;flex:0 0 auto;min-height:31px;padding:6px 10px!important;border:1px solid #e4eaf2!important;border-radius:999px!important;background:#f7f9fc!important;color:#26364c!important;font-size:12px!important;line-height:1.15;font-weight:850;white-space:nowrap}
-  .rebuilt-tags .rebuilt-tag-pill b{color:#075ce5;font-size:13px}
-  .rebuilt-tags .tag-video,.rebuilt-tags .tag-vouch{background:#eff6ff!important;border-color:#d7e7ff!important;color:#174b91!important}
-  .rebuilt-sizes{display:flex;flex-direction:column;gap:8px;min-width:0;color:#111827;font-size:14px;line-height:1.35;font-weight:750}
-  .rebuilt-sizes strong{font-size:15px;font-weight:950}
-  .rebuilt-size-rows{display:flex;flex-direction:column;min-width:0;border:1px solid #e0e6ee;border-radius:15px;overflow:hidden;background:#f9fbfd}
-  .rebuilt-size-row{display:grid;grid-template-columns:minmax(105px,125px) minmax(0,1fr);align-items:center;gap:9px;min-width:0;padding:10px}
-  .rebuilt-size-row+.rebuilt-size-row{border-top:1px solid #e0e6ee}
-  .rebuilt-size-system{min-width:0;color:#172033;font-size:13px;font-weight:900;overflow-wrap:anywhere}
-  .rebuilt-size-values{display:flex;flex-flow:row wrap;align-items:center;gap:6px;min-width:0}
-  .rebuilt-size-chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:34px;padding:6px 9px;border:1px solid #d6dce4;border-radius:999px;background:#fff;color:#111827;font-size:12px;font-weight:850;line-height:1}
-  .rebuilt-price-seller{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin-top:auto;padding-top:12px;border-top:1px solid #e8edf3}
-  .rebuilt-price{flex:0 0 auto;margin:0;padding:10px 14px;border-radius:12px;background:#edf5ff;color:#0755c9;font-size:clamp(24px,2.5vw,31px);line-height:1;font-weight:950;white-space:nowrap}
-  .rebuilt-seller{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;color:#253247;font-size:13px;font-weight:850}
-  .rebuilt-seller img,.rebuilt-seller-fallback{width:36px;height:36px;min-width:36px;border-radius:50%;object-fit:cover}
-  .rebuilt-seller-fallback{display:grid;place-items:center;background:#e8f1fb;color:#1456a0;font-weight:900}
-  .rebuilt-seller>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .rebuilt-product-actions{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;min-width:0;padding-top:13px;border-top:1px solid #e8edf3}
-  .rebuilt-couriers{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
-  .rebuilt-couriers>strong{color:#26364c;font-size:14px;font-weight:900}
-  .rebuilt-couriers>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;width:100%}
-  .rebuilt-couriers span{flex:0 0 auto;padding:8px 13px;border:1px solid #d8e0ea;border-radius:999px;background:#fff;color:#172b46;font-size:12px;font-weight:800;white-space:nowrap}
-  .rebuilt-stock-button,.rebuilt-message-button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-width:0;min-height:52px;padding:10px 14px;border:1px solid #075ce5;border-radius:13px;background:#075ce5;color:#fff;box-sizing:border-box;text-align:center;text-decoration:none;font-size:15px;line-height:1.15;font-weight:900}
-  .rebuilt-stock-button.is-disabled{opacity:.65;cursor:not-allowed}
-  .rebuilt-lock-icon{font-size:19px;line-height:1}
-  .rebuilt-message-button svg{width:19px;height:19px;flex:0 0 19px}
-  .rebuilt-message-button b{font-size:17px}
-  .rebuilt-message-button.is-disabled{opacity:.6;cursor:not-allowed}
-  .rebuilt-report-button{grid-column:1/-1;justify-self:end;align-self:center;padding:2px 0;border:0;background:transparent;color:#657181;font-size:11px;font-weight:750;text-decoration:underline;cursor:pointer}
   @media(max-width:640px){
-    /* Mobile card: title and badges span the card; photo and size panel sit side by side. */
-    .product-grid-rebuilt{gap:14px}
-    .marketplace-page .product-card.product-card-rebuilt{
-      display:grid!important;
-      grid-template-columns:minmax(0,36%) minmax(0,64%)!important;
-      grid-template-rows:auto auto auto auto!important;
-      align-items:start!important;
-      gap:9px!important;
-      padding:11px!important;
-      border-radius:18px!important;
-      overflow:hidden!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-photo-column{
-      grid-column:1!important;grid-row:3!important;
-      display:flex!important;flex-direction:column!important;
-      align-items:flex-start!important;gap:7px!important;
-      width:100%!important;min-width:0!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-on-hand{
-      position:static!important;display:inline-flex!important;
-      align-items:center!important;align-self:flex-start!important;
-      padding:6px 9px!important;font-size:10px!important;
-      white-space:nowrap!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-product-photo{
-      width:100%!important;min-width:0!important;min-height:0!important;
-      aspect-ratio:4/5!important;margin:0!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-product-image{object-fit:cover!important}
-    .marketplace-page .product-card-rebuilt .rebuilt-product-details{display:contents!important}
-    .marketplace-page .product-card-rebuilt .rebuilt-title{
-      grid-column:1/-1!important;grid-row:1!important;
-      font-size:17px!important;line-height:1.2!important;
-      margin:0!important;overflow-wrap:anywhere!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-tags{
-      grid-column:1/-1!important;grid-row:2!important;
-      display:flex!important;flex-flow:row wrap!important;
-      align-items:center!important;gap:6px!important;
-      min-width:0!important;max-width:100%!important;
-      overflow:visible!important;white-space:normal!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-tags .rebuilt-tag-pill{
-      display:inline-flex!important;flex:0 0 auto!important;
-      align-items:center!important;min-height:27px!important;
-      padding:5px 8px!important;font-size:10px!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-sizes{
-      grid-column:2!important;grid-row:3!important;
-      display:flex!important;flex-direction:column!important;
-      width:100%!important;min-width:0!important;
-      gap:5px!important;font-size:11px!important;line-height:1.3!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-sizes strong{font-size:12px!important}
-    .marketplace-page .product-card-rebuilt .rebuilt-size-rows{
-      display:flex!important;flex-direction:column!important;
-      width:100%!important;min-width:0!important;
-      border:1px solid #e0e6ee!important;border-radius:13px!important;
-      overflow:hidden!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-size-row{
-      display:grid!important;
-      grid-template-columns:minmax(0,62px) minmax(0,1fr)!important;
-      align-items:center!important;gap:4px!important;
-      width:100%!important;min-width:0!important;padding:7px 5px!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-size-system{
-      font-size:10px!important;line-height:1.15!important;
-      overflow-wrap:anywhere!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-size-values{
-      display:flex!important;flex-flow:row wrap!important;
-      align-items:center!important;justify-content:flex-start!important;
-      gap:4px!important;width:100%!important;min-width:0!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-size-chip{
-      display:inline-flex!important;flex:0 0 auto!important;
-      min-width:27px!important;min-height:26px!important;
-      padding:4px 5px!important;font-size:10px!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-price-seller{
-      grid-column:1/-1!important;grid-row:4!important;
-      display:flex!important;align-items:center!important;
-      justify-content:space-between!important;gap:8px!important;
-      width:100%!important;min-width:0!important;
-      margin:0!important;padding-top:9px!important;
-      border-top:1px solid #e8edf3!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-price{
-      font-size:22px!important;padding:8px 10px!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-seller{
-      display:flex!important;max-width:58%!important;
-      gap:5px!important;font-size:10px!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-seller img,
-    .marketplace-page .product-card-rebuilt .rebuilt-seller-fallback{
-      width:27px!important;height:27px!important;min-width:27px!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-product-actions{
-      grid-column:1/-1!important;grid-row:5!important;
-      display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-      align-items:center!important;gap:8px!important;width:100%!important;
-      min-width:0!important;padding-top:9px!important;
-      border-top:1px solid #e8edf3!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-couriers,
-    .marketplace-page .product-card-rebuilt .rebuilt-report-button{grid-column:1/-1!important}
-    .marketplace-page .product-card-rebuilt .rebuilt-couriers{
-      display:flex!important;flex-direction:column!important;
-      align-items:flex-start!important;gap:6px!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-couriers>strong{font-size:11px!important}
-    .marketplace-page .product-card-rebuilt .rebuilt-couriers>div{
-      display:flex!important;flex-wrap:nowrap!important;gap:7px!important;
-      width:100%!important;min-width:0!important;overflow-x:auto!important;
-      overflow-y:hidden!important;scrollbar-width:none!important;
-      padding:2px 1px 6px!important;-webkit-overflow-scrolling:touch!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-couriers>div::-webkit-scrollbar{display:none!important}
-    .marketplace-page .product-card-rebuilt .rebuilt-couriers span{
-      flex:0 0 auto!important;padding:6px 9px!important;font-size:10px!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-stock-button,
-    .marketplace-page .product-card-rebuilt .rebuilt-message-button{
-      display:flex!important;align-items:center!important;justify-content:center!important;
-      width:100%!important;min-width:0!important;min-height:43px!important;
-      padding:7px 5px!important;font-size:11px!important;line-height:1.15!important;
-      gap:5px!important;white-space:normal!important;text-align:center!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-stock-button span:last-child{
-      font-size:11px!important;transform:none!important;white-space:normal!important;
-    }
-    .marketplace-page .product-card-rebuilt .rebuilt-report-button{
-      justify-self:end!important;font-size:9px!important;
-    }
-  }
-    .product-card-rebuilt{grid-template-columns:minmax(105px,32%) minmax(0,1fr)!important;gap:10px!important;padding:10px!important;border-radius:18px!important}
-    .rebuilt-photo-column{gap:7px}
-    .rebuilt-on-hand{padding:6px 10px;font-size:10px}
-    .rebuilt-product-details{gap:8px;padding:0}
-    .rebuilt-title{font-size:16px;line-height:1.2}
-    .rebuilt-tags{gap:5px}
-    .rebuilt-tags .rebuilt-tag-pill{min-height:26px;padding:5px 7px!important;font-size:9px!important;gap:4px}
-    .rebuilt-tags .rebuilt-tag-pill b{font-size:10px}
-    .rebuilt-sizes{gap:5px;font-size:11px;line-height:1.3}
-    .rebuilt-sizes strong{font-size:12px}
-    .rebuilt-size-row{grid-template-columns:minmax(64px,78px) minmax(0,1fr);gap:5px;padding:6px}
-    .rebuilt-size-system{font-size:10px}
-    .rebuilt-size-values{gap:4px}
-    .rebuilt-size-chip{min-width:29px;min-height:27px;padding:4px 6px;font-size:10px}
-    .rebuilt-price-seller{gap:6px;padding-top:8px;flex-wrap:wrap}
-    .rebuilt-price{font-size:21px;padding:8px 10px}
-    .rebuilt-seller{gap:5px;font-size:10px;max-width:100%}
-    .rebuilt-seller img,.rebuilt-seller-fallback{width:27px;height:27px;min-width:27px}
-    .rebuilt-product-actions{gap:8px;padding-top:9px}
-    .rebuilt-couriers>strong{font-size:11px}
-    .rebuilt-couriers>div{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px 1px 6px;-webkit-overflow-scrolling:touch}
-    .rebuilt-couriers>div::-webkit-scrollbar{display:none}
-    .rebuilt-couriers span{padding:6px 9px;font-size:10px}
-    .rebuilt-stock-button,.rebuilt-message-button{min-height:43px;padding:7px 6px;font-size:11px;gap:5px}
-    .rebuilt-lock-icon{font-size:14px}
-    .rebuilt-message-button svg{width:15px;height:15px;flex-basis:15px}
-    .rebuilt-report-button{font-size:9px}
+    .smp-card-grid{gap:14px}
+    .smp-product-card{gap:9px;padding:11px;border-radius:17px}
+    .smp-card-heading{gap:7px}
+    .smp-status-badge{padding:6px 10px;font-size:10px}
+    .smp-product-title{font-size:18px;line-height:1.2}
+    .smp-tag-list{gap:5px}
+    .smp-tag{min-height:26px;padding:5px 7px;font-size:9px;gap:4px}
+    .smp-tag b{font-size:10px}
+    .smp-main-content{grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:9px;align-items:start}
+    .smp-photo-wrap{min-height:0;aspect-ratio:4/5;border-radius:12px}
+    .smp-size-section{gap:5px}
+    .smp-size-heading{font-size:12px}
+    .smp-size-table{border-radius:11px}
+    .smp-size-row{grid-template-columns:minmax(0,68px) minmax(0,1fr);gap:4px;padding:7px 5px}
+    .smp-size-label{gap:4px;font-size:10px;line-height:1.15}
+    .smp-size-label span{font-size:15px}
+    .smp-size-chips{gap:4px}
+    .smp-size-chip{min-width:27px;min-height:26px;padding:4px 5px;font-size:10px}
+    .smp-price-row{gap:7px;padding-top:8px}
+    .smp-price{padding:8px 10px;font-size:21px}
+    .smp-seller{gap:5px;font-size:10px;max-width:58%}
+    .smp-seller img,.smp-seller-fallback{width:27px;height:27px;min-width:27px}
+    .smp-card-footer{gap:9px;padding-top:8px}
+    .smp-delivery{gap:6px}
+    .smp-delivery>strong{font-size:11px}
+    .smp-courier-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+    .smp-courier-list::-webkit-scrollbar{display:none}
+    .smp-courier-list span{padding:6px 9px;font-size:10px}
+    .smp-actions{gap:7px}
+    .smp-stock-button,.smp-message-button{min-height:43px;padding:7px 5px;font-size:10px;gap:5px}
+    .smp-message-button svg{width:15px;height:15px;flex-basis:15px}
+    .smp-report-button{font-size:9px}
   }
 
       `}
