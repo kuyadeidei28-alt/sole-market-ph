@@ -43,6 +43,15 @@ export const shoeSizeCharts: Record<string, BrandChart> = {
   Salomon: { source: "https://www.salomon.com/en-us/sizingchart?category=unisex-footwear&gender=men", rows: salomonRows }
 };
 
+export function formatBrandDisplaySize(value: string | null): string | null {
+  if (!value) return null;
+  const match = value.match(/^(\\d+)\\s+(1|2)\\/3$/);
+  if (!match) return value;
+  const whole = Number(match[1]);
+  const fraction = match[2] === "1" ? 1 / 3 : 2 / 3;
+  return (whole + fraction).toFixed(2);
+}
+
 export function getBrandSizeSource(brand: string): string | null {
   return shoeSizeCharts[brand]?.source ?? null;
 }
