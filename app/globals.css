@@ -6693,3 +6693,32 @@ html body .marketplace-page .product-bottom-compact .product-price {
   color: #172033 !important;
   border: 1px solid #eab308 !important;
 }
+
+
+/* Mobile-only compact marketplace filters; desktop layout remains unchanged. */
+.marketplace-mobile-filter-toggle,.mobile-filter-drawer{display:none}
+@media(max-width:640px){
+ .marketplace-page .marketplace-mobile-filter-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #e8edf5}
+ .marketplace-page .mobile-filter-button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:42px;padding:9px 12px;border:1px solid #dce6f4;border-radius:10px;background:#fff;color:#17243a;font-size:13px;font-weight:800}
+ .mobile-filter-button-main{display:inline-flex;align-items:center;gap:8px}
+ .mobile-filter-button-main>span:first-child{color:#075ce5;font-size:18px}
+ .mobile-filter-count{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#075ce5;color:#fff;font-size:10px}
+ .mobile-filter-chevron{color:#075ce5;font-size:18px;line-height:1}
+ .mobile-filter-result-count{color:#687386;font-size:11px;font-weight:700}
+ .marketplace-page .mobile-filter-drawer{display:block;margin-top:10px;padding:12px;border:1px solid #e2e9f3;border-radius:12px;background:#fbfcfe}
+ .mobile-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 9px}
+ .mobile-filter-field{display:flex;min-width:0;flex-direction:column;gap:6px;color:#475569;font-size:11px;font-weight:750}
+ .mobile-filter-field .marketplace-filter-select,.mobile-filter-field input{width:100%;min-width:0;min-height:40px;padding:9px 10px;border:1px solid #dbe3ee;border-radius:8px;background:#fff;color:#17243a;font-size:12px;font-weight:600}
+ .mobile-price-inputs{display:flex;align-items:center;gap:6px}
+ .mobile-price-inputs input{width:calc(50% - 8px)}
+ .mobile-price-inputs span{color:#94a3b8}
+ .mobile-near-me-button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;margin-top:12px;border:1px solid #cbdcf6;border-radius:9px;background:#eff6ff;color:#075ce5;font-size:12px;font-weight:800}
+ .mobile-near-me-button.is-active{border-color:#075ce5;background:#e5efff}
+ .mobile-near-me-note,.mobile-near-me-status{margin:7px 0 0;color:#7b8798;font-size:10px;line-height:1.45}
+ .mobile-near-me-status{color:#24508e;font-weight:700}
+ .mobile-filter-actions{display:flex;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid #e7edf5}
+ .mobile-filter-actions button{flex:1;min-height:40px;border-radius:9px;font-size:12px;font-weight:800}
+ .mobile-filter-clear{border:1px solid #dbe3ee;background:#fff;color:#526176}
+ .mobile-filter-apply{border:1px solid #075ce5;background:#075ce5;color:#fff}
+ .marketplace-page .marketplace-desktop-filters,.marketplace-page .marketplace-filter-footer{display:none}
+}
