@@ -6742,3 +6742,24 @@ html body .marketplace-page .product-bottom-compact .product-price {
 @media(min-width:641px){
  .marketplace-page .mobile-sort-control{display:none}
 }
+
+
+/* Disabled stock action uses the same blue button appearance as Message Seller. */
+.smp-v2-actions .smp-v2-stock-button.smp-v2-disabled,
+.smp-v2-actions button.smp-v2-stock-button:disabled{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;min-height:41px!important;height:auto!important;
+ margin:0!important;padding:6px 8px!important;box-sizing:border-box!important;
+ border:1px solid #075ce5!important;border-radius:11px!important;
+ background:#075ce5!important;color:#fff!important;
+ font-family:inherit!important;font-size:10px!important;font-weight:800!important;line-height:1.15!important;
+ text-align:center!important;text-decoration:none!important;white-space:normal!important;
+ opacity:1!important;filter:none!important;box-shadow:none!important;
+ cursor:not-allowed!important;-webkit-appearance:none!important;appearance:none!important;
+}
+.smp-v2-actions .smp-v2-stock-button.smp-v2-disabled span,
+.smp-v2-actions button.smp-v2-stock-button:disabled span{color:#fff!important;font-size:16px!important}
+@media(min-width:900px){
+ .smp-v2-actions .smp-v2-stock-button.smp-v2-disabled,
+ .smp-v2-actions button.smp-v2-stock-button:disabled{min-height:50px!important;font-size:14px!important}
+}
