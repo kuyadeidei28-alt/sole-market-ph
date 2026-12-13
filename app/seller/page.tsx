@@ -254,7 +254,7 @@ export default function Seller() {
       setMessage("");
       setSuccessStatus(createdProduct?.status === "approved" ? "approved" : "pending");
 
-      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setListingType("on_hand"); setEstimatedArrival(""); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
+      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setListingType("on_hand"); setEstimatedArrival(""); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], "US Youth": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
       setDescription(""); setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
