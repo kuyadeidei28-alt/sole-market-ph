@@ -2564,11 +2564,11 @@ export default function Home() {
     .smp-v2-size-row{height:auto!important;min-height:0!important;flex:0 0 auto!important}
     .smp-v2-size-heading{font-size:11px!important;line-height:1.15!important}
     /* Restore previous compact size chips and original rounded-circle appearance. */
-    .smp-v2-size-row{grid-template-columns:minmax(0,25%) minmax(0,1fr)!important;gap:3px!important;padding:5px 4px!important}
-    .smp-v2-size-label{font-size:8px!important;line-height:1.1!important}
-    .smp-v2-size-label span{font-size:12px!important}
-    .smp-v2-size-chips{gap:3px!important}
-    .smp-v2-size-chip{min-width:23px!important;min-height:23px!important;padding:3px!important;font-size:8px!important}
+    .smp-v2-size-row{grid-template-columns:minmax(0,25%) minmax(0,1fr)!important;gap:4px!important;min-height:43px!important;padding:8px 5px!important;align-items:center!important}
+    .smp-v2-size-label{font-size:9px!important;line-height:1.15!important;align-items:center!important}
+    .smp-v2-size-label span{font-size:13px!important}
+    .smp-v2-size-chips{gap:4px!important;align-items:center!important}
+    .smp-v2-size-chip{min-width:28px!important;min-height:28px!important;padding:4px!important;font-size:9px!important;align-items:center!important;justify-content:center!important}
     .smp-v2-photo-column{gap:4px!important}
     .smp-v2-price{padding:6px 4px!important;font-size:clamp(15px,4.6vw,18px)!important}
     .smp-v2-card-footer{gap:5px!important;padding-top:5px!important}
