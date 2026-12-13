@@ -10,17 +10,16 @@ export default function Seller() {
   const [brand, setBrand] = useState("Nike");
   const [listingType, setListingType] = useState<"on_hand">("on_hand");
   const [estimatedArrival, setEstimatedArrival] = useState("");
-  type ShoeSizeSystem = "US Men" | "US Women" | "US Youth" | "EU" | "UK";
+  type ShoeSizeSystem = "US Men" | "US Women" | "EU" | "UK";
   const [selectedSizeSystems, setSelectedSizeSystems] = useState<ShoeSizeSystem[]>(["US Men"]);
   const [activeSizeSystem, setActiveSizeSystem] = useState<ShoeSizeSystem>("US Men");
   const [sizeSelections, setSizeSelections] = useState<Record<ShoeSizeSystem, string[]>>({
-    "US Men": [], "US Women": [], "US Youth": [], EU: [], UK: []
+    "US Men": [], "US Women": [], EU: [], UK: []
   });
   const [customSize, setCustomSize] = useState("");
   const standardSizes: Record<ShoeSizeSystem, string[]> = {
     "US Men": Array.from({ length: 23 }, (_, i) => String(4 + i * 0.5)),
     "US Women": Array.from({ length: 17 }, (_, i) => String(5 + i * 0.5)),
-    "US Youth": Array.from({ length: 13 }, (_, i) => (1 + i * 0.5).toString() + "Y"),
     EU: Array.from({ length: 16 }, (_, i) => String(35 + i)),
     UK: Array.from({ length: 23 }, (_, i) => String(3 + i * 0.5))
   };
@@ -40,9 +39,8 @@ export default function Seller() {
     setCustomSize("");
   }
   function addCustomSize() {
-    const value = customSize.trim().replace(/^(US\s*Men|US\s*Women|US\s*Youth|EU|UK)\s*/i, "").toUpperCase();
-    const valid = activeSizeSystem === "US Youth" ? /^\d+(?:\.\d+)?Y$/.test(value) : /^\d+(?:\.\d+)?$/.test(value);
-    if (!value || !valid || sizeSelections[activeSizeSystem].includes(value)) return;
+    const value = customSize.trim().replace(/^(US\s*Men|US\s*Women|EU|UK)\s*/i, "");
+    if (!value || !/^\d+(?:\.\d+)?$/.test(value) || sizeSelections[activeSizeSystem].includes(value)) return;
     setSizeSelections(current => ({ ...current, [activeSizeSystem]: [...current[activeSizeSystem], value] }));
     setCustomSize("");
   }
@@ -254,7 +252,7 @@ export default function Seller() {
       setMessage("");
       setSuccessStatus(createdProduct?.status === "approved" ? "approved" : "pending");
 
-      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setListingType("on_hand"); setEstimatedArrival(""); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], "US Youth": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
+      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setListingType("on_hand"); setEstimatedArrival(""); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
       setDescription(""); setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
@@ -335,9 +333,9 @@ export default function Seller() {
               </div>
               <div className="listing-field listing-field-full">
                 <label>Available Sizes <em>*</em></label>
-                <small style={{display:"block",marginBottom:10}}>Select the actual available sizes. Choose Men, Women, Youth, or any combination. Youth sizes use Y (for example, 4Y or 5Y).</small>
+                <small style={{display:"block",marginBottom:10}}>Select the actual available sizes. Choose Men, Women, or both.</small>
                 <div role="group" aria-label="Select shoe size systems" className="listing-size-systems">
-                  {(["US Men", "US Women", "US Youth"] as const).map(system => {
+                  {(["US Men", "US Women"] as const).map(system => {
                     const selected = selectedSizeSystems.includes(system);
                     const active = activeSizeSystem === system;
                     return <button key={system} type="button" aria-pressed={selected} onClick={() => {
@@ -356,10 +354,10 @@ export default function Seller() {
                 </div>
                 <small style={{display:"block",marginTop:8,marginBottom:-3}}>Custom size for: <strong>{activeSizeSystem}</strong></small>
                 <div className="listing-custom-size">
-                  <input aria-label="Custom shoe size" inputMode="decimal" value={customSize} onChange={e => setCustomSize(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addCustomSize(); } }} placeholder={activeSizeSystem === "US Youth" ? "Add youth size (e.g. 4Y, 5Y, 6.5Y)" : "Add custom size (e.g. 17, 18, 18.5)"} />
+                  <input aria-label="Custom shoe size" inputMode="decimal" value={customSize} onChange={e => setCustomSize(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addCustomSize(); } }} placeholder="Add custom size (e.g. 17, 18, 18.5)" />
                   <button type="button" onClick={addCustomSize} disabled={!customSize.trim()}>+ Add</button>
                 </div>
-                {customSize.trim() && !(activeSizeSystem === "US Youth" ? /^\d+(?:\.\d+)?Y$/i.test(customSize.trim()) : /^\d+(?:\.\d+)?$/.test(customSize.trim())) && <small style={{color:"#B91C1C"}}>Enter a number only, such as 17 or 18.5.</small>}
+                {customSize.trim() && !/^\d+(?:\.\d+)?$/.test(customSize.trim()) && <small style={{color:"#B91C1C"}}>Enter a number only, such as 17 or 18.5.</small>}
                 <div className="listing-selected-sizes"><strong>Selected:</strong> {groupedSelectedSizes.length ? groupedSelectedSizes.join("  |  ") : "No sizes selected yet"}</div>
               </div>
               <div className="listing-field">
