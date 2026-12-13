@@ -241,7 +241,7 @@ export default function SubscriptionPage() {
       } catch (refreshError) {
         console.error("Payment saved, but history refresh failed:", refreshError);
       }
-    } catch (e: any) {
+    } catch (e: unknown) {
       console.error("PAYMENT SUBMISSION ERROR:", e);
 
       if (objectPath) {
@@ -310,7 +310,7 @@ export default function SubscriptionPage() {
               </summary>
               <div style={{margin:"14px 0 2px 30px",padding:"12px 14px",borderRadius:10,background:"#f8fafc",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:8}}>
                 <span style={{color:"#64748b",fontSize:14}}>Valid until</span>
-                <strong style={{fontSize:14,color:"#172033"}}>{current ? new Date(current.expires_at).toLocaleString() : "No active subscription"}</strong>
+                <strong style={{fontSize:14,color:"#172033"}}>{current?.expires_at ? new Date(current.expires_at).toLocaleString() : "No active subscription"}</strong>
               </div>
             </details>
             <div className="subscription-notice"><span className="subscription-notice-icon">ⓘ</span><p>{!enabled ? "Subscription payments are currently disabled." : "Your selected plan is reviewed manually. Your membership and listing border update automatically after admin approval."}</p></div>
