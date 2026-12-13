@@ -668,7 +668,8 @@ export default function Home() {
                               const belongsInTab=isYouthTab?gender==="youth":gender!=="youth";
                               const canConvert=gender!=="other" && gender!=="youth" && !!getBrandSizeSource(p.brand || "");
                               const shown=belongsInTab?originalSizes.map(size=>({original:size,display:canConvert?convertBrandSize(p.brand || "",sourceGender,size,sizeDisplaySystem as ShoeSizeDisplay):null})).filter(item=>sizeDisplaySystem==="US"||sizeDisplaySystem==="Youth"||!canConvert||item.display!==null):[];
-                              if(!belongsInTab) return null;\n                              return <div className={`smp-v2-size-row smp-v2-size-${gender}`} key={`${p.id}-${system}-${index}`}>
+                              if(!belongsInTab) return null;
+                              return <div className={`smp-v2-size-row smp-v2-size-${gender}`} key={`${p.id}-${system}-${index}`}>
                                 <strong className="smp-v2-size-label"><span aria-hidden="true">{gender==="women"?"♀":gender==="men"?"♂":gender==="youth"?"♟":"•"}</span>{gender==="other"?system:gender==="youth"?"Youth":sourceGender}</strong>
                                 <div className="smp-v2-size-chips">{shown.map(item=><span className="smp-v2-size-chip" key={item.original} title={sizeDisplaySystem==="US"||sizeDisplaySystem==="Youth"?item.original:`US ${sourceGender} ${item.original}`}>{sizeDisplaySystem==="US"||sizeDisplaySystem==="Youth"?item.original:formatBrandDisplaySize(item.display) ?? item.original}{sizeDisplaySystem!=="US"&&sizeDisplaySystem!=="Youth"&&item.display?<small style={{display:"block",fontSize:8,fontWeight:700,opacity:.7}}>US {item.original}</small>:null}</span>)}</div>
                               </div>;
