@@ -593,7 +593,7 @@ export default function Home() {
                         {sellerMemberships[p.seller_id]==="silver"?(
                           <Link className="smp-v2-stock-button" href={`/seller-stock/${p.seller_id}`}><span aria-hidden="true">◇</span>View Seller's Stock</Link>
                         ):(
-                          <div className="smp-v2-stock-button smp-v2-disabled" aria-disabled="true" title="Active Silver membership required"><span aria-hidden="true">◇</span>View Seller's Stock</div>
+                          <button type="button" className="smp-v2-stock-button smp-v2-disabled" disabled title="Active Silver membership required"><span aria-hidden="true">◇</span>View Seller's Stock</button>
                         )}
                         {p.messenger_url?(
                           <a className="smp-v2-message-button" href={p.messenger_url} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/><path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/></svg>Message Seller ↗</a>
