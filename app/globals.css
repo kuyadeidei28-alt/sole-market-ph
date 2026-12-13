@@ -6783,3 +6783,27 @@ html body .marketplace-page .product-bottom-compact .product-price {
 @media(min-width:641px){
  .smp-v2-courier-list{gap:9px!important}
 }
+
+
+/* SOLE MARKET PH marketplace finishing polish: clearer courier swipe and
+   keep the floating theme control clear of listing actions/report links. */
+.marketplace-page .smp-v2-delivery{position:relative!important;min-width:0!important}
+.marketplace-page .smp-v2-courier-list{padding-right:24px!important}
+.marketplace-page .smp-v2-delivery::after{
+ content:"›";position:absolute;right:0;top:50%;transform:translateY(-50%);
+ display:flex;align-items:center;justify-content:center;width:23px;height:27px;
+ border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.72),#fff 38%);
+ color:#075ce5;font-size:22px;font-weight:900;line-height:1;
+ pointer-events:none;
+}
+@media(max-width:640px){
+ body:has(.marketplace-page) .theme-switch{
+   right:14px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;
+   top:auto!important;width:40px!important;height:40px!important;
+   min-width:40px!important;min-height:40px!important;border-radius:50%!important;
+   box-shadow:0 5px 14px rgba(7,92,229,.22)!important;
+ }
+ .marketplace-page .smp-v2-product-card{
+   box-shadow:0 3px 12px rgba(22,112,232,.075)!important;
+ }
+}
