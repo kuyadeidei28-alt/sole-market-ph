@@ -42,7 +42,7 @@ export default function TermsPage() {
               <div><h2>{index + 1}. {heading}</h2><p>{body}</p></div>
             </section>
           ))}
-          <div className="terms-use-related">For more information, read our <Link href="/privacy">Privacy Policy</Link>, <Link href="/community-guidelines">Community Guidelines</Link>, or contact <Link href="/support">Support</Link>.</div>
+          <div className="terms-use-related">For more information, read our <Link href="/privacy-policy">Privacy Policy</Link>, <Link href="/community-guidelines">Community Guidelines</Link>, or contact <Link href="/support">Support</Link>.</div>
         </article>
         <footer className="terms-use-footer"><span>SOLE MARKET PH</span><span>Clear terms. Safer marketplace connections.</span></footer>
       </div>
