@@ -343,10 +343,10 @@ export default function Seller() {
                   })}
                 </div>
                 <small style={{display:"block",marginBottom:8,color:"#64748b",fontWeight:700}}>{activeSizeSystem} sizes</small>
-                <div ref={sizeSliderRef} className="listing-size-grid" role="group" aria-label={activeSizeSystem + " sizes; swipe horizontally to browse"}>
+                <div ref={sizeSliderRef} className="listing-size-grid" role="group" aria-label={activeSizeSystem + " sizes; swipe horizontally to browse"} style={{display:"flex",flexWrap:"nowrap",gap:8,width:"100%",maxWidth:"100%",overflowX:"auto",overflowY:"hidden",padding:"2px 1px 10px",scrollSnapType:"x mandatory",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
                   {standardSizes[activeSizeSystem].map(value => {
                     const active = sizeSelections[activeSizeSystem].includes(value);
-                    return <button key={value} type="button" aria-pressed={active} onClick={() => setSizeSelections(current => ({ ...current, [activeSizeSystem]: active ? current[activeSizeSystem].filter(item => item !== value) : [...current[activeSizeSystem], value] }))} className={active ? "listing-size-option active" : "listing-size-option"}>{value}{active && <span aria-hidden="true"> ✓</span>}</button>;
+                    return <button key={value} type="button" aria-pressed={active} onClick={() => setSizeSelections(current => ({ ...current, [activeSizeSystem]: active ? current[activeSizeSystem].filter(item => item !== value) : [...current[activeSizeSystem], value] }))} className={active ? "listing-size-option active" : "listing-size-option"} style={{flex:"0 0 54px",width:54,minWidth:54,flexShrink:0,scrollSnapAlign:"start"}}>{value}{active && <span aria-hidden="true"> ✓</span>}</button>;
                   })}
                 </div>
                 <small style={{display:"block",marginTop:8,marginBottom:-3}}>Custom size for: <strong>{activeSizeSystem}</strong></small>
