@@ -5,7 +5,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 import { fetchPHCityMunicipalities, normalizeLocationName } from "@/lib/philippine-locations";
-import { convertBrandSize, getBrandSizeSource, type ShoeSizeDisplay } from "@/lib/shoe-size-charts";
+import { convertBrandSize, formatBrandDisplaySize, getBrandSizeSource, type ShoeSizeDisplay } from "@/lib/shoe-size-charts";
 
 type Announcement = { id: string; title: string; body: string; url: string; created_at: string };
 
@@ -652,7 +652,7 @@ export default function Home() {
                       <section className="smp-v2-size-section">
                         {p.size ? <>
                           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,flexWrap:"wrap"}}>
-                            <h4 className="smp-v2-size-heading">👟 Size Available</h4>
+                            <h4 className="smp-v2-size-heading">Size Available:</h4>
                             <div role="group" aria-label="Size display system" style={{display:"inline-flex",padding:2,border:"1px solid #dbe4f0",borderRadius:999,background:"#fff"}}>
                               {(["US","UK","EU"] as const).map(system=><button key={system} type="button" aria-pressed={sizeDisplaySystem===system} onClick={()=>setSizeDisplaySystem(system)} style={{minWidth:35,padding:"5px 8px",border:0,borderRadius:999,background:sizeDisplaySystem===system?"#075ce5":"transparent",color:sizeDisplaySystem===system?"#fff":"#26364c",fontSize:10,fontWeight:900,cursor:"pointer"}}>{system}</button>)}
                             </div>
