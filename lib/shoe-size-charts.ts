@@ -1,7 +1,7 @@
-export type ShoeSizeDisplay = "US" | "UK" | "EU";
+export type ShoeSizeDisplay = "US" | "UK" | "EU" | "CM";
 export type ShoeSizeGender = "Men" | "Women";
 
-type SizeRow = { men: string; women: string; uk: string; eu: string };
+type SizeRow = { men: string; women: string; uk: string; eu: string; cm: string };
 type BrandChart = { source: string; rows: SizeRow[] };
 
 const nikeRows: SizeRow[] = [
@@ -14,7 +14,7 @@ const nikeRows: SizeRow[] = [
   ["15.5","17","14.5","50"],["16","17.5","15","50.5"],["16.5","18","15.5","51"],["17","18.5","16","51.5"],
   ["17.5","19","16.5","52"],["18","19.5","17","52.5"],["18.5","20","17.5","53"],["19","20.5","18","53.5"],
   ["19.5","21","18.5","54"],["20","21.5","19","54.5"],["20.5","22","19.5","55"],["21","22.5","20","55.5"]
-].map(([men,women,uk,eu])=>({men,women,uk,eu}));
+].map(([men,women,uk,eu], index)=>({men,women,uk,eu,cm:["21.6","22.1","22.4","22.9","23.3","23.7","24.1","24.6","24.9","25.4","25.9","26.2","26.7","27.1","27.5","27.9","28.4","28.7","29.2","29.7","30.0","30.5","31.0","31.3","31.8","32.2","32.5","33.0","33.5","33.8","34.3","34.8","35.1","35.6","36.0","36.4","36.8","37.3"][index]}));
 
 const adidasRows: SizeRow[] = [
   ["4","5","3.5","36"],["4.5","5.5","4","36 2/3"],["5","6","4.5","37 1/3"],["5.5","6.5","5","38"],
@@ -24,7 +24,7 @@ const adidasRows: SizeRow[] = [
   ["12","13","11.5","46 2/3"],["12.5","13.5","12","47 1/3"],["13","14","12.5","48"],["13.5","14.5","13","48 2/3"],
   ["14","15","13.5","49 1/3"],["14.5","15.5","14","50"],["15","--","14.5","50 2/3"],["16","--","15","51 1/3"],
   ["17","--","16","52 2/3"],["18","--","17","53 1/3"],["19","--","18","54 2/3"],["20","--","19","55 2/3"]
-].map(([men,women,uk,eu])=>({men,women,uk,eu}));
+].map(([men,women,uk,eu], index)=>({men,women,uk,eu,cm:["22.1","22.5","22.9","23.3","23.8","24.2","24.6","25.0","25.5","25.9","26.3","26.7","27.1","27.6","28.0","28.4","28.8","29.3","29.7","30.1","30.5","31.0","31.4","31.8","32.6","33.5","34.3","35.2"][index]}));
 
 
 const salomonRows: SizeRow[] = [
@@ -34,7 +34,7 @@ const salomonRows: SizeRow[] = [
   ["10","11","9.5","44"],["10.5","11.5","10","44 2/3"],["11","12","10.5","45 1/3"],["11.5","12.5","11","46"],
   ["12","13","11.5","46 2/3"],["12.5","13.5","12","47 1/3"],["13","14","12.5","48"],["13.5","14.5","13","48 2/3"],
   ["14","15","13.5","49 1/3"],["14.5","15.5","14","50"],["15","16","14.5","50 2/3"]
-].map(([men,women,uk,eu])=>({men,women,uk,eu}));
+].map(([men,women,uk,eu], index)=>({men,women,uk,eu,cm:["21.5","22","22.5","23","23.5","24","24.5","25","25.5","26","26.5","27","27.5","28","28.5","29","29.5","30","30.5","31","31.5","32"][index] ?? ""}));
 
 export const shoeSizeCharts: Record<string, BrandChart> = {
   Nike: { source: "https://www.nike.com/ph/size-fit/unisex-footwear-mens-based", rows: nikeRows },
@@ -62,6 +62,6 @@ export function convertBrandSize(brand: string, gender: ShoeSizeGender, original
   if (!chart) return null;
   const row = chart.rows.find(item => item[gender.toLowerCase() as "men" | "women"] === original);
   if (!row) return null;
-  const value = display === "UK" ? row.uk : row.eu;
+  const value = display === "UK" ? row.uk : display === "EU" ? row.eu : row.cm;
   return value === "--" ? null : value;
 }
