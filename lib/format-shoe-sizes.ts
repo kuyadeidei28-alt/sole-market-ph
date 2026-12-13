@@ -18,11 +18,6 @@ export function formatSizeGroups(sizeValue: string | null | undefined): Formatte
       .map((value) => value.trim())
       .filter(Boolean);
 
-    const numericValues = sourceValues
-      .filter((value) => /^\d+(?:\.\d+)?$/.test(value))
-      .map(Number);
-    const hasHalfSizes = numericValues.some((value) => Math.abs(value * 2 - Math.round(value * 2)) < 1e-8 && Math.abs(value - Math.round(value)) > 1e-8);
-    const step = hasHalfSizes ? 0.5 : 1;
     const sorted = Array.from(new Set(sourceValues)).sort((a, b) => {
       const aNumeric = /^\d+(?:\.\d+)?$/.test(a);
       const bNumeric = /^\d+(?:\.\d+)?$/.test(b);
@@ -34,6 +29,7 @@ export function formatSizeGroups(sizeValue: string | null | undefined): Formatte
 
     const displayValues: string[] = [];
     let run: number[] = [];
+    let runStep: number | null = null;
     const flushRun = () => {
       if (run.length >= 3) {
         displayValues.push(`${run[0]}–${run[run.length - 1]}`);
@@ -41,6 +37,7 @@ export function formatSizeGroups(sizeValue: string | null | undefined): Formatte
         displayValues.push(...run.map(String));
       }
       run = [];
+      runStep = null;
     };
 
     for (const value of sorted) {
@@ -50,7 +47,14 @@ export function formatSizeGroups(sizeValue: string | null | undefined): Formatte
         continue;
       }
       const numeric = Number(value);
-      if (run.length && Math.abs(numeric - run[run.length - 1] - step) > 1e-8) flushRun();
+      if (run.length) {
+        const previous = run[run.length - 1];
+        const difference = numeric - previous;
+        const validStep = Math.abs(difference - 0.5) < 1e-8 ||
+          (Math.abs(difference - 1) < 1e-8 && Number.isInteger(previous) && Number.isInteger(numeric));
+        if (!validStep || (runStep !== null && Math.abs(difference - runStep) > 1e-8)) flushRun();
+        else if (runStep === null) runStep = difference;
+      }
       run.push(numeric);
     }
     flushRun();
