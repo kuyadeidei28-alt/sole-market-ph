@@ -76,6 +76,14 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [sort, setSort] = useState("newest");
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const [brandFilter, setBrandFilter] = useState("All Brands");
+  const [sizeFilter, setSizeFilter] = useState("");
+  const [conditionFilter, setConditionFilter] = useState("All Conditions");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [nearMeStatus, setNearMeStatus] = useState("");
+  const [nearMeActive, setNearMeActive] = useState(false);
   const [heroSlide, setHeroSlide] = useState(0);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -317,18 +325,56 @@ export default function Home() {
     else window.alert("Thank you. Your report has been submitted for admin review.");
   }
 
+  const brandOptions = useMemo(() => Array.from(new Set(products.map(p => String(p.brand || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)), [products]);
+  const activeMobileFilterCount = [category !== "All", brandFilter !== "All Brands", !!sizeFilter.trim(), conditionFilter !== "All Conditions", !!minPrice, !!maxPrice, province !== "All Provinces", cityMunicipality !== "All Cities / Municipalities"].filter(Boolean).length;
+
+  async function applyNearMe() {
+    if (!navigator.geolocation) { setNearMeStatus("Location is not supported by this browser."); return; }
+    setNearMeStatus("Getting your location…");
+    navigator.geolocation.getCurrentPosition(async position => {
+      try {
+        const { latitude, longitude } = position.coords;
+        const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`);
+        if (!response.ok) throw new Error("Location lookup failed.");
+        const result = await response.json();
+        const address = result.address || {};
+        const city = address.city || address.town || address.municipality || address.village || address.suburb || "";
+        const rawProvince = address.state || address.province || "";
+        const matchedProvince = provinceOptions.find(name => normalizeLocationName(name) === normalizeLocationName(rawProvince)) || (/metro manila|national capital region/i.test(rawProvince) ? "Metro Manila" : "");
+        if (matchedProvince) setProvince(matchedProvince);
+        if (city) setCityMunicipality(city);
+        setNearMeActive(true);
+        setNearMeStatus(city || matchedProvince ? `Showing sellers near ${[city, matchedProvince].filter(Boolean).join(", ")}.` : "We couldn't match your location to seller areas. Choose a province or city instead.");
+      } catch { setNearMeStatus("Unable to identify your area. Please choose a province or city."); }
+    }, error => {
+      setNearMeStatus(error.code === error.PERMISSION_DENIED ? "Location permission was not allowed." : "Unable to get your location. Please try again.");
+    }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+  }
+
+  function clearMobileFilters() {
+    setCategory("All"); setBrandFilter("All Brands"); setSizeFilter(""); setConditionFilter("All Conditions");
+    setMinPrice(""); setMaxPrice(""); setProvince("All Provinces"); setCityMunicipality("All Cities / Municipalities");
+    setNearMeActive(false); setNearMeStatus(""); setSort("newest");
+  }
+
   const filtered = useMemo(() => products.filter(p => {
     const searchable = `${p.title} ${p.brand || ""} ${p.description || ""} ${p.category || ""} ${p.seller_name || ""} ${p.seller_account_name || ""}`.toLowerCase();
     const matchesText = searchable.includes(query.toLowerCase().trim());
     const matchesCategory = category === "All" || p.category === category;
+    const matchesBrand = brandFilter === "All Brands" || normalizeLocationName(p.brand || "") === normalizeLocationName(brandFilter);
+    const matchesSize = !sizeFilter.trim() || String(p.size || "").toLowerCase().includes(sizeFilter.trim().toLowerCase());
+    const productCondition = String(p.shoe_condition || "").toLowerCase();
+    const matchesCondition = conditionFilter === "All Conditions" || productCondition.includes(conditionFilter.toLowerCase());
+    const matchesMinPrice = !minPrice || Number(p.price) >= Number(minPrice);
+    const matchesMaxPrice = !maxPrice || Number(p.price) <= Number(maxPrice);
     const matchesProvince = province === "All Provinces" || normalizeLocationName(sellerProvinceById[p.seller_id] || "") === normalizeLocationName(province);
     const matchesCity = cityMunicipality === "All Cities / Municipalities" || normalizeLocationName(sellerCityById[p.seller_id] || "") === normalizeLocationName(cityMunicipality);
-    return matchesText && matchesCategory && matchesProvince && matchesCity && !blockedSellerIds.includes(p.seller_id);
+    return matchesText && matchesCategory && matchesBrand && matchesSize && matchesCondition && matchesMinPrice && matchesMaxPrice && matchesProvince && matchesCity && !blockedSellerIds.includes(p.seller_id);
   }).sort((a, b) => {
     if (sort === "price-low") return Number(a.price) - Number(b.price);
     if (sort === "price-high") return Number(b.price) - Number(a.price);
     return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
-  }), [products, query, category, province, cityMunicipality, sellerProvinceById, sellerCityById, sort, blockedSellerIds]);
+  }), [products, query, category, brandFilter, sizeFilter, conditionFilter, minPrice, maxPrice, province, cityMunicipality, sellerProvinceById, sellerCityById, sort, blockedSellerIds]);
 
   return (
     <div className="marketplace-page">
@@ -420,39 +466,43 @@ export default function Home() {
               {query && <button className="clear-search" type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
             </div>
 
-            <div className="marketplace-filter-line marketplace-category-line">
-              <select id="marketplace-category" aria-label="Category" className="marketplace-filter-select" value={category} onChange={e => setCategory(e.target.value)}>
-                <option value="All">All Categories</option>
-                <option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option>
-              </select>
+            <div className="marketplace-mobile-filter-toggle">
+              <button type="button" className="mobile-filter-button" onClick={() => setShowMobileFilters(value => !value)} aria-expanded={showMobileFilters}>
+                <span className="mobile-filter-button-main"><span aria-hidden="true">☷</span> Filters {activeMobileFilterCount > 0 && <span className="mobile-filter-count">{activeMobileFilterCount}</span>}</span>
+                <span className="mobile-filter-chevron">{showMobileFilters ? "−" : "+"}</span>
+              </button>
+              <span className="mobile-filter-result-count">{filtered.length} {filtered.length === 1 ? "product" : "products"}</span>
             </div>
-
-            <section className="marketplace-location-panel" aria-label="Location filters">
-              <div className="marketplace-location-fields">
-                <label className="marketplace-location-field">
-                  <span>Province</span>
-                  <select className="marketplace-filter-select" aria-label="Province" value={province} onChange={e => { setProvince(e.target.value); setCityMunicipality("All Cities / Municipalities"); }}>
-                    <option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}
-                  </select>
-                </label>
-                <label className="marketplace-location-field">
-                  <span>City / Municipality</span>
-                  <select className="marketplace-filter-select" aria-label="City or Municipality" value={cityMunicipality} onChange={e => setCityMunicipality(e.target.value)}>
-                    <option>All Cities</option>{cityMunicipalityOptions.map(name => <option key={name} value={name}>{name}</option>)}
-                  </select>
-                </label>
+            {showMobileFilters && (
+              <div className="mobile-filter-drawer">
+                <div className="mobile-filter-grid">
+                  <label className="mobile-filter-field"><span>Category</span><select className="marketplace-filter-select" value={category} onChange={e => setCategory(e.target.value)}><option value="All">All Categories</option><option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option></select></label>
+                  <label className="mobile-filter-field"><span>Brand</span><select className="marketplace-filter-select" value={brandFilter} onChange={e => setBrandFilter(e.target.value)}><option>All Brands</option>{brandOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
+                  <label className="mobile-filter-field"><span>Shoe size</span><input className="marketplace-filter-select" value={sizeFilter} onChange={e => setSizeFilter(e.target.value)} placeholder="e.g. 8, 9, 42" inputMode="decimal" /></label>
+                  <label className="mobile-filter-field"><span>Condition</span><select className="marketplace-filter-select" value={conditionFilter} onChange={e => setConditionFilter(e.target.value)}><option>All Conditions</option><option value="Brand New">Brand New</option><option value="Pre-Loved">Pre-Loved</option><option value="Authentic">Authentic / Orig</option></select></label>
+                  <div className="mobile-filter-field mobile-price-field"><span>Price range (₱)</span><div className="mobile-price-inputs"><input value={minPrice} onChange={e => setMinPrice(e.target.value.replace(/[^0-9]/g, ""))} placeholder="Min" inputMode="numeric" aria-label="Minimum price" /><span>–</span><input value={maxPrice} onChange={e => setMaxPrice(e.target.value.replace(/[^0-9]/g, ""))} placeholder="Max" inputMode="numeric" aria-label="Maximum price" /></div></div>
+                  <label className="mobile-filter-field"><span>Province</span><select className="marketplace-filter-select" value={province} onChange={e => { setProvince(e.target.value); setCityMunicipality("All Cities / Municipalities"); setNearMeActive(false); }}><option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
+                  <label className="mobile-filter-field"><span>City / Municipality</span><select className="marketplace-filter-select" value={cityMunicipality} onChange={e => { setCityMunicipality(e.target.value); setNearMeActive(false); }}><option value="All Cities / Municipalities">All Cities / Municipalities</option>{cityMunicipalityOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
+                </div>
+                <button type="button" className={nearMeActive ? "mobile-near-me-button is-active" : "mobile-near-me-button"} onClick={applyNearMe}><span aria-hidden="true">⌖</span> {nearMeActive ? "Near Me Active" : "Near Me"}</button>
+                <p className="mobile-near-me-note">Uses your device location only after you allow permission. Matches sellers by city or province.</p>
+                {nearMeStatus && <p className="mobile-near-me-status" role="status">{nearMeStatus}</p>}
+                <div className="mobile-filter-actions"><button type="button" className="mobile-filter-clear" onClick={clearMobileFilters}>Clear all</button><button type="button" className="mobile-filter-apply" onClick={() => setShowMobileFilters(false)}>Apply filters</button></div>
               </div>
-            </section>
-
-            <div className="marketplace-filter-line marketplace-sort-line">
-              <select id="sort-listings" aria-label="Sort listings" className="marketplace-filter-select" value={sort} onChange={e => setSort(e.target.value)}>
-                <option value="newest">Newest First</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option>
-              </select>
+            )}
+            <div className="marketplace-desktop-filters">
+              <div className="marketplace-filter-line marketplace-category-line">
+                <select id="marketplace-category" aria-label="Category" className="marketplace-filter-select" value={category} onChange={e => setCategory(e.target.value)}>
+                  <option value="All">All Categories</option><option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option>
+                </select>
+              </div>
+              <section className="marketplace-location-panel" aria-label="Location filters"><div className="marketplace-location-fields">
+                <label className="marketplace-location-field"><span>Province</span><select className="marketplace-filter-select" aria-label="Province" value={province} onChange={e => { setProvince(e.target.value); setCityMunicipality("All Cities / Municipalities"); }}><option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
+                <label className="marketplace-location-field"><span>City / Municipality</span><select className="marketplace-filter-select" aria-label="City or Municipality" value={cityMunicipality} onChange={e => setCityMunicipality(e.target.value)}><option value="All Cities / Municipalities">All Cities</option>{cityMunicipalityOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
+              </div></section>
+              <div className="marketplace-filter-line marketplace-sort-line"><select id="sort-listings" aria-label="Sort listings" className="marketplace-filter-select" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest First</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select></div>
             </div>
-
-            <div className="marketplace-filter-footer">
-              <span className="listing-count">{filtered.length} {filtered.length === 1 ? "Product Found" : "Products Found"}</span>
-            </div>
+            <div className="marketplace-filter-footer"><span className="listing-count">{filtered.length} {filtered.length === 1 ? "Product Found" : "Products Found"}</span></div>
           </div>
 
           <div className="listing-type-switch" aria-label="Listing availability">
