@@ -195,7 +195,7 @@ const sections = [
     title: "Contact Us and Data Protection Officer",
     body: <>
       <p>For privacy questions, requests to exercise your rights, or concerns about how your personal information is handled, please use the official <Link href="/support">SOLE MARKET PH Support page</Link> and identify your message as a privacy request.</p>
-      <p>The platform operator's full registered legal name, business address, dedicated privacy email address, and the name or official contact details of its Data Protection Officer (DPO) must be clearly published here once confirmed. We have not inserted a guessed name, address, email, or phone number. These details should be completed and monitored before the policy is treated as final for public or app-store use.</p>
+      <p>The platform operator&apos;s full registered legal name, business address, dedicated privacy email address, and the name or official contact details of its Data Protection Officer (DPO) must be clearly published here once confirmed. We have not inserted a guessed name, address, email, or phone number. These details should be completed and monitored before the policy is treated as final for public or app-store use.</p>
       <p>You may also contact the National Privacy Commission through its official channels if you wish to raise a concern or complaint under applicable law.</p>
     </>
   }
