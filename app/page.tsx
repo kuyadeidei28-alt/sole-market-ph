@@ -661,7 +661,7 @@ export default function Home() {
                             {String(p.size).split("|").map((part,index)=>{
                               const [rawSystem,...rawValues]=part.split(":");
                               const system=rawValues.length?rawSystem.trim():"Sizes";
-                              const originalSizes=(rawValues.length?rawValues.join(":"):part).split(",").map(value=>value.trim()).filter(Boolean).sort((a,b)=>{const an=Number(a),bn=Number(b);return Number.isFinite(an)&&Number.isFinite(bn)?an-bn:a.localeCompare(b);});
+                              const originalSizes=(rawValues.length?rawValues.join(":"):part).split(",").map(value=>value.trim()).filter(Boolean).sort((a,b)=>{const an=Number(a.replace(/Y$/i,"")),bn=Number(b.replace(/Y$/i,""));return Number.isFinite(an)&&Number.isFinite(bn)?an-bn:a.localeCompare(b);});
                               const gender=system.toLowerCase().includes("women")?"women":system.toLowerCase().includes("youth")?"youth":system.toLowerCase().includes("men")?"men":"other";
                               const sourceGender=gender==="women"?"Women":"Men";
                               const isYouthTab=sizeDisplaySystem==="Youth";
@@ -674,6 +674,7 @@ export default function Home() {
                                 <div className="smp-v2-size-chips">{shown.map(item=><span className="smp-v2-size-chip" key={item.original} title={sizeDisplaySystem==="US"||sizeDisplaySystem==="Youth"?item.original:`US ${sourceGender} ${item.original}`}>{sizeDisplaySystem==="US"||sizeDisplaySystem==="Youth"?item.original:formatBrandDisplaySize(item.display) ?? item.original}{sizeDisplaySystem!=="US"&&sizeDisplaySystem!=="Youth"&&item.display?<small style={{display:"block",fontSize:8,fontWeight:700,opacity:.7}}>US {item.original}</small>:null}</span>)}</div>
                               </div>;
                             })}
+                            {!String(p.size).split("|").some(part=>{const key=part.split(":")[0].trim().toLowerCase();return sizeDisplaySystem==="Youth"?key.includes("youth"):!key.includes("youth")&&(key.includes("men")||key.includes("women"));})?<small style={{display:"block",padding:"10px 8px",color:"#64748b",fontSize:10,fontWeight:700}}>{sizeDisplaySystem==="Youth"?"No Youth sizes added by seller.":"No adult sizes added by seller."}</small>:null}
                           </div>
                           {!getBrandSizeSource(p.brand || "")?<small style={{display:"block",marginTop:5,color:"#64748b",fontSize:10}}>Verified {p.brand || "brand"} conversion chart not yet available. Showing seller's original sizes.</small>:null}
                         </> : <div className="smp-v2-no-sizes">Size details available from seller</div>}
