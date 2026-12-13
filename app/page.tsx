@@ -2292,8 +2292,17 @@ export default function Home() {
   .smp-v2-tag-groups{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;min-width:0!important}
   .smp-v2-tag-groups>.smp-v2-tag-list{display:flex!important;flex:1 1 auto!important;flex-flow:row wrap!important;align-items:center!important;gap:7px!important;width:auto!important;min-width:0!important}
   .smp-v2-seller-link-tags{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;gap:7px!important;margin-left:auto!important}
-  .smp-v2-clickable-tag{text-decoration:none!important;cursor:pointer!important;transition:filter .15s ease,transform .15s ease!important}
-  .smp-v2-clickable-tag:hover{filter:brightness(.97)!important;transform:translateY(-1px)!important}
+  .smp-v2-clickable-tag{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    text-decoration:none!important;cursor:pointer!important;touch-action:manipulation!important;
+    -webkit-tap-highlight-color:transparent!important;
+    transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,background-color .18s ease,filter .18s ease!important;
+    will-change:transform;
+  }
+  .smp-v2-clickable-tag:hover{filter:brightness(.97)!important;transform:translateY(-1px)!important;box-shadow:0 3px 9px rgba(22,91,180,.12)!important}
+  .smp-v2-clickable-tag:active{filter:brightness(.94)!important;transform:scale(.95)!important;box-shadow:0 1px 3px rgba(22,91,180,.10)!important}
+  .smp-v2-clickable-tag:focus-visible{outline:2px solid #1262d6!important;outline-offset:3px!important}
+  @media(prefers-reduced-motion:reduce){.smp-v2-clickable-tag{transition:none!important}.smp-v2-clickable-tag:hover,.smp-v2-clickable-tag:active{transform:none!important}}
   .smp-v2-tag-list{display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important}
   .smp-v2-tag{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;gap:6px!important;min-height:29px!important;padding:6px 10px!important;border:1px solid #e2e8f0!important;border-radius:999px!important;background:#f8fafc!important;color:#26364c!important;font-size:12px!important;font-weight:800!important;line-height:1.1!important;white-space:nowrap!important}
   .smp-v2-tag b{color:#075ce5!important;font-size:12px!important}
