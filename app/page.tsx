@@ -2414,7 +2414,7 @@ export default function Home() {
     .smp-v2-courier-list{gap:4px!important;padding:0 0 3px!important}
     .smp-v2-courier-list span{min-height:24px!important;padding:4px 7px!important;font-size:8px!important}
     .smp-v2-actions{gap:5px!important}
-    .smp-v2-actions .smp-v2-stock-button,.smp-v2-actions .smp-v2-message-button{min-height:38px!important;padding:5px 3px!important;font-size:9px!important;gap:4px!important}
+    .smp-v2-actions .smp-v2-stock-button,.smp-v2-actions .smp-v2-message-button{min-height:38px!important;padding:5px 3px!important;font-size:12px!important;font-weight:900!important;line-height:1.15!important;gap:4px!important}
     .smp-v2-actions .smp-v2-stock-button span{font-size:14px!important}
     .smp-v2-actions .smp-v2-message-button svg{width:14px!important;height:14px!important}
   }
