@@ -392,7 +392,19 @@ export default function Home() {
     const matchesText = searchable.includes(query.toLowerCase().trim());
     const matchesCategory = category === "All" || p.category === category;
     const matchesBrand = brandFilter === "All Brands" || normalizeLocationName(p.brand || "") === normalizeLocationName(brandFilter);
-    const matchesSize = !sizeFilter.trim() || String(p.size || "").toLowerCase().includes(sizeFilter.trim().toLowerCase());
+    const requestedSize = sizeFilter.trim().toLowerCase().replace(/\\s+/g, "");
+    const matchesSize = !requestedSize || (() => {
+      const parts = String(p.size || "").split("|");
+      return parts.some(part => {
+        const [rawSystem, ...rawValues] = part.split(":");
+        const system = rawValues.length ? rawSystem.trim() : "Sizes";
+        const values = (rawValues.length ? rawValues.join(":") : part).split(",").map(value => value.trim()).filter(Boolean);
+        if (values.some(value => value.toLowerCase().replace(/\\s+/g, "") === requestedSize)) return true;
+        const gender = system.toLowerCase().includes("women") ? "Women" : system.toLowerCase().includes("men") ? "Men" : null;
+        if (!gender || !getBrandSizeSource(p.brand || "")) return false;
+        return values.some(value => ["UK", "EU"].some(target => (convertBrandSize(p.brand || "", gender, value, target as ShoeSizeDisplay) || "").toLowerCase().replace(/\\s+/g, "") === requestedSize));
+      });
+    })();
     const productCondition = String(p.shoe_condition || "").toLowerCase();
     const matchesCondition = conditionFilter === "All Conditions" || productCondition.includes(conditionFilter.toLowerCase());
     const matchesMinPrice = !minPrice || Number(p.price) >= Number(minPrice);
