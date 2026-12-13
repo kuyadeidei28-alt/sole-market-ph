@@ -702,7 +702,10 @@ export default function Home() {
                           <a className="smp-v2-message-button" href={p.messenger_url} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/><path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/></svg>Message Seller ↗</a>
                         ):<span className="smp-v2-message-button smp-v2-disabled" aria-disabled="true">Seller contact unavailable</span>}
                       </div>
-                      <button type="button" className="smp-v2-report-button" onClick={()=>void reportProduct(p)}>Report Listing</button>
+                      <div className="smp-v2-footer-notices">
+                        <Link href="/terms" className="smp-v2-reminder-link" title="Read the Terms of Use about independent buyer-seller transactions">ⓘ Reminder: Buyer-seller deals are independent. SOLE MARKET PH is only the marketplace. See Terms of Use.</Link>
+                        <button type="button" className="smp-v2-report-button" onClick={()=>void reportProduct(p)}>Report Listing</button>
+                      </div>
                     </footer>
                   </article>
                 );
@@ -2497,7 +2500,10 @@ export default function Home() {
   .smp-v2-actions .smp-v2-disabled{opacity:1!important;filter:none!important;cursor:not-allowed!important;background:#075ce5!important;color:#fff!important;border-color:#075ce5!important}
   .smp-v2-actions .smp-v2-stock-button span{font-size:17px!important;line-height:1!important;color:#fff!important}
   .smp-v2-actions .smp-v2-stock-button:focus-visible,.smp-v2-actions .smp-v2-message-button:focus-visible{outline:3px solid #93c5fd!important;outline-offset:2px!important}
-  .smp-v2-report-button{align-self:flex-end!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#657181!important;font-size:10px!important;font-weight:750!important;text-decoration:underline!important;cursor:pointer!important}
+  .smp-v2-footer-notices{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;min-width:0!important;margin-top:2px!important}
+  .smp-v2-reminder-link{min-width:0!important;color:#52657b!important;font-size:9px!important;font-weight:650!important;line-height:1.35!important;text-decoration:none!important}
+  .smp-v2-reminder-link:hover{text-decoration:underline!important}
+  .smp-v2-report-button{flex:0 0 auto!important;align-self:flex-end!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#657181!important;font-size:10px!important;font-weight:750!important;text-decoration:underline!important;cursor:pointer!important}
   @media(min-width:900px){
     .smp-v2-product-card{padding:17px!important;gap:12px!important}
     .smp-v2-main-content{grid-template-columns:minmax(250px,30%) minmax(0,1fr)!important;gap:17px!important}
@@ -2543,6 +2549,7 @@ export default function Home() {
     .smp-v2-actions .smp-v2-stock-button,.smp-v2-actions .smp-v2-message-button{min-height:41px!important;padding:6px 4px!important;font-size:10px!important;gap:5px!important}
     .smp-v2-actions .smp-v2-message-button svg{width:15px!important;height:15px!important}
     .smp-v2-report-button{font-size:9px!important}
+    .smp-v2-reminder-link{font-size:8px!important;max-width:72%!important}
     /* Extra-compact mobile card: preserve all content and structure. */
     .smp-v2-product-card{padding:9px!important;gap:6px!important;border-radius:14px!important}
     .smp-v2-card-grid{gap:10px!important}
