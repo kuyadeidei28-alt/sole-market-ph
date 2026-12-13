@@ -467,12 +467,18 @@ export default function Home() {
             </div>
 
             <div className="marketplace-mobile-filter-toggle">
-              <button type="button" className="mobile-filter-button" onClick={() => setShowMobileFilters(value => !value)} aria-expanded={showMobileFilters}>
-                <span className="mobile-filter-button-main"><span aria-hidden="true">☷</span> Filters {activeMobileFilterCount > 0 && <span className="mobile-filter-count">{activeMobileFilterCount}</span>}</span>
-                <span className="mobile-filter-chevron">{showMobileFilters ? "−" : "+"}</span>
-              </button>
+              <div className="mobile-filter-controls">
+                <button type="button" className="mobile-filter-button" onClick={() => setShowMobileFilters(value => !value)} aria-expanded={showMobileFilters}>
+                  <span className="mobile-filter-button-main"><span aria-hidden="true">☷</span> Filters {activeMobileFilterCount > 0 && <span className="mobile-filter-count">{activeMobileFilterCount}</span>}</span>
+                  <span className="mobile-filter-chevron">{showMobileFilters ? "−" : "+"}</span>
+                </button>
+                <button type="button" className={nearMeActive ? "mobile-near-me-button mobile-near-me-inline is-active" : "mobile-near-me-button mobile-near-me-inline"} onClick={applyNearMe}>
+                  <span aria-hidden="true">⌖</span> {nearMeActive ? "Near Me Active" : "Near Me"}
+                </button>
+              </div>
               <span className="mobile-filter-result-count">{filtered.length} {filtered.length === 1 ? "product" : "products"}</span>
             </div>
+            {nearMeStatus && <p className="mobile-near-me-status mobile-near-me-status-inline" role="status">{nearMeStatus}</p>}
             {showMobileFilters && (
               <div className="mobile-filter-drawer">
                 <div className="mobile-filter-grid">
@@ -484,9 +490,6 @@ export default function Home() {
                   <label className="mobile-filter-field"><span>Province</span><select className="marketplace-filter-select" value={province} onChange={e => { setProvince(e.target.value); setCityMunicipality("All Cities / Municipalities"); setNearMeActive(false); }}><option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
                   <label className="mobile-filter-field"><span>City / Municipality</span><select className="marketplace-filter-select" value={cityMunicipality} onChange={e => { setCityMunicipality(e.target.value); setNearMeActive(false); }}><option value="All Cities / Municipalities">All Cities / Municipalities</option>{cityMunicipalityOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
                 </div>
-                <button type="button" className={nearMeActive ? "mobile-near-me-button is-active" : "mobile-near-me-button"} onClick={applyNearMe}><span aria-hidden="true">⌖</span> {nearMeActive ? "Near Me Active" : "Near Me"}</button>
-                <p className="mobile-near-me-note">Uses your device location only after you allow permission. Matches sellers by city or province.</p>
-                {nearMeStatus && <p className="mobile-near-me-status" role="status">{nearMeStatus}</p>}
                 <div className="mobile-filter-actions"><button type="button" className="mobile-filter-clear" onClick={clearMobileFilters}>Clear all</button><button type="button" className="mobile-filter-apply" onClick={() => setShowMobileFilters(false)}>Apply filters</button></div>
               </div>
             )}
