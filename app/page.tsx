@@ -704,8 +704,8 @@ export default function Home() {
                         ):<span className="smp-v2-message-button smp-v2-disabled" aria-disabled="true">Seller contact unavailable</span>}
                       </div>
                       <div className="smp-v2-footer-notices">
-                        <button type="button" className="smp-v2-reminder-link" onClick={() => setShowTransactionReminder(true)}>ⓘ Reminder</button>
                         <button type="button" className="smp-v2-report-button" onClick={()=>void reportProduct(p)}>Report Listing</button>
+                        <button type="button" className="smp-v2-reminder-link" onClick={() => setShowTransactionReminder(true)}>ⓘ Reminder</button>
                       </div>
                     </footer>
                   </article>
@@ -2574,7 +2574,7 @@ export default function Home() {
     .smp-v2-actions .smp-v2-stock-button,.smp-v2-actions .smp-v2-message-button{min-height:41px!important;padding:6px 4px!important;font-size:10px!important;gap:5px!important}
     .smp-v2-actions .smp-v2-message-button svg{width:15px!important;height:15px!important}
     .smp-v2-report-button{font-size:9px!important}
-    .smp-v2-reminder-link{font-size:8px!important;max-width:72%!important}
+    .smp-v2-reminder-link{font-size:9px!important;max-width:72%!important}
     /* Extra-compact mobile card: preserve all content and structure. */
     .smp-v2-product-card{padding:9px!important;gap:6px!important;border-radius:14px!important}
     .smp-v2-card-grid{gap:10px!important}
