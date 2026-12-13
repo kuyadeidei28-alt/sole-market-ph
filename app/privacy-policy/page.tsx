@@ -2,22 +2,203 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Privacy Policy | SOLE MARKET PH",
-  description: "How SOLE MARKET PH collects, uses, stores, and protects personal information."
+  description: "Learn how SOLE MARKET PH collects, uses, stores, shares, and protects personal information."
 };
 
 const sections = [
-  ["1. About this policy", <>This Privacy Policy explains how SOLE MARKET PH (the “Platform”) handles information when you browse the marketplace, create an account, publish a listing, contact a seller, join community features, submit a report, or apply for seller verification or a paid seller subscription.</>],
-  ["2. Information we may collect", <><ul><li><b>Account information:</b> email address and account identifiers used to create and secure your account.</li><li><b>Seller profile information:</b> display name, location, bio, and Messenger or other contact link that you choose to publish.</li><li><b>Marketplace information:</b> listing title, brand, category, size, price, description, product photographs, seller details, and listing status.</li><li><b>Seller verification information:</b> seller type, legal name, phone number, email, address, Facebook URL, business name and registration type, plus government ID and, where applicable, business registration documents and verification results.</li><li><b>Subscription and payment evidence:</b> subscription selection, payment method, amount, reference number, receipt or proof-of-payment file, and review status.</li><li><b>Safety and support information:</b> listing reports, reasons, descriptions, administrative notes, and communications you send to us.</li><li><b>Referral information:</b> referral codes, invitation relationships, and commission or payout records where the referral program is used.</li><li><b>Technical information:</b> information generated when the website or app is accessed, such as device, browser, diagnostic, security, and log information, to the extent made available by our hosting and service providers.</li><li><b>Anonymous usage analytics:</b> a random session identifier stored for the current browser session, page paths, marketplace search terms, product interactions, and event timestamps. These analytics are not linked to your name, email address, IP address, or account ID.</li></ul></>],
-  ["3. How we use information", <>We use information to operate accounts; display listings and seller profiles; connect buyers and sellers; review seller verification requests; manage subscriptions and payment evidence; administer referrals; respond to reports and suspicious activity; prevent fraud and abuse; maintain security; troubleshoot and improve the Platform; measure aggregate visits, searches, and product interactions through anonymous session-based analytics; and comply with applicable legal obligations.</>],
-  ["4. What is public and what is private", <>Approved product listings and the seller profile/contact details you choose to publish may be visible to visitors. A Messenger link is intended to let buyers contact the seller directly and may take you to a third-party service. Government IDs, business documents, payment evidence, private account details, and internal review notes are not intended for public display and should be accessible only to authorized personnel and service providers who need them to operate the Platform.</>],
-  ["5. Sharing and service providers", <>We do not sell personal information. We may process or disclose information to service providers that host the website, database, authentication, file storage, and deployment infrastructure (including Supabase and Vercel as used by the Platform); to third-party services you choose to use, such as Facebook or Messenger; to authorized administrators for verification, payment review, safety, and support; and where required to comply with law, protect users, or address fraud and security incidents. Service providers may process information in locations outside the Philippines.</>],
-  ["6. Storage, security, and retention", <>We use access controls and technical safeguards intended to protect information. Private verification documents and payment evidence should be stored in restricted storage and accessed only for legitimate review purposes. No online service can guarantee absolute security. We retain information for as long as needed to provide the Platform, maintain account and transaction records, resolve disputes, enforce our terms, meet legal obligations, and protect the Platform. Retention periods depend on the type of information and applicable requirements. When information is no longer needed, we will take reasonable steps to delete or de-identify it, subject to lawful retention requirements and technical backups.</>],
-  ["7. Your choices and rights", <>Depending on applicable law, you may request access to, correction of, or deletion of personal information, object to or restrict certain processing, or withdraw consent where processing is based on consent. Some information may need to be retained for legal, security, fraud-prevention, accounting, or dispute-resolution purposes. You may also update profile details through available account settings and remove or edit listings where those controls are provided.</>],
-  ["8. Account deletion", <>You may request deletion of your account and associated personal information. Some records may be retained where required or permitted by law, including records needed for payment reconciliation, fraud prevention, security, or disputes. See our <Link href="/account-deletion">Account Deletion page</Link> for the current request process. Account deletion does not automatically delete information held by Facebook, Messenger, banks, or other third parties.</>],
-  ["9. Children", <>The Platform is not designed to knowingly collect personal information from children without appropriate authorization. If you believe a child has provided personal information improperly, contact the Platform so the matter can be reviewed.</>],
-  ["10. Third-party services and links", <>Links to Messenger, Facebook, payment services, or other third-party websites are governed by those providers’ own privacy policies and terms. We do not control their independent data practices.</>],
-  ["11. Changes to this policy", <>We may update this policy as the Platform changes or legal requirements develop. The revised version will be published on this page with an updated effective date. Continued use after an update means the revised policy applies to future use, subject to applicable law.</>],
-  ["12. Contact and privacy requests", <>For privacy questions or requests, use the official SOLE MARKET PH support channel published by the Platform. Before app-store submission, the Platform must publish and maintain a dedicated support contact that users can access without signing in.</>]
+  {
+    id: "information-we-collect",
+    title: "Information We Collect",
+    body: <>
+      <p>Depending on how you use SOLE MARKET PH, we may collect the following categories of information:</p>
+      <ul>
+        <li><b>Account and authentication information:</b> email address, account identifiers, and authentication-related information needed to create, sign in to, and secure an account. Passwords are handled through the authentication service and are not displayed to marketplace users.</li>
+        <li><b>Profile information:</b> display name, seller or store name, general location, biography, phone or other contact details, and Messenger or Facebook links that you provide.</li>
+        <li><b>Marketplace content:</b> product titles, brands, categories, sizes, prices, descriptions, photographs, seller details, listing status, and other information you submit when creating or managing a listing.</li>
+        <li><b>Seller verification information:</b> seller type, legal name, phone number, email, address, Facebook URL, business name, registration type, verification status, and documents you submit, which may include a government-issued ID or business registration document.</li>
+        <li><b>Subscription and payment-review information:</b> selected plan, amount, payment method or channel, transaction/reference details, proof-of-payment files, dates, and review or subscription status. We do not ask you to send passwords, PINs, or one-time banking codes.</li>
+        <li><b>Referral information:</b> referral codes and links, referral relationships, referred-user or seller records, commission calculations, and payout records when the referral program is used.</li>
+        <li><b>Safety, moderation, and support information:</b> reports, complaints, listing-review outcomes, support messages, administrative notes, and information needed to investigate suspicious or abusive activity.</li>
+        <li><b>Technical and usage information:</b> device and browser details, diagnostic and security logs, page paths, search terms, product interactions, and timestamps to the extent made available by the website, hosting, analytics, or other service providers.</li>
+        <li><b>Session analytics:</b> the platform may use a random browser-session identifier and event information to understand visits and improve marketplace features. Where analytics are configured as described by the platform, these events are not linked to your name, email address, IP address, or account ID.</li>
+        <li><b>Notification information:</b> if you choose to enable browser push notifications, the browser may provide a push endpoint and subscription keys needed to deliver those notifications.</li>
+      </ul>
+      <p>Please provide only information that is accurate and necessary. Do not place government IDs, payment proofs, passwords, or other sensitive information in public listing descriptions or public profile fields.</p>
+    </>
+  },
+  {
+    id: "how-we-use-information",
+    title: "How We Use Information",
+    body: <>
+      <p>We use information for legitimate marketplace and operational purposes, including to:</p>
+      <ul>
+        <li>create, authenticate, maintain, and secure user accounts;</li>
+        <li>display marketplace listings and seller profiles, and help buyers discover and contact sellers;</li>
+        <li>review seller verification submissions and manage seller access to posting features;</li>
+        <li>administer subscriptions, review payment evidence, maintain transaction records, and manage renewals or membership status;</li>
+        <li>operate referral links, calculate commissions, and document payouts;</li>
+        <li>review listings, respond to reports and support requests, and enforce our Terms of Use and Community Guidelines;</li>
+        <li>detect, investigate, and help prevent fraud, scams, impersonation, security incidents, and prohibited activity;</li>
+        <li>operate optional notifications, troubleshoot errors, maintain the platform, and improve its features and user experience;</li>
+        <li>understand aggregate or session-based marketplace activity; and</li>
+        <li>comply with applicable laws, lawful requests, and regulatory obligations.</li>
+      </ul>
+    </>
+  },
+  {
+    id: "legal-bases",
+    title: "Legal Bases for Processing",
+    body: <>
+      <p>Under the Philippine Data Privacy Act of 2012 (Republic Act No. 10173) and its implementing rules, we process personal information only when an applicable lawful basis permits it. Depending on the purpose and information involved, that basis may include:</p>
+      <ul>
+        <li><b>Consent:</b> when you voluntarily agree to a specific activity, such as enabling optional browser notifications or providing information for a purpose that requires consent.</li>
+        <li><b>Contract or steps requested before a contract:</b> when information is needed to create and manage your account or provide marketplace, seller, or subscription features you request.</li>
+        <li><b>Legal obligation:</b> when processing is necessary to comply with applicable laws, regulations, recordkeeping, or lawful government requests.</li>
+        <li><b>Legitimate interests:</b> when reasonably necessary for platform security, fraud prevention, moderation, service improvement, and protection of users, provided those interests are not overridden by your rights and interests.</li>
+      </ul>
+      <p>The applicable basis depends on the specific processing activity. Where we rely on consent, you may withdraw it subject to legal and operational limits. Withdrawal does not affect processing lawfully carried out before withdrawal.</p>
+    </>
+  },
+  {
+    id: "public-and-private",
+    title: "Public and Private Information",
+    body: <>
+      <p><b>Information that may be public:</b> approved product listings, listing photographs and descriptions, prices, sizes, seller or store display names, general location, and contact links or profile details that you choose to publish may be visible to marketplace visitors.</p>
+      <p><b>Information intended to remain private:</b> login credentials, account identifiers not displayed publicly, government IDs, business registration documents, private contact and address details, payment evidence, referral payout details, support conversations, and internal verification or moderation notes are not intended for public display.</p>
+      <p>Do not include confidential or sensitive personal information in a public listing. A public Messenger or Facebook link may allow visitors to contact you through that third-party service, which then handles information under its own policies.</p>
+    </>
+  },
+  {
+    id: "seller-verification",
+    title: "Seller Verification Information",
+    body: <>
+      <p>When you apply for seller verification, we use the information and documents you submit to assess the seller account and help protect marketplace users.</p>
+      <ul>
+        <li>If you use a personal Facebook or Messenger account as your seller contact, the platform may require a valid government-issued ID for identity review.</li>
+        <li>If you use a Facebook Page or represent a business, the platform may require business registration documents, such as DTI, SEC, CDA, or other applicable records.</li>
+        <li>Verification documents are for authorized review, fraud prevention, and platform security. They should not be displayed as public listing content.</li>
+      </ul>
+      <p>Submitting documents does not guarantee approval. We may request clarification, reject incomplete or inconsistent submissions, or take action where we identify suspected fraud or misuse. Access to these documents should be limited to personnel and service providers who need it for the review process.</p>
+    </>
+  },
+  {
+    id: "subscriptions-and-payments",
+    title: "Subscription and Payment Information",
+    body: <>
+      <p>For seller subscriptions, we may process the plan selected, payment amount, payment channel or method, reference details, submitted receipt or proof of payment, review notes, and subscription status.</p>
+      <p>Payment evidence is used to verify and administer subscriptions, resolve payment questions, maintain accounting records, and investigate suspected misuse. Do not send your bank, e-wallet, or payment account password, PIN, or one-time passcode to us. When you use a bank, e-wallet, or other payment service, that provider may separately process your information under its own privacy notice.</p>
+      <p>We retain payment and subscription records only as needed for the purposes described in this Policy and applicable recordkeeping obligations.</p>
+    </>
+  },
+  {
+    id: "referrals",
+    title: "Referral Information",
+    body: <>
+      <p>If you participate in the referral program, we may process referral codes and links, the relationship between the referring and referred accounts, qualifying subscription records, commission amounts, payout status, and payout references.</p>
+      <p>This information is used to attribute referrals, calculate eligible commissions, prevent abuse, review disputes, and document payouts. Referral information is not intended to be shown publicly except for information you deliberately share through your referral link or code.</p>
+    </>
+  },
+  {
+    id: "sharing",
+    title: "Sharing of Information and Service Providers",
+    body: <>
+      <p>We do not sell personal information. We may disclose or make information available only as reasonably needed for the purposes in this Policy, including to:</p>
+      <ul>
+        <li><b>Platform service providers:</b> providers used for database, authentication, file storage, hosting, deployment, security, or technical operations. The platform currently uses Supabase for database, authentication, and storage services and Vercel for website hosting and delivery.</li>
+        <li><b>Authorized platform personnel:</b> administrators or reviewers who need access to manage seller verification, payment reviews, referrals, support, moderation, or security.</li>
+        <li><b>Third-party services you choose to use:</b> for example, Facebook or Messenger when you follow an external link or contact a seller through those services.</li>
+        <li><b>Authorities and other parties:</b> when disclosure is required by law or lawful process, or is reasonably necessary to protect users, enforce platform rules, investigate fraud, or address security or safety concerns.</li>
+      </ul>
+      <p>Service providers may process information in countries outside the Philippines. Where this occurs, we will take reasonable steps, consistent with applicable law and our arrangements with providers, to protect the information. Third-party providers may also process information independently under their own terms and privacy policies.</p>
+    </>
+  },
+  {
+    id: "cookies-and-tracking",
+    title: "Cookies, Browser Storage, and Tracking",
+    body: <>
+      <p>The website and its service providers may use cookies, browser storage, session identifiers, or similar technologies for functions such as authentication, security, remembering preferences, optional notifications, and understanding how the platform is used.</p>
+      <p>Session analytics may record page paths, search terms, product interactions, and event timestamps using a random session identifier. Optional browser push notifications use browser-provided subscription information only when you enable them.</p>
+      <p>You can manage or clear cookies and browser storage through your browser settings. Blocking essential storage may affect sign-in or other website functions. If optional analytics or notification controls are presented, you may use those controls to manage the relevant feature.</p>
+    </>
+  },
+  {
+    id: "security-and-retention",
+    title: "Data Storage, Security, and Retention",
+    body: <>
+      <p>We use reasonable organizational, physical, and technical safeguards intended to protect personal information against unauthorized access, alteration, disclosure, loss, or misuse. These may include access restrictions, authentication controls, secure connections, provider security features, and limiting access to sensitive documents to authorized reviewers.</p>
+      <p>No website, transmission, or storage system can be guaranteed completely secure. You are responsible for protecting your login credentials and for notifying us through the support channel if you suspect unauthorized use of your account.</p>
+      <p>We do not state a single fixed retention period for every category of information because the period depends on the purpose and applicable requirements. We retain information only for as long as reasonably necessary to:</p>
+      <ul>
+        <li>provide and secure accounts and marketplace features;</li>
+        <li>complete seller verification and manage active subscriptions;</li>
+        <li>maintain payment, referral, accounting, and transaction records;</li>
+        <li>resolve reports, disputes, and support requests;</li>
+        <li>prevent fraud, investigate security incidents, and enforce platform rules; and</li>
+        <li>comply with legal or regulatory obligations.</li>
+      </ul>
+      <p>When information is no longer necessary, we will take reasonable steps to delete, securely dispose of, or de-identify it, subject to lawful retention requirements, unresolved matters, and backup or provider retention cycles. We will periodically review whether retained information is still needed.</p>
+    </>
+  },
+  {
+    id: "privacy-rights",
+    title: "Your Data Privacy Rights and Choices",
+    body: <>
+      <p>Subject to the conditions and exceptions under applicable law, you may have the right to:</p>
+      <ul>
+        <li>be informed about the collection and processing of your personal information;</li>
+        <li>request reasonable access to your personal information;</li>
+        <li>request correction of inaccurate or incomplete information;</li>
+        <li>request erasure or blocking where the legal requirements are met;</li>
+        <li>object to processing or withdraw consent where applicable;</li>
+        <li>request data portability where the legal conditions apply; and</li>
+        <li>be informed of and seek remedies for damages arising from inaccurate, incomplete, outdated, false, unlawfully obtained, or unauthorized use of personal information, as provided by law.</li>
+      </ul>
+      <p>To exercise a right, contact us through the official <Link href="/support">Support page</Link> and identify the privacy request. We may ask for reasonable information to verify your identity and protect the account holder. We will review and respond in accordance with applicable law. Some requests may be limited where information must be retained for legal, security, fraud-prevention, accounting, or dispute-resolution purposes.</p>
+      <p>You may also lodge a complaint with the National Privacy Commission (NPC), subject to its procedures and applicable law.</p>
+    </>
+  },
+  {
+    id: "data-breach",
+    title: "Data Breach and Incident Response",
+    body: <>
+      <p>If we become aware of a suspected personal data breach, we will take reasonable steps to assess and contain the incident, secure affected systems, investigate what happened, and prevent further unauthorized access or disclosure.</p>
+      <p>Where notification is required under the Data Privacy Act, its implementing rules, and applicable National Privacy Commission issuances, we will notify the NPC and affected data subjects within the applicable requirements and timeframes. Notifications will provide information required by law, which may include the nature of the incident, the information affected, steps taken, and recommended protective measures.</p>
+      <p>Users should report suspected account compromise or exposure of personal information through the official Support page as soon as possible.</p>
+    </>
+  },
+  {
+    id: "account-deletion",
+    title: "Account Deletion",
+    body: <>
+      <p>You may request deletion of your SOLE MARKET PH account and associated personal information through the process described on our <Link href="/account-deletion">Account Deletion page</Link> or by contacting Support. We may need to verify that the request comes from the account holder.</p>
+      <p>After a verified request, we will delete or de-identify information where appropriate and technically feasible. Some subscription, payment, referral, moderation, security, or dispute records may be retained where required or permitted by law or where reasonably necessary for legitimate security and dispute-resolution purposes. Backup copies may remain until they expire under the applicable backup cycle.</p>
+      <p>Deleting your SOLE MARKET PH account does not delete information independently held by Facebook, Messenger, banks, e-wallet providers, or other third parties. You may need to contact those providers separately.</p>
+    </>
+  },
+  {
+    id: "children",
+    title: "Children's Privacy",
+    body: <>
+      <p>SOLE MARKET PH is a general marketplace and is not designed to knowingly collect personal information from children without the authorization required by applicable law. If you believe a child has provided personal information inappropriately, contact us through Support. We will review the report and take reasonable steps, which may include deleting or restricting the information where appropriate and legally permitted.</p>
+    </>
+  },
+  {
+    id: "policy-changes",
+    title: "Changes to This Privacy Policy",
+    body: <>
+      <p>We may revise this Policy when our features, data practices, service providers, or legal requirements change. The current version will be published on this page with its effective or last-updated date. Where a change materially affects how personal information is processed, we will provide notice through an appropriate platform channel or seek consent where required by law.</p>
+      <p>Please review this page periodically so you understand the current practices.</p>
+    </>
+  },
+  {
+    id: "contact-dpo",
+    title: "Contact Us and Data Protection Officer",
+    body: <>
+      <p>For privacy questions, requests to exercise your rights, or concerns about how your personal information is handled, please use the official <Link href="/support">SOLE MARKET PH Support page</Link> and identify your message as a privacy request.</p>
+      <p>The platform operator's full registered legal name, business address, dedicated privacy email address, and the name or official contact details of its Data Protection Officer (DPO) must be clearly published here once confirmed. We have not inserted a guessed name, address, email, or phone number. These details should be completed and monitored before the policy is treated as final for public or app-store use.</p>
+      <p>You may also contact the National Privacy Commission through its official channels if you wish to raise a concern or complaint under applicable law.</p>
+    </>
+  }
 ];
 
 export default function PrivacyPolicyPage() {
@@ -28,44 +209,63 @@ export default function PrivacyPolicyPage() {
           <Link href="/" className="privacy-back">← <span>SOLE MARKET PH</span></Link>
           <span className="privacy-nav-label">POLICIES &amp; LEGAL</span>
         </nav>
+
         <header className="privacy-hero">
           <div className="privacy-eyebrow"><span className="privacy-eyebrow-mark" /> LEGAL &amp; PRIVACY</div>
           <h1>Privacy Policy</h1>
-          <p className="privacy-intro">Your privacy matters. Learn what information SOLE MARKET PH handles, why it is used, and the choices available to you.</p>
+          <p className="privacy-intro">How SOLE MARKET PH collects, uses, protects, stores, and manages your personal information.</p>
           <div className="privacy-effective">
             <span className="privacy-effective-icon">▦</span>
-            <span><small>EFFECTIVE DATE</small><strong>November 28, 2026</strong></span>
+            <span><small>LAST UPDATED</small><strong>December 14, 2026</strong></span>
           </div>
           <div className="privacy-hero-glow" aria-hidden="true" />
         </header>
+
         <div className="privacy-content-layout">
           <aside className="privacy-aside">
             <div className="privacy-aside-card">
               <span className="privacy-aside-kicker">IN THIS POLICY</span>
-              <strong>12 sections</strong>
-              <p>Information about how the platform handles your data.</p>
+              <strong>16 sections</strong>
+              <p>How we handle information across the SOLE MARKET PH marketplace.</p>
+              <div className="privacy-aside-rule" />
+              <nav aria-label="Privacy Policy sections" className="privacy-section-nav">
+                {sections.map((section, index) => (
+                  <a key={section.id} href={`#${section.id}`}>{String(index + 1).padStart(2, "0")} · {section.title}</a>
+                ))}
+              </nav>
               <div className="privacy-aside-rule" />
               <span className="privacy-aside-foot">SOLE MARKET PH</span>
             </div>
           </aside>
+
           <article className="privacy-article">
-            {sections.map(([heading,body], index) => (
-              <section key={heading as string} className="privacy-section">
-                <div className="privacy-section-number">{String(index + 1).padStart(2,"0")}</div>
+            <section className="privacy-section privacy-overview" id="overview">
+              <div className="privacy-section-number">00</div>
+              <div className="privacy-section-body">
+                <h2>Overview</h2>
+                <div className="privacy-prose">
+                  <p>This Privacy Policy explains how SOLE MARKET PH (the “Platform,” “we,” “us,” or “our”) handles personal information when you visit or use our website, create an account, browse or publish listings, contact sellers, apply for seller verification, use subscriptions or referrals, or contact Support.</p>
+                  <p>We aim to handle personal information in accordance with the Philippine Data Privacy Act of 2012 (Republic Act No. 10173), its Implementing Rules and Regulations, and applicable issuances of the National Privacy Commission.</p>
+                </div>
+              </div>
+            </section>
+            {sections.map((section, index) => (
+              <section key={section.id} id={section.id} className="privacy-section">
+                <div className="privacy-section-number">{String(index + 1).padStart(2, "0")}</div>
                 <div className="privacy-section-body">
-                  <h2>{heading as string}</h2>
-                  <div className="privacy-prose">{body}</div>
+                  <h2>{index + 1}. {section.title}</h2>
+                  <div className="privacy-prose">{section.body}</div>
                 </div>
               </section>
             ))}
           </article>
         </div>
+
         <footer className="privacy-footer">
           <span>SOLE MARKET PH</span>
-          <span>Privacy &amp; platform information</span>
+          <span><Link href="/terms">Terms of Use</Link> · <Link href="/support">Support</Link></span>
         </footer>
       </div>
-
     </main>
   );
 }
