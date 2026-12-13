@@ -6731,3 +6731,14 @@ html body .marketplace-page .product-bottom-compact .product-price {
  .marketplace-page .mobile-filter-controls .mobile-near-me-inline{flex:0 0 auto;width:auto;min-height:42px;margin:0;padding:9px 12px;white-space:nowrap}
  .marketplace-page .mobile-near-me-status-inline{margin:7px 0 0;padding:0 2px}
 }
+
+
+/* Mobile sort control replaces the result-count spot beside Filters and Near Me. */
+@media(max-width:640px){
+ .marketplace-page .mobile-sort-control{display:block;flex:0 1 148px;min-width:0;margin:0}
+ .marketplace-page .mobile-sort-control select{display:block;width:100%;min-width:0;min-height:42px;padding:8px 25px 8px 9px;border:1px solid #dce6f4;border-radius:10px;background:#fff;color:#17243a;font-size:11px;font-weight:750;line-height:1.2}
+ .marketplace-page .mobile-filter-result-count{display:none!important}
+}
+@media(min-width:641px){
+ .marketplace-page .mobile-sort-control{display:none}
+}
