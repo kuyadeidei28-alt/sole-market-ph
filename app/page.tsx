@@ -588,9 +588,18 @@ export default function Home() {
                       </div>}
                       <div className="smp-v2-actions">
                         {sellerMemberships[p.seller_id]==="silver"?(
-                          <Link className="smp-v2-message-button smp-v2-stock-button" href={`/seller-stock/${p.seller_id}`}><span aria-hidden="true">◇</span>View Seller's Stock</Link>
+                          <Link
+                            className="smp-v2-message-button smp-v2-stock-button"
+                            href={`/seller-stock/${p.seller_id}`}
+                            style={{display:"flex",position:"static",flexDirection:"row",alignItems:"center",justifyContent:"center",gap:"7px",width:"100%",height:"auto",minWidth:0,minHeight:"46px",margin:0,padding:"8px 9px",boxSizing:"border-box",border:"1px solid #075ce5",borderRadius:"11px",background:"#075ce5",color:"#fff",fontFamily:"inherit",fontSize:"12px",fontWeight:900,lineHeight:1.15,textAlign:"center",textDecoration:"none",whiteSpace:"normal",boxShadow:"none",transform:"none",opacity:1,filter:"none",cursor:"pointer"}}
+                          ><span aria-hidden="true" style={{fontSize:"17px",lineHeight:1,color:"#fff"}}>◇</span>View Seller's Stock</Link>
                         ):(
-                          <a className="smp-v2-message-button smp-v2-stock-button smp-v2-disabled" role="link" aria-disabled="true" tabIndex={-1} title="Active Silver membership required" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"7px",width:"100%",minWidth:0,minHeight:"41px",height:"auto",margin:0,padding:"6px 4px",boxSizing:"border-box",border:"1px solid #075ce5",borderRadius:"11px",background:"#075ce5",color:"#fff",fontFamily:"inherit",fontSize:"10px",fontWeight:900,lineHeight:1.15,textAlign:"center",textDecoration:"none",whiteSpace:"normal",opacity:1,filter:"none",boxShadow:"none",cursor:"not-allowed"}}><span aria-hidden="true" style={{color:"#fff",fontSize:"16px",lineHeight:1}}>◇</span>View Seller's Stock</a>
+                          <a
+                            className="smp-v2-message-button smp-v2-stock-button smp-v2-disabled"
+                            role="link" aria-disabled="true" tabIndex={-1}
+                            title="Active Silver membership required"
+                            style={{display:"flex",position:"static",flexDirection:"row",alignItems:"center",justifyContent:"center",gap:"7px",width:"100%",height:"auto",minWidth:0,minHeight:"46px",margin:0,padding:"8px 9px",boxSizing:"border-box",border:"1px solid #075ce5",borderRadius:"11px",background:"#075ce5",color:"#fff",fontFamily:"inherit",fontSize:"12px",fontWeight:900,lineHeight:1.15,textAlign:"center",textDecoration:"none",whiteSpace:"normal",boxShadow:"none",transform:"none",opacity:1,filter:"none",cursor:"not-allowed"}}
+                          ><span aria-hidden="true" style={{fontSize:"17px",lineHeight:1,color:"#fff"}}>◇</span>View Seller's Stock</a>
                         )}
                         {p.messenger_url?(
                           <a className="smp-v2-message-button" href={p.messenger_url} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/><path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/></svg>Message Seller ↗</a>
