@@ -63,6 +63,7 @@ export default function Seller() {
   const [verificationStatus, setVerificationStatus] = useState<"checking" | "not_submitted" | "pending" | "verified" | "rejected" | "suspended" | "unavailable">("checking");
   const [showVerificationHint, setShowVerificationHint] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const sizeSliderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!supabase) {
@@ -341,7 +342,14 @@ export default function Seller() {
                     }} className={active ? "listing-size-system active" : selected ? "listing-size-system selected" : "listing-size-system"}>{selected ? "✓ " : ""}{system}</button>;
                   })}
                 </div>
-                <div className="listing-size-grid" aria-label={activeSizeSystem + " sizes"}>
+                <div className="listing-size-slider-controls" aria-label="Size slider controls">
+                  <span>{activeSizeSystem} sizes</span>
+                  <div>
+                    <button type="button" aria-label="Previous sizes" onClick={() => sizeSliderRef.current?.scrollBy({ left: -220, behavior: "smooth" })}>‹</button>
+                    <button type="button" aria-label="Next sizes" onClick={() => sizeSliderRef.current?.scrollBy({ left: 220, behavior: "smooth" })}>›</button>
+                  </div>
+                </div>
+                <div ref={sizeSliderRef} className="listing-size-grid" role="group" aria-label={activeSizeSystem + " sizes; swipe or use arrows to browse"}>
                   {standardSizes[activeSizeSystem].map(value => {
                     const active = sizeSelections[activeSizeSystem].includes(value);
                     return <button key={value} type="button" aria-pressed={active} onClick={() => setSizeSelections(current => ({ ...current, [activeSizeSystem]: active ? current[activeSizeSystem].filter(item => item !== value) : [...current[activeSizeSystem], value] }))} className={active ? "listing-size-option active" : "listing-size-option"}>{value}{active && <span aria-hidden="true"> ✓</span>}</button>;
@@ -585,15 +593,19 @@ export default function Seller() {
         .listing-size-system { min-height:42px; padding:8px 5px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:13px; font-weight:750; cursor:pointer; }
         .listing-size-system.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
         .listing-size-system.selected { border-color:#a78bfa; background:#faf5ff; color:#6b21a8; }\n
-        .listing-size-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
-        .listing-size-option { min-height:42px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:14px; font-weight:700; cursor:pointer; }
+        .listing-size-slider-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:2px 0 8px; color:#64748b; font-size:12px; font-weight:700; }
+        .listing-size-slider-controls > div { display:flex; gap:6px; }
+        .listing-size-slider-controls button { display:grid; place-items:center; width:32px; height:30px; border:1px solid #d8dee8; border-radius:9px; background:#fff; color:#475569; font-size:22px; line-height:1; cursor:pointer; }
+        .listing-size-grid { display:flex; flex-wrap:nowrap; gap:8px; width:100%; overflow-x:auto; overflow-y:hidden; padding:2px 1px 10px; scroll-snap-type:x mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+        .listing-size-grid::-webkit-scrollbar { display:none; }
+        .listing-size-option { flex:0 0 54px; width:54px; min-width:54px; min-height:48px; border:1px solid #d1d5db; border-radius:12px; background:#fff; color:#172033; font-size:14px; font-weight:700; cursor:pointer; scroll-snap-align:start; }
         .listing-size-option.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
         .listing-custom-size { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:12px; }
         .listing-custom-size input { width:100%; min-width:0; min-height:44px; border:1px solid #cbd5e1; border-radius:10px; padding:10px 12px; font:inherit; }
         .listing-custom-size button { border:0; border-radius:10px; padding:0 15px; background:#7e22ce; color:#fff; font-weight:800; }
         .listing-custom-size button:disabled { opacity:.45; }
         .listing-selected-sizes { margin-top:10px; padding:11px 12px; border:1px solid #e9d5ff; border-radius:10px; background:#faf5ff; color:#581c87; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
-        @media (max-width:380px) { .listing-size-systems { grid-template-columns:repeat(2,minmax(0,1fr)); } .listing-size-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+        @media (max-width:380px) { .listing-size-systems { grid-template-columns:repeat(2,minmax(0,1fr)); } .listing-size-option { flex-basis:50px; width:50px; min-width:50px; } }
         .listing-submit-guard {
           position: relative;
           width: 100%;
