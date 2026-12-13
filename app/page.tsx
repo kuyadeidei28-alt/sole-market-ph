@@ -1715,15 +1715,23 @@ export default function Home() {
           flex-direction:row!important;
           flex-wrap:nowrap!important;
           white-space:nowrap!important;
+          box-sizing:border-box!important;
           width:100%!important;
           min-width:0!important;
+          padding:1px 12px 5px 0!important;
+          margin:0!important;
           overflow-x:auto!important;
           overflow-y:hidden!important;
           scrollbar-width:none!important;
           -webkit-overflow-scrolling:touch!important;
+          overscroll-behavior-x:contain!important;
+          scroll-padding-inline:0 12px!important;
+          scroll-snap-type:x proximity!important;
+          touch-action:pan-x pan-y!important;
         }
         .smp-v2-size-row>.smp-v2-size-chips::-webkit-scrollbar{display:none!important}
-        .smp-v2-size-row>.smp-v2-size-chips>.smp-v2-size-chip{flex:0 0 auto!important}
+        .smp-v2-size-row>.smp-v2-size-chips>.smp-v2-size-chip{flex:0 0 auto!important;scroll-snap-align:start!important}
+        .smp-v2-size-row::after{display:none!important;content:none!important}
       }
 
       `}
