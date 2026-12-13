@@ -2556,6 +2556,10 @@ export default function Home() {
     .smp-v2-main-content{grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;gap:7px!important}
     .smp-v2-photo-wrap{aspect-ratio:1/1!important}
     .smp-v2-size-section{gap:4px!important;align-self:start!important;height:fit-content!important;min-height:0!important}
+    .marketplace-page .smp-v2-main-content{align-items:start!important}
+    .marketplace-page .smp-v2-main-content>.smp-v2-size-section{align-self:start!important;display:flex!important;height:max-content!important;min-height:0!important;max-height:max-content!important;flex:0 0 auto!important}
+    .marketplace-page .smp-v2-main-content>.smp-v2-size-section>.smp-v2-size-table{display:flex!important;height:max-content!important;min-height:0!important;max-height:max-content!important;flex:0 0 auto!important;align-self:start!important}
+    .marketplace-page .smp-v2-size-table>.smp-v2-size-row{height:auto!important;min-height:0!important;flex:0 0 auto!important}
     .smp-v2-size-table{height:fit-content!important;min-height:0!important;flex:0 0 auto!important;align-self:start!important}
     .smp-v2-size-row{height:auto!important;min-height:0!important;flex:0 0 auto!important}
     .smp-v2-size-heading{font-size:11px!important;line-height:1.15!important}
