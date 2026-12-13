@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { trackMarketplaceEvent } from "@/lib/analytics";
@@ -50,6 +50,9 @@ type Product = {
 
 export default function Home() {
   const [showAbout, setShowAbout] = useState(false);
+  const [imageViewer, setImageViewer] = useState<{ images: string[]; index: number; title: string } | null>(null);
+  const [imageZoom, setImageZoom] = useState(1);
+  const imageTouchStartX = useRef<number | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [blockedSellerIds, setBlockedSellerIds] = useState<string[]>([]);
   const [sellerMemberships, setSellerMemberships] = useState<Record<string, "silver" | "gold">>({});
@@ -122,6 +125,34 @@ export default function Home() {
     }) || { data: { subscription: null } };
     return () => { active = false; authListener?.subscription?.unsubscribe(); };
   }, []);
+
+  useEffect(() => {
+    if (!imageViewer) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setImageViewer(null);
+      if (event.key === "ArrowRight") setImageViewer(current => current ? { ...current, index: (current.index + 1) % current.images.length } : current);
+      if (event.key === "ArrowLeft") setImageViewer(current => current ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length } : current);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [imageViewer]);
+
+  const openImageViewer = (images: string[], title: string) => {
+    const validImages = images.filter((url): url is string => typeof url === "string" && /^https?:\/\//i.test(url));
+    if (!validImages.length) return;
+    setImageZoom(1);
+    setImageViewer({ images: validImages, index: 0, title });
+  };
+
+  const changeViewerImage = (direction: number) => {
+    setImageZoom(1);
+    setImageViewer(current => current ? { ...current, index: (current.index + direction + current.images.length) % current.images.length } : current);
+  };
 
   useEffect(() => {
     const timer = window.setInterval(() => setHeroSlide(value => (value + 1) % heroImages.length), 3000);
@@ -575,7 +606,17 @@ export default function Home() {
                     <div className="smp-v2-main-content">
                       <div className="smp-v2-photo-column">
                         <div className="smp-v2-photo-wrap">
-                          {primaryPhoto ? <img className="smp-v2-product-image" src={primaryPhoto} alt={p.title} loading="lazy"/> : <div className="smp-v2-photo-empty">👟</div>}
+                          {primaryPhoto ? <img
+                            className="smp-v2-product-image smp-v2-image-viewer-trigger"
+                            src={primaryPhoto}
+                            alt={p.title}
+                            loading="lazy"
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`View full-size photos of ${p.title}`}
+                            onClick={() => openImageViewer(sortedPhotos.length ? sortedPhotos.map(photo => photo.image_url) : [primaryPhoto], p.title)}
+                            onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openImageViewer(sortedPhotos.length ? sortedPhotos.map(photo => photo.image_url) : [primaryPhoto], p.title); } }}
+                          /> : <div className="smp-v2-photo-empty">👟</div>}
                           {sortedPhotos.length>1 && <span className="smp-v2-photo-count">+{sortedPhotos.length-1} photos</span>}
                         </div>
                         <p className="smp-v2-price">₱{Number(p.price).toLocaleString("en-PH")}</p>
@@ -632,6 +673,36 @@ export default function Home() {
         </section>
       </main>
 
+      {imageViewer && (
+        <div className="smp-image-viewer-backdrop" role="dialog" aria-modal="true" aria-label={`Photo viewer: ${imageViewer.title}`} onClick={() => setImageViewer(null)}>
+          <div className="smp-image-viewer-panel" onClick={event => event.stopPropagation()}>
+            <div className="smp-image-viewer-toolbar">
+              <span className="smp-image-viewer-count">{imageViewer.index + 1} / {imageViewer.images.length}</span>
+              <div className="smp-image-viewer-tools">
+                <button type="button" aria-label="Zoom in" onClick={() => setImageZoom(value => Math.min(3, Number((value + 0.5).toFixed(1))))}>＋</button>
+                <button type="button" aria-label="Zoom out" onClick={() => setImageZoom(value => Math.max(1, Number((value - 0.5).toFixed(1))))}>－</button>
+                <button type="button" aria-label="Reset zoom" onClick={() => setImageZoom(1)}>↺</button>
+                <button type="button" aria-label="Close photo viewer" onClick={() => setImageViewer(null)}>×</button>
+              </div>
+            </div>
+            <div className="smp-image-viewer-stage"
+              onTouchStart={event => { imageTouchStartX.current = event.touches[0]?.clientX ?? null; }}
+              onTouchEnd={event => {
+                const start = imageTouchStartX.current;
+                const end = event.changedTouches[0]?.clientX;
+                imageTouchStartX.current = null;
+                if (start !== null && typeof end === "number" && Math.abs(end - start) > 45 && imageViewer.images.length > 1) changeViewerImage(end < start ? 1 : -1);
+              }}>
+              {imageViewer.images.length > 1 && <button className="smp-image-viewer-nav smp-image-viewer-prev" type="button" aria-label="Previous photo" onClick={() => changeViewerImage(-1)}>‹</button>}
+              <img className="smp-image-viewer-image" src={imageViewer.images[imageViewer.index]} alt={imageViewer.title} draggable={false} style={{ transform: `scale(${imageZoom})` }} />
+              {imageViewer.images.length > 1 && <button className="smp-image-viewer-nav smp-image-viewer-next" type="button" aria-label="Next photo" onClick={() => changeViewerImage(1)}>›</button>}
+            </div>
+            {imageViewer.images.length > 1 && <div className="smp-image-viewer-dots" aria-label="Photo selection">
+              {imageViewer.images.map((_, index) => <button key={index} type="button" aria-label={`Show photo ${index + 1}`} aria-current={index === imageViewer.index ? "true" : undefined} className={index === imageViewer.index ? "active" : ""} onClick={() => { setImageZoom(1); setImageViewer(current => current ? { ...current, index } : current); }} />)}
+            </div>}
+          </div>
+        </div>
+      )}
 
 <style jsx>{`
   .location-filter-group {
@@ -2210,6 +2281,21 @@ export default function Home() {
   .smp-v2-tag-video,.smp-v2-tag-vouch{background:#eff6ff!important;border-color:#d8e7fb!important;color:#174b91!important}
   .smp-v2-main-content{display:grid!important;grid-template-columns:minmax(0, min(34%, 300px)) minmax(0,1fr)!important;align-items:stretch!important;gap:14px!important;width:100%!important;min-width:0!important}
   .smp-v2-photo-wrap{position:relative!important;display:block!important;width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:4/5!important;margin:0!important;padding:0!important;overflow:hidden!important;border-radius:13px!important;background:#f3f6fa!important}
+  .smp-v2-image-viewer-trigger{cursor:zoom-in!important}
+  .smp-image-viewer-backdrop{position:fixed!important;inset:0!important;z-index:100000!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:18px!important;background:rgba(5,10,20,.82)!important;backdrop-filter:blur(5px)!important}
+  .smp-image-viewer-panel{display:flex!important;flex-direction:column!important;width:min(100%,900px)!important;max-height:92dvh!important;min-height:0!important;overflow:hidden!important;border-radius:18px!important;background:#111!important;box-shadow:0 24px 70px rgba(0,0,0,.4)!important}
+  .smp-image-viewer-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:58px!important;padding:8px 14px!important;color:#fff!important}
+  .smp-image-viewer-count{font-size:14px!important;font-weight:800!important;white-space:nowrap!important}
+  .smp-image-viewer-tools{display:flex!important;align-items:center!important;gap:8px!important}
+  .smp-image-viewer-tools button,.smp-image-viewer-nav{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:25px!important;font-weight:700!important;line-height:1!important;cursor:pointer!important}
+  .smp-image-viewer-stage{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:0!important;height:min(72dvh,760px)!important;overflow:hidden!important;background:#080808!important;touch-action:pan-y!important}
+  .smp-image-viewer-image{display:block!important;max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;object-fit:contain!important;transition:transform .18s ease!important;user-select:none!important}
+  .smp-image-viewer-nav{position:absolute!important;top:50%!important;z-index:2!important;transform:translateY(-50%)!important;width:46px!important;height:46px!important;background:rgba(0,0,0,.48)!important;font-size:34px!important}
+  .smp-image-viewer-prev{left:10px!important}.smp-image-viewer-next{right:10px!important}
+  .smp-image-viewer-dots{display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;min-height:44px!important;padding:8px!important}
+  .smp-image-viewer-dots button{width:10px!important;height:10px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#888!important}
+  .smp-image-viewer-dots button.active{background:#1670ff!important}
+  @media(max-width:640px){.smp-image-viewer-backdrop{padding:10px!important}.smp-image-viewer-panel{width:100%!important;max-height:88dvh!important;border-radius:15px!important}.smp-image-viewer-toolbar{min-height:50px!important;padding:6px 10px!important}.smp-image-viewer-tools{gap:5px!important}.smp-image-viewer-tools button{width:34px!important;height:34px!important;font-size:22px!important}.smp-image-viewer-stage{height:70dvh!important;max-height:70dvh!important}.smp-image-viewer-nav{width:40px!important;height:40px!important}}
   .smp-v2-product-image{display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important}
   .smp-v2-photo-empty{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;font-size:40px!important}
   .smp-v2-photo-count{position:absolute!important;right:7px!important;bottom:7px!important;padding:4px 7px!important;border-radius:999px!important;background:#101828cc!important;color:#fff!important;font-size:10px!important;font-weight:800!important}
