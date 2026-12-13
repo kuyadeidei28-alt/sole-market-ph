@@ -31,4 +31,243 @@ export default function SellerVerificationPage() {
   const [submitting, setSubmitting] = useState(false);
   const [hasVerification, setHasVerification] = useState(false);
   const [editReason, setEditReason] = useState("");
-  const [editMessa∂ªßq´^u±’î•Ù¯ÒΩ¡—•Ω∏ÅŸÖ±’îÙâQ$à˘Q$ΩΩ¡—•Ω∏¯ÒΩ¡—•Ω∏ÅŸÖ±’îÙâMà˘MΩΩ¡—•Ω∏¯ÒΩ¡—•Ω∏ÅŸÖ±’îÙâà˘ΩΩ¡—•Ω∏¯ÒΩ¡—•Ω∏ÅŸÖ±’îÙâ=Q!Hà˘=—°ï»ÅÖ¡¡±•çÖâ±îÅ…ïù•Õ—…Ö—•Ω∏ΩΩ¡—•Ω∏¯ΩÕï±ïç–¯Ωë•ÿ˘Ù(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩÕïç—•Ω∏¯((ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕïç—•Ω∏Åç±ÖÕÕ9ÖµîÙâŸï…•ô‰µÕïç—•Ω∏ÅŸï…•ô‰µëΩç’µïπ—Ãà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ†»¯ÒÕ¡Ö∏˚äZêΩÕ¡Ö∏¯ÅIï≈’•…ïêÅΩç’µïπ—ÃΩ†»¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ¿Åç±ÖÕÕ9ÖµîÙâŸï…•ô‰µ°ï±¿à˘U¡±ΩÖêÅç±ïÖ»ÅÖπêÅ…ïÖëÖâ±îÅô•±ïÃ∏Åççï¡—ïêÅôΩ…µÖ—ÃËÅ)A∞ÅA9∞Å]	@∞ÅΩ»ÅA∏Å5Ö·•µ’¥Ä‘Å5Å¡ï»Åô•±î∏Ω¿¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÕ9ÖµîÙâŸï…•ô‰µ’¡±ΩÖêµù…•êà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ±Öâï∞Åç±ÖÕÕ9ÖµîÙâŸï…•ô‰µ’¡±ΩÖêàÅ°—µ±Ω»ÙâùΩŸï…πµïπ–µ•êà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÕ9ÖµîÙâŸï…•ô‰µ’¡±ΩÖêµ•çΩ∏à˚äZåΩÕ¡Ö∏¯ÒÕ¡Ö∏Åç±ÖÕÕ9ÖµîÙâŸï…•ô‰µ’¡±ΩÖêµçΩ¡‰à¯ÒÕ—…Ωπú˘ΩŸï…πµïπ–Å%ÄÒï¥¯®Ωï¥¯ΩÕ—…Ωπú¯ÒÕµÖ±∞˘U¡±ΩÖêÅÑÅç±ïÖ»Å¡°Ω—ºÅΩ»ÅÕçÖ∏ÅΩòÅÑÅŸÖ±•êÅùΩŸï…πµïπ–Å%∏ΩÕµÖ±∞¯Òà˘Ì•ë•±îÄ¸Å•ë•±îππÖµîÄËÄâ°ΩΩÕîÅô•±îÅ—ºÅ’¡±ΩÖêâÙΩà¯ΩÕ¡Ö∏¯ÒÕ¡Ö∏Åç±ÖÕÕ9ÖµîÙâŸï…•ô‰µ’¡±ΩÖêµÖç—•Ω∏à˚äDÄôπâÕ¿ÌU¡±ΩÖêÅ•±îΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ•π¡’–Å•êÙâùΩŸï…πµïπ–µ•êàÅ…ï≈’•…ïêÅ—Â¡îÙâô•±îàÅÖççï¡–Ùàπ©¡ú∞π©¡ïú∞π¡πú∞π›ïâ¿∞π¡ëòàÅΩπ°ÖπùîıÌîÙ˘Õï—%ë•±î°îπ—Ö…ùï–πô•±ïÃ¸πl¡tÅÒÅπ’±∞•ÙÄº¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ±Öâï∞¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÌÕï±±ï…QÂ¡îÄÙÙÙÄââ’Õ•πïÕÃàÄòòÄÒ±Öâï∞Åç±ÖÕÕ9ÖµîÙâŸï…•ô‰µ’¡±ΩÖêàÅ°—µ±Ω»Ùââ’Õ•πïÕÃµëΩç’µïπ–à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÕ9ÖµîÙâŸï…•ô‰µ’¡±ΩÖêµ•çΩ∏à˚äZêΩÕ¡Ö∏¯ÒÕ¡Ö∏Åç±ÖÕÕ9ÖµîÙâŸï…•ô‰µ’¡±ΩÖêµçΩ¡‰à¯ÒÕ—…Ωπú˘	’Õ•πïÕÃÅIïù•Õ—…Ö—•Ω∏ÅΩç’µïπ–ÄÒï¥¯®Ωï¥¯ΩÕ—…Ωπú¯ÒÕµÖ±∞˘Iï≈’•…ïêÅôΩ»Å	’Õ•πïÕÃÄºÅAÖùîÅMï±±ï…Œ⁄Óù∆≠y
+  const [editMessage, setEditMessage] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      if (!supabase) { setMessage("Database connection is unavailable."); setLoading(false); return; }
+      const { data: auth } = await supabase.auth.getSession();
+      const user = auth.session?.user;
+      if (!user) { setMessage("Please log in first."); setLoading(false); return; }
+      setEmail(user.email || "");
+      const { data } = await supabase.from("seller_verifications").select("*").eq("seller_id", user.id).maybeSingle();
+      if (!active) return;
+      if (data) {
+        setHasVerification(true);
+        setStatus(data.status);
+        setReason(data.rejection_reason || "");
+        setSellerType(data.seller_type);
+        setLegalName(data.legal_name || "");
+        setPhone(data.phone || "");
+        setAddress(data.address || "");
+        setFacebookUrl(data.facebook_url || "");
+        setBusinessName(data.business_name || "");
+        setRegistrationType(data.registration_type || "DTI");
+      }
+      setLoading(false);
+    }
+    void load();
+    return () => { active = false; };
+  }, []);
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!supabase || submitting) return;
+    if (!idFile) { setMessage("Please upload your valid government ID."); return; }
+    if (sellerType === "business" && !businessFile) { setMessage("Please upload your business registration document."); return; }
+    const allowed = ["image/jpeg","image/png","image/webp","application/pdf"];
+    const files = [idFile, ...(sellerType === "business" && businessFile ? [businessFile] : [])];
+    for (const file of files) {
+      if (!allowed.includes(file.type) || file.size === 0 || file.size > 5 * 1024 * 1024) {
+        setMessage("Documents must be readable JPG, PNG, WEBP, or PDF files and maximum 5 MB each."); return;
+      }
+    }
+    if (legalName.trim().length < 5 || address.trim().length < 8) {
+      setMessage("Please enter a complete legal name and full address."); return;
+    }
+    if (!phone.trim()) {
+      setMessage("Please enter your mobile or landline number."); return;
+    }
+    if (phone.trim().length < 7) {
+      setMessage("Please enter a valid mobile or landline number."); return;
+    }
+    if (!facebookUrl.trim()) {
+      setMessage("Please provide your Facebook, Messenger, or Page link."); return;
+    }
+    if (!readabilityConfirmed) { setMessage("Please confirm that the uploaded documents are clear, complete, and readable."); return; }
+    if (sellerType === "business" && (!businessName.trim() || !registrationType)) {
+      setMessage("Please complete the business registration details."); return;
+    }
+
+    setSubmitting(true); setMessage("");
+    let idPath: string | null = null;
+    let businessPath: string | null = null;
+    try {
+      const { data: auth, error: authError } = await supabase.auth.getSession();
+      const user = auth.session?.user;
+      if (authError || !user) throw new Error("Please log in first.");
+
+      const [idHash, businessHash] = await Promise.all([
+        sha256(idFile),
+        sellerType === "business" && businessFile ? sha256(businessFile) : Promise.resolve(null)
+      ]);
+      // The database trigger performs the authoritative ownership, file-existence,
+      // MIME-type, and duplicate-fingerprint checks. Client-side values are never trusted.
+
+      const upload = async (file: File, label: string) => {
+        const ext = file.name.split(".").pop()?.toLowerCase() || "file";
+        const path = user.id + "/" + crypto.randomUUID() + "-" + label + "." + ext;
+        const { error } = await supabase!.storage.from("seller-verification-docs").upload(path,file,{upsert:false,contentType:file.type});
+        if (error) throw error;
+        return path;
+      };
+      idPath = await upload(idFile,"id");
+      if (sellerType === "business" && businessFile) businessPath = await upload(businessFile,"business");
+
+      const payload = {
+        seller_id:user.id, seller_type:sellerType, legal_name:legalName.trim(),
+        phone:phone.trim(), email:user.email || email, address:address.trim(),
+        facebook_url:facebookUrl.trim() || null,
+        business_name:sellerType === "business" ? businessName.trim() : null,
+        registration_type:sellerType === "business" ? registrationType : null,
+        id_document_path:idPath, business_document_path:businessPath,
+        id_document_hash:idHash, business_document_hash:businessHash,
+        automatic_check_status:"needs_review", automatic_check_notes:"Awaiting server-side document checks.",
+        status:"pending", rejection_reason:null
+      };
+      const { error } = await supabase
+        .from("seller_verifications")
+        .insert(payload);
+      if (error) throw error;
+      setHasVerification(true); setStatus("pending"); setReason("");
+      setMessage("Your verification submission has been received and is pending review. Our system and management team will process your documents. You will be notified once the review is complete.");
+    } catch (error) {
+      if (idPath || businessPath) {
+        await supabase.storage.from("seller-verification-docs").remove([...(idPath ? [idPath] : []), ...(businessPath ? [businessPath] : [])]);
+      }
+      setMessage(error instanceof Error ? error.message : "Unable to submit verification.");
+    } finally { setSubmitting(false); }
+  }
+
+  async function requestEdit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!supabase || editReason.trim().length < 10) {
+      setEditMessage("Please explain the requested change in at least 10 characters.");
+      return;
+    }
+    const { data: auth } = await supabase.auth.getSession();
+    const user = auth.session?.user;
+    if (!user) { setEditMessage("Please log in first."); return; }
+    const { data: verification, error: verificationError } = await supabase
+      .from("seller_verifications").select("id").eq("seller_id", user.id).single();
+    if (verificationError || !verification) {
+      setEditMessage("Unable to find your submitted verification record.");
+      return;
+    }
+    const { error } = await supabase.from("seller_verification_edit_requests").insert({
+      seller_id: user.id, verification_id: verification.id, reason: editReason.trim()
+    });
+    if (error) setEditMessage("Unable to send request: " + error.message);
+    else { setEditReason(""); setEditMessage("Edit request sent to Admin. Your documents remain locked until Admin reviews your request."); }
+  }
+
+  if (loading) return <main className="panel">Loading verification...</main>;
+
+  return (
+    <>
+      <header className="top verify-top">
+        <Link className="brand" href="/"><img className="verify-brand-mark" src="/sole-market-logo.svg" alt="SOLE MARKET PH logo" /><span>SOLE <b>MARKET PH</b></span></Link>
+        <nav><Link className="dashboard-back-link" href="/dashboard">‚Üê Back to Dashboard</Link></nav>
+      </header>
+      <main className="verify-page">
+        <section className="verify-card">
+          <div className="verify-heading">
+            <span className="verify-shield" aria-hidden="true">‚úì</span>
+            <h1>Seller Verification</h1>
+            <p>Complete your seller verification to unlock product posting and build trust with buyers.</p>
+          </div>
+
+          <div className="verify-alert"><span aria-hidden="true">‚ìò</span><p><strong>Important:</strong> Submit complete and valid documents. Once submitted, your verification details and documents cannot be edited or replaced unless you request an update from our Admin.</p></div>
+
+          {hasVerification ? (
+            <div className="verify-locked">
+              <div className="verify-status-icon">‚úì</div>
+              <div>
+                <span className="verify-kicker">VERIFICATION STATUS</span>
+                <h2>{status === "verified" ? "Verified Seller" : status === "pending" ? "Pending Verification" : "Admin Review Required"}</h2>
+                <p>{status === "verified" ? "Your seller account is verified." : status === "pending" ? "Your submitted documents are being processed. Please wait while our system and management team review your application." : (reason || "Your submitted verification needs administrator review.")}</p>
+                <p className="verify-lock-copy"><strong>Record locked:</strong> Submitted details and documents cannot be edited or replaced directly. This protects your verification record.</p>
+              </div>
+              <form className="verify-edit-form" onSubmit={requestEdit}>
+                <h3>Request an Edit from Admin</h3>
+                <p>Tell us which information or document needs correction. Only Admin can authorize and make changes.</p>
+                <label htmlFor="edit-reason">Reason for requested change *</label>
+                <textarea id="edit-reason" required minLength={10} rows={4} value={editReason} onChange={e=>setEditReason(e.target.value)} placeholder="Explain which information or document needs correction and why." />
+                <button className="verify-submit" type="submit">Send Edit Request</button>
+                {editMessage && <p className="verify-feedback" role="status">{editMessage}</p>}
+              </form>
+            </div>
+          ) : (
+            <div className="verify-layout">
+              <aside className="verify-guide">
+                <h2><span>‚ñ§</span> Verification Guide</h2>
+                <div className="verify-guide-item">
+                  <span className="verify-guide-icon">‚ôô</span>
+                  <div>
+                    <h3>Personal Seller</h3>
+                    <p>For individuals selling through a personal account.</p>
+                    <ul><li>One valid government-issued ID</li></ul>
+                  </div>
+                </div>
+                <div className="verify-guide-item">
+                  <span className="verify-guide-icon">‚ñ£</span>
+                  <div>
+                    <h3>Business / Page Seller</h3>
+                    <p>For sellers using a business name or Facebook Page.</p>
+                    <ul>
+                      <li>One valid government-issued ID</li>
+                      <li>One valid business registration document (DTI, SEC, CDA, or another accepted registration)</li>
+                    </ul>
+                  </div>
+                </div>
+                <ul>
+                  <li>All information must be true and complete.</li>
+                  <li>Documents must be clear and readable.</li>
+                  <li>Your submission will be reviewed by our management team.</li>
+                </ul>
+              </aside>
+
+              <form className="verify-form" onSubmit={submit}>
+                {status === "rejected" && <div className="verify-feedback"><strong>Verification needs changes:</strong> {reason || "Please review your details and documents."}</div>}
+                <section className="verify-section">
+                  <h2><span>‚ôô</span> Seller Information</h2>
+                  <div className="verify-fields">
+                    <div className="verify-field"><label htmlFor="seller-type">Seller type <em>*</em></label><select id="seller-type" value={sellerType} onChange={e=>setSellerType(e.target.value as SellerType)}><option value="personal">Personal Seller ‚Äì personal Facebook / Messenger</option><option value="business">Business / Page Seller ‚Äì Facebook Business Page</option></select></div>
+                    <div className="verify-field"><label htmlFor="legal-name">Full legal name (as shown on ID) <em>*</em></label><input id="legal-name" required minLength={5} value={legalName} onChange={e=>setLegalName(e.target.value)} placeholder="Enter your full legal name" /></div>
+                    <div className="verify-field"><label htmlFor="phone">Mobile or landline number <em>*</em></label><input id="phone" required type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Enter mobile or landline number" /></div>
+                    <div className="verify-field"><label htmlFor="email">Email address</label><input id="email" readOnly value={email} /></div>
+                    <div className="verify-field"><label htmlFor="address">Complete address <em>*</em></label><textarea id="address" required minLength={8} rows={3} value={address} onChange={e=>setAddress(e.target.value)} placeholder="House / street, barangay, city, province, ZIP code" /></div>
+                    <div className="verify-field"><label htmlFor="facebook-url">Messenger / Facebook Page link <em>*</em></label><input id="facebook-url" required type="url" value={facebookUrl} onChange={e=>setFacebookUrl(e.target.value)} placeholder="https://m.me/... or https://facebook.com/..." /><small className="verify-help">This will automatically be saved to your Seller Profile and used on all your product listings.</small></div>
+                    {sellerType === "business" && <div className="verify-field verify-business-name"><label htmlFor="business-name">Registered business name <em>*</em></label><input id="business-name" required value={businessName} onChange={e=>setBusinessName(e.target.value)} placeholder="Enter registered business name" /></div>}
+                    {sellerType === "business" && <div className="verify-field"><label htmlFor="registration-type">Registration type <em>*</em></label><select id="registration-type" value={registrationType} onChange={e=>setRegistrationType(e.target.value)}><option value="DTI">DTI</option><option value="SEC">SEC</option><option value="CDA">CDA</option><option value="OTHER">Other applicable registration</option></select></div>}
+                  </div>
+                </section>
+
+                <section className="verify-section verify-documents">
+                  <h2><span>‚ñ§</span> Required Documents</h2>
+                  <p className="verify-help">Upload clear and readable files. Accepted formats: JPG, PNG, WEBP, or PDF. Maximum 5 MB per file.</p>
+                  <div className="verify-upload-grid">
+                    <label className="verify-upload" htmlFor="government-id">
+                      <span className="verify-upload-icon">‚ñ£</span><span className="verify-upload-copy"><strong>Government ID <em>*</em></strong><small>Upload a clear photo or scan of a valid government ID.</small><b>{idFile ? idFile.name : "Choose file to upload"}</b></span><span className="verify-upload-action">‚Üë &nbsp;Upload File</span>
+                      <input id="government-id" required type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" onChange={e=>setIdFile(e.target.files?.[0] || null)} />
+                    </label>
+                    {sellerType === "business" && <label className="verify-upload" htmlFor="business-document">
+                      <span className="verify-upload-icon">‚ñ§</span><span className="verify-upload-copy"><strong>Business Registration Document <em>*</em></strong><small>Required for Business / Page Sellers (DTI, SEC, CDA, etc.).</small><b>{businessFile ? businessFile.name : "Choose file to upload"}</b></span><span className="verify-upload-action">‚Üë &nbsp;Upload File</span>
+                      <input id="business-document" required type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" onChange={e=>setBusinessFile(e.target.files?.[0] || null)} />
+                    </label>}
+                  </div>
+                  <label className="verify-confirm"><input type="checkbox" checked={readabilityConfirmed} onChange={e=>setReadabilityConfirmed(e.target.checked)} required /><span>I confirm that the information is accurate and all uploaded documents are clear, complete, and readable.</span></label>
+                </section>
+
+                <button className="verify-submit" type="submit" disabled={submitting}>{submitting ? "Running automatic checks..." : "‚úì  Submit Verification"}</button>
+                {message && <p className="verify-feedback" role="status">{message}</p>}
+                <p className="verify-privacy">Your documents are collected only for seller verification and remain private. Automatic checks do not independently confirm document authenticity or identity.</p>
+              </form>
+            </div>
+          )}
+        </section>
+      </main>
+    </>
+  );
+}

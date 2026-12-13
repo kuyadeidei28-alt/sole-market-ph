@@ -34,4 +34,370 @@ export default function Login() {
     setMessage("");
     const params = new URLSearchParams(window.location.search);
     if (createAccount) params.set("mode", "signup");
-    ¶»§q«^t€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÍ9…µ”ô‰Í•±±•Èµ…ÕÑ µÁ½±¥äµ¥½¸ˆ…É¥„µ¡¥‘‘•¸ô‰ÑÉÕ”ˆûŠ^ð½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€€€€€€€€€ñÍÁ…¸ùAÉ¥Ù…äA½±¥äð½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÍ9…µ”ô‰Í•±±•Èµ…ÕÑ µÁ½±¥äµ…ÉÉ½Üˆ…É¥„µ¡¥‘‘•¸ô‰ÑÉÕ”ˆûŠèð½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€€€€€€€€€€€€€ñÀ±…ÍÍ9…µ”ô‰Í•±±•Èµ…ÕÑ µ•µ…¥°µ¹½Ñ”ˆù™Ñ•ÈÉ•¥ÍÑÉ…Ñ¥½¸°¡•¬å½ÕÈ¥¹‰½à€¡…¹ÍÁ…´™½±‘•È¤…¹Ù•É¥™äå½ÕÈ•µ…¥°Ñ¼…Ñ¥Ù…Ñ”å½ÕÈÍ•±±•È…½Õ¹Ð¸ð½Àø(€€€€€€€€€€€€€€€€€€€€ð¼ø(€€€€€€€€€€€€€€€€€€¥ô((€€€€€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸ÑåÁ”ô‰ÍÕ‰µ¥Ðˆ±…ÍÍ9…µ”ô‰Í•±±•Èµ…ÕÑ µÁÉ¥µ…Éäˆ‘¥Í…‰±•õí‰ÕÍåôø(€€€€€€€€€€€€€€€€€€€í‰ÕÍä€ü€‰A±•…Í”Ý…¥Ð¸¸¸ˆ€è¥ÍÉ•…Ñ•½Õ¹Ð€ü€‰É•…Ñ”½Õ¹Ðˆ€è€‰1½œ%¸‰ô(€€€€€€€€€€€€€€€€€€€€ñÍÁ…¸…É¥„µ¡¥‘‘•¸ô‰ÑÉÕ”ˆûŠHð½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€€€ð½™½É´ø(€€€€€€€€€€€€€€€€ñÀ±…ÍÍ9…µ”ô‰Í•±±•Èµ…ÕÑ µÍÝ¥Ñ ˆø(€€€€€€€€€€€€€€€€€í¥ÍÉ•…Ñ•½Õ¹Ð€ü€‰±É•…‘ä¡…Ù”…¸…½Õ¹Ðüˆ€è€‰9•ÜÑ¼M½±”5…É­•ÐA ü‰ô(€€€€€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ½¹±¥¬õì ¤€ôø¡…¹•½Õ¹Ñ5½‘” …¥ÍÉ•…Ñ•½Õ¹Ð¥ôø(€€€€€€€€€€€€€€€€€€€í¥ÍÉ•…Ñ•½Õ¹Ð€ü€‰1½œ%¸ˆ€è€‰É•…Ñ”…¸½Õ¹Ð‰ô(€€€€€€€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€€€ð½Àø(€€€€€€€€€€€€€€ð¼ø(€€€€€€€€€€€€¥ô((€€€€€€€€€€€íµ•ÍÍ…”€˜˜€ñÀ±…ÍÍ9…µ”ô‰¹½Ñ¥”Í•±±•Èµ…ÕÑ µµ•ÍÍ…”ˆÉ½±”ô‰ÍÑ…ÑÕÌˆùíµ•ÍÍ…•ôð½Àùô(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€ð½Í•Ñ¥½¸ø(€€€€€€ð½µ…¥¸ø((€€€€€íÁ½±¥åUÉ°€˜˜€ (€€€€€€€€ñ‘¥ØÉ½±”ô‰‘¥…±½œˆ…É¥„µµ½‘…°ô‰ÑÉÕ”ˆ…É¥„µ±…‰•°õíÁ½±¥åUÉ°€ôôô€ˆ½Ñ•ÉµÌµ½˜µÍ•ÉÙ¥”ˆ€ü€‰Q•ÉµÌ½˜M•ÉÙ¥”ˆ€è€‰AÉ¥Ù…äA½±¦ÚîÆ­y
+    else params.delete("mode");
+    const query = params.toString();
+    router.replace(query ? `/login?${query}` : "/login", { scroll: false });
+  }
+
+  // Route only accounts confirmed by the database admin check to /admin.
+  // Every other signed-in account continues to the normal seller dashboard.
+  async function routeSignedInUser() {
+    if (!supabase) {
+      router.replace("/dashboard");
+      return;
+    }
+
+    const { data: sessionData } = await supabase.auth.getSession();
+    const currentUser = sessionData.session?.user;
+    if (!currentUser) return;
+
+    // Defense in depth: never route an account whose email is not confirmed.
+    if (!currentUser.email_confirmed_at) {
+      const pendingEmail = currentUser.email || "";
+      await supabase.auth.signOut();
+      if (pendingEmail) {
+        setEmail(pendingEmail);
+        const { error: resendError } = await supabase.auth.resend({
+          type: "signup",
+          email: pendingEmail,
+        });
+        setVerificationPending(!resendError);
+        setMessage(
+          resendError
+            ? "Your email is not verified. Please request a new verification code."
+            : "Your email is not verified. We sent a confirmation link. Open the email and tap the link before logging in."
+        );
+      }
+      return;
+    }
+
+    const { data: adminResult, error: adminError } =
+      await supabase.rpc("is_sole_market_admin_identity");
+
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get("redirect") || "";
+    const safeSharedStorePath = /^\/s\/[A-Za-z0-9_-]{40,100}$/.test(redirect) || /^\/seller-stock\/[0-9a-fA-F-]{36}$/.test(redirect) ? redirect : null;
+
+    if (!adminError && adminResult === true) {
+      router.replace("/admin/security");
+      router.refresh();
+      return;
+    }
+
+    router.replace(safeSharedStorePath || "/dashboard");
+    router.refresh();
+  }
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("invite");
+
+    if (code) setInviteCode(code.trim().toUpperCase());
+    if (params.get("mode") === "signup") setIsCreateAccount(true);
+
+    void routeSignedInUser();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (!supabase) {
+      setMessage("Supabase is not configured.");
+      return;
+    }
+
+    setBusy(true);
+    setMessage("");
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
+
+    if (error) {
+      // Existing accounts that have not confirmed their email get the same
+      // one-time signup confirmation flow as newly registered accounts.
+      if (/email not confirmed|email_not_confirmed/i.test(error.message)) {
+        const { error: resendError } = await supabase.auth.resend({
+          type: "signup",
+          email: email.trim(),
+        });
+        setBusy(false);
+        if (resendError) {
+          setMessage(resendError.message);
+          return;
+        }
+        setVerificationPending(true);
+        setMessage("We sent a confirmation link to your email. Open it to verify your account, then log in.");
+        return;
+      }
+
+      setBusy(false);
+      setMessage(error.message);
+      return;
+    }
+
+    const signedInUser = data.user;
+    if (signedInUser && !signedInUser.email_confirmed_at) {
+      await supabase.auth.signOut();
+      const { error: resendError } = await supabase.auth.resend({
+        type: "signup",
+        email: email.trim(),
+      });
+      setBusy(false);
+      if (resendError) {
+        setMessage("Your email is not verified. Please request a new confirmation email.");
+        return;
+      }
+      setVerificationPending(true);
+      setMessage("Your email is not verified. We sent a confirmation link. Open it before logging in.");
+      return;
+    }
+
+    const { data: persisted } = await supabase.auth.getSession();
+    if (!persisted.session?.user && !data.session?.user) {
+      setBusy(false);
+      setMessage("Login succeeded but the session was not saved. Please try again.");
+      return;
+    }
+
+    await routeSignedInUser();
+    setBusy(false);
+  }
+
+  async function signup() {
+    if (!supabase) {
+      setMessage("Supabase is not configured.");
+      return;
+    }
+
+    if (!email.trim() || password.length < 6) {
+      setMessage("Enter a valid email and a password with at least 6 characters.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setMessage("Your passwords do not match. Please check and try again.");
+      return;
+    }
+    if (!acceptedTerms) {
+      setMessage("Please agree to the Terms of Service and Privacy Policy to continue.");
+      return;
+    }
+
+    setBusy(true);
+    setMessage("");
+
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: {
+        emailRedirectTo: `${window.location.origin}/login?verified=1`,
+        data: inviteCode.trim()
+          ? { referral_code: inviteCode.trim().toUpperCase() }
+          : {},
+      },
+    });
+
+    setBusy(false);
+
+    if (error) {
+      setMessage(error.message);
+      return;
+    }
+
+    if (data.session) {
+      await supabase.auth.signOut();
+      setMessage("Email confirmation is not enabled yet. Please contact the Sole Market PH administrator.");
+      return;
+    }
+
+    setVerificationPending(true);
+    setMessage("Check your email and tap the confirmation link to verify your account. After confirming, return here and log in.");
+  }
+
+  async function resendVerificationCode() {
+    if (!supabase) return;
+
+    setBusy(true);
+    setMessage("");
+
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email: email.trim(),
+    });
+
+    setBusy(false);
+    setMessage(error ? error.message : "A new confirmation email has been sent. Open the link inside to verify your account.");
+  }
+
+  const passwordStrength = password.length === 0 ? 0 : [password.length >= 8, /[A-Z]/.test(password) && /[a-z]/.test(password), /\d/.test(password), /[^A-Za-z0-9]/.test(password)].filter(Boolean).length;
+  const passwordStrengthLabel = passwordStrength <= 1 ? "Weak" : passwordStrength <= 2 ? "Fair" : passwordStrength === 3 ? "Good" : "Strong";
+
+  return (
+    <>
+      <header className="top seller-auth-header">
+        <Link className="seller-auth-brand" href="/" aria-label="Sole Market PH home">
+          <span><strong>SOLE MARKET PH</strong><small>Built for the sneaker community</small></span>
+        </Link>
+        <nav className="seller-auth-nav">
+          <Link href="/">Marketplace <span aria-hidden="true">â†—</span></Link>
+        </nav>
+      </header>
+
+      <main className="seller-auth-main">
+        <section className="seller-auth-panel">
+          <div className="seller-auth-hero">
+            <div className="seller-auth-hero-icon" aria-hidden="true">â–£</div>
+            <div>
+              <span className="seller-auth-eyebrow">SOLE MARKET PH SELLER CENTER</span>
+              <h1>{verificationPending ? "Verify your email" : "Seller Account"}</h1>
+              <p>
+                {verificationPending
+                  ? "Open the confirmation link sent to your email. After confirming, return here to log in."
+                  : "Create an account or log in to submit shoe listings and manage your store."}
+              </p>
+            </div>
+          </div>
+
+          <div className="seller-auth-form-wrap">
+            {verificationPending ? (
+              <div className="seller-auth-verification">
+                <p className="notice" role="status">
+                  Check your inbox (and spam folder) for the Sole Market PH confirmation email.
+                  Tap the confirmation link to activate your account.
+                </p>
+                <button type="button" className="seller-auth-primary" disabled={busy} onClick={resendVerificationCode}>
+                  {busy ? "Sending..." : "Resend confirmation email"}
+                </button>
+                <button type="button" className="seller-auth-secondary" disabled={busy}
+                  onClick={() => { setVerificationPending(false); setMessage(""); }}>
+                  Back to login
+                </button>
+              </div>
+            ) : (
+              <>
+                {inviteCode && (
+                  <p className="notice" role="status">
+                    Invitation code detected. Your referral code is pre-filled.
+                  </p>
+                )}
+                <div className="seller-auth-tabs" role="tablist" aria-label="Seller account access">
+                  <button type="button" role="tab" aria-selected={!isCreateAccount}
+                    className={!isCreateAccount ? "active" : ""}
+                    onClick={() => changeAccountMode(false)}>
+                    Log In
+                  </button>
+                  <button type="button" role="tab" aria-selected={isCreateAccount}
+                    className={isCreateAccount ? "active" : ""}
+                    onClick={() => changeAccountMode(true)}>
+                    Create Account
+                  </button>
+                </div>
+
+                <form className="seller-auth-form" onSubmit={isCreateAccount ? (e) => { e.preventDefault(); void signup(); } : submit}>
+                  <div className="field">
+                    <label htmlFor="email">Email</label>
+                    <input id="email" type="email" required autoComplete="email"
+                      placeholder="Enter your email" value={email}
+                      onChange={(e) => setEmail(e.target.value)} />
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="password">Password</label>
+                    <div className="seller-auth-password">
+                      <input id="password" type={showPassword ? "text" : "password"} required minLength={6}
+                        autoComplete={isCreateAccount ? "new-password" : "current-password"}
+                        placeholder="Enter your password" value={password}
+                        onChange={(e) => setPassword(e.target.value)} />
+                      <button type="button" aria-label={showPassword ? "Hide password" : "Show password"}
+                        onClick={() => setShowPassword((v) => !v)}>{showPassword ? "Hide" : "Show"}</button>
+                    </div>
+                  </div>
+
+                  {isCreateAccount && (
+                    <>
+                      <div className="field">
+                        <label htmlFor="confirmPassword">Confirm Password</label>
+                        <div className="seller-auth-password">
+                          <input id="confirmPassword" type={showPassword ? "text" : "password"} required minLength={6}
+                            autoComplete="new-password" placeholder="Re-enter your password"
+                            value={confirmPassword} onChange={(e) => { signupDraft.confirmPassword = e.target.value; setConfirmPassword(e.target.value); }} />
+                        </div>
+                      </div>
+                      {password.length > 0 && (
+                        <div className="seller-auth-strength" aria-live="polite">
+                          <div className="seller-auth-strength-track">
+                            {[1, 2, 3, 4].map((level) => (
+                              <span key={level} className={passwordStrength >= level ? "filled" : ""} />
+                            ))}
+                          </div>
+                          <small>Password strength: <strong>{passwordStrengthLabel}</strong>. Use 8+ characters with uppercase, lowercase, a number, and a symbol.</small>
+                        </div>
+                      )}
+                      <div className="field">
+                        <label htmlFor="referralCode">Referral Code <span>(Optional)</span></label>
+                        <input id="referralCode" type="text" autoComplete="off"
+                          placeholder="Enter a referral code if you have one"
+                          value={inviteCode} onChange={(e) => { const value = e.target.value.toUpperCase(); signupDraft.inviteCode = value; setInviteCode(value); }} />
+                        <small>You can register without a referral code.</small>
+                      </div>
+                      <div className="seller-auth-terms">
+                        <input id="acceptTerms" type="checkbox" checked={acceptedTerms}
+                          onChange={(e) => { signupDraft.acceptedTerms = e.target.checked; setAcceptedTerms(e.target.checked); }} required />
+                        <label htmlFor="acceptTerms">I agree to the Terms and Conditions of Sole Market PH.</label>
+                      </div>
+                      <div className="seller-auth-policy-links" aria-label="Legal policies">
+                        <button type="button" className="seller-auth-policy-link" onClick={() => setPolicyUrl("/terms-of-service")}>
+                          <span className="seller-auth-policy-icon" aria-hidden="true">â–¤</span>
+                          <span>Terms of Service</span>
+                          <span className="seller-auth-policy-arrow" aria-hidden="true">â€º</span>
+                        </button>
+                        <button type="button" className="seller-auth-policy-link" onClick={() => setPolicyUrl("/privacy-policy")}>
+                          <span className="seller-auth-policy-icon" aria-hidden="true">â—‡</span>
+                          <span>Privacy Policy</span>
+                          <span className="seller-auth-policy-arrow" aria-hidden="true">â€º</span>
+                        </button>
+                      </div>
+                      <p className="seller-auth-email-note">After registration, check your inbox (and spam folder) and verify your email to activate your seller account.</p>
+                    </>
+                  )}
+
+                  <button type="submit" className="seller-auth-primary" disabled={busy}>
+                    {busy ? "Please wait..." : isCreateAccount ? "Create Account" : "Log In"}
+                    <span aria-hidden="true">â†’</span>
+                  </button>
+                </form>
+                <p className="seller-auth-switch">
+                  {isCreateAccount ? "Already have an account?" : "New to Sole Market PH?"}
+                  <button type="button" onClick={() => changeAccountMode(!isCreateAccount)}>
+                    {isCreateAccount ? "Log In" : "Create an Account"}
+                  </button>
+                </p>
+              </>
+            )}
+
+            {message && <p className="notice seller-auth-message" role="status">{message}</p>}
+          </div>
+        </section>
+      </main>
+
+      {policyUrl && (
+        <div role="dialog" aria-modal="true" aria-label={policyUrl === "/terms-of-service" ? "Terms of Service" : "Privacy Policy"}
+          style={{ position: "fixed", inset: 0, zIndex: 10000, background: "rgba(8, 15, 30, 0.78)", display: "flex", flexDirection: "column", padding: "max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom))" }}>
+          <div style={{ width: "100%", maxWidth: 980, margin: "0 auto", display: "flex", flexDirection: "column", flex: 1, minHeight: 0, background: "#fff", borderRadius: 14, overflow: "hidden" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderBottom: "1px solid #e5e7eb", color: "#111827" }}>
+              <strong>{policyUrl === "/terms-of-service" ? "Terms of Service" : "Privacy Policy"}</strong>
+              <button type="button" onClick={() => setPolicyUrl(null)} aria-label="Close policy and return to Create Account"
+                style={{ border: 0, borderRadius: 8, padding: "9px 14px", background: "#111827", color: "#fff", fontWeight: 600 }}>
+                Close âœ•
+              </button>
+            </div>
+            <iframe title={policyUrl === "/terms-of-service" ? "Terms of Service" : "Privacy Policy"} src={policyUrl}
+              style={{ width: "100%", flex: 1, minHeight: 0, border: 0, background: "#fff" }} />
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

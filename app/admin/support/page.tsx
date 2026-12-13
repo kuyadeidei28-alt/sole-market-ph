@@ -33,4 +33,29 @@ export default function AdminSupportPage() {
     setBusy(row.id); setError(""); setNotice("");
     try {
       const { error } = await supabase.rpc("admin_update_support_request", { p_request_id: row.id, p_status: status, p_notes: notes.trim() });
-      if (err¶»§q«^
+      if (error) throw error;
+      setNotice("Support request updated.");
+      await load();
+    } catch (e) { setError(e instanceof Error ? e.message : "Unable to update support request."); }
+    finally { setBusy(""); }
+  }
+
+  return <section className="panel" style={{ maxWidth: 1000 }}>
+    <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+      <div><h1>Support Inbox</h1><p className="muted">Review user questions, safety concerns and privacy requests. Reply using the configured support channel.</p></div>
+      <button type="button" onClick={() => { setLoading(true); void load(); }} disabled={loading || busy !== ""}>Refresh</button>
+    </header>
+    {error && <p role="alert" style={{ color: "#b91c1c" }}>{error}</p>}
+    {notice && <p role="status">{notice}</p>}
+    {loading ? <p className="muted">Loading support requestsâ€¦</p> : rows.length === 0 ? <p className="muted">No support requests found.</p> : rows.map(row => <article className="card" key={row.id} style={{ marginBottom: 12 }}>
+      <h2>{row.subject}</h2><p><strong>From:</strong> {row.name} Â· <a href={"mailto:" + row.email}>{row.email}</a></p>
+      <p><strong>Date:</strong> {new Date(row.created_at).toLocaleString()}</p><p style={{ whiteSpace: "pre-wrap" }}>{row.message}</p>
+      <p><strong>Status:</strong> {row.status}</p>{row.admin_notes && <p><strong>Notes:</strong> {row.admin_notes}</p>}
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <button disabled={busy !== ""} onClick={() => void update(row, "in_progress")}>{busy === row.id ? "Savingâ€¦" : "In Progress"}</button>
+        <button disabled={busy !== ""} onClick={() => void update(row, "resolved")}>Resolve</button>
+        <button disabled={busy !== ""} onClick={() => void update(row, "closed")}>Close</button>
+      </div>
+    </article>)}
+  </section>;
+}
