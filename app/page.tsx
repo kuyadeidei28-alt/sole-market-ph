@@ -2268,8 +2268,8 @@ export default function Home() {
     display:flex!important;flex-direction:column!important;align-items:stretch!important;
     width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
     margin:0!important;padding:15px!important;gap:11px!important;overflow:hidden!important;
-    border:1px solid #dce5ef!important;border-radius:18px!important;background:#fff!important;
-    box-shadow:0 4px 15px rgba(25,55,95,.06)!important;transform:none!important;
+    border:1.5px solid #1670e8!important;border-radius:18px!important;background:#fff!important;
+    box-shadow:0 3px 13px rgba(22,112,232,.09)!important;transform:none!important;
   }
   .smp-v2-card-heading{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;width:100%!important;min-width:0!important}
   .smp-v2-seller-heading{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;min-width:0!important}
