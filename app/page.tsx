@@ -657,7 +657,6 @@ export default function Home() {
                               {(["US","UK","EU"] as const).map(system=><button key={system} type="button" aria-pressed={sizeDisplaySystem===system} onClick={()=>setSizeDisplaySystem(system)} style={{minWidth:35,padding:"5px 8px",border:0,borderRadius:999,background:sizeDisplaySystem===system?"#075ce5":"transparent",color:sizeDisplaySystem===system?"#fff":"#26364c",fontSize:10,fontWeight:900,cursor:"pointer"}}>{system}</button>)}
                             </div>
                           </div>
-                          <div style={{fontSize:10,fontWeight:800,color:"#52627a",marginTop:-2}}>Brand sizing: {p.brand || "Not specified"}</div>
                           <div className="smp-v2-size-table">
                             {String(p.size).split("|").map((part,index)=>{
                               const [rawSystem,...rawValues]=part.split(":");
