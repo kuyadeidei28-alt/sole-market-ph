@@ -342,14 +342,8 @@ export default function Seller() {
                     }} className={active ? "listing-size-system active" : selected ? "listing-size-system selected" : "listing-size-system"}>{selected ? "✓ " : ""}{system}</button>;
                   })}
                 </div>
-                <div className="listing-size-slider-controls" aria-label="Size slider controls">
-                  <span>{activeSizeSystem} sizes</span>
-                  <div>
-                    <button type="button" aria-label="Previous sizes" onClick={() => sizeSliderRef.current?.scrollBy({ left: -220, behavior: "smooth" })}>‹</button>
-                    <button type="button" aria-label="Next sizes" onClick={() => sizeSliderRef.current?.scrollBy({ left: 220, behavior: "smooth" })}>›</button>
-                  </div>
-                </div>
-                <div ref={sizeSliderRef} className="listing-size-grid" role="group" aria-label={activeSizeSystem + " sizes; swipe or use arrows to browse"}>
+                <small style={{display:"block",marginBottom:8,color:"#64748b",fontWeight:700}}>{activeSizeSystem} sizes</small>
+                <div ref={sizeSliderRef} className="listing-size-grid" role="group" aria-label={activeSizeSystem + " sizes; swipe horizontally to browse"}>
                   {standardSizes[activeSizeSystem].map(value => {
                     const active = sizeSelections[activeSizeSystem].includes(value);
                     return <button key={value} type="button" aria-pressed={active} onClick={() => setSizeSelections(current => ({ ...current, [activeSizeSystem]: active ? current[activeSizeSystem].filter(item => item !== value) : [...current[activeSizeSystem], value] }))} className={active ? "listing-size-option active" : "listing-size-option"}>{value}{active && <span aria-hidden="true"> ✓</span>}</button>;
@@ -593,9 +587,6 @@ export default function Seller() {
         .listing-size-system { min-height:42px; padding:8px 5px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:13px; font-weight:750; cursor:pointer; }
         .listing-size-system.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
         .listing-size-system.selected { border-color:#a78bfa; background:#faf5ff; color:#6b21a8; }\n
-        .listing-size-slider-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:2px 0 8px; color:#64748b; font-size:12px; font-weight:700; }
-        .listing-size-slider-controls > div { display:flex; gap:6px; }
-        .listing-size-slider-controls button { display:grid; place-items:center; width:32px; height:30px; border:1px solid #d8dee8; border-radius:9px; background:#fff; color:#475569; font-size:22px; line-height:1; cursor:pointer; }
         .listing-size-grid { display:flex; flex-wrap:nowrap; gap:8px; width:100%; overflow-x:auto; overflow-y:hidden; padding:2px 1px 10px; scroll-snap-type:x mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
         .listing-size-grid::-webkit-scrollbar { display:none; }
         .listing-size-option { flex:0 0 54px; width:54px; min-width:54px; min-height:48px; border:1px solid #d1d5db; border-radius:12px; background:#fff; color:#172033; font-size:14px; font-weight:700; cursor:pointer; scroll-snap-align:start; }
