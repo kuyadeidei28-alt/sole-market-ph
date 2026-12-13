@@ -542,10 +542,25 @@ export default function Home() {
                   <article className={`smp-v2-product-card${sellerMemberships[p.seller_id] ? ` smp-v2-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
                     <header className="smp-v2-card-heading">
                       <div className="smp-v2-seller-heading">
-                        <div className="smp-v2-seller">
-                          {p.seller_avatar_url?<img src={p.seller_avatar_url} alt="" loading="lazy"/>:<span className="smp-v2-seller-fallback">{(p.seller_name||"S").trim().slice(0,1).toUpperCase()}</span>}
-                          <span title={p.seller_name||"Marketplace seller"}>{p.seller_name||"Marketplace seller"}</span>
-                        </div>
+                        {sellerMemberships[p.seller_id]==="silver"?(
+                          <Link
+                            className="smp-v2-seller-profile-link"
+                            href={`/seller-stock/${p.seller_id}`}
+                            aria-label={`View ${p.seller_name||"seller"}'s stock`}
+                            title="View seller's stock"
+                          >
+                            <span className="smp-v2-seller">
+                              {p.seller_avatar_url?<img src={p.seller_avatar_url} alt="" loading="lazy"/>:<span className="smp-v2-seller-fallback">{(p.seller_name||"S").trim().slice(0,1).toUpperCase()}</span>}
+                              <span title={p.seller_name||"Marketplace seller"}>{p.seller_name||"Marketplace seller"}</span>
+                              <b className="smp-v2-seller-link-arrow" aria-hidden="true">↗</b>
+                            </span>
+                          </Link>
+                        ):(
+                          <div className="smp-v2-seller">
+                            {p.seller_avatar_url?<img src={p.seller_avatar_url} alt="" loading="lazy"/>:<span className="smp-v2-seller-fallback">{(p.seller_name||"S").trim().slice(0,1).toUpperCase()}</span>}
+                            <span title={p.seller_name||"Marketplace seller"}>{p.seller_name||"Marketplace seller"}</span>
+                          </div>
+                        )}
                         <span className="smp-v2-status-badge">✓ ON HAND</span>
                       </div>
                       <h3 className="smp-v2-product-title" onClick={() => void trackMarketplaceEvent({ eventType: "product_view", productId: p.id, pagePath: "/" })}>{p.title}</h3>
@@ -2211,6 +2226,10 @@ export default function Home() {
   .smp-v2-no-sizes{padding:10px!important;border-radius:11px!important;background:#f6f8fb!important;color:#687386!important;font-size:12px!important}
   .smp-v2-photo-column{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;width:100%!important;min-width:0!important}
   .smp-v2-price{display:block!important;flex:0 0 auto!important;width:100%!important;margin:0!important;padding:8px 10px!important;border-radius:11px!important;background:#eaf4ff!important;color:#0755c9!important;font-size:clamp(20px,2.5vw,28px)!important;font-weight:950!important;line-height:1.05!important;text-align:center!important;white-space:nowrap!important}
+  .smp-v2-seller-profile-link{display:inline-flex!important;align-items:center!important;max-width:min(78%,420px)!important;min-width:0!important;padding:5px 10px 5px 5px!important;border-radius:999px!important;background:#edf5ff!important;color:#0755c9!important;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:2px!important;cursor:pointer!important;transition:background .15s ease,box-shadow .15s ease!important}
+  .smp-v2-seller-profile-link:focus-visible{outline:3px solid #7db5ff!important;outline-offset:2px!important}
+  .smp-v2-seller-profile-link:active{background:#dcecff!important}
+  .smp-v2-seller-link-arrow{flex:0 0 auto!important;color:#0755c9!important;font-size:16px!important;font-weight:900!important;line-height:1!important}
   .smp-v2-seller{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-width:0!important;margin:0!important;color:#253247!important;font-size:13px!important;font-weight:850!important}
   .smp-v2-seller img,.smp-v2-seller-fallback{display:block!important;flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;border-radius:50%!important;object-fit:cover!important}
   .smp-v2-seller-fallback{display:grid!important;place-items:center!important;background:#e8f1fb!important;color:#1456a0!important}
@@ -2252,7 +2271,7 @@ export default function Home() {
     .smp-v2-product-card{padding:11px!important;gap:8px!important;border-radius:16px!important}
     .smp-v2-card-heading{gap:7px!important}
     .smp-v2-seller-heading{gap:7px!important}
-    .smp-v2-seller{gap:5px!important;max-width:72%!important;font-size:10px!important}
+    .smp-v2-seller-profile-link{max-width:72%!important;padding:4px 7px 4px 4px!important}.smp-v2-seller{gap:5px!important;max-width:100%!important;font-size:10px!important}.smp-v2-seller-link-arrow{font-size:14px!important}
     .smp-v2-seller img,.smp-v2-seller-fallback{flex:0 0 29px!important;width:29px!important;height:29px!important;min-width:29px!important;max-width:29px!important}
     .smp-v2-status-badge{min-height:25px!important;padding:5px 9px!important;font-size:10px!important}
     .smp-v2-product-title{font-size:17px!important;line-height:1.18!important}
