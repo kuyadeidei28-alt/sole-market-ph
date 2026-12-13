@@ -6,7 +6,6 @@ import { supabase } from "@/lib/supabase";
 
 export default function Seller() {
   const [title, setTitle] = useState("");
-  const [brand, setBrand] = useState("");
   const [category, setCategory] = useState("Basketball Shoes");
   const [listingType, setListingType] = useState<"on_hand">("on_hand");
   const [estimatedArrival, setEstimatedArrival] = useState("");
@@ -205,7 +204,7 @@ export default function Seller() {
       const { data: createdProduct, error } = await supabase.from("products").insert({
         seller_id: user.id,
         title: title.trim(),
-        brand: brand.trim() || null,
+        brand: null,
         category,
         size: selectedSizeSystems.filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sizeSelections[system].join(", ")).join(" | "),
         price: Number(price),
@@ -252,7 +251,7 @@ export default function Seller() {
       setMessage("");
       setSuccessStatus(createdProduct?.status === "approved" ? "approved" : "pending");
 
-      setTitle(""); setBrand(""); setCategory("Basketball Shoes"); setListingType("on_hand"); setEstimatedArrival(""); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
+      setTitle(""); setCategory("Basketball Shoes"); setListingType("on_hand"); setEstimatedArrival(""); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
       setDescription(""); setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
@@ -309,10 +308,6 @@ export default function Seller() {
               <div className="listing-field listing-field-full">
                 <label htmlFor="listing-title">Product title <em>*</em></label>
                 <input id="listing-title" required value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Jordan 1 Low Travis Scott" />
-              </div>
-              <div className="listing-field">
-                <label htmlFor="listing-brand">Brand</label>
-                <input id="listing-brand" value={brand} onChange={e => setBrand(e.target.value)} placeholder="e.g. Nike, Adidas, New Balance" />
               </div>
               <div className="listing-field">
                 <label htmlFor="listing-type">Listing type <em>*</em></label>
@@ -470,7 +465,7 @@ export default function Seller() {
             <div className="listing-guideline-grid">
               <p>✓ &nbsp;Post only authentic products.</p>
               <p>✓ &nbsp;Use clear, actual product photos.</p>
-              <p>✓ &nbsp;Provide accurate brand, size, and price details.</p>
+              <p>✓ &nbsp;Provide accurate size and price details.</p>
               <p>✓ &nbsp;No counterfeit, replica, or misleading listings.</p>
             </div>
             <p className="listing-onhand-note"><strong>Listing status:</strong> This listing will be marked <b>On Hand</b> and shown after approval. Pre-Order is coming soon and is not available yet.</p>
