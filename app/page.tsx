@@ -2581,6 +2581,27 @@ export default function Home() {
     .smp-v2-actions .smp-v2-stock-button span{font-size:14px!important}
     .smp-v2-actions .smp-v2-message-button svg{width:14px!important;height:14px!important}
   }
+  /* Clean, brighter white-and-blue product card finish — visual-only overrides. */
+  .smp-v2-product-card{
+    border-color:#2d78d4!important;
+    background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%)!important;
+    box-shadow:0 4px 16px rgba(25,91,170,.10)!important;
+  }
+  .smp-v2-product-title{color:#10233f!important;letter-spacing:-.015em!important}
+  .smp-v2-tag{background:#f3f7fd!important;border-color:#d8e5f5!important;color:#263d5c!important}
+  .smp-v2-tag-video,.smp-v2-tag-vouch{background:#eaf3ff!important;border-color:#cbdff8!important;color:#124b91!important}
+  .smp-v2-size-heading{color:#123f78!important;font-weight:950!important;letter-spacing:.005em!important}
+  .smp-v2-size-table{background:#f0f6ff!important;border:1px solid #d9e8fb!important}
+  .smp-v2-size-row+.smp-v2-size-row{border-top:1px solid #d4e3f6!important}
+  .smp-v2-size-label{color:#173d70!important}
+  .smp-v2-size-label span{color:#1261c5!important}
+  .smp-v2-size-women .smp-v2-size-label,.smp-v2-size-women .smp-v2-size-label span{color:#b32668!important}
+  .smp-v2-size-chip{border-color:#cbdcf1!important;background:#fff!important;color:#142b49!important;box-shadow:0 1px 2px rgba(24,68,120,.05)!important}
+  .smp-v2-price{background:linear-gradient(135deg,#e5f1ff 0%,#d9eaff 100%)!important;color:#064cae!important}
+  .smp-v2-card-footer{border-top-color:#dce8f6!important}
+  .smp-v2-delivery>strong{color:#173d70!important}
+  .smp-v2-courier-list span{border-color:#d3e1f3!important;background:#f8fbff!important;color:#23466f!important}
+
 
       `}
       </style>
