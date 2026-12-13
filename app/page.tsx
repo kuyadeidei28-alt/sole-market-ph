@@ -642,7 +642,7 @@ export default function Home() {
                             {String(p.size).split("|").map((part,index)=>{
                               const [rawSystem,...rawValues]=part.split(":");
                               const system=rawValues.length?rawSystem.trim():"Sizes";
-                              const sizes=(rawValues.length?rawValues.join(":"):part).split(",").map(value=>value.trim()).filter(Boolean).sort((a,b)=>{const aNumeric=/^\\d+(?:\\.\\d+)?$/.test(a);const bNumeric=/^\\d+(?:\\.\\d+)?$/.test(b);if(aNumeric&&bNumeric)return Number(a)-Number(b);if(aNumeric)return -1;if(bNumeric)return 1;return 0;});
+                              const sizes=(rawValues.length?rawValues.join(":"):part).split(",").map(value=>value.trim()).filter(Boolean).sort((a,b)=>{const aNumeric=/^\d+(?:\.\d+)?$/.test(a);const bNumeric=/^\d+(?:\.\d+)?$/.test(b);if(aNumeric&&bNumeric)return Number(a)-Number(b);if(aNumeric)return -1;if(bNumeric)return 1;return a.localeCompare(b);});
                               const gender=system.toLowerCase().includes("women")?"women":system.toLowerCase().includes("men")?"men":"other";
                               return <div className={`smp-v2-size-row smp-v2-size-${gender}`} key={`${p.id}-${system}-${index}`}>
                                 <strong className="smp-v2-size-label"><span aria-hidden="true">{gender==="women"?"♀":gender==="men"?"♂":"•"}</span>{system}</strong>
