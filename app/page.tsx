@@ -1708,6 +1708,24 @@ export default function Home() {
         }
       }
 
+      /* Final mobile override: prevent the later compact-card rules from wrapping size chips. */
+      @media(max-width:640px){
+        .smp-v2-size-row>.smp-v2-size-chips{
+          display:flex!important;
+          flex-direction:row!important;
+          flex-wrap:nowrap!important;
+          white-space:nowrap!important;
+          width:100%!important;
+          min-width:0!important;
+          overflow-x:auto!important;
+          overflow-y:hidden!important;
+          scrollbar-width:none!important;
+          -webkit-overflow-scrolling:touch!important;
+        }
+        .smp-v2-size-row>.smp-v2-size-chips::-webkit-scrollbar{display:none!important}
+        .smp-v2-size-row>.smp-v2-size-chips>.smp-v2-size-chip{flex:0 0 auto!important}
+      }
+
       `}
       </style>
 
