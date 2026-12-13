@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "npx --yes --package=eslint@8.57.1 --package=eslint-config-next@15.5.29 -c 'NODE_PATH=\"$(dirname \"$(dirname \"$(which eslint)\")\")\" eslint .'",
+    "prebuild": "npm run lint",
+    "lint:fix": "npx --yes --package=eslint@8.57.1 --package=eslint-config-next@15.5.29 -c 'NODE_PATH=\"$(dirname \"$(dirname \"$(which eslint)\")\")\" eslint . --fix'"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
@@ -19,5 +21,8 @@
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "typescript": "^5.7.3"
+  },
+  "overrides": {
+    "postcss": "8.5.34"
   }
 }

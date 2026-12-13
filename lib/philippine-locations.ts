@@ -33,15 +33,8 @@ export async function fetchPHCityMunicipalities(): Promise<PHCityMunicipality[]>
       ? (payload as { data: unknown[] }).data
       : [];
 
-  const locations = rows.map((item: any) => {
+  const locations = rows.map((value: unknown) => {
+    const item = value && typeof value === "object" ? value as Record<string, unknown> : {};
     const name = readName(item?.name);
     const region = readName(item?.region);
-    const rawProvince = readName(item?.province);
-    const isMetroManila = /national capital region|\\bncr\\b/i.test(region) || /national capital region|\\bncr\\b/i.test(rawProvince);
-    const province = isMetroManila ? "Metro Manila" : rawProvince;
-    return { name, province, region: isMetroManila ? "National Capital Region" : region };
-  }).filter((item: PHCityMunicipality) => item.name && item.province);
-
-  if (!locations.length) throw new Error("The official Philippine location list returned no usable entries.");
-  return locations;
-}
+    const rawProvince = readName(¶»§q«^
