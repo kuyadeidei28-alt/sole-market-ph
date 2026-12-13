@@ -250,29 +250,26 @@ export default function Home() {
           console.warn("Seller province filter unavailable; showing all listings.", directoryError);
         }
 
-        // Read only the public tier fields for currently active memberships.
-        // RLS exposes no payment details or personal seller information here.
+        // Read only active seller membership IDs and tiers from a safe public view.
+        // The view exposes no payment details and avoids direct anon access to seller_subscriptions.
         const sellerIds = Array.from(new Set((data || []).map((row: any) => row.seller_id).filter(Boolean)));
         if (sellerIds.length > 0) {
           const { data: membershipRows, error: membershipError } = await supabase
-            .from("seller_subscriptions")
-            .select("seller_id,membership_tier,status,expires_at")
-            .in("seller_id", sellerIds)
-            .eq("status", "active")
-            .gt("expires_at", new Date().toISOString())
-            .order("expires_at", { ascending: false });
+            .from("public_active_seller_memberships")
+            .select("seller_id,membership_tier")
+            .in("seller_id", sellerIds);
 
           if (!membershipError && active) {
             const membershipMap: Record<string, "silver" | "gold"> = {};
             for (const row of membershipRows || []) {
               const tier = String(row.membership_tier || "").trim().toLowerCase();
-              if (!membershipMap[row.seller_id] && (tier === "silver" || tier === "gold")) {
+              if (tier === "silver" || tier === "gold") {
                 membershipMap[row.seller_id] = tier;
               }
             }
             setSellerMemberships(membershipMap);
           } else if (membershipError) {
-            console.warn("Membership styling unavailable; showing standard product cards.", membershipError);
+            console.warn("Public seller membership lookup unavailable.", membershipError);
           }
         }
 
