@@ -5,6 +5,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 import { fetchPHCityMunicipalities, normalizeLocationName } from "@/lib/philippine-locations";
+import { formatSizeGroups } from "@/lib/format-shoe-sizes";
 
 type Announcement = { id: string; title: string; body: string; url: string; created_at: string };
 
@@ -639,14 +640,11 @@ export default function Home() {
                         {p.size ? <>
                           <h4 className="smp-v2-size-heading">👟 Size Available</h4>
                           <div className="smp-v2-size-table">
-                            {String(p.size).split("|").map((part,index)=>{
-                              const [rawSystem,...rawValues]=part.split(":");
-                              const system=rawValues.length?rawSystem.trim():"Sizes";
-                              const sizes=(rawValues.length?rawValues.join(":"):part).split(",").map(value=>value.trim()).filter(Boolean).sort((a,b)=>{const aNumeric=/^\d+(?:\.\d+)?$/.test(a);const bNumeric=/^\d+(?:\.\d+)?$/.test(b);if(aNumeric&&bNumeric)return Number(a)-Number(b);if(aNumeric)return -1;if(bNumeric)return 1;return a.localeCompare(b);});
-                              const gender=system.toLowerCase().includes("women")?"women":system.toLowerCase().includes("men")?"men":"other";
-                              return <div className={`smp-v2-size-row smp-v2-size-${gender}`} key={`${p.id}-${system}-${index}`}>
-                                <strong className="smp-v2-size-label"><span aria-hidden="true">{gender==="women"?"♀":gender==="men"?"♂":"•"}</span>{system}</strong>
-                                <div className="smp-v2-size-chips">{sizes.map(size=><span className="smp-v2-size-chip" key={size}>{size}</span>)}</div>
+                            {formatSizeGroups(p.size).map((group,index)=>{
+                              const gender=group.system.toLowerCase().includes("women")?"women":group.system.toLowerCase().includes("men")?"men":"other";
+                              return <div className={`smp-v2-size-row smp-v2-size-${gender}`} key={`${p.id}-${group.system}-${index}`}>
+                                <strong className="smp-v2-size-label"><span aria-hidden="true">{gender==="women"?"♀":gender==="men"?"♂":"•"}</span>{group.system}</strong>
+                                <div className="smp-v2-size-chips">{group.values.map(value=><span className="smp-v2-size-chip" key={value}>{value}</span>)}</div>
                               </div>;
                             })}
                           </div>
