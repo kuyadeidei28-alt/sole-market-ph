@@ -1652,6 +1652,62 @@ export default function Home() {
   }
 
 
+
+      /* Mobile marketplace sizes: one horizontal swipe row per sizing system.
+         Desktop sizing layout remains unchanged. */
+      @media(max-width:640px){
+        .smp-v2-size-row{
+          position:relative!important;
+          grid-template-columns:minmax(0,25%) minmax(0,1fr)!important;
+          gap:4px!important;
+          overflow:hidden!important;
+        }
+        .smp-v2-size-chips{
+          display:flex!important;
+          flex-flow:row nowrap!important;
+          align-items:center!important;
+          justify-content:flex-start!important;
+          gap:5px!important;
+          width:100%!important;
+          min-width:0!important;
+          overflow-x:auto!important;
+          overflow-y:hidden!important;
+          padding:1px 21px 4px 0!important;
+          scrollbar-width:none!important;
+          -webkit-overflow-scrolling:touch!important;
+          overscroll-behavior-x:contain!important;
+          scroll-snap-type:x proximity!important;
+          touch-action:pan-x pan-y!important;
+          cursor:grab!important;
+        }
+        .smp-v2-size-chips:active{cursor:grabbing!important}
+        .smp-v2-size-chips::-webkit-scrollbar{display:none!important}
+        .smp-v2-size-chip{
+          flex:0 0 auto!important;
+          scroll-snap-align:start!important;
+        }
+        .smp-v2-size-row::after{
+          content:"›"!important;
+          position:absolute!important;
+          z-index:2!important;
+          right:3px!important;
+          top:50%!important;
+          transform:translateY(-50%)!important;
+          display:flex!important;
+          align-items:center!important;
+          justify-content:center!important;
+          width:17px!important;
+          height:25px!important;
+          border-radius:999px!important;
+          background:linear-gradient(90deg,rgba(246,248,251,.72),#f6f8fb 38%)!important;
+          color:#075ce5!important;
+          font-size:21px!important;
+          font-weight:900!important;
+          line-height:1!important;
+          pointer-events:none!important;
+        }
+      }
+
       `}
       </style>
 
