@@ -673,7 +673,7 @@ export default function Home() {
                               </div>;
                             })}
                           </div>
-                          {getBrandSizeSource(p.brand || "")?<a href={getBrandSizeSource(p.brand || "")!} target="_blank" rel="noreferrer" style={{display:"block",marginTop:5,color:"#075ce5",fontSize:10,fontWeight:800,textDecoration:"underline"}}>View {p.brand} size chart ↗</a>:<small style={{display:"block",marginTop:5,color:"#64748b",fontSize:10}}>Verified {p.brand || "brand"} conversion chart not yet available. Showing seller's original sizes.</small>}
+                          {!getBrandSizeSource(p.brand || "")?<small style={{display:"block",marginTop:5,color:"#64748b",fontSize:10}}>Verified {p.brand || "brand"} conversion chart not yet available. Showing seller's original sizes.</small>:null}
                         </> : <div className="smp-v2-no-sizes">Size details available from seller</div>}
                       </section>
                     </div>
