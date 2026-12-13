@@ -6722,3 +6722,12 @@ html body .marketplace-page .product-bottom-compact .product-price {
  .mobile-filter-apply{border:1px solid #075ce5;background:#075ce5;color:#fff}
  .marketplace-page .marketplace-desktop-filters,.marketplace-page .marketplace-filter-footer{display:none}
 }
+
+
+/* Keep the mobile Near Me action beside Filters; product-card styles are untouched. */
+@media(max-width:640px){
+ .marketplace-page .mobile-filter-controls{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+ .marketplace-page .mobile-filter-controls .mobile-filter-button{flex:0 1 auto;min-width:0}
+ .marketplace-page .mobile-filter-controls .mobile-near-me-inline{flex:0 0 auto;width:auto;min-height:42px;margin:0;padding:9px 12px;white-space:nowrap}
+ .marketplace-page .mobile-near-me-status-inline{margin:7px 0 0;padding:0 2px}
+}
