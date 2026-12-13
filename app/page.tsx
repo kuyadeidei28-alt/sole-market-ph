@@ -2385,6 +2385,38 @@ export default function Home() {
     .smp-v2-actions .smp-v2-stock-button,.smp-v2-actions .smp-v2-message-button{min-height:41px!important;padding:6px 4px!important;font-size:10px!important;gap:5px!important}
     .smp-v2-actions .smp-v2-message-button svg{width:15px!important;height:15px!important}
     .smp-v2-report-button{font-size:9px!important}
+    /* Extra-compact mobile card: preserve all content and structure. */
+    .smp-v2-product-card{padding:9px!important;gap:6px!important;border-radius:14px!important}
+    .smp-v2-card-grid{gap:10px!important}
+    .smp-v2-card-heading{gap:5px!important}
+    .smp-v2-seller-heading{gap:5px!important}
+    .smp-v2-seller-profile-link{padding:3px 6px 3px 3px!important}
+    .smp-v2-seller img,.smp-v2-seller-fallback{flex-basis:26px!important;width:26px!important;height:26px!important;min-width:26px!important;max-width:26px!important}
+    .smp-v2-status-badge{min-height:23px!important;padding:4px 8px!important;font-size:9px!important}
+    .smp-v2-product-title{font-size:16px!important;line-height:1.15!important}
+    .smp-v2-tag-list{gap:4px!important}
+    .smp-v2-tag{min-height:22px!important;padding:3px 5px!important;font-size:8.5px!important;gap:3px!important}
+    .smp-v2-tag b{font-size:9px!important}
+    .smp-v2-main-content{grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;gap:7px!important}
+    .smp-v2-photo-wrap{aspect-ratio:1/1!important}
+    .smp-v2-size-section{gap:4px!important}
+    .smp-v2-size-heading{font-size:11px!important;line-height:1.15!important}
+    .smp-v2-size-row{grid-template-columns:minmax(0,25%) minmax(0,1fr)!important;gap:3px!important;padding:5px 4px!important}
+    .smp-v2-size-label{font-size:8px!important;line-height:1.1!important}
+    .smp-v2-size-label span{font-size:12px!important}
+    .smp-v2-size-chips{gap:3px!important}
+    .smp-v2-size-chip{min-width:23px!important;min-height:23px!important;padding:3px!important;font-size:8px!important}
+    .smp-v2-photo-column{gap:4px!important}
+    .smp-v2-price{padding:6px 4px!important;font-size:clamp(15px,4.6vw,18px)!important}
+    .smp-v2-card-footer{gap:5px!important;padding-top:5px!important}
+    .smp-v2-delivery{gap:5px!important}
+    .smp-v2-delivery>strong{font-size:9px!important}
+    .smp-v2-courier-list{gap:4px!important;padding:0 0 3px!important}
+    .smp-v2-courier-list span{min-height:24px!important;padding:4px 7px!important;font-size:8px!important}
+    .smp-v2-actions{gap:5px!important}
+    .smp-v2-actions .smp-v2-stock-button,.smp-v2-actions .smp-v2-message-button{min-height:38px!important;padding:5px 3px!important;font-size:9px!important;gap:4px!important}
+    .smp-v2-actions .smp-v2-stock-button span{font-size:14px!important}
+    .smp-v2-actions .smp-v2-message-button svg{width:14px!important;height:14px!important}
   }
 
       `}
