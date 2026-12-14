@@ -68,6 +68,12 @@ const asicsRows = rowsFrom([
   ["10","11","9","44","28"],["10.5","11.5","9.5","44.5","28.25"],["11","12","10","45","28.5"],["11.5","","10.5","46","29"],
   ["12","","11","46.5","29.5"],["12.5","","11.5","47","30"],["13","","12","48","30.5"]
 ]);
+const asicsWomenRows = rowsFrom([
+  ["","5","3","35.5","22.5"],["","5.5","3.5","36","22.75"],["","6","4","37","23"],["","6.5","4.5","37.5","23.5"],
+  ["","7","5","38","24"],["","7.5","5.5","39","24.5"],["","8","6","39.5","25"],["","8.5","6.5","40","25.5"],
+  ["","9","7","40.5","25.75"],["","9.5","7.5","41.5","26"],["","10","8","42","26.5"],["","10.5","8.5","42.5","27"],
+  ["","11","9","43.5","27.5"],["","11.5","9.5","44","28"],["","12","10","44.5","28.5"]
+]);
 const underArmourRows = rowsFrom([
   ["7","", "6","40","25"],["7.5","","6.5","40.5","25.5"],["8","","7","41","26"],["8.5","","7.5","42","26.5"],
   ["9","","8","42.5","27"],["9.5","","8.5","43","27.5"],["10","","9","44","28"],["10.5","","9.5","44.5","28.5"],
@@ -103,7 +109,7 @@ export const shoeSizeCharts: Record<string, BrandChart> = {
   Salomon: { source: "https://www.salomon.com/en-us/sizingchart?category=unisex-footwear&gender=men", rows: salomonRows },
   PUMA: { source: "https://ph.puma.com/ph/en/size-guide.html", rows: pumaRows },
   "New Balance": { source: "https://www.newbalance.com/size-guide.html", rows: newBalanceRows },
-  ASICS: { source: "https://www.asics.com/ph/en-ph/shoe-size-guide", rows: asicsRows },
+  ASICS: { source: "https://www.asics.com/ph/en-ph/shoe-size-guide", rows: [...asicsRows, ...asicsWomenRows] },
   "Under Armour": { source: "https://underarmour.com.ph/pages/size-guide", rows: underArmourRows },
   Vans: { source: "https://www.vans.com/en-us/help/size-charts", rows: vansRows },
   Converse: { source: "https://www.converse.com/size-chart-guide?id=men-shoes", rows: converseRows }
