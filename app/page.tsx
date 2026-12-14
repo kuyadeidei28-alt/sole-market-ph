@@ -704,8 +704,8 @@ export default function Home() {
                         ):<span className="smp-v2-message-button smp-v2-disabled" aria-disabled="true">Seller contact unavailable</span>}
                       </div>
                       <div className="smp-v2-footer-notices">
-                        <button type="button" className="smp-v2-report-button" onClick={()=>void reportProduct(p)}>Report Listing</button>
                         <button type="button" className="smp-v2-reminder-link" onClick={() => setShowTransactionReminder(true)}>ⓘ Reminder</button>
+                        <button type="button" className="smp-v2-report-button" onClick={()=>void reportProduct(p)}>Report Listing</button>
                       </div>
                     </footer>
                   </article>
@@ -2526,9 +2526,10 @@ export default function Home() {
   .smp-transaction-reminder-ok{display:block!important;width:100%!important;min-height:44px!important;border:0!important;border-radius:11px!important;background:#075ce5!important;color:#fff!important;font-size:14px!important;font-weight:850!important;cursor:pointer!important}
   @media(max-width:640px){.smp-transaction-reminder{padding:20px!important;border-radius:17px!important}.smp-transaction-reminder h2{font-size:18px!important}.smp-transaction-reminder p{font-size:12px!important}}
   .smp-v2-footer-notices{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;min-width:0!important;margin-top:2px!important}
-  .smp-v2-reminder-link{min-width:0!important;padding:0!important;border:0!important;background:transparent!important;color:#52657b!important;font-family:inherit!important;font-size:10px!important;font-weight:750!important;line-height:1.35!important;text-decoration:underline!important;cursor:pointer!important}
+  .smp-v2-footer-notices .smp-v2-reminder-link,.smp-v2-footer-notices .smp-v2-report-button{flex:0 0 auto!important;align-self:center!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;font-family:inherit!important;font-size:10px!important;font-weight:750!important;line-height:1.35!important;text-decoration:underline!important;cursor:pointer!important}
+  .smp-v2-footer-notices .smp-v2-reminder-link{color:#52657b!important}
   .smp-v2-reminder-link:hover{color:#075ce5!important}
-  .smp-v2-report-button{flex:0 0 auto!important;align-self:flex-end!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#657181!important;font-size:10px!important;font-weight:750!important;text-decoration:underline!important;cursor:pointer!important}
+  .smp-v2-footer-notices .smp-v2-report-button{color:#657181!important}
   @media(min-width:900px){
     .smp-v2-product-card{padding:17px!important;gap:12px!important}
     .smp-v2-main-content{grid-template-columns:minmax(250px,30%) minmax(0,1fr)!important;gap:17px!important}
@@ -2573,8 +2574,7 @@ export default function Home() {
     .smp-v2-actions{gap:6px!important}
     .smp-v2-actions .smp-v2-stock-button,.smp-v2-actions .smp-v2-message-button{min-height:41px!important;padding:6px 4px!important;font-size:10px!important;gap:5px!important}
     .smp-v2-actions .smp-v2-message-button svg{width:15px!important;height:15px!important}
-    .smp-v2-report-button{font-size:9px!important}
-    .smp-v2-reminder-link{font-size:9px!important;max-width:72%!important}
+    .smp-v2-footer-notices .smp-v2-reminder-link,.smp-v2-footer-notices .smp-v2-report-button{font-size:9px!important}
     /* Extra-compact mobile card: preserve all content and structure. */
     .smp-v2-product-card{padding:9px!important;gap:6px!important;border-radius:14px!important}
     .smp-v2-card-grid{gap:10px!important}
