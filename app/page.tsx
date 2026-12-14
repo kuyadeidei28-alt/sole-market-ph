@@ -497,8 +497,7 @@ export default function Home() {
               <h2>Find your next pair</h2>
               <p>Browse fresh On-Hand finds from sellers across the Philippines.</p>
             </div>
-          </div>
-          <div className="search-panel marketplace-search-panel">
+          </div>          <div className="search-panel marketplace-search-panel">
             <div className="searchrow searchrow-modern marketplace-search-input">
               <span className="search-icon" aria-hidden="true">⌕</span>
               <input
@@ -683,9 +682,10 @@ export default function Home() {
                                   return <div className={`smp-v2-size-row smp-v2-size-${entry.gender.toLowerCase()}`} key={`${p.id}-${entry.system}-${index}`}>
                                     <strong className="smp-v2-size-label"><span aria-hidden="true">{entry.gender==="Women"?"♀":entry.gender==="Men"?"♂":entry.gender==="Youth"?"Y":"•"}</span>{entry.gender==="Other"?entry.system:entry.gender}</strong>
                                     <div className="smp-v2-size-chips">{shown.map(item=>{
-                                      const value = sizeDisplaySystem==="US" || !canConvert ? item.original : item.display;
-                                      if (!value) return null;
-                                      return <span className="smp-v2-size-chip" key={item.original} title={sizeDisplaySystem==="US" || !canConvert ? item.original : `Original US ${sourceGender}: ${item.original}`}>{formatBrandDisplaySize(value) || value}{sizeDisplaySystem!=="US" && canConvert ? <small style={{display:"block",fontSize:8,fontWeight:700,opacity:.7}}>US {sourceGender} {item.original}</small> : null}</span>;
+                                      const converted = sizeDisplaySystem==="US" ? item.original : canConvert ? item.display : null;
+                                      const value = converted || item.original;
+                                      const conversionMissing = sizeDisplaySystem!=="US" && !converted;
+                                      return <span className="smp-v2-size-chip" key={item.original} title={conversionMissing ? `No verified ${sizeDisplaySystem} mapping for US ${sourceGender} ${item.original}` : sizeDisplaySystem==="US" ? item.original : `Original US ${sourceGender}: ${item.original}`}>{conversionMissing ? `US ${item.original}` : formatBrandDisplaySize(value) || value}{sizeDisplaySystem!=="US" ? <small style={{display:"block",fontSize:8,fontWeight:700,opacity:.7}}>{conversionMissing ? "No chart match" : `US ${sourceGender} ${item.original}`}</small> : null}</span>;
                                     })}</div>
                                   </div>;
                                 }) : <small style={{display:"block",padding:"10px 8px",color:"#64748b",fontSize:10}}>No {selectedGender.toLowerCase()} sizes listed by seller.</small>}
@@ -997,8 +997,7 @@ export default function Home() {
     .listing-couriers-heading { font-size:12px !important; margin-bottom:7px !important; }
     .listing-couriers-heading svg { width:18px !important; height:18px !important; min-width:18px !important; max-width:18px !important; flex-basis:18px !important; }
     .listing-courier-chip { min-height:26px !important; padding:5px 7px !important; font-size:10px !important; }
-  }
-  @media(min-width:641px) {
+  }  @media(min-width:641px) {
     .product-photo-wrap { min-height:240px !important; height:auto !important; aspect-ratio:1.18 / 1 !important; }
   }
 
@@ -1497,8 +1496,7 @@ export default function Home() {
     max-width:none !important;
     align-items:center !important;
     justify-content:center !important;
-    gap:5px !important;
-    box-sizing:border-box !important;
+    gap:5px !important;    box-sizing:border-box !important;
     padding:6px 5px !important;
     white-space:nowrap !important;
   }
@@ -1997,8 +1995,7 @@ export default function Home() {
     .marketplace-page .product-info-compact .product-selling-tag {
       min-height:24px !important;
       padding:4px 6px !important;
-      border:1px solid #75A9E0 !important;
-      border-radius:999px !important;
+      border:1px solid #75A9E0 !important;      border-radius:999px !important;
       background:#EDF6FF !important;
       color:#214F7C !important;
       font-size:8px !important;
@@ -2497,8 +2494,7 @@ export default function Home() {
   .smp-v2-size-label span{flex:0 0 auto!important;color:#075ce5!important;font-size:17px!important;line-height:1!important}
   .smp-v2-size-women .smp-v2-size-label,.smp-v2-size-women .smp-v2-size-label span{color:#c21865!important}
   .smp-v2-size-chips{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
-  .smp-v2-size-chip{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-width:35px!important;min-height:32px!important;margin:0!important;padding:5px 7px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#172033!important;font-size:12px!important;font-weight:850!important;line-height:1!important}
-  .smp-v2-no-sizes{padding:10px!important;border-radius:11px!important;background:#f6f8fb!important;color:#687386!important;font-size:12px!important}
+  .smp-v2-size-chip{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-width:35px!important;min-height:32px!important;margin:0!important;padding:5px 7px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#172033!important;font-size:12px!important;font-weight:850!important;line-height:1!important}  .smp-v2-no-sizes{padding:10px!important;border-radius:11px!important;background:#f6f8fb!important;color:#687386!important;font-size:12px!important}
   .smp-v2-photo-column{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;width:100%!important;min-width:0!important}
   .smp-v2-price{display:block!important;flex:0 0 auto!important;width:100%!important;margin:0!important;padding:8px 10px!important;border-radius:11px!important;background:#eaf4ff!important;color:#0755c9!important;font-size:clamp(20px,2.5vw,28px)!important;font-weight:950!important;line-height:1.05!important;text-align:center!important;white-space:nowrap!important}
   .smp-v2-seller-profile-link{display:inline-flex!important;align-items:center!important;max-width:min(78%,420px)!important;min-width:0!important;padding:5px 10px 5px 5px!important;border-radius:999px!important;background:#edf5ff!important;color:#0755c9!important;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:2px!important;cursor:pointer!important;transition:background .15s ease,box-shadow .15s ease!important}
