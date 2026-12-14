@@ -17,40 +17,30 @@ export default function Seller() {
   const [brandSearch, setBrandSearch] = useState("");
   const brandOptions = ["Nike", "Jordan", "adidas", "New Balance", "ASICS", "PUMA", "Converse", "Under Armour", "Vans", "On Cloud", "HOKA", "Onitsuka Tiger", "Salomon", "ANTA", "Li-Ning", "World Balance", "Skechers", "Crocs", "Birkenstock", "Others"];
   const [listingType, setListingType] = useState<"on_hand">("on_hand");
-  type ShoeSizeSystem = "US Men" | "US Women" | "US Youth" | "EU" | "UK";
-  const [selectedSizeSystems, setSelectedSizeSystems] = useState<ShoeSizeSystem[]>(["US Men"]);
-  const [activeSizeSystem, setActiveSizeSystem] = useState<ShoeSizeSystem>("US Men");
-  const [sizeSelections, setSizeSelections] = useState<Record<ShoeSizeSystem, string[]>>({
-    "US Men": [], "US Women": [], "US Youth": [], EU: [], UK: []
+  type ShoeSizeSystem = "US" | "UK" | "EU" | "CM" | "GS";
+  type ShoeSizeGroup = "US Men" | "US Women" | "UK" | "EU" | "CM" | "GS";
+  const [activeSizeSystem, setActiveSizeSystem] = useState<ShoeSizeSystem>("US");
+  const [activeUSGroup, setActiveUSGroup] = useState<"US Men" | "US Women">("US Men");
+  const [sizeSelections, setSizeSelections] = useState<Record<ShoeSizeGroup, string[]>>({
+    "US Men": [], "US Women": [], UK: [], EU: [], CM: [], GS: []
   });
   const [customSize, setCustomSize] = useState("");
-  const standardSizes: Record<ShoeSizeSystem, string[]> = {
+  const standardSizes: Record<ShoeSizeGroup, string[]> = {
     "US Men": Array.from({ length: 27 }, (_, i) => String(2 + i * 0.5)),
     "US Women": Array.from({ length: 25 }, (_, i) => String(4 + i * 0.5)),
-    "US Youth": Array.from({ length: 13 }, (_, i) => String(1 + i * 0.5)),
+    UK: Array.from({ length: 27 }, (_, i) => String(1 + i * 0.5)),
     EU: Array.from({ length: 21 }, (_, i) => String(30 + i)),
-    UK: Array.from({ length: 27 }, (_, i) => String(1 + i * 0.5))
+    CM: Array.from({ length: 25 }, (_, i) => (21 + i * 0.5).toFixed(1).replace(/\.0$/, "")),
+    GS: Array.from({ length: 13 }, (_, i) => String(1 + i * 0.5))
   };
-  const allSelectedSizes = selectedSizeSystems.flatMap(system => sizeSelections[system]);
+  const activeSizeGroup: ShoeSizeGroup = activeSizeSystem === "US" ? activeUSGroup : activeSizeSystem;
+  const allSelectedSizes = (Object.keys(sizeSelections) as ShoeSizeGroup[]).flatMap(system => sizeSelections[system]);
   const sortShoeSizes = (values: string[]) => [...values].sort((a,b) => { const an=Number(a),bn=Number(b); return Number.isFinite(an)&&Number.isFinite(bn)?an-bn:a.localeCompare(b); });
-  const groupedSelectedSizes = selectedSizeSystems.filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sortShoeSizes(sizeSelections[system]).join(", "));
-  function toggleSizeSystem(system: ShoeSizeSystem) {
-    if (selectedSizeSystems.includes(system)) {
-      if (selectedSizeSystems.length === 1) return;
-      const next = selectedSizeSystems.filter(item => item !== system);
-      setSelectedSizeSystems(next);
-      if (activeSizeSystem === system) setActiveSizeSystem(next[0]);
-      setSizeSelections(current => ({ ...current, [system]: [] }));
-    } else {
-      setSelectedSizeSystems(current => [...current, system]);
-      setActiveSizeSystem(system);
-    }
-    setCustomSize("");
-  }
+  const groupedSelectedSizes = (Object.keys(sizeSelections) as ShoeSizeGroup[]).filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sortShoeSizes(sizeSelections[system]).join(", "));
   function addCustomSize() {
-    const value = customSize.trim().replace(/^(US\s*Men|US\s*Women|EU|UK)\s*/i, "");
-    if (!value || !/^\d+(?:\.\d+)?$/.test(value) || sizeSelections[activeSizeSystem].includes(value)) return;
-    setSizeSelections(current => ({ ...current, [activeSizeSystem]: [...current[activeSizeSystem], value] }));
+    const value = customSize.trim();
+    if (!value || !/^\d+(?:\.\d+)?$/.test(value) || sizeSelections[activeSizeGroup].includes(value)) return;
+    setSizeSelections(current => ({ ...current, [activeSizeGroup]: [...current[activeSizeGroup], value] }));
     setCustomSize("");
   }
   const [price, setPrice] = useState("");
@@ -265,7 +255,7 @@ export default function Seller() {
       setMessage("");
       setSuccessStatus(createdProduct?.status === "approved" ? "approved" : "pending");
 
-      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setOtherBrandName(""); setListingType("on_hand"); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], "US Youth": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
+      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setOtherBrandName(""); setListingType("on_hand"); setActiveSizeSystem("US"); setActiveUSGroup("US Men"); setSizeSelections({ "US Men": [], "US Women": [], UK: [], EU: [], CM: [], GS: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
  setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
@@ -366,26 +356,24 @@ export default function Seller() {
               </div>
               <div className="listing-field listing-field-full">
                 <label>Available Sizes <em>*</em></label>
-                <small style={{display:"block",marginBottom:10}}>Select the actual available sizes. Choose Men, Women, Youth, or more than one.</small>
-                <div role="group" aria-label="Select shoe size systems" className="listing-size-systems">
-                  {(["US Men", "US Women", "US Youth"] as const).map(system => {
-                    const selected = selectedSizeSystems.includes(system);
-                    const active = activeSizeSystem === system;
-                    return <button key={system} type="button" aria-pressed={selected} onClick={() => {
-                      if (!selected) toggleSizeSystem(system);
-                      else if (active) toggleSizeSystem(system);
-                      else setActiveSizeSystem(system);
-                    }} className={active ? "listing-size-system active" : selected ? "listing-size-system selected" : "listing-size-system"}>{selected ? "✓ " : ""}{system}</button>;
+                <small style={{display:"block",marginBottom:10}}>Choose a size system, then select applicable groups.</small>
+                <div className="listing-size-systems" role="group" aria-label="Shoe size system">
+                  {(["US", "UK", "EU", "CM", "GS"] as const).map(system => <button key={system} type="button" aria-pressed={activeSizeSystem === system} onClick={() => { setActiveSizeSystem(system); setCustomSize(""); }} className={activeSizeSystem === system ? "listing-size-system active" : "listing-size-system"}>{activeSizeSystem === system ? "✓ " : ""}{system}</button>)}
+                </div>
+                {activeSizeSystem === "US" && <>
+                  <small style={{display:"block",marginBottom:8,color:"#64748b",fontWeight:700}}>US Size Groups</small>
+                  <div className="listing-size-systems listing-size-groups" role="group" aria-label="US size group">
+                    {(["US Men", "US Women"] as const).map(group => <button key={group} type="button" aria-pressed={activeUSGroup === group} onClick={() => { setActiveUSGroup(group); setCustomSize(""); }} className={activeUSGroup === group ? "listing-size-system active" : "listing-size-system"}>{activeUSGroup === group ? "✓ " : ""}{group === "US Men" ? "US Men's" : "US Women's"}</button>)}
+                  </div>
+                </>}
+                <small style={{display:"block",marginBottom:8,color:"#64748b",fontWeight:700}}>{activeSizeGroup} sizes</small>
+                <div ref={sizeSliderRef} className="listing-size-grid" role="group" aria-label={activeSizeGroup + " sizes; swipe horizontally to browse"} style={{display:"flex",flexWrap:"nowrap",gap:8,width:"100%",maxWidth:"100%",overflowX:"auto",overflowY:"hidden",padding:"2px 1px 10px",scrollSnapType:"x mandatory",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
+                  {standardSizes[activeSizeGroup].map(value => {
+                    const active = sizeSelections[activeSizeGroup].includes(value);
+                    return <button key={value} type="button" aria-pressed={active} onClick={() => setSizeSelections(current => ({ ...current, [activeSizeGroup]: active ? current[activeSizeGroup].filter(item => item !== value) : [...current[activeSizeGroup], value] }))} className={active ? "listing-size-option active" : "listing-size-option"} style={{flex:"0 0 54px",width:54,minWidth:54,flexShrink:0,scrollSnapAlign:"start"}}>{value}{active && <span aria-hidden="true"> ✓</span>}</button>;
                   })}
                 </div>
-                <small style={{display:"block",marginBottom:8,color:"#64748b",fontWeight:700}}>{activeSizeSystem} sizes</small>
-                <div ref={sizeSliderRef} className="listing-size-grid" role="group" aria-label={activeSizeSystem + " sizes; swipe horizontally to browse"} style={{display:"flex",flexWrap:"nowrap",gap:8,width:"100%",maxWidth:"100%",overflowX:"auto",overflowY:"hidden",padding:"2px 1px 10px",scrollSnapType:"x mandatory",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
-                  {standardSizes[activeSizeSystem].map(value => {
-                    const active = sizeSelections[activeSizeSystem].includes(value);
-                    return <button key={value} type="button" aria-pressed={active} onClick={() => setSizeSelections(current => ({ ...current, [activeSizeSystem]: active ? current[activeSizeSystem].filter(item => item !== value) : [...current[activeSizeSystem], value] }))} className={active ? "listing-size-option active" : "listing-size-option"} style={{flex:"0 0 54px",width:54,minWidth:54,flexShrink:0,scrollSnapAlign:"start"}}>{value}{active && <span aria-hidden="true"> ✓</span>}</button>;
-                  })}
-                </div>
-                <small style={{display:"block",marginTop:8,marginBottom:-3}}>Custom size for: <strong>{activeSizeSystem}</strong></small>
+                <small style={{display:"block",marginTop:8,marginBottom:-3}}>Custom size for: <strong>{activeSizeGroup}</strong></small>
                 <div className="listing-custom-size">
                   <input aria-label="Custom shoe size" inputMode="decimal" value={customSize} onChange={e => setCustomSize(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addCustomSize(); } }} placeholder="Add custom size (e.g. 17, 18, 18.5)" />
                   <button type="button" onClick={addCustomSize} disabled={!customSize.trim()}>+ Add</button>
