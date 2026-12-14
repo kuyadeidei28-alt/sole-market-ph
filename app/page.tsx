@@ -397,8 +397,7 @@ export default function Home() {
     const requestedSize = sizeFilter.trim().toLowerCase().replace(/\\s+/g, "");
     const matchesSize = !requestedSize || (() => {
       const parts = String(p.size || "").split("|");
-      return parts.some(part => {        const [rawSystem, ...rawValues] = part.split(":");
-        const system = rawValues.length ? rawSystem.trim() : "Sizes";
+      return parts.some(part => {        const [rawSystem, ...rawValues] = part.split(":");        const system = rawValues.length ? rawSystem.trim() : "Sizes";
         const values = (rawValues.length ? rawValues.join(":") : part).split(",").map(value => value.trim()).filter(Boolean);
         if (values.some(value => value.toLowerCase().replace(/\\s+/g, "") === requestedSize)) return true;
         const gender = system.toLowerCase().includes("women") ? "Women" : system.toLowerCase().includes("men") ? "Men" : null;
@@ -797,8 +796,7 @@ export default function Home() {
   .location-select-label { display:block; min-width:0; }
   .location-select-label select {
     display:block;    width:100%;
-    min-width:140px;    max-width:210px;
-    padding:9px 26px 9px 10px;
+    min-width:140px;    max-width:210px;    padding:9px 26px 9px 10px;
     border:1px solid var(--line);
     border-radius:9px;
     background:var(--surface,#fff);
@@ -1197,8 +1195,7 @@ export default function Home() {
     padding:12px 12px 14px;  }
   .marketplace-page .product-info-compact .product-brand {
     margin:0 0 4px; color:#2466AE; font-size:11px; line-height:1.25;
-    font-weight:900; letter-spacing:.45px;
-  }
+    font-weight:900; letter-spacing:.45px;  }
   .marketplace-page .product-info-compact h3 {
     min-width:0; margin:0 0 9px; color:#172033; font-size:17px;
     line-height:1.25; font-weight:850; overflow-wrap:anywhere;
@@ -1597,8 +1594,7 @@ export default function Home() {
     }
   }
 
-  /* Responsive product image fitting: enlarge the visible photo area without cropping or stretching. */
-  .marketplace-page .product-photo-wrap {
+  /* Responsive product image fitting: enlarge the visible photo area without cropping or stretching. */  .marketplace-page .product-photo-wrap {
     width:auto !important;
     height:auto !important;
     min-height:0 !important;
@@ -1997,8 +1993,7 @@ export default function Home() {
       margin:0 !important;
       color:#2466AE !important;
       font-size:10px !important;
-      line-height:1.15 !important;
-      font-weight:900 !important;
+      line-height:1.15 !important;      font-weight:900 !important;
       letter-spacing:.35px !important;
       overflow-wrap:anywhere !important;
     }
@@ -2397,8 +2392,7 @@ export default function Home() {
       box-sizing:border-box !important;
       align-self:stretch !important;      justify-self:stretch !important;
       overflow:visible !important;
-      z-index:1 !important;
-    }
+      z-index:1 !important;    }
     .marketplace-page .product-card .product-info-compact > .seller-stock-action,
     .marketplace-page .product-card .product-info-compact > .seller-stock-action-disabled {
       grid-row:3 !important;
@@ -2724,9 +2718,6 @@ export default function Home() {
   .smp-v2-courier-list span{border-color:#d3e1f3!important;background:#f8fbff!important;color:#23466f!important}
 
 
-      `}
-      
-  /* Final reminder modal reset: use text glyphs, never SVGs for section/Terms icons. */
   .smp-transaction-reminder{
     display:flex!important;flex-direction:column!important;align-items:stretch!important;
     width:min(100%,520px)!important;max-height:calc(100dvh - 24px)!important;
@@ -2797,8 +2788,7 @@ export default function Home() {
     flex:0 0 auto!important;width:100%!important;min-height:50px!important;margin:0!important;
   }
   @media(max-width:640px){
-    .smp-transaction-reminder{
-      width:100%!important;max-width:520px!important;max-height:calc(100dvh - 20px)!important;
+    .smp-transaction-reminder{      width:100%!important;max-width:520px!important;max-height:calc(100dvh - 20px)!important;
       padding:16px 14px 13px!important;border-radius:22px!important;
     }
     .smp-transaction-reminder .smp-reminder-header{padding:2px 8px 12px!important}
@@ -2816,6 +2806,8 @@ export default function Home() {
     .smp-transaction-reminder .smp-transaction-reminder-terms{min-height:44px!important;margin:8px 0!important;font-size:12px!important}
     .smp-transaction-reminder .smp-transaction-reminder-ok{min-height:48px!important}
   }
+
+      `}
 
 </style>
       <footer className="site-footer marketplace-footer-dark">
