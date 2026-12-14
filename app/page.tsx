@@ -721,27 +721,21 @@ export default function Home() {
           <section className="smp-transaction-reminder" role="dialog" aria-modal="true" aria-labelledby="smp-transaction-reminder-title" onClick={event => event.stopPropagation()}>
             <button type="button" className="smp-transaction-reminder-close" aria-label="Close reminder" onClick={() => setShowTransactionReminder(false)}>×</button>
             <header className="smp-reminder-header">
-              <div className="smp-transaction-reminder-icon" aria-hidden="true">♢</div>
-              <h2 id="smp-transaction-reminder-title">Marketplace Transaction <span>Reminder</span></h2>
+              <div className="smp-transaction-reminder-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4 55 13v17c0 15-9 24-23 30C18 54 9 45 9 30V13L32 4Z" fill="#fff" stroke="currentColor" strokeWidth="4"/><path d="M17 21h6l5 22h19l5-16H26" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/><circle cx="32" cy="49" r="3" fill="currentColor"/><circle cx="45" cy="49" r="3" fill="currentColor"/></svg></div>
+              <h2 id="smp-transaction-reminder-title">Marketplace Transaction</h2>
+              <div className="smp-reminder-title-ribbon">Reminder</div>
               <p className="smp-reminder-subtitle">Please read carefully before transacting on SOLE MARKET PH.</p>
             </header>
-            <div className="smp-reminder-about">
-              <div className="smp-reminder-section-icon" aria-hidden="true">▣</div>
-              <div><h3>About SOLE MARKET PH</h3><p>SOLE MARKET PH is an online marketplace that helps buyers discover listings and contact independent sellers.</p></div>
+            <div className="smp-reminder-content">
+              <div className="smp-reminder-about">
+                <div className="smp-reminder-section-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 13 16 4l12 9v15H4V13Z"/><path d="M11 28V17h10v11M9 12h14"/></svg></div>
+                <div><h3>About SOLE MARKET PH</h3><p>SOLE MARKET PH is an online marketplace that helps buyers discover listings and contact independent sellers.</p></div>
+              </div>
+              <div className="smp-reminder-section"><div className="smp-reminder-section-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m3 12 6-6 7 2 7-2 6 6-5 5-5-2-3 3-3-3-5 2-5-5Z"/><path d="m10 15 5 5 3-3 4 3 5-5M7 18l5 7 4-3 4 3 7-7"/></svg></div><div><h3>Our Role</h3><p>Unless expressly stated otherwise, SOLE MARKET PH is not the seller, buyer, payment processor, shipper, or a party to any separate sale between users.</p></div></div>
+              <div className="smp-reminder-section"><div className="smp-reminder-section-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="5" width="20" height="24" rx="2"/><path d="M11 5V3h10v2M11 14l3 3 7-7M11 23h10"/></svg></div><div><h3>Your Responsibility</h3><p>Buyers and sellers are responsible for checking product details, authenticity, condition, availability, price, payment arrangements, shipping, delivery, returns, and all other transaction terms before proceeding. Please verify the other party and keep your transaction records.</p></div></div>
+              <div className="smp-reminder-section smp-reminder-important"><div className="smp-reminder-section-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 29 27H3L16 3Z"/><path d="M16 11v8M16 23h.01"/></svg></div><div><h3>Important Notice</h3><p>To the extent permitted by applicable law, SOLE MARKET PH is not responsible for separate agreements, payments, delivery arrangements, product condition, or disputes between buyers and sellers. Nothing in these Terms excludes liability that cannot lawfully be excluded.</p></div></div>
             </div>
-            <div className="smp-reminder-section">
-              <div className="smp-reminder-section-icon" aria-hidden="true">↔</div>
-              <div><h3>Our Role</h3><p>Unless expressly stated otherwise, SOLE MARKET PH is not the seller, buyer, payment processor, shipper, or a party to any separate sale between users.</p></div>
-            </div>
-            <div className="smp-reminder-section">
-              <div className="smp-reminder-section-icon" aria-hidden="true">✓</div>
-              <div><h3>Your Responsibility</h3><p>Buyers and sellers are responsible for checking product details, authenticity, condition, availability, price, payment arrangements, shipping, delivery, returns, and all other transaction terms before proceeding. Please verify the other party and keep your transaction records.</p></div>
-            </div>
-            <div className="smp-reminder-section smp-reminder-important">
-              <div className="smp-reminder-section-icon" aria-hidden="true">!</div>
-              <div><h3>Important Notice</h3><p>To the extent permitted by applicable law, SOLE MARKET PH is not responsible for separate agreements, payments, delivery arrangements, product condition, or disputes between buyers and sellers. Nothing in these Terms excludes liability that cannot lawfully be excluded.</p></div>
-            </div>
-            <Link href="/terms" className="smp-transaction-reminder-terms" onClick={() => setShowTransactionReminder(false)}>Read full Terms of Use ↗</Link>
+            <Link href="/terms" className="smp-transaction-reminder-terms" onClick={() => setShowTransactionReminder(false)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 13h8M8 17h8"/></svg><span>Read full Terms of Use ↗</span></Link>
             <button type="button" className="smp-transaction-reminder-ok" onClick={() => setShowTransactionReminder(false)}>✓&nbsp; I Understand</button>
           </section>
         </div>
@@ -1812,6 +1806,50 @@ export default function Home() {
           pointer-events:none!important;
         }
       }
+
+
+  /* Refined transaction reminder layout: visual-only; existing wording and actions retained. */
+  .smp-transaction-reminder-backdrop{padding:14px!important}
+  .smp-transaction-reminder{display:flex!important;flex-direction:column!important;width:min(100%,620px)!important;max-height:min(88dvh,780px)!important;overflow:hidden!important;padding:22px 22px 18px!important;border-radius:24px!important}
+  .smp-reminder-header{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;padding:0 24px 16px!important}
+  .smp-transaction-reminder-icon{display:grid!important;place-items:center!important;width:58px!important;height:58px!important;margin:0 0 8px!important;border-radius:18px!important;background:#eaf3ff!important;color:#0861cf!important}
+  .smp-transaction-reminder-icon svg{width:52px!important;height:52px!important}
+  .smp-reminder-header h2{margin:0!important;color:#111b43!important;font-size:clamp(19px,3vw,27px)!important;font-weight:950!important;line-height:1.12!important;letter-spacing:-.6px!important;text-align:center!important}
+  .smp-reminder-title-ribbon{margin:5px 0 9px!important;padding:3px 25px 5px!important;background:linear-gradient(110deg,#4d9af0,#0754c7)!important;color:#fff!important;font-size:clamp(18px,2.8vw,25px)!important;font-weight:950!important;line-height:1.1!important;transform:skew(-8deg)!important}
+  .smp-reminder-header .smp-reminder-subtitle{margin:0!important;color:#253248!important;font-size:13px!important;line-height:1.4!important}
+  .smp-reminder-content{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:0 1px!important}
+  .smp-reminder-about,.smp-reminder-section{display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;align-items:start!important;gap:11px!important;margin:0!important;padding:13px 8px!important}
+  .smp-reminder-about{margin:0 0 5px!important;padding:13px 12px!important;border-radius:16px!important;background:#eaf3ff!important}
+  .smp-reminder-section{border-bottom:1px solid #e1e7ef!important}
+  .smp-reminder-section:last-child{border-bottom:0!important}
+  .smp-reminder-section-icon{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;border-radius:50%!important;background:#eaf3ff!important;color:#075acb!important}
+  .smp-reminder-section-icon svg{width:27px!important;height:27px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.3!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  .smp-reminder-important .smp-reminder-section-icon{background:#fff5df!important;color:#d99a00!important}
+  .smp-transaction-reminder h3{margin:0 0 3px!important;color:#101a3b!important;font-size:14px!important;font-weight:900!important;line-height:1.25!important}
+  .smp-transaction-reminder p{margin:0!important;color:#263345!important;font-size:12px!important;line-height:1.4!important}
+  .smp-transaction-reminder-terms{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;flex:0 0 auto!important;margin:12px 0!important;padding:12px!important;border-radius:13px!important;background:#eaf3ff!important;color:#064da9!important;font-size:14px!important;font-weight:900!important;text-align:center!important;text-decoration:underline!important;text-underline-offset:3px!important}
+  .smp-transaction-reminder-terms svg{width:27px!important;height:27px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  .smp-transaction-reminder-ok{flex:0 0 auto!important;min-height:50px!important;border-radius:13px!important;background:linear-gradient(110deg,#1268e8,#0754c7)!important;font-size:16px!important;font-weight:900!important}
+  @media(max-width:640px){
+    .smp-transaction-reminder-backdrop{align-items:center!important;padding:10px!important}
+    .smp-transaction-reminder{width:min(100%,520px)!important;max-height:calc(100dvh - 20px)!important;padding:16px 14px 13px!important;border-radius:22px!important}
+    .smp-transaction-reminder-close{top:10px!important;right:10px!important;width:32px!important;height:32px!important;font-size:22px!important}
+    .smp-reminder-header{padding:0 22px 11px!important}
+    .smp-transaction-reminder-icon{width:48px!important;height:48px!important;margin-bottom:7px!important;border-radius:15px!important}
+    .smp-transaction-reminder-icon svg{width:44px!important;height:44px!important}
+    .smp-reminder-header h2{font-size:clamp(17px,5vw,21px)!important;white-space:nowrap!important;letter-spacing:-.55px!important}
+    .smp-reminder-title-ribbon{margin:4px 0 7px!important;padding:3px 22px 4px!important;font-size:19px!important}
+    .smp-reminder-header .smp-reminder-subtitle{font-size:11.5px!important}
+    .smp-reminder-about,.smp-reminder-section{grid-template-columns:36px minmax(0,1fr)!important;gap:9px!important;padding:10px 5px!important}
+    .smp-reminder-about{padding:11px 9px!important;border-radius:13px!important}
+    .smp-reminder-section-icon{width:34px!important;height:34px!important}
+    .smp-reminder-section-icon svg{width:23px!important;height:23px!important}
+    .smp-transaction-reminder h3{font-size:12.5px!important;line-height:1.22!important}
+    .smp-transaction-reminder p{font-size:10.8px!important;line-height:1.38!important}
+    .smp-transaction-reminder-terms{margin:9px 0!important;padding:9px!important;font-size:12px!important}
+    .smp-transaction-reminder-terms svg{width:22px!important;height:22px!important}
+    .smp-transaction-reminder-ok{min-height:44px!important;font-size:14px!important}
+  }
 
       `}
       </style>
