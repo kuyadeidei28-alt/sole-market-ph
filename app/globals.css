@@ -6695,95 +6695,45 @@ html body .marketplace-page .product-bottom-compact .product-price {
 }
 
 
-/* Mobile-only compact marketplace filters; desktop layout remains unchanged. */
+/* Mobile-only tap-first filter drawer. Desktop marketplace controls remain untouched. */
 .marketplace-mobile-filter-toggle,.mobile-filter-drawer{display:none}
 @media(max-width:640px){
- .marketplace-page .marketplace-mobile-filter-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #e8edf5}
- .marketplace-page .mobile-filter-button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:42px;padding:9px 12px;border:1px solid #dce6f4;border-radius:10px;background:#fff;color:#17243a;font-size:13px;font-weight:800}
- .mobile-filter-button-main{display:inline-flex;align-items:center;gap:8px}
- .mobile-filter-button-main>span:first-child{color:#075ce5;font-size:18px}
- .mobile-filter-count{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#075ce5;color:#fff;font-size:10px}
- .mobile-filter-chevron{color:#075ce5;font-size:18px;line-height:1}
- .mobile-filter-result-count{color:#687386;font-size:11px;font-weight:700}
- .marketplace-page .mobile-filter-drawer{display:block;margin-top:10px;padding:12px;border:1px solid #e2e9f3;border-radius:12px;background:#fbfcfe}
- .mobile-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 9px}
- .mobile-filter-field{display:flex;min-width:0;flex-direction:column;gap:6px;color:#475569;font-size:11px;font-weight:750}
- .mobile-filter-field .marketplace-filter-select,.mobile-filter-field input{width:100%;min-width:0;min-height:40px;padding:9px 10px;border:1px solid #dbe3ee;border-radius:8px;background:#fff;color:#17243a;font-size:12px;font-weight:600}
- .mobile-price-inputs{display:flex;align-items:center;gap:6px}
- .mobile-price-inputs input{width:calc(50% - 8px)}
- .mobile-price-inputs span{color:#94a3b8}
- .mobile-near-me-button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;margin-top:12px;border:1px solid #cbdcf6;border-radius:9px;background:#eff6ff;color:#075ce5;font-size:12px;font-weight:800}
- .mobile-near-me-button.is-active{border-color:#075ce5;background:#e5efff}
- .mobile-near-me-note,.mobile-near-me-status{margin:7px 0 0;color:#7b8798;font-size:10px;line-height:1.45}
- .mobile-near-me-status{color:#24508e;font-weight:700}
- .mobile-filter-actions{display:flex;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid #e7edf5}
- .mobile-filter-actions button{flex:1;min-height:40px;border-radius:9px;font-size:12px;font-weight:800}
- .mobile-filter-clear{border:1px solid #dbe3ee;background:#fff;color:#526176}
- .mobile-filter-apply{border:1px solid #075ce5;background:#075ce5;color:#fff}
- .marketplace-page .marketplace-desktop-filters,.marketplace-page .marketplace-filter-footer{display:none}
-}
-
-
-/* Keep the mobile Near Me action beside Filters; product-card styles are untouched. */
-@media(max-width:640px){
- .marketplace-page .mobile-filter-controls{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
- .marketplace-page .mobile-filter-controls .mobile-filter-button{flex:0 1 auto;min-width:0}
- .marketplace-page .mobile-filter-controls .mobile-near-me-inline{flex:0 0 auto;width:auto;min-height:42px;margin:0;padding:9px 12px;white-space:nowrap}
- .marketplace-page .mobile-near-me-status-inline{margin:7px 0 0;padding:0 2px}
-}
-
-
-/* Mobile filter controls: balanced two-column actions with a full-width sort row. */
-@media(max-width:640px){
  .marketplace-page .marketplace-mobile-filter-toggle{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  align-items:stretch!important;
-  gap:8px!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+  margin-top:10px!important;padding-top:10px!important;border-top:1px solid #e8edf5!important;
  }
- .marketplace-page .mobile-filter-controls{display:contents!important}
- .marketplace-page .mobile-filter-controls .mobile-filter-button,
- .marketplace-page .mobile-filter-controls .mobile-near-me-inline{
-  display:flex!important;
-  width:100%!important;
-  min-width:0!important;
-  min-height:44px!important;
-  box-sizing:border-box!important;
-  justify-content:center!important;
-  padding:8px 7px!important;
-  gap:6px!important;
-  white-space:nowrap!important;
-  font-size:12px!important;
+ .marketplace-page .mobile-filter-button{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;
+  min-height:44px!important;min-width:116px!important;padding:9px 14px!important;
+  border:1px solid #075ce5!important;border-radius:11px!important;background:#075ce5!important;
+  color:#fff!important;font-size:13px!important;font-weight:850!important;box-shadow:0 3px 9px rgba(7,92,229,.14)!important;
  }
- .marketplace-page .mobile-filter-controls .mobile-filter-button-main{gap:6px!important}
- .marketplace-page .mobile-sort-control{
-  display:block!important;
-  grid-column:1/-1!important;
-  width:100%!important;
-  min-width:0!important;
-  margin:0!important;
+ .mobile-filter-button-main{display:inline-flex!important;align-items:center!important;gap:8px!important}
+ .mobile-filter-button-main>span:first-child{font-size:17px!important;color:#fff!important}
+ .mobile-filter-count{display:inline-grid!important;place-items:center!important;min-width:19px!important;height:19px!important;padding:0 5px!important;border-radius:20px!important;background:#fff!important;color:#075ce5!important;font-size:10px!important}
+ .mobile-filter-chevron{color:#fff!important;font-size:12px!important;line-height:1!important}
+ .mobile-filter-hint{color:#748197!important;font-size:11px!important;font-weight:700!important}
+ .marketplace-page .mobile-filter-drawer{
+  display:block!important;margin-top:10px!important;padding:10px!important;border:1px solid #dce6f4!important;
+  border-radius:13px!important;background:#fbfcff!important;box-shadow:0 3px 12px rgba(20,55,100,.05)!important;
  }
- .marketplace-page .mobile-sort-control select{
-  display:block!important;
-  width:100%!important;
-  min-width:0!important;
-  min-height:42px!important;
-  box-sizing:border-box!important;
-  padding:8px 12px!important;
-  border:1px solid #dce6f4!important;
-  border-radius:10px!important;
-  background:#fff!important;
-  color:#17243a!important;
-  font-size:12px!important;
-  font-weight:750!important;
-  line-height:1.2!important;
- }
- .marketplace-page .mobile-filter-result-count{display:none!important}
+ .mobile-filter-chip-row{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important;padding:8px 0!important;border-bottom:1px solid #e9eef6!important}
+ .mobile-filter-row-label{display:block!important;flex:0 0 66px!important;width:66px!important;color:#34445b!important;font-size:11px!important;font-weight:850!important;white-space:nowrap!important}
+ .mobile-filter-chip-scroll{display:flex!important;flex:1 1 auto!important;align-items:center!important;gap:7px!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 5px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;touch-action:pan-x!important}
+ .mobile-filter-chip-scroll::-webkit-scrollbar{display:none!important}
+ .mobile-filter-chip{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-height:34px!important;padding:7px 11px!important;border:1px solid #d8e1ed!important;border-radius:999px!important;background:#fff!important;color:#34445b!important;font-size:11px!important;font-weight:750!important;line-height:1!important;white-space:nowrap!important;cursor:pointer!important;touch-action:manipulation!important}
+ .mobile-filter-chip.is-active{border-color:#075ce5!important;background:#075ce5!important;color:#fff!important;box-shadow:0 2px 6px rgba(7,92,229,.16)!important}
+ .mobile-filter-chip:focus-visible{outline:2px solid #7db5ff!important;outline-offset:2px!important}
+ .mobile-filter-actions{display:flex!important;gap:8px!important;margin-top:10px!important;padding-top:10px!important}
+ .mobile-filter-actions button{flex:1 1 0!important;min-height:42px!important;border-radius:10px!important;font-size:12px!important;font-weight:850!important}
+ .mobile-filter-clear{border:1px solid #d5deea!important;background:#fff!important;color:#526176!important}
+ .mobile-filter-apply{border:1px solid #075ce5!important;background:#075ce5!important;color:#fff!important}
+ .mobile-near-me-status{margin:7px 0 0!important;color:#24508e!important;font-size:10px!important;font-weight:700!important;line-height:1.4!important}
+ .marketplace-page .marketplace-desktop-filters,.marketplace-page .marketplace-filter-footer{display:none!important}
 }
 @media(min-width:641px){
- .marketplace-page .mobile-sort-control{display:none}
+ .marketplace-page .mobile-sort-control{display:none!important}
 }
-
 
 /* Disabled stock action uses the same blue button appearance as Message Seller. */
 .smp-v2-actions .smp-v2-stock-button.smp-v2-disabled,
