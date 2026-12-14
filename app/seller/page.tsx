@@ -9,21 +9,23 @@ export default function Seller() {
   const [category, setCategory] = useState("Basketball Shoes");
   const [brand, setBrand] = useState("Nike");
   const [listingType, setListingType] = useState<"on_hand">("on_hand");
-  type ShoeSizeSystem = "US Men" | "US Women" | "EU" | "UK";
+  type ShoeSizeSystem = "US Men" | "US Women" | "US Youth" | "EU" | "UK";
   const [selectedSizeSystems, setSelectedSizeSystems] = useState<ShoeSizeSystem[]>(["US Men"]);
   const [activeSizeSystem, setActiveSizeSystem] = useState<ShoeSizeSystem>("US Men");
   const [sizeSelections, setSizeSelections] = useState<Record<ShoeSizeSystem, string[]>>({
-    "US Men": [], "US Women": [], EU: [], UK: []
+    "US Men": [], "US Women": [], "US Youth": [], EU: [], UK: []
   });
   const [customSize, setCustomSize] = useState("");
   const standardSizes: Record<ShoeSizeSystem, string[]> = {
-    "US Men": Array.from({ length: 23 }, (_, i) => String(4 + i * 0.5)),
-    "US Women": Array.from({ length: 17 }, (_, i) => String(5 + i * 0.5)),
-    EU: Array.from({ length: 16 }, (_, i) => String(35 + i)),
-    UK: Array.from({ length: 23 }, (_, i) => String(3 + i * 0.5))
+    "US Men": Array.from({ length: 27 }, (_, i) => String(2 + i * 0.5)),
+    "US Women": Array.from({ length: 25 }, (_, i) => String(4 + i * 0.5)),
+    "US Youth": Array.from({ length: 13 }, (_, i) => String(1 + i * 0.5)),
+    EU: Array.from({ length: 21 }, (_, i) => String(30 + i)),
+    UK: Array.from({ length: 27 }, (_, i) => String(1 + i * 0.5))
   };
   const allSelectedSizes = selectedSizeSystems.flatMap(system => sizeSelections[system]);
-  const groupedSelectedSizes = selectedSizeSystems.filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sizeSelections[system].join(", "));
+  const sortShoeSizes = (values: string[]) => [...values].sort((a,b) => { const an=Number(a),bn=Number(b); return Number.isFinite(an)&&Number.isFinite(bn)?an-bn:a.localeCompare(b); });
+  const groupedSelectedSizes = selectedSizeSystems.filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sortShoeSizes(sizeSelections[system]).join(", "));
   function toggleSizeSystem(system: ShoeSizeSystem) {
     if (selectedSizeSystems.includes(system)) {
       if (selectedSizeSystems.length === 1) return;
@@ -327,13 +329,13 @@ export default function Seller() {
                 <select id="listing-brand" required value={brand} onChange={e => setBrand(e.target.value)}>
                   <option>Nike</option><option>Jordan</option><option>adidas</option><option>New Balance</option><option>ASICS</option><option>PUMA</option><option>Converse</option><option>Under Armour</option><option>Vans</option><option>Others</option>
                 </select>
-                <small>Brand-specific conversions are shown when a verified chart is available.</small>
+                <small>Verified brand size conversions are shown to buyers when an official chart is available.</small>
               </div>
               <div className="listing-field listing-field-full">
                 <label>Available Sizes <em>*</em></label>
-                <small style={{display:"block",marginBottom:10}}>Select the actual available sizes. Choose Men, Women, or both.</small>
+                <small style={{display:"block",marginBottom:10}}>Select the actual available sizes. Choose Men, Women, Youth, or more than one.</small>
                 <div role="group" aria-label="Select shoe size systems" className="listing-size-systems">
-                  {(["US Men", "US Women"] as const).map(system => {
+                  {(["US Men", "US Women", "US Youth"] as const).map(system => {
                     const selected = selectedSizeSystems.includes(system);
                     const active = activeSizeSystem === system;
                     return <button key={system} type="button" aria-pressed={selected} onClick={() => {
@@ -397,8 +399,7 @@ export default function Seller() {
                     </ol>
                     <p style={{margin:"14px 0 0",color:"#64748B"}}>Make sure your link is correct and accessible before submitting your listing.</p>
                   </div>
-                </details>
-              <div className="listing-field listing-field-full listing-condition-field">
+                </details>              <div className="listing-field listing-field-full listing-condition-field">
                 <label htmlFor="listing-condition">Shoe Condition <em>*</em></label>
                 <select id="listing-condition" required value={shoeCondition} onChange={e => setShoeCondition(e.target.value)}>
                   <option value="">Select shoe condition</option>
@@ -797,8 +798,7 @@ export default function Seller() {
           .listing-size-system { min-height:36px; font-size:12px; }
           .listing-size-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
           .listing-size-option { min-height:34px; font-size:12px; }
-          .listing-custom-size { margin-top:9px; }
-          .listing-custom-size input,.listing-custom-size button { min-height:39px; font-size:12px; }
+          .listing-custom-size { margin-top:9px; }          .listing-custom-size input,.listing-custom-size button { min-height:39px; font-size:12px; }
           .listing-selected-sizes { padding:8px 10px; font-size:12px; }
         }
       `}</style>
