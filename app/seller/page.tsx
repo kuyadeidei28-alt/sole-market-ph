@@ -9,6 +9,7 @@ export default function Seller() {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Basketball Shoes");
   const [brand, setBrand] = useState("Nike");
+  const [otherBrandName, setOtherBrandName] = useState("");
   const [listingType, setListingType] = useState<"on_hand">("on_hand");
   type ShoeSizeSystem = "US Men" | "US Women" | "US Youth" | "EU" | "UK";
   const [selectedSizeSystems, setSelectedSizeSystems] = useState<ShoeSizeSystem[]>(["US Men"]);
@@ -140,6 +141,11 @@ export default function Seller() {
       return;
     }
 
+    if (brand === "Others" && !otherBrandName.trim()) {
+      setMessage("Please enter the shoe brand name when selecting Others.");
+      return;
+    }
+
     if (photos.length > 4) {
       setMessage("You can upload a maximum of 4 product photos.");
       return;
@@ -206,9 +212,9 @@ export default function Seller() {
       const { data: createdProduct, error } = await supabase.from("products").insert({
         seller_id: user.id,
         title: title.trim(),
-        brand,
+        brand: brand === "Others" ? otherBrandName.trim() : brand,
         category,
-        size: selectedSizeSystems.filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sizeSelections[system].join(", ")).join(" | "),
+        size: selectedSizeSystems.filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sortShoeSizes(sizeSelections[system]).join(", ")).join(" | "),
         price: Number(price),
         shoe_condition: shoeCondition,
         selling_tags: sellingTags,
@@ -253,7 +259,7 @@ export default function Seller() {
       setMessage("");
       setSuccessStatus(createdProduct?.status === "approved" ? "approved" : "pending");
 
-      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setListingType("on_hand"); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
+      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setOtherBrandName(""); setListingType("on_hand"); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], "US Youth": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
  setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
@@ -330,8 +336,9 @@ export default function Seller() {
                 <select id="listing-brand" required value={brand} onChange={e => setBrand(e.target.value)}>
                   <option>Nike</option><option>Jordan</option><option>adidas</option><option>New Balance</option><option>ASICS</option><option>PUMA</option><option>Converse</option><option>Under Armour</option><option>Vans</option><option>Others</option>
                 </select>
+                {brand === "Others" && <input aria-label="Other shoe brand name" required value={otherBrandName} onChange={event=>setOtherBrandName(event.target.value)} placeholder="Enter shoe brand name (e.g. On, HOKA)" style={{marginTop:8}} />}
                 <small>Verified brand size conversions are shown to buyers when an official chart is available.</small>
-                {getBrandSizeSource(brand) ? <a href={getBrandSizeSource(brand) || "#"} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:5,color:"#0752b5",fontSize:12,fontWeight:800,textDecoration:"underline"}}>View official {brand} size chart ↗</a> : brand === "Others" ? <a href={`https://www.google.com/search?q=${encodeURIComponent("official " + brand + " footwear size chart")}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:5,color:"#0752b5",fontSize:12,fontWeight:800,textDecoration:"underline"}}>Find an official size chart ↗</a> : <small style={{display:"block",marginTop:5,color:"#64748b"}}>No verified chart yet. Original seller sizes will be shown without estimated conversions.</small>}
+                {getBrandSizeSource(brand) ? <a href={getBrandSizeSource(brand) || "#"} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:5,color:"#0752b5",fontSize:12,fontWeight:800,textDecoration:"underline"}}>View official {brand} size chart ↗</a> : brand === "Others" ? <a href={`https://www.google.com/search?q=${encodeURIComponent("official " + (otherBrandName.trim() || "shoe") + " footwear size chart")}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:5,color:"#0752b5",fontSize:12,fontWeight:800,textDecoration:"underline"}}>Find an official size chart ↗</a> : <small style={{display:"block",marginTop:5,color:"#64748b"}}>No verified chart yet. Original seller sizes will be shown without estimated conversions.</small>}
               </div>
               <div className="listing-field listing-field-full">
                 <label>Available Sizes <em>*</em></label>
@@ -397,8 +404,7 @@ export default function Seller() {
                       <li>Open your Facebook profile.</li>
                       <li>Tap the three dots (•••).</li>
                       <li>Select Copy link.</li>
-                      <li>Use your profile link if personal profile messaging is supported by your setup.</li>
-                    </ol>
+                      <li>Use your profile link if personal profile messaging is supported by your setup.</li>                    </ol>
                     <p style={{margin:"14px 0 0",color:"#64748B"}}>Make sure your link is correct and accessible before submitting your listing.</p>                  </div>
                 </details>              <div className="listing-field listing-field-full listing-condition-field">
                 <label htmlFor="listing-condition">Shoe Condition <em>*</em></label>
@@ -797,8 +803,7 @@ export default function Seller() {
         @media (max-width:680px) {
           .listing-size-systems { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:6px 0 9px; }
           .listing-size-system { min-height:36px; font-size:12px; }
-          .listing-size-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
-          .listing-size-option { min-height:34px; font-size:12px; }          .listing-custom-size { margin-top:9px; }          .listing-custom-size input,.listing-custom-size button { min-height:39px; font-size:12px; }
+          .listing-size-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }          .listing-size-option { min-height:34px; font-size:12px; }          .listing-custom-size { margin-top:9px; }          .listing-custom-size input,.listing-custom-size button { min-height:39px; font-size:12px; }
           .listing-selected-sizes { padding:8px 10px; font-size:12px; }
         }
       `}</style>
