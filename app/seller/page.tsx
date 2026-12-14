@@ -8,6 +8,9 @@ import { getBrandSizeSource } from "@/lib/shoe-size-charts";
 export default function Seller() {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Basketball Shoes");
+  const [categoryPickerOpen, setCategoryPickerOpen] = useState(false);
+  const [categorySearch, setCategorySearch] = useState("");
+  const categoryOptions = ["Basketball Shoes", "Casual Shoes", "Running Shoes", "Lifestyle Shoes", "Training Shoes", "Walking Shoes", "Skateboarding Shoes", "Slides & Sandals", "Formal Shoes", "Others"];
   const [brand, setBrand] = useState("Nike");
   const [otherBrandName, setOtherBrandName] = useState("");
   const [brandPickerOpen, setBrandPickerOpen] = useState(false);
@@ -330,9 +333,18 @@ export default function Seller() {
               </div>
               <div className="listing-field">
                 <label htmlFor="listing-category">Category <em>*</em></label>
-                <select id="listing-category" value={category} onChange={e => setCategory(e.target.value)}>
-                  <option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option>
-                </select>
+                <div className="listing-brand-picker">
+                  <button id="listing-category" type="button" className="listing-brand-trigger" aria-haspopup="listbox" aria-expanded={categoryPickerOpen} onClick={() => { setCategoryPickerOpen(open => !open); setCategorySearch(""); }}>
+                    <span><small>SELECTED CATEGORY</small><strong>{category}</strong></span><span className="listing-brand-trigger-icon" aria-hidden="true">{categoryPickerOpen ? "−" : "⌄"}</span>
+                  </button>
+                  {categoryPickerOpen && <div className="listing-brand-panel">
+                    <input className="listing-brand-search" type="search" aria-label="Search product categories" placeholder="Search category..." value={categorySearch} onChange={event => setCategorySearch(event.target.value)} autoComplete="off" />
+                    <div className="listing-brand-options" role="listbox" aria-label="Product categories">
+                      {categoryOptions.filter(option => option.toLowerCase().includes(categorySearch.trim().toLowerCase())).map(option => <button key={option} type="button" role="option" aria-selected={category === option} className={category === option ? "listing-brand-option active" : "listing-brand-option"} onClick={() => { setCategory(option); setCategoryPickerOpen(false); setCategorySearch(""); }}>{option}{category === option && <span aria-hidden="true">✓</span>}</button>)}
+                      {categoryOptions.every(option => !option.toLowerCase().includes(categorySearch.trim().toLowerCase())) && <p className="listing-brand-empty">No matching category found.</p>}
+                    </div>
+                  </div>}
+                </div>
               </div>
               <div className="listing-field">
                 <label htmlFor="listing-brand">Shoe Brand <em>*</em></label>
