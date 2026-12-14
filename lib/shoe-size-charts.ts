@@ -1,4 +1,4 @@
-export type ShoeSizeDisplay = "US" | "UK" | "EU" | "CM";
+export type ShoeSizeDisplay = "US" | "UK" | "EU" | "CM" | "GS";
 export type ShoeSizeGender = "Men" | "Women" | "Youth";
 
 type SizeRow = { men: string; women: string; uk: string; eu: string; cm: string; youth?: string };
@@ -134,6 +134,6 @@ export function convertBrandSize(brand: string, gender: ShoeSizeGender, original
   if (!chart) return null;
   const row = chart.rows.find(item => item[gender.toLowerCase() as "men" | "women" | "youth"] === original);
   if (!row) return null;
-  const value = display === "UK" ? row.uk : display === "EU" ? row.eu : row.cm;
+  const value = display === "UK" ? row.uk : display === "EU" ? row.eu : display === "CM" ? row.cm : row.youth ?? "--";
   return value === "--" ? null : value;
 }
