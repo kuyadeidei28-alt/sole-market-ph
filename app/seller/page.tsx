@@ -357,8 +357,8 @@ export default function Seller() {
               <div className="listing-field listing-field-full">
                 <label>Available Sizes <em>*</em></label>
                 <small style={{display:"block",marginBottom:10}}>Choose a size system, then select applicable groups.</small>
-                <div className="listing-size-systems" role="group" aria-label="Shoe size system">
-                  {(["US", "UK", "EU", "CM", "GS"] as const).map(system => <button key={system} type="button" aria-pressed={activeSizeSystem === system} onClick={() => { setActiveSizeSystem(system); setCustomSize(""); }} className={activeSizeSystem === system ? "listing-size-system active" : "listing-size-system"}>{activeSizeSystem === system ? "✓ " : ""}{system}</button>)}
+                <div className="listing-size-systems listing-size-system-slider" role="group" aria-label="Shoe size system; swipe horizontally to browse" style={{display:"flex",flexWrap:"nowrap",gap:8,width:"100%",maxWidth:"100%",overflowX:"auto",overflowY:"hidden",padding:"2px 1px 10px",scrollSnapType:"x mandatory",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
+                  {(["US", "UK", "EU", "CM", "GS"] as const).map(system => <button key={system} style={{flex:"0 0 96px",width:96,minWidth:96,flexShrink:0,scrollSnapAlign:"start"}} type="button" aria-pressed={activeSizeSystem === system} onClick={() => { setActiveSizeSystem(system); setCustomSize(""); }} className={activeSizeSystem === system ? "listing-size-system active" : "listing-size-system"}>{activeSizeSystem === system ? "✓ " : ""}{system}</button>)}
                 </div>
                 {activeSizeSystem === "US" && <>
                   <small style={{display:"block",marginBottom:8,color:"#64748b",fontWeight:700}}>US Size Groups</small>
