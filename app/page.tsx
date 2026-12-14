@@ -547,6 +547,11 @@ export default function Home() {
             {nearMeStatus && <p className="mobile-near-me-status mobile-near-me-status-inline" role="status">{nearMeStatus}</p>}
             {showMobileFilters && (
               <div className="mobile-filter-drawer" aria-label="Marketplace filters">
+                <div className="mobile-filter-drawer-header">
+                  <div className="mobile-filter-drawer-title"><MarketplaceFilterIcon name="sort" /><strong>Filters</strong>{activeMobileFilterCount > 0 && <span className="mobile-filter-count">{activeMobileFilterCount}</span>}</div>
+                  <button type="button" className="mobile-filter-reset" onClick={clearMobileFilters}>↻ Reset All</button>
+                  <button type="button" className="mobile-filter-close" onClick={() => setShowMobileFilters(false)} aria-label="Close filters">×</button>
+                </div>
                 <div className="mobile-filter-chip-row">
                   <span className="mobile-filter-row-heading"><MarketplaceFilterIcon name="brand" /><span>Brand</span></span>
                   <div className="mobile-filter-chip-scroll">
@@ -586,18 +591,8 @@ export default function Home() {
                   <div className="mobile-filter-chip-scroll">
                     <button type="button" className={province === "All Provinces" && !nearMeActive ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => { setProvince("All Provinces"); setCityMunicipality("All Cities / Municipalities"); setNearMeActive(false); setNearMeStatus(""); }}>All Areas</button>
                     <button type="button" className={nearMeActive ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={applyNearMe}>⌖ Near Me</button>
-                    {provinceOptions.map(name => <button key={name} type="button" className={province === name ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => { setProvince(name); setCityMunicipality("All Cities / Municipalities"); setNearMeActive(false); }}>{name}</button>)}
                   </div>
                 </div>
-                {province !== "All Provinces" && cityMunicipalityOptions.length > 0 && (
-                  <div className="mobile-filter-chip-row">
-                    <span className="mobile-filter-row-label">City</span>
-                    <div className="mobile-filter-chip-scroll">
-                      <button type="button" className={cityMunicipality === "All Cities / Municipalities" ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => setCityMunicipality("All Cities / Municipalities")}>All Cities</button>
-                      {cityMunicipalityOptions.map(name => <button key={name} type="button" className={cityMunicipality === name ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => { setCityMunicipality(name); setNearMeActive(false); }}>{name}</button>)}
-                    </div>
-                  </div>
-                )}
                 <div className="mobile-filter-chip-row">
                   <span className="mobile-filter-row-heading"><MarketplaceFilterIcon name="sort" /><span>Sort</span></span>
                   <div className="mobile-filter-chip-scroll">
