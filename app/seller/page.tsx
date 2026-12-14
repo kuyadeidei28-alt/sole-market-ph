@@ -210,7 +210,7 @@ export default function Seller() {
         title: title.trim(),
         brand: brand === "Others" ? otherBrandName.trim() : brand,
         category,
-        size: selectedSizeSystems.filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sortShoeSizes(sizeSelections[system]).join(", ")).join(" | "),
+        size: groupedSelectedSizes.join(" | "),
         price: Number(price),
         shoe_condition: shoeCondition,
         selling_tags: sellingTags,
