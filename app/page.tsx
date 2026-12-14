@@ -85,7 +85,6 @@ export default function Home() {
   const [brandFilter, setBrandFilter] = useState("All Brands");
   const [sizeFilter, setSizeFilter] = useState("");
   const [sizeDisplaySystem, setSizeDisplaySystem] = useState<ShoeSizeDisplay>("US");
-  const [sizeDisplayGenderByProduct, setSizeDisplayGenderByProduct] = useState<Record<string, "Men" | "Women" | "Youth">>({});
   const [conditionFilter, setConditionFilter] = useState("All Conditions");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -497,7 +496,10 @@ export default function Home() {
               <h2>Find your next pair</h2>
               <p>Browse fresh On-Hand finds from sellers across the Philippines.</p>
             </div>
-          </div>          <div className="search-panel marketplace-search-panel">            <div className="searchrow searchrow-modern marketplace-search-input">
+          </div>
+
+          <div className="search-panel marketplace-search-panel">
+            <div className="searchrow searchrow-modern marketplace-search-input">
               <span className="search-icon" aria-hidden="true">⌕</span>
               <input
                 value={query}
@@ -652,48 +654,28 @@ export default function Home() {
                       <section className="smp-v2-size-section">
                         {p.size ? <>
                           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,flexWrap:"wrap"}}>
-                            <h4 className="smp-v2-size-heading">Available Sizes</h4>
+                            <h4 className="smp-v2-size-heading">Size Available:</h4>
                             <div role="group" aria-label="Size display system" style={{display:"inline-flex",padding:2,border:"1px solid #dbe4f0",borderRadius:999,background:"#fff"}}>
                               {(["US","UK","EU","CM"] as const).map(system=><button key={system} type="button" aria-pressed={sizeDisplaySystem===system} onClick={()=>setSizeDisplaySystem(system)} style={{minWidth:35,padding:"5px 8px",border:0,borderRadius:999,background:sizeDisplaySystem===system?"#075ce5":"transparent",color:sizeDisplaySystem===system?"#fff":"#26364c",fontSize:10,fontWeight:900,cursor:"pointer"}}>{system}</button>)}
                             </div>
                           </div>
-                          {(() => {
-                            const entries = String(p.size).split("|").map(part => {
-                              const [rawSystem,...rawValues] = part.split(":");
-                              const system = rawValues.length ? rawSystem.trim() : "Sizes";
-                              const gender: "Youth" | "Women" | "Men" | "Other" = system.toLowerCase().includes("youth") ? "Youth" : system.toLowerCase().includes("women") ? "Women" : system.toLowerCase().includes("men") ? "Men" : "Other";
-                              const values = (rawValues.length ? rawValues.join(":") : part).split(",").map(value=>value.trim()).filter(Boolean).sort((a,b)=>Number(a.replace(/Y$/i,""))-Number(b.replace(/Y$/i,"")));
-                              return {system,gender,values};
-                            });
-                            const availableGenders = (["Men","Women","Youth"] as const).filter(gender=>entries.some(entry=>entry.gender===gender));
-                            const selectedGender = sizeDisplayGenderByProduct[p.id] || availableGenders[0] || "Men";
-                            const selectedEntries = entries.filter(entry=>entry.gender===selectedGender || entry.gender==="Other");
-                            const brandSource = getBrandSizeSource(p.brand || "");
-                            return <>
-                              <div role="group" aria-label="Available size category" style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,margin:"9px 0 7px"}}>
-                                {availableGenders.map(gender=><button key={gender} type="button" aria-pressed={selectedGender===gender} onClick={()=>setSizeDisplayGenderByProduct(current=>({...current,[p.id]:gender}))} style={{minWidth:0,padding:"7px 5px",border:selectedGender===gender?"1.5px solid #7c3aed":"1px solid #dbe2ea",borderRadius:10,background:selectedGender===gender?"#f3e8ff":"#fff",color:selectedGender===gender?"#6b21a8":"#344054",fontSize:10,fontWeight:850}}>{gender}</button>)}
-                              </div>
-                              <div className="smp-v2-size-table">
-                                {selectedEntries.length ? selectedEntries.map((entry,index)=>{
-                                  const canConvert = entry.gender!=="Other" && !!brandSource;
-                                  const sourceGender = entry.gender==="Other" ? "Men" : entry.gender;
-                                  const shown = entry.values.map(original=>({original,display:canConvert?convertBrandSize(p.brand || "",sourceGender,original,sizeDisplaySystem):null}));
-                                  return <div className={`smp-v2-size-row smp-v2-size-${entry.gender.toLowerCase()}`} key={`${p.id}-${entry.system}-${index}`}>
-                                    <strong className="smp-v2-size-label"><span aria-hidden="true">{entry.gender==="Women"?"♀":entry.gender==="Men"?"♂":entry.gender==="Youth"?"Y":"•"}</span>{entry.gender==="Other"?entry.system:entry.gender}</strong>
-                                    <div className="smp-v2-size-chips">{shown.map(item=>{
-                                      const converted = sizeDisplaySystem==="US" ? item.original : canConvert ? item.display : null;
-                                      const value = converted || item.original;
-                                      const conversionMissing = sizeDisplaySystem!=="US" && !converted;
-                                      return <span className="smp-v2-size-chip" key={item.original} title={conversionMissing ? `No verified ${sizeDisplaySystem} mapping for US ${sourceGender} ${item.original}` : sizeDisplaySystem==="US" ? item.original : `Original US ${sourceGender}: ${item.original}`}>{conversionMissing ? `US ${item.original}` : formatBrandDisplaySize(value) || value}{sizeDisplaySystem!=="US" ? <small style={{display:"block",fontSize:8,fontWeight:700,opacity:.7}}>{conversionMissing ? "No chart match" : `US ${sourceGender} ${item.original}`}</small> : null}</span>;
-                                    })}</div>
-                                  </div>;
-                                }) : <small style={{display:"block",padding:"10px 8px",color:"#64748b",fontSize:10}}>No {selectedGender.toLowerCase()} sizes listed by seller.</small>}
-                              </div>
-                              {brandSource ? <a href={brandSource} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:7,color:"#0752b5",fontSize:10,fontWeight:800,textDecoration:"underline"}}>View official {p.brand} size chart ↗</a> : <small style={{display:"block",marginTop:7,color:"#64748b",fontSize:10}}>No verified chart for {p.brand || "this brand"} yet. Showing seller&apos;s original sizes only; no estimated conversion is used.</small>}
-                              <small style={{display:"block",marginTop:4,color:"#64748b",fontSize:9,lineHeight:1.4}}>Conversions follow the listed brand chart. Fit can vary by model; check the official chart before purchasing.</small>
-                            </>;
-                          })()}
-
+                          <div className="smp-v2-size-table">
+                            {String(p.size).split("|").map((part,index)=>{
+                              const [rawSystem,...rawValues]=part.split(":");
+                              const system=rawValues.length?rawSystem.trim():"Sizes";
+                              const originalSizes=(rawValues.length?rawValues.join(":"):part).split(",").map(value=>value.trim()).filter(Boolean).sort((a,b)=>{const an=Number(a.replace(/Y$/i,"")),bn=Number(b.replace(/Y$/i,""));return Number.isFinite(an)&&Number.isFinite(bn)?an-bn:a.localeCompare(b);});
+                              const gender=system.toLowerCase().includes("women")?"women":system.toLowerCase().includes("men")?"men":"other";
+                              const sourceGender=gender==="women"?"Women":"Men";
+                              const canConvert=gender!=="other" && !!getBrandSizeSource(p.brand || "");
+                              const shown=originalSizes.map(size=>({original:size,display:canConvert?convertBrandSize(p.brand || "",sourceGender,size,sizeDisplaySystem):null})).filter(item=>sizeDisplaySystem==="US"||(canConvert&&item.display!==null));
+                              return <div className={`smp-v2-size-row smp-v2-size-${gender}`} key={`${p.id}-${system}-${index}`}>
+                                <strong className="smp-v2-size-label"><span aria-hidden="true">{gender==="women"?"♀":gender==="men"?"♂":"•"}</span>{gender==="other"?system:sourceGender}</strong>
+                                <div className="smp-v2-size-chips">{shown.length?shown.map(item=><span className="smp-v2-size-chip" key={item.original} title={sizeDisplaySystem==="US"?item.original:`US ${sourceGender} ${item.original}`}>{sizeDisplaySystem==="US"?item.original:formatBrandDisplaySize(item.display) ?? item.original}{sizeDisplaySystem!=="US"&&item.display?<small style={{display:"block",fontSize:8,fontWeight:700,opacity:.7}}>US {item.original}</small>:null}</span>):sizeDisplaySystem!=="US"?<small style={{fontSize:10,color:"#64748b",fontWeight:700}}>Verified {sizeDisplaySystem} chart unavailable</small>:null}</div>
+                              </div>;
+                            })}
+                            {!String(p.size).split("|").some(part=>{const key=part.split(":")[0].trim().toLowerCase();return key.includes("men")||key.includes("women");})?<small style={{display:"block",padding:"10px 8px",color:"#64748b",fontSize:10,fontWeight:700}}>No adult sizes added by seller.</small>:null}
+                          </div>
+                          {!getBrandSizeSource(p.brand || "")?<small style={{display:"block",marginTop:5,color:"#64748b",fontSize:10}}>Verified {p.brand || "brand"} conversion chart not yet available. Showing seller&apos;s original sizes.</small>:null}
                         </> : <div className="smp-v2-no-sizes">Size details available from seller</div>}
                       </section>
                     </div>
@@ -996,7 +978,9 @@ export default function Home() {
     .listing-couriers-heading { font-size:12px !important; margin-bottom:7px !important; }
     .listing-couriers-heading svg { width:18px !important; height:18px !important; min-width:18px !important; max-width:18px !important; flex-basis:18px !important; }
     .listing-courier-chip { min-height:26px !important; padding:5px 7px !important; font-size:10px !important; }
-  }  @media(min-width:641px) {    .product-photo-wrap { min-height:240px !important; height:auto !important; aspect-ratio:1.18 / 1 !important; }
+  }
+  @media(min-width:641px) {
+    .product-photo-wrap { min-height:240px !important; height:auto !important; aspect-ratio:1.18 / 1 !important; }
   }
 
   /* Courier selector: compact horizontal swipe row, matching the product-card reference. */
@@ -1013,7 +997,8 @@ export default function Home() {
   }
   .product-info-compact .listing-couriers-heading svg {
     display:block !important; width:21px !important; height:21px !important;
-    min-width:21px !important; max-width:21px !important; flex:0 0 21px !important;    fill:none !important; stroke:#075ce5 !important; stroke-width:1.9 !important;
+    min-width:21px !important; max-width:21px !important; flex:0 0 21px !important;
+    fill:none !important; stroke:#075ce5 !important; stroke-width:1.9 !important;
   }
   .product-info-compact .listing-courier-chips {
     display:flex !important; flex-flow:row nowrap !important; align-items:center;
@@ -1494,8 +1479,10 @@ export default function Home() {
     max-width:none !important;
     align-items:center !important;
     justify-content:center !important;
-    gap:5px !important;    box-sizing:border-box !important;
-    padding:6px 5px !important;    white-space:nowrap !important;
+    gap:5px !important;
+    box-sizing:border-box !important;
+    padding:6px 5px !important;
+    white-space:nowrap !important;
   }
   .marketplace-page .seller-transaction-badge .seller-transaction-label {
     flex:0 1 auto !important;
@@ -1510,7 +1497,8 @@ export default function Home() {
     font-size:15px !important;
   }
   @media(max-width:640px) {
-    .marketplace-page .product-bottom-compact {      flex-wrap:nowrap !important;
+    .marketplace-page .product-bottom-compact {
+      flex-wrap:nowrap !important;
       gap:5px !important;
     }
     .marketplace-page .product-bottom-compact .product-price {
@@ -1992,9 +1980,11 @@ export default function Home() {
     .marketplace-page .product-info-compact .product-selling-tag {
       min-height:24px !important;
       padding:4px 6px !important;
-      border:1px solid #75A9E0 !important;      border-radius:999px !important;
+      border:1px solid #75A9E0 !important;
+      border-radius:999px !important;
       background:#EDF6FF !important;
-      color:#214F7C !important;      font-size:8px !important;
+      color:#214F7C !important;
+      font-size:8px !important;
       line-height:1.1 !important;
       font-weight:800 !important;
       white-space:nowrap !important;
@@ -2007,7 +1997,8 @@ export default function Home() {
       min-width:0 !important;
       margin:0 !important;
       padding:5px 0 !important;
-      border:0 !important;      border-radius:0 !important;
+      border:0 !important;
+      border-radius:0 !important;
       border-top:1px solid #E4EAF1 !important;
       border-bottom:1px solid #E4EAF1 !important;
       background:transparent !important;
@@ -2490,10 +2481,12 @@ export default function Home() {
   .smp-v2-size-label span{flex:0 0 auto!important;color:#075ce5!important;font-size:17px!important;line-height:1!important}
   .smp-v2-size-women .smp-v2-size-label,.smp-v2-size-women .smp-v2-size-label span{color:#c21865!important}
   .smp-v2-size-chips{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
-  .smp-v2-size-chip{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-width:35px!important;min-height:32px!important;margin:0!important;padding:5px 7px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#172033!important;font-size:12px!important;font-weight:850!important;line-height:1!important}  .smp-v2-no-sizes{padding:10px!important;border-radius:11px!important;background:#f6f8fb!important;color:#687386!important;font-size:12px!important}
+  .smp-v2-size-chip{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-width:35px!important;min-height:32px!important;margin:0!important;padding:5px 7px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#172033!important;font-size:12px!important;font-weight:850!important;line-height:1!important}
+  .smp-v2-no-sizes{padding:10px!important;border-radius:11px!important;background:#f6f8fb!important;color:#687386!important;font-size:12px!important}
   .smp-v2-photo-column{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;width:100%!important;min-width:0!important}
   .smp-v2-price{display:block!important;flex:0 0 auto!important;width:100%!important;margin:0!important;padding:8px 10px!important;border-radius:11px!important;background:#eaf4ff!important;color:#0755c9!important;font-size:clamp(20px,2.5vw,28px)!important;font-weight:950!important;line-height:1.05!important;text-align:center!important;white-space:nowrap!important}
-  .smp-v2-seller-profile-link{display:inline-flex!important;align-items:center!important;max-width:min(78%,420px)!important;min-width:0!important;padding:5px 10px 5px 5px!important;border-radius:999px!important;background:#edf5ff!important;color:#0755c9!important;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:2px!important;cursor:pointer!important;transition:background .15s ease,box-shadow .15s ease!important}  .smp-v2-seller-profile-link:focus-visible{outline:3px solid #7db5ff!important;outline-offset:2px!important}
+  .smp-v2-seller-profile-link{display:inline-flex!important;align-items:center!important;max-width:min(78%,420px)!important;min-width:0!important;padding:5px 10px 5px 5px!important;border-radius:999px!important;background:#edf5ff!important;color:#0755c9!important;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:2px!important;cursor:pointer!important;transition:background .15s ease,box-shadow .15s ease!important}
+  .smp-v2-seller-profile-link:focus-visible{outline:3px solid #7db5ff!important;outline-offset:2px!important}
   .smp-v2-seller-profile-link:active{background:#dcecff!important}
   .smp-v2-seller-link-arrow{flex:0 0 auto!important;color:#0755c9!important;font-size:16px!important;font-weight:900!important;line-height:1!important}
   .smp-v2-seller{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-width:0!important;margin:0!important;color:#253247!important;font-size:13px!important;font-weight:850!important}
@@ -2504,7 +2497,8 @@ export default function Home() {
   .smp-v2-delivery{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important;margin:0!important}
   .smp-v2-delivery>strong{color:#26364c!important;font-size:13px!important;font-weight:900!important;white-space:nowrap!important}
   .smp-v2-courier-list{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;padding:1px 0 4px!important}
-  .smp-v2-courier-list::-webkit-scrollbar{display:none!important}  .smp-v2-courier-list span{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;min-height:30px!important;margin:0!important;padding:6px 10px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#26364c!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
+  .smp-v2-courier-list::-webkit-scrollbar{display:none!important}
+  .smp-v2-courier-list span{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;min-height:30px!important;margin:0!important;padding:6px 10px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#26364c!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
   .smp-v2-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:9px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
   .smp-v2-actions .smp-v2-stock-button,
   .smp-v2-actions .smp-v2-message-button,
