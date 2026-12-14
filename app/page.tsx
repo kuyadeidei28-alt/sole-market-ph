@@ -85,6 +85,7 @@ export default function Home() {
   const [brandFilter, setBrandFilter] = useState("All Brands");
   const [sizeFilter, setSizeFilter] = useState("");
   const [sizeDisplaySystem, setSizeDisplaySystem] = useState<ShoeSizeDisplay>("US");
+  const [sizeDisplayGenderByProduct, setSizeDisplayGenderByProduct] = useState<Record<string, "Men" | "Women" | "Youth">>({});
   const [conditionFilter, setConditionFilter] = useState("All Conditions");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -497,7 +498,6 @@ export default function Home() {
               <p>Browse fresh On-Hand finds from sellers across the Philippines.</p>
             </div>
           </div>
-
           <div className="search-panel marketplace-search-panel">
             <div className="searchrow searchrow-modern marketplace-search-input">
               <span className="search-icon" aria-hidden="true">⌕</span>
@@ -654,28 +654,47 @@ export default function Home() {
                       <section className="smp-v2-size-section">
                         {p.size ? <>
                           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,flexWrap:"wrap"}}>
-                            <h4 className="smp-v2-size-heading">Size Available:</h4>
+                            <h4 className="smp-v2-size-heading">Available Sizes</h4>
                             <div role="group" aria-label="Size display system" style={{display:"inline-flex",padding:2,border:"1px solid #dbe4f0",borderRadius:999,background:"#fff"}}>
                               {(["US","UK","EU","CM"] as const).map(system=><button key={system} type="button" aria-pressed={sizeDisplaySystem===system} onClick={()=>setSizeDisplaySystem(system)} style={{minWidth:35,padding:"5px 8px",border:0,borderRadius:999,background:sizeDisplaySystem===system?"#075ce5":"transparent",color:sizeDisplaySystem===system?"#fff":"#26364c",fontSize:10,fontWeight:900,cursor:"pointer"}}>{system}</button>)}
                             </div>
                           </div>
-                          <div className="smp-v2-size-table">
-                            {String(p.size).split("|").map((part,index)=>{
-                              const [rawSystem,...rawValues]=part.split(":");
-                              const system=rawValues.length?rawSystem.trim():"Sizes";
-                              const originalSizes=(rawValues.length?rawValues.join(":"):part).split(",").map(value=>value.trim()).filter(Boolean).sort((a,b)=>{const an=Number(a.replace(/Y$/i,"")),bn=Number(b.replace(/Y$/i,""));return Number.isFinite(an)&&Number.isFinite(bn)?an-bn:a.localeCompare(b);});
-                              const gender=system.toLowerCase().includes("women")?"women":system.toLowerCase().includes("men")?"men":"other";
-                              const sourceGender=gender==="women"?"Women":"Men";
-                              const canConvert=gender!=="other" && !!getBrandSizeSource(p.brand || "");
-                              const shown=originalSizes.map(size=>({original:size,display:canConvert?convertBrandSize(p.brand || "",sourceGender,size,sizeDisplaySystem):null})).filter(item=>sizeDisplaySystem==="US"||(canConvert&&item.display!==null));
-                              return <div className={`smp-v2-size-row smp-v2-size-${gender}`} key={`${p.id}-${system}-${index}`}>
-                                <strong className="smp-v2-size-label"><span aria-hidden="true">{gender==="women"?"♀":gender==="men"?"♂":"•"}</span>{gender==="other"?system:sourceGender}</strong>
-                                <div className="smp-v2-size-chips">{shown.length?shown.map(item=><span className="smp-v2-size-chip" key={item.original} title={sizeDisplaySystem==="US"?item.original:`US ${sourceGender} ${item.original}`}>{sizeDisplaySystem==="US"?item.original:formatBrandDisplaySize(item.display) ?? item.original}{sizeDisplaySystem!=="US"&&item.display?<small style={{display:"block",fontSize:8,fontWeight:700,opacity:.7}}>US {item.original}</small>:null}</span>):sizeDisplaySystem!=="US"?<small style={{fontSize:10,color:"#64748b",fontWeight:700}}>Verified {sizeDisplaySystem} chart unavailable</small>:null}</div>
-                              </div>;
-                            })}
-                            {!String(p.size).split("|").some(part=>{const key=part.split(":")[0].trim().toLowerCase();return key.includes("men")||key.includes("women");})?<small style={{display:"block",padding:"10px 8px",color:"#64748b",fontSize:10,fontWeight:700}}>No adult sizes added by seller.</small>:null}
-                          </div>
-                          {!getBrandSizeSource(p.brand || "")?<small style={{display:"block",marginTop:5,color:"#64748b",fontSize:10}}>Verified {p.brand || "brand"} conversion chart not yet available. Showing seller&apos;s original sizes.</small>:null}
+                          {(() => {
+                            const entries = String(p.size).split("|").map(part => {
+                              const [rawSystem,...rawValues] = part.split(":");
+                              const system = rawValues.length ? rawSystem.trim() : "Sizes";
+                              const gender = system.toLowerCase().includes("youth") ? "Youth" : system.toLowerCase().includes("women") ? "Women" : system.toLowerCase().includes("men") ? "Men" : "Other";
+                              const values = (rawValues.length ? rawValues.join(":") : part).split(",").map(value=>value.trim()).filter(Boolean).sort((a,b)=>Number(a.replace(/Y$/i,""))-Number(b.replace(/Y$/i,"")));
+                              return {system,gender,values};
+                            });
+                            const availableGenders = (["Men","Women","Youth"] as const).filter(gender=>entries.some(entry=>entry.gender===gender));
+                            const selectedGender = sizeDisplayGenderByProduct[p.id] || availableGenders[0] || "Men";
+                            const selectedEntries = entries.filter(entry=>entry.gender===selectedGender || entry.gender==="Other");
+                            const brandSource = getBrandSizeSource(p.brand || "");
+                            return <>
+                              <div role="group" aria-label="Available size category" style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5,margin:"9px 0 7px"}}>
+                                {availableGenders.map(gender=><button key={gender} type="button" aria-pressed={selectedGender===gender} onClick={()=>setSizeDisplayGenderByProduct(current=>({...current,[p.id]:gender}))} style={{minWidth:0,padding:"7px 5px",border:selectedGender===gender?"1.5px solid #7c3aed":"1px solid #dbe2ea",borderRadius:10,background:selectedGender===gender?"#f3e8ff":"#fff",color:selectedGender===gender?"#6b21a8":"#344054",fontSize:10,fontWeight:850}}>{gender}</button>)}
+                              </div>
+                              <div className="smp-v2-size-table">
+                                {selectedEntries.length ? selectedEntries.map((entry,index)=>{
+                                  const canConvert = entry.gender!=="Other" && !!brandSource;
+                                  const sourceGender = entry.gender==="Other" ? "Men" : entry.gender;
+                                  const shown = entry.values.map(original=>({original,display:canConvert?convertBrandSize(p.brand || "",sourceGender,original,sizeDisplaySystem):null}));
+                                  return <div className={`smp-v2-size-row smp-v2-size-${entry.gender.toLowerCase()}`} key={`${p.id}-${entry.system}-${index}`}>
+                                    <strong className="smp-v2-size-label"><span aria-hidden="true">{entry.gender==="Women"?"♀":entry.gender==="Men"?"♂":entry.gender==="Youth"?"Y":"•"}</span>{entry.gender==="Other"?entry.system:entry.gender}</strong>
+                                    <div className="smp-v2-size-chips">{shown.map(item=>{
+                                      const value = sizeDisplaySystem==="US" || !canConvert ? item.original : item.display;
+                                      if (!value) return null;
+                                      return <span className="smp-v2-size-chip" key={item.original} title={sizeDisplaySystem==="US" || !canConvert ? item.original : `Original US ${sourceGender}: ${item.original}`}>{formatBrandDisplaySize(value) || value}{sizeDisplaySystem!=="US" && canConvert ? <small style={{display:"block",fontSize:8,fontWeight:700,opacity:.7}}>US {sourceGender} {item.original}</small> : null}</span>;
+                                    })}</div>
+                                  </div>;
+                                }) : <small style={{display:"block",padding:"10px 8px",color:"#64748b",fontSize:10}}>No {selectedGender.toLowerCase()} sizes listed by seller.</small>}
+                              </div>
+                              {brandSource ? <a href={brandSource} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:7,color:"#0752b5",fontSize:10,fontWeight:800,textDecoration:"underline"}}>View official {p.brand} size chart ↗</a> : <small style={{display:"block",marginTop:7,color:"#64748b",fontSize:10}}>No verified chart for {p.brand || "this brand"} yet. Showing seller&apos;s original sizes only; no estimated conversion is used.</small>}
+                              <small style={{display:"block",marginTop:4,color:"#64748b",fontSize:9,lineHeight:1.4}}>Conversions follow the listed brand chart. Fit can vary by model; check the official chart before purchasing.</small>
+                            </>;
+                          })()}
+
                         </> : <div className="smp-v2-no-sizes">Size details available from seller</div>}
                       </section>
                     </div>
@@ -997,8 +1016,7 @@ export default function Home() {
   }
   .product-info-compact .listing-couriers-heading svg {
     display:block !important; width:21px !important; height:21px !important;
-    min-width:21px !important; max-width:21px !important; flex:0 0 21px !important;
-    fill:none !important; stroke:#075ce5 !important; stroke-width:1.9 !important;
+    min-width:21px !important; max-width:21px !important; flex:0 0 21px !important;    fill:none !important; stroke:#075ce5 !important; stroke-width:1.9 !important;
   }
   .product-info-compact .listing-courier-chips {
     display:flex !important; flex-flow:row nowrap !important; align-items:center;
@@ -1497,8 +1515,7 @@ export default function Home() {
     font-size:15px !important;
   }
   @media(max-width:640px) {
-    .marketplace-page .product-bottom-compact {
-      flex-wrap:nowrap !important;
+    .marketplace-page .product-bottom-compact {      flex-wrap:nowrap !important;
       gap:5px !important;
     }
     .marketplace-page .product-bottom-compact .product-price {
@@ -1997,8 +2014,7 @@ export default function Home() {
       min-width:0 !important;
       margin:0 !important;
       padding:5px 0 !important;
-      border:0 !important;
-      border-radius:0 !important;
+      border:0 !important;      border-radius:0 !important;
       border-top:1px solid #E4EAF1 !important;
       border-bottom:1px solid #E4EAF1 !important;
       background:transparent !important;
@@ -2497,8 +2513,7 @@ export default function Home() {
   .smp-v2-delivery{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important;margin:0!important}
   .smp-v2-delivery>strong{color:#26364c!important;font-size:13px!important;font-weight:900!important;white-space:nowrap!important}
   .smp-v2-courier-list{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;padding:1px 0 4px!important}
-  .smp-v2-courier-list::-webkit-scrollbar{display:none!important}
-  .smp-v2-courier-list span{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;min-height:30px!important;margin:0!important;padding:6px 10px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#26364c!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
+  .smp-v2-courier-list::-webkit-scrollbar{display:none!important}  .smp-v2-courier-list span{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;min-height:30px!important;margin:0!important;padding:6px 10px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#26364c!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
   .smp-v2-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:9px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
   .smp-v2-actions .smp-v2-stock-button,
   .smp-v2-actions .smp-v2-message-button,
