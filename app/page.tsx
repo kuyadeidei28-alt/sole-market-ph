@@ -704,8 +704,8 @@ export default function Home() {
                         ):<span className="smp-v2-message-button smp-v2-disabled" aria-disabled="true">Seller contact unavailable</span>}
                       </div>
                       <div className="smp-v2-footer-notices">
-                        <button type="button" className="smp-v2-reminder-link" onClick={() => setShowTransactionReminder(true)}>ⓘ Reminder</button>
                         <button type="button" className="smp-v2-report-button" onClick={()=>void reportProduct(p)}>Report Listing</button>
+                        <button type="button" className="smp-v2-reminder-link" onClick={() => setShowTransactionReminder(true)}>ⓘ Reminder</button>
                       </div>
                     </footer>
                   </article>
