@@ -107,7 +107,7 @@ export const shoeSizeCharts: Record<string, BrandChart> = {
   Jordan: { source: "https://www.nike.com/ph/size-fit/unisex-footwear-mens-based", rows: nikeRows },
   adidas: { source: "https://www.adidas.com/us/help/size_charts/shoes/", rows: adidasRows },
   Salomon: { source: "https://www.salomon.com/en-us/sizingchart?category=unisex-footwear&gender=men", rows: salomonRows },
-  PUMA: { source: "https://ph.puma.com/ph/en/size-guide.html", rows: pumaRows },
+  PUMA: { source: "https://vn.puma.com/vn/en/size-guide.html", rows: pumaRows },
   "New Balance": { source: "https://www.newbalance.com/size-guide.html", rows: newBalanceRows },
   ASICS: { source: "https://www.asics.com/ph/en-ph/shoe-size-guide", rows: [...asicsRows, ...asicsWomenRows] },
   "Under Armour": { source: "https://underarmour.com.ph/pages/size-guide", rows: underArmourRows },
