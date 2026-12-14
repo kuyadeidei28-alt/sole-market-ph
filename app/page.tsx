@@ -497,8 +497,7 @@ export default function Home() {
               <h2>Find your next pair</h2>
               <p>Browse fresh On-Hand finds from sellers across the Philippines.</p>
             </div>
-          </div>          <div className="search-panel marketplace-search-panel">
-            <div className="searchrow searchrow-modern marketplace-search-input">
+          </div>          <div className="search-panel marketplace-search-panel">            <div className="searchrow searchrow-modern marketplace-search-input">
               <span className="search-icon" aria-hidden="true">⌕</span>
               <input
                 value={query}
@@ -662,7 +661,7 @@ export default function Home() {
                             const entries = String(p.size).split("|").map(part => {
                               const [rawSystem,...rawValues] = part.split(":");
                               const system = rawValues.length ? rawSystem.trim() : "Sizes";
-                              const gender = system.toLowerCase().includes("youth") ? "Youth" : system.toLowerCase().includes("women") ? "Women" : system.toLowerCase().includes("men") ? "Men" : "Other";
+                              const gender: "Youth" | "Women" | "Men" | "Other" = system.toLowerCase().includes("youth") ? "Youth" : system.toLowerCase().includes("women") ? "Women" : system.toLowerCase().includes("men") ? "Men" : "Other";
                               const values = (rawValues.length ? rawValues.join(":") : part).split(",").map(value=>value.trim()).filter(Boolean).sort((a,b)=>Number(a.replace(/Y$/i,""))-Number(b.replace(/Y$/i,"")));
                               return {system,gender,values};
                             });
@@ -997,8 +996,7 @@ export default function Home() {
     .listing-couriers-heading { font-size:12px !important; margin-bottom:7px !important; }
     .listing-couriers-heading svg { width:18px !important; height:18px !important; min-width:18px !important; max-width:18px !important; flex-basis:18px !important; }
     .listing-courier-chip { min-height:26px !important; padding:5px 7px !important; font-size:10px !important; }
-  }  @media(min-width:641px) {
-    .product-photo-wrap { min-height:240px !important; height:auto !important; aspect-ratio:1.18 / 1 !important; }
+  }  @media(min-width:641px) {    .product-photo-wrap { min-height:240px !important; height:auto !important; aspect-ratio:1.18 / 1 !important; }
   }
 
   /* Courier selector: compact horizontal swipe row, matching the product-card reference. */
@@ -1497,8 +1495,7 @@ export default function Home() {
     align-items:center !important;
     justify-content:center !important;
     gap:5px !important;    box-sizing:border-box !important;
-    padding:6px 5px !important;
-    white-space:nowrap !important;
+    padding:6px 5px !important;    white-space:nowrap !important;
   }
   .marketplace-page .seller-transaction-badge .seller-transaction-label {
     flex:0 1 auto !important;
@@ -1997,8 +1994,7 @@ export default function Home() {
       padding:4px 6px !important;
       border:1px solid #75A9E0 !important;      border-radius:999px !important;
       background:#EDF6FF !important;
-      color:#214F7C !important;
-      font-size:8px !important;
+      color:#214F7C !important;      font-size:8px !important;
       line-height:1.1 !important;
       font-weight:800 !important;
       white-space:nowrap !important;
@@ -2497,8 +2493,7 @@ export default function Home() {
   .smp-v2-size-chip{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-width:35px!important;min-height:32px!important;margin:0!important;padding:5px 7px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#172033!important;font-size:12px!important;font-weight:850!important;line-height:1!important}  .smp-v2-no-sizes{padding:10px!important;border-radius:11px!important;background:#f6f8fb!important;color:#687386!important;font-size:12px!important}
   .smp-v2-photo-column{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;width:100%!important;min-width:0!important}
   .smp-v2-price{display:block!important;flex:0 0 auto!important;width:100%!important;margin:0!important;padding:8px 10px!important;border-radius:11px!important;background:#eaf4ff!important;color:#0755c9!important;font-size:clamp(20px,2.5vw,28px)!important;font-weight:950!important;line-height:1.05!important;text-align:center!important;white-space:nowrap!important}
-  .smp-v2-seller-profile-link{display:inline-flex!important;align-items:center!important;max-width:min(78%,420px)!important;min-width:0!important;padding:5px 10px 5px 5px!important;border-radius:999px!important;background:#edf5ff!important;color:#0755c9!important;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:2px!important;cursor:pointer!important;transition:background .15s ease,box-shadow .15s ease!important}
-  .smp-v2-seller-profile-link:focus-visible{outline:3px solid #7db5ff!important;outline-offset:2px!important}
+  .smp-v2-seller-profile-link{display:inline-flex!important;align-items:center!important;max-width:min(78%,420px)!important;min-width:0!important;padding:5px 10px 5px 5px!important;border-radius:999px!important;background:#edf5ff!important;color:#0755c9!important;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:2px!important;cursor:pointer!important;transition:background .15s ease,box-shadow .15s ease!important}  .smp-v2-seller-profile-link:focus-visible{outline:3px solid #7db5ff!important;outline-offset:2px!important}
   .smp-v2-seller-profile-link:active{background:#dcecff!important}
   .smp-v2-seller-link-arrow{flex:0 0 auto!important;color:#0755c9!important;font-size:16px!important;font-weight:900!important;line-height:1!important}
   .smp-v2-seller{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-width:0!important;margin:0!important;color:#253247!important;font-size:13px!important;font-weight:850!important}
