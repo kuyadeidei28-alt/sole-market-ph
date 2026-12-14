@@ -43,6 +43,7 @@ export default function MyProducts() {
   const [editing, setEditing] = useState<Product | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [listingTypeFilter, setListingTypeFilter] = useState<"all" | "on_hand" | "pre_order">("all");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const loadProducts = useCallback(async () => {
@@ -154,9 +155,13 @@ export default function MyProducts() {
 
     const matchesStatus =
       statusFilter === "all" || p.status === statusFilter;
+    const matchesListingType =
+      listingTypeFilter === "all" || p.listing_type === listingTypeFilter;
 
-    return matchesSearch && matchesStatus;
+    return matchesSearch && matchesStatus && matchesListingType;
   });
+
+  const hasPreOrders = products.some(product => product.listing_type === "pre_order");
 
   if (loading) {
     return (
@@ -806,6 +811,20 @@ export default function MyProducts() {
         /* Keep the two primary actions side by side on narrow phones too. */
         @media(max-width:380px){.seller-header-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.seller-header-actions .post-button,.seller-header-actions .share-stock-button{min-height:48px!important;padding:9px 5px!important;font-size:12px!important;white-space:normal!important}}
 
+        .listing-type-filters{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 12px;margin-top:-10px;margin-bottom:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+        .listing-type-filters::-webkit-scrollbar{display:none}
+        .listing-type-filter{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:36px;padding:7px 12px;border:1px solid #70419a;border-radius:999px;background:rgba(45,15,73,.8);color:#e9dcf7;font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap}
+        .listing-type-filter span{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:rgba(255,255,255,.12);font-size:10px}
+        .listing-type-filter.active{border-color:#dc8cff;background:linear-gradient(110deg,#7922c9,#a51ec2);color:#fff;box-shadow:0 3px 12px rgba(190,35,220,.16)}
+        .product-brand-category{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:7px 0;color:#e7d8f5}
+        .product-brand-category strong{font-size:12px;color:#fff}
+        .product-brand-category span{font-size:11px;color:#d0b8e7}
+        .listing-type-label{display:inline-flex!important;width:max-content;max-width:100%;padding:4px 8px;border:1px solid rgba(189,132,239,.5);border-radius:999px;background:rgba(132,54,188,.18);color:#e7b7ff!important;font-weight:800;letter-spacing:.35px}
+        .arrival-meta{color:#e5c9f6!important}
+        .product-size-meta{margin-top:8px;padding:9px 10px;border:1px solid rgba(171,111,215,.35);border-radius:10px;background:rgba(24,8,42,.48);overflow-wrap:anywhere}
+        .product-size-meta>span{display:block;margin-bottom:4px;color:#c7a5df;font-size:9px;font-weight:900;letter-spacing:.8px}
+        .product-size-meta p{margin:0;color:#f4eaff;font-size:12px;line-height:1.45}
+        @media(max-width:768px){.listing-type-filters{margin-top:-8px;margin-bottom:9px;gap:7px}.listing-type-filter{min-height:34px;padding:6px 10px;font-size:11px}.product-brand-category{margin:5px 0}.product-size-meta{margin-top:7px;padding:8px}.product-size-meta p{font-size:11px}}
       `}</style>
 
       {mobileMenuOpen && (
@@ -985,6 +1004,25 @@ export default function MyProducts() {
           </select>
         </div>
 
+        <div className="listing-type-filters" aria-label="Filter listings by type">
+          {([
+            ["all", "All Products"],
+            ["on_hand", "On Hand"],
+            ...(hasPreOrders ? [["pre_order", "Pre-Order"] as const] : [])
+          ] as const).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              className={listingTypeFilter === value ? "listing-type-filter active" : "listing-type-filter"}
+              aria-pressed={listingTypeFilter === value}
+              onClick={() => setListingTypeFilter(value)}
+            >
+              {label}
+              <span>{value === "all" ? products.length : products.filter(product => product.listing_type === value).length}</span>
+            </button>
+          ))}
+        </div>
+
         {message && (
           <p
             style={{
@@ -1067,19 +1105,24 @@ export default function MyProducts() {
                   </span>
 
                   <h3>{product.title}</h3>
-                  <p style={{ color: "#64748B" }}>{product.brand}</p>
-                  <p className="product-meta">Listing Type: {product.listing_type === "pre_order" ? "PRE-ORDER" : "ON HAND"}</p>
-                  {product.listing_type === "pre_order" && <p className="product-meta">Estimated Arrival: {product.estimated_arrival ? new Date(product.estimated_arrival + "T00:00:00").toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" }) : "Not provided"}</p>}
-
-                  <p className="seller-name">
-                    Seller: {product.seller_name || "Seller"}
+                  <p className="product-brand-category">
+                    <strong>{product.brand || "Brand not specified"}</strong>
+                    {product.category ? <span>{product.category}</span> : null}
                   </p>
+                  <p className="product-meta listing-type-label">
+                    {product.listing_type === "pre_order" ? "PRE-ORDER" : "ON HAND"}
+                  </p>
+                  {product.listing_type === "pre_order" && (
+                    <p className="product-meta arrival-meta">
+                      Estimated arrival: {product.estimated_arrival ? new Date(product.estimated_arrival + "T00:00:00").toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" }) : "Not provided"}
+                    </p>
+                  )}
 
                   <div className="product-price">
                     ₱{Number(product.price).toLocaleString("en-PH")}
                   </div>
 
-                  <div className="product-meta">Size: {product.size || "Not specified"}</div>
+                  <div className="product-size-meta"><span>AVAILABLE SIZES</span><p>{product.size || "Not specified"}</p></div>
                 </div>
 
                 <div className="product-actions">
