@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import { getBrandSizeSource } from "@/lib/shoe-size-charts";
 
 export default function Seller() {
   const [title, setTitle] = useState("");
@@ -351,8 +350,7 @@ export default function Seller() {
                   </div>}
                 </div>
                 {brand === "Others" && <input aria-label="Other shoe brand name" required value={otherBrandName} onChange={event=>setOtherBrandName(event.target.value)} placeholder="Enter shoe brand name (e.g. On, HOKA)" style={{marginTop:8}} />}
-                <small>Verified brand size conversions are shown to buyers when an official chart is available.</small>
-                {getBrandSizeSource(brand) ? <a href={getBrandSizeSource(brand) || "#"} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:5,color:"#0752b5",fontSize:12,fontWeight:800,textDecoration:"underline"}}>View official {brand} size chart ↗</a> : brand === "Others" ? <a href={`https://www.google.com/search?q=${encodeURIComponent("official " + (otherBrandName.trim() || "shoe") + " footwear size chart")}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:5,color:"#0752b5",fontSize:12,fontWeight:800,textDecoration:"underline"}}>Find an official size chart ↗</a> : <small style={{display:"block",marginTop:5,color:"#64748b"}}>No verified chart yet. Original seller sizes will be shown without estimated conversions.</small>}
+                <small>Size equivalents are converted automatically for buyers when a verified brand chart is available.</small>
               </div>
               <div className="listing-field listing-field-full">
                 <label>Available Sizes <em>*</em></label>
