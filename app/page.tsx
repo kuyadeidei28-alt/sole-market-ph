@@ -27,6 +27,8 @@ const PH_PROVINCES = [
   "Zamboanga del Sur", "Zamboanga Sibugay", "Metro Manila"
 ] as const;
 
+const MARKETPLACE_BRANDS = ["Nike", "Jordan", "adidas", "New Balance", "ASICS", "PUMA", "Converse", "Under Armour", "Vans", "Others"] as const;
+
 type Product = {
   id: string;
   seller_id: string;
@@ -49,6 +51,21 @@ type Product = {
   created_at?: string;
   product_images?: { image_url: string; sort_order: number }[];
 };
+
+type MarketplaceFilterIconName = "brand" | "category" | "size" | "condition" | "price" | "location" | "sort";
+
+function MarketplaceFilterIcon({ name }: { name: MarketplaceFilterIconName }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return <svg className="mobile-filter-row-icon" viewBox="0 0 24 24" aria-hidden="true" {...common}>
+    {name === "brand" && <><path d="M20.5 12.5 12 21l-9-9V3h9l8.5 9.5Z"/><circle cx="7.5" cy="7.5" r="1.25"/></>}
+    {name === "category" && <><path d="M3 14.5c2.8-.2 4.7-1.2 6.1-3.2l2.1-3 2.5 2.2c1.4 1.2 3.1 1.9 5 2.2l2.3.4v4.4H3v-3Z"/><path d="M3 17.5h18M9.2 11.3l2.1 2.1M14.1 10.7l1.6 2.2"/></>}
+    {name === "size" && <><path d="m4 16 12-12 4 4L8 20l-4-4Z"/><path d="m13.5 6.5 2 2M10.5 9.5l2 2M7.5 12.5l2 2"/></>}
+    {name === "condition" && <><path d="M12 2.8 20 6v5.2c0 4.7-3.2 8.2-8 10-4.8-1.8-8-5.3-8-10V6l8-3.2Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></>}
+    {name === "price" && <><path d="M6 7h12M6 11h12M9 3.5v17M6 15.5h8.5a3 3 0 0 0 0-6H8"/></>}
+    {name === "location" && <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>}
+    {name === "sort" && <><path d="M7 4v16M3.5 7.5 7 4l3.5 3.5M17 20V4M13.5 16.5 17 20l3.5-3.5"/></>}
+  </svg>;
+}
 
 export default function Home() {
   const [showAbout, setShowAbout] = useState(false);
@@ -357,7 +374,13 @@ export default function Home() {
     else window.alert("Thank you. Your report has been submitted for admin review.");
   }
 
-  const brandOptions = useMemo(() => Array.from(new Set(products.map(p => String(p.brand || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)), [products]);
+  const brandOptions = useMemo(() => {
+    const systemBrands = [...MARKETPLACE_BRANDS];
+    const legacyBrands = Array.from(new Set(products.map(p => String(p.brand || "").trim()).filter(Boolean)))
+      .filter(name => !systemBrands.some(brand => normalizeLocationName(brand) === normalizeLocationName(name)))
+      .sort((a, b) => a.localeCompare(b));
+    return [...systemBrands.slice(0, -1), ...legacyBrands, "Others"];
+  }, [products]);
   const sizeFilterOptions = useMemo(() => Array.from(new Set(products.flatMap(p => String(p.size || "").split("|").flatMap(part => {
     const values = part.includes(":") ? part.slice(part.indexOf(":") + 1) : part;
     return values.split(",").map(value => value.trim()).filter(Boolean);
@@ -525,32 +548,32 @@ export default function Home() {
             {showMobileFilters && (
               <div className="mobile-filter-drawer" aria-label="Marketplace filters">
                 <div className="mobile-filter-chip-row">
-                  <span className="mobile-filter-row-label">Brand</span>
+                  <span className="mobile-filter-row-heading"><MarketplaceFilterIcon name="brand" /><span>Brand</span></span>
                   <div className="mobile-filter-chip-scroll">
                     {["All Brands", ...brandOptions].map(name => <button key={name} type="button" className={brandFilter === name ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => setBrandFilter(name)}>{name === "All Brands" ? "All" : name}</button>)}
                   </div>
                 </div>
                 <div className="mobile-filter-chip-row">
-                  <span className="mobile-filter-row-label">Category</span>
+                  <span className="mobile-filter-row-heading"><MarketplaceFilterIcon name="category" /><span>Category</span></span>
                   <div className="mobile-filter-chip-scroll">
                     {[["All","All"],["Basketball Shoes","Basketball"],["Casual Shoes","Casual"],["Running Shoes","Running"],["Lifestyle Shoes","Lifestyle"],["Training Shoes","Training"],["Walking Shoes","Walking"],["Skateboarding Shoes","Skate"],["Slides & Sandals","Slides"],["Formal Shoes","Formal"],["Others","Others"]].map(([value,label]) => <button key={value} type="button" className={category === value ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => setCategory(value)}>{label}</button>)}
                   </div>
                 </div>
                 <div className="mobile-filter-chip-row">
-                  <span className="mobile-filter-row-label">Size</span>
+                  <span className="mobile-filter-row-heading"><MarketplaceFilterIcon name="size" /><span>Size</span></span>
                   <div className="mobile-filter-chip-scroll">
                     <button type="button" className={!sizeFilter ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => setSizeFilter("")}>All</button>
                     {sizeFilterOptions.map(size => <button key={size} type="button" className={sizeFilter === size ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => setSizeFilter(size)}>{size}</button>)}
                   </div>
                 </div>
                 <div className="mobile-filter-chip-row">
-                  <span className="mobile-filter-row-label">Condition</span>
+                  <span className="mobile-filter-row-heading"><MarketplaceFilterIcon name="condition" /><span>Condition</span></span>
                   <div className="mobile-filter-chip-scroll">
                     {[["All Conditions","All"],["Brand New","New"],["Pre-Loved","Used"],["Authentic","Orig"]].map(([value,label]) => <button key={value} type="button" className={conditionFilter === value ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => setConditionFilter(value)}>{label}</button>)}
                   </div>
                 </div>
                 <div className="mobile-filter-chip-row">
-                  <span className="mobile-filter-row-label">Price</span>
+                  <span className="mobile-filter-row-heading"><MarketplaceFilterIcon name="price" /><span>Price</span></span>
                   <div className="mobile-filter-chip-scroll">
                     <button type="button" className={!minPrice && !maxPrice ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => { setMinPrice(""); setMaxPrice(""); }}>All</button>
                     <button type="button" className={minPrice === "1000" && maxPrice === "3000" ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => { setMinPrice("1000"); setMaxPrice("3000"); }}>₱1K–₱3K</button>
@@ -559,7 +582,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="mobile-filter-chip-row mobile-filter-location-row">
-                  <span className="mobile-filter-row-label">Location</span>
+                  <span className="mobile-filter-row-heading"><MarketplaceFilterIcon name="location" /><span>Location</span></span>
                   <div className="mobile-filter-chip-scroll">
                     <button type="button" className={province === "All Provinces" && !nearMeActive ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => { setProvince("All Provinces"); setCityMunicipality("All Cities / Municipalities"); setNearMeActive(false); setNearMeStatus(""); }}>All Areas</button>
                     <button type="button" className={nearMeActive ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={applyNearMe}>⌖ Near Me</button>
@@ -576,7 +599,7 @@ export default function Home() {
                   </div>
                 )}
                 <div className="mobile-filter-chip-row">
-                  <span className="mobile-filter-row-label">Sort</span>
+                  <span className="mobile-filter-row-heading"><MarketplaceFilterIcon name="sort" /><span>Sort</span></span>
                   <div className="mobile-filter-chip-scroll">
                     {[["newest","Newest"],["price-low","Price ↑"],["price-high","Price ↓"]].map(([value,label]) => <button key={value} type="button" className={sort === value ? "mobile-filter-chip is-active" : "mobile-filter-chip"} onClick={() => setSort(value)}>{label}</button>)}
                   </div>
