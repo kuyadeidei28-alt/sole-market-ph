@@ -10,6 +10,9 @@ export default function Seller() {
   const [category, setCategory] = useState("Basketball Shoes");
   const [brand, setBrand] = useState("Nike");
   const [otherBrandName, setOtherBrandName] = useState("");
+  const [brandPickerOpen, setBrandPickerOpen] = useState(false);
+  const [brandSearch, setBrandSearch] = useState("");
+  const brandOptions = ["Nike", "Jordan", "adidas", "New Balance", "ASICS", "PUMA", "Converse", "Under Armour", "Vans", "On Cloud", "HOKA", "Onitsuka Tiger", "Salomon", "ANTA", "Li-Ning", "World Balance", "Skechers", "Crocs", "Birkenstock", "Others"];
   const [listingType, setListingType] = useState<"on_hand">("on_hand");
   type ShoeSizeSystem = "US Men" | "US Women" | "US Youth" | "EU" | "UK";
   const [selectedSizeSystems, setSelectedSizeSystems] = useState<ShoeSizeSystem[]>(["US Men"]);
@@ -333,9 +336,18 @@ export default function Seller() {
               </div>
               <div className="listing-field">
                 <label htmlFor="listing-brand">Shoe Brand <em>*</em></label>
-                <select id="listing-brand" required value={brand} onChange={e => setBrand(e.target.value)}>
-                  <option>Nike</option><option>Jordan</option><option>adidas</option><option>New Balance</option><option>ASICS</option><option>PUMA</option><option>Converse</option><option>Under Armour</option><option>Vans</option><option>Others</option>
-                </select>
+                <div className="listing-brand-picker">
+                  <button id="listing-brand" type="button" className="listing-brand-trigger" aria-haspopup="listbox" aria-expanded={brandPickerOpen} onClick={() => { setBrandPickerOpen(open => !open); setBrandSearch(""); }}>
+                    <span><small>SELECTED BRAND</small><strong>{brand}</strong></span><span className="listing-brand-trigger-icon" aria-hidden="true">{brandPickerOpen ? "−" : "⌄"}</span>
+                  </button>
+                  {brandPickerOpen && <div className="listing-brand-panel">
+                    <input className="listing-brand-search" type="search" aria-label="Search shoe brands" placeholder="Search brand..." value={brandSearch} onChange={event => setBrandSearch(event.target.value)} autoComplete="off" />
+                    <div className="listing-brand-options" role="listbox" aria-label="Shoe brands">
+                      {brandOptions.filter(option => option.toLowerCase().includes(brandSearch.trim().toLowerCase())).map(option => <button key={option} type="button" role="option" aria-selected={brand === option} className={brand === option ? "listing-brand-option active" : "listing-brand-option"} onClick={() => { setBrand(option); setBrandPickerOpen(false); setBrandSearch(""); if (option !== "Others") setOtherBrandName(""); }}>{option}{brand === option && <span aria-hidden="true">✓</span>}</button>)}
+                      {brandOptions.every(option => !option.toLowerCase().includes(brandSearch.trim().toLowerCase())) && <p className="listing-brand-empty">No matching brand. Choose Others to enter a custom brand.</p>}
+                    </div>
+                  </div>}
+                </div>
                 {brand === "Others" && <input aria-label="Other shoe brand name" required value={otherBrandName} onChange={event=>setOtherBrandName(event.target.value)} placeholder="Enter shoe brand name (e.g. On, HOKA)" style={{marginTop:8}} />}
                 <small>Verified brand size conversions are shown to buyers when an official chart is available.</small>
                 {getBrandSizeSource(brand) ? <a href={getBrandSizeSource(brand) || "#"} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:5,color:"#0752b5",fontSize:12,fontWeight:800,textDecoration:"underline"}}>View official {brand} size chart ↗</a> : brand === "Others" ? <a href={`https://www.google.com/search?q=${encodeURIComponent("official " + (otherBrandName.trim() || "shoe") + " footwear size chart")}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:5,color:"#0752b5",fontSize:12,fontWeight:800,textDecoration:"underline"}}>Find an official size chart ↗</a> : <small style={{display:"block",marginTop:5,color:"#64748b"}}>No verified chart yet. Original seller sizes will be shown without estimated conversions.</small>}
@@ -592,6 +604,20 @@ export default function Seller() {
       )}
 
       <style jsx>{`
+        .listing-brand-picker { position:relative; width:100%; }
+        .listing-brand-trigger { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:54px; padding:8px 13px; border:1px solid #cbd5e1; border-radius:11px; background:#fff; color:#172033; text-align:left; cursor:pointer; }
+        .listing-brand-trigger>span:first-child { display:flex; flex-direction:column; gap:2px; min-width:0; }
+        .listing-brand-trigger small { color:#64748b; font-size:9px; font-weight:800; letter-spacing:.08em; }
+        .listing-brand-trigger strong { overflow:hidden; color:#172033; font-size:15px; font-weight:800; text-overflow:ellipsis; white-space:nowrap; }
+        .listing-brand-trigger-icon { display:grid; flex:0 0 30px; width:30px; height:30px; place-items:center; border-radius:9px; background:#eff6ff; color:#075ce5; font-size:19px; font-weight:900; }
+        .listing-brand-panel { position:absolute; z-index:40; top:calc(100% + 6px); left:0; right:0; padding:9px; border:1px solid #d7e2f0; border-radius:13px; background:#fff; box-shadow:0 14px 35px rgba(15,35,65,.16); }
+        .listing-brand-search { width:100%; min-height:39px; margin:0 0 8px; padding:8px 11px; border:1px solid #d8e2ef; border-radius:9px; background:#f8fbff; color:#172033; font:inherit; font-size:13px; outline:none; }
+        .listing-brand-search:focus { border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.12); }
+        .listing-brand-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; max-height:216px; overflow-y:auto; overscroll-behavior:contain; }
+        .listing-brand-option { display:flex; align-items:center; justify-content:space-between; gap:6px; min-width:0; min-height:37px; padding:7px 9px; border:1px solid #e2e8f0; border-radius:8px; background:#fff; color:#26364c; font-size:12px; font-weight:750; text-align:left; cursor:pointer; }
+        .listing-brand-option.active { border-color:#2563eb; background:#eff6ff; color:#0752b5; }
+        .listing-brand-option span { color:#075ce5; font-weight:900; }
+        .listing-brand-empty { grid-column:1/-1; margin:0; padding:12px 8px; color:#64748b; font-size:12px; line-height:1.45; }
         .listing-size-systems { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:8px 0 12px; }
         .listing-size-system { min-height:42px; padding:8px 5px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:13px; font-weight:750; cursor:pointer; }
         .listing-size-system.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
