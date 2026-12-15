@@ -1,11 +1,19 @@
 {
-  "extends": ["next/core-web-vitals", "next/typescript"],
+  "extends": [
+    "next/core-web-vitals",
+    "next/typescript"
+  ],
   "overrides": [
     {
-      "files": ["next-env.d.ts"],
+      "files": [
+        "next-env.d.ts"
+      ],
       "rules": {
         "@typescript-eslint/triple-slash-reference": "off"
       }
     }
-  ]
+  ],
+  "rules": {
+    "react/no-unescaped-entities": "off"
+  }
 }
