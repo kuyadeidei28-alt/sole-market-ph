@@ -6941,3 +6941,27 @@ html:has(.marketplace-page),html:has(.apparel-page){scroll-behavior:auto !import
  .marketplace-page .hero-feature h2{grid-column:2!important;grid-row:1!important;margin:0 0 3px!important;color:#fff!important;font-size:13px!important;line-height:1.25!important}
  .marketplace-page .hero-feature p{grid-column:2!important;grid-row:2!important;max-width:none!important;margin:0!important;color:rgba(255,255,255,.88)!important;font-size:11px!important;line-height:1.45!important}
 }
+
+
+/* Final contrast/readability fix for trust-benefit copy inside the Marketplace hero. */
+.marketplace-page .hero-modern .hero-feature-benefits,
+.marketplace-page .hero-modern .hero-feature-strip,
+.marketplace-page .hero-modern .hero-feature{
+ position:relative!important;z-index:4!important;opacity:1!important;visibility:visible!important;
+}
+.marketplace-page .hero-modern .hero-feature h2{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+ font-family:Manrope,'DM Sans',Arial,sans-serif!important;font-weight:850!important;
+ text-shadow:0 1px 5px rgba(0,0,0,.55)!important;
+}
+.marketplace-page .hero-modern .hero-feature p{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#F1F5F9!important;-webkit-text-fill-color:#F1F5F9!important;
+ font-weight:600!important;text-shadow:0 1px 5px rgba(0,0,0,.65)!important;
+}
+.marketplace-page .hero-modern .hero-feature svg{position:relative!important;z-index:1!important;opacity:1!important;stroke:#35B6FF!important;}
+@media(min-width:641px){
+ .marketplace-page .hero-modern .hero-feature h2{font-size:clamp(14px,1.15vw,18px)!important;line-height:1.25!important;margin:0 0 10px!important;}
+ .marketplace-page .hero-modern .hero-feature p{font-size:clamp(12px,.92vw,14px)!important;line-height:1.55!important;max-width:190px!important;}
+}
