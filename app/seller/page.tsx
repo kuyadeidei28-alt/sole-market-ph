@@ -408,14 +408,8 @@ export default function Seller() {
                     <p style={{margin:"14px 0 0",color:"#64748B"}}>Make sure your link is correct and accessible before submitting your listing.</p>
                   </div>
                 </details>
-              <div className="listing-condition-tags-row" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:14,alignItems:"start"}}>
-              <div className="listing-field listing-condition-field">
-                <label htmlFor="listing-condition">Shoe Condition <em>*</em></label>
-                <select id="listing-condition" required value={shoeCondition} onChange={e => setShoeCondition(e.target.value)}>
-                  <option value="">Select shoe condition</option>
-                  {shoeConditions.map(condition => <option key={condition} value={condition}>{condition}</option>)}
-                </select>
               </div>
+              <div className="listing-condition-tags-row" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:14,alignItems:"start",gridColumn:"1 / -1",width:"100%"}}>
               <div className="listing-field listing-tags-field">
                 <label>Selling Tag <span>(Optional · Choose 1)</span></label>
                 <details className="selling-tags-dropdown">
@@ -431,6 +425,13 @@ export default function Seller() {
                   </div>
                 </details>
                 <small>{sellingTags.length}/1 tag selected. You can leave this blank.</small>
+              </div>
+              <div className="listing-field listing-condition-field">
+                <label htmlFor="listing-condition">Shoe Condition <em>*</em></label>
+                <select id="listing-condition" required value={shoeCondition} onChange={e => setShoeCondition(e.target.value)}>
+                  <option value="">Select shoe condition</option>
+                  {shoeConditions.map(condition => <option key={condition} value={condition}>{condition}</option>)}
+                </select>
               </div>
               </div>
               </div>
