@@ -83,6 +83,10 @@ export default function Home() {
   const [sort, setSort] = useState("newest");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [brandFilter, setBrandFilter] = useState("All Brands");
+  const [sidebarBrands, setSidebarBrands] = useState<string[]>([]);
+  const [sidebarConditions, setSidebarConditions] = useState<string[]>([]);
+  const [sidebarCategories, setSidebarCategories] = useState<string[]>([]);
+  const [sidebarOpenGroups, setSidebarOpenGroups] = useState<Record<string, boolean>>({ brand: true, condition: true, type: true, size: false, price: false, location: false });
   const [sizeFilter, setSizeFilter] = useState("");
   const [sizeDisplaySystems, setSizeDisplaySystems] = useState<Record<string, ShoeSizeDisplay>>({});
   const [conditionFilter, setConditionFilter] = useState("All Conditions");
@@ -358,7 +362,18 @@ export default function Home() {
   }
 
   const brandOptions = useMemo(() => Array.from(new Set(products.map(p => String(p.brand || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)), [products]);
-  const activeMobileFilterCount = [category !== "All", brandFilter !== "All Brands", !!sizeFilter.trim(), conditionFilter !== "All Conditions", !!minPrice, !!maxPrice, province !== "All Provinces", cityMunicipality !== "All Cities / Municipalities"].filter(Boolean).length;
+  const activeMobileFilterCount = [category !== "All", brandFilter !== "All Brands", sidebarBrands.length > 0, sidebarConditions.length > 0, sidebarCategories.length > 0, !!sizeFilter.trim(), conditionFilter !== "All Conditions", !!minPrice, !!maxPrice, province !== "All Provinces", cityMunicipality !== "All Cities / Municipalities"].filter(Boolean).length;
+  const sidebarConditionOptions = ["Deadstock", "Brand New", "Like New", "Mint Condition", "Excellent Condition", "Good Condition", "Used / Pre-owned"];
+  const sidebarCategoryOptions = ["Sneakers", "Runners", "Slides", "Casual", "Basketball Shoes", "Running Shoes", "Lifestyle Shoes", "Training Shoes", "Walking Shoes", "Skateboarding Shoes", "Slides & Sandals", "Formal Shoes", "Others"];
+  function toggleSidebarValue(values: string[], setter: (next: string[]) => void, value: string) {
+    setter(values.includes(value) ? values.filter(item => item !== value) : [...values, value]);
+  }
+  function clearSidebarFilters() {
+    setSidebarBrands([]); setSidebarConditions([]); setSidebarCategories([]);
+    setBrandFilter("All Brands"); setCategory("All"); setConditionFilter("All Conditions");
+    setSizeFilter(""); setMinPrice(""); setMaxPrice(""); setProvince("All Provinces");
+    setCityMunicipality("All Cities / Municipalities"); setNearMeActive(false); setNearMeStatus("");
+  }
 
   async function applyNearMe() {
     if (!navigator.geolocation) { setNearMeStatus("Location is not supported by this browser."); return; }
@@ -413,12 +428,12 @@ export default function Home() {
     const matchesMaxPrice = !maxPrice || Number(p.price) <= Number(maxPrice);
     const matchesProvince = province === "All Provinces" || normalizeLocationName(sellerProvinceById[p.seller_id] || "") === normalizeLocationName(province);
     const matchesCity = cityMunicipality === "All Cities / Municipalities" || normalizeLocationName(sellerCityById[p.seller_id] || "") === normalizeLocationName(cityMunicipality);
-    return matchesText && matchesCategory && matchesBrand && matchesSize && matchesCondition && matchesMinPrice && matchesMaxPrice && matchesProvince && matchesCity && !blockedSellerIds.includes(p.seller_id);
+    return matchesText && matchesCategory && matchesBrand && matchesSidebarCondition && matchesSize && matchesCondition && matchesMinPrice && matchesMaxPrice && matchesProvince && matchesCity && !blockedSellerIds.includes(p.seller_id);
   }).sort((a, b) => {
     if (sort === "price-low") return Number(a.price) - Number(b.price);
     if (sort === "price-high") return Number(b.price) - Number(a.price);
     return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
-  }), [products, query, category, brandFilter, sizeFilter, conditionFilter, minPrice, maxPrice, province, cityMunicipality, sellerProvinceById, sellerCityById, sort, blockedSellerIds]);
+  }), [products, query, category, brandFilter, sidebarBrands, sidebarConditions, sidebarCategories, sizeFilter, conditionFilter, minPrice, maxPrice, province, cityMunicipality, sellerProvinceById, sellerCityById, sort, blockedSellerIds]);
 
   return (
     <div className="marketplace-page">
@@ -540,6 +555,35 @@ export default function Home() {
             <div className="marketplace-filter-footer"><span className="listing-count">{filtered.length} {filtered.length === 1 ? "Product Found" : "Products Found"}</span></div>
           </div>
 
+          <div className="marketplace-results-layout">
+            <aside className="marketplace-sidebar-filters" aria-label="Marketplace filters">
+              <div className="marketplace-sidebar-heading"><h3><span aria-hidden="true">☷</span> Filters</h3><button type="button" onClick={clearSidebarFilters}>Clear All</button></div>
+              <section className="marketplace-sidebar-group">
+                <button type="button" className="marketplace-sidebar-group-title" onClick={() => setSidebarOpenGroups(v => ({...v,brand:!v.brand}))}>Brand <span>{sidebarOpenGroups.brand?"⌃":"⌄"}</span></button>
+                {sidebarOpenGroups.brand && <div className="marketplace-sidebar-options">{brandOptions.map(name => <label key={name}><input type="checkbox" checked={sidebarBrands.includes(name)} onChange={() => toggleSidebarValue(sidebarBrands,setSidebarBrands,name)}/><span>{name}</span></label>)}</div>}
+              </section>
+              <section className="marketplace-sidebar-group">
+                <button type="button" className="marketplace-sidebar-group-title" onClick={() => setSidebarOpenGroups(v => ({...v,condition:!v.condition}))}>Condition <span>{sidebarOpenGroups.condition?"⌃":"⌄"}</span></button>
+                {sidebarOpenGroups.condition && <div className="marketplace-sidebar-options">{sidebarConditionOptions.map(name => <label key={name}><input type="checkbox" checked={sidebarConditions.includes(name)} onChange={() => toggleSidebarValue(sidebarConditions,setSidebarConditions,name)}/><span>{name}</span></label>)}</div>}
+              </section>
+              <section className="marketplace-sidebar-group">
+                <button type="button" className="marketplace-sidebar-group-title" onClick={() => setSidebarOpenGroups(v => ({...v,type:!v.type}))}>Product Type <span>{sidebarOpenGroups.type?"⌃":"⌄"}</span></button>
+                {sidebarOpenGroups.type && <div className="marketplace-sidebar-options">{sidebarCategoryOptions.map(name => <label key={name}><input type="checkbox" checked={sidebarCategories.includes(name)} onChange={() => toggleSidebarValue(sidebarCategories,setSidebarCategories,name)}/><span>{name}</span></label>)}</div>}
+              </section>
+              <section className="marketplace-sidebar-group">
+                <button type="button" className="marketplace-sidebar-group-title" onClick={() => setSidebarOpenGroups(v => ({...v,size:!v.size}))}>Size <span>{sidebarOpenGroups.size?"⌃":"⌄"}</span></button>
+                {sidebarOpenGroups.size && <div className="marketplace-sidebar-inline"><input value={sizeFilter} onChange={e=>setSizeFilter(e.target.value)} placeholder="e.g. US 8, EU 42"/></div>}
+              </section>
+              <section className="marketplace-sidebar-group">
+                <button type="button" className="marketplace-sidebar-group-title" onClick={() => setSidebarOpenGroups(v => ({...v,price:!v.price}))}>Price Range <span>{sidebarOpenGroups.price?"⌃":"⌄"}</span></button>
+                {sidebarOpenGroups.price && <div className="marketplace-sidebar-price"><input value={minPrice} onChange={e=>setMinPrice(e.target.value.replace(/[^0-9]/g,""))} placeholder="Min ₱" inputMode="numeric"/><input value={maxPrice} onChange={e=>setMaxPrice(e.target.value.replace(/[^0-9]/g,""))} placeholder="Max ₱" inputMode="numeric"/></div>}
+              </section>
+              <section className="marketplace-sidebar-group">
+                <button type="button" className="marketplace-sidebar-group-title" onClick={() => setSidebarOpenGroups(v => ({...v,location:!v.location}))}>Location <span>{sidebarOpenGroups.location?"⌃":"⌄"}</span></button>
+                {sidebarOpenGroups.location && <div className="marketplace-sidebar-location"><button type="button" onClick={applyNearMe}>⌖ Near Me</button><select value={province} onChange={e=>{setProvince(e.target.value);setCityMunicipality("All Cities / Municipalities");}}><option>All Provinces</option>{provinceOptions.map(name=><option key={name}>{name}</option>)}</select><select value={cityMunicipality} onChange={e=>setCityMunicipality(e.target.value)}><option value="All Cities / Municipalities">All Cities</option>{cityMunicipalityOptions.map(name=><option key={name}>{name}</option>)}</select></div>}
+              </section>
+            </aside>
+            <div className="marketplace-results-main">
           <div className="listing-type-switch" aria-label="Listing availability">
             <div className="listing-type-active" aria-current="page">
               <span className="listing-type-dot" />
@@ -702,6 +746,8 @@ export default function Home() {
               })}
             </div>
           )}
+            </div>
+          </div>
         </section>
       </main>
 
@@ -751,7 +797,27 @@ export default function Home() {
         </div>
       )}
 
-<style jsx>{`
+<style jsx>{`  .marketplace-results-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start;margin-top:16px}
+  .marketplace-sidebar-filters{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 13px;box-shadow:0 3px 14px rgba(15,23,42,.045)}
+  .marketplace-sidebar-heading{display:flex;align-items:center;justify-content:space-between;padding:0 2px 12px;border-bottom:1px solid #edf0f5}
+  .marketplace-sidebar-heading h3{margin:0;font-size:17px;font-weight:900;color:#101828;display:flex;align-items:center;gap:8px}
+  .marketplace-sidebar-heading button{border:0;background:none;color:#6d28d9;font-size:12px;font-weight:800;cursor:pointer}
+  .marketplace-sidebar-group{padding:11px 1px;border-bottom:1px solid #edf0f5}
+  .marketplace-sidebar-group:last-child{border-bottom:0}
+  .marketplace-sidebar-group-title{width:100%;display:flex;align-items:center;justify-content:space-between;border:0;background:transparent;padding:0;color:#111827;font-size:14px;font-weight:900;text-align:left;cursor:pointer}
+  .marketplace-sidebar-group-title span{color:#64748b;font-size:16px}
+  .marketplace-sidebar-options{display:grid;gap:8px;margin-top:10px}
+  .marketplace-sidebar-options label{display:flex;align-items:center;gap:9px;min-height:20px;color:#263244;font-size:12px;font-weight:650;cursor:pointer}
+  .marketplace-sidebar-options input{width:15px;height:15px;accent-color:#075ce5;flex:0 0 15px;margin:0}
+  .marketplace-sidebar-inline input,.marketplace-sidebar-price input,.marketplace-sidebar-location select{width:100%;min-width:0;border:1px solid #dbe2ec;border-radius:8px;padding:8px 9px;font-size:12px;background:#fff;color:#172033}
+  .marketplace-sidebar-price{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+  .marketplace-sidebar-location{display:grid;gap:7px;margin-top:10px}
+  .marketplace-sidebar-location button{border:1px solid #dbe2ec;background:#f8fafc;border-radius:8px;padding:8px;color:#075ce5;font-size:12px;font-weight:800}
+  .marketplace-results-main{min-width:0}
+  .marketplace-results-main>.listing-type-switch{margin-top:0}
+  @media(max-width:1100px){.marketplace-results-layout{grid-template-columns:205px minmax(0,1fr);gap:12px}.marketplace-sidebar-filters{padding:11px}}
+  @media(max-width:760px){.marketplace-results-layout{display:block;margin-top:10px}.marketplace-sidebar-filters{display:none}.marketplace-results-main>.listing-type-switch{margin-top:0}}
+
   .location-filter-group {
     display:flex;
     align-items:center;
