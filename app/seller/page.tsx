@@ -338,7 +338,7 @@ export default function Seller() {
               <div className="listing-field">
                 <label htmlFor="listing-brand">Shoe Brand <em>*</em></label>
                 <select id="listing-brand" required value={brand} onChange={e => setBrand(e.target.value)}>
-                  <option>Nike</option><option>Jordan</option><option>adidas</option><option>New Balance</option><option>ASICS</option><option>PUMA</option><option>Converse</option><option>Under Armour</option><option>Vans</option><option>Others</option>
+                  <option>Nike</option><option>Jordan</option><option>adidas</option><option>New Balance</option><option>ASICS</option><option>PUMA</option><option>Converse</option><option>Under Armour</option><option>Vans</option><option>On Cloud</option><option>HOKA</option><option>Onitsuka Tiger</option><option>Salomon</option><option>ANTA</option><option>Li-Ning</option><option>World Balance</option><option>Skechers</option><option>Crocs</option><option>Birkenstock</option><option>Reebok</option><option>Mizuno</option><option>Others</option>
                 </select>
                 <small>The selected brand's verified size chart is used for automatic equivalents when available.</small>
               </div>
