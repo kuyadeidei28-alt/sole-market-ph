@@ -370,16 +370,16 @@ export default function Seller() {
               </div>
               <div className="listing-field">
                 <label htmlFor="listing-price">Price in PHP <em>*</em></label>
-                <div className="listing-price-wrap"><span>₱</span><input id="listing-price" required type="number" min="1" step="0.01" value={price} onChange={e => setPrice(e.target.value)} placeholder="e.g. 5,000" /></div>
+                <div className="listing-price-wrap listing-price-highlight"><span>₱</span><input id="listing-price" required type="number" min="1" step="0.01" value={price} onChange={e => setPrice(e.target.value)} placeholder="e.g. 5,000" /></div>
               </div>
               <div className="listing-field">
                 <label htmlFor="listing-messenger">Messenger link <em>*</em></label>
                 <input id="listing-messenger" required type="url" value={messenger} onChange={e => setMessenger(e.target.value)} placeholder="https://m.me/yourpage" />
                 <small>Buyers can tap this link to message you about the product.</small>
-                <details className="messenger-link-help" style={{marginTop:10,border:"1px solid #D8E5F8",borderRadius:12,background:"#F3F8FF",padding:"10px 13px"}}>
-                  <summary style={{cursor:"pointer",listStyle:"none",color:"#174EA6",fontWeight:800,fontSize:13,lineHeight:1.45,display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}>
+                <details className="messenger-link-help" style={{marginTop:8,border:"1px solid #FCA5A5",borderRadius:10,background:"#FFF5F5",padding:"9px 12px"}}>
+                  <summary style={{cursor:"pointer",listStyle:"none",color:"#DC2626",fontWeight:900,fontSize:13,lineHeight:1.4,display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}>
                     <span>How to get my Messenger link?</span>
-                    <span aria-hidden="true" style={{fontSize:16,flex:"0 0 auto"}}>＋</span>
+                    <span aria-hidden="true" style={{fontSize:16,flex:"0 0 auto",color:"#DC2626"}}>＋</span>
                   </summary>
                   <div style={{marginTop:14,color:"#172033",fontSize:14,lineHeight:1.65}}>
                     <div style={{display:"flex",alignItems:"center",gap:9,fontWeight:900,fontSize:17,lineHeight:1.35,marginBottom:16}}>
@@ -478,9 +478,9 @@ export default function Seller() {
             </div>}
           </section>
 
-          <div className="listing-bottom-info-row" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:12,alignItems:"start",marginTop:18}}>
-            <details className="listing-guidelines" style={{margin:0,border:"1px solid #D9C7FF",borderRadius:12,background:"#FFFFFF",padding:"12px 14px"}}>
-              <summary style={{cursor:"pointer",listStyle:"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,color:"#4C1D95",fontWeight:900,fontSize:13}}>
+          <div className="listing-bottom-info-row" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:12,alignItems:"stretch",marginTop:14,width:"100%"}}>
+            <details className="listing-guidelines" style={{margin:0,width:"100%",minWidth:0,boxSizing:"border-box",alignSelf:"stretch",border:"1px solid #FCA5A5",borderLeft:"4px solid #DC2626",borderRadius:12,background:"#FFF5F5",color:"#B91C1C",padding:"12px 14px"}}>
+              <summary style={{cursor:"pointer",listStyle:"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,color:"#DC2626",fontWeight:900,fontSize:13,lineHeight:1.45,minHeight:20}}>
                 <span style={{display:"inline-flex",alignItems:"center",gap:8}}><span aria-hidden="true">ⓘ</span> Listing Guidelines</span>
                 <span aria-hidden="true">＋</span>
               </summary>
@@ -494,8 +494,8 @@ export default function Seller() {
                 <p className="listing-onhand-note"><strong>Listing status:</strong> This listing will be marked <b>On Hand</b> and shown after approval. Pre-Order is coming soon and is not available yet.</p>
               </div>
             </details>
-            <details className="listing-account-warning" style={{margin:0,border:"1px solid #F3A6AD",borderLeft:"4px solid #DC2626",borderRadius:12,background:"#FFF5F5",color:"#7F1D1D",padding:"12px 14px"}}>
-              <summary style={{cursor:"pointer",listStyle:"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,fontWeight:900,fontSize:13,lineHeight:1.45,color:"#B91C1C"}}>
+            <details className="listing-account-warning" style={{margin:0,width:"100%",minWidth:0,boxSizing:"border-box",alignSelf:"stretch",border:"1px solid #FCA5A5",borderLeft:"4px solid #DC2626",borderRadius:12,background:"#FFF5F5",color:"#B91C1C",padding:"12px 14px"}}>
+              <summary style={{cursor:"pointer",listStyle:"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,fontWeight:900,fontSize:13,lineHeight:1.45,color:"#DC2626",minHeight:20}}>
                 <span style={{display:"inline-flex",alignItems:"center",gap:8}}>
                   <span aria-hidden="true" style={{fontSize:17}}>⚠</span>
                   <span>IMPORTANT ACCOUNT & LISTING WARNING</span>
@@ -727,7 +727,16 @@ export default function Seller() {
           pointer-events: auto;
           transform: translate(-50%, 0);
         }
-        @media (max-width: 640px) {
+        .listing-price-highlight { border:1.5px solid #DC2626 !important; box-shadow:0 0 0 2px rgba(220,38,38,.07); }
+      .listing-price-highlight > span { color:#DC2626 !important; font-weight:900; }
+      .listing-price-highlight input::placeholder { color:#B91C1C !important; opacity:.62; }
+      .listing-bottom-info-row > details { display:block; width:100%; min-width:0; }
+      .listing-bottom-info-row > details > summary { color:#DC2626 !important; font-size:13px !important; font-weight:900 !important; line-height:1.45 !important; }
+      .listing-bottom-info-row .listing-guideline-grid { margin-top:8px; }
+      @media (max-width: 640px) {
+        .listing-bottom-info-row { grid-template-columns:minmax(0,1fr) !important; }
+      }
+      @media (max-width: 640px) {
           .listing-verification-tooltip {
             bottom: calc(100% + 10px);
             width: min(340px, calc(100vw - 40px));
