@@ -261,7 +261,8 @@ export default function Home() {
         let avatarMap: Record<string, string> = {};
         let messengerMap: Record<string, string> = {};
         let videoCallMap: Record<string, boolean> = {};
-        let vouchMap: Record<string, boolean> = {};\n        let contactMap: Record<string, { phone?: string | null; hotline?: string | null; instagram?: string | null; telegram?: string | null; viber?: string | null }> = {};
+        let vouchMap: Record<string, boolean> = {};
+        let contactMap: Record<string, { phone?: string | null; hotline?: string | null; instagram?: string | null; telegram?: string | null; viber?: string | null }> = {};
         if (avatarSellerIds.length > 0) {
           const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: avatarSellerIds });
           if (!avatarError) {
