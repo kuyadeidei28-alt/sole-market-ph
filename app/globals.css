@@ -7043,3 +7043,96 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
  body:has(.community-page-main) .site-header .main-nav{gap:10px!important}
  body:has(.community-page-main) .site-header .main-nav a{min-height:40px!important;padding:0 12px!important;font-size:11px!important}
 }
+
+/* Mobile restoration: keep today's desktop-only redesigns off phone layouts. */
+@media(max-width:640px){
+  /* Restore the previous two-row phone header rather than the new desktop row. */
+  .marketplace-page .site-header .header-inner,
+  body:has(.apparel-page) .site-header .header-inner,
+  body:has(.community-page-main) .site-header .header-inner{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+    grid-template-areas:"brand actions actions" "nav nav nav"!important;
+    align-items:center!important;column-gap:8px!important;row-gap:10px!important;
+    min-height:0!important;
+  }
+  .marketplace-page .site-header .brand,
+  body:has(.apparel-page) .site-header .brand,
+  body:has(.community-page-main) .site-header .brand{
+    grid-column:1!important;grid-row:1!important;justify-self:start!important;
+    gap:7px!important;font-size:clamp(12px,3.8vw,16px)!important;
+  }
+  .marketplace-page .site-header .header-actions,
+  body:has(.apparel-page) .site-header .header-actions,
+  body:has(.community-page-main) .site-header .header-actions{
+    grid-column:2/4!important;grid-row:1!important;justify-self:end!important;gap:5px!important;
+  }
+  .marketplace-page .site-header .main-nav,
+  body:has(.apparel-page) .site-header .main-nav,
+  body:has(.community-page-main) .site-header .main-nav{
+    grid-column:1/-1!important;grid-row:2!important;width:100%!important;
+    justify-content:flex-start!important;gap:7px!important;overflow-x:auto!important;
+    flex-wrap:nowrap!important;scrollbar-width:none!important;
+  }
+  .marketplace-page .site-header .brand-mark-image,
+  body:has(.apparel-page) .site-header .brand-mark-image{width:38px!important;height:38px!important}
+  .marketplace-page .site-header .header-actions .btn,
+  body:has(.apparel-page) .site-header .header-actions .btn{min-height:39px!important;padding:8px 9px!important;font-size:11px!important}
+
+  /* Use one hero benefits group inside the hero, as before the PC redesign. */
+  .marketplace-page .hero-feature-benefits-desktop{display:block!important}
+  .marketplace-page .hero-feature-benefits-mobile{display:none!important}
+  .marketplace-page .hero-modern{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    justify-content:center!important;gap:22px!important;height:auto!important;min-height:0!important;
+    padding:28px 22px!important;margin-bottom:26px!important;
+  }
+  .marketplace-page .hero-modern .hero-copy{max-width:100%!important}
+  .marketplace-page .hero-modern .hero-feature-benefits{
+    position:relative!important;width:100%!important;margin:0!important;padding:15px 0 0!important;
+    border-top:1px solid rgba(255,255,255,.3)!important;border-bottom:0!important;
+    background:transparent!important;
+  }
+  .marketplace-page .hero-modern .hero-feature-strip{
+    display:flex!important;flex-direction:column!important;gap:0!important;
+    width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+  }
+  .marketplace-page .hero-modern .hero-feature{
+    display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;align-items:center!important;column-gap:12px!important;
+    min-height:0!important;padding:12px 0!important;text-align:left!important;
+  }
+  .marketplace-page .hero-modern .hero-feature+.hero-feature{
+    border-left:0!important;border-top:1px solid rgba(255,255,255,.22)!important;
+  }
+  .marketplace-page .hero-modern .hero-feature svg{
+    grid-column:1!important;grid-row:1/3!important;width:34px!important;height:34px!important;
+    margin:0!important;stroke:#35B6FF!important;
+  }
+  .marketplace-page .hero-modern .hero-feature h2{
+    grid-column:2!important;grid-row:1!important;margin:0 0 3px!important;
+    color:#fff!important;font-size:13px!important;line-height:1.25!important;
+  }
+  .marketplace-page .hero-modern .hero-feature p{
+    grid-column:2!important;grid-row:2!important;max-width:none!important;margin:0!important;
+    color:rgba(255,255,255,.88)!important;font-size:11px!important;line-height:1.45!important;
+  }
+
+  /* Restore compact phone Community hero and content width. */
+  .community-page-main{
+    width:100%!important;max-width:100%!important;margin:0 auto!important;
+    padding:18px 10px 40px!important;
+  }
+  .community-page-main .community-hero{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;text-align:center!important;width:100%!important;
+    min-height:0!important;padding:30px 23px!important;margin:0 0 28px!important;
+    border-radius:20px!important;background:#080808!important;color:#fff!important;
+    box-shadow:none!important;
+  }
+  .community-page-main .community-hero h1{font-size:clamp(34px,7vw,58px)!important}
+  .community-page-main .community-hero>p:nth-of-type(2){font-size:clamp(18px,4vw,26px)!important;letter-spacing:8px!important}
+}
+@media(min-width:641px){
+  .marketplace-page .hero-feature-benefits-mobile{display:none!important}
+}
