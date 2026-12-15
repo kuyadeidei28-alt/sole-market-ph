@@ -772,20 +772,15 @@ export default function Home() {
                         {p.messenger_url ? (
                           <div className="smp-v2-contact-actions">
                             <a className="smp-v2-message-button" href={p.messenger_url} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/><path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/></svg>Message Seller ↗</a>
-                            <details className="smp-v2-contact-menu">
-                              <summary className="smp-v2-contact-menu-trigger" aria-label="More contact options" title="Other ways to contact this seller">⌄</summary>
-                              <div className="smp-v2-contact-menu-panel">
-                                <strong>Other ways to contact</strong>
-                                {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Cellphone <small>{p.seller_contact_phone}</small></a>}
-                                {p.seller_contact_hotline && <a href={`tel:${p.seller_contact_hotline.replace(/[^+0-9]/g, "")}`}>☎ Hotline <small>{p.seller_contact_hotline}</small></a>}
-                                {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ Instagram ↗</a>}
-                                {p.seller_contact_telegram_url && <a href={p.seller_contact_telegram_url} target="_blank" rel="noopener noreferrer">➤ Telegram ↗</a>}
-                                {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
-                                {!p.seller_contact_phone && !p.seller_contact_hotline && !p.seller_contact_instagram_url && !p.seller_contact_telegram_url && !p.seller_contact_viber_url && <span className="smp-v2-contact-empty">No other contact options added yet.</span>}
-                              </div>
-                            </details>
                           </div>
                         ) : <span className="smp-v2-message-button smp-v2-disabled" aria-disabled="true">Seller contact unavailable</span>}
+                      </div>
+                      <div className="smp-v2-contact-links" aria-label="Seller contact methods">
+                        {p.seller_contact_phone && <a className="smp-contact-link" href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`} aria-label="Phone"><svg className="contact-icon contact-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8 8.2 3l2 4.7-2.1 1.8a15 15 0 0 0 6.4 6.4l1.8-2.1 4.7 2-.8 3.2a2 2 0 0 1-2 1.5A15.5 15.5 0 0 1 3.5 5.8a2 2 0 0 1 1.5-2Z"/></svg><span>Phone</span></a>}
+                        {p.seller_contact_viber_url && <a className="smp-contact-link" href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer" aria-label="Viber"><svg className="contact-icon contact-viber" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5c-1.2 1-1.5 2.5-1 4.5 1.2 5 5.2 9 10.2 10.2 2 .5 3.5.2 4.5-1l1-2.2-4.2-2-1.7 1.8a13 13 0 0 1-5.4-5.4l1.8-1.7-2-4.2L5 4.5Z"/><path d="M13.5 4.5a6 6 0 0 1 6 6M13.5 7.5a3 3 0 0 1 3 3"/></svg><span>Viber</span></a>}
+                        {p.seller_contact_instagram_url && <a className="smp-contact-link" href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg className="contact-icon contact-instagram" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg><span>IG</span></a>}
+                        {p.seller_contact_telegram_url && <a className="smp-contact-link" href={p.seller_contact_telegram_url} target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg className="contact-icon contact-telegram" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-3.2 18-6.1-5.1-3.2 3.1.5-5.9L21 3ZM9.2 13.1 21 3 3 10.2l6.2 2.9Z"/></svg><span>Telegram</span></a>}
+                        {p.seller_contact_phone && <a className="smp-contact-link" href={`https://wa.me/${p.seller_contact_phone.replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg className="contact-icon contact-whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.4Z"/><path d="M8.2 7.8c-.5.7-.5 1.6-.1 2.5 1 2.1 2.7 3.8 4.8 4.8.9.4 1.8.4 2.5-.1l.8-1.1-2.2-1.1-.9.9a7 7 0 0 1-3.5-3.5l.9-.9-1.1-2.2-1.2.7Z"/></svg><span>WhatsApp</span></a>}
                       </div>
                       <div className="smp-v2-footer-notices">
                         <button type="button" className="smp-v2-report-button" onClick={()=>void reportProduct(p)}>Report Listing</button>
