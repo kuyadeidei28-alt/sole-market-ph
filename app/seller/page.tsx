@@ -408,14 +408,15 @@ export default function Seller() {
                     <p style={{margin:"14px 0 0",color:"#64748B"}}>Make sure your link is correct and accessible before submitting your listing.</p>
                   </div>
                 </details>
-              <div className="listing-field listing-field-full listing-condition-field">
+              <div className="listing-condition-tags-row" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:14,alignItems:"start"}}>
+              <div className="listing-field listing-condition-field">
                 <label htmlFor="listing-condition">Shoe Condition <em>*</em></label>
                 <select id="listing-condition" required value={shoeCondition} onChange={e => setShoeCondition(e.target.value)}>
                   <option value="">Select shoe condition</option>
                   {shoeConditions.map(condition => <option key={condition} value={condition}>{condition}</option>)}
                 </select>
               </div>
-              <div className="listing-field listing-field-full listing-tags-field">
+              <div className="listing-field listing-tags-field">
                 <label>Selling Tag <span>(Optional · Choose 1)</span></label>
                 <details className="selling-tags-dropdown">
                   <summary>{sellingTags.length ? `${sellingTags.length} tag selected` : "Select selling tags"} <span aria-hidden="true">⌄</span></summary>
@@ -430,6 +431,7 @@ export default function Seller() {
                   </div>
                 </details>
                 <small>{sellingTags.length}/1 tag selected. You can leave this blank.</small>
+              </div>
               </div>
               </div>
               <div className="listing-field listing-field-full listing-courier-field">
@@ -476,16 +478,23 @@ export default function Seller() {
             </div>}
           </section>
 
-          <section className="listing-guidelines">
-            <div className="listing-guideline-title"><span>ⓘ</span><h2>Listing Guidelines</h2></div>
-            <div className="listing-guideline-grid">
-              <p>✓ &nbsp;Post only authentic products.</p>
-              <p>✓ &nbsp;Use clear, actual product photos.</p>
-              <p>✓ &nbsp;Provide accurate size and price details.</p>
-              <p>✓ &nbsp;No counterfeit, replica, or misleading listings.</p>
-            </div>
-            <p className="listing-onhand-note"><strong>Listing status:</strong> This listing will be marked <b>On Hand</b> and shown after approval. Pre-Order is coming soon and is not available yet.</p>
-            <details className="listing-account-warning" style={{marginTop:14,border:"1px solid #F3A6AD",borderLeft:"4px solid #DC2626",borderRadius:12,background:"#FFF5F5",color:"#7F1D1D",padding:"12px 14px"}}>
+          <div className="listing-bottom-info-row" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:12,alignItems:"start",marginTop:18}}>
+            <details className="listing-guidelines" style={{margin:0,border:"1px solid #D9C7FF",borderRadius:12,background:"#FFFFFF",padding:"12px 14px"}}>
+              <summary style={{cursor:"pointer",listStyle:"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,color:"#4C1D95",fontWeight:900,fontSize:13}}>
+                <span style={{display:"inline-flex",alignItems:"center",gap:8}}><span aria-hidden="true">ⓘ</span> Listing Guidelines</span>
+                <span aria-hidden="true">＋</span>
+              </summary>
+              <div style={{marginTop:12}}>
+                <div className="listing-guideline-grid">
+                  <p>✓ &nbsp;Post only authentic products.</p>
+                  <p>✓ &nbsp;Use clear, actual product photos.</p>
+                  <p>✓ &nbsp;Provide accurate size and price details.</p>
+                  <p>✓ &nbsp;No counterfeit, replica, or misleading listings.</p>
+                </div>
+                <p className="listing-onhand-note"><strong>Listing status:</strong> This listing will be marked <b>On Hand</b> and shown after approval. Pre-Order is coming soon and is not available yet.</p>
+              </div>
+            </details>
+            <details className="listing-account-warning" style={{margin:0,border:"1px solid #F3A6AD",borderLeft:"4px solid #DC2626",borderRadius:12,background:"#FFF5F5",color:"#7F1D1D",padding:"12px 14px"}}>
               <summary style={{cursor:"pointer",listStyle:"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,fontWeight:900,fontSize:13,lineHeight:1.45,color:"#B91C1C"}}>
                 <span style={{display:"inline-flex",alignItems:"center",gap:8}}>
                   <span aria-hidden="true" style={{fontSize:17}}>⚠</span>
@@ -497,7 +506,7 @@ export default function Seller() {
                 Using a dummy account, providing an incorrect Messenger link, or submitting false/misleading product listings will be automatically detected by our system and will result in a <strong>Permanent Ban</strong> of your account, including your related Personal and Facebook Page accounts.
               </p>
             </details>
-          </section>
+          </div>
 
           {authChecked && signedInEmail && verificationStatus !== "verified" ? (
             <div
@@ -897,6 +906,10 @@ export default function Seller() {
           .listing-auto-equivalent-row { grid-template-columns:1fr; gap:6px; }
         }
         @media(max-width:380px) { .listing-size-optional-buttons,.listing-auto-equivalent-values { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+      @media (max-width: 640px) {
+        .listing-condition-tags-row, .listing-bottom-info-row { grid-template-columns: minmax(0,1fr) !important; }
+      }
       `}</style>
     </>
   );
