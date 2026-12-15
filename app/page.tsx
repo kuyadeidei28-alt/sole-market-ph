@@ -2755,6 +2755,24 @@ export default function Home() {
   .smp-v2-delivery>strong{color:#173d70!important}
   .smp-v2-courier-list span{border-color:#d3e1f3!important;background:#f8fbff!important;color:#23466f!important}
 
+  @media(min-width:1200px){
+    .smp-v2-seller{font-size:12px!important;font-weight:750!important;line-height:1.3!important;color:#172b45!important}
+    .smp-v2-product-title{font-size:19px!important;line-height:1.25!important;font-weight:850!important;letter-spacing:-.01em!important;color:#10233f!important}
+    .smp-v2-status-badge{font-size:11px!important;font-weight:850!important}
+    .smp-v2-tag{font-size:11px!important;line-height:1.25!important;font-weight:750!important;padding:5px 8px!important}
+    .smp-v2-clickable-tag{font-size:10px!important;font-weight:750!important}
+    .smp-v2-size-heading{font-size:13px!important;line-height:1.3!important;font-weight:850!important}
+    .smp-v2-size-label{font-size:11px!important;line-height:1.25!important;font-weight:750!important}
+    .smp-v2-size-label span{font-size:15px!important}
+    .smp-v2-size-chip{font-size:11px!important;font-weight:750!important;min-width:29px!important;min-height:29px!important}
+    .smp-v2-price{font-size:21px!important;line-height:1.2!important;font-weight:900!important}
+    .smp-v2-delivery>strong{font-size:11px!important;font-weight:800!important;line-height:1.3!important}
+    .smp-v2-courier-list span{font-size:10px!important;font-weight:700!important;min-height:26px!important;padding:5px 8px!important}
+    .smp-v2-actions .smp-v2-stock-button,.smp-v2-actions .smp-v2-message-button{font-size:12px!important;font-weight:850!important;line-height:1.25!important}
+    .smp-v2-report-button,.smp-v2-reminder-link{font-size:10px!important;font-weight:700!important}
+  }
+
+
 
       `}
       </style>
