@@ -256,11 +256,11 @@ export default function Home() {
         let avatarMap: Record<string, string> = {};
         let messengerMap: Record<string, string> = {};
         let videoCallMap: Record<string, boolean> = {};
-        let vouchMap: Record<string, boolean> = {};
+        let vouchMap: Record<string, boolean> = {};\n        let contactMap: Record<string, { phone?: string | null; hotline?: string | null; instagram?: string | null; telegram?: string | null; viber?: string | null }> = {};
         if (avatarSellerIds.length > 0) {
           const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: avatarSellerIds });
           if (!avatarError) {
-            const publicAvatarRows = (avatarRows || []) as PublicSellerAvatarRow[];
+            const publicAvatarRows = (avatarRows || []) as PublicSellerAvatarRow[];\n            contactMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, { phone: row.contact_phone, hotline: row.contact_hotline, instagram: row.contact_instagram_url, telegram: row.contact_telegram_url, viber: row.contact_viber_url }]));
             avatarMap = Object.fromEntries(publicAvatarRows.filter((row) => row.avatar_url).map((row) => [row.seller_id, row.avatar_url as string]));
             videoCallMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, row.video_call_open === true]));
             vouchMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, row.vouch_verification_open === true]));
@@ -280,7 +280,7 @@ export default function Home() {
           messenger_url: messengerMap[row.seller_id] || null,
           seller_avatar_url: avatarMap[row.seller_id] || null,
           seller_video_call_open: videoCallMap[row.seller_id] === true,
-          seller_vouch_verification_open: vouchMap[row.seller_id] === true,\n          seller_contact_phone: publicAvatarRows.find((contact) => contact.seller_id === row.seller_id)?.contact_phone || null,\n          seller_contact_hotline: publicAvatarRows.find((contact) => contact.seller_id === row.seller_id)?.contact_hotline || null,\n          seller_contact_instagram_url: publicAvatarRows.find((contact) => contact.seller_id === row.seller_id)?.contact_instagram_url || null,\n          seller_contact_telegram_url: publicAvatarRows.find((contact) => contact.seller_id === row.seller_id)?.contact_telegram_url || null,\n          seller_contact_viber_url: publicAvatarRows.find((contact) => contact.seller_id === row.seller_id)?.contact_viber_url || null
+          seller_vouch_verification_open: vouchMap[row.seller_id] === true,\n          seller_contact_phone: contactMap[row.seller_id]?.phone || null,\n          seller_contact_hotline: contactMap[row.seller_id]?.hotline || null,\n          seller_contact_instagram_url: contactMap[row.seller_id]?.instagram || null,\n          seller_contact_telegram_url: contactMap[row.seller_id]?.telegram || null,\n          seller_contact_viber_url: contactMap[row.seller_id]?.viber || null
         })) as Product[]);
 
         // Resolve seller province from the existing public seller directory.
