@@ -90,6 +90,8 @@ export default function Home() {
   const [showAllSidebarBrands, setShowAllSidebarBrands] = useState(false);
   const [showAllSidebarConditions, setShowAllSidebarConditions] = useState(false);
   const [showAllSidebarTypes, setShowAllSidebarTypes] = useState(false);
+  const [showMarketplaceSidebar, setShowMarketplaceSidebar] = useState(false);
+  const productGridRef = useRef<HTMLDivElement | null>(null);
   const [sizeFilter, setSizeFilter] = useState("");
   const [sizeDisplaySystems, setSizeDisplaySystems] = useState<Record<string, ShoeSizeDisplay>>({});
   const [conditionFilter, setConditionFilter] = useState("All Conditions");
@@ -108,6 +110,16 @@ export default function Home() {
     "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1600&q=85",
     "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=85"
   ];
+
+  useEffect(() => {
+    const target = productGridRef.current;
+    if (!target) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowMarketplaceSidebar(entry.isIntersecting);
+    }, { root: null, rootMargin: "0px 0px -12% 0px", threshold: 0.01 });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [loading, filtered.length]);
 
   useEffect(() => {
     let active = true;
@@ -559,8 +571,8 @@ export default function Home() {
             <div className="marketplace-filter-footer"><span className="listing-count">{filtered.length} {filtered.length === 1 ? "Product Found" : "Products Found"}</span></div>
           </div>
 
-          <div className="marketplace-results-layout">
-            <aside className="marketplace-sidebar-filters" aria-label="Marketplace filters">
+          <div className={`marketplace-results-layout${showMarketplaceSidebar ? " is-sidebar-visible" : ""}`}>
+            <aside className="marketplace-sidebar-filters" aria-label="Marketplace filters" aria-hidden={!showMarketplaceSidebar}>
               <div className="marketplace-sidebar-heading"><h3><span aria-hidden="true">☷</span> Filters</h3><button type="button" onClick={clearSidebarFilters}>Clear All</button></div>
               <section className="marketplace-sidebar-group">
                 <button type="button" className="marketplace-sidebar-group-title" onClick={() => setSidebarOpenGroups(v => ({...v,brand:!v.brand}))}>Brand <span>{sidebarOpenGroups.brand?"⌃":"⌄"}</span></button>
@@ -611,7 +623,7 @@ export default function Home() {
           ) : filtered.length === 0 ? (
             <div className="empty-state"><div className="empty-icon">👟</div><h3>{query ? "No shoes found" : "No On Hand listings yet"}</h3><p>{query ? "Try another shoe name, brand, or keyword." : "New seller listings appear here as On Hand after marketplace review."}</p>{query && <button className="btn" onClick={() => setQuery("")}>Clear Search</button>}</div>
           ) : (
-            <div className="smp-v2-card-grid">
+            <div className="smp-v2-card-grid" ref={productGridRef}>
               {filtered.map(p => {
                 const sortedPhotos = [...(p.product_images || [])].sort((a,b) => a.sort_order - b.sort_order);
                 const primaryPhoto = sortedPhotos[0]?.image_url || p.image_url;
@@ -801,7 +813,11 @@ export default function Home() {
         </div>
       )}
 
-<style jsx>{`  .marketplace-results-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start;margin-top:16px}
+<style jsx>{`  .marketplace-results-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start;margin-top:16px}
+  .marketplace-results-layout .marketplace-sidebar-filters{display:none}
+  .marketplace-results-layout.is-sidebar-visible{grid-template-columns:230px minmax(0,1fr)}
+  .marketplace-results-layout.is-sidebar-visible .marketplace-sidebar-filters{display:block}
+
   .marketplace-sidebar-see-more{border:0;background:transparent;padding:2px 0 1px 24px;text-align:left;color:#075ce5;font-size:11px;font-weight:800;cursor:pointer}
   .marketplace-sidebar-filters{align-self:stretch}
   @media(min-width:761px){.marketplace-sidebar-filters{position:sticky;top:82px;max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}}
