@@ -850,6 +850,8 @@ export default function Home() {
   .marketplace-results-main>.listing-type-switch{margin-top:0}
   @media(max-width:1100px){.marketplace-results-layout{grid-template-columns:205px minmax(0,1fr);gap:12px}.marketplace-sidebar-filters{padding:11px}}
   @media(max-width:760px){.marketplace-results-layout{display:block;margin-top:10px}.marketplace-sidebar-filters{display:none}.marketplace-results-main>.listing-type-switch{margin-top:0}}
+  /* Temporarily hide the mobile filter UI only; desktop filters remain unchanged. */
+  @media(max-width:760px){.mobile-filter-button,.mobile-filter-drawer,.marketplace-sidebar-filters{display:none!important}}
 
   .location-filter-group {
     display:flex;
