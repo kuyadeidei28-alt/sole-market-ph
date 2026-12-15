@@ -8,7 +8,7 @@ import { fetchPHCityMunicipalities, normalizeLocationName } from "@/lib/philippi
 import { convertBrandSize, formatBrandDisplaySize, getBrandSizeSource, type ShoeSizeDisplay } from "@/lib/shoe-size-charts";
 
 type Announcement = { id: string; title: string; body: string; url: string; created_at: string };
-type PublicSellerAvatarRow = { seller_id: string; avatar_url?: string | null; messenger_url?: string | null; contact_phone?: string | null; contact_hotline?: string | null; contact_instagram_url?: string | null; contact_telegram_url?: string | null; contact_viber_url?: string | null; video_call_open?: boolean | null; vouch_verification_open?: boolean | null; };
+type PublicSellerAvatarRow = { seller_id: string; avatar_url?: string | null; messenger_url?: string | null; contact_phone?: string | null; contact_hotline?: string | null; contact_instagram_url?: string | null; contact_telegram_url?: string | null; contact_viber_url?: string | null; contact_whatsapp_url?: string | null; video_call_open?: boolean | null; vouch_verification_open?: boolean | null; }; avatar_url?: string | null; messenger_url?: string | null; contact_phone?: string | null; contact_hotline?: string | null; contact_instagram_url?: string | null; contact_telegram_url?: string | null; contact_viber_url?: string | null; video_call_open?: boolean | null; vouch_verification_open?: boolean | null; };
 
 const PH_PROVINCES = [
   "Abra", "Agusan del Norte", "Agusan del Sur", "Aklan", "Albay", "Antique", "Apayao", "Aurora",
@@ -51,6 +51,7 @@ type Product = {
   seller_contact_instagram_url?: string | null;
   seller_contact_telegram_url?: string | null;
   seller_contact_viber_url?: string | null;
+  seller_contact_whatsapp_url?: string | null;
   created_at?: string;
   product_images?: { image_url: string; sort_order: number }[];
 };
@@ -262,12 +263,12 @@ export default function Home() {
         let messengerMap: Record<string, string> = {};
         let videoCallMap: Record<string, boolean> = {};
         let vouchMap: Record<string, boolean> = {};
-        let contactMap: Record<string, { phone?: string | null; hotline?: string | null; instagram?: string | null; telegram?: string | null; viber?: string | null }> = {};
+        let contactMap: Record<string, { phone?: string | null; hotline?: string | null; instagram?: string | null; telegram?: string | null; viber?: string | null; whatsapp?: string | null }> = {}; hotline?: string | null; instagram?: string | null; telegram?: string | null; viber?: string | null }> = {};
         if (avatarSellerIds.length > 0) {
           const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: avatarSellerIds });
           if (!avatarError) {
             const publicAvatarRows = (avatarRows || []) as PublicSellerAvatarRow[];
-            contactMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, { phone: row.contact_phone, hotline: row.contact_hotline, instagram: row.contact_instagram_url, telegram: row.contact_telegram_url, viber: row.contact_viber_url }]));
+            contactMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, { phone: row.contact_phone, hotline: row.contact_hotline, instagram: row.contact_instagram_url, telegram: row.contact_telegram_url, viber: row.contact_viber_url, whatsapp: row.contact_whatsapp_url }]));
             avatarMap = Object.fromEntries(publicAvatarRows.filter((row) => row.avatar_url).map((row) => [row.seller_id, row.avatar_url as string]));
             videoCallMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, row.video_call_open === true]));
             vouchMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, row.vouch_verification_open === true]));
@@ -292,7 +293,8 @@ export default function Home() {
           seller_contact_hotline: contactMap[row.seller_id]?.hotline || null,
           seller_contact_instagram_url: contactMap[row.seller_id]?.instagram || null,
           seller_contact_telegram_url: contactMap[row.seller_id]?.telegram || null,
-          seller_contact_viber_url: contactMap[row.seller_id]?.viber || null
+          seller_contact_viber_url: contactMap[row.seller_id]?.viber || null,
+          seller_contact_whatsapp_url: contactMap[row.seller_id]?.whatsapp || null
         })) as Product[]);
 
         // Resolve seller province from the existing public seller directory.
@@ -778,11 +780,12 @@ export default function Home() {
                           <details className="smp-v2-contact-menu">
                             <summary className="smp-v2-contact-menu-trigger" aria-label="Open seller contact options" title="Contact options">⌄</summary>
                             <div className="smp-v2-contact-menu-panel">
-                              <strong>Contact Seller</strong>
+                              <strong>Other ways to contact seller</strong>
                               {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Cellphone <small>{p.seller_contact_phone}</small></a>}
                               {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
                               {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ Instagram ↗</a>}
                               {p.seller_contact_telegram_url && <a href={p.seller_contact_telegram_url} target="_blank" rel="noopener noreferrer">➤ Telegram ↗</a>}
+                              {p.seller_contact_whatsapp_url && <a href={p.seller_contact_whatsapp_url} target="_blank" rel="noopener noreferrer">◉ WhatsApp ↗</a>}
                             </div>
                           </details>
                         </div>
@@ -2616,17 +2619,17 @@ export default function Home() {
   .smp-v2-courier-list::-webkit-scrollbar{display:none!important}
   .smp-v2-courier-list span{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;min-height:30px!important;margin:0!important;padding:6px 10px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#26364c!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
 
-  .smp-v2-contact-actions{display:grid!important;grid-template-columns:minmax(0,1fr) 42px!important;align-items:stretch!important;gap:7px!important;width:100%!important;height:100%!important;min-width:0!important;position:relative!important}
-  .smp-v2-contact-actions>.smp-v2-message-button,.smp-v2-contact-actions>span.smp-v2-message-button{width:100%!important;min-width:0!important;min-height:46px!important;height:100%!important;box-sizing:border-box!important}
-  .smp-v2-contact-menu{position:relative!important;display:block!important;width:42px!important;min-width:42px!important;min-height:46px!important}
-  .smp-v2-contact-menu-trigger{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;min-height:46px!important;box-sizing:border-box!important;border:1px solid #075ce5!important;border-radius:11px!important;background:#075ce5!important;color:#fff!important;font-size:19px!important;font-weight:900!important;cursor:pointer!important;list-style:none!important}
+  .smp-v2-contact-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;gap:0!important;width:100%!important;height:100%!important;min-width:0!important;position:relative!important}
+  .smp-v2-contact-actions>.smp-v2-message-button,.smp-v2-contact-actions>span.smp-v2-message-button{width:100%!important;min-width:0!important;min-height:46px!important;height:100%!important;box-sizing:border-box!important;border-radius:11px!important;padding-right:46px!important}
+  .smp-v2-contact-menu{position:absolute!important;top:0!important;right:0!important;display:block!important;width:42px!important;min-width:42px!important;height:100%!important;min-height:46px!important;border-left:1px solid rgba(255,255,255,.28)!important}
+  .smp-v2-contact-menu-trigger{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;min-height:46px!important;box-sizing:border-box!important;border:0!important;border-radius:0 11px 11px 0!important;background:transparent!important;color:#fff!important;font-size:19px!important;font-weight:900!important;cursor:pointer!important;list-style:none!important}
   .smp-v2-contact-menu-trigger::-webkit-details-marker{display:none}
   .smp-v2-contact-menu-panel{position:absolute!important;right:0!important;bottom:calc(100% + 8px)!important;z-index:50!important;width:220px!important;max-width:min(78vw,260px)!important;padding:12px!important;border:1px solid #dbe5f2!important;border-radius:13px!important;background:#fff!important;box-shadow:0 12px 32px rgba(15,23,42,.2)!important;display:grid!important;gap:7px!important}
   .smp-v2-contact-menu-panel strong{font-size:12px!important;color:#172033!important;padding:2px 3px 5px!important}
   .smp-v2-contact-menu-panel a{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:9px 10px!important;border:1px solid #e5eaf2!important;border-radius:9px!important;background:#f8fafc!important;color:#174ea6!important;text-decoration:none!important;font-size:12px!important;font-weight:800!important}
   .smp-v2-contact-menu-panel a small{color:#64748b!important;font-size:10px!important;font-weight:650!important}
-  @media(max-width:640px){.smp-v2-contact-actions{grid-template-columns:minmax(0,1fr) 38px!important;gap:5px!important}.smp-v2-contact-menu{width:38px!important;min-width:38px!important}.smp-v2-contact-menu-panel{right:0!important;width:205px!important}}
-\n  .smp-v2-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:9px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+  @media(max-width:640px){.smp-v2-contact-menu{width:38px!important;min-width:38px!important}.smp-v2-contact-actions>.smp-v2-message-button,.smp-v2-contact-actions>span.smp-v2-message-button{padding-right:42px!important}.smp-v2-contact-menu-panel{right:0!important;width:205px!important}}
+  .smp-v2-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:9px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
   .smp-v2-actions .smp-v2-stock-button,
   .smp-v2-actions .smp-v2-message-button,
   .smp-v2-actions div.smp-v2-stock-button[aria-disabled="true"]{
