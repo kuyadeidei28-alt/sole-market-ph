@@ -7002,10 +7002,14 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
  margin:0!important;color:#fff!important;font-family:Manrope,'DM Sans',sans-serif!important;
  font-size:clamp(42px,5vw,62px)!important;line-height:1.02!important;letter-spacing:-2px!important;font-weight:900!important;
 }
-.community-page-main .community-hero h1::after{
- content:" COMMUNITY";display:block;margin-top:9px;color:#1685ff;font-size:.58em;line-height:1.15;letter-spacing:5px;font-weight:850;
+/* Use the existing COMMUNITY subtitle in the markup; do not generate a duplicate. */
+.community-page-main .community-hero h1::after{content:none!important;display:none!important}
+.community-page-main .community-hero{align-items:flex-start!important;text-align:left!important}
+.community-page-main .community-hero>p:nth-of-type(2){
+ max-width:none!important;margin:8px 0 0!important;color:#1685ff!important;
+ font-size:clamp(20px,2.2vw,28px)!important;letter-spacing:5px!important;font-weight:850!important;line-height:1.2!important;
 }
-.community-page-main .community-hero>p:not(:first-child){
+.community-page-main .community-hero>p:nth-of-type(3){
  max-width:640px!important;margin:22px 0 0!important;color:#d1d9e7!important;font-size:15px!important;line-height:1.75!important;
 }
 .community-page-main .community-hero>a{
