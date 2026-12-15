@@ -260,7 +260,8 @@ export default function Home() {
         if (avatarSellerIds.length > 0) {
           const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: avatarSellerIds });
           if (!avatarError) {
-            const publicAvatarRows = (avatarRows || []) as PublicSellerAvatarRow[];\n            contactMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, { phone: row.contact_phone, hotline: row.contact_hotline, instagram: row.contact_instagram_url, telegram: row.contact_telegram_url, viber: row.contact_viber_url }]));
+            const publicAvatarRows = (avatarRows || []) as PublicSellerAvatarRow[];
+            contactMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, { phone: row.contact_phone, hotline: row.contact_hotline, instagram: row.contact_instagram_url, telegram: row.contact_telegram_url, viber: row.contact_viber_url }]));
             avatarMap = Object.fromEntries(publicAvatarRows.filter((row) => row.avatar_url).map((row) => [row.seller_id, row.avatar_url as string]));
             videoCallMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, row.video_call_open === true]));
             vouchMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, row.vouch_verification_open === true]));
