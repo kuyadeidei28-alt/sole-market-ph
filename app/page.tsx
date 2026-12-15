@@ -537,18 +537,6 @@ export default function Home() {
                 <div className="mobile-filter-actions"><button type="button" className="mobile-filter-clear" onClick={clearMobileFilters}>Clear all</button><button type="button" className="mobile-filter-apply" onClick={() => setShowMobileFilters(false)}>Apply filters</button></div>
               </div>
             )}
-            <div className="marketplace-desktop-filters">
-              <div className="marketplace-filter-line marketplace-category-line">
-                <select id="marketplace-category" aria-label="Category" className="marketplace-filter-select" value={category} onChange={e => setCategory(e.target.value)}>
-                  <option value="All">All Categories</option><option>Basketball Shoes</option><option>Casual Shoes</option><option>Running Shoes</option><option>Lifestyle Shoes</option><option>Training Shoes</option><option>Walking Shoes</option><option>Skateboarding Shoes</option><option>Slides &amp; Sandals</option><option>Formal Shoes</option><option>Others</option>
-                </select>
-              </div>
-              <section className="marketplace-location-panel" aria-label="Location filters"><div className="marketplace-location-fields">
-                <label className="marketplace-location-field"><span>Province</span><select className="marketplace-filter-select" aria-label="Province" value={province} onChange={e => { setProvince(e.target.value); setCityMunicipality("All Cities / Municipalities"); }}><option>All Provinces</option>{provinceOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
-                <label className="marketplace-location-field"><span>City / Municipality</span><select className="marketplace-filter-select" aria-label="City or Municipality" value={cityMunicipality} onChange={e => setCityMunicipality(e.target.value)}><option value="All Cities / Municipalities">All Cities</option>{cityMunicipalityOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
-              </div></section>
-              <div className="marketplace-filter-line marketplace-sort-line"><select id="sort-listings" aria-label="Sort listings" className="marketplace-filter-select" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest First</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select></div>
-            </div>
             <div className="marketplace-filter-footer"><span className="listing-count">{filtered.length} {filtered.length === 1 ? "Product Found" : "Products Found"}</span></div>
           </div>
 
