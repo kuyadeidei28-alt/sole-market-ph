@@ -2538,6 +2538,46 @@ export default function Home() {
     .smp-v2-size-chip{min-width:40px!important;min-height:35px!important;font-size:13px!important}
     .smp-v2-actions .smp-v2-stock-button,.smp-v2-actions .smp-v2-message-button{min-height:50px!important;font-size:14px!important}
   }
+  /* Desktop marketplace: compact, even three-column product cards.
+     Scoped only to the main listing grid; Featured and other sections are untouched. */
+  @media(min-width:1280px){
+    .smp-v2-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important;grid-auto-rows:1fr!important}
+    .smp-v2-product-card{height:100%!important;min-height:0!important;padding:13px!important;gap:9px!important;border-radius:15px!important}
+    .smp-v2-card-heading{gap:6px!important}
+    .smp-v2-seller{font-size:11px!important;gap:6px!important}
+    .smp-v2-seller img,.smp-v2-seller-fallback{flex-basis:29px!important;width:29px!important;height:29px!important;min-width:29px!important;max-width:29px!important}
+    .smp-v2-status-badge{min-height:25px!important;padding:5px 9px!important;font-size:10px!important}
+    .smp-v2-product-title{font-size:clamp(16px,1.15vw,19px)!important;line-height:1.18!important}
+    .smp-v2-tag-groups{gap:5px!important}
+    .smp-v2-tag-groups>.smp-v2-tag-list{gap:4px!important}
+    .smp-v2-tag{min-height:24px!important;padding:4px 7px!important;font-size:10px!important;gap:4px!important}
+    .smp-v2-main-content{grid-template-columns:minmax(0,31%) minmax(0,1fr)!important;gap:10px!important;align-items:start!important}
+    .smp-v2-photo-wrap{max-width:none!important;aspect-ratio:4/5!important}
+    .smp-v2-size-section{gap:5px!important}
+    .smp-v2-size-heading{font-size:12px!important}
+    .smp-v2-size-row{grid-template-columns:minmax(0,25%) minmax(0,1fr)!important;gap:4px!important;padding:7px 5px!important}
+    .smp-v2-size-label{font-size:10px!important;gap:3px!important}
+    .smp-v2-size-label span{font-size:14px!important}
+    .smp-v2-size-chips{gap:4px!important}
+    .smp-v2-size-chip{min-width:27px!important;min-height:27px!important;padding:4px 5px!important;font-size:10px!important}
+    .smp-v2-price{padding:7px 6px!important;font-size:clamp(17px,1.4vw,22px)!important}
+    .smp-v2-card-footer{gap:7px!important;margin-top:auto!important;padding-top:7px!important}
+    .smp-v2-delivery{grid-template-columns:1fr!important;gap:4px!important}
+    .smp-v2-delivery>strong{font-size:10px!important}
+    .smp-v2-courier-list{gap:4px!important}
+    .smp-v2-courier-list span{min-height:24px!important;padding:4px 6px!important;font-size:9px!important}
+    .smp-v2-actions{gap:6px!important}
+    .smp-v2-actions .smp-v2-stock-button,.smp-v2-actions .smp-v2-message-button{min-height:42px!important;padding:6px 5px!important;font-size:11px!important;gap:4px!important}
+    .smp-v2-actions .smp-v2-message-button svg{width:15px!important;height:15px!important}
+  }
+  @media(min-width:768px) and (max-width:1279px){
+    .smp-v2-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch!important}
+    .smp-v2-product-card{height:100%!important}
+    .smp-v2-main-content{grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;gap:11px!important}
+    .smp-v2-photo-wrap{max-width:none!important}
+    .smp-v2-size-row{grid-template-columns:minmax(0,25%) minmax(0,1fr)!important;padding:8px 6px!important}
+    .smp-v2-size-chip{min-width:30px!important;min-height:29px!important;font-size:11px!important}
+  }
   @media(max-width:640px){
     .smp-v2-card-grid{gap:13px!important}
     .smp-v2-product-card{padding:11px!important;gap:8px!important;border-radius:16px!important}
