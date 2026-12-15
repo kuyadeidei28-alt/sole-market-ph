@@ -69,7 +69,8 @@ const crocsRows: SizeRow[] = [
   ["14","16","13","49-50","32"],["15","17","14","50-51","33"],["16","18","15","51-52","34"],["17","19","16","52-53","35"]
 ].map(([men,women,uk,eu,cm])=>({men,women,uk,eu,cm}));
 
-\nexport const shoeSizeCharts: Record<string, BrandChart> = {
+
+export const shoeSizeCharts: Record<string, BrandChart> = {
   Nike: { source: "https://www.nike.com/ph/size-fit/unisex-footwear-mens-based", rows: nikeRows },
   Jordan: { source: "https://www.nike.com/ph/size-fit/unisex-footwear-mens-based", rows: nikeRows },
   adidas: { source: "https://www.adidas.com/us/help/size_charts/shoes/", rows: adidasRows },
