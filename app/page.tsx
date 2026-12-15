@@ -769,29 +769,23 @@ export default function Home() {
                             style={{display:"flex",position:"static",flexDirection:"row",alignItems:"center",justifyContent:"center",gap:"7px",width:"100%",height:"auto",minWidth:0,minHeight:"46px",margin:0,padding:"8px 9px",boxSizing:"border-box",border:"1px solid #075ce5",borderRadius:"11px",background:"#075ce5",color:"#fff",fontFamily:"inherit",fontSize:"12px",fontWeight:900,lineHeight:1.15,textAlign:"center",textDecoration:"none",whiteSpace:"normal",boxShadow:"none",transform:"none",opacity:1,filter:"none",cursor:"not-allowed"}}
                           ><span aria-hidden="true" style={{fontSize:"17px",lineHeight:1,color:"#fff"}}>◇</span>View Seller&apos;s Stock</a>
                         )}
-                        {p.messenger_url ? (
-                          <div className="smp-v2-contact-actions">
+                        <div className="smp-v2-contact-actions">
+                          {p.messenger_url ? (
                             <a className="smp-v2-message-button" href={p.messenger_url} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/><path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/></svg>Message Seller ↗</a>
-                            <details className="smp-v2-contact-menu smp-desktop-contact-menu">
-                              <summary className="smp-v2-contact-menu-trigger" aria-label="More contact options" title="Other ways to contact this seller">⌄</summary>
-                              <div className="smp-v2-contact-menu-panel">
-                                <strong>Other ways to contact</strong>
-                                {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Phone <small>{p.seller_contact_phone}</small></a>}
-                                {p.seller_contact_hotline && <a href={`tel:${p.seller_contact_hotline.replace(/[^+0-9]/g, "")}`}>☎ Hotline <small>{p.seller_contact_hotline}</small></a>}
-                                {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ IG ↗</a>}
-                                {p.seller_contact_telegram_url && <a href={p.seller_contact_telegram_url} target="_blank" rel="noopener noreferrer">➤ Telegram ↗</a>}
-                                {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
-                              </div>
-                            </details>
-                          </div>
-                        ) : <span className="smp-v2-message-button smp-v2-disabled" aria-disabled="true">Seller contact unavailable</span>}
-                      </div>
-                      <div className="smp-v2-contact-links" aria-label="Seller contact methods">
-                        {p.seller_contact_phone && <a className="smp-contact-link" href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`} aria-label="Phone"><svg className="contact-icon contact-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8 8.2 3l2 4.7-2.1 1.8a15 15 0 0 0 6.4 6.4l1.8-2.1 4.7 2-.8 3.2a2 2 0 0 1-2 1.5A15.5 15.5 0 0 1 3.5 5.8a2 2 0 0 1 1.5-2Z"/></svg><span>Phone</span></a>}
-                        {p.seller_contact_viber_url && <a className="smp-contact-link" href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer" aria-label="Viber"><svg className="contact-icon contact-viber" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5c-1.2 1-1.5 2.5-1 4.5 1.2 5 5.2 9 10.2 10.2 2 .5 3.5.2 4.5-1l1-2.2-4.2-2-1.7 1.8a13 13 0 0 1-5.4-5.4l1.8-1.7-2-4.2L5 4.5Z"/><path d="M13.5 4.5a6 6 0 0 1 6 6M13.5 7.5a3 3 0 0 1 3 3"/></svg><span>Viber</span></a>}
-                        {p.seller_contact_instagram_url && <a className="smp-contact-link" href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg className="contact-icon contact-instagram" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg><span>IG</span></a>}
-                        {p.seller_contact_telegram_url && <a className="smp-contact-link" href={p.seller_contact_telegram_url} target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg className="contact-icon contact-telegram" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-3.2 18-6.1-5.1-3.2 3.1.5-5.9L21 3ZM9.2 13.1 21 3 3 10.2l6.2 2.9Z"/></svg><span>Telegram</span></a>}
-                        {p.seller_contact_phone && <a className="smp-contact-link" href={`https://wa.me/${p.seller_contact_phone.replace(/[^0-9]/g, "").replace(/^0/, "63")}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg className="contact-icon contact-whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.4Z"/><path d="M8.2 7.8c-.5.7-.5 1.6-.1 2.5 1 2.1 2.7 3.8 4.8 4.8.9.4 1.8.4 2.5-.1l.8-1.1-2.2-1.1-.9.9a7 7 0 0 1-3.5-3.5l.9-.9-1.1-2.2-1.2.7Z"/></svg><span>WhatsApp</span></a>}
+                          ) : (
+                            <span className="smp-v2-message-button smp-v2-disabled" aria-disabled="true">Message Seller</span>
+                          )}
+                          <details className="smp-v2-contact-menu">
+                            <summary className="smp-v2-contact-menu-trigger" aria-label="Open seller contact options" title="Contact options">⌄</summary>
+                            <div className="smp-v2-contact-menu-panel">
+                              <strong>Contact Seller</strong>
+                              {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Cellphone <small>{p.seller_contact_phone}</small></a>}
+                              {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
+                              {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ Instagram ↗</a>}
+                              {p.seller_contact_telegram_url && <a href={p.seller_contact_telegram_url} target="_blank" rel="noopener noreferrer">➤ Telegram ↗</a>}
+                            </div>
+                          </details>
+                        </div>
                       </div>
                       <div className="smp-v2-footer-notices">
                         <button type="button" className="smp-v2-report-button" onClick={()=>void reportProduct(p)}>Report Listing</button>
@@ -2622,16 +2616,16 @@ export default function Home() {
   .smp-v2-courier-list::-webkit-scrollbar{display:none!important}
   .smp-v2-courier-list span{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;min-height:30px!important;margin:0!important;padding:6px 10px!important;border:1px solid #dce2ea!important;border-radius:999px!important;background:#fff!important;color:#26364c!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
 
-  .smp-v2-contact-actions{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:7px;min-width:0;position:relative}
-  .smp-v2-contact-actions>.smp-v2-message-button{width:100%;box-sizing:border-box}
-  .smp-v2-contact-menu{position:relative;min-width:0}
-  .smp-v2-contact-menu-trigger{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:46px;border:1px solid #075ce5;border-radius:11px;background:#075ce5;color:#fff;font-size:19px;font-weight:900;cursor:pointer;list-style:none}
+  .smp-v2-contact-actions{display:grid!important;grid-template-columns:minmax(0,1fr) 42px!important;align-items:stretch!important;gap:7px!important;width:100%!important;height:100%!important;min-width:0!important;position:relative!important}
+  .smp-v2-contact-actions>.smp-v2-message-button,.smp-v2-contact-actions>span.smp-v2-message-button{width:100%!important;min-width:0!important;min-height:46px!important;height:100%!important;box-sizing:border-box!important}
+  .smp-v2-contact-menu{position:relative!important;display:block!important;width:42px!important;min-width:42px!important;min-height:46px!important}
+  .smp-v2-contact-menu-trigger{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;min-height:46px!important;box-sizing:border-box!important;border:1px solid #075ce5!important;border-radius:11px!important;background:#075ce5!important;color:#fff!important;font-size:19px!important;font-weight:900!important;cursor:pointer!important;list-style:none!important}
   .smp-v2-contact-menu-trigger::-webkit-details-marker{display:none}
-  .smp-v2-contact-menu-panel{position:absolute;right:0;bottom:calc(100% + 8px);z-index:50;width:220px;max-width:min(78vw,260px);padding:12px;border:1px solid #dbe5f2;border-radius:13px;background:#fff;box-shadow:0 12px 32px rgba(15,23,42,.2);display:grid;gap:7px}
-  .smp-v2-contact-menu-panel strong{font-size:12px;color:#172033;padding:2px 3px 5px}
-  .smp-v2-contact-menu-panel a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid #e5eaf2;border-radius:9px;background:#f8fafc;color:#174ea6;text-decoration:none;font-size:12px;font-weight:800}
-  .smp-v2-contact-menu-panel a small{color:#64748b;font-size:10px;font-weight:650}
-  @media(max-width:640px){.smp-v2-contact-actions{grid-template-columns:minmax(0,1fr) 40px;gap:6px}.smp-v2-contact-menu-panel{right:0;width:205px}}
+  .smp-v2-contact-menu-panel{position:absolute!important;right:0!important;bottom:calc(100% + 8px)!important;z-index:50!important;width:220px!important;max-width:min(78vw,260px)!important;padding:12px!important;border:1px solid #dbe5f2!important;border-radius:13px!important;background:#fff!important;box-shadow:0 12px 32px rgba(15,23,42,.2)!important;display:grid!important;gap:7px!important}
+  .smp-v2-contact-menu-panel strong{font-size:12px!important;color:#172033!important;padding:2px 3px 5px!important}
+  .smp-v2-contact-menu-panel a{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:9px 10px!important;border:1px solid #e5eaf2!important;border-radius:9px!important;background:#f8fafc!important;color:#174ea6!important;text-decoration:none!important;font-size:12px!important;font-weight:800!important}
+  .smp-v2-contact-menu-panel a small{color:#64748b!important;font-size:10px!important;font-weight:650!important}
+  @media(max-width:640px){.smp-v2-contact-actions{grid-template-columns:minmax(0,1fr) 38px!important;gap:5px!important}.smp-v2-contact-menu{width:38px!important;min-width:38px!important}.smp-v2-contact-menu-panel{right:0!important;width:205px!important}}
 \n  .smp-v2-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:9px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
   .smp-v2-actions .smp-v2-stock-button,
   .smp-v2-actions .smp-v2-message-button,
@@ -2788,6 +2782,13 @@ export default function Home() {
     .smp-v2-actions .smp-v2-stock-button span{font-size:14px!important}
     .smp-v2-actions .smp-v2-message-button svg{width:14px!important;height:14px!important}
   }
+  /* Consistent marketplace action row: equal primary buttons and aligned dropdown. */
+  .smp-v2-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:8px!important}
+  .smp-v2-actions>.smp-v2-stock-button,.smp-v2-actions>.smp-v2-contact-actions{min-width:0!important;width:100%!important;min-height:46px!important;height:100%!important;box-sizing:border-box!important}
+  .smp-v2-actions>.smp-v2-stock-button{align-self:stretch!important}
+  .smp-v2-contact-actions>.smp-v2-message-button,.smp-v2-contact-actions>span.smp-v2-message-button{min-height:46px!important;height:100%!important}
+  @media(max-width:640px){.smp-v2-actions{gap:6px!important}.smp-v2-actions>.smp-v2-stock-button,.smp-v2-actions>.smp-v2-contact-actions{min-height:44px!important}.smp-v2-contact-actions>.smp-v2-message-button,.smp-v2-contact-actions>span.smp-v2-message-button,.smp-v2-contact-menu-trigger{min-height:44px!important}}
+
   /* Clean, brighter white-and-blue product card finish — visual-only overrides. */
   .smp-v2-product-card{
     border-color:#2d78d4!important;
