@@ -7136,3 +7136,114 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
 @media(min-width:641px){
   .marketplace-page .hero-feature-benefits-mobile{display:none!important}
 }
+
+
+/* Definitive phone-only rollback for the December 15 desktop layout edits. */
+@media (max-width: 640px) {
+  /* Marketplace: use the original separate mobile benefits section, not the
+     desktop benefits panel that was moved into the hero. */
+  .marketplace-page .hero-feature-benefits-desktop { display: none !important; }
+  .marketplace-page .hero-feature-benefits-mobile {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 auto 26px !important;
+    padding: 0 18px !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+  .marketplace-page .hero-feature-benefits-mobile .hero-feature-strip {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  .marketplace-page .hero-feature-benefits-mobile .hero-feature {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    gap: 2px 12px !important;
+    min-height: 0 !important;
+    padding: 13px 0 !important;
+    text-align: left !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e5e7eb !important;
+  }
+  .marketplace-page .hero-feature-benefits-mobile .hero-feature svg {
+    grid-column: 1 !important;
+    grid-row: 1 / 3 !important;
+    width: 30px !important;
+    height: 30px !important;
+    margin: 0 !important;
+  }
+  .marketplace-page .hero-feature-benefits-mobile .hero-feature h2 {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    margin: 0 !important;
+    color: #172033 !important;
+    font-size: 13px !important;
+  }
+  .marketplace-page .hero-feature-benefits-mobile .hero-feature p {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    max-width: none !important;
+    margin: 2px 0 0 !important;
+    color: #64748b !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+  .marketplace-page .hero-modern {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: auto !important;
+    min-height: 360px !important;
+    padding: 30px 23px !important;
+    margin-bottom: 18px !important;
+  }
+
+  /* Seller form: undo today's desktop two-column compaction on phones. */
+  .listing-condition-tags-row,
+  .listing-bottom-info-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+  .listing-size-choice-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+  .listing-size-optional {
+    padding: 12px 0 0 !important;
+    border-left: 0 !important;
+    border-top: 1px solid #e5e7eb !important;
+  }
+  .listing-size-conversion-tag {
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  /* Community: keep phone hero compact and centered; desktop stays untouched. */
+  .community-page-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 18px 15px 48px !important;
+  }
+  .community-page-main .community-hero {
+    min-height: 0 !important;
+    padding: 30px 20px !important;
+    border-radius: 18px !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .community-page-main .community-hero h1 {
+    font-size: clamp(34px, 9vw, 48px) !important;
+    letter-spacing: -1px !important;
+  }
+  .community-page-main .community-hero > p:nth-of-type(2) {
+    letter-spacing: 3px !important;
+  }
+}
