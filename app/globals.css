@@ -7655,7 +7655,7 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
 
 /* Mobile seller contact strip: branded, compact, and separate from the
    two primary actions. Desktop keeps its existing contact dropdown. */
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .marketplace-page .smp-desktop-contact-menu { display: none !important; }
   .marketplace-page .smp-v2-actions {
     display: grid !important;
@@ -7736,6 +7736,6 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
   .marketplace-page .smp-contact-link .contact-telegram { color: #229ed9 !important; stroke: #229ed9 !important; }
   .marketplace-page .smp-contact-link .contact-whatsapp { color: #20b15a !important; stroke: #20b15a !important; }
 }
-@media (min-width: 641px) {
+@media (min-width: 761px) {
   .marketplace-page .smp-v2-contact-links { display: none !important; }
 }
