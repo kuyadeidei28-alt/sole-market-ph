@@ -428,7 +428,7 @@ export default function Home() {
     const matchesMaxPrice = !maxPrice || Number(p.price) <= Number(maxPrice);
     const matchesProvince = province === "All Provinces" || normalizeLocationName(sellerProvinceById[p.seller_id] || "") === normalizeLocationName(province);
     const matchesCity = cityMunicipality === "All Cities / Municipalities" || normalizeLocationName(sellerCityById[p.seller_id] || "") === normalizeLocationName(cityMunicipality);
-    return matchesText && matchesCategory && matchesBrand && matchesSidebarCondition && matchesSize && matchesCondition && matchesMinPrice && matchesMaxPrice && matchesProvince && matchesCity && !blockedSellerIds.includes(p.seller_id);
+    return matchesText && matchesCategory && matchesBrand && matchesSize && matchesCondition && matchesMinPrice && matchesMaxPrice && matchesProvince && matchesCity && !blockedSellerIds.includes(p.seller_id);
   }).sort((a, b) => {
     if (sort === "price-low") return Number(a.price) - Number(b.price);
     if (sort === "price-high") return Number(b.price) - Number(a.price);
