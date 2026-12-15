@@ -59,7 +59,7 @@ export default function Seller() {
   const [price, setPrice] = useState("");
   const [shoeCondition, setShoeCondition] = useState("");
   const [sellingTags, setSellingTags] = useState<string[]>([]);
-  const shoeConditions = ["Deadstock", "Brand New", "Like New", "Mint Condition", "Excellent Condition", "Good Condition", "Used / Pre-owned", "B-Grade", "Display Pair"];
+  const shoeConditions = ["Deadstock", "Brand New", "Like New", "Mint Condition", "Excellent Condition", "Good Condition", "Used / Pre-owned", "Display Pair"];
   const availableSellingTags = ["Steal Deal", "Below SRP", "No Box", "OG All", "Sale", "Clearance"];
   const [messenger, setMessenger] = useState("");
   const [courierOptions, setCourierOptions] = useState<string[]>([]);
@@ -345,14 +345,13 @@ export default function Seller() {
               <div className="listing-field listing-field-full listing-size-panel">
                 <div className="listing-size-heading">
                   <span className="listing-size-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 16.5 8.4 11l3.1 2.1 3.2-2.5 2.2 1.2 4.1 4.7c.7.8.1 2-1 2H5c-1.8 0-2.8-1.2-2-2Z"/><path d="m8.4 11 1.2-3.2 2.5 1.8M5.7 17.3h.1m3.1 0h.1m3.1 0h.1m3.1 0h.1"/></svg></span>
-                  <div><label>Available Sizes <em>*</em></label><small>Choose US Men or US Women as your main size. Other systems are optional.</small></div>
-                  <span className="listing-size-conversion-tag"><span aria-hidden="true">↔</span> Smart conversion</span>
+                  <div className="listing-size-heading-copy"><label>Available Sizes <em>*</em></label><small>Choose US Men or US Women as your main size. Other systems are optional.</small></div>
                 </div>
                 <div className="listing-size-choice-layout">
                   <div><span className="listing-size-overline">PRIMARY SIZE</span><div role="group" aria-label="Primary US size system" className="listing-size-systems listing-size-primary-buttons">
                     {primarySizeSystems.map(system => { const selected=selectedSizeSystems.includes(system); const active=activeSizeSystem===system; return <button key={system} type="button" aria-pressed={selected} onClick={()=>{if(!selected)toggleSizeSystem(system);else if(active)toggleSizeSystem(system);else setActiveSizeSystem(system);}} className={active?"listing-size-system active":selected?"listing-size-system selected":"listing-size-system"}>{selected?"✓ ":""}{system}</button>; })}
                   </div></div>
-                  <div className="listing-size-optional"><span className="listing-size-overline">OTHER SIZE OPTIONS <small>(OPTIONAL)</small></span><div role="group" aria-label="Optional size systems" className="listing-size-systems listing-size-optional-buttons">
+                  <div className="listing-size-optional"><div role="group" aria-label="UK, EU, CM and GS size systems" className="listing-size-systems listing-size-optional-buttons">
                     {optionalSizeSystems.map(system => { const selected=selectedSizeSystems.includes(system); const active=activeSizeSystem===system; return <button key={system} type="button" aria-pressed={selected} onClick={()=>{if(!selected)toggleSizeSystem(system);else if(active)toggleSizeSystem(system);else setActiveSizeSystem(system);}} className={active?"listing-size-system active":selected?"listing-size-system selected":"listing-size-system"}>{selected?"✓ ":""}{system}</button>; })}
                   </div></div>
                 </div>
@@ -604,12 +603,12 @@ export default function Seller() {
 
       <style jsx>{`
         .listing-size-panel { padding:16px; border:1px solid #e5e7eb; border-radius:15px; background:linear-gradient(180deg,#fff 0%,#fcfaff 100%); }
-        .listing-size-heading { display:flex; align-items:center; gap:11px; margin-bottom:14px; }
-        .listing-size-heading-icon { display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; border-radius:11px; background:#f3e8ff; color:#7e22ce; }
-        .listing-size-heading-icon svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-        .listing-size-heading label { display:block; margin:0 0 3px; font-size:15px; font-weight:850; color:#111827; }
-        .listing-size-heading small { display:block; color:#64748b; font-size:12px; line-height:1.45; }
-        .listing-size-conversion-tag { margin-left:auto; padding:7px 10px; border-radius:999px; background:#f3e8ff; color:#6b21a8; font-size:11px; font-weight:800; white-space:nowrap; }
+        .listing-size-heading { display:flex; align-items:center; gap:9px; margin-bottom:12px; }
+        .listing-size-heading-icon { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; border-radius:10px; background:#f3e8ff; color:#7e22ce; }
+        .listing-size-heading-icon svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+        .listing-size-heading-copy { min-width:0; display:flex; align-items:baseline; flex-wrap:wrap; column-gap:8px; row-gap:2px; }
+        .listing-size-heading label { display:block; margin:0; font-size:15px; font-weight:850; color:#111827; white-space:nowrap; }
+        .listing-size-heading small { display:block; color:#64748b; font-size:11px; line-height:1.35; }
         .listing-size-choice-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:15px; align-items:start; }
         .listing-size-optional { min-width:0; padding-left:15px; border-left:1px solid #e5e7eb; }
         .listing-size-overline { display:block; margin-bottom:7px; color:#64748b; font-size:10px; font-weight:900; letter-spacing:.07em; }
@@ -634,17 +633,21 @@ export default function Seller() {
         .listing-size-input-hint { display:block; margin-top:5px; color:#b91c1c; font-size:11px; }
         @media(max-width:680px) {
           .listing-size-panel { padding:12px; }
-          .listing-size-heading { flex-wrap:wrap; align-items:flex-start; }
-          .listing-size-conversion-tag { margin-left:49px; margin-top:-6px; }
-          .listing-size-choice-layout { grid-template-columns:1fr; gap:11px; }
-          .listing-size-optional { padding:10px 0 0; border-left:0; border-top:1px solid #e5e7eb; }
+          .listing-size-heading { flex-wrap:nowrap; align-items:center; gap:8px; margin-bottom:10px; }
+          .listing-size-heading-icon { flex-basis:32px; width:32px; height:32px; }
+          .listing-size-heading-copy { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+          .listing-size-heading small { display:none; }
+          .listing-size-choice-layout { grid-template-columns:1fr; gap:8px; }
+          .listing-size-optional { padding:0; border:0; }
+          .listing-size-optional-buttons { display:flex; flex-wrap:nowrap; gap:7px; margin:4px 0 10px; overflow-x:auto; overflow-y:hidden; padding:1px 1px 6px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+          .listing-size-optional-buttons::-webkit-scrollbar { display:none; }
+          .listing-size-optional-buttons .listing-size-system { flex:0 0 66px; min-width:66px; min-height:36px; padding:6px 8px; }
           .listing-size-primary-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); }
-          .listing-size-optional-buttons { grid-template-columns:repeat(4,minmax(0,1fr)); }
           .listing-size-system { min-height:38px; font-size:12px; }
           .listing-size-option { flex:1 0 42px; min-width:40px; min-height:36px; }
           .listing-auto-equivalent-row { grid-template-columns:1fr; gap:6px; }
         }
-        @media(max-width:380px) { .listing-size-optional-buttons,.listing-auto-equivalent-values { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media(max-width:380px) { .listing-auto-equivalent-values { grid-template-columns:repeat(2,minmax(0,1fr)); } }
         .listing-size-systems { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:8px 0 12px; }
         .listing-size-system { min-height:42px; padding:8px 5px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:13px; font-weight:750; cursor:pointer; }
         .listing-size-system.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
