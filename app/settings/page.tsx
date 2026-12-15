@@ -161,7 +161,7 @@ export default function SellerSettingsPage() {
       try { const url = new URL(value); if (!["http:", "https:"].includes(url.protocol)) throw new Error(); }
       catch { setError("Instagram, Telegram, and Viber links must be valid https:// URLs."); return; }
     }
-    const validPhone = (value: string) => !value.trim() || /^\\+?[0-9][0-9\\s().-]{6,24}$/.test(value.trim());
+    const validPhone = (value: string) => !value.trim() || /^\+?[0-9][0-9\s().-]{6,24}$/.test(value.trim());
     if (!validPhone(contactPhone) || !validPhone(contactHotline)) { setError("Enter a valid cellphone number or hotline number."); return; }
     if ((selectedProvince && !selectedCity) || (!selectedProvince && selectedCity)) {
       setError("Please select both Province and City / Municipality, or leave the location unchanged.");
