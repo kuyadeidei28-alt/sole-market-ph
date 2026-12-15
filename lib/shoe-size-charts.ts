@@ -1,4 +1,4 @@
-export type ShoeSizeDisplay = "US" | "UK" | "EU" | "CM";
+export type ShoeSizeDisplay = "US" | "UK" | "EU" | "CM" | "GS";
 export type ShoeSizeGender = "Men" | "Women";
 
 type SizeRow = { men: string; women: string; uk: string; eu: string; cm: string };
@@ -59,6 +59,13 @@ export function getBrandSizeSource(brand: string): string | null {
 export function convertBrandSize(brand: string, gender: ShoeSizeGender, original: string, display: ShoeSizeDisplay): string | null {
   if (display === "US") return original;
   const chart = shoeSizeCharts[brand];
+  if (display === "GS") {
+    if (brand !== "Nike" && brand !== "Jordan") return null;
+    const value = Number(original);
+    if (!Number.isFinite(value)) return null;
+    const gsSize = gender === "Men" ? value : value - 1.5;
+    return gsSize >= 3.5 && gsSize <= 7 ? `${gsSize.toFixed(1).replace(/\\.0$/, "")}Y` : null;
+  }
   if (!chart) return null;
   const row = chart.rows.find(item => item[gender.toLowerCase() as "men" | "women"] === original);
   if (!row) return null;
