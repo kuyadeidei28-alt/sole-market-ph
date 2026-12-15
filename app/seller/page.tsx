@@ -434,7 +434,6 @@ export default function Seller() {
                 </select>
               </div>
               </div>
-              </div>
               <div className="listing-field listing-field-full listing-courier-field">
                 <label>Delivery Options / Available Couriers</label>
                 <small>Choose the couriers you can use to deliver this item. You may select more than one. Your choices will appear on the product listing.</small>
