@@ -64,7 +64,7 @@ export function convertBrandSize(brand: string, gender: ShoeSizeGender, original
     const value = Number(original);
     if (!Number.isFinite(value)) return null;
     const gsSize = gender === "Men" ? value : value - 1.5;
-    return gsSize >= 3.5 && gsSize <= 7 ? `${gsSize.toFixed(1).replace(/\\.0$/, "")}Y` : null;
+    return gsSize >= 3.5 && gsSize <= 7 ? `${gsSize.toFixed(1).replace(/\.0$/, "")}Y` : null;
   }
   if (!chart) return null;
   const row = chart.rows.find(item => item[gender.toLowerCase() as "men" | "women"] === original);
