@@ -288,7 +288,11 @@ export default function Home() {
           seller_avatar_url: avatarMap[row.seller_id] || null,
           seller_video_call_open: videoCallMap[row.seller_id] === true,
           seller_vouch_verification_open: vouchMap[row.seller_id] === true,
-          seller_contact_phone: contactMap[row.seller_id]?.phone || null,\n          seller_contact_hotline: contactMap[row.seller_id]?.hotline || null,\n          seller_contact_instagram_url: contactMap[row.seller_id]?.instagram || null,\n          seller_contact_telegram_url: contactMap[row.seller_id]?.telegram || null,\n          seller_contact_viber_url: contactMap[row.seller_id]?.viber || null
+          seller_contact_phone: contactMap[row.seller_id]?.phone || null,
+          seller_contact_hotline: contactMap[row.seller_id]?.hotline || null,
+          seller_contact_instagram_url: contactMap[row.seller_id]?.instagram || null,
+          seller_contact_telegram_url: contactMap[row.seller_id]?.telegram || null,
+          seller_contact_viber_url: contactMap[row.seller_id]?.viber || null
         })) as Product[]);
 
         // Resolve seller province from the existing public seller directory.
