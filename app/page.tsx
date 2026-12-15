@@ -772,6 +772,17 @@ export default function Home() {
                         {p.messenger_url ? (
                           <div className="smp-v2-contact-actions">
                             <a className="smp-v2-message-button" href={p.messenger_url} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/><path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/></svg>Message Seller ↗</a>
+                            <details className="smp-v2-contact-menu smp-desktop-contact-menu">
+                              <summary className="smp-v2-contact-menu-trigger" aria-label="More contact options" title="Other ways to contact this seller">⌄</summary>
+                              <div className="smp-v2-contact-menu-panel">
+                                <strong>Other ways to contact</strong>
+                                {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Phone <small>{p.seller_contact_phone}</small></a>}
+                                {p.seller_contact_hotline && <a href={`tel:${p.seller_contact_hotline.replace(/[^+0-9]/g, "")}`}>☎ Hotline <small>{p.seller_contact_hotline}</small></a>}
+                                {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ IG ↗</a>}
+                                {p.seller_contact_telegram_url && <a href={p.seller_contact_telegram_url} target="_blank" rel="noopener noreferrer">➤ Telegram ↗</a>}
+                                {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
+                              </div>
+                            </details>
                           </div>
                         ) : <span className="smp-v2-message-button smp-v2-disabled" aria-disabled="true">Seller contact unavailable</span>}
                       </div>
