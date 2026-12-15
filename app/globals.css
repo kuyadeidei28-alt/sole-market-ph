@@ -7565,3 +7565,90 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
     border-radius: 11px !important;
   }
 }
+
+/* Refined mobile marketplace action row: two equal primary buttons and a
+   compact, separate contact-options control. */
+@media (max-width: 640px) {
+  .marketplace-page .smp-v2-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 38px !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+  .marketplace-page .smp-v2-actions > .smp-v2-contact-actions {
+    display: contents !important;
+  }
+  .marketplace-page .smp-v2-actions > .smp-v2-stock-button,
+  .marketplace-page .smp-v2-actions > .smp-v2-contact-actions > .smp-v2-message-button {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 6px 5px !important;
+    border-radius: 10px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    font-family: inherit !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    overflow-wrap: normal !important;
+  }
+  .marketplace-page .smp-v2-actions > .smp-v2-stock-button { grid-column: 1 !important; }
+  .marketplace-page .smp-v2-actions > .smp-v2-contact-actions > .smp-v2-message-button {
+    grid-column: 2 !important;
+  }
+  .marketplace-page .smp-v2-actions > .smp-v2-contact-actions > .smp-v2-message-button svg {
+    flex: 0 0 13px !important;
+    width: 13px !important;
+    height: 13px !important;
+  }
+  .marketplace-page .smp-v2-actions .smp-v2-contact-menu {
+    display: block !important;
+    grid-column: 3 !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+    margin: 0 !important;
+  }
+  .marketplace-page .smp-v2-actions .smp-v2-contact-menu-trigger {
+    display: flex !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+@media (max-width: 380px) {
+  .marketplace-page .smp-v2-actions { grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px !important; gap:5px !important; }
+  .marketplace-page .smp-v2-actions .smp-v2-contact-menu,
+  .marketplace-page .smp-v2-actions .smp-v2-contact-menu-trigger {
+    width:34px !important;min-width:34px !important;max-width:34px !important;
+  }
+  .marketplace-page .smp-v2-actions > .smp-v2-stock-button,
+  .marketplace-page .smp-v2-actions > .smp-v2-contact-actions > .smp-v2-message-button {
+    font-size:9px !important;
+  }
+}
