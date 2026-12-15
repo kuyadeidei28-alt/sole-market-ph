@@ -501,9 +501,8 @@ export default function Home() {
             <p>Discover shoes from sellers around the Philippines. Compare prices, check available sizes, and connect directly with sellers.</p>
             <div className="hero-shopping-actions"><a className="hero-shop-button" href="#listings">Explore On-Hand Listings <span>↓</span></a><Link className="hero-sell-link" href="/seller">Start selling <span>↗</span></Link></div>
           </div>
-        </section>
-        <section className="hero-feature-benefits" aria-label="Why shop with SOLE MARKET PH">
-          <div className="hero-feature-strip">
+          <section className="hero-feature-benefits" aria-label="Why shop with SOLE MARKET PH">
+            <div className="hero-feature-strip">
             <article className="hero-feature">
               <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 53 13v17c0 14-8.5 24.5-21 31C19.5 54.5 11 44 11 30V13L32 5Z"/><path d="m21 31 8 8 16-18"/></svg>
               <h2>Original Items Only</h2>
@@ -519,7 +518,8 @@ export default function Home() {
               <h2>Simple &amp; Direct</h2>
               <p>Contact sellers easily via Messenger.</p>
             </article>
-          </div>
+            </div>
+          </section>
         </section>
 
         <section className="listings-section" id="listings">
