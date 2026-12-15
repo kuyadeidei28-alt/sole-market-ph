@@ -7329,3 +7329,92 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
     line-height: 1.45 !important;
   }
 }
+
+/* Mobile hero cleanup: match the compact three-column benefit layout while
+   keeping every existing heading and sentence unchanged. */
+@media (max-width: 640px) {
+  .marketplace-page .hero-feature-benefits-desktop { display: block !important; }
+  .marketplace-page .hero-feature-benefits-mobile { display: none !important; }
+  .marketplace-page .hero-modern {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 28px 18px 22px !important;
+    margin-bottom: 24px !important;
+  }
+  .marketplace-page .hero-modern .hero-copy {
+    position: relative !important;
+    z-index: 2 !important;
+    max-width: 100% !important;
+  }
+  .marketplace-page .hero-modern .hero-feature-benefits {
+    display: block !important;
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 16px 0 0 !important;
+    border-top: 1px solid rgba(255,255,255,.28) !important;
+    background: transparent !important;
+  }
+  .marketplace-page .hero-modern .hero-feature-strip {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .marketplace-page .hero-modern .hero-feature {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 7px !important;
+    text-align: center !important;
+  }
+  .marketplace-page .hero-modern .hero-feature + .hero-feature {
+    border-left: 1px solid rgba(255,255,255,.28) !important;
+    border-top: 0 !important;
+  }
+  .marketplace-page .hero-modern .hero-feature svg {
+    display: block !important;
+    width: 30px !important;
+    height: 30px !important;
+    margin: 0 0 8px !important;
+    stroke: #35B6FF !important;
+    fill: none !important;
+  }
+  .marketplace-page .hero-modern .hero-feature h2 {
+    display: block !important;
+    min-height: 32px !important;
+    margin: 0 0 6px !important;
+    color: #fff !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+  }
+  .marketplace-page .hero-modern .hero-feature p {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    color: rgba(255,255,255,.9) !important;
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+@media (max-width: 380px) {
+  .marketplace-page .hero-modern { padding-left: 14px !important; padding-right: 14px !important; }
+  .marketplace-page .hero-modern .hero-feature { padding-left: 4px !important; padding-right: 4px !important; }
+  .marketplace-page .hero-modern .hero-feature h2 { font-size: 9px !important; }
+  .marketplace-page .hero-modern .hero-feature p { font-size: 8px !important; }
+}
