@@ -7043,3 +7043,33 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
  body:has(.community-page-main) .site-header .main-nav{gap:10px!important}
  body:has(.community-page-main) .site-header .main-nav a{min-height:40px!important;padding:0 12px!important;font-size:11px!important}
 }
+
+
+/* Responsive isolation: preserve the approved desktop redesign while restoring the prior mobile presentation. */
+.hero-feature-benefits-mobile{display:none!important}
+@media(max-width:640px){
+  .marketplace-page .hero-feature-benefits-desktop{display:none!important}
+  .marketplace-page .hero-feature-benefits-mobile{display:block!important;position:relative!important;width:100%!important;margin:0 0 28px!important;padding:8px 0 16px!important;border:0!important;border-bottom:1px solid #e7edf5!important;background:transparent!important;color:#172033!important}
+  .marketplace-page .hero-feature-benefits-mobile .hero-feature-strip{display:grid!important;grid-template-columns:1fr!important;gap:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:8px 0!important}
+  .marketplace-page .hero-feature-benefits-mobile .hero-feature{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;min-height:0!important;padding:13px 8px!important;text-align:left!important;border:0!important}
+  .marketplace-page .hero-feature-benefits-mobile .hero-feature+.hero-feature{border-top:1px solid #dbe5f2!important}
+  .marketplace-page .hero-feature-benefits-mobile .hero-feature svg{flex:0 0 38px!important;width:38px!important;height:38px!important;margin:0!important;stroke:#168cff!important}
+  .marketplace-page .hero-feature-benefits-mobile .hero-feature h2{margin:0 0 3px!important;color:#172033!important;font-size:14px!important}
+  .marketplace-page .hero-feature-benefits-mobile .hero-feature p{margin:0!important;color:#64748b!important;font-size:12px!important;line-height:1.5!important}
+  .marketplace-page .hero-modern{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;height:auto!important;min-height:360px!important;padding:30px 23px!important;margin-bottom:18px!important}
+  .marketplace-page .hero-modern .hero-copy{max-width:100%!important}
+  .marketplace-page .site-header .header-inner,body:has(.apparel-page) .site-header .header-inner{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;grid-template-areas:"brand actions actions" "nav nav nav"!important;align-items:center!important;column-gap:8px!important;row-gap:10px!important;min-height:0!important}
+  .marketplace-page .site-header .brand,body:has(.apparel-page) .site-header .brand{grid-column:1!important;grid-row:1!important;justify-self:start!important;gap:7px!important;font-size:clamp(12px,3.8vw,16px)!important}
+  .marketplace-page .site-header .header-actions,body:has(.apparel-page) .site-header .header-actions{grid-column:2/4!important;grid-row:1!important;justify-self:end!important;gap:5px!important}
+  .marketplace-page .site-header .main-nav,body:has(.apparel-page) .site-header .main-nav{grid-column:1/-1!important;grid-row:2!important;width:100%!important;justify-content:flex-start!important;gap:7px!important;overflow-x:auto!important}
+  .marketplace-page .site-header .brand-mark-image,body:has(.apparel-page) .site-header .brand-mark-image{width:38px!important;height:38px!important}
+  .marketplace-page .site-header .header-actions .btn,body:has(.apparel-page) .site-header .header-actions .btn{min-height:39px!important;padding:8px 9px!important;font-size:11px!important}
+  body:has(.community-page-main) .site-header .header-inner{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand actions" "nav nav"!important;row-gap:9px!important;min-height:0!important;column-gap:8px!important}
+  body:has(.community-page-main) .site-header .brand{grid-column:1!important;grid-row:1!important;justify-self:start!important}
+  body:has(.community-page-main) .site-header .header-actions{grid-column:2!important;grid-row:1!important;justify-self:end!important}
+  body:has(.community-page-main) .site-header .main-nav{grid-column:1/-1!important;grid-row:2!important;width:100%!important;justify-content:flex-start!important;gap:7px!important;overflow-x:auto!important}
+  .community-page-main{width:100%!important;max-width:100%!important;padding:18px 15px 48px!important}
+  .community-page-main .community-hero{align-items:center!important;justify-content:center!important;text-align:center!important;min-height:340px!important;padding:30px 23px!important;margin:0 0 30px!important;border-radius:18px!important;background:#080808!important;color:#fff!important}
+  .community-page-main .community-hero h1{font-size:clamp(38px,10vw,48px)!important}
+  .community-page-main .community-hero>p:not(:first-child){font-size:13px!important;line-height:1.6!important}
+}
