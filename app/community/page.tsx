@@ -54,7 +54,7 @@ export default function CommunityPage() {
     </header>
 
     <main className="community-page-main" style={{ maxWidth: 980, margin: "0 auto", padding: "32px 20px 64px", boxSizing: "border-box" }}>
-      <section style={{
+      <section className="community-hero" style={{
         background: "#080808",
         color: "#fff",
         borderRadius: 20,
