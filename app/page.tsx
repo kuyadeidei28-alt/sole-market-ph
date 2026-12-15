@@ -87,6 +87,9 @@ export default function Home() {
   const [sidebarConditions, setSidebarConditions] = useState<string[]>([]);
   const [sidebarCategories, setSidebarCategories] = useState<string[]>([]);
   const [sidebarOpenGroups, setSidebarOpenGroups] = useState<Record<string, boolean>>({ brand: true, condition: true, type: true, size: false, price: false, location: false });
+  const [showAllSidebarBrands, setShowAllSidebarBrands] = useState(false);
+  const [showAllSidebarConditions, setShowAllSidebarConditions] = useState(false);
+  const [showAllSidebarTypes, setShowAllSidebarTypes] = useState(false);
   const [sizeFilter, setSizeFilter] = useState("");
   const [sizeDisplaySystems, setSizeDisplaySystems] = useState<Record<string, ShoeSizeDisplay>>({});
   const [conditionFilter, setConditionFilter] = useState("All Conditions");
@@ -363,6 +366,7 @@ export default function Home() {
 
   const brandOptions = useMemo(() => Array.from(new Set(products.map(p => String(p.brand || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)), [products]);
   const activeMobileFilterCount = [category !== "All", brandFilter !== "All Brands", sidebarBrands.length > 0, sidebarConditions.length > 0, sidebarCategories.length > 0, !!sizeFilter.trim(), conditionFilter !== "All Conditions", !!minPrice, !!maxPrice, province !== "All Provinces", cityMunicipality !== "All Cities / Municipalities"].filter(Boolean).length;
+  const sidebarBrandOptions = ["Nike", "Jordan", "adidas", "New Balance", "ASICS", "PUMA", "Converse", "Under Armour", "Vans", "On Cloud", "HOKA", "Onitsuka Tiger", "Salomon", "ANTA", "Li-Ning", "World Balance", "Skechers", "Crocs", "Birkenstock", "Reebok", "Mizuno", "Others"];
   const sidebarConditionOptions = ["Deadstock", "Brand New", "Like New", "Mint Condition", "Excellent Condition", "Good Condition", "Used / Pre-owned"];
   const sidebarCategoryOptions = ["Sneakers", "Runners", "Slides", "Casual", "Basketball Shoes", "Running Shoes", "Lifestyle Shoes", "Training Shoes", "Walking Shoes", "Skateboarding Shoes", "Slides & Sandals", "Formal Shoes", "Others"];
   function toggleSidebarValue(values: string[], setter: (next: string[]) => void, value: string) {
@@ -560,15 +564,15 @@ export default function Home() {
               <div className="marketplace-sidebar-heading"><h3><span aria-hidden="true">☷</span> Filters</h3><button type="button" onClick={clearSidebarFilters}>Clear All</button></div>
               <section className="marketplace-sidebar-group">
                 <button type="button" className="marketplace-sidebar-group-title" onClick={() => setSidebarOpenGroups(v => ({...v,brand:!v.brand}))}>Brand <span>{sidebarOpenGroups.brand?"⌃":"⌄"}</span></button>
-                {sidebarOpenGroups.brand && <div className="marketplace-sidebar-options">{brandOptions.map(name => <label key={name}><input type="checkbox" checked={sidebarBrands.includes(name)} onChange={() => toggleSidebarValue(sidebarBrands,setSidebarBrands,name)}/><span>{name}</span></label>)}</div>}
+                {sidebarOpenGroups.brand && <div className="marketplace-sidebar-options">{sidebarBrandOptions.slice(0, showAllSidebarBrands ? sidebarBrandOptions.length : 5).map(name => <label key={name}><input type="checkbox" checked={sidebarBrands.includes(name)} onChange={() => toggleSidebarValue(sidebarBrands,setSidebarBrands,name)}/><span>{name === "Nike" || name === "Jordan" ? "Nike / Jordan" : name}</span></label>)}{sidebarBrandOptions.length > 5 && <button type="button" className="marketplace-sidebar-see-more" onClick={() => setShowAllSidebarBrands(v => !v)}>{showAllSidebarBrands ? "See Less" : "See More"}</button>}</div>}
               </section>
               <section className="marketplace-sidebar-group">
                 <button type="button" className="marketplace-sidebar-group-title" onClick={() => setSidebarOpenGroups(v => ({...v,condition:!v.condition}))}>Condition <span>{sidebarOpenGroups.condition?"⌃":"⌄"}</span></button>
-                {sidebarOpenGroups.condition && <div className="marketplace-sidebar-options">{sidebarConditionOptions.map(name => <label key={name}><input type="checkbox" checked={sidebarConditions.includes(name)} onChange={() => toggleSidebarValue(sidebarConditions,setSidebarConditions,name)}/><span>{name}</span></label>)}</div>}
+                {sidebarOpenGroups.condition && <div className="marketplace-sidebar-options">{sidebarConditionOptions.slice(0, showAllSidebarConditions ? sidebarConditionOptions.length : 5).map(name => <label key={name}><input type="checkbox" checked={sidebarConditions.includes(name)} onChange={() => toggleSidebarValue(sidebarConditions,setSidebarConditions,name)}/><span>{name}</span></label>)}<button type="button" className="marketplace-sidebar-see-more" onClick={() => setShowAllSidebarConditions(v => !v)}>{showAllSidebarConditions ? "See Less" : "See More"}</button></div>}
               </section>
               <section className="marketplace-sidebar-group">
                 <button type="button" className="marketplace-sidebar-group-title" onClick={() => setSidebarOpenGroups(v => ({...v,type:!v.type}))}>Product Type <span>{sidebarOpenGroups.type?"⌃":"⌄"}</span></button>
-                {sidebarOpenGroups.type && <div className="marketplace-sidebar-options">{sidebarCategoryOptions.map(name => <label key={name}><input type="checkbox" checked={sidebarCategories.includes(name)} onChange={() => toggleSidebarValue(sidebarCategories,setSidebarCategories,name)}/><span>{name}</span></label>)}</div>}
+                {sidebarOpenGroups.type && <div className="marketplace-sidebar-options">{sidebarCategoryOptions.slice(0, showAllSidebarTypes ? sidebarCategoryOptions.length : 5).map(name => <label key={name}><input type="checkbox" checked={sidebarCategories.includes(name)} onChange={() => toggleSidebarValue(sidebarCategories,setSidebarCategories,name)}/><span>{name}</span></label>)}<button type="button" className="marketplace-sidebar-see-more" onClick={() => setShowAllSidebarTypes(v => !v)}>{showAllSidebarTypes ? "See Less" : "See More"}</button></div>}
               </section>
               <section className="marketplace-sidebar-group">
                 <button type="button" className="marketplace-sidebar-group-title" onClick={() => setSidebarOpenGroups(v => ({...v,size:!v.size}))}>Size <span>{sidebarOpenGroups.size?"⌃":"⌄"}</span></button>
@@ -798,6 +802,10 @@ export default function Home() {
       )}
 
 <style jsx>{`  .marketplace-results-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start;margin-top:16px}
+  .marketplace-sidebar-see-more{border:0;background:transparent;padding:2px 0 1px 24px;text-align:left;color:#075ce5;font-size:11px;font-weight:800;cursor:pointer}
+  .marketplace-sidebar-filters{align-self:stretch}
+  @media(min-width:761px){.marketplace-sidebar-filters{position:sticky;top:82px;max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}}
+
   .marketplace-sidebar-filters{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 13px;box-shadow:0 3px 14px rgba(15,23,42,.045)}
   .marketplace-sidebar-heading{display:flex;align-items:center;justify-content:space-between;padding:0 2px 12px;border-bottom:1px solid #edf0f5}
   .marketplace-sidebar-heading h3{margin:0;font-size:17px;font-weight:900;color:#101828;display:flex;align-items:center;gap:8px}
