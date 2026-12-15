@@ -407,8 +407,8 @@ export default function Home() {
   const filtered = useMemo(() => products.filter(p => {
     const searchable = `${p.title} ${p.brand || ""} ${p.description || ""} ${p.category || ""} ${p.seller_name || ""} ${p.seller_account_name || ""}`.toLowerCase();
     const matchesText = searchable.includes(query.toLowerCase().trim());
-    const matchesCategory = category === "All" || p.category === category;
-    const matchesBrand = brandFilter === "All Brands" || normalizeLocationName(p.brand || "") === normalizeLocationName(brandFilter);
+    const matchesCategory = (category === "All" || p.category === category) && (sidebarCategories.length === 0 || sidebarCategories.some(value => normalizeLocationName(p.category || "").includes(normalizeLocationName(value))));
+    const matchesBrand = (brandFilter === "All Brands" || normalizeLocationName(p.brand || "") === normalizeLocationName(brandFilter)) && (sidebarBrands.length === 0 || sidebarBrands.some(value => normalizeLocationName(p.brand || "").includes(normalizeLocationName(value)) || (value === "Nike / Jordan" && /nike|jordan/i.test(p.brand || ""))));
     const requestedSize = sizeFilter.trim().toLowerCase().replace(/\\s+/g, "");
     const matchesSize = !requestedSize || (() => {
       const parts = String(p.size || "").split("|");
@@ -423,7 +423,7 @@ export default function Home() {
       });
     })();
     const productCondition = String(p.shoe_condition || "").toLowerCase();
-    const matchesCondition = conditionFilter === "All Conditions" || productCondition.includes(conditionFilter.toLowerCase());
+    const matchesCondition = (conditionFilter === "All Conditions" || productCondition.includes(conditionFilter.toLowerCase())) && (sidebarConditions.length === 0 || sidebarConditions.some(value => productCondition.includes(value.toLowerCase())));
     const matchesMinPrice = !minPrice || Number(p.price) >= Number(minPrice);
     const matchesMaxPrice = !maxPrice || Number(p.price) <= Number(maxPrice);
     const matchesProvince = province === "All Provinces" || normalizeLocationName(sellerProvinceById[p.seller_id] || "") === normalizeLocationName(province);
