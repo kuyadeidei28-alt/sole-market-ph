@@ -7652,3 +7652,90 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
     font-size:9px !important;
   }
 }
+
+/* Mobile seller contact strip: branded, compact, and separate from the
+   two primary actions. Desktop keeps its existing contact dropdown. */
+@media (max-width: 640px) {
+  .marketplace-page .smp-desktop-contact-menu { display: none !important; }
+  .marketplace-page .smp-v2-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 8px !important;
+    align-items: stretch !important;
+  }
+  .marketplace-page .smp-v2-actions > .smp-v2-stock-button,
+  .marketplace-page .smp-v2-actions > .smp-v2-contact-actions > .smp-v2-message-button {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 6px 5px !important;
+    border-radius: 11px !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+  }
+  .marketplace-page .smp-v2-actions > .smp-v2-contact-actions {
+    display: flex !important;
+    grid-column: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  .marketplace-page .smp-v2-contact-links {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 8px 0 2px !important;
+    padding: 0 !important;
+  }
+  .marketplace-page .smp-contact-link {
+    display: inline-flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    min-height: 48px !important;
+    padding: 5px 2px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #d7dce5 !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    color: #172033 !important;
+    text-decoration: none !important;
+    font-family: inherit !important;
+    font-size: 8px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+  .marketplace-page .smp-contact-link .contact-icon {
+    display: block !important;
+    width: 19px !important;
+    height: 19px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2.1 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+  .marketplace-page .smp-contact-link .contact-phone { color: #64748b !important; fill: #64748b !important; stroke: #64748b !important; }
+  .marketplace-page .smp-contact-link .contact-viber { color: #8b35e8 !important; stroke: #8b35e8 !important; }
+  .marketplace-page .smp-contact-link .contact-instagram { color: #e1306c !important; stroke: #e1306c !important; }
+  .marketplace-page .smp-contact-link .contact-telegram { color: #229ed9 !important; stroke: #229ed9 !important; }
+  .marketplace-page .smp-contact-link .contact-whatsapp { color: #20b15a !important; stroke: #20b15a !important; }
+}
+@media (min-width: 641px) {
+  .marketplace-page .smp-v2-contact-links { display: none !important; }
+}
