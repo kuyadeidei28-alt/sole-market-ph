@@ -11,8 +11,8 @@ export default function Seller() {
   const [brand, setBrand] = useState("Nike");
   const [listingType, setListingType] = useState<"on_hand">("on_hand");
   type ShoeSizeSystem = "US Men" | "US Women" | "UK" | "EU" | "CM" | "GS";
-  const primarySizeSystems: ShoeSizeSystem[] = ["US Men", "US Women"];
-  const optionalSizeSystems: ShoeSizeSystem[] = ["UK", "EU", "CM", "GS"];
+  const primarySizeSystems: ("US Men" | "US Women")[] = ["US Men", "US Women"];
+  const optionalSizeSystems: ("UK" | "EU" | "CM" | "GS")[] = ["UK", "EU", "CM", "GS"];
   const [selectedSizeSystems, setSelectedSizeSystems] = useState<ShoeSizeSystem[]>(["US Men"]);
   const [activeSizeSystem, setActiveSizeSystem] = useState<ShoeSizeSystem>("US Men");
   const [sizeSelections, setSizeSelections] = useState<Record<ShoeSizeSystem, string[]>>({
