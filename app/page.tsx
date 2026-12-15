@@ -119,7 +119,7 @@ export default function Home() {
     }, { root: null, rootMargin: "0px 0px -12% 0px", threshold: 0.01 });
     observer.observe(target);
     return () => observer.disconnect();
-  }, [loading, filtered.length]);
+  }, [loading]);
 
   useEffect(() => {
     let active = true;
