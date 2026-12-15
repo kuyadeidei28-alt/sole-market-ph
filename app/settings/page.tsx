@@ -18,6 +18,11 @@ export default function SellerSettingsPage() {
   const [locationLoadError, setLocationLoadError] = useState("");
   const [bio, setBio] = useState("");
   const [messengerUrl, setMessengerUrl] = useState("");
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactHotline, setContactHotline] = useState("");
+  const [contactInstagram, setContactInstagram] = useState("");
+  const [contactTelegram, setContactTelegram] = useState("");
+  const [contactViber, setContactViber] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [videoCallOpen, setVideoCallOpen] = useState(false);
   const [vouchVerificationOpen, setVouchVerificationOpen] = useState(false);
@@ -69,7 +74,7 @@ export default function SellerSettingsPage() {
       if (authError || !auth.session?.user) { router.replace("/login"); return; }
       const { data, error: profileError } = await supabase
         .from("profiles")
-        .select("display_name,location,bio,messenger_url,avatar_url,video_call_open,vouch_verification_open")
+        .select("display_name,location,bio,messenger_url,avatar_url,video_call_open,vouch_verification_open,contact_phone,contact_hotline,contact_instagram_url,contact_telegram_url,contact_viber_url")
         .eq("id", auth.session?.user.id)
         .maybeSingle();
       if (!alive) return;
@@ -79,6 +84,11 @@ export default function SellerSettingsPage() {
         setLocation(data.location || "");
         setBio(data.bio || "");
         setMessengerUrl(data.messenger_url || "");
+        setContactPhone(data.contact_phone || "");
+        setContactHotline(data.contact_hotline || "");
+        setContactInstagram(data.contact_instagram_url || "");
+        setContactTelegram(data.contact_telegram_url || "");
+        setContactViber(data.contact_viber_url || "");
         setAvatarUrl(data.avatar_url || "");
         setVideoCallOpen(data.video_call_open === true);
         setVouchVerificationOpen(data.vouch_verification_open === true);
@@ -146,6 +156,13 @@ export default function SellerSettingsPage() {
         return;
       }
     }
+    const optionalContactUrls = [contactInstagram, contactTelegram, contactViber].map(value => value.trim()).filter(Boolean);
+    for (const value of optionalContactUrls) {
+      try { const url = new URL(value); if (!["http:", "https:"].includes(url.protocol)) throw new Error(); }
+      catch { setError("Instagram, Telegram, and Viber links must be valid https:// URLs."); return; }
+    }
+    const validPhone = (value: string) => !value.trim() || /^\\+?[0-9][0-9\\s().-]{6,24}$/.test(value.trim());
+    if (!validPhone(contactPhone) || !validPhone(contactHotline)) { setError("Enter a valid cellphone number or hotline number."); return; }
     if ((selectedProvince && !selectedCity) || (!selectedProvince && selectedCity)) {
       setError("Please select both Province and City / Municipality, or leave the location unchanged.");
       return;
@@ -160,6 +177,11 @@ export default function SellerSettingsPage() {
       location: canonicalLocation || null,
       bio: bio.trim() || null,
       messenger_url: messengerUrl.trim() || null,
+      contact_phone: contactPhone.trim() || null,
+      contact_hotline: contactHotline.trim() || null,
+      contact_instagram_url: contactInstagram.trim() || null,
+      contact_telegram_url: contactTelegram.trim() || null,
+      contact_viber_url: contactViber.trim() || null,
       avatar_url: avatarUrl || null,
       video_call_open: videoCallOpen,
       vouch_verification_open: vouchVerificationOpen
@@ -264,7 +286,17 @@ export default function SellerSettingsPage() {
             {location && !selectedProvince && !locationLoadError && <p className="muted" style={{fontSize:12,marginTop:8}}>Your current location is saved as “{location}”. Select the official province and city/municipality above to standardize it for buyer search.</p>}
             <p className="muted" style={{fontSize:12,marginTop:8}}>Saved format: City / Municipality, Province</p>
           </div>
-          <div className="field"><label htmlFor="messenger">Messenger Link</label><input id="messenger" type="url" maxLength={500} value={messengerUrl} onChange={e=>setMessengerUrl(e.target.value)} placeholder="https://m.me/yourpage" /></div>
+          <div className="field"><label htmlFor="messenger">Messenger Link (Primary)</label><input id="messenger" type="url" maxLength={500} value={messengerUrl} onChange={e=>setMessengerUrl(e.target.value)} placeholder="https://m.me/yourpage" /><small className="muted">Messenger remains the main contact method shown on your listings.</small></div>
+          <section className="seller-transaction-preferences" aria-labelledby="other-contact-heading">
+            <h2 id="other-contact-heading">Other Contact Options (Optional)</h2>
+            <p className="muted">Add only the contact methods you want buyers to see. These options appear under the Contact Seller dropdown; Messenger remains the primary button.</p>
+            <div className="field"><label htmlFor="contact-phone">Cellphone Number</label><input id="contact-phone" type="tel" maxLength={30} value={contactPhone} onChange={e=>setContactPhone(e.target.value)} placeholder="+63 9XX XXX XXXX" /></div>
+            <div className="field"><label htmlFor="contact-hotline">Business Hotline</label><input id="contact-hotline" type="tel" maxLength={30} value={contactHotline} onChange={e=>setContactHotline(e.target.value)} placeholder="(02) XXXX XXXX" /></div>
+            <div className="field"><label htmlFor="contact-instagram">Instagram Profile Link</label><input id="contact-instagram" type="url" maxLength={500} value={contactInstagram} onChange={e=>setContactInstagram(e.target.value)} placeholder="https://instagram.com/yourusername" /></div>
+            <div className="field"><label htmlFor="contact-telegram">Telegram Link</label><input id="contact-telegram" type="url" maxLength={500} value={contactTelegram} onChange={e=>setContactTelegram(e.target.value)} placeholder="https://t.me/yourusername" /></div>
+            <div className="field"><label htmlFor="contact-viber">Viber Link</label><input id="contact-viber" type="url" maxLength={500} value={contactViber} onChange={e=>setContactViber(e.target.value)} placeholder="https://..." /></div>
+            <p className="muted preference-disclaimer">Only the details you save here are shared publicly with buyers. Leave a field blank to hide that contact option.</p>
+          </section>
           <section className="seller-transaction-preferences" aria-labelledby="transaction-preferences-heading">
             <h2 id="transaction-preferences-heading">Seller Transaction Preferences</h2>
             <p className="muted">Let buyers know whether you are open to a quick video call or vouch verification before a deal. These choices appear publicly on your marketplace listings and seller collection.</p>
