@@ -3,25 +3,38 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { convertBrandSize, getBrandSizeSource } from "@/lib/shoe-size-charts";
 
 export default function Seller() {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Basketball Shoes");
   const [brand, setBrand] = useState("Nike");
   const [listingType, setListingType] = useState<"on_hand">("on_hand");
-  type ShoeSizeSystem = "US Men" | "US Women" | "EU" | "UK";
+  type ShoeSizeSystem = "US Men" | "US Women" | "UK" | "EU" | "CM" | "GS";
+  const primarySizeSystems: ShoeSizeSystem[] = ["US Men", "US Women"];
+  const optionalSizeSystems: ShoeSizeSystem[] = ["UK", "EU", "CM", "GS"];
   const [selectedSizeSystems, setSelectedSizeSystems] = useState<ShoeSizeSystem[]>(["US Men"]);
   const [activeSizeSystem, setActiveSizeSystem] = useState<ShoeSizeSystem>("US Men");
   const [sizeSelections, setSizeSelections] = useState<Record<ShoeSizeSystem, string[]>>({
-    "US Men": [], "US Women": [], EU: [], UK: []
+    "US Men": [], "US Women": [], UK: [], EU: [], CM: [], GS: []
   });
   const [customSize, setCustomSize] = useState("");
   const standardSizes: Record<ShoeSizeSystem, string[]> = {
-    "US Men": Array.from({ length: 23 }, (_, i) => String(4 + i * 0.5)),
-    "US Women": Array.from({ length: 17 }, (_, i) => String(5 + i * 0.5)),
-    EU: Array.from({ length: 16 }, (_, i) => String(35 + i)),
-    UK: Array.from({ length: 23 }, (_, i) => String(3 + i * 0.5))
+    "US Men": Array.from({ length: 27 }, (_, i) => String(4 + i * 0.5)),
+    "US Women": Array.from({ length: 25 }, (_, i) => String(5 + i * 0.5)),
+    UK: Array.from({ length: 27 }, (_, i) => String(3 + i * 0.5)),
+    EU: Array.from({ length: 21 }, (_, i) => String(35 + i)),
+    CM: Array.from({ length: 31 }, (_, i) => (20 + i * 0.5).toFixed(1).replace(/\.0$/, "")),
+    GS: Array.from({ length: 8 }, (_, i) => (3.5 + i * 0.5).toFixed(1).replace(/\.0$/, "") + "Y")
   };
+  const hasVerifiedSizeChart = !!getBrandSizeSource(brand);
+  const automaticSizeGroups = primarySizeSystems.filter(system => sizeSelections[system].length > 0).map(system => {
+    const gender = system === "US Men" ? "Men" as const : "Women" as const;
+    return { system, values: sizeSelections[system], equivalents: optionalSizeSystems.map(target => ({
+      system: target,
+      values: sizeSelections[system].map(value => convertBrandSize(brand, gender, value, target)).filter((value): value is string => !!value)
+    })) };
+  });
   const allSelectedSizes = selectedSizeSystems.flatMap(system => sizeSelections[system]);
   const groupedSelectedSizes = selectedSizeSystems.filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sizeSelections[system].join(", "));
   function toggleSizeSystem(system: ShoeSizeSystem) {
@@ -250,7 +263,7 @@ export default function Seller() {
       setMessage("");
       setSuccessStatus(createdProduct?.status === "approved" ? "approved" : "pending");
 
-      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setListingType("on_hand"); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], EU: [], UK: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
+      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setListingType("on_hand"); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], UK: [], EU: [], CM: [], GS: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
  setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
@@ -327,36 +340,33 @@ export default function Seller() {
                 <select id="listing-brand" required value={brand} onChange={e => setBrand(e.target.value)}>
                   <option>Nike</option><option>Jordan</option><option>adidas</option><option>New Balance</option><option>ASICS</option><option>PUMA</option><option>Converse</option><option>Under Armour</option><option>Vans</option><option>Others</option>
                 </select>
-                <small>Brand-specific conversions are shown when a verified chart is available.</small>
+                <small>The selected brand's verified size chart is used for automatic equivalents when available.</small>
               </div>
-              <div className="listing-field listing-field-full">
-                <label>Available Sizes <em>*</em></label>
-                <small style={{display:"block",marginBottom:10}}>Select the actual available sizes. Choose Men, Women, or both.</small>
-                <div role="group" aria-label="Select shoe size systems" className="listing-size-systems">
-                  {(["US Men", "US Women"] as const).map(system => {
-                    const selected = selectedSizeSystems.includes(system);
-                    const active = activeSizeSystem === system;
-                    return <button key={system} type="button" aria-pressed={selected} onClick={() => {
-                      if (!selected) toggleSizeSystem(system);
-                      else if (active) toggleSizeSystem(system);
-                      else setActiveSizeSystem(system);
-                    }} className={active ? "listing-size-system active" : selected ? "listing-size-system selected" : "listing-size-system"}>{selected ? "✓ " : ""}{system}</button>;
-                  })}
+              <div className="listing-field listing-field-full listing-size-panel">
+                <div className="listing-size-heading">
+                  <span className="listing-size-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 16.5 8.4 11l3.1 2.1 3.2-2.5 2.2 1.2 4.1 4.7c.7.8.1 2-1 2H5c-1.8 0-2.8-1.2-2-2Z"/><path d="m8.4 11 1.2-3.2 2.5 1.8M5.7 17.3h.1m3.1 0h.1m3.1 0h.1m3.1 0h.1"/></svg></span>
+                  <div><label>Available Sizes <em>*</em></label><small>Choose US Men or US Women as your main size. Other systems are optional.</small></div>
+                  <span className="listing-size-conversion-tag"><span aria-hidden="true">↔</span> Smart conversion</span>
                 </div>
-                <small style={{display:"block",marginBottom:8,color:"#64748b",fontWeight:700}}>{activeSizeSystem} sizes</small>
-                <div ref={sizeSliderRef} className="listing-size-grid" role="group" aria-label={activeSizeSystem + " sizes; swipe horizontally to browse"} style={{display:"flex",flexWrap:"nowrap",gap:8,width:"100%",maxWidth:"100%",overflowX:"auto",overflowY:"hidden",padding:"2px 1px 10px",scrollSnapType:"x mandatory",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
-                  {standardSizes[activeSizeSystem].map(value => {
-                    const active = sizeSelections[activeSizeSystem].includes(value);
-                    return <button key={value} type="button" aria-pressed={active} onClick={() => setSizeSelections(current => ({ ...current, [activeSizeSystem]: active ? current[activeSizeSystem].filter(item => item !== value) : [...current[activeSizeSystem], value] }))} className={active ? "listing-size-option active" : "listing-size-option"} style={{flex:"0 0 54px",width:54,minWidth:54,flexShrink:0,scrollSnapAlign:"start"}}>{value}{active && <span aria-hidden="true"> ✓</span>}</button>;
-                  })}
+                <div className="listing-size-choice-layout">
+                  <div><span className="listing-size-overline">PRIMARY SIZE</span><div role="group" aria-label="Primary US size system" className="listing-size-systems listing-size-primary-buttons">
+                    {primarySizeSystems.map(system => { const selected=selectedSizeSystems.includes(system); const active=activeSizeSystem===system; return <button key={system} type="button" aria-pressed={selected} onClick={()=>{if(!selected)toggleSizeSystem(system);else if(active)toggleSizeSystem(system);else setActiveSizeSystem(system);}} className={active?"listing-size-system active":selected?"listing-size-system selected":"listing-size-system"}>{selected?"✓ ":""}{system}</button>; })}
+                  </div></div>
+                  <div className="listing-size-optional"><span className="listing-size-overline">OTHER SIZE OPTIONS <small>(OPTIONAL)</small></span><div role="group" aria-label="Optional size systems" className="listing-size-systems listing-size-optional-buttons">
+                    {optionalSizeSystems.map(system => { const selected=selectedSizeSystems.includes(system); const active=activeSizeSystem===system; return <button key={system} type="button" aria-pressed={selected} onClick={()=>{if(!selected)toggleSizeSystem(system);else if(active)toggleSizeSystem(system);else setActiveSizeSystem(system);}} className={active?"listing-size-system active":selected?"listing-size-system selected":"listing-size-system"}>{selected?"✓ ":""}{system}</button>; })}
+                  </div></div>
                 </div>
-                <small style={{display:"block",marginTop:8,marginBottom:-3}}>Custom size for: <strong>{activeSizeSystem}</strong></small>
-                <div className="listing-custom-size">
-                  <input aria-label="Custom shoe size" inputMode="decimal" value={customSize} onChange={e => setCustomSize(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addCustomSize(); } }} placeholder="Add custom size (e.g. 17, 18, 18.5)" />
-                  <button type="button" onClick={addCustomSize} disabled={!customSize.trim()}>+ Add</button>
+                <div className="listing-size-auto-note" role="note"><span className="listing-size-auto-icon" aria-hidden="true">↻</span><span><strong>Automatic conversion:</strong> Select a US size to preview equivalent UK, EU, CM and GS sizes using the selected brand's chart. You can still manually select other size systems above.</span></div>
+                <div className="listing-size-chart-status" role="status"><span className={hasVerifiedSizeChart?"listing-chart-status-dot ready":"listing-chart-status-dot"}/>{hasVerifiedSizeChart?"Verified size chart available for the selected brand.":"A verified size chart is not available for this selection. Automatic equivalents will be shown as unavailable."}</div>
+                <div className="listing-size-active-label">{activeSizeSystem} sizes</div>
+                <div ref={sizeSliderRef} className="listing-size-grid" role="group" aria-label={activeSizeSystem+" sizes; swipe horizontally to browse"}>
+                  {standardSizes[activeSizeSystem].map(value=>{const active=sizeSelections[activeSizeSystem].includes(value);return <button key={value} type="button" aria-pressed={active} onClick={()=>setSizeSelections(current=>({...current,[activeSizeSystem]:active?current[activeSizeSystem].filter(item=>item!==value):[...current[activeSizeSystem],value]}))} className={active?"listing-size-option active":"listing-size-option"}>{value}{active&&<span aria-hidden="true"> ✓</span>}</button>;})}
                 </div>
-                {customSize.trim() && !/^\d+(?:\.\d+)?$/.test(customSize.trim()) && <small style={{color:"#B91C1C"}}>Enter a number only, such as 17 or 18.5.</small>}
-                <div className="listing-selected-sizes"><strong>Selected:</strong> {groupedSelectedSizes.length ? groupedSelectedSizes.join("  |  ") : "No sizes selected yet"}</div>
+                {automaticSizeGroups.length>0&&<div className="listing-auto-equivalents">{automaticSizeGroups.map(group=><div className="listing-auto-equivalent-row" key={group.system}><strong>{group.system}: {group.values.join(", ")}</strong><div className="listing-auto-equivalent-values">{group.equivalents.map(item=><span key={item.system}><b>{item.system}</b>{item.values.length?item.values.join(", "):"—"}</span>)}</div></div>)}</div>}
+                <div className="listing-custom-size-heading">Custom size for <strong>{activeSizeSystem}</strong></div>
+                <div className="listing-custom-size"><input aria-label="Custom shoe size" inputMode="decimal" value={customSize} onChange={e=>setCustomSize(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();addCustomSize();}}} placeholder={activeSizeSystem==="GS"?"Enter a size (e.g. 3.5Y, 4Y)":"Enter a size (e.g. 17, 18, 18.5)"}/><button type="button" onClick={addCustomSize} disabled={!customSize.trim()}><span aria-hidden="true">＋</span> Add</button></div>
+                {customSize.trim()&&!/^\\d+(?:\\.\\d+)?Y?$/i.test(customSize.trim())&&<small className="listing-size-input-hint">Enter a valid size, such as 17, 18.5 or 4Y.</small>}
+                <div className="listing-selected-sizes"><strong>Selected sizes:</strong> {groupedSelectedSizes.length?groupedSelectedSizes.join("  |  "):"No sizes selected yet"}</div>
               </div>
               <div className="listing-field">
                 <label htmlFor="listing-price">Price in PHP <em>*</em></label>
@@ -584,6 +594,48 @@ export default function Seller() {
       )}
 
       <style jsx>{`
+        .listing-size-panel { padding:16px; border:1px solid #e5e7eb; border-radius:15px; background:linear-gradient(180deg,#fff 0%,#fcfaff 100%); }
+        .listing-size-heading { display:flex; align-items:center; gap:11px; margin-bottom:14px; }
+        .listing-size-heading-icon { display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; border-radius:11px; background:#f3e8ff; color:#7e22ce; }
+        .listing-size-heading-icon svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+        .listing-size-heading label { display:block; margin:0 0 3px; font-size:15px; font-weight:850; color:#111827; }
+        .listing-size-heading small { display:block; color:#64748b; font-size:12px; line-height:1.45; }
+        .listing-size-conversion-tag { margin-left:auto; padding:7px 10px; border-radius:999px; background:#f3e8ff; color:#6b21a8; font-size:11px; font-weight:800; white-space:nowrap; }
+        .listing-size-choice-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:15px; align-items:start; }
+        .listing-size-optional { min-width:0; padding-left:15px; border-left:1px solid #e5e7eb; }
+        .listing-size-overline { display:block; margin-bottom:7px; color:#64748b; font-size:10px; font-weight:900; letter-spacing:.07em; }
+        .listing-size-overline small { font-size:10px; font-weight:650; letter-spacing:0; }
+        .listing-size-primary-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .listing-size-optional-buttons { grid-template-columns:repeat(4,minmax(0,1fr)); }
+        .listing-size-auto-note { display:flex; gap:9px; align-items:flex-start; margin:13px 0 9px; padding:10px 12px; border:1px solid #eadcff; border-radius:11px; background:#faf5ff; color:#581c87; font-size:12px; line-height:1.5; }
+        .listing-size-auto-icon { display:grid; place-items:center; flex:0 0 23px; width:23px; height:23px; border-radius:50%; background:#7e22ce; color:white; font-size:17px; font-weight:800; }
+        .listing-size-chart-status { display:flex; align-items:center; gap:7px; margin:0 0 12px; color:#64748b; font-size:11px; line-height:1.4; }
+        .listing-chart-status-dot { width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:#f59e0b; }
+        .listing-chart-status-dot.ready { background:#16a34a; }
+        .listing-size-active-label { margin:0 0 7px; color:#334155; font-size:12px; font-weight:850; }
+        .listing-size-grid { display:flex; flex-wrap:wrap; gap:7px; width:100%; max-width:100%; padding:2px 1px 9px; }
+        .listing-size-option { flex:1 0 52px; min-width:48px; min-height:38px; padding:6px 4px; border:1px solid #d1d5db; border-radius:9px; background:#fff; color:#172033; font-size:12px; font-weight:750; cursor:pointer; }
+        .listing-size-option.active { border:1.5px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
+        .listing-auto-equivalents { display:grid; gap:7px; margin:4px 0 12px; padding:10px; border:1px solid #e9d5ff; border-radius:11px; background:#fcfaff; }
+        .listing-auto-equivalent-row { display:grid; grid-template-columns:minmax(110px,.8fr) minmax(0,2fr); gap:10px; align-items:center; color:#581c87; font-size:11px; }
+        .listing-auto-equivalent-values { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+        .listing-auto-equivalent-values span { display:grid; gap:2px; padding:5px 4px; border:1px solid #e9d5ff; border-radius:7px; background:white; text-align:center; color:#334155; overflow-wrap:anywhere; }
+        .listing-auto-equivalent-values b { color:#7e22ce; font-size:9px; }
+        .listing-custom-size-heading { margin:5px 0 0; color:#64748b; font-size:11px; }
+        .listing-size-input-hint { display:block; margin-top:5px; color:#b91c1c; font-size:11px; }
+        @media(max-width:680px) {
+          .listing-size-panel { padding:12px; }
+          .listing-size-heading { flex-wrap:wrap; align-items:flex-start; }
+          .listing-size-conversion-tag { margin-left:49px; margin-top:-6px; }
+          .listing-size-choice-layout { grid-template-columns:1fr; gap:11px; }
+          .listing-size-optional { padding:10px 0 0; border-left:0; border-top:1px solid #e5e7eb; }
+          .listing-size-primary-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); }
+          .listing-size-optional-buttons { grid-template-columns:repeat(4,minmax(0,1fr)); }
+          .listing-size-system { min-height:38px; font-size:12px; }
+          .listing-size-option { flex:1 0 42px; min-width:40px; min-height:36px; }
+          .listing-auto-equivalent-row { grid-template-columns:1fr; gap:6px; }
+        }
+        @media(max-width:380px) { .listing-size-optional-buttons,.listing-auto-equivalent-values { grid-template-columns:repeat(2,minmax(0,1fr)); } }
         .listing-size-systems { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:8px 0 12px; }
         .listing-size-system { min-height:42px; padding:8px 5px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:13px; font-weight:750; cursor:pointer; }
         .listing-size-system.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
