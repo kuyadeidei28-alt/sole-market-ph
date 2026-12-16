@@ -2140,11 +2140,7 @@ export default function Home() {
     text-decoration-thickness:1.5px!important;
     text-decoration-color:#64748b!important;
   }
-
-
-      `}
-      
-  /* Mobile marketplace controls: remove the duplicate sort outline and align all three controls. */
+/* Mobile marketplace controls: remove the duplicate sort outline and align all three controls. */
   @media (max-width:640px) {
     .marketplace-page .mobile-filter-controls {
       display:grid!important;
@@ -2227,6 +2223,10 @@ export default function Home() {
     }
   }
 
+
+
+      `}
+      
 </style>
 
       <section className="marketplace-about-accordion" aria-label="Who We Are" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"10px 22px 0",background:"#FFFFFF",color:"#172033"}}>
