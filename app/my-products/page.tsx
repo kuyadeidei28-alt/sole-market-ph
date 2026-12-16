@@ -503,15 +503,26 @@ export default function MyProducts() {
             <span className="seller-brand-mark" aria-hidden="true">SM</span>
             <span>SOLE MARKET <span>PH</span></span>
           </div>
-          <Link className="seller-dashboard-link" href="/dashboard">▦ Seller Dashboard</Link>
+          <span className="seller-dashboard-link">Seller Collection</span>
         </div>
-        <button
-          className="mobile-menu-button"
-          onClick={() => setMobileMenuOpen(true)}
-          aria-label="Open navigation menu"
-        >
-          ☰ Menu
-        </button>
+        <section className="seller-profile" aria-label="Seller profile">
+          <div className="seller-avatar">
+            {sellerProfile?.avatar_url ? <img src={sellerProfile.avatar_url} alt="Your seller profile" /> : <span>{(sellerProfile?.display_name || "S").slice(0,1).toUpperCase()}</span>}
+          </div>
+          <div className="seller-profile-copy">
+            <span className="seller-profile-eyebrow">SELLER PROFILE</span>
+            <h2>{sellerProfile?.display_name || "SOLE MARKET PH Seller"}</h2>
+            <p className="seller-profile-location">⌖ {sellerProfile?.location || "Sneaker seller"} <span style={{color:"#8b9bb5"}}>·</span> <strong style={{color:"#c4b5fd"}}>My collection</strong></p>
+            {sellerProfile?.bio && <small className="seller-profile-bio">{sellerProfile.bio}</small>}
+            {(sellerProfile?.video_call_open || sellerProfile?.vouch_verification_open) && (
+              <div className="seller-profile-prefs">
+                {sellerProfile.video_call_open && <span>▣ VIDEO CALL: YES</span>}
+                {sellerProfile.vouch_verification_open && <span>✓ VOUCH: YES</span>}
+              </div>
+            )}
+          </div>
+          <small className="seller-profile-reminder"><span>ⓘ</span><span>Manage your listings here. Product edits and listing changes may require admin review before appearing in the marketplace.</span></small>
+        </section>
 
         <div className="seller-header-row">
           <div>
@@ -538,16 +549,18 @@ export default function MyProducts() {
             >
               ＋ Post a Product
             </Link>
-            <Link
-              className="share-stock-button"
-              href="/share-store"
-              aria-label="Open Share Your Available Stock tools"
-              style={{background:"linear-gradient(110deg,#5b16c8,#8b12d9)",border:"1.5px solid #d58aff",color:"#fff",boxShadow:"0 5px 16px rgba(155,40,220,.2)",borderRadius:"13px",padding:"11px 12px",minHeight:"52px",display:"inline-flex",alignItems:"center",justifyContent:"center",gap:"9px",fontSize:"14px",fontWeight:800,lineHeight:1.2,textDecoration:"none",boxSizing:"border-box",width:"100%",minWidth:0,whiteSpace:"normal",textAlign:"center"}}
-            >
-              <span aria-hidden="true">♧</span> Share Available Stock
-            </Link>
+
           </div>
         </div>
+
+        <div className="seller-collection-share">
+          <div className="seller-collection-share-copy">
+            <span aria-hidden="true" style={{display:"grid",placeItems:"center",width:34,height:34,flex:"0 0 34px",borderRadius:10,background:"rgba(168,85,247,.18)",color:"#e9d5ff",fontSize:22}}>↗</span>
+            <div><strong>Share Collection Link</strong><small>Share your available stock with buyers</small></div>
+          </div>
+          <button type="button" onClick={() => void copyCollectionLink()}>▣ Copy Link</button>
+        </div>
+        {copyNotice && <div className="copy-notice" role="status" aria-live="polite">{copyNotice}</div>}
 
         <div className="stats-grid">
           {[
@@ -602,8 +615,8 @@ export default function MyProducts() {
         )}
 
         <div className="listing-heading">
-          <h2>Your Listings</h2>
-          <span className="listing-count">{filteredProducts.length} shown</span>
+          <div><h2>My Product Collection</h2><p>Browse and manage your approved, pending, and rejected listings.</p></div>
+          <span className="listing-count">{filteredProducts.length} pairs</span>
         </div>
 
         {filteredProducts.length === 0 ? (
@@ -670,13 +683,11 @@ export default function MyProducts() {
                   </span>
 
                   <h3>{product.title}</h3>
-                  <p style={{ color: "#64748B" }}>{product.brand}</p>
-                  <p className="product-meta">Listing Type: {product.listing_type === "pre_order" ? "PRE-ORDER" : "ON HAND"}</p>
+                  <p className="product-brand">{product.brand}</p>
+                  <span className="product-listing-type">{product.listing_type === "pre_order" ? "PRE-ORDER" : "ON-HAND"}</span>
                   {product.listing_type === "pre_order" && <p className="product-meta">Estimated Arrival: {product.estimated_arrival ? new Date(product.estimated_arrival + "T00:00:00").toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" }) : "Not provided"}</p>}
 
-                  <p className="seller-name">
-                    Seller: {product.seller_name || "Seller"}
-                  </p>
+                  <p className="seller-name">Seller: {product.seller_name || "Seller"}</p>
 
                   <div className="product-price">
                     ₱{Number(product.price).toLocaleString("en-PH")}
@@ -691,7 +702,7 @@ export default function MyProducts() {
                     onClick={() => editing?.id === product.id ? setEditing(null) : openProductEditor(product)}
                     type="button"
                   >
-                    {editing?.id === product.id ? "✕ Close Editor" : "✎ Edit"}
+                    {editing?.id === product.id ? "✕ Close Editor" : "✎ Edit Product"}
                   </button>
                   <button
                     className="action-button manage-product-action"
