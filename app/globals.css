@@ -7739,3 +7739,22 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
 @media (min-width: 761px) {
   .marketplace-page .smp-v2-contact-links { display: none !important; }
 }
+
+
+/* Compact account menu: keep it above the hero and align with the post button. */
+.site-header{position:relative!important;z-index:1000!important;overflow:visible!important}
+.site-header .header-inner{overflow:visible!important}
+.site-header .header-actions{align-items:center!important;gap:10px!important}
+.site-header .header-actions>.btn{order:1!important;min-height:43px!important;height:43px!important;padding:0 14px!important;font-size:13px!important;border-radius:12px!important}
+.site-header .header-actions>.account-menu{order:2!important;position:relative!important;display:inline-flex!important;align-items:center!important;z-index:1002!important}
+.site-header .account-menu>summary{list-style:none!important;display:grid!important;place-items:center!important;width:43px!important;height:43px!important;min-height:43px!important;padding:0!important;border:1.5px solid #075ce5!important;border-radius:12px!important;background:#fff!important;color:#075ce5!important;cursor:pointer!important}
+.site-header .account-menu>summary::-webkit-details-marker{display:none!important}
+.site-header .account-menu>summary svg{display:block!important;width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.site-header .account-menu-panel{position:absolute!important;right:0!important;top:calc(100% + 8px)!important;z-index:1005!important;width:190px!important;max-width:min(190px,calc(100vw - 28px))!important;padding:6px!important;display:flex!important;flex-direction:column!important;gap:2px!important;background:#fff!important;border:1px solid #dbe3ef!important;border-radius:12px!important;box-shadow:0 12px 28px rgba(15,23,42,.18)!important}
+.site-header .account-menu-panel>a,.site-header .account-menu-panel>button{display:flex!important;align-items:center!important;width:100%!important;min-height:40px!important;padding:9px 11px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#172033!important;text-align:left!important;text-decoration:none!important;font:inherit!important;font-size:13px!important;font-weight:750!important;white-space:nowrap!important;cursor:pointer!important}
+.site-header .account-menu-panel>a:hover,.site-header .account-menu-panel>button:hover{background:#eff6ff!important;color:#075ce5!important}
+@media(max-width:640px){
+ .site-header .header-actions{gap:8px!important}
+ .site-header .header-actions>.btn{height:43px!important;min-height:43px!important;padding:0 12px!important;font-size:12px!important}
+ .site-header .account-menu>summary{width:43px!important;height:43px!important;min-height:43px!important}
+}
