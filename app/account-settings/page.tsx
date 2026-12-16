@@ -103,10 +103,14 @@ export default function AccountSettingsPage() {
           {error && <p role="alert" style={{ margin: 0, padding: 12, borderRadius: 10, background: "#fff1f0", color: "#b42318", fontSize: 13 }}>{error}</p>}
           {message && <p role="status" style={{ margin: 0, padding: 12, borderRadius: 10, background: "#eaf8ef", color: "#067647", fontSize: 13 }}>{message}</p>}
 
-          <Link href="/settings" className="account-settings-card seller-profile-card" style={{ ...cardStyle, borderColor: "#a8ccff", background: "#f7fbff" }}>
-            <span className="account-settings-icon" style={iconBox}><Icon name="store"/></span>
-            <span className="account-settings-card-copy" style={copyStyle}><strong style={titleStyle}>Seller Profile</strong><small style={descStyle}>View or edit your existing store details, profile photo, location and contact options.</small></span>
-            <span className="account-settings-chevron" style={chevronStyle} aria-hidden="true">›</span>
+          <Link href="/settings" className="account-settings-card seller-profile-card" style={{ ...cardStyle, position: "relative", overflow: "hidden", minHeight: 142, padding: "22px 18px", gap: 15, border: "1px solid rgba(255,255,255,.72)", borderRadius: 22, background: "linear-gradient(112deg, #4b0c91 0%, #a500b9 48%, #f34a48 100%)", color: "#fff", boxShadow: "0 12px 26px rgba(155, 28, 160, .19)" }}>
+            <span className="account-settings-icon" style={{ ...iconBox, position: "relative", zIndex: 1, flex: "0 0 58px", width: 58, height: 58, borderRadius: 17, background: "rgba(255,255,255,.97)", color: "#7100a8" }}><Icon name="store"/></span>
+            <span className="account-settings-card-copy" style={{ ...copyStyle, position: "relative", zIndex: 1, gap: 7 }}>
+              <strong style={{ ...titleStyle, color: "#fff", fontSize: 20, lineHeight: 1.15 }}>Seller Profile</strong>
+              <small style={{ ...descStyle, color: "rgba(255,255,255,.93)", fontSize: 13, lineHeight: 1.45 }}>View or edit your store details, profile photo, location and contact options.</small>
+            </span>
+            <span className="account-settings-chevron" style={{ ...chevronStyle, position: "relative", zIndex: 1, color: "#fff", fontSize: 31 }} aria-hidden="true">↗</span>
+            <span aria-hidden="true" style={{ position: "absolute", right: 12, bottom: -13, fontSize: 55, lineHeight: 1, opacity: .88, filter: "drop-shadow(0 2px 2px rgba(0,0,0,.12))", pointerEvents: "none" }}>🌴</span>
           </Link>
 
           <div className="account-settings-card email-card" style={cardStyle}>
