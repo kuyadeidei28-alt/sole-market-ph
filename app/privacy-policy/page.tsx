@@ -60,6 +60,15 @@ const sections = [
     </>
   },
   {
+    id: "legal-compliance",
+    title: "Applicable Philippine Laws and Regulatory Compliance",
+    body: <>
+      <p>Our collection, use, storage, disclosure, and protection of personal information are principally governed by the Philippine Data Privacy Act of 2012 (Republic Act No. 10173), its Implementing Rules and Regulations, and applicable issuances of the National Privacy Commission.</p>
+      <p>Depending on the service and activity involved, our marketplace operations may also be subject to the Consumer Act of the Philippines (Republic Act No. 7394), the Internet Transactions Act of 2023 (Republic Act No. 11967), and the Electronic Commerce Act of 2000 (Republic Act No. 8792), together with their applicable implementing rules and regulations. These laws may require us to maintain records, address complaints, protect users, or respond to lawful regulatory requests.</p>
+      <p>We process personal information for these compliance purposes only when an applicable lawful basis permits it. This section does not reduce any privacy right or legal protection available to you.</p>
+    </>
+  },
+  {
     id: "public-and-private",
     title: "Public and Private Information",
     body: <>
@@ -216,7 +225,7 @@ export default function PrivacyPolicyPage() {
           <p className="privacy-intro">How SOLE MARKET PH collects, uses, protects, stores, and manages your personal information.</p>
           <div className="privacy-effective">
             <span className="privacy-effective-icon">▦</span>
-            <span><small>LAST UPDATED</small><strong>December 14, 2026</strong></span>
+            <span><small>LAST UPDATED</small><strong>December 16, 2026</strong></span>
           </div>
           <div className="privacy-hero-glow" aria-hidden="true" />
         </header>
@@ -225,7 +234,7 @@ export default function PrivacyPolicyPage() {
           <aside className="privacy-aside">
             <div className="privacy-aside-card">
               <span className="privacy-aside-kicker">IN THIS POLICY</span>
-              <strong>16 sections</strong>
+              <strong>17 sections</strong>
               <p>How we handle information across the SOLE MARKET PH marketplace.</p>
               <div className="privacy-aside-rule" />
               <nav aria-label="Privacy Policy sections" className="privacy-section-nav">
@@ -263,7 +272,7 @@ export default function PrivacyPolicyPage() {
 
         <footer className="privacy-footer">
           <span>SOLE MARKET PH</span>
-          <span><Link href="/terms">Terms of Use</Link> · <Link href="/support">Support</Link></span>
+          <span><Link href="/terms-of-service">Terms of Use</Link> · <Link href="/support">Support</Link></span>
         </footer>
       </div>
     </main>
