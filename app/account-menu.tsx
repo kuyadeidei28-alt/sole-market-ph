@@ -6,6 +6,8 @@ import { supabase } from "@/lib/supabase";
 
 export default function AccountMenu() {
   const [open, setOpen] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -41,9 +43,21 @@ export default function AccountMenu() {
       </button>
       {open && (
         <div className="account-menu-panel" role="menu" style={{ position: "absolute", right: 0, top: "calc(100% + 8px)", zIndex: 1100, display: "flex", flexDirection: "column", gap: 2, width: 196, maxWidth: "calc(100vw - 28px)", padding: 7, border: "1px solid #dbe3ef", borderRadius: 13, background: "#fff", boxShadow: "0 12px 30px rgba(15,23,42,.18)" }}>
-          <Link href="/dashboard" role="menuitem" onClick={() => setOpen(false)}>My Profile</Link>
+          <Link href="/dashboard" role="menuitem" onClick={() => setOpen(false)}>Seller Dashboard</Link>
           <Link href="/account-settings" role="menuitem" onClick={() => setOpen(false)}>Account Settings</Link>
-          <button type="button" role="menuitem" onClick={async () => { setOpen(false); await supabase?.auth.signOut(); window.location.href = "/"; }}>Log Out</button>
+          <button type="button" role="menuitem" onClick={() => { setOpen(false); setShowLogoutConfirm(true); }}>Log Out</button>
+        </div>
+      )}
+      {showLogoutConfirm && (
+        <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !isSigningOut) setShowLogoutConfirm(false); }} style={{ position: "fixed", inset: 0, zIndex: 12000, display: "grid", placeItems: "center", padding: 20, background: "rgba(15,23,42,.55)", backdropFilter: "blur(3px)" }}>
+          <section role="alertdialog" aria-modal="true" aria-labelledby="account-logout-title" aria-describedby="account-logout-description" style={{ width: "100%", maxWidth: 360, boxSizing: "border-box", padding: 22, borderRadius: 20, background: "#fff", boxShadow: "0 24px 70px rgba(0,0,0,.25)", color: "#172033" }}>
+            <h2 id="account-logout-title" style={{ margin: "0 0 8px", fontSize: 20, lineHeight: 1.25, fontWeight: 850 }}>Log out of your account?</h2>
+            <p id="account-logout-description" style={{ margin: "0 0 20px", color: "#64748b", fontSize: 14, lineHeight: 1.55 }}>Are you sure you want to log out of SOLE MARKET PH?</p>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              <button type="button" disabled={isSigningOut} onClick={() => setShowLogoutConfirm(false)} style={{ minHeight: 46, border: "1px solid #dbe3ee", borderRadius: 11, background: "#fff", color: "#334155", fontSize: 14, fontWeight: 800 }}>Cancel</button>
+              <button type="button" disabled={isSigningOut} onClick={async () => { if (!supabase) return; setIsSigningOut(true); const { error } = await supabase.auth.signOut(); setIsSigningOut(false); if (error) { setShowLogoutConfirm(false); return; } setShowLogoutConfirm(false); window.location.href = "/"; }} style={{ minHeight: 46, border: 0, borderRadius: 11, background: "#075ce5", color: "#fff", fontSize: 14, fontWeight: 850, opacity: isSigningOut ? .7 : 1 }}>{isSigningOut ? "Logging out…" : "Yes, Log Out"}</button>
+            </div>
+          </section>
         </div>
       )}
     </div>
