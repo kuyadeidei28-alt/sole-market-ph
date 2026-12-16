@@ -693,7 +693,7 @@ export default function Home() {
                   ...(p.selling_tags || []).slice(0, 2)
                 ].filter(Boolean);
                 return (
-                  <article className={`smp-v2-product-card${sellerMemberships[p.seller_id] ? ` smp-v2-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
+                  <article id={`product-${p.id}`} className={`smp-v2-product-card${sellerMemberships[p.seller_id] ? ` smp-v2-membership-${sellerMemberships[p.seller_id]}` : ""}`} key={p.id}>
                     <header className="smp-v2-card-heading">
                       <div className="smp-v2-seller-heading">
                         {sellerMemberships[p.seller_id]==="silver"?(
