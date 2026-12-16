@@ -71,7 +71,7 @@ export default function SellerSettingsPage() {
       if (authError || !auth.session?.user) { router.replace("/login"); return; }
       const { data, error: profileError } = await supabase
         .from("profiles")
-        .select("display_name,location,bio,messenger_url,avatar_url,video_call_open,vouch_verification_open,contact_phone,contact_hotline,contact_instagram_url,contact_viber_url,")
+        .select("display_name,location,bio,messenger_url,avatar_url,video_call_open,vouch_verification_open,contact_phone,contact_hotline,contact_instagram_url,contact_viber_url")
         .eq("id", auth.session?.user.id)
         .maybeSingle();
       if (!alive) return;
@@ -153,7 +153,7 @@ export default function SellerSettingsPage() {
     const optionalContactUrls = [contactInstagram, contactViber].map(value => value.trim()).filter(Boolean);
     for (const value of optionalContactUrls) {
       try { const url = new URL(value); if (!["http:", "https:"].includes(url.protocol)) throw new Error(); }
-      catch { setError("Instagram, Telegram, Viber, and WhatsApp links must be valid https:// URLs."); return; }
+      catch { setError("Instagram and Viber links must be valid https:// URLs."); return; }
     }
     const validPhone = (value: string) => !value.trim() || /^\+?[0-9][0-9\s().-]{6,24}$/.test(value.trim());
     if (!contactPhone.trim()) { setError("Please enter your primary contact number."); return; }
