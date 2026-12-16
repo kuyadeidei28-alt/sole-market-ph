@@ -1916,6 +1916,128 @@ export default function Home() {
         }
       }
 
+
+  /* SOLE MARKET PH — refined product-card finish (visual-only, scoped to marketplace cards). */
+  .marketplace-page .smp-v2-product-card{
+    border:1.5px solid #b8d0ec!important;
+    border-radius:18px!important;
+    background:#fff!important;
+    box-shadow:0 5px 18px rgba(21,72,132,.09)!important;
+  }
+  .marketplace-page .smp-v2-status-badge{
+    background:#ffdf00!important;color:#111827!important;
+    border:1px solid #f2cf00!important;border-radius:999px!important;
+    font-weight:900!important;letter-spacing:.01em!important;
+  }
+  .marketplace-page .smp-v2-tag{
+    min-height:29px!important;padding:6px 10px!important;
+    border:1px solid #d7e3f2!important;border-radius:999px!important;
+    background:#f5f8fd!important;color:#29415f!important;
+    font-weight:800!important;
+  }
+  .marketplace-page .smp-v2-tag b{
+    color:#1262cc!important;font-size:12px!important;
+  }
+  .marketplace-page .smp-v2-tag-video,
+  .marketplace-page .smp-v2-tag-vouch{
+    background:#edf5ff!important;border-color:#cbdff8!important;color:#174b91!important;
+  }
+  .marketplace-page .smp-v2-main-content{align-items:start!important}
+  .marketplace-page .smp-v2-size-section{
+    align-self:start!important;padding:10px!important;
+    border:1px solid #dce7f5!important;border-radius:15px!important;
+    background:#fbfdff!important;
+  }
+  .marketplace-page .smp-v2-size-heading{
+    display:flex!important;align-items:center!important;gap:7px!important;
+    color:#173f78!important;font-weight:900!important;
+  }
+  .marketplace-page .smp-v2-size-table{
+    border:1px solid #dce8f7!important;border-radius:13px!important;
+    background:#f1f7ff!important;
+  }
+  .marketplace-page .smp-v2-size-row+.smp-v2-size-row{border-top:1px solid #dce8f7!important}
+  .marketplace-page .smp-v2-size-chip{
+    min-width:36px!important;min-height:36px!important;
+    border:1px solid #cbd9eb!important;border-radius:999px!important;
+    background:#fff!important;color:#172b45!important;
+    box-shadow:0 1px 3px rgba(23,59,104,.08)!important;
+  }
+  .marketplace-page .smp-v2-price{
+    border-radius:12px!important;
+    background:linear-gradient(135deg,#e7f2ff,#d9eaff)!important;
+    color:#064eae!important;font-weight:950!important;
+  }
+  .marketplace-page .smp-v2-card-footer{
+    gap:9px!important;padding-top:9px!important;border-top:1px solid #dce7f5!important;
+  }
+  .marketplace-page .smp-v2-delivery{
+    grid-template-columns:max-content minmax(0,1fr)!important;gap:9px!important;
+  }
+  .marketplace-page .smp-v2-delivery>strong{
+    display:flex!important;align-items:center!important;gap:6px!important;
+    color:#173d70!important;font-weight:900!important;
+  }
+  .marketplace-page .smp-v2-courier-list{gap:6px!important}
+  .marketplace-page .smp-v2-courier-list span{
+    min-height:30px!important;padding:6px 11px!important;
+    border-radius:999px!important;background:#f8fbff!important;
+    border-color:#d4e1f1!important;color:#23466f!important;
+  }
+  .marketplace-page .smp-v2-courier-list span:nth-child(4n+1){background:#fff7ed!important;border-color:#fed7aa!important;color:#c2410c!important}
+  .marketplace-page .smp-v2-courier-list span:nth-child(4n+2){background:#fff1f2!important;border-color:#fecdd3!important;color:#be123c!important}
+  .marketplace-page .smp-v2-courier-list span:nth-child(4n+3){background:#f0fdf4!important;border-color:#bbf7d0!important;color:#15803d!important}
+  .marketplace-page .smp-v2-courier-list span:nth-child(4n){background:#faf5ff!important;border-color:#e9d5ff!important;color:#7e22ce!important}
+  .marketplace-page .smp-v2-actions{
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    align-items:stretch!important;gap:10px!important;
+  }
+  .marketplace-page .smp-v2-actions>.smp-v2-stock-button{
+    min-height:48px!important;padding:8px 10px!important;
+    border:1.5px solid #075ce5!important;border-radius:13px!important;
+    background:#fff!important;color:#0751c4!important;
+    box-shadow:none!important;font-weight:900!important;
+  }
+  .marketplace-page .smp-v2-actions>.smp-v2-stock-button span{color:#0751c4!important}
+  .marketplace-page .smp-v2-contact-actions>.smp-v2-message-button,
+  .marketplace-page .smp-v2-contact-actions>span.smp-v2-message-button{
+    min-height:48px!important;border:1px solid #075ce5!important;
+    border-radius:13px!important;background:#075ce5!important;
+    color:#fff!important;font-weight:900!important;
+    box-shadow:0 3px 9px rgba(7,92,229,.14)!important;
+  }
+  .marketplace-page .smp-v2-contact-menu{border-radius:0 13px 13px 0!important}
+  .marketplace-page .smp-v2-contact-menu-trigger{border-radius:0 13px 13px 0!important}
+  .marketplace-page .smp-v2-footer-notices{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:12px!important;width:100%!important;
+  }
+  .marketplace-page .smp-v2-report-button,
+  .marketplace-page .smp-v2-reminder-link{
+    display:inline-flex!important;align-items:center!important;gap:5px!important;
+    min-height:26px!important;padding:3px 4px!important;
+    color:#526174!important;font-size:11px!important;font-weight:750!important;
+  }
+  .marketplace-page .smp-v2-stock-button:focus-visible,
+  .marketplace-page .smp-v2-message-button:focus-visible,
+  .marketplace-page .smp-v2-contact-menu-trigger:focus-visible{
+    outline:3px solid #93c5fd!important;outline-offset:2px!important;
+  }
+  @media(max-width:640px){
+    .marketplace-page .smp-v2-product-card{padding:11px!important;gap:8px!important;border-radius:16px!important}
+    .marketplace-page .smp-v2-size-section{padding:7px!important;border-radius:12px!important}
+    .marketplace-page .smp-v2-size-chip{min-width:27px!important;min-height:27px!important;padding:4px!important}
+    .marketplace-page .smp-v2-delivery{grid-template-columns:max-content minmax(0,1fr)!important;gap:6px!important}
+    .marketplace-page .smp-v2-courier-list{flex-wrap:nowrap!important;overflow-x:auto!important}
+    .marketplace-page .smp-v2-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:7px!important}
+    .marketplace-page .smp-v2-actions>.smp-v2-stock-button,
+    .marketplace-page .smp-v2-contact-actions>.smp-v2-message-button,
+    .marketplace-page .smp-v2-contact-actions>span.smp-v2-message-button{min-height:44px!important;padding:6px 5px!important;font-size:11px!important}
+    .marketplace-page .smp-v2-footer-notices{gap:8px!important}
+    .marketplace-page .smp-v2-report-button,
+    .marketplace-page .smp-v2-reminder-link{font-size:10px!important}
+  }
+
       `}
       </style>
 
