@@ -483,17 +483,18 @@ export default function Home() {
           </nav>
           <div className="header-actions">
             {!isLoggedIn && <Link className="login-link" href="/login">Seller Login</Link>}
-            <Link className="btn" href="/seller">+ Post a Product</Link>
-            <div className="account-menu-wrap">
+            <Link className="btn" href="/seller" style={{order:1,display:"inline-flex",alignItems:"center",justifyContent:"center",height:43,minHeight:43,padding:"0 13px",whiteSpace:"nowrap"}}>+ Post a Product</Link>
+            <div className="account-menu-wrap" style={{order:2,position:"relative",display:"inline-flex",flex:"0 0 43px",width:43,height:43,alignItems:"center",justifyContent:"center"}}>
               <button
                 type="button"
                 className="account-menu-trigger"
+                style={{all:"unset",boxSizing:"border-box",display:"grid",placeItems:"center",width:43,height:43,minHeight:43,padding:0,border:"1.5px solid #075ce5",borderRadius:12,backgroundColor:"#fff",color:"#075ce5",cursor:"pointer"}}
                 aria-label="Open account menu"
                 aria-expanded={showAccountMenu}
                 aria-haspopup="menu"
                 onClick={() => setShowAccountMenu(open => !open)}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true" style={{display:"block",width:22,height:22,fill:"none",stroke:"currentColor",strokeWidth:1.9,strokeLinecap:"round",strokeLinejoin:"round"}}><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
               </button>
               {showAccountMenu && (
                 <div className="account-menu-panel" role="menu">
