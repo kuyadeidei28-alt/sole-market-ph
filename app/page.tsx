@@ -608,11 +608,11 @@ export default function Home() {
                   <span className="mobile-filter-button-main"><span aria-hidden="true">☷</span> Filters {activeMobileFilterCount > 0 && <span className="mobile-filter-count">{activeMobileFilterCount}</span>}</span>
                   <span className="mobile-filter-chevron">{showMobileFilters ? "−" : "+"}</span>
                 </button>
+                <label className="mobile-sort-control"><span className="sr-only">Sort listings</span><select id="mobile-sort-listings" aria-label="Sort listings" className="marketplace-filter-select" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest First</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select></label>
                 <button type="button" className={nearMeActive ? "mobile-near-me-button mobile-near-me-inline is-active" : "mobile-near-me-button mobile-near-me-inline"} onClick={applyNearMe}>
                   <span aria-hidden="true">⌖</span> {nearMeActive ? "Near Me Active" : "Near Me"}
                 </button>
               </div>
-              <label className="mobile-sort-control"><span className="sr-only">Sort listings</span><select id="mobile-sort-listings" aria-label="Sort listings" className="marketplace-filter-select" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest First</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select></label>
             </div>
             {nearMeStatus && <p className="mobile-near-me-status mobile-near-me-status-inline" role="status">{nearMeStatus}</p>}
             {showMobileFilters && (
