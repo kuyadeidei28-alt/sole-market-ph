@@ -721,6 +721,7 @@ export default function Home() {
                           {sortedPhotos.length>1 && <span className="smp-v2-photo-count">+{sortedPhotos.length-1} photos</span>}
                         </div>
                         <p className="smp-v2-price">₱{Number(p.price).toLocaleString("en-PH")}</p>
+                        {p.srp_price != null && Number(p.srp_price) > Number(p.price) && <p className="smp-v2-srp-price">SRP: <span>₱{Number(p.srp_price).toLocaleString("en-PH")}</span></p>}
                       </div>
                       <section className="smp-v2-size-section">
                         {p.size ? <>
@@ -2082,6 +2083,26 @@ export default function Home() {
     .marketplace-page .smp-v2-tag-groups .smp-v2-tag b{
       font-size:8px!important;
     }
+  }
+
+
+  .marketplace-page .smp-v2-srp-price{
+    display:block!important;
+    width:100%!important;
+    margin:-2px 0 0!important;
+    padding:1px 4px 3px!important;
+    color:#64748b!important;
+    font-size:clamp(10px,1.2vw,13px)!important;
+    font-weight:750!important;
+    line-height:1.2!important;
+    text-align:center!important;
+    white-space:nowrap!important;
+  }
+  .marketplace-page .smp-v2-srp-price span{
+    color:#64748b!important;
+    text-decoration:line-through!important;
+    text-decoration-thickness:1.5px!important;
+    text-decoration-color:#64748b!important;
   }
 
 
