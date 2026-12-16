@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AccountMenu from "@/app/account-menu";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
@@ -69,8 +70,8 @@ export default function ApparelPage() {
           </nav>
           <div className="header-actions">
             {!isLoggedIn && <Link className="login-link" href="/login">Seller Login</Link>}
-            <Link className="btn" href="/seller">+ Post a Product</Link>
-            <Link className="profile-link" href="/dashboard">My Profile</Link>
+            <Link className="btn" href="/seller" style={{ order: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", height: 43, minHeight: 43, padding: "0 13px", whiteSpace: "nowrap" }}>+ Post a Product</Link>
+            <AccountMenu />
           </div>
         </div>
       </header>
