@@ -8,7 +8,7 @@ import { fetchPHCityMunicipalities, normalizeLocationName } from "@/lib/philippi
 import { convertBrandSize, formatBrandDisplaySize, getBrandSizeSource, type ShoeSizeDisplay } from "@/lib/shoe-size-charts";
 
 type Announcement = { id: string; title: string; body: string; url: string; created_at: string };
-type PublicSellerAvatarRow = { seller_id: string; avatar_url?: string | null; messenger_url?: string | null; contact_phone?: string | null; contact_hotline?: string | null; contact_instagram_url?: string | null; contact_telegram_url?: string | null; contact_viber_url?: string | null; contact_whatsapp_url?: string | null; video_call_open?: boolean | null; vouch_verification_open?: boolean | null; }; avatar_url?: string | null; messenger_url?: string | null; contact_phone?: string | null; contact_hotline?: string | null; contact_instagram_url?: string | null; contact_telegram_url?: string | null; contact_viber_url?: string | null; video_call_open?: boolean | null; vouch_verification_open?: boolean | null; };
+type PublicSellerAvatarRow = { seller_id: string; avatar_url?: string | null; messenger_url?: string | null; contact_phone?: string | null; contact_hotline?: string | null; contact_instagram_url?: string | null; contact_telegram_url?: string | null; contact_viber_url?: string | null; contact_whatsapp_url?: string | null; video_call_open?: boolean | null; vouch_verification_open?: boolean | null; };
 
 const PH_PROVINCES = [
   "Abra", "Agusan del Norte", "Agusan del Sur", "Aklan", "Albay", "Antique", "Apayao", "Aurora",
@@ -263,7 +263,7 @@ export default function Home() {
         let messengerMap: Record<string, string> = {};
         let videoCallMap: Record<string, boolean> = {};
         let vouchMap: Record<string, boolean> = {};
-        let contactMap: Record<string, { phone?: string | null; hotline?: string | null; instagram?: string | null; telegram?: string | null; viber?: string | null; whatsapp?: string | null }> = {}; hotline?: string | null; instagram?: string | null; telegram?: string | null; viber?: string | null }> = {};
+        let contactMap: Record<string, { phone?: string | null; hotline?: string | null; instagram?: string | null; telegram?: string | null; viber?: string | null; whatsapp?: string | null }> = {};
         if (avatarSellerIds.length > 0) {
           const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: avatarSellerIds });
           if (!avatarError) {
