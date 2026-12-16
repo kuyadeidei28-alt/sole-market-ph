@@ -255,18 +255,16 @@ export default function SellerSettingsPage() {
         <p className="muted">These details appear in the public seller directory. Do not include private information.</p>
         {error && <p className="notice" role="alert">{error}</p>}
         {message && <p className="notice" role="status">{message}</p>}
-        <section className="profile-photo-editor" aria-label="Profile photo">
+        <section className="profile-photo-editor" aria-label="Store photo">
           <div className="profile-photo-preview">{avatarUrl ? <img src={avatarUrl} alt="Your profile photo" /> : <span>{displayName.trim().slice(0,1).toUpperCase() || "S"}</span>}</div>
           <div className="profile-photo-controls">
-            <strong>Profile Picture</strong>
-            <p className="muted">Upload a square photo. We’ll crop it to a 1:1 circle, just like Facebook. JPG, PNG, or WEBP · up to 5 MB.</p>
-            <label className="photo-upload-button" htmlFor="seller-avatar-upload">{avatarBusy ? "Uploading..." : "Upload Profile Photo"}</label>
+            <label className="photo-upload-button" htmlFor="seller-avatar-upload">{avatarBusy ? "Uploading..." : "Upload Photo"}</label>
             <input id="seller-avatar-upload" type="file" accept="image/jpeg,image/png,image/webp" disabled={avatarBusy} onChange={e => { const file=e.target.files?.[0]; if(file) void uploadAvatar(file); e.currentTarget.value=""; }} />
             {avatarMessage && <p className="notice" role="status">{avatarMessage}</p>}
           </div>
         </section>
         <form onSubmit={save}>
-          <div className="field"><label htmlFor="display-name">Store / Seller Name</label><input id="display-name" maxLength={80} value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="Your store name" /></div>
+          <div className="field"><label htmlFor="display-name">Store Name</label><input id="display-name" maxLength={80} value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="Your store name" /></div>
           <div className="field">
             <label htmlFor="seller-province">Store Location</label>
             <p className="muted" style={{margin:"4px 0 10px",fontSize:13}}>Choose the official province and city/municipality. Buyers will use these same location names when searching.</p>
