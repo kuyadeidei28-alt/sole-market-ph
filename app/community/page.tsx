@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AccountMenu from "@/app/account-menu";
 
 const FACEBOOK_GROUP_URL = "https://www.facebook.com/share/g/19rvbpYqBp/";
 
@@ -47,8 +48,8 @@ export default function CommunityPage() {
 
           </nav>
         <div className="header-actions">
-          <Link className="btn" href="/seller">+ Post a Product</Link>
-          <Link className="profile-link" href="/dashboard">My Profile</Link>
+          <Link className="btn" href="/seller" style={{ order: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", height: 43, minHeight: 43, padding: "0 13px", whiteSpace: "nowrap" }}>+ Post a Product</Link>
+          <AccountMenu />
         </div>
       </div>
     </header>
