@@ -85,9 +85,9 @@ export default function AccountSettingsPage() {
   return (
     <main className="account-settings-page" style={{ minHeight: "100vh", boxSizing: "border-box", background: "#f4f8ff", padding: "20px 14px 42px", color: "#172033" }}>
       <div className="account-settings-shell" style={{ width: "100%", maxWidth: 820, margin: "0 auto" }}>
-        <header className="account-settings-header" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 26 }}>
-          <Link href="/" className="account-settings-brand" style={{ color: "#101828", textDecoration: "none", fontSize: 19, fontWeight: 900, letterSpacing: "-.5px" }}>SOLE MARKET <span style={{ color: "#075ce5" }}>PH</span></Link>
-          <Link href="/" className="account-settings-back" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "10px 13px", border: "1px solid #d8e7ff", borderRadius: 12, background: "#eaf3ff", color: "#0754c8", textDecoration: "none", fontSize: 13, fontWeight: 800 }}>← Back to Marketplace</Link>
+        <header className="account-settings-header" style={{ display: "flex", flexWrap: "nowrap", alignItems: "center", justifyContent: "space-between", gap: 8, width: "100%", minWidth: 0, marginBottom: 22 }}>
+          <Link href="/" className="account-settings-brand" style={{ display: "inline-flex", flex: "0 1 auto", alignItems: "center", whiteSpace: "nowrap", color: "#101828", textDecoration: "none", fontSize: 16, lineHeight: 1, fontWeight: 900, letterSpacing: "-.45px" }}>SOLE MARKET <span style={{ color: "#075ce5", marginLeft: 3 }}>PH</span></Link>
+          <Link href="/" className="account-settings-back" style={{ display: "inline-flex", flex: "0 0 auto", alignItems: "center", justifyContent: "center", whiteSpace: "nowrap", padding: "9px 11px", border: "1px solid #d8e7ff", borderRadius: 11, background: "#eaf3ff", color: "#0754c8", textDecoration: "none", fontSize: 12, lineHeight: 1.15, fontWeight: 800 }}>← Back to Marketplace</Link>
         </header>
 
         <section className="account-settings-intro" style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 4px 22px" }}>
