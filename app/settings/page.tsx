@@ -33,8 +33,6 @@ export default function SellerSettingsPage() {
   const [error, setError] = useState("");
   const [deletionMessage, setDeletionMessage] = useState("");
   const [deletionBusy, setDeletionBusy] = useState(false);
-  const [blockedUsers, setBlockedUsers] = useState<string[]>([]);
-  const [blockMessage, setBlockMessage] = useState("");
 
   useEffect(() => {
     let alive = true;
@@ -95,8 +93,6 @@ export default function SellerSettingsPage() {
         setVideoCallOpen(data.video_call_open === true);
         setVouchVerificationOpen(data.vouch_verification_open === true);
       }
-      const { data: blocks } = await supabase.from("user_blocks").select("blocked_user_id").eq("blocker_id", auth.session.user.id);
-      if (alive) setBlockedUsers((blocks || []).map((row: { blocked_user_id: string }) => row.blocked_user_id));
       setLoading(false);
     }
     void load();
@@ -193,15 +189,6 @@ export default function SellerSettingsPage() {
     if (saveError) setError(saveError.message);
     else { setLocation(canonicalLocation); setMessage("Seller profile saved successfully. Your marketplace location is now standardized."); }
     setSaving(false);
-  }
-
-  async function unblockUser(userId: string) {
-    if (!supabase || !window.confirm("Unhide this seller and show their listings again?")) return;
-    const { data: auth } = await supabase.auth.getUser();
-    if (!auth.user) { router.replace("/login"); return; }
-    const { error } = await supabase.from("user_blocks").delete().eq("blocker_id", auth.user.id).eq("blocked_user_id", userId);
-    if (error) setBlockMessage("Unable to unhide seller: " + error.message);
-    else { setBlockedUsers(current => current.filter(id => id !== userId)); setBlockMessage("Seller unhidden. Their listings can appear again."); }
   }
 
   async function requestAccountDeletion() {
@@ -353,15 +340,8 @@ export default function SellerSettingsPage() {
             </label>
             <p className="muted preference-disclaimer">These are seller-declared preferences, not a SOLE MARKET PH verification or authenticity guarantee.</p>
           </section>
-          <div className="field"><label htmlFor="bio">About Your Store</label><textarea id="bio" rows={5} maxLength={500} value={bio} onChange={e=>setBio(e.target.value)} placeholder="Tell buyers about your store..." /></div>
           <button type="submit" disabled={saving}>{saving ? "Saving..." : "Save Profile"}</button>
         </form>
-        <section style={{ marginTop: 28, paddingTop: 22, borderTop: "1px solid #e7ebf2" }} aria-labelledby="blocked-sellers-heading">
-          <h2 id="blocked-sellers-heading">Hidden Sellers</h2>
-          <p className="muted">Sellers you hide will not appear in your marketplace listings on this account. You can unhide them here.</p>
-          {blockMessage && <p className="notice" role="status">{blockMessage}</p>}
-          {blockedUsers.length === 0 ? <p className="muted">You have not hidden any sellers.</p> : blockedUsers.map(id => <div key={id} style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,padding:"10px 0",borderBottom:"1px solid #e7ebf2"}}><code style={{fontSize:11,overflowWrap:"anywhere"}}>{id}</code><button type="button" onClick={() => void unblockUser(id)}>Unhide</button></div>)}
-        </section>
         <section style={{ marginTop: 28, paddingTop: 22, borderTop: "1px solid #e7ebf2" }} aria-labelledby="delete-account-heading">
           <h2 id="delete-account-heading">Account Deletion</h2>
           <p className="muted">You can request deletion of your SOLE MARKET PH account and associated personal information here. Requests are reviewed by management. Information required for legal, accounting, security or dispute-resolution purposes may be retained.</p>
