@@ -108,6 +108,8 @@ export default function Home() {
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showAccountMenu, setShowAccountMenu] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
   const [showTransactionReminder, setShowTransactionReminder] = useState(false);
   const heroImages = [
     "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=85",
@@ -494,9 +496,15 @@ export default function Home() {
               </button>
               {showAccountMenu && (
                 <div className="account-menu-panel" role="menu">
-                  <Link href="/dashboard" role="menuitem" onClick={() => setShowAccountMenu(false)}>My Profile</Link>
-                  <Link href="/account-settings" role="menuitem" onClick={() => setShowAccountMenu(false)}>Account Settings</Link>
-                  <button type="button" role="menuitem" onClick={async () => { setShowAccountMenu(false); await supabase?.auth.signOut(); window.location.href = "/"; }}>Log Out</button>
+                  {isLoggedIn ? (
+                    <>
+                      <Link href="/dashboard" role="menuitem" onClick={() => setShowAccountMenu(false)}>My Profile</Link>
+                      <Link href="/account-settings" role="menuitem" onClick={() => setShowAccountMenu(false)}>Account Settings</Link>
+                      <button type="button" role="menuitem" onClick={() => { setShowAccountMenu(false); setShowLogoutConfirm(true); }}>Log Out</button>
+                    </>
+                  ) : (
+                    <Link href="/login" role="menuitem" onClick={() => setShowAccountMenu(false)}>Login</Link>
+                  )}
                 </div>
               )}
             </div>
@@ -504,6 +512,19 @@ export default function Home() {
         </div>
       </header>
 
+      {showLogoutConfirm && (
+        <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !isSigningOut) setShowLogoutConfirm(false); }} style={{ position: "fixed", inset: 0, zIndex: 10000, display: "grid", placeItems: "center", padding: 20, background: "rgba(15,23,42,.55)", backdropFilter: "blur(3px)" }}>
+          <section role="alertdialog" aria-modal="true" aria-labelledby="logout-confirm-title" aria-describedby="logout-confirm-description" style={{ width: "100%", maxWidth: 360, boxSizing: "border-box", padding: 22, borderRadius: 20, background: "#fff", boxShadow: "0 24px 70px rgba(0,0,0,.25)", color: "#172033" }}>
+            <div aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 48, height: 48, marginBottom: 14, borderRadius: 15, background: "#fff1f0", color: "#dc2626", fontSize: 25 }}>↪</div>
+            <h2 id="logout-confirm-title" style={{ margin: "0 0 8px", fontSize: 20, lineHeight: 1.25, fontWeight: 850 }}>Log out of your account?</h2>
+            <p id="logout-confirm-description" style={{ margin: "0 0 20px", color: "#64748b", fontSize: 14, lineHeight: 1.55 }}>Are you sure you want to log out of SOLE MARKET PH?</p>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              <button type="button" disabled={isSigningOut} onClick={() => setShowLogoutConfirm(false)} style={{ minHeight: 46, border: "1px solid #dbe3ee", borderRadius: 11, background: "#fff", color: "#334155", fontSize: 14, fontWeight: 800, cursor: "pointer" }}>Cancel</button>
+              <button type="button" disabled={isSigningOut} onClick={async () => { if (!supabase) return; setIsSigningOut(true); const { error } = await supabase.auth.signOut(); setIsSigningOut(false); if (error) { setLoadError("Unable to log out. Please try again."); setShowLogoutConfirm(false); return; } setShowLogoutConfirm(false); setShowAccountMenu(false); setIsLoggedIn(false); }} style={{ minHeight: 46, border: 0, borderRadius: 11, background: "#075ce5", color: "#fff", fontSize: 14, fontWeight: 850, cursor: isSigningOut ? "wait" : "pointer", opacity: isSigningOut ? .7 : 1 }}>{isSigningOut ? "Logging out…" : "Yes, Log Out"}</button>
+            </div>
+          </section>
+        </div>
+      )}
       <main className="home-main">
         {announcements.length > 0 && (
           <Link href="/announcements" role="region" aria-label="Latest SOLE MARKET PH announcements"
