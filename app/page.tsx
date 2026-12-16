@@ -2038,6 +2038,53 @@ export default function Home() {
     .marketplace-page .smp-v2-reminder-link{font-size:10px!important}
   }
 
+  /* Keep product condition, selling tags, and seller links on one compact row on phones. */
+  @media(max-width:600px){
+    .marketplace-page .smp-v2-tag-groups{
+      display:flex!important;
+      flex-flow:row nowrap!important;
+      align-items:center!important;
+      justify-content:flex-start!important;
+      gap:3px!important;
+      width:100%!important;
+      min-width:0!important;
+      overflow:visible!important;
+    }
+    .marketplace-page .smp-v2-tag-groups>.smp-v2-tag-list{
+      display:flex!important;
+      flex:0 1 auto!important;
+      flex-flow:row nowrap!important;
+      align-items:center!important;
+      gap:3px!important;
+      width:auto!important;
+      min-width:0!important;
+      white-space:nowrap!important;
+    }
+    .marketplace-page .smp-v2-seller-link-tags{
+      display:flex!important;
+      flex:0 0 auto!important;
+      flex-flow:row nowrap!important;
+      align-items:center!important;
+      justify-content:flex-start!important;
+      gap:3px!important;
+      margin:0!important;
+      min-width:0!important;
+    }
+    .marketplace-page .smp-v2-tag-groups .smp-v2-tag{
+      flex:0 0 auto!important;
+      min-height:21px!important;
+      padding:3px 4px!important;
+      gap:3px!important;
+      font-size:8px!important;
+      line-height:1!important;
+      white-space:nowrap!important;
+    }
+    .marketplace-page .smp-v2-tag-groups .smp-v2-tag b{
+      font-size:8px!important;
+    }
+  }
+
+
       `}
       </style>
 
