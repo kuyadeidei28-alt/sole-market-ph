@@ -57,6 +57,7 @@ export default function Seller() {
     setCustomSize("");
   }
   const [price, setPrice] = useState("");
+  const [srpPrice, setSrpPrice] = useState("");
   const [shoeCondition, setShoeCondition] = useState("");
   const [sellingTags, setSellingTags] = useState<string[]>([]);
   const shoeConditions = ["Deadstock", "Brand New", "Like New", "Mint Condition", "Excellent Condition", "Good Condition", "Used / Pre-owned", "Display Pair"];
@@ -145,6 +146,11 @@ export default function Seller() {
       setMessage("Please select the shoe condition before submitting your listing.");
       return;
     }
+    if (srpPrice.trim() && (!Number.isFinite(Number(srpPrice)) || Number(srpPrice) <= Number(price))) {
+      setMessage("SRP must be higher than the selling price. Leave it blank if you do not want to show an SRP.");
+      return;
+    }
+
     if (sellingTags.length > 1 || sellingTags.some(tag => !availableSellingTags.includes(tag))) {
       setMessage("You may select only one valid selling tag.");
       return;
@@ -220,6 +226,7 @@ export default function Seller() {
         category,
         size: selectedSizeSystems.filter(system => sizeSelections[system].length > 0).map(system => system + ": " + sizeSelections[system].join(", ")).join(" | "),
         price: Number(price),
+        srp_price: srpPrice.trim() ? Number(srpPrice) : null,
         shoe_condition: shoeCondition,
         selling_tags: sellingTags,
         description: null,
@@ -263,7 +270,7 @@ export default function Seller() {
       setMessage("");
       setSuccessStatus(createdProduct?.status === "approved" ? "approved" : "pending");
 
-      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setListingType("on_hand"); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], UK: [], EU: [], CM: [], GS: [] }); setCustomSize(""); setPrice(""); setShoeCondition(""); setSellingTags([]);
+      setTitle(""); setCategory("Basketball Shoes"); setBrand("Nike"); setListingType("on_hand"); setSelectedSizeSystems(["US Men"]); setActiveSizeSystem("US Men"); setSizeSelections({ "US Men": [], "US Women": [], UK: [], EU: [], CM: [], GS: [] }); setCustomSize(""); setPrice(""); setSrpPrice(""); setShoeCondition(""); setSellingTags([]);
  setMessenger(""); setCourierOptions([]); setSeller(""); setPhotos([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
@@ -368,7 +375,12 @@ export default function Seller() {
                 <div className="listing-selected-sizes"><strong>Selected sizes:</strong> {groupedSelectedSizes.length?groupedSelectedSizes.join("  |  "):"No sizes selected yet"}</div>
               </div>
               <div className="listing-field">
-                <label htmlFor="listing-price">Price in PHP <em>*</em></label>
+                <label htmlFor="listing-srp-price">SRP / Original Price (PHP) <span style={{color:"#64748B",fontWeight:600}}>— Optional</span></label>
+                <div className="listing-price-wrap"><span>₱</span><input id="listing-srp-price" type="number" min="0.01" step="0.01" value={srpPrice} onChange={e => setSrpPrice(e.target.value)} placeholder="Enter original retail price (optional)" /></div>
+                <small>Leave blank if you do not want to display an SRP. If entered, it must be higher than your selling price.</small>
+              </div>
+              <div className="listing-field">
+                <label htmlFor="listing-price">Selling Price in PHP <em>*</em></label>
                 <div className="listing-price-wrap listing-price-highlight"><span>₱</span><input id="listing-price" required type="number" min="1" step="0.01" value={price} onChange={e => setPrice(e.target.value)} placeholder="e.g. 5,000" /></div>
               </div>
               <div className="listing-field">
