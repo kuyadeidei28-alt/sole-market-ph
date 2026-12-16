@@ -13,9 +13,9 @@ const sections = [
       <p>Depending on how you use SOLE MARKET PH, we may collect the following categories of information:</p>
       <ul>
         <li><b>Account and authentication information:</b> email address, account identifiers, and authentication-related information needed to create, sign in to, and secure an account. Passwords are handled through the authentication service and are not displayed to marketplace users.</li>
-        <li><b>Profile information:</b> display name, seller or store name, general location, biography, phone or other contact details, and Messenger or Facebook links that you provide.</li>
+        <li><b>Profile information:</b> display name, seller or store name, general location, biography, phone or other contact details, and third-party messaging or social media links that you provide.</li>
         <li><b>Marketplace content:</b> product titles, brands, categories, sizes, prices, descriptions, photographs, seller details, listing status, and other information you submit when creating or managing a listing.</li>
-        <li><b>Seller verification information:</b> seller type, legal name, phone number, email, address, Facebook URL, business name, registration type, verification status, and documents you submit, which may include a government-issued ID or business registration document.</li>
+        <li><b>Seller verification information:</b> seller type, legal name, phone number, email, address, social media page URL, business name, registration type, verification status, and documents you submit, which may include a government-issued ID or business registration document.</li>
         <li><b>Subscription and payment-review information:</b> selected plan, amount, payment method or channel, transaction/reference details, proof-of-payment files, dates, and review or subscription status. We do not ask you to send passwords, PINs, or one-time banking codes.</li>
         <li><b>Referral information:</b> referral codes and links, referral relationships, referred-user or seller records, commission calculations, and payout records when the referral program is used.</li>
         <li><b>Safety, moderation, and support information:</b> reports, complaints, listing-review outcomes, support messages, administrative notes, and information needed to investigate suspicious or abusive activity.</li>
@@ -74,7 +74,7 @@ const sections = [
     body: <>
       <p><b>Information that may be public:</b> approved product listings, listing photographs and descriptions, prices, sizes, seller or store display names, general location, and contact links or profile details that you choose to publish may be visible to marketplace visitors.</p>
       <p><b>Information intended to remain private:</b> login credentials, account identifiers not displayed publicly, government IDs, business registration documents, private contact and address details, payment evidence, referral payout details, support conversations, and internal verification or moderation notes are not intended for public display.</p>
-      <p>Do not include confidential or sensitive personal information in a public listing. A public Messenger or Facebook link may allow visitors to contact you through that third-party service, which then handles information under its own policies.</p>
+      <p>Do not include confidential or sensitive personal information in a public listing. A public third-party messaging or social media link may allow visitors to contact you through that third-party service, which then handles information under its own policies.</p>
     </>
   },
   {
@@ -83,8 +83,8 @@ const sections = [
     body: <>
       <p>When you apply for seller verification, we use the information and documents you submit to assess the seller account and help protect marketplace users.</p>
       <ul>
-        <li>If you use a personal Facebook or Messenger account as your seller contact, the platform may require a valid government-issued ID for identity review.</li>
-        <li>If you use a Facebook Page or represent a business, the platform may require business registration documents, such as DTI, SEC, CDA, or other applicable records.</li>
+        <li>If you use a personal social media or messaging account as your seller contact, the platform may require a valid government-issued ID for identity review.</li>
+        <li>If you use a social media Page or represent a business, the platform may require business registration documents, such as DTI, SEC, CDA, or other applicable records.</li>
         <li>Verification documents are for authorized review, fraud prevention, and platform security. They should not be displayed as public listing content.</li>
       </ul>
       <p>Submitting documents does not guarantee approval. We may request clarification, reject incomplete or inconsistent submissions, or take action where we identify suspected fraud or misuse. Access to these documents should be limited to personnel and service providers who need it for the review process.</p>
@@ -113,9 +113,9 @@ const sections = [
     body: <>
       <p>We do not sell personal information. We may disclose or make information available only as reasonably needed for the purposes in this Policy, including to:</p>
       <ul>
-        <li><b>Platform service providers:</b> providers used for database, authentication, file storage, hosting, deployment, security, or technical operations. The platform currently uses Supabase for database, authentication, and storage services and Vercel for website hosting and delivery.</li>
+        <li><b>Platform service providers:</b> providers used for database, authentication, file storage, hosting, deployment, security, or technical operations. The platform may use third-party providers for database, authentication, file storage, website hosting, deployment, security, and technical delivery.</li>
         <li><b>Authorized platform personnel:</b> administrators or reviewers who need access to manage seller verification, payment reviews, referrals, support, moderation, or security.</li>
-        <li><b>Third-party services you choose to use:</b> for example, Facebook or Messenger when you follow an external link or contact a seller through those services.</li>
+        <li><b>Third-party services you choose to use:</b> for example, third-party messaging or social media services when you follow an external link or contact a seller through those services.</li>
         <li><b>Authorities and other parties:</b> when disclosure is required by law or lawful process, or is reasonably necessary to protect users, enforce platform rules, investigate fraud, or address security or safety concerns.</li>
       </ul>
       <p>Service providers may process information in countries outside the Philippines. Where this occurs, we will take reasonable steps, consistent with applicable law and our arrangements with providers, to protect the information. Third-party providers may also process information independently under their own terms and privacy policies.</p>
@@ -181,7 +181,7 @@ const sections = [
     body: <>
       <p>You may request deletion of your SOLE MARKET PH account and associated personal information through the process described on our <Link href="/account-deletion">Account Deletion page</Link> or by contacting Support. We may need to verify that the request comes from the account holder.</p>
       <p>After a verified request, we will delete or de-identify information where appropriate and technically feasible. Some subscription, payment, referral, moderation, security, or dispute records may be retained where required or permitted by law or where reasonably necessary for legitimate security and dispute-resolution purposes. Backup copies may remain until they expire under the applicable backup cycle.</p>
-      <p>Deleting your SOLE MARKET PH account does not delete information independently held by Facebook, Messenger, banks, e-wallet providers, or other third parties. You may need to contact those providers separately.</p>
+      <p>Deleting your SOLE MARKET PH account does not delete information independently held by third-party messaging or social media services, banks, e-wallet providers, or other independent service providers. You may need to contact those providers separately.</p>
     </>
   },
   {
