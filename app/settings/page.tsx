@@ -249,14 +249,46 @@ export default function SellerSettingsPage() {
         #seller-avatar-upload{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
         .photo-upload-button{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:9px;background:#075ce5;color:#fff;font-weight:700;cursor:pointer}
         @media(max-width:560px){.profile-photo-editor{align-items:flex-start;padding:14px;gap:14px}.profile-photo-preview{width:82px;height:82px;min-width:82px;font-size:30px}.profile-photo-controls p{font-size:12px;line-height:1.5}}
+        .seller-profile-marketplace-note{display:flex;align-items:center;gap:12px;margin:16px 0 18px;padding:14px 16px;border:1px solid #cfe0ff;border-radius:14px;background:#eef5ff;color:#24324a}
+        .seller-profile-marketplace-note p{margin:0;font-size:14px;line-height:1.5}
+        .seller-profile-marketplace-note strong{color:#075ce5;font-weight:850}
+        .seller-profile-note-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#fff;color:#075ce5;font-size:22px;font-weight:800}
+        .profile-photo-editor{align-items:center;min-height:120px;margin:16px 0 22px;padding:16px 18px;background:#fff}
+        .profile-photo-preview{width:100px;height:100px;min-width:100px}
+        .profile-photo-controls{display:flex;align-items:center;flex:1;min-width:0}
+        .photo-upload-button{min-height:46px;padding:0 22px;border-radius:11px;font-size:15px}
+        .seller-contact-accordion{margin:20px 0;padding:0;border:1px solid #cbdcf5;border-radius:16px;background:#fff;overflow:hidden}
+        .seller-contact-accordion>summary{display:flex;align-items:center;gap:12px;min-height:62px;padding:13px 16px;background:#eef5ff;color:#172033;cursor:pointer;list-style:none}
+        .seller-contact-accordion>summary::-webkit-details-marker{display:none}
+        .seller-contact-summary-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#fff;color:#075ce5;font-size:21px}
+        .seller-contact-summary-title{display:flex;flex:1;align-items:center;gap:7px;min-width:0;font-size:16px;font-weight:850}
+        .seller-contact-summary-title small{padding:3px 8px;border-radius:99px;background:#fff;color:#64748b;font-size:10px;font-weight:750}
+        .seller-contact-summary-action{display:flex;align-items:center;gap:9px;color:#075ce5;font-size:13px;font-weight:850;white-space:nowrap}
+        .seller-contact-chevron{display:inline-block;font-size:23px;line-height:1;transition:transform .18s ease}
+        .seller-contact-accordion[open] .seller-contact-chevron{transform:rotate(180deg)}
+        .seller-contact-accordion-body{padding:15px 17px 17px}
+        .seller-contact-accordion-body>p:first-child{margin:0 0 14px;font-size:13px;line-height:1.5}
+        .seller-contact-accordion-body .field{margin:13px 0}
+        .seller-contact-accordion-body .field:last-of-type{margin-bottom:8px}
+        @media(max-width:560px){
+          .seller-profile-marketplace-note{gap:9px;padding:11px 12px}
+          .seller-profile-marketplace-note p{font-size:12px}
+          .profile-photo-editor{align-items:center;padding:13px;gap:14px}
+          .profile-photo-preview{width:82px;height:82px;min-width:82px}
+          .photo-upload-button{min-height:42px;padding:0 15px;font-size:13px}
+          .seller-contact-accordion>summary{gap:8px;min-height:56px;padding:11px 12px}
+          .seller-contact-summary-title{font-size:14px;gap:5px}
+          .seller-contact-summary-action{font-size:12px;gap:5px}
+          .seller-contact-accordion-body{padding:12px}
+        }
       `}</style>
       <section className="panel seller-settings-card">
         <h1>Seller Profile Settings</h1>
-        <p className="muted">These details appear in the public seller directory. Do not include private information.</p>
+        <div className="seller-profile-marketplace-note"><span className="seller-profile-note-icon" aria-hidden="true">ⓘ</span><p>All information you add here will be displayed on your <strong>product card</strong> in the <strong>Marketplace</strong>.</p></div>
         {error && <p className="notice" role="alert">{error}</p>}
         {message && <p className="notice" role="status">{message}</p>}
         <section className="profile-photo-editor" aria-label="Store photo">
-          <div className="profile-photo-preview">{avatarUrl ? <img src={avatarUrl} alt="Your profile photo" /> : <span>{displayName.trim().slice(0,1).toUpperCase() || "S"}</span>}</div>
+          <div className="profile-photo-preview">{avatarUrl ? <img src={avatarUrl} alt="Your store photo" /> : <span>{displayName.trim().slice(0,1).toUpperCase() || "S"}</span>}</div>
           <div className="profile-photo-controls">
             <label className="photo-upload-button" htmlFor="seller-avatar-upload">{avatarBusy ? "Uploading..." : "Upload Photo"}</label>
             <input id="seller-avatar-upload" type="file" accept="image/jpeg,image/png,image/webp" disabled={avatarBusy} onChange={e => { const file=e.target.files?.[0]; if(file) void uploadAvatar(file); e.currentTarget.value=""; }} />
@@ -289,17 +321,23 @@ export default function SellerSettingsPage() {
             <p className="muted" style={{fontSize:12,marginTop:8}}>Saved format: City / Municipality, Province</p>
           </div>
           <div className="field"><label htmlFor="messenger">Messenger Link (Primary)</label><input id="messenger" type="url" maxLength={500} value={messengerUrl} onChange={e=>setMessengerUrl(e.target.value)} placeholder="https://m.me/yourpage" /><small className="muted">Messenger remains the main contact method shown on your listings.</small></div>
-          <section className="seller-transaction-preferences" aria-labelledby="other-contact-heading">
-            <h2 id="other-contact-heading">Other Contact Options (Optional)</h2>
-            <p className="muted">Add only the contact methods you want buyers to see. These options appear under the Contact Seller dropdown; Messenger remains the primary button.</p>
+          <details className="seller-contact-accordion">
+            <summary>
+              <span className="seller-contact-summary-icon" aria-hidden="true">☎</span>
+              <span className="seller-contact-summary-title">Other Contact Options <small>Optional</small></span>
+              <span className="seller-contact-summary-action">Add More <span className="seller-contact-chevron" aria-hidden="true">⌄</span></span>
+            </summary>
+            <div className="seller-contact-accordion-body">
+              <p className="muted">Add the contact methods you want buyers to see. Saved details will appear on your product card in the Marketplace.</p>
             <div className="field"><label htmlFor="contact-phone">Cellphone Number</label><input id="contact-phone" type="tel" maxLength={30} value={contactPhone} onChange={e=>setContactPhone(e.target.value)} placeholder="+63 9XX XXX XXXX" /></div>
             <div className="field"><label htmlFor="contact-hotline">Business Hotline</label><input id="contact-hotline" type="tel" maxLength={30} value={contactHotline} onChange={e=>setContactHotline(e.target.value)} placeholder="(02) XXXX XXXX" /></div>
             <div className="field"><label htmlFor="contact-instagram">Instagram Profile Link</label><input id="contact-instagram" type="url" maxLength={500} value={contactInstagram} onChange={e=>setContactInstagram(e.target.value)} placeholder="https://instagram.com/yourusername" /></div>
             <div className="field"><label htmlFor="contact-telegram">Telegram Link</label><input id="contact-telegram" type="url" maxLength={500} value={contactTelegram} onChange={e=>setContactTelegram(e.target.value)} placeholder="https://t.me/yourusername" /></div>
             <div className="field"><label htmlFor="contact-viber">Viber Link</label><input id="contact-viber" type="url" maxLength={500} value={contactViber} onChange={e=>setContactViber(e.target.value)} placeholder="https://..." /></div>
             <div className="field"><label htmlFor="contact-whatsapp">WhatsApp Link</label><input id="contact-whatsapp" type="url" maxLength={500} value={contactWhatsapp} onChange={e=>setContactWhatsapp(e.target.value)} placeholder="https://wa.me/639XXXXXXXXX" /></div>
-            <p className="muted preference-disclaimer">Only the details you save here are shared publicly with buyers. Leave a field blank to hide that contact option.</p>
-          </section>
+              <p className="muted preference-disclaimer">Only the details you save here are shared publicly with buyers. Leave a field blank to hide that contact option.</p>
+            </div>
+          </details>
           <section className="seller-transaction-preferences" aria-labelledby="transaction-preferences-heading">
             <h2 id="transaction-preferences-heading">Seller Transaction Preferences</h2>
             <p className="muted">Let buyers know whether you are open to a quick video call or vouch verification before a deal. These choices appear publicly on your marketplace listings and seller collection.</p>
