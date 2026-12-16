@@ -35,6 +35,7 @@ type Product = {
   category: string | null;
   size: string | null;
   price: number;
+  srp_price?: number | null;
   description: string | null;
   image_url: string | null;
   messenger_url: string | null;
