@@ -33,16 +33,6 @@ export default function Dashboard() {
     checkUser();
   }, [router]);
 
-  async function logout() {
-    if (!supabase) return;
-
-    const { error } = await supabase.auth.signOut();
-
-    if (!error) {
-      router.replace("/");
-    }
-  }
-
   if (loading) {
     return <main className="panel">Loading dashboard...</main>;
   }
@@ -58,7 +48,6 @@ export default function Dashboard() {
         </div>
         <nav>
           <Link href="/">Marketplace</Link>
-          <button className="btn seller-dashboard-logout" onClick={logout}>Logout</button>
         </nav>
       </header>
 
