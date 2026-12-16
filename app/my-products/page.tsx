@@ -116,6 +116,11 @@ export default function MyProducts() {
 
     if (!supabase || !editing) return;
 
+    if (editing.srp_price != null && Number(editing.srp_price) > 0 && Number(editing.srp_price) <= Number(editing.price)) {
+      setMessage("SRP must be higher than the selling price, or leave it blank to hide SRP.");
+      return;
+    }
+
     const { error } = await supabase
       .from("products")
       .update({
@@ -124,7 +129,7 @@ export default function MyProducts() {
         category: editing.category,
         size: editing.size,
         price: editing.price,
-        srp_price: editing.srp_price && Number(editing.srp_price) > Number(editing.price) ? Number(editing.srp_price) : null,
+        srp_price: editing.srp_price == null || editing.srp_price === 0 ? null : Number(editing.srp_price),
         description: editing.description,
         messenger_url: editing.messenger_url,
         // Every seller edit must be reviewed again by an administrator.
