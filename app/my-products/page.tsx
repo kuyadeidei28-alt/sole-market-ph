@@ -16,6 +16,7 @@ type Product = {
   category: string | null;
   size: string | null;
   price: number;
+  srp_price: number | null;
   description: string | null;
   messenger_url: string;
   seller_name: string | null;
@@ -123,6 +124,7 @@ export default function MyProducts() {
         category: editing.category,
         size: editing.size,
         price: editing.price,
+        srp_price: editing.srp_price && Number(editing.srp_price) > Number(editing.price) ? Number(editing.srp_price) : null,
         description: editing.description,
         messenger_url: editing.messenger_url,
         // Every seller edit must be reviewed again by an administrator.
@@ -1155,7 +1157,12 @@ export default function MyProducts() {
                           </label>
                         ))}
                         <label style={{display:"block",fontWeight:700,fontSize:"13px"}}>
-                          Price (PHP)
+                          SRP / Original Price (PHP) — Optional
+                          <input type="number" min="0.01" step="0.01" value={editing.srp_price ?? ""} onChange={e=>setEditing({...editing,srp_price:e.target.value===""?null:Number(e.target.value)})} placeholder="Leave blank to hide SRP" style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}} />
+                          <small style={{display:"block",color:"#64748B",fontWeight:500,marginTop:4}}>Must be higher than the selling price.</small>
+                        </label>
+                        <label style={{display:"block",fontWeight:700,fontSize:"13px"}}>
+                          Selling Price (PHP)
                           <input type="number" min="1" required value={editing.price} onChange={e=>setEditing({...editing,price:Number(e.target.value)})} style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}} />
                         </label>
                       </div>
