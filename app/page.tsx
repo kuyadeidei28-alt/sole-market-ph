@@ -109,6 +109,7 @@ export default function Home() {
   const [heroSlide, setHeroSlide] = useState(0);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showAccountMenu, setShowAccountMenu] = useState(false);
   const [showTransactionReminder, setShowTransactionReminder] = useState(false);
   const heroImages = [
     "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=85",
@@ -483,16 +484,25 @@ export default function Home() {
           <div className="header-actions">
             {!isLoggedIn && <Link className="login-link" href="/login">Seller Login</Link>}
             <Link className="btn" href="/seller">+ Post a Product</Link>
-            <details className="account-menu">
-              <summary aria-label="Open account menu" title="Account menu">
+            <div className="account-menu-wrap">
+              <button
+                type="button"
+                className="account-menu-trigger"
+                aria-label="Open account menu"
+                aria-expanded={showAccountMenu}
+                aria-haspopup="menu"
+                onClick={() => setShowAccountMenu(open => !open)}
+              >
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
-              </summary>
-              <div className="account-menu-panel">
-                <Link href="/dashboard">My Profile</Link>
-                <Link href="/account-settings">Account Settings</Link>
-                {isLoggedIn ? <button type="button" onClick={async () => { await supabase?.auth.signOut(); window.location.href = "/"; }}>Log Out</button> : <Link href="/login" style={{padding:"11px 12px",color:"#172033",textDecoration:"none",fontWeight:700}}>Seller Login</Link>}
-              </div>
-            </details>
+              </button>
+              {showAccountMenu && (
+                <div className="account-menu-panel" role="menu">
+                  <Link href="/dashboard" role="menuitem" onClick={() => setShowAccountMenu(false)}>My Profile</Link>
+                  <Link href="/account-settings" role="menuitem" onClick={() => setShowAccountMenu(false)}>Account Settings</Link>
+                  <button type="button" role="menuitem" onClick={async () => { setShowAccountMenu(false); await supabase?.auth.signOut(); window.location.href = "/"; }}>Log Out</button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </header>
