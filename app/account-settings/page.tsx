@@ -72,7 +72,7 @@ export default function AccountSettingsPage() {
 
         <div style={{display:"grid",gap:11}}>
           <Link href="/settings" style={itemStyle}>
-            <span><strong style={{display:"block",fontSize:16}}>Account Information</strong><small style={{display:"block",marginTop:4,color:"#64748b"}}>Manage your profile and contact details</small></span><span aria-hidden="true" style={{color:"#075ce5",fontSize:22}}>›</span>
+            <span><strong style={{display:"block",fontSize:16}}>Seller Profile</strong><small style={{display:"block",marginTop:4,color:"#64748b"}}>View or edit your existing store details, profile photo, location and contact options</small></span><span aria-hidden="true" style={{color:"#075ce5",fontSize:22}}>›</span>
           </Link>
           <div style={itemStyle}>
             <span><strong style={{display:"block",fontSize:16}}>Email Verification</strong><small style={{display:"block",marginTop:4,color:"#64748b",overflowWrap:"anywhere"}}>{email}</small></span>
@@ -88,9 +88,6 @@ export default function AccountSettingsPage() {
               <button type="submit" disabled={saving} style={{justifySelf:"start",padding:"11px 18px",border:0,borderRadius:9,background:"#075ce5",color:"#fff",fontWeight:800,cursor:saving?"wait":"pointer"}}>{saving?"Updating…":"Update Password"}</button>
             </form>
           </div>
-          <Link href="/settings" style={itemStyle}>
-            <span><strong style={{display:"block",fontSize:16}}>Privacy & Security</strong><small style={{display:"block",marginTop:4,color:"#64748b"}}>Manage account privacy and account deletion request</small></span><span aria-hidden="true" style={{color:"#075ce5",fontSize:22}}>›</span>
-          </Link>
         </div>
         <p style={{margin:"18px 0 0",fontSize:12,color:"#64748b",lineHeight:1.5}}>Notifications preferences are not available yet. Marketplace announcements can be viewed from the announcements section.</p>
       </section>
