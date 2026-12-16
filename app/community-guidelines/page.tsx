@@ -28,7 +28,7 @@ const rules = [
   },
   {
     title: "Respect Privacy",
-    text: "Do not publish another person’s government ID, phone number, address, private messages, or other personal information without a lawful basis and permission.",
+    text: "Do not publish another person’s government ID, phone number, address, private messages, or other personal information without a lawful basis and permission. If you share an external contact link, remember that the linked service operates independently under its own terms and privacy practices. SOLE MARKET PH does not imply sponsorship, endorsement, affiliation, or partnership with any third-party service.",
     icon: "lock"
   },
   {
