@@ -8,7 +8,7 @@ import { fetchPHCityMunicipalities, normalizeLocationName } from "@/lib/philippi
 import { convertBrandSize, formatBrandDisplaySize, getBrandSizeSource, type ShoeSizeDisplay } from "@/lib/shoe-size-charts";
 
 type Announcement = { id: string; title: string; body: string; url: string; created_at: string };
-type PublicSellerAvatarRow = { seller_id: string; avatar_url?: string | null; messenger_url?: string | null; contact_phone?: string | null; contact_hotline?: string | null; contact_instagram_url?: string | null; contact_telegram_url?: string | null; contact_viber_url?: string | null; contact_whatsapp_url?: string | null; video_call_open?: boolean | null; vouch_verification_open?: boolean | null; };
+type PublicSellerAvatarRow = { seller_id: string; avatar_url?: string | null; messenger_url?: string | null; contact_phone?: string | null; contact_hotline?: string | null; contact_instagram_url?: string | null; contact_viber_url?: string | null; video_call_open?: boolean | null; vouch_verification_open?: boolean | null; };
 
 const PH_PROVINCES = [
   "Abra", "Agusan del Norte", "Agusan del Sur", "Aklan", "Albay", "Antique", "Apayao", "Aurora",
@@ -50,9 +50,7 @@ type Product = {
   seller_contact_phone?: string | null;
   seller_contact_hotline?: string | null;
   seller_contact_instagram_url?: string | null;
-  seller_contact_telegram_url?: string | null;
   seller_contact_viber_url?: string | null;
-  seller_contact_whatsapp_url?: string | null;
   created_at?: string;
   product_images?: { image_url: string; sort_order: number }[];
 };
@@ -265,12 +263,12 @@ export default function Home() {
         let messengerMap: Record<string, string> = {};
         let videoCallMap: Record<string, boolean> = {};
         let vouchMap: Record<string, boolean> = {};
-        let contactMap: Record<string, { phone?: string | null; hotline?: string | null; instagram?: string | null; telegram?: string | null; viber?: string | null; whatsapp?: string | null }> = {};
+        let contactMap: Record<string, { phone?: string | null; hotline?: string | null; instagram?: string | null; viber?: string | null;  }> = {};
         if (avatarSellerIds.length > 0) {
           const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: avatarSellerIds });
           if (!avatarError) {
             const publicAvatarRows = (avatarRows || []) as PublicSellerAvatarRow[];
-            contactMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, { phone: row.contact_phone, hotline: row.contact_hotline, instagram: row.contact_instagram_url, telegram: row.contact_telegram_url, viber: row.contact_viber_url, whatsapp: row.contact_whatsapp_url }]));
+            contactMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, { phone: row.contact_phone, hotline: row.contact_hotline, instagram: row.contact_instagram_url, viber: row.contact_viber_url,  }]));
             avatarMap = Object.fromEntries(publicAvatarRows.filter((row) => row.avatar_url).map((row) => [row.seller_id, row.avatar_url as string]));
             videoCallMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, row.video_call_open === true]));
             vouchMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, row.vouch_verification_open === true]));
@@ -294,9 +292,7 @@ export default function Home() {
           seller_contact_phone: contactMap[row.seller_id]?.phone || null,
           seller_contact_hotline: contactMap[row.seller_id]?.hotline || null,
           seller_contact_instagram_url: contactMap[row.seller_id]?.instagram || null,
-          seller_contact_telegram_url: contactMap[row.seller_id]?.telegram || null,
           seller_contact_viber_url: contactMap[row.seller_id]?.viber || null,
-          seller_contact_whatsapp_url: contactMap[row.seller_id]?.whatsapp || null
         })) as Product[]);
 
         // Resolve seller province from the existing public seller directory.
@@ -806,8 +802,6 @@ export default function Home() {
                               {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Cellphone <small>{p.seller_contact_phone}</small></a>}
                               {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
                               {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ Instagram ↗</a>}
-                              {p.seller_contact_telegram_url && <a href={p.seller_contact_telegram_url} target="_blank" rel="noopener noreferrer">➤ Telegram ↗</a>}
-                              {p.seller_contact_whatsapp_url && <a href={p.seller_contact_whatsapp_url} target="_blank" rel="noopener noreferrer">◉ WhatsApp ↗</a>}
                             </div>
                           </details>
                         </div>
