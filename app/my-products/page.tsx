@@ -21,7 +21,10 @@ type Product = {
   messenger_url: string;
   seller_name: string | null;
   image_url: string | null;
-  product_images?: { image_url: string; sort_order: number }[];
+  product_images?: { image_url: string; storage_path?: string | null; sort_order: number }[];
+  shoe_condition?: string | null;
+  selling_tags?: string[] | null;
+  courier_options?: string[] | null;
   listing_type: "on_hand" | "pre_order";
   estimated_arrival: string | null;
   status: string;
@@ -45,6 +48,11 @@ export default function MyProducts() {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [manageOpenId, setManageOpenId] = useState<string | null>(null);
+  const [typeEditorId, setTypeEditorId] = useState<string | null>(null);
+  const [typeDraft, setTypeDraft] = useState<"on_hand" | "pre_order">("on_hand");
+  const [etaDraft, setEtaDraft] = useState("");
+  const [actionBusy, setActionBusy] = useState(false);
 
   const loadProducts = useCallback(async () => {
     if (!supabase) {
@@ -66,7 +74,7 @@ export default function MyProducts() {
 
     const { data, error } = await supabase
       .from("products")
-      .select("*, product_images(image_url, sort_order)")
+      .select("*, product_images(image_url, storage_path, sort_order)")
       .eq("seller_id", user.id)
       .order("created_at", { ascending: false });
 
@@ -109,6 +117,105 @@ export default function MyProducts() {
     setProducts(current => current.filter(product => product.id !== id));
     setEditing(current => current?.id === id ? null : current);
     setMessage("Product deleted successfully.");
+  }
+
+  function openProductEditor(product: Product) {
+    setManageOpenId(null);
+    setTypeEditorId(null);
+    setEditing(product);
+  }
+
+  function openListingTypeEditor(product: Product) {
+    setTypeDraft(product.listing_type || "on_hand");
+    setEtaDraft(product.estimated_arrival || "");
+    setTypeEditorId(current => current === product.id ? null : product.id);
+  }
+
+  async function saveListingType(product: Product) {
+    if (!supabase || product.seller_id !== sellerId || actionBusy) return;
+    if (typeDraft === "pre_order" && !etaDraft) {
+      setMessage("Please choose an estimated arrival date for a Pre-Order listing.");
+      return;
+    }
+    setActionBusy(true);
+    setMessage("");
+    const nextArrival = typeDraft === "pre_order" ? etaDraft : null;
+    const { data, error } = await supabase
+      .from("products")
+      .update({
+        listing_type: typeDraft,
+        estimated_arrival: nextArrival,
+        status: "pending"
+      })
+      .eq("id", product.id)
+      .eq("seller_id", sellerId)
+      .select("id");
+    setActionBusy(false);
+    if (error || !data?.length) {
+      setMessage(error?.message || "Unable to update this listing. Please refresh and try again.");
+      return;
+    }
+    setProducts(current => current.map(item => item.id === product.id
+      ? { ...item, listing_type: typeDraft, estimated_arrival: nextArrival, status: "pending" }
+      : item));
+    setTypeEditorId(null);
+    setManageOpenId(null);
+    setMessage("Listing type updated and sent for admin review.");
+  }
+
+  async function duplicateProduct(product: Product) {
+    if (!supabase || product.seller_id !== sellerId || actionBusy) return;
+    setActionBusy(true);
+    setMessage("");
+    const { data: created, error } = await supabase.from("products").insert({
+      seller_id: sellerId,
+      title: product.title + " (Copy)",
+      brand: product.brand,
+      category: product.category,
+      size: product.size,
+      price: product.price,
+      srp_price: product.srp_price ?? null,
+      shoe_condition: product.shoe_condition ?? null,
+      selling_tags: product.selling_tags ?? [],
+      description: product.description,
+      messenger_url: product.messenger_url,
+      courier_options: product.courier_options ?? [],
+      seller_name: product.seller_name,
+      image_url: product.image_url,
+      listing_type: product.listing_type,
+      estimated_arrival: product.estimated_arrival,
+      status: "pending"
+    }).select("id").single();
+
+    if (error || !created) {
+      setActionBusy(false);
+      setMessage("Unable to duplicate this product: " + (error?.message || "Please try again."));
+      return;
+    }
+
+    const photos = product.product_images || [];
+    if (photos.length) {
+      const { error: photoError } = await supabase.from("product_images").insert(
+        photos.map(photo => ({
+          product_id: created.id,
+          seller_id: sellerId,
+          image_url: photo.image_url,
+          storage_path: photo.storage_path ?? null,
+          sort_order: photo.sort_order
+        }))
+      );
+      if (photoError) {
+        await supabase.from("products").delete().eq("id", created.id).eq("seller_id", sellerId);
+        setActionBusy(false);
+        setMessage("The copy could not save its photos, so no duplicate was kept. " + photoError.message);
+        return;
+      }
+    }
+
+    setActionBusy(false);
+    setManageOpenId(null);
+    setMessage("Product duplicated as a new Pending listing. Review it before resubmission.");
+    await loadProducts();
   }
 
   async function saveProduct(e: FormEvent<HTMLFormElement>) {
@@ -174,7 +281,7 @@ export default function MyProducts() {
   }
 
   return (
-    <div className="seller-layout my-products-dark">
+    <div className="seller-layout my-products-light">
       <style jsx>{`
         .seller-layout {
           display: flex;
@@ -813,6 +920,62 @@ export default function MyProducts() {
         /* Keep the two primary actions side by side on narrow phones too. */
         @media(max-width:380px){.seller-header-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.seller-header-actions .post-button,.seller-header-actions .share-stock-button{min-height:48px!important;padding:9px 5px!important;font-size:12px!important;white-space:normal!important}}
 
+
+        /* Clean White + Navy + Royal Blue theme for My Products */
+        .my-products-light.seller-layout{background:#f4f8fd!important;color:#13233d!important;color-scheme:light}
+        .my-products-light .seller-main{background:#f4f8fd!important;color:#13233d!important}
+        .my-products-light .seller-sidebar{background:#fff!important;border-color:#dce6f2!important;color:#13233d!important}
+        .my-products-light .seller-sidebar h2{color:#075ce5!important}
+        .my-products-light .seller-sidebar a{background:#f7faff!important;color:#193451!important;border-color:#dce6f2!important}
+        .my-products-light .seller-sidebar a[href="/my-products"]{background:#075ce5!important;color:#fff!important;border-color:#075ce5!important}
+        .my-products-light .seller-sidebar a[href="/"]{background:#eef5ff!important;color:#075ce5!important;border-color:#b9d2f4!important}
+        .my-products-light .page-heading,.my-products-light .listing-heading h2{color:#10233e!important}
+        .my-products-light .page-subtitle,.my-products-light .listing-count{color:#62748b!important}
+        .my-products-light .seller-brandbar{background:linear-gradient(110deg,#fff,#edf5ff)!important;border-color:#d7e5f6!important}
+        .my-products-light .seller-brand{color:#10233e!important}
+        .my-products-light .seller-brand span span{color:#0875ec!important}
+        .my-products-light .seller-hero{background:linear-gradient(110deg,#eaf4ff,#dcecff 55%,#c8e2ff)!important;border-color:#b9d8ff!important}
+        .my-products-light .seller-hero h2{color:#102b50!important}
+        .my-products-light .seller-hero p{color:#526b89!important}
+        .my-products-light .stat-card{box-shadow:0 4px 14px rgba(16,42,80,.06)!important}
+        .my-products-light .search-input,.my-products-light .status-select{background:#fff!important;color:#172b45!important;border-color:#cad8e9!important}
+        .my-products-light .search-input::placeholder{color:#7b8ba0!important}
+        .my-products-light .product-card{background:#fff!important;border:1px solid #dce6f2!important;box-shadow:0 5px 18px rgba(16,42,80,.07)!important;color:#172b45!important}
+        .my-products-light .product-image-wrap,.my-products-light .product-image{background:#eef3f9!important}
+        .my-products-light .product-info h3{color:#10233e!important}
+        .my-products-light .product-info>p,.my-products-light .product-info .product-meta{color:#5d6d82!important}
+        .my-products-light .seller-name{color:#1764b5!important}
+        .my-products-light .product-price{color:#d3212d!important}
+        .my-products-light .product-card-menu{background:#fff!important;border-color:#d3dfed!important;color:#17375d!important;box-shadow:0 2px 7px rgba(16,42,80,.08)}
+        .my-products-light .post-button{background:linear-gradient(110deg,#087cf0,#064de5)!important;color:#fff!important}
+        .my-products-light .share-stock-button{background:linear-gradient(110deg,#0e2444,#07172d)!important;border:1px solid #183b68!important;color:#fff!important}
+        .my-products-light .product-actions .edit-product-action{background:linear-gradient(110deg,#087cf0,#075ce5)!important;border:1px solid #075ce5!important;color:#fff!important}
+        .my-products-light .product-actions .manage-product-action{background:#fff!important;border:1px solid #b9cbe0!important;color:#17375d!important}
+        .my-products-light .inline-edit-panel{background:#f7faff!important;border-color:#b9d2f4!important;color:#172b45!important}
+        .my-products-light .inline-edit-panel h3{color:#10233e!important}
+        .my-products-light .inline-edit-panel input,.my-products-light .inline-edit-panel textarea{background:#fff!important;color:#172b45!important;border-color:#cad8e9!important}
+        .my-products-light .empty-state{background:#fff!important;border-color:#cad8e9!important;color:#62748b!important}
+        .my-products-light .empty-state strong{color:#10233e!important}
+        .my-products-light .mobile-menu-button{background:#075ce5!important;color:#fff!important}
+        .product-manage-menu{position:absolute;right:12px;top:52px;z-index:20;width:min(330px,calc(100% - 24px));padding:8px;border:1px solid #d7e3f1;border-radius:15px;background:#fff;box-shadow:0 16px 42px rgba(16,42,80,.18);display:grid;gap:5px}
+        .manage-menu-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:#fff;color:#172b45;text-align:left;text-decoration:none;font:inherit;cursor:pointer;box-sizing:border-box}
+        .manage-menu-item:hover{background:#f0f6ff}
+        .manage-menu-item>span:first-child{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:#eaf3ff;color:#075ce5;font-size:18px;font-weight:800}
+        .manage-menu-item strong{display:block;font-size:13px;line-height:1.3}
+        .manage-menu-item small{display:block;margin-top:2px;color:#687a90;font-size:11px;line-height:1.35}
+        .manage-menu-disabled{opacity:.58;cursor:not-allowed}
+        .manage-menu-disabled:hover{background:#fff}
+        .manage-type-editor{display:grid;gap:9px;padding:12px;border:1px solid #c9dcf4;border-radius:11px;background:#f5f9ff}
+        .manage-type-editor label{display:grid;gap:5px;color:#203a59;font-size:12px;font-weight:750}
+        .manage-type-editor select,.manage-type-editor input{width:100%;min-height:38px;padding:8px 10px;border:1px solid #c6d5e7;border-radius:8px;background:#fff;color:#172b45;box-sizing:border-box}
+        .manage-type-save{min-height:38px;border:0;border-radius:8px;background:#075ce5;color:#fff;font-weight:800;cursor:pointer}
+        .manage-type-save:disabled{opacity:.6;cursor:wait}
+        .manage-type-editor p{margin:0;color:#687a90;font-size:11px;line-height:1.45}
+        .manage-delete-item{background:#fff7f7;color:#b42318}
+        .manage-delete-item>span:first-child{background:#fee9e7;color:#b42318}
+        .manage-delete-item:hover{background:#ffeded}
+        @media(max-width:768px){.product-manage-menu{right:8px;top:48px;width:min(310px,calc(100% - 16px))}}
+
       `}</style>
 
       {mobileMenuOpen && (
@@ -1020,7 +1183,7 @@ export default function MyProducts() {
           <div className="product-list">
             {filteredProducts.map(product => (
               <article className="product-card" key={product.id}>
-                <button type="button" className="product-card-menu" aria-label="Open product editor" title="Open product editor" onClick={() => setEditing(current => current?.id === product.id ? null : product)}>⋮</button>
+                <button type="button" className="product-card-menu" aria-label="Open product management menu" aria-expanded={manageOpenId === product.id} title="Manage product" onClick={() => setManageOpenId(current => current === product.id ? null : product.id)}>⋮</button>
                 <div
                   className="product-image-wrap"
                   style={{
@@ -1091,27 +1254,71 @@ export default function MyProducts() {
 
                 <div className="product-actions">
                   <button
-                    className="action-button"
-                    onClick={() => setEditing(current => current?.id === product.id ? null : product)}
-                    style={{
-                      color: "#075CE5",
-                      border: "1px solid #075CE5"
-                    }}
+                    className="action-button edit-product-action"
+                    onClick={() => editing?.id === product.id ? setEditing(null) : openProductEditor(product)}
+                    type="button"
                   >
-                    {editing?.id === product.id ? "✕ Close Editor" : "✎ Edit Product"}
+                    {editing?.id === product.id ? "✕ Close Editor" : "✎ Edit"}
                   </button>
-
                   <button
-                    className="action-button"
-                    onClick={() => deleteProduct(product.id)}
-                    style={{
-                      color: "#B91C1C",
-                      border: "1px solid #B91C1C"
-                    }}
+                    className="action-button manage-product-action"
+                    onClick={() => setManageOpenId(current => current === product.id ? null : product.id)}
+                    type="button"
+                    aria-expanded={manageOpenId === product.id}
                   >
-                    ▤ Delete
+                    Manage⌄
                   </button>
                 </div>
+
+                {manageOpenId === product.id && (
+                  <div className="product-manage-menu" role="menu" aria-label={`Manage ${product.title}`}>
+                    {product.status === "approved" ? (
+                      <Link role="menuitem" className="manage-menu-item" href={`/#product-${product.id}`} onClick={() => setManageOpenId(null)}>
+                        <span aria-hidden="true">↗</span><span><strong>View Listing</strong><small>See this product in the Marketplace</small></span>
+                      </Link>
+                    ) : (
+                      <div className="manage-menu-item manage-menu-disabled" aria-disabled="true">
+                        <span aria-hidden="true">↗</span><span><strong>View Listing</strong><small>Available after admin approval</small></span>
+                      </div>
+                    )}
+                    <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openProductEditor(product)}>
+                      <span aria-hidden="true">✎</span><span><strong>Edit Product</strong><small>Update details, price, sizes and photos</small></span>
+                    </button>
+                    <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openListingTypeEditor(product)}>
+                      <span aria-hidden="true">↻</span><span><strong>Change Status</strong><small>Switch between On-Hand and Pre-Order</small></span>
+                    </button>
+                    {typeEditorId === product.id && (
+                      <div className="manage-type-editor">
+                        <label>Listing type
+                          <select value={typeDraft} onChange={e => setTypeDraft(e.target.value as "on_hand" | "pre_order")}>
+                            <option value="on_hand">On-Hand</option>
+                            <option value="pre_order">Pre-Order</option>
+                          </select>
+                        </label>
+                        {typeDraft === "pre_order" && (
+                          <label>Estimated arrival
+                            <input type="date" value={etaDraft} onChange={e => setEtaDraft(e.target.value)} />
+                          </label>
+                        )}
+                        <button type="button" className="manage-type-save" disabled={actionBusy} onClick={() => void saveListingType(product)}>
+                          {actionBusy ? "Saving..." : "Save Listing Type"}
+                        </button>
+                        <p>Changing the listing type sends it for admin review again.</p>
+                      </div>
+                    )}
+                    <button type="button" role="menuitem" className="manage-menu-item" disabled={actionBusy} onClick={() => void duplicateProduct(product)}>
+                      <span aria-hidden="true">▢</span><span><strong>Duplicate Listing</strong><small>Create a Pending copy of this product</small></span>
+                    </button>
+                    {product.status === "rejected" && (
+                      <Link role="menuitem" className="manage-menu-item" href="/support" onClick={() => setManageOpenId(null)}>
+                        <span aria-hidden="true">ⓘ</span><span><strong>Get Rejection Help</strong><small>Contact Support about this rejected listing</small></span>
+                      </Link>
+                    )}
+                    <button type="button" role="menuitem" className="manage-menu-item manage-delete-item" disabled={actionBusy} onClick={() => { setManageOpenId(null); void deleteProduct(product.id); }}>
+                      <span aria-hidden="true">⌫</span><span><strong>Delete Product</strong><small>Permanently remove this listing</small></span>
+                    </button>
+                  </div>
+                )}
 
                 {editing?.id === product.id && (
                   <section
