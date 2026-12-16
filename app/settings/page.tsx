@@ -160,6 +160,7 @@ export default function SellerSettingsPage() {
       catch { setError("Instagram, Telegram, Viber, and WhatsApp links must be valid https:// URLs."); return; }
     }
     const validPhone = (value: string) => !value.trim() || /^\+?[0-9][0-9\s().-]{6,24}$/.test(value.trim());
+    if (!contactPhone.trim()) { setError("Please enter your primary contact number."); return; }
     if (!validPhone(contactPhone) || !validPhone(contactHotline)) { setError("Enter a valid cellphone number or hotline number."); return; }
     if ((selectedProvince && !selectedCity) || (!selectedProvince && selectedCity)) {
       setError("Please select both Province and City / Municipality, or leave the location unchanged.");
@@ -257,6 +258,40 @@ export default function SellerSettingsPage() {
         .seller-contact-accordion-body>p:first-child{margin:0 0 14px;font-size:13px;line-height:1.5}
         .seller-contact-accordion-body .field{margin:13px 0}
         .seller-contact-accordion-body .field:last-of-type{margin-bottom:8px}
+        .seller-primary-contact{margin:18px 0 16px;border:1px solid #b9d1ff;border-radius:17px;background:#fff;overflow:hidden}
+        .seller-primary-contact-heading{display:flex;align-items:center;gap:11px;padding:13px 15px;background:#eef5ff;color:#14213d}
+        .seller-primary-contact-heading>strong{flex:1;min-width:0;font-size:16px;font-weight:850;line-height:1.3}
+        .seller-primary-contact-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:#fff;color:#075ce5;font-size:23px}
+        .seller-primary-contact-required{padding:5px 9px;border-radius:99px;background:#075ce5;color:#fff;font-size:10px;font-weight:850;white-space:nowrap}
+        .seller-primary-contact>p{margin:0;padding:13px 15px 4px;font-size:13px;line-height:1.5}
+        .seller-primary-contact-fields{padding:4px 15px 14px}
+        .seller-primary-contact-row{display:grid;grid-template-columns:minmax(118px,.8fr) minmax(0,1.5fr);align-items:center;gap:12px;padding:10px 0}
+        .seller-primary-contact-row+ .seller-primary-contact-row{border-top:1px solid #edf1f7}
+        .seller-primary-contact-row label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#1e293b}
+        .seller-primary-contact-brand,.seller-primary-contact-phone{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:#eaf2ff;color:#075ce5;font-size:15px}
+        .seller-primary-contact-row input{width:100%;min-width:0;height:46px;padding:0 12px;border:1px solid #d1dbea;border-radius:10px;background:#fff;color:#172033;font-size:13px;box-sizing:border-box}
+        .seller-primary-contact-row input:focus{outline:2px solid #9fc2ff;border-color:#3987ff}
+        .seller-transaction-accordion{margin:16px 0 20px;border:1px solid #cbdcf5;border-radius:16px;background:#fff;overflow:hidden}
+        .seller-transaction-accordion>summary{display:flex;align-items:center;gap:12px;min-height:62px;padding:13px 16px;background:#eef5ff;color:#172033;cursor:pointer;list-style:none}
+        .seller-transaction-accordion>summary::-webkit-details-marker{display:none}
+        .seller-transaction-summary-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:#fff;color:#075ce5;font-size:23px}
+        .seller-transaction-summary-title{flex:1;min-width:0;font-size:15px;font-weight:850}
+        .seller-transaction-summary-chevron{color:#075ce5;font-size:25px;line-height:1;transition:transform .18s ease}
+        .seller-transaction-accordion[open] .seller-transaction-summary-chevron{transform:rotate(180deg)}
+        .seller-transaction-accordion-body{padding:14px 16px 16px}
+        .seller-transaction-accordion-body>p:first-child{margin:0 0 14px;font-size:13px;line-height:1.5}
+        @media(max-width:560px){
+          .seller-primary-contact-heading{gap:8px;padding:11px 12px}
+          .seller-primary-contact-heading>strong{font-size:14px}
+          .seller-primary-contact-required{font-size:9px;padding:4px 7px}
+          .seller-primary-contact-fields{padding:4px 12px 11px}
+          .seller-primary-contact-row{grid-template-columns:1fr;gap:7px;padding:9px 0}
+          .seller-primary-contact-row label{font-size:12px}
+          .seller-primary-contact-row input{height:44px;font-size:13px}
+          .seller-transaction-accordion>summary{min-height:56px;padding:11px 12px;gap:9px}
+          .seller-transaction-summary-title{font-size:13px}
+          .seller-transaction-accordion-body{padding:12px}
+        }
         @media(max-width:560px){
           .seller-profile-marketplace-note{gap:9px;padding:11px 12px}
           .seller-profile-marketplace-note p{font-size:12px}
@@ -307,7 +342,24 @@ export default function SellerSettingsPage() {
             {location && !selectedProvince && !locationLoadError && <p className="muted" style={{fontSize:12,marginTop:8}}>Your current location is saved as “{location}”. Select the official province and city/municipality above to standardize it for buyer search.</p>}
             <p className="muted" style={{fontSize:12,marginTop:8}}>Saved format: City / Municipality, Province</p>
           </div>
-          <div className="field"><label htmlFor="messenger">Messenger Link (Primary)</label><input id="messenger" type="url" maxLength={500} value={messengerUrl} onChange={e=>setMessengerUrl(e.target.value)} placeholder="https://m.me/yourpage" /><small className="muted">Messenger remains the main contact method shown on your listings.</small></div>
+          <section className="seller-primary-contact" aria-labelledby="seller-primary-contact-heading">
+            <div className="seller-primary-contact-heading">
+              <span className="seller-primary-contact-icon" aria-hidden="true">☏</span>
+              <strong id="seller-primary-contact-heading">Messenger &amp; Contact (Primary)</strong>
+              <span className="seller-primary-contact-required">Required</span>
+            </div>
+            <p className="muted">These are your main contact options and will appear first on your product card in the Marketplace.</p>
+            <div className="seller-primary-contact-fields">
+              <div className="seller-primary-contact-row">
+                <label htmlFor="messenger"><span className="seller-primary-contact-brand" aria-hidden="true">●</span> Messenger Link</label>
+                <input id="messenger" type="url" maxLength={500} value={messengerUrl} onChange={e=>setMessengerUrl(e.target.value)} placeholder="https://m.me/yourpage" />
+              </div>
+              <div className="seller-primary-contact-row">
+                <label htmlFor="contact-phone"><span className="seller-primary-contact-phone" aria-hidden="true">☎</span> Contact Number</label>
+                <input id="contact-phone" type="tel" maxLength={30} required value={contactPhone} onChange={e=>setContactPhone(e.target.value)} placeholder="+63 9XX XXX XXXX" />
+              </div>
+            </div>
+          </section>
           <details className="seller-contact-accordion">
             <summary>
               <span className="seller-contact-summary-icon" aria-hidden="true">☎</span>
@@ -316,7 +368,7 @@ export default function SellerSettingsPage() {
             </summary>
             <div className="seller-contact-accordion-body">
               <p className="muted">Add the contact methods you want buyers to see. Saved details will appear on your product card in the Marketplace.</p>
-            <div className="field"><label htmlFor="contact-phone">Cellphone Number</label><input id="contact-phone" type="tel" maxLength={30} value={contactPhone} onChange={e=>setContactPhone(e.target.value)} placeholder="+63 9XX XXX XXXX" /></div>
+            
             <div className="field"><label htmlFor="contact-hotline">Business Hotline</label><input id="contact-hotline" type="tel" maxLength={30} value={contactHotline} onChange={e=>setContactHotline(e.target.value)} placeholder="(02) XXXX XXXX" /></div>
             <div className="field"><label htmlFor="contact-instagram">Instagram Profile Link</label><input id="contact-instagram" type="url" maxLength={500} value={contactInstagram} onChange={e=>setContactInstagram(e.target.value)} placeholder="https://instagram.com/yourusername" /></div>
             <div className="field"><label htmlFor="contact-telegram">Telegram Link</label><input id="contact-telegram" type="url" maxLength={500} value={contactTelegram} onChange={e=>setContactTelegram(e.target.value)} placeholder="https://t.me/yourusername" /></div>
@@ -325,9 +377,14 @@ export default function SellerSettingsPage() {
               <p className="muted preference-disclaimer">Only the details you save here are shared publicly with buyers. Leave a field blank to hide that contact option.</p>
             </div>
           </details>
-          <section className="seller-transaction-preferences" aria-labelledby="transaction-preferences-heading">
-            <h2 id="transaction-preferences-heading">Seller Transaction Preferences</h2>
-            <p className="muted">Let buyers know whether you are open to a quick video call or vouch verification before a deal. These choices appear publicly on your marketplace listings and seller collection.</p>
+          <details className="seller-transaction-accordion">
+            <summary>
+              <span className="seller-transaction-summary-icon" aria-hidden="true">♧</span>
+              <span className="seller-transaction-summary-title">Seller Transaction Preferences</span>
+              <span className="seller-transaction-summary-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div className="seller-transaction-accordion-body">
+              <p className="muted">Let buyers know whether you are open to a quick video call or vouch verification before a deal. These choices appear publicly on your marketplace listings and seller collection.</p>
             <label className="seller-preference-option">
               <input type="checkbox" checked={videoCallOpen} onChange={e=>setVideoCallOpen(e.target.checked)} />
               <span><strong>Open for Video Call</strong><small>Buyers may ask for a video call before proceeding.</small></span>
@@ -338,8 +395,9 @@ export default function SellerSettingsPage() {
               <span><strong>Open for Vouch Verification</strong><small>Buyers may request your available vouch references.</small></span>
               <b className={vouchVerificationOpen ? "preference-yes" : "preference-no"}>{vouchVerificationOpen ? "YES" : "NO"}</b>
             </label>
-            <p className="muted preference-disclaimer">These are seller-declared preferences, not a SOLE MARKET PH verification or authenticity guarantee.</p>
-          </section>
+              <p className="muted preference-disclaimer">These are seller-declared preferences, not a SOLE MARKET PH verification or authenticity guarantee.</p>
+            </div>
+          </details>
           <button type="submit" disabled={saving}>{saving ? "Saving..." : "Save Profile"}</button>
         </form>
         <section style={{ marginTop: 28, paddingTop: 22, borderTop: "1px solid #e7ebf2" }} aria-labelledby="delete-account-heading">
