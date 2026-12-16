@@ -42,6 +42,11 @@ const rules = [
     icon: "flag"
   },
   {
+    title: "Buyer & Seller Transaction Rules",
+    text: "Before confirming a deal, buyers should carefully review the actual product photos or videos, size, condition, price, delivery terms, and all disclosed flaws. Sellers must accurately show and disclose the product condition and any known defects. Once both parties confirm the deal, a change of mind, buyer's incorrect size choice, or dissatisfaction with a condition clearly disclosed before purchase is generally not a reason for return or refund. This does not excuse counterfeit items, undisclosed defects, materially misleading photos or descriptions, incorrect items sent, non-delivery, or any remedy required by applicable law. Keep screenshots, product photos or videos, messages, and payment or delivery records as evidence.",
+    icon: "handshake"
+  },
+  {
     title: "Seller Verification Is Not a Guarantee",
     text: "Verification helps the Platform review seller information. It does not certify every item or guarantee a seller’s future behavior. Buyers should still do their own checks.",
     icon: "badge"
