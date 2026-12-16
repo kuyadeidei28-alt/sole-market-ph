@@ -957,6 +957,41 @@ export default function MyProducts() {
         .manage-delete-item:hover{background:#ffeded}
         @media(max-width:768px){.product-manage-menu{right:8px;top:48px;width:min(310px,calc(100% - 16px))}}
 
+
+        .my-products-light .seller-brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#071a34;color:#fff;font-size:13px;font-weight:900;letter-spacing:-.5px;box-shadow:inset 0 0 0 1px #214c7e}
+        .my-products-light .seller-dashboard-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid #c7d8ec;border-radius:10px;background:#fff;color:#164a83;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+        .my-products-light .product-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+        .my-products-light .product-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;padding:12px}
+        .my-products-light .product-image-wrap{width:100%!important;height:170px!important;min-height:170px!important;max-width:none!important}
+        .my-products-light .product-image-wrap>.my-product-gallery,.my-products-light .product-image-wrap>.product-image{width:100%;height:100%;min-height:0!important}
+        .my-products-light .product-info{padding:0 24px 0 0;min-width:0}
+        .my-products-light .product-info h3{font-size:15px;line-height:1.3}
+        .my-products-light .product-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+        .my-products-light .product-actions .action-button{min-width:0;min-height:40px;padding:8px 5px;font-size:11px}
+        @media(max-width:640px){
+          .my-products-light .seller-main{padding:12px 12px 36px}
+          .my-products-light .seller-brandbar{padding:8px 10px;margin-bottom:13px}
+          .my-products-light .seller-brand{font-size:14px;gap:8px}
+          .my-products-light .seller-brand-mark{width:34px;height:34px;font-size:11px}
+          .my-products-light .seller-dashboard-link{min-height:36px;padding:7px 9px;font-size:10px}
+          .my-products-light .product-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+          .my-products-light .product-card{padding:8px;gap:8px;border-radius:12px}
+          .my-products-light .product-image-wrap{height:120px!important;min-height:120px!important;border-radius:9px!important}
+          .my-products-light .product-info{padding-right:18px}
+          .my-products-light .product-info h3{font-size:12px;margin:6px 0 3px}
+          .my-products-light .product-info>p,.my-products-light .product-info .product-meta{font-size:10px}
+          .my-products-light .product-price{font-size:17px;margin:5px 0 3px}
+          .my-products-light .product-status{font-size:8px;padding:4px 6px}
+          .my-products-light .product-actions{grid-template-columns:1fr;gap:6px}
+          .my-products-light .product-actions .action-button{min-height:34px;font-size:10px}
+          .my-products-light .product-card-menu{right:8px;top:8px;width:27px;height:27px;font-size:18px}
+        }
+        @media(max-width:350px){
+          .my-products-light .product-list{grid-template-columns:1fr}
+          .my-products-light .product-image-wrap{height:155px!important;min-height:155px!important}
+          .my-products-light .product-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+        }
+
       `}</style>
 
       {mobileMenuOpen && (
@@ -1053,6 +1088,13 @@ export default function MyProducts() {
       </aside>
 
       <main className="seller-main">
+        <div className="seller-brandbar">
+          <div className="seller-brand">
+            <span className="seller-brand-mark" aria-hidden="true">SM</span>
+            <span>SOLE MARKET <span>PH</span></span>
+          </div>
+          <Link className="seller-dashboard-link" href="/dashboard">▦ Seller Dashboard</Link>
+        </div>
         <button
           className="mobile-menu-button"
           onClick={() => setMobileMenuOpen(true)}
