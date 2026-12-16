@@ -21,7 +21,7 @@ type Product = {
   messenger_url: string;
   seller_name: string | null;
   image_url: string | null;
-  product_images?: { image_url: string; storage_path?: string | null; sort_order: number }[];
+  product_images?: { image_url: string; sort_order: number }[];
   shoe_condition?: string | null;
   selling_tags?: string[] | null;
   courier_options?: string[] | null;
@@ -74,7 +74,7 @@ export default function MyProducts() {
 
     const { data, error } = await supabase
       .from("products")
-      .select("*, product_images(image_url, storage_path, sort_order)")
+      .select("*, product_images(image_url, sort_order)")
       .eq("seller_id", user.id)
       .order("created_at", { ascending: false });
 
@@ -191,25 +191,6 @@ export default function MyProducts() {
       setActionBusy(false);
       setMessage("Unable to duplicate this product: " + (error?.message || "Please try again."));
       return;
-    }
-
-    const photos = product.product_images || [];
-    if (photos.length) {
-      const { error: photoError } = await supabase.from("product_images").insert(
-        photos.map(photo => ({
-          product_id: created.id,
-          seller_id: sellerId,
-          image_url: photo.image_url,
-          storage_path: photo.storage_path ?? null,
-          sort_order: photo.sort_order
-        }))
-      );
-      if (photoError) {
-        await supabase.from("products").delete().eq("id", created.id).eq("seller_id", sellerId);
-        setActionBusy(false);
-        setMessage("The copy could not save its photos, so no duplicate was kept. " + photoError.message);
-        return;
-      }
     }
 
     setActionBusy(false);
