@@ -498,7 +498,7 @@ export default function Home() {
                 <div className="account-menu-panel" role="menu">
                   {isLoggedIn ? (
                     <>
-                      <Link href="/dashboard" role="menuitem" onClick={() => setShowAccountMenu(false)}>My Profile</Link>
+                      <Link href="/dashboard" role="menuitem" onClick={() => setShowAccountMenu(false)}>Seller Dashboard</Link>
                       <Link href="/account-settings" role="menuitem" onClick={() => setShowAccountMenu(false)}>Account Settings</Link>
                       <button type="button" role="menuitem" onClick={() => { setShowAccountMenu(false); setShowLogoutConfirm(true); }}>Log Out</button>
                     </>
