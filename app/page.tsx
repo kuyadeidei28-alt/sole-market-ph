@@ -483,7 +483,16 @@ export default function Home() {
           <div className="header-actions">
             {!isLoggedIn && <Link className="login-link" href="/login">Seller Login</Link>}
             <Link className="btn" href="/seller">+ Post a Product</Link>
-            <Link className="profile-link" href="/dashboard">My Profile</Link>
+            <details style={{position:"relative",display:"inline-flex",zIndex:30}}>
+              <summary aria-label="Open account menu" title="Account menu" style={{listStyle:"none",display:"grid",placeItems:"center",width:48,height:48,border:"1.5px solid #075ce5",borderRadius:13,background:"#fff",color:"#075ce5",cursor:"pointer"}}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" style={{width:23,height:23,fill:"none",stroke:"currentColor",strokeWidth:1.9,strokeLinecap:"round",strokeLinejoin:"round"}}><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
+              </summary>
+              <div style={{position:"absolute",right:0,top:"calc(100% + 9px)",width:210,padding:7,background:"#fff",border:"1px solid #dbe3ef",borderRadius:13,boxShadow:"0 14px 34px rgba(15,23,42,.16)",display:"flex",flexDirection:"column",gap:3}}>
+                <Link href="/dashboard" style={{padding:"11px 12px",color:"#172033",textDecoration:"none",fontWeight:700}}>My Profile</Link>
+                <Link href="/account-settings" style={{padding:"11px 12px",color:"#172033",textDecoration:"none",fontWeight:700}}>Account Settings</Link>
+                {isLoggedIn ? <button type="button" onClick={async () => { await supabase?.auth.signOut(); window.location.href = "/"; }} style={{padding:"11px 12px",border:0,background:"transparent",textAlign:"left",color:"#172033",fontWeight:700,cursor:"pointer"}}>Log Out</button> : <Link href="/login" style={{padding:"11px 12px",color:"#172033",textDecoration:"none",fontWeight:700}}>Seller Login</Link>}
+              </div>
+            </details>
           </div>
         </div>
       </header>
