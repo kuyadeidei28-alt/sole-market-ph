@@ -357,7 +357,7 @@ export default function MyProducts() {
         .product-actions{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;margin:0 10px 10px!important;min-width:0}
         .product-actions .action-button{width:100%!important;min-height:39px!important;padding:8px 9px!important;border-radius:9px!important;font-size:12px!important;font-weight:850!important}
         .product-actions .edit-product-action{background:#087cf0!important;border:1px solid #2797ff!important;color:#fff!important}
-        .product-actions .manage-product-action{background:transparent!important;border:1px solid #a855f7!important;color:#f3e8ff!important}
+        .product-actions .manage-product-action{display:none!important}
         .product-manage-menu{right:8px;top:45px;z-index:20;width:min(300px,calc(100% - 16px));max-height:70vh;overflow:auto;padding:8px;border:1px solid #475569;border-radius:14px;background:#101a32;box-shadow:0 16px 42px rgba(0,0,0,.4)}
         .manage-menu-item{color:#f8fafc!important;background:transparent!important}.manage-menu-item:hover{background:#1d2b4b!important}.manage-menu-item small{color:#b9c7dc!important}.manage-menu-item>span:first-child{background:#26375a!important;color:#93c5fd!important}
         .manage-delete-item{color:#fecaca!important;background:rgba(127,29,29,.18)!important}
@@ -644,15 +644,8 @@ export default function MyProducts() {
                     overflow: "hidden"
                   }}
                 >
-                  {product.product_images && product.product_images.length > 0 ? (
-                    <div className={`my-product-gallery my-product-gallery--${Math.min(product.product_images.length, 4)}-photos`}>
-                      {[...product.product_images].sort((a,b) => a.sort_order - b.sort_order).slice(0,4).map((photo,index) => (
-                        <img key={photo.image_url} className="product-image" src={photo.image_url} alt={`${product.title} photo ${index + 1}`} />
-                      ))}
-                      {product.product_images.length > 4 && <span className="my-product-gallery-more">+{product.product_images.length - 4}</span>}
-                    </div>
-                  ) : product.image_url ? (
-                    <img className="product-image" src={product.image_url} alt={product.title} />
+                  {(product.product_images && product.product_images.length > 0 ? [...product.product_images].sort((a,b) => a.sort_order - b.sort_order)[0]?.image_url : product.image_url) ? (
+                    <img className="product-image" src={(product.product_images && product.product_images.length > 0 ? [...product.product_images].sort((a,b) => a.sort_order - b.sort_order)[0]?.image_url : product.image_url) || ""} alt={product.title} />
                   ) : (
                     <span style={{ fontSize: "42px" }}>👟</span>
                   )}
