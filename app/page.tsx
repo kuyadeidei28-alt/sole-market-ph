@@ -2143,7 +2143,91 @@ export default function Home() {
 
 
       `}
-      </style>
+      
+  /* Mobile marketplace controls: remove the duplicate sort outline and align all three controls. */
+  @media (max-width:640px) {
+    .marketplace-page .mobile-filter-controls {
+      display:grid!important;
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;
+      align-items:stretch!important;
+      gap:8px!important;
+      width:100%!important;
+      min-width:0!important;
+    }
+    .marketplace-page .mobile-filter-controls > .mobile-filter-button,
+    .marketplace-page .mobile-filter-controls > .mobile-sort-control,
+    .marketplace-page .mobile-filter-controls > .mobile-near-me-button {
+      display:flex!important;
+      position:relative!important;
+      align-items:center!important;
+      justify-content:center!important;
+      width:100%!important;
+      min-width:0!important;
+      min-height:46px!important;
+      height:46px!important;
+      max-height:46px!important;
+      box-sizing:border-box!important;
+      margin:0!important;
+      padding:0 8px!important;
+      border-radius:11px!important;
+      box-shadow:none!important;
+      outline:0!important;
+    }
+    .marketplace-page .mobile-filter-controls > .mobile-sort-control {
+      border:0!important;
+      background:transparent!important;
+      overflow:hidden!important;
+      appearance:none!important;
+      -webkit-appearance:none!important;
+    }
+    .marketplace-page .mobile-filter-controls > .mobile-sort-control::before {
+      content:none!important;
+      display:none!important;
+    }
+    .marketplace-page .mobile-filter-controls > .mobile-sort-control::after {
+      content:""!important;
+      position:absolute!important;
+      right:12px!important;
+      top:50%!important;
+      width:7px!important;
+      height:7px!important;
+      margin-top:-5px!important;
+      border-right:1.5px solid #64748b!important;
+      border-bottom:1.5px solid #64748b!important;
+      transform:rotate(45deg)!important;
+      pointer-events:none!important;
+    }
+    .marketplace-page .mobile-filter-controls > .mobile-sort-control select,
+    .marketplace-page .mobile-filter-controls > .mobile-sort-control .marketplace-filter-select {
+      display:block!important;
+      position:relative!important;
+      width:100%!important;
+      min-width:0!important;
+      min-height:46px!important;
+      height:46px!important;
+      max-height:46px!important;
+      box-sizing:border-box!important;
+      margin:0!important;
+      padding:0 27px 0 10px!important;
+      border:1px solid #d7dee8!important;
+      border-radius:11px!important;
+      background:#fff!important;
+      background-image:none!important;
+      color:#172033!important;
+      font-size:12px!important;
+      font-weight:750!important;
+      line-height:normal!important;
+      text-align:center!important;
+      white-space:nowrap!important;
+      text-overflow:ellipsis!important;
+      box-shadow:none!important;
+      outline:none!important;
+      appearance:none!important;
+      -webkit-appearance:none!important;
+    }
+  }
+
+</style>
 
       <section className="marketplace-about-accordion" aria-label="Who We Are" style={{width:"100%",maxWidth:1180,margin:"0 auto",padding:"10px 22px 0",background:"#FFFFFF",color:"#172033"}}>
         <div style={{maxWidth:980}}>
