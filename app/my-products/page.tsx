@@ -327,7 +327,7 @@ export default function MyProducts() {
         .seller-profile-prefs span{display:inline-flex;align-items:center;min-height:32px;padding:6px 11px;border:1px solid rgba(74,222,128,.72);border-radius:999px;background:rgba(20,83,45,.36);color:#bbf7d0;font-size:10px;font-weight:900}
         .seller-profile-reminder{grid-column:1/-1;display:flex;align-items:flex-start;gap:9px;margin:0;padding:12px 14px;border:1px solid rgba(148,163,184,.22);border-radius:13px;background:rgba(8,15,34,.45);color:#d2dbea;font-size:12px;line-height:1.45}
         .seller-profile-reminder span:first-child{color:#c4b5fd;font-size:17px}
-        .stats-grid{display:none!important}
+        .stats-grid,.listing-heading{display:none!important}
         .seller-collection-share{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:10px 12px;border:1.5px solid #a855f7;border-radius:14px;background:rgba(15,23,42,.82)}
         .seller-collection-share-copy{display:flex;align-items:center;gap:10px;min-width:0}
         .seller-collection-share-copy strong{display:block;font-size:14px;line-height:1.2}
@@ -377,7 +377,7 @@ export default function MyProducts() {
           .seller-brand{gap:8px;font-size:14px}.seller-brand-mark{width:38px;height:38px;flex-basis:38px}.seller-brand-mark:after{width:32px;height:32px}
           .seller-dashboard-link{min-height:38px;padding:7px 9px;font-size:10px}
           .seller-header-row{display:block;margin-bottom:13px}.page-heading{font-size:24px!important}.page-subtitle{font-size:13px}
-          .seller-header-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+          .seller-header-actions{display:flex;justify-content:flex-start;margin-top:12px}
           .seller-header-actions .post-button,.seller-header-actions .share-stock-button{min-height:42px;padding:8px 6px;font-size:11px;white-space:normal;text-align:center}
           .seller-profile{grid-template-columns:76px minmax(0,1fr);column-gap:13px;row-gap:12px;padding:17px 15px 14px;margin-bottom:18px;border-radius:20px}
           .seller-avatar{width:74px;height:74px}.seller-profile-eyebrow{font-size:9px}.seller-profile h2{font-size:20px;margin-bottom:5px}
@@ -527,10 +527,10 @@ export default function MyProducts() {
         <div className="seller-header-row">
           <div>
             <h1 className="page-heading" style={{ fontSize: "32px", margin: 0 }}>
-              ◇ My Products
+              My Product Collection
             </h1>
             <p className="page-subtitle">
-              Manage and track your shoe listings.
+              Manage all your approved, pending, and rejected shoe listings.
             </p>
           </div>
 
