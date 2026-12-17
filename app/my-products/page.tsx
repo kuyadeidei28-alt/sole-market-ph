@@ -309,7 +309,7 @@ export default function MyProducts() {
   }
 
   return (
-    <div className="seller-layout my-products-light">
+    <div className="seller-layout">
       <style jsx>{`
         
         .seller-layout{min-height:100vh;background:radial-gradient(ellipse at 5% 3%,rgba(255,92,125,.30) 0%,transparent 36%),radial-gradient(ellipse at 96% 9%,rgba(0,211,220,.26) 0%,transparent 38%),radial-gradient(ellipse at 82% 92%,rgba(255,153,58,.22) 0%,transparent 40%),radial-gradient(ellipse at 10% 88%,rgba(130,91,255,.28) 0%,transparent 42%),linear-gradient(132deg,#21133f 0%,#38205a 34%,#172c55 68%,#073e56 100%);background-attachment:scroll;color:#f8fafc;padding:18px;box-sizing:border-box;font-family:Arial,sans-serif;display:block}
@@ -323,6 +323,12 @@ export default function MyProducts() {
         .seller-dashboard-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid #a855f7;border-radius:14px;background:rgba(30,20,65,.55);color:#e9d5ff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
         .seller-brandbar .top-post-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #a855f7;border-radius:11px;background:#7e22ce;color:#fff;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap;box-shadow:0 5px 14px rgba(126,34,206,.24)}
         .seller-brandbar .top-post-button:hover{background:#9333ea;border-color:#c084fc}
+        .seller-brandbar .seller-top-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0;margin-left:auto;flex:0 0 auto}
+        .seller-brandbar .seller-top-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border:1px solid #a855f7;border-radius:11px;background:#7e22ce;color:#fff;text-decoration:none;font-size:13px;font-weight:850;line-height:1.2;white-space:nowrap;box-shadow:0 5px 14px rgba(126,34,206,.24);flex:0 0 auto}
+        .seller-brandbar .seller-top-actions a:hover{background:#9333ea;border-color:#c084fc}
+        .seller-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 13px}
+        .seller-header-row .page-heading{margin:0;color:#f8fafc;font-size:32px;line-height:1.15}
+        .seller-header-row .page-subtitle{margin:5px 0 0;color:#aebbd0;font-size:14px;line-height:1.4}
         .seller-brandbar>.seller-top-actions{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:50!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;min-width:max-content!important;flex:0 0 auto!important;margin-left:auto!important}
         .seller-brandbar>.seller-top-actions>a.top-dashboard-button,.seller-brandbar>.seller-top-actions>a.top-post-button{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:51!important;align-items:center!important;justify-content:center!important;min-height:42px!important;padding:9px 15px!important;border:1px solid #a855f7!important;border-radius:11px!important;background:#7e22ce!important;color:#fff!important;text-decoration:none!important;font-size:13px!important;font-weight:850!important;white-space:nowrap!important;line-height:1.2!important;box-shadow:0 5px 14px rgba(126,34,206,.24)!important;flex:0 0 auto!important}
         .seller-brandbar>.seller-top-actions>a.top-dashboard-button:hover,.seller-brandbar>.seller-top-actions>a.top-post-button:hover{background:#9333ea!important;border-color:#c084fc!important}
@@ -419,8 +425,8 @@ export default function MyProducts() {
           .seller-brand{gap:8px;font-size:14px}.seller-brand-mark{width:38px;height:38px;flex-basis:38px}.seller-brand-mark:after{width:32px;height:32px}
           .seller-dashboard-link{min-height:38px;padding:7px 9px;font-size:10px}
           .seller-brandbar .top-post-button{min-height:38px;padding:7px 10px;font-size:11px}
-          .seller-brandbar>.seller-top-actions{gap:6px!important;min-width:0!important}
-          .seller-brandbar>.seller-top-actions>a.top-dashboard-button,.seller-brandbar>.seller-top-actions>a.top-post-button{min-height:38px!important;padding:7px 9px!important;font-size:10px!important}
+          .seller-brandbar .seller-top-actions{gap:6px;min-width:0}
+          .seller-brandbar .seller-top-actions a{min-height:38px;padding:7px 9px;font-size:10px}
           .product-size-label{flex-basis:52px;font-size:9px}
           .product-size-chip{min-width:23px;padding:4px 6px;font-size:9px}
           .seller-header-row{display:block;margin-bottom:13px}.page-heading{font-size:24px!important}.page-subtitle{font-size:13px}
@@ -453,77 +459,6 @@ export default function MyProducts() {
           .seller-primary-arrow{font-size:24px}
           .product-info h3{font-size:12px!important}.product-info .product-price{font-size:15px!important}
         }
-/* MANAGE PRODUCTS VISUAL REBUILD — scoped to this page */
-        .my-products-light{background:#f4f7fb!important;color:#172b45!important;padding:20px!important}
-        .my-products-light .seller-main{max-width:1320px!important}
-        .my-products-light .seller-brandbar{padding:13px 16px!important;margin:0 auto 18px!important;border:1px solid #e2e8f0!important;border-radius:16px!important;background:#10213b!important;box-shadow:0 5px 18px rgba(15,35,65,.08)!important}
-        .my-products-light .seller-brand{color:#fff!important}
-        .my-products-light .seller-profile{background:#fff!important;border:1px solid #dbe4f0!important;border-left:5px solid #7c3aed!important;border-radius:18px!important;box-shadow:0 7px 22px rgba(15,35,65,.07)!important;color:#172b45!important}
-        .my-products-light .seller-profile-eyebrow{color:#6d28d9!important}
-        .my-products-light .seller-profile h2{color:#10213b!important}
-        .my-products-light .seller-profile-location{color:#52647d!important}
-        .my-products-light .seller-profile-location strong{color:#6d28d9!important}
-        .my-products-light .seller-profile-bio{color:#52647d!important}
-        .my-products-light .seller-profile-prefs span{background:#ecfdf5!important;color:#166534!important;border-color:#86efac!important}
-        .my-products-light .seller-primary-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin:0 0 18px!important;opacity:1!important;visibility:visible!important;filter:none!important}
-        .my-products-light .seller-primary-actions a,
-        .my-products-light .seller-primary-actions a:link,
-        .my-products-light .seller-primary-actions a:visited{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:92px!important;padding:16px 20px!important;border-radius:16px!important;text-decoration:none!important;font-size:19px!important;font-weight:900!important;line-height:1.2!important;opacity:1!important;visibility:visible!important;filter:none!important;box-shadow:0 7px 18px rgba(15,35,65,.12)!important;position:relative!important;z-index:2!important}
-        .my-products-light .seller-primary-actions a.seller-primary-dashboard{background:#087cf0!important;background-image:linear-gradient(115deg,#1687ff,#0758c7)!important;border:1px solid #0758c7!important;color:#fff!important}
-        .my-products-light .seller-primary-actions a.seller-primary-post{background:#ffcf24!important;background-image:linear-gradient(115deg,#ffe45c,#ffbf00)!important;border:1px solid #e7a900!important;color:#172b45!important}
-        .my-products-light .seller-primary-actions a span{opacity:1!important;visibility:visible!important}
-        .my-products-light .seller-primary-actions a:focus-visible{outline:3px solid #7c3aed!important;outline-offset:3px!important}
-        .my-products-light .seller-collection-share{background:#fff!important;border:1px solid #dbe4f0!important;border-radius:16px!important;box-shadow:0 5px 16px rgba(15,35,65,.05)!important;color:#172b45!important;padding:13px 15px!important}
-        .my-products-light .seller-collection-share-copy strong{color:#172b45!important;font-size:14px!important}
-        .my-products-light .seller-collection-share-copy small{color:#64748b!important}
-        .my-products-light .seller-collection-share button{background:#7c2bd9!important;border:1px solid #6d28d9!important;color:#fff!important;border-radius:11px!important;min-height:42px!important}
-        .my-products-light .search-row{gap:12px!important;margin:0 0 18px!important}
-        .my-products-light .search-input,.my-products-light .status-select{background:#fff!important;color:#172b45!important;border:1px solid #cbd5e1!important;border-radius:12px!important;min-height:50px!important;box-shadow:0 2px 7px rgba(15,35,65,.04)!important}
-        .my-products-light .search-input::placeholder{color:#8291a6!important}
-        .my-products-light .product-list{gap:14px!important}
-        .my-products-light .product-card{background:#fff!important;border:1px solid #dbe4f0!important;border-radius:16px!important;color:#172b45!important;box-shadow:0 5px 16px rgba(15,35,65,.07)!important;overflow:hidden!important}
-        .my-products-light .product-card:hover{box-shadow:0 9px 22px rgba(15,35,65,.12)!important;transform:translateY(-1px)}
-        .my-products-light .product-image-wrap{background:#f1f5f9!important;border-bottom:1px solid #e2e8f0!important;border-radius:15px 15px 0 0!important}
-        .my-products-light .product-info h3{color:#172b45!important;font-size:15px!important}
-        .my-products-light .product-info .product-price{color:#d97706!important;font-size:18px!important;font-weight:900!important}
-        .my-products-light .product-size-label{color:#52647d!important}
-        .my-products-light .product-size-chip{background:#f1f5f9!important;color:#172b45!important;border:1px solid #cbd5e1!important}
-        .my-products-light .product-card-menu{background:#fff!important;color:#172b45!important;border:1px solid #cbd5e1!important;box-shadow:0 2px 7px rgba(15,35,65,.1)!important}
-        .my-products-light .product-actions .edit-product-action{background:#087cf0!important;border:1px solid #0758c7!important;color:#fff!important}
-        .my-products-light .product-manage-menu{background:#fff!important;border:1px solid #dbe4f0!important;box-shadow:0 14px 35px rgba(15,35,65,.18)!important}
-        .my-products-light .manage-menu-item{color:#172b45!important}
-        .my-products-light .manage-menu-item:hover{background:#f1f5f9!important}
-        .my-products-light .manage-menu-item small{color:#64748b!important}
-        .my-products-light .manage-menu-item>span:first-child{background:#eaf2ff!important;color:#0758c7!important}
-        .my-products-light .manage-delete-item{color:#b91c1c!important;background:#fff7f7!important}
-        .my-products-light .manage-type-editor{background:#f8fafc!important;border-color:#cbd5e1!important}
-        .my-products-light .manage-type-editor label,.my-products-light .manage-type-editor p{color:#334155!important}
-        .my-products-light .manage-type-editor select,.my-products-light .manage-type-editor input{background:#fff!important;color:#172b45!important;border-color:#cbd5e1!important}
-        .my-products-light .empty-state{background:#fff!important;border:1px solid #dbe4f0!important;color:#64748b!important}
-        .my-products-light .empty-state strong{color:#172b45!important}
-        .my-products-light .inline-edit-panel{background:#fff!important;border:1px solid #cbd5e1!important;box-shadow:0 5px 16px rgba(15,35,65,.06)!important}
-        .my-products-light .copy-notice{box-shadow:0 8px 24px rgba(15,35,65,.18)!important}
-        @media(max-width:680px){
-          .my-products-light{padding:12px!important}
-          .my-products-light .seller-brandbar{padding:10px 12px!important;margin-bottom:14px!important}
-          .my-products-light .seller-profile{padding:15px 13px!important;margin-bottom:14px!important}
-          .my-products-light .seller-primary-actions{gap:9px!important;margin-bottom:14px!important}
-          .my-products-light .seller-primary-actions a{min-height:82px!important;padding:11px 10px!important;border-radius:14px!important;font-size:14px!important;gap:6px!important}
-          .my-products-light .seller-primary-icon{font-size:22px!important}
-          .my-products-light .seller-primary-arrow{font-size:25px!important}
-          .my-products-light .seller-collection-share{padding:10px!important}
-          .my-products-light .seller-collection-share-copy strong{font-size:11px!important;line-height:1.3!important}
-          .my-products-light .seller-collection-share button{min-height:38px!important;padding:7px 9px!important;font-size:11px!important}
-          .my-products-light .search-row{gap:8px!important}
-          .my-products-light .search-input,.my-products-light .status-select{min-height:45px!important;font-size:13px!important}
-          .my-products-light .product-list{gap:9px!important}
-          .my-products-light .product-card{border-radius:13px!important}
-          .my-products-light .product-info{padding:9px!important}
-          .my-products-light .product-info h3{font-size:13px!important}
-          .my-products-light .product-info .product-price{font-size:16px!important}
-        }
-
-      
       `}
         </style>
 
@@ -626,6 +561,10 @@ export default function MyProducts() {
             <span className="seller-brand-mark" aria-hidden="true">SM</span>
             <span>SOLE MARKET <span>PH</span></span>
           </div>
+          <div className="seller-top-actions">
+            <Link href="/dashboard">⌂ Seller Dashboard</Link>
+            <Link href="/seller">＋ Post a Product</Link>
+          </div>
         </div>
         <section className="seller-profile" aria-label="Seller profile">
           <div className="seller-avatar">
@@ -645,17 +584,11 @@ export default function MyProducts() {
           </div>
         </section>
 
-        <div className="seller-primary-actions" aria-label="Seller actions">
-          <Link className="seller-primary-dashboard" href="/dashboard">
-            <span className="seller-primary-icon" aria-hidden="true">▦</span>
-            <span>Seller<br />Dashboard</span>
-            <span className="seller-primary-arrow" aria-hidden="true">›</span>
-          </Link>
-          <Link className="seller-primary-post" href="/seller">
-            <span className="seller-primary-icon" aria-hidden="true">◇＋</span>
-            <span>Post a<br />Product</span>
-            <span className="seller-primary-arrow" aria-hidden="true">›</span>
-          </Link>
+        <div className="seller-header-row">
+          <div>
+            <h1 className="page-heading">My Product Collection</h1>
+            <p className="page-subtitle">Manage all your approved, pending, and rejected shoe listings.</p>
+          </div>
         </div>
 
         <div className="seller-collection-share">
