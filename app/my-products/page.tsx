@@ -750,6 +750,33 @@ export default function MyProducts() {
           .seller-layout .seller-main .seller-collection-share-copy strong{font-size:11px!important}
           .seller-layout .seller-main .seller-collection-share button{min-height:38px!important;padding:7px 9px!important;font-size:11px!important}
         }
+
+        .seller-brandbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+        .seller-brandbar .seller-top-actions .top-copy-link-button{
+          display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
+          padding:9px 14px;border:1px solid #a855f7;border-radius:11px;
+          background:#7e22ce;color:#fff;font-size:13px;font-weight:850;line-height:1.2;
+          white-space:nowrap;box-shadow:0 5px 14px rgba(126,34,206,.24);cursor:pointer;flex:0 0 auto
+        }
+        .seller-brandbar .seller-top-actions .top-copy-link-button:hover{background:#9333ea;border-color:#c084fc}
+        @media(max-width:700px){
+          .seller-brandbar{flex-wrap:wrap!important;row-gap:9px!important}
+          .seller-brandbar .seller-top-actions{width:100%!important;justify-content:flex-end!important;gap:7px!important;flex-wrap:nowrap!important}
+          .seller-brandbar .seller-top-actions .top-copy-link-button,
+          .seller-brandbar .seller-top-actions>a.top-dashboard-button,
+          .seller-brandbar .seller-top-actions>a.top-post-button{
+            min-height:37px!important;padding:7px 9px!important;font-size:10px!important;border-radius:10px!important
+          }
+          .seller-brandbar .seller-top-actions .top-copy-link-button{flex:1 1 0!important}
+          .seller-brandbar .seller-top-actions>a.top-dashboard-button{flex:1 1 0!important}
+          .seller-brandbar .seller-top-actions>a.top-post-button{flex:1 1 0!important}
+        }
+        @media(max-width:380px){
+          .seller-brandbar .seller-top-actions{gap:5px!important}
+          .seller-brandbar .seller-top-actions .top-copy-link-button,
+          .seller-brandbar .seller-top-actions>a.top-dashboard-button,
+          .seller-brandbar .seller-top-actions>a.top-post-button{padding:7px 6px!important;font-size:9px!important}
+        }
       `}</style>
 
       {mobileMenuOpen && (
@@ -852,8 +879,9 @@ export default function MyProducts() {
             <span>SOLE MARKET <span>PH</span></span>
           </div>
           <div className="seller-top-actions">
-            <Link href="/dashboard">⌂ Seller Dashboard</Link>
-            <Link href="/seller">＋ Post a Product</Link>
+            <button type="button" className="top-copy-link-button" onClick={() => void copyCollectionLink()} aria-label="Copy seller stock link">▣ Copy Link</button>
+            <Link href="/dashboard" className="top-dashboard-button">▦ Seller Dashboard</Link>
+            <Link href="/seller" className="top-post-button">＋ Post a Product</Link>
           </div>
         </div>
         <Link
