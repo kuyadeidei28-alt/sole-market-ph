@@ -813,7 +813,7 @@ export default function MyProducts() {
           .seller-brandbar>.seller-brand .seller-brand-mark:after{width:27px!important;height:27px!important}
           .seller-brandbar>.seller-brand>span:last-child{overflow:visible!important;white-space:nowrap!important}
           .seller-brandbar>.seller-top-actions{gap:5px!important;flex:0 0 auto!important}
-          .seller-brandbar>.seller-top-actions>a{width:76px!important;min-width:76px!important;max-width:76px!important;min-height:40px!important;padding:5px 4px!important;font-size:9px!important;line-height:1.05!important;white-space:normal!important;text-align:center!important;box-sizing:border-box!important}
+          .seller-brandbar>.seller-top-actions>a{width:auto!important;min-width:0!important;max-width:none!important;min-height:38px!important;padding:6px 8px!important;font-size:9px!important;line-height:1.1!important;white-space:nowrap!important;text-align:center!important;box-sizing:border-box!important}
         }
         @media(max-width:380px){
           .seller-brandbar{gap:5px!important}
@@ -821,7 +821,7 @@ export default function MyProducts() {
           .seller-brandbar>.seller-brand .seller-brand-mark{width:29px!important;height:29px!important;flex-basis:29px!important}
           .seller-brandbar>.seller-brand .seller-brand-mark:after{width:25px!important;height:25px!important}
           .seller-brandbar>.seller-top-actions{gap:4px!important}
-          .seller-brandbar>.seller-top-actions>a{width:68px!important;min-width:68px!important;max-width:68px!important;font-size:8px!important;padding:4px 3px!important}
+          .seller-brandbar>.seller-top-actions>a{width:auto!important;min-width:0!important;max-width:none!important;min-height:34px!important;font-size:8px!important;padding:5px 5px!important;white-space:nowrap!important}
         }
 
         /* Compact manage menu: no descriptions, positioned into the card's lower free space. */
@@ -951,6 +951,13 @@ export default function MyProducts() {
               style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:42,padding:"9px 16px",border:"1px solid #a855f7",borderRadius:11,background:"#7e22ce",color:"#ffffff",textDecoration:"none",fontSize:13,fontWeight:850,lineHeight:1.2,whiteSpace:"nowrap",boxShadow:"0 5px 14px rgba(126,34,206,.24)",visibility:"visible",opacity:1,position:"relative",zIndex:101,flex:"0 0 auto"}}
             >
               ▦ Seller Dashboard
+            </Link>
+            <Link
+              href="/seller"
+              className="top-post-button"
+              style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:42,padding:"9px 16px",border:"1px solid #a855f7",borderRadius:11,background:"#7e22ce",color:"#ffffff",textDecoration:"none",fontSize:13,fontWeight:850,lineHeight:1.2,whiteSpace:"nowrap",boxShadow:"0 5px 14px rgba(126,34,206,.24)",visibility:"visible",opacity:1,position:"relative",zIndex:101,flex:"0 0 auto"}}
+            >
+              ＋ Post a Product
             </Link>
           </div>
         </div>
