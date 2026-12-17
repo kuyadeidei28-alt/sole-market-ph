@@ -1001,7 +1001,7 @@ export default function MyProducts() {
             color:"#facc15",fontSize:"27px",boxSizing:"content-box"
           }}>▤</span>
           <div style={{color:"#f8fafc",fontSize:"14px"}}>
-            <strong style={{color:"#facc15",fontSize:"16px"}}>Seller Reminder:</strong> Keep your product listings accurate and up to date (stock, sizes, condition, and availability) to avoid order issues, cancellations, and negative feedback. Regular updates help build buyer trust and improve your store's performance.
+            <strong style={{color:"#facc15",fontSize:"16px"}}>Seller Reminder:</strong> Keep your product listings accurate and up to date. Regularly update your stock, available sizes, and product details. This helps maintain buyer trust, avoid order issues, and ensure a smooth transaction.
           </div>
         </aside>
 
