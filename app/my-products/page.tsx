@@ -489,11 +489,11 @@ export default function MyProducts() {
         .product-image-wrap{width:100%!important;height:160px!important;min-height:0!important;max-width:none!important;border-radius:13px 13px 0 0!important;background:rgba(235,238,248,.98)!important}
         .product-image-wrap>.my-product-gallery,.product-image-wrap>.product-image{width:100%;height:100%;min-height:0!important}
         .product-image-wrap .product-image{object-fit:contain!important}
-        .product-info{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;padding:10px!important}
+        .product-info{display:flex;flex:1 1 auto;flex-direction:column;align-items:stretch;gap:5px;min-width:0;padding:10px!important}
         .product-info h3{order:1;margin:0!important;color:#fff!important;font-size:14px!important;line-height:1.25!important;white-space:normal;overflow-wrap:anywhere}
         .product-info .product-price{order:2;margin:0!important;color:#facc15!important;font-size:17px!important;line-height:1.2;font-weight:850}
         .product-info .product-meta{order:3;display:block;margin:0!important;color:#cbd5e1!important;font-size:12px!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;min-width:0}
-        .product-size-groups{display:flex;flex-direction:column;gap:7px;min-width:0;width:100%;margin-top:2px}
+        .product-size-groups{display:flex;flex-direction:column;justify-content:flex-start;gap:7px;min-width:0;width:100%;min-height:53px;margin-top:2px;box-sizing:border-box}
         .product-size-row{display:flex;align-items:center;gap:7px;min-width:0;width:100%}
         .product-size-label{flex:0 0 58px;color:#cbd5e1;font-size:10px;font-weight:850;white-space:nowrap}
         .product-size-track{display:flex;align-items:center;gap:5px;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:2px 1px 5px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#64748b transparent}
@@ -527,7 +527,7 @@ export default function MyProducts() {
         .photo-edit-actions button:last-child{background:#087cf0;border-color:#087cf0}
         .photo-edit-actions button:disabled{opacity:.55}
         .product-card-menu{position:absolute!important;right:8px!important;left:auto!important;top:8px!important;bottom:auto!important;z-index:8!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;line-height:1!important;text-align:center!important;font-size:22px!important;letter-spacing:0!important;border:1px solid #d5deea!important;border-radius:10px!important;background:#fff!important;color:#1e3a5f!important;transform:none!important}
-        .product-actions{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;margin:0 10px 10px!important;min-width:0}
+        .product-actions{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;margin:0 10px 10px!important;min-width:0;margin-top:auto!important}
         .product-actions .action-button{width:100%!important;min-height:39px!important;padding:8px 9px!important;border-radius:9px!important;font-size:12px!important;font-weight:850!important}
         .product-actions .edit-product-action{background:#087cf0!important;border:1px solid #2797ff!important;color:#fff!important}
         .product-actions .manage-product-action{display:none!important}
@@ -1001,7 +1001,7 @@ export default function MyProducts() {
             color:"#facc15",fontSize:"27px",boxSizing:"content-box"
           }}>▤</span>
           <div style={{color:"#f8fafc",fontSize:"14px"}}>
-            <strong style={{color:"#facc15",fontSize:"16px"}}>Note:</strong> Dapat laging i-update ang stock ng iyong mga produkto.
+            <strong style={{color:"#facc15",fontSize:"16px"}}>Seller Reminder:</strong> Please keep your listings up to date. Update available sizes and stock status promptly so buyers can shop with confidence.
           </div>
         </aside>
 
