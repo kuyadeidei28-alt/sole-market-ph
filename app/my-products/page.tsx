@@ -47,7 +47,7 @@ function getSizeGroups(raw: string | null | undefined) {
     const splitAt = part.indexOf(":");
     if (splitAt < 0) return { label: "Sizes", values: part.split(",").map(v => v.trim()).filter(Boolean) };
     return {
-      label: part.slice(0, splitAt).trim().replace(/^US\\s*/i, ""),
+      label: part.slice(0, splitAt).trim().replace(/^US\s*/i, ""),
       values: part.slice(splitAt + 1).split(",").map(v => v.trim()).filter(Boolean)
     };
   }).filter(group => group.values.length);
