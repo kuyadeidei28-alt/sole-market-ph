@@ -587,24 +587,6 @@ export default function Seller() {
               </div>
             </div>
 
-            <div style={{padding:15,border:"1px solid #343653",borderRadius:17,background:"rgba(15,18,35,.82)",textAlign:"left"}}>
-              <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:8}}>
-                <span aria-hidden="true" style={{width:38,height:38,display:"grid",placeItems:"center",borderRadius:12,background:"rgba(126,34,206,.3)",color:"#D8B4FE",fontSize:22}}>◇</span>
-                <strong style={{fontSize:19,color:"#F8FAFC"}}>Next Step</strong>
-              </div>
-              <p style={{margin:"0 0 13px",fontSize:14,lineHeight:1.55,color:"#E2E8F0"}}>Go to your Dashboard and open <strong style={{color:"#D946EF"}}>My Products</strong> to check the status of your listing.</p>
-              <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:9}}>
-                <div style={{padding:11,borderRadius:13,background:"rgba(20,83,45,.32)",border:"1.5px solid #22C55E"}}>
-                  <strong style={{display:"block",fontSize:14,color:"#86EFAC",marginBottom:4}}>✓ Approved</strong>
-                  <span style={{fontSize:12,lineHeight:1.4,color:"#E2E8F0"}}>Your listing is live and visible in the marketplace.</span>
-                </div>
-                <div style={{padding:11,borderRadius:13,background:"rgba(113,63,18,.28)",border:"1.5px solid #EAB308"}}>
-                  <strong style={{display:"block",fontSize:14,color:"#FACC15",marginBottom:4}}>◷ Pending</strong>
-                  <span style={{fontSize:12,lineHeight:1.4,color:"#E2E8F0"}}>Your listing is under review (usually within 3–5 minutes).</span>
-                </div>
-              </div>
-            </div>
-
             <Link href="/my-products" onClick={() => setSuccessStatus(null)} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:10,width:"100%",minHeight:57,marginTop:17,padding:"13px 14px",border:"2px solid #C084FC",borderRadius:15,background:"linear-gradient(100deg,#7E22CE,#6B21A8,#7E22CE)",color:"#FFFFFF",fontSize:17,fontWeight:850,textDecoration:"none",boxShadow:"0 0 22px rgba(168,85,247,.3)"}}>
               ▦ &nbsp; Go to My Products <span aria-hidden="true">→</span>
             </Link>
