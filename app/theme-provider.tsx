@@ -1,12 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
-  useEffect(() => {
-    document.documentElement.dataset.theme = "dark";
-    window.localStorage.setItem("sole-market-theme", "dark");
-  }, []);
-
+  // Site-wide pages keep their normal light theme. Manage Product has its own
+  // self-contained dark styling in app/my-products/page.tsx.
   return <>{children}</>;
 }
