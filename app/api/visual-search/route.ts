@@ -30,34 +30,50 @@ export async function POST(request: Request) {
     }
 
     const imageBase64 = Buffer.from(await image.arrayBuffer()).toString("base64");
-    const geminiResponse = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(25000),
-        body: JSON.stringify({
-          contents: [{
-            parts: [
-              {
-                inline_data: {
-                  mime_type: image.type,
-                  data: imageBase64
-                }
-              },
-              {
-                text: "Identify the sneaker in this photo for a shoe marketplace search. Return only valid JSON with exactly these fields: brand (string, empty if uncertain), model (string, empty if uncertain), keywords (array of 3 to 6 short distinctive visual or product search terms). Do not guess an exact model or brand if it is not clearly identifiable. Do not include colors or generic words like shoe, sneaker, footwear unless needed to distinguish the item."
-              }
-            ]
-          }],
-          generationConfig: {
-            temperature: 0.1,
-            maxOutputTokens: 160,
-            responseMimeType: "application/json"
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const requestBody = JSON.stringify({
+      contents: [{
+        parts: [
+          {
+            inline_data: {
+              mime_type: image.type,
+              data: imageBase64
+            }
+          },
+          {
+            text: "Identify the sneaker in this photo for a shoe marketplace search. Return only valid JSON with exactly these fields: brand (string, empty if uncertain), model (string, empty if uncertain), keywords (array of 3 to 6 short distinctive visual or product search terms). Do not guess an exact model or brand if it is not clearly identifiable. Do not include colors or generic words like shoe, sneaker, footwear unless needed to distinguish the item."
           }
-        })
+        ]
+      }],
+      generationConfig: {
+        temperature: 0.1,
+        maxOutputTokens: 160,
+        responseMimeType: "application/json"
       }
-    );
+    });
+
+    let geminiResponse: Response | null = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        geminiResponse = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(11500),
+          body: requestBody
+        });
+      } catch (error) {
+        if (attempt === 0 && error instanceof Error && error.name === "TimeoutError") {
+          await new Promise(resolve => setTimeout(resolve, 700));
+          continue;
+        }
+        throw error;
+      }
+      if (geminiResponse.ok || ![429, 500, 502, 503, 504].includes(geminiResponse.status) || attempt === 1) break;
+      await new Promise(resolve => setTimeout(resolve, 900));
+    }
+    if (!geminiResponse) {
+      return Response.json({ error: "Gemini did not respond. Please try again shortly." }, { status: 503 });
+    }
 
     if (!geminiResponse.ok) {
       const providerError = await geminiResponse.json().catch(() => null);
@@ -65,6 +81,9 @@ export async function POST(request: Request) {
       console.error("Gemini visual search request failed:", geminiResponse.status, message || "Unknown provider error");
       if (geminiResponse.status === 429) {
         return Response.json({ error: "Free AI search limit reached for now. Please try again later." }, { status: 429 });
+      }
+      if (geminiResponse.status === 503 || geminiResponse.status === 504) {
+        return Response.json({ error: "Gemini is busy right now. Please wait a few seconds and try again." }, { status: 503 });
       }
       if (geminiResponse.status === 400 || geminiResponse.status === 403) {
         return Response.json({ error: "Gemini could not process this photo. Please try another image." }, { status: 502 });
