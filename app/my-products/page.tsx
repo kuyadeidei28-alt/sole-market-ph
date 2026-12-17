@@ -781,6 +781,24 @@ export default function MyProducts() {
           .seller-brandbar .seller-top-actions>a.top-dashboard-button,
           .seller-brandbar .seller-top-actions>a.top-post-button{padding:6px 6px!important;font-size:9px!important}
         }
+        .seller-brandbar .seller-top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto;flex:0 0 auto}
+        .seller-brandbar .seller-top-actions>a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 12px;border:1px solid #a855f7;border-radius:11px;background:#7e22ce;color:#fff;text-decoration:none;font-size:12px;font-weight:850;line-height:1.2;text-align:center;white-space:nowrap;box-shadow:0 5px 14px rgba(126,34,206,.24)}
+        .seller-brandbar .seller-top-actions>a:hover{background:#9333ea;border-color:#c084fc}
+        @media(max-width:700px){
+          .seller-brandbar{gap:6px!important}
+          .seller-brand{gap:6px!important;font-size:clamp(10px,2.9vw,13px)!important;min-width:0!important;flex:1 1 auto}
+          .seller-brand-mark{width:32px!important;height:32px!important;flex:0 0 32px!important}
+          .seller-brand-mark:after{width:27px!important;height:27px!important}
+          .seller-brandbar .seller-top-actions{gap:4px!important;flex:0 0 auto!important}
+          .seller-brandbar .seller-top-actions>a{min-height:36px!important;padding:5px 6px!important;font-size:9px!important;white-space:normal!important;line-height:1.05!important;max-width:62px;min-width:52px;box-sizing:border-box}
+        }
+        @media(max-width:380px){
+          .seller-brandbar{gap:4px!important}
+          .seller-brand{font-size:9px!important;gap:4px!important}
+          .seller-brand-mark{width:29px!important;height:29px!important;flex-basis:29px!important}
+          .seller-brandbar .seller-top-actions{gap:3px!important}
+          .seller-brandbar .seller-top-actions>a{min-width:48px!important;max-width:56px!important;padding:4px!important;font-size:8px!important}
+        }
       `}</style>
 
       {mobileMenuOpen && (
@@ -881,6 +899,10 @@ export default function MyProducts() {
           <div className="seller-brand">
             <span className="seller-brand-mark" aria-hidden="true">SM</span>
             <span>SOLE MARKET <span>PH</span></span>
+          </div>
+          <div className="seller-top-actions">
+            <Link href="/seller" className="top-post-button">＋ Post a Product</Link>
+            <Link href="/dashboard" className="top-dashboard-button">▦ Seller Dashboard</Link>
           </div>
         </div>
         <Link
