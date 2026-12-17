@@ -91,6 +91,7 @@ export default function MyProducts() {
   const [productToolsProduct, setProductToolsProduct] = useState<Product | null>(null);
   const [productToolsTab, setProductToolsTab] = useState<"image" | "text">("image");
   const [productTextCopied, setProductTextCopied] = useState(false);
+  const [productImageDownloading, setProductImageDownloading] = useState(false);
   const [typeEditorId, setTypeEditorId] = useState<string | null>(null);
   const [typeDraft, setTypeDraft] = useState<"on_hand" | "pre_order">("on_hand");
   const [etaDraft, setEtaDraft] = useState("");
@@ -366,6 +367,130 @@ export default function MyProducts() {
       "",
       "📩 Message seller for orders and inquiries!"
     ].filter((line, index, arr) => line !== "" || (index > 0 && arr[index - 1] !== "")).join("\n");
+  }
+
+  async function downloadGeneratedProductImage() {
+    if (!productToolsProduct || productImageDownloading) return;
+    setProductImageDownloading(true);
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas is unavailable");
+
+      const gradient = ctx.createLinearGradient(0, 0, 1080, 1350);
+      gradient.addColorStop(0, "#ffffff");
+      gradient.addColorStop(1, "#f1edff");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 1080, 1350);
+      ctx.strokeStyle = "#6b21a8";
+      ctx.lineWidth = 22;
+      ctx.strokeRect(12, 12, 1056, 1326);
+
+      const title = productToolsProduct.title.toUpperCase();
+      ctx.fillStyle = "#111827";
+      ctx.textAlign = "center";
+      ctx.font = "italic 900 66px Arial";
+      const titleWords = title.split(/\s+/);
+      const titleLines: string[] = [];
+      let titleLine = "";
+      for (const word of titleWords) {
+        const test = titleLine ? titleLine + " " + word : word;
+        if (ctx.measureText(test).width > 940 && titleLine) {
+          titleLines.push(titleLine);
+          titleLine = word;
+        } else titleLine = test;
+      }
+      if (titleLine) titleLines.push(titleLine);
+      let titleY = 105;
+      titleLines.slice(0, 2).forEach(line => { ctx.fillText(line, 540, titleY); titleY += 76; });
+
+      const imageUrl = (productToolsProduct.product_images && productToolsProduct.product_images.length
+        ? [...productToolsProduct.product_images].sort((a,b) => a.sort_order-b.sort_order)[0]?.image_url
+        : productToolsProduct.image_url) || productToolsProduct.image_url;
+      if (imageUrl) {
+        const image = new Image();
+        image.crossOrigin = "anonymous";
+        image.src = imageUrl;
+        await new Promise<void>((resolve, reject) => {
+          image.onload = () => resolve();
+          image.onerror = () => reject(new Error("Hindi ma-load ang product photo. Posibleng naka-block ang image export ng image host."));
+        });
+        const maxW = 900, maxH = 590;
+        const scale = Math.min(maxW / image.naturalWidth, maxH / image.naturalHeight);
+        const w = image.naturalWidth * scale, h = image.naturalHeight * scale;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(90, titleY + 8, 900, 610);
+        ctx.drawImage(image, 90 + (900-w)/2, titleY + 8 + (610-h)/2, w, h);
+      }
+
+      const panelY = 800;
+      ctx.fillStyle = "#5b21b6";
+      ctx.fillRect(90, panelY, 430, 170);
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(540, panelY, 450, 170);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 38px Arial";
+      ctx.fillText("PRICE", 305, panelY + 52);
+      ctx.fillStyle = "#ffdf00";
+      ctx.font = "900 56px Arial";
+      ctx.fillText("₱" + Number(productToolsProduct.price).toLocaleString("en-PH"), 305, panelY + 125);
+      if (productToolsProduct.srp_price) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 38px Arial";
+        ctx.fillText("SRP", 765, panelY + 52);
+        ctx.font = "900 48px Arial";
+        ctx.fillText("₱" + Number(productToolsProduct.srp_price).toLocaleString("en-PH"), 765, panelY + 125);
+      } else {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 40px Arial";
+        ctx.fillText("SOLE EVERYDAY", 765, panelY + 100);
+      }
+
+      ctx.fillStyle = "#5b21b6";
+      ctx.font = "900 38px Arial";
+      ctx.fillText("SIZE AVAILABLE", 540, 1035);
+      ctx.fillStyle = "#111827";
+      ctx.font = "bold 26px Arial";
+      const groups = getSizeGroups(productToolsProduct.size);
+      let sizeY = 1080;
+      groups.slice(0, 3).forEach(group => {
+        const line = group.label + ": " + group.values.join(" · ");
+        ctx.fillText(line.length > 62 ? line.slice(0, 59) + "…" : line, 540, sizeY);
+        sizeY += 38;
+      });
+
+      ctx.fillStyle = productToolsProduct.listing_type === "pre_order" ? "#16a34a" : "#15803d";
+      ctx.beginPath();
+      ctx.roundRect(330, 1190, 420, 82, 42);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 38px Arial";
+      ctx.fillText(productToolsProduct.listing_type === "pre_order" ? "PRE-ORDER" : "ON-HAND", 540, 1245);
+      ctx.fillStyle = "#050b18";
+      ctx.beginPath();
+      ctx.roundRect(500, 1290, 80, 42, 10);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 23px Arial";
+      ctx.fillText("SM", 540, 1319);
+
+      const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error("Hindi nagawa ang PNG file.")), "image/png"));
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = (productToolsProduct.title || "product").replace(/[^a-z0-9-_]+/gi, "-").toLowerCase() + "-sole-market.png";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Hindi ma-download ang image. Subukan ulit.");
+    } finally {
+      setProductImageDownloading(false);
+    }
   }
 
   async function copyGeneratedProductText() {
@@ -1488,7 +1613,7 @@ export default function MyProducts() {
                   <div style={{display:"inline-block",marginTop:14,padding:"8px 24px",borderRadius:30,background:productToolsProduct.listing_type==="pre_order"?"#16a34a":"#15803d",color:"#fff",fontWeight:900}}>{productToolsProduct.listing_type==="pre_order"?"PRE-ORDER":"ON-HAND"}</div>
                   <div style={{marginTop:14,fontSize:10,color:"#475569"}}> <span style={{display:"inline-block",borderRadius:5,background:"#050b18",color:"#fff",padding:"4px 7px",fontWeight:900}}>SM</span> </div>
                 </div>
-                <p style={{fontSize:12,color:"#cbd5e1",lineHeight:1.5,marginBottom:0}}>Preview uses the current product photo and listing details. Image download/export will be added after the poster layout is finalized.</p>
+                <button type="button" disabled={productImageDownloading} onClick={() => void downloadGeneratedProductImage()} style={{width:"100%",marginTop:14,padding:14,border:0,borderRadius:12,background:"linear-gradient(135deg,#9333ea,#6b21a8)",color:"#fff",fontWeight:900,fontSize:16,cursor:productImageDownloading?"wait":"pointer",opacity:productImageDownloading?.65:1}}>⬇ {productImageDownloading ? "Preparing PNG..." : "Download Image"}</button>
                 <button type="button" onClick={() => setProductToolsTab("text")} style={{width:"100%",marginTop:12,padding:13,border:"1px solid #a855f7",borderRadius:12,background:"#21133d",color:"#fff",fontWeight:900,cursor:"pointer"}}>Go to Copy Text →</button>
               </div>
             )}
