@@ -924,10 +924,6 @@ export default function MyProducts() {
             <span className="seller-brand-mark" aria-hidden="true">SM</span>
             <span>SOLE MARKET <span>PH</span></span>
           </div>
-          <div className="seller-top-actions">
-            <Link href="/seller" className="top-post-button">＋ Post a Product</Link>
-            <Link href="/dashboard" className="top-dashboard-button">▦ Seller Dashboard</Link>
-          </div>
         </div>
         <Link
           href="/seller-profile"
