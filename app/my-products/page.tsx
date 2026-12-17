@@ -1045,12 +1045,8 @@ export default function MyProducts() {
 
       <main className="seller-main">
         <div className="seller-brandbar">
-          <div className="seller-brand">
+          <div className="seller-brand" aria-label="SOLE MARKET PH">
             <span className="seller-brand-mark" aria-hidden="true">SM</span>
-            <span className="seller-brand-copy">
-              <strong>SELLER CENTER</strong>
-              <small>Manage your products &amp; stock</small>
-            </span>
           </div>
           <div className="seller-top-actions">
             <Link
