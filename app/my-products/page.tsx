@@ -619,7 +619,7 @@ export default function MyProducts() {
         .photo-edit-backdrop .photo-edit-actions{display:flex!important;gap:10px!important}
         .photo-edit-backdrop .photo-edit-actions button{flex:1 1 0!important;min-width:0!important}
         @media(max-width:420px){.photo-edit-backdrop{padding:12px!important}.photo-edit-backdrop .photo-edit-panel{width:100%!important;padding:14px!important;max-height:calc(100dvh - 24px)!important}.photo-edit-backdrop .photo-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-</style>
+      `}</style>
 
       {mobileMenuOpen && (
         <button
