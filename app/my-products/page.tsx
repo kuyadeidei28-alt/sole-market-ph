@@ -415,7 +415,7 @@ export default function MyProducts() {
         .product-info .product-brand,.product-info .seller-name{display:none!important}
         .product-info .product-status{order:0;align-self:flex-start;padding:4px 9px!important;border-radius:99px!important;font-size:10px!important;font-weight:900!important}
         .product-info .product-listing-type{order:4;align-self:flex-start;margin-top:3px!important;padding:4px 9px;border-radius:99px;background:#15803d;color:#fff;font-size:10px;font-weight:900}
-        .product-card-menu{right:8px!important;top:8px!important;z-index:8;width:31px!important;height:31px!important;border:1px solid #d5deea!important;border-radius:9px!important;background:#fff!important;color:#1e3a5f!important}
+        .product-card-menu{position:absolute!important;right:8px!important;left:auto!important;top:8px!important;bottom:auto!important;z-index:8!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;line-height:1!important;text-align:center!important;font-size:22px!important;letter-spacing:0!important;border:1px solid #d5deea!important;border-radius:10px!important;background:#fff!important;color:#1e3a5f!important;transform:none!important}
         .product-actions{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;margin:0 10px 10px!important;min-width:0}
         .product-actions .action-button{width:100%!important;min-height:39px!important;padding:8px 9px!important;border-radius:9px!important;font-size:12px!important;font-weight:850!important}
         .product-actions .edit-product-action{background:#087cf0!important;border:1px solid #2797ff!important;color:#fff!important}
@@ -475,7 +475,7 @@ export default function MyProducts() {
           .product-info h3{font-size:13px!important;line-height:1.2!important}.product-info .product-price{font-size:16px!important}
           .product-info .product-meta{font-size:11px!important}.product-info .product-status,.product-info .product-listing-type{font-size:9px!important}
           .product-actions{margin:0 9px 9px!important;gap:6px!important}.product-actions .action-button{min-height:36px!important;padding:7px 5px!important;font-size:10px!important}
-          .product-card-menu{width:27px!important;height:27px!important;right:7px!important;top:7px!important}
+          .product-card-menu{position:absolute!important;right:7px!important;left:auto!important;top:7px!important;bottom:auto!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;min-height:34px!important;max-height:34px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;font-size:21px!important}
           .product-card.is-editing{grid-column:span 2}
           .inline-edit-panel{width:calc(100% - 18px)!important;max-width:none!important;max-height:none!important;margin:4px 9px 9px!important;padding:14px!important;border-radius:13px!important}
           .inline-edit-panel .edit-fields{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
