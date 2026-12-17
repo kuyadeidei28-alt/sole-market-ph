@@ -877,6 +877,12 @@ export default function MyProducts() {
       </aside>
 
       <main className="seller-main">
+        <div className="seller-brandbar">
+          <div className="seller-brand">
+            <span className="seller-brand-mark" aria-hidden="true">SM</span>
+            <span>SOLE MARKET <span>PH</span></span>
+          </div>
+        </div>
         <Link
           href="/seller-profile"
           aria-label="View seller profile"
