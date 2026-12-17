@@ -3,6 +3,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -610,35 +611,15 @@ export default function MyProducts() {
           .seller-primary-arrow{font-size:24px}
           .product-info h3{font-size:12px!important}.product-info .product-price{font-size:15px!important}
         }
-/* MANAGE LISTING + PHOTO EDITOR RESPONSIVE CLEANUP */
-        .product-manage-menu{position:absolute!important;right:8px!important;left:auto!important;top:45px!important;width:min(280px,calc(100% - 16px))!important;max-width:calc(100vw - 36px)!important;box-sizing:border-box!important;padding:8px!important;display:flex!important;flex-direction:column!important;gap:5px!important;overflow-x:hidden!important}
-        .product-manage-menu .manage-menu-item{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:11px 10px!important;border-radius:10px!important;text-align:left!important;white-space:normal!important;line-height:1.3!important}
-        .product-manage-menu .manage-menu-item>span:first-child{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;border-radius:9px!important;font-size:18px!important}
-        .product-manage-menu .manage-menu-item>span:nth-child(2){display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;min-width:0!important}
-        .product-manage-menu .manage-menu-item strong{display:block!important;width:100%!important;color:inherit!important;font-size:14px!important;font-weight:850!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important}
-        .product-manage-menu .manage-menu-item small{display:block!important;width:100%!important;margin:0!important;color:#c5d2e5!important;font-size:11px!important;font-weight:500!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important}
-        .product-manage-menu .manage-delete-item{border:1px solid rgba(248,113,113,.22)!important}
-        .photo-edit-panel{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important;display:block!important;width:calc(100% - 20px)!important;max-width:none!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important;margin:10px!important;padding:14px!important;z-index:1!important;border:1px solid #4b9bff!important;border-radius:15px!important;background:#0e1d35!important;color:#f8fafc!important;box-shadow:0 8px 22px rgba(0,0,0,.22)!important}
-        .photo-edit-heading{position:relative!important;top:auto!important;z-index:1!important;background:transparent!important;padding:0 0 12px!important}
-        .photo-edit-heading strong{font-size:20px!important;line-height:1.25!important}
-        .photo-edit-heading small{font-size:13px!important;line-height:1.4!important}
-        .photo-edit-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
-        .photo-edit-item,.photo-upload-tile{width:100%!important;min-width:0!important;aspect-ratio:1!important;box-sizing:border-box!important}
-        .photo-upload-tile{min-height:100px!important;overflow:hidden!important}
-        .photo-upload-tile span{font-size:12px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
-        .photo-upload-tile small{font-size:10px!important;line-height:1.3!important}
-        .photo-edit-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
-        .photo-edit-actions button{min-width:0!important;white-space:normal!important;padding:10px 8px!important;font-size:14px!important}
-        @media(max-width:420px){
-          .photo-edit-panel{width:calc(100% - 16px)!important;max-width:none!important;margin:8px!important;padding:12px!important;border-radius:14px!important}
-          .photo-edit-heading{top:auto!important}
-          .photo-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-          .photo-edit-actions button{font-size:13px!important}
-          .product-manage-menu{width:min(270px,calc(100% - 12px))!important}
-        }
-      `}
-        
-        </style>
+
+        .photo-edit-backdrop{position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important;box-sizing:border-box!important;background:rgba(2,8,23,.78)!important;backdrop-filter:blur(3px)!important}
+        .photo-edit-backdrop .photo-edit-panel{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important;display:block!important;width:min(520px,100%)!important;max-width:520px!important;max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;margin:0!important;padding:18px!important;z-index:1!important;border:1px solid #3b82f6!important;border-radius:16px!important;background:#0e1d35!important;color:#f8fafc!important;box-shadow:0 18px 55px rgba(0,0,0,.45)!important}
+        .photo-edit-backdrop .photo-edit-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+        .photo-edit-backdrop .photo-edit-item,.photo-edit-backdrop .photo-upload-tile{width:100%!important;min-width:0!important;aspect-ratio:1!important;box-sizing:border-box!important}
+        .photo-edit-backdrop .photo-edit-actions{display:flex!important;gap:10px!important}
+        .photo-edit-backdrop .photo-edit-actions button{flex:1 1 0!important;min-width:0!important}
+        @media(max-width:420px){.photo-edit-backdrop{padding:12px!important}.photo-edit-backdrop .photo-edit-panel{width:100%!important;padding:14px!important;max-height:calc(100dvh - 24px)!important}.photo-edit-backdrop .photo-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
 
       {mobileMenuOpen && (
         <button
@@ -977,8 +958,9 @@ export default function MyProducts() {
                   </div>
                 )}
 
-                {photoEditorProduct?.id === product.id && (
-                  <section className="photo-edit-panel">
+                {photoEditorProduct?.id === product.id && typeof document !== "undefined" && createPortal(
+                  <div className="photo-edit-backdrop" onClick={() => { setPhotoEditorProduct(null); setPhotoDraft([]); }}>
+                  <section className="photo-edit-panel" role="dialog" aria-modal="true" aria-label="Edit product photos" onClick={event => event.stopPropagation()}>
                     <div className="photo-edit-heading">
                       <div><strong>Edit Photos</strong><small>Add, replace, or remove product photos</small></div>
                       <button type="button" onClick={() => { setPhotoEditorProduct(null); setPhotoDraft([]); }}>×</button>
@@ -1001,6 +983,8 @@ export default function MyProducts() {
                       <button type="button" disabled={actionBusy} onClick={() => void saveProductPhotos()}>{actionBusy ? "Saving..." : "Save Photos"}</button>
                     </div>
                   </section>
+                  </div>,
+                  document.body
                 )}
 
                 {editing?.id === product.id && (
