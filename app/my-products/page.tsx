@@ -466,22 +466,29 @@ export default function MyProducts() {
       ctx.fillStyle="#fff";ctx.font="italic 900 44px Arial";ctx.textAlign="center";ctx.fillText("SIZE AVAILABLE",512,1032);
       const groups=getSizeGroups(productToolsProduct.size);
       const drawSizeRow=(label:string,values:string[],y:number)=>{
-        rounded(64,y,205,52,17);ctx.fillStyle="#111018";ctx.fill();
-        ctx.fillStyle="#fff";ctx.font="italic 900 26px Arial";ctx.textAlign="center";ctx.fillText(label.toUpperCase(),166,y+35);
-        const max=8,shown=values.slice(0,max),cellW=Math.min(78,650/Math.max(shown.length,1));
-        const gap=8,total=shown.length*cellW+Math.max(0,shown.length-1)*gap;
-        let x=300+(660-total)/2;
-        shown.forEach(value=>{rounded(x,y,cellW,52,13);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle="#171717";ctx.lineWidth=2;ctx.stroke();drawTextFit(value,x+cellW/2,y+35,cellW-8,27,18,"#101018","900","italic");x+=cellW+gap;});
+        const chunks:string[][]=[];
+        for(let i=0;i<values.length;i+=9)chunks.push(values.slice(i,i+9));
+        chunks.forEach((chunk,rowIndex)=>{
+          const rowY=y+rowIndex*55;
+          rounded(64,rowY,205,48,16);ctx.fillStyle="#111018";ctx.fill();
+          ctx.fillStyle="#fff";ctx.font="italic 900 24px Arial";ctx.textAlign="center";ctx.fillText(label.toUpperCase(),166,rowY+32);
+          const cellW=Math.min(72,650/Math.max(chunk.length,1)),gap=7;
+          const total=chunk.length*cellW+Math.max(0,chunk.length-1)*gap;
+          let x=300+(660-total)/2;
+          chunk.forEach(value=>{rounded(x,rowY,cellW,48,12);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle="#171717";ctx.lineWidth=2;ctx.stroke();drawTextFit(value,x+cellW/2,rowY+32,cellW-7,25,16,"#101018","900","italic");x+=cellW+gap;});
+        });
+        return Math.max(chunks.length,1)*55;
       };
       const men=groups.find(g=>g.label.toLowerCase().includes("men"));
       const women=groups.find(g=>g.label.toLowerCase().includes("women"));
       const other=groups.filter(g=>g!==men&&g!==women);
-      if(men)drawSizeRow("MEN'S",men.values,1080);
-      if(women)drawSizeRow("WOMEN'S",women.values,1150);
-      if(other.length&&!men&&!women)drawSizeRow(other[0].label,other[0].values,1080);
+      let sizeCursor=1080;
+      if(men)sizeCursor+=drawSizeRow("MEN'S",men.values,sizeCursor);
+      if(women)sizeCursor+=drawSizeRow("WOMEN'S",women.values,sizeCursor);
+      if(other.length&&!men&&!women)sizeCursor+=drawSizeRow(other[0].label,other[0].values,sizeCursor);
 
       // Stock badge.
-      const badgeY=1260;const badgeGrad=ctx.createLinearGradient(0,badgeY,0,badgeY+100);badgeGrad.addColorStop(0,"#00d400");badgeGrad.addColorStop(1,"#00831b");
+      const badgeY=Math.max(1260,Math.min(1330,sizeCursor+8));const badgeGrad=ctx.createLinearGradient(0,badgeY,0,badgeY+100);badgeGrad.addColorStop(0,"#00d400");badgeGrad.addColorStop(1,"#00831b");
       ctx.save();ctx.shadowColor="#00c82b";ctx.shadowBlur=14;rounded(270,badgeY,484,96,50);ctx.fillStyle=badgeGrad;ctx.fill();ctx.restore();
       ctx.strokeStyle="#005c18";ctx.lineWidth=5;rounded(270,badgeY,484,96,50);ctx.stroke();
       ctx.fillStyle="#fff";ctx.font="italic 900 56px Arial";ctx.textAlign="center";ctx.fillText(productToolsProduct.listing_type==="pre_order"?"PRE-ORDER":"ON-HAND",512,badgeY+64);
