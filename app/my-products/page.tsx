@@ -82,6 +82,7 @@ export default function MyProducts() {
   const [sellerId, setSellerId] = useState("");
   const [sellerProfile, setSellerProfile] = useState<SellerProfile | null>(null);
   const [copyNotice, setCopyNotice] = useState("");
+  const [sellerReminderOpen, setSellerReminderOpen] = useState(false);
   const [editing, setEditing] = useState<Product | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -840,6 +841,34 @@ export default function MyProducts() {
           .product-card .product-manage-menu .manage-menu-item>span:first-child{flex-basis:26px!important;width:26px!important;height:26px!important;font-size:18px!important}
           .product-card .product-manage-menu .manage-menu-item strong{font-size:12px!important}
         }
+
+        /* Brand header: reserve a full brand row on phones so the buttons never cover the name. */
+        .seller-brandbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:nowrap!important;width:100%!important;min-width:0!important}
+        .seller-brandbar>.seller-brand{flex:0 1 auto!important;min-width:max-content!important;white-space:nowrap!important}
+        .seller-brandbar>.seller-top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex:0 0 auto!important;min-width:0!important;margin-left:auto!important}
+        .seller-brandbar>.seller-top-actions>a{flex:0 0 auto!important}
+        .seller-reminder{width:100%;box-sizing:border-box;margin:0 auto 14px;border:2px solid #a855f7;border-radius:18px;background:linear-gradient(105deg,#171333 0%,#35136c 58%,#201b55 100%);color:#f8fafc;overflow:hidden}
+        .seller-reminder-toggle{display:none}
+        .seller-reminder-content{display:flex;align-items:center;gap:14px;padding:14px 16px;font-size:14px;line-height:1.45}
+        .seller-reminder-content>div>strong{color:#facc15;font-size:16px}
+        .seller-reminder-desktop-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:40px;padding-right:13px;border-right:2px solid rgba(196,181,253,.72);color:#facc15;font-size:27px;box-sizing:content-box}
+        @media(max-width:700px){
+          .seller-brandbar{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:10px!important;margin-bottom:16px!important}
+          .seller-brandbar>.seller-brand{display:flex!important;align-items:center!important;align-self:flex-start!important;min-width:0!important;width:100%!important;flex:0 0 auto!important;gap:9px!important;font-size:15px!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark{width:40px!important;height:40px!important;flex:0 0 40px!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark:after{width:34px!important;height:34px!important}
+          .seller-brandbar>.seller-top-actions{display:flex!important;align-items:stretch!important;justify-content:stretch!important;width:100%!important;min-width:0!important;gap:8px!important;margin:0!important;flex:0 0 auto!important}
+          .seller-brandbar>.seller-top-actions>a{display:inline-flex!important;flex:1 1 0!important;width:50%!important;min-width:0!important;max-width:none!important;min-height:42px!important;padding:8px 6px!important;font-size:clamp(10px,3vw,12px)!important;line-height:1.15!important;white-space:normal!important;text-align:center!important;box-sizing:border-box!important}
+          .seller-reminder{margin-bottom:14px!important;border-radius:17px!important}
+          .seller-reminder-toggle{display:flex!important;align-items:center!important;gap:13px!important;width:100%!important;min-height:68px!important;padding:12px 16px!important;border:0!important;background:transparent!important;color:#fff!important;text-align:left!important;cursor:pointer!important}
+          .seller-reminder-toggle>strong{color:#facc15!important;font-size:clamp(17px,4.5vw,21px)!important;font-weight:850!important;flex:1 1 auto!important}
+          .seller-reminder-icon{display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;color:#facc15!important;font-size:26px!important}
+          .seller-reminder-chevron{flex:0 0 auto!important;color:#fff!important;font-size:26px!important;line-height:1!important}
+          .seller-reminder-content{display:none!important;align-items:flex-start!important;gap:12px!important;padding:0 16px 16px!important;font-size:13px!important;line-height:1.5!important}
+          .seller-reminder.is-open .seller-reminder-content{display:flex!important}
+          .seller-reminder-desktop-icon{flex-basis:30px!important;width:30px!important;height:30px!important;padding-right:10px!important;font-size:22px!important}
+          .seller-reminder-content>div>strong{font-size:14px!important}
+        }
       `}</style>
 
       {mobileMenuOpen && (
@@ -996,21 +1025,24 @@ export default function MyProducts() {
           </div>
         </Link>
 
-        <aside role="note" style={{
-          display:"flex",alignItems:"center",gap:"14px",width:"100%",boxSizing:"border-box",
-          margin:"0 auto 14px",padding:"12px 16px",border:"2px solid #a855f7",borderRadius:"16px",
-          background:"linear-gradient(105deg,#171333 0%,#35136c 58%,#201b55 100%)",
-          color:"#f8fafc",fontSize:"14px",lineHeight:1.45
-        }}>
-          <span aria-hidden="true" style={{
-            display:"grid",placeItems:"center",flex:"0 0 42px",width:"42px",height:"40px",
-            paddingRight:"13px",borderRight:"2px solid rgba(196,181,253,.72)",
-            color:"#facc15",fontSize:"27px",boxSizing:"content-box"
-          }}>▤</span>
-          <div style={{color:"#f8fafc",fontSize:"14px"}}>
-            <strong style={{color:"#facc15",fontSize:"16px"}}>Seller Reminder:</strong> Keep your product listings accurate and up to date. Regularly update your stock, available sizes, and product details. This helps maintain buyer trust, avoid order issues, and ensure a smooth transaction.
+        <section className={sellerReminderOpen ? "seller-reminder is-open" : "seller-reminder"}>
+          <button
+            type="button"
+            className="seller-reminder-toggle"
+            aria-expanded={sellerReminderOpen}
+            onClick={() => setSellerReminderOpen(open => !open)}
+          >
+            <span aria-hidden="true" className="seller-reminder-icon">▤</span>
+            <strong>Seller Reminder</strong>
+            <span aria-hidden="true" className="seller-reminder-chevron">{sellerReminderOpen ? "⌃" : "⌄"}</span>
+          </button>
+          <div className="seller-reminder-content" role="note">
+            <span aria-hidden="true" className="seller-reminder-desktop-icon">▤</span>
+            <div>
+              <strong>Seller Reminder:</strong> Keep your product listings accurate and up to date. Regularly update your stock, available sizes, and product details. This helps maintain buyer trust, avoid order issues, and ensure a smooth transaction.
+            </div>
           </div>
-        </aside>
+        </section>
 
         <div className="seller-collection-share">
           <div className="seller-collection-share-copy">
