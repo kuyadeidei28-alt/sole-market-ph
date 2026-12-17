@@ -428,7 +428,18 @@ export default function MyProducts() {
         .inline-edit-panel{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;transform:none!important;z-index:1!important;display:block!important;width:calc(100% - 20px)!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:4px 10px 10px!important;padding:18px!important;border:1px solid #64748b!important;border-radius:14px!important;background:#f8fbff!important;color:#172b45!important;box-shadow:none!important;box-sizing:border-box!important}
         .inline-edit-panel::before{display:none!important}
         .inline-edit-panel .edit-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
-        .inline-edit-panel label{min-width:0;color:#172b45!important}
+        .inline-edit-panel label,.inline-edit-panel .edit-field-label{min-width:0!important;color:#10213b!important;font-size:14px!important;font-weight:800!important;line-height:1.35!important;opacity:1!important}
+        .inline-edit-panel{background:#ffffff!important;color:#10213b!important;border:1px solid #cbd5e1!important;border-radius:18px!important}
+        .inline-edit-panel>div:first-child{background:#f1f6ff!important;border:1px solid #dbeafe!important;border-radius:14px!important;padding:12px!important}
+        .inline-edit-panel>div:first-child h3{color:#10213b!important;font-size:19px!important;font-weight:900!important;line-height:1.25!important}
+        .inline-edit-panel>div:first-child p{color:#52647d!important;font-size:13px!important;line-height:1.45!important}
+        .inline-edit-panel .edit-fields{gap:16px!important}
+        .inline-edit-panel input,.inline-edit-panel textarea,.inline-edit-panel select{background:#fff!important;color:#10213b!important;border:1.5px solid #b8c5d6!important;border-radius:11px!important;font-size:15px!important;font-weight:650!important;min-height:48px!important;outline-color:#087cf0!important}
+        .inline-edit-panel input::placeholder,.inline-edit-panel textarea::placeholder{color:#8291a6!important;opacity:1!important}
+        .inline-edit-panel label small{color:#52647d!important}
+        .inline-edit-panel button[type="submit"]{background:#087cf0!important;color:#fff!important;border:1px solid #0758c7!important;border-radius:11px!important;min-height:48px!important;font-weight:900!important}
+        .inline-edit-panel button[type="button"]{background:#eef2f7!important;color:#172b45!important;border:1px solid #cbd5e1!important;border-radius:11px!important;min-height:48px!important;font-weight:800!important}
+        .inline-edit-panel form>p{background:#eff6ff!important;color:#334155!important;border-radius:10px!important;padding:11px 13px!important;line-height:1.45!important}
         .inline-edit-panel input,.inline-edit-panel textarea{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;background:#fff!important;color:#172b45!important}
         .empty-state{padding:28px 18px;text-align:center;border:1px solid #475569;border-radius:14px;background:rgba(13,22,48,.96);color:#cbd5e1}
         .empty-state strong{color:#fff}
