@@ -461,7 +461,7 @@ export default function MyProducts() {
         .seller-header-actions .post-button,.seller-header-actions .share-stock-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:850;text-decoration:none;white-space:nowrap}
         .seller-header-actions .post-button{background:#087cf0!important;color:#fff!important;border:1px solid #2797ff}
         .seller-header-actions .share-stock-button{background:#7e22ce!important;color:#fff!important;border:1px solid #a855f7}
-        .seller-profile{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;column-gap:20px;row-gap:15px;margin:0 auto 20px;padding:22px 24px 18px;border:1.5px solid rgba(167,139,250,.72);border-radius:24px;background:linear-gradient(115deg,rgba(27,20,54,.98),rgba(15,23,48,.98) 58%,rgba(26,35,76,.98));box-shadow:0 12px 30px rgba(5,8,28,.2),inset 0 1px 0 rgba(255,255,255,.07)}
+        .seller-profile-link{position:relative;display:grid;grid-template-columns:100px minmax(0,1fr) 34px;align-items:center;gap:20px;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .15s ease,transform .15s ease}.seller-profile-link:hover{border-color:#c084fc;transform:translateY(-1px)}.seller-profile-link:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}.seller-profile-chevron{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(139,92,246,.18);color:#e9d5ff;font-size:32px;line-height:1}\n                .seller-profile{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;column-gap:20px;row-gap:15px;margin:0 auto 20px;padding:22px 24px 18px;border:1.5px solid rgba(167,139,250,.72);border-radius:24px;background:linear-gradient(115deg,rgba(27,20,54,.98),rgba(15,23,48,.98) 58%,rgba(26,35,76,.98));box-shadow:0 12px 30px rgba(5,8,28,.2),inset 0 1px 0 rgba(255,255,255,.07)}
         .seller-avatar{width:96px;height:96px;display:grid;place-items:center;overflow:hidden;border:3px solid #a78bfa;border-radius:50%;background:linear-gradient(135deg,#312e81,#1d4ed8);font-size:28px;font-weight:900}
         .seller-avatar img{width:100%;height:100%;object-fit:cover}
         .seller-profile-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
@@ -584,7 +584,7 @@ export default function MyProducts() {
           .seller-header-row{display:block;margin-bottom:13px}.page-heading{font-size:24px!important}.page-subtitle{font-size:13px}
           .seller-header-actions{display:flex;justify-content:flex-start;margin-top:12px}
           .seller-header-actions .post-button,.seller-header-actions .share-stock-button{min-height:42px;padding:8px 6px;font-size:11px;white-space:normal;text-align:center}
-          .seller-profile{grid-template-columns:76px minmax(0,1fr);column-gap:13px;row-gap:12px;padding:17px 15px 14px;margin-bottom:18px;border-radius:20px}
+          .seller-profile{grid-template-columns:76px minmax(0,1fr);column-gap:13px;row-gap:12px;padding:17px 15px 14px;margin-bottom:14px;border-radius:20px}.seller-profile-link{grid-template-columns:76px minmax(0,1fr) 24px;gap:13px}.seller-profile-chevron{width:27px;height:27px;font-size:27px}.seller-profile-reminder{gap:10px;padding:12px;font-size:12px}.seller-profile-reminder strong{font-size:13px}
           .seller-avatar{width:74px;height:74px}.seller-profile-eyebrow{font-size:9px}.seller-profile h2{font-size:20px;margin-bottom:5px}
           .seller-profile-location{font-size:12px}.seller-profile-bio{font-size:11px}.seller-profile-prefs{gap:6px;margin-top:9px}
           .seller-profile-prefs span{min-height:29px;padding:5px 8px;font-size:9px}.seller-profile-reminder{padding:10px 11px;font-size:10px}
@@ -725,7 +725,7 @@ export default function MyProducts() {
             <Link href="/seller">＋ Post a Product</Link>
           </div>
         </div>
-        <section className="seller-profile" aria-label="Seller profile">
+        <Link href="/seller-profile" className="seller-profile seller-profile-link" aria-label="View seller profile">
           <div className="seller-avatar">
             {sellerProfile?.avatar_url ? <img src={sellerProfile.avatar_url} alt="Your seller profile" /> : <span>{(sellerProfile?.display_name || "S").slice(0,1).toUpperCase()}</span>}
           </div>
@@ -734,14 +734,14 @@ export default function MyProducts() {
             <h2>{sellerProfile?.display_name || "SOLE MARKET PH Seller"}</h2>
             <p className="seller-profile-location">⌖ {sellerProfile?.location || "Sneaker seller"} <span style={{color:"#8b9bb5"}}>·</span> <strong style={{color:"#c4b5fd"}}>My collection</strong></p>
             {sellerProfile?.bio && <small className="seller-profile-bio">{sellerProfile.bio}</small>}
-            {(sellerProfile?.video_call_open || sellerProfile?.vouch_verification_open) && (
-              <div className="seller-profile-prefs">
-                {sellerProfile.video_call_open && <span>▣ VIDEO CALL: YES</span>}
-                {sellerProfile.vouch_verification_open && <span>✓ VOUCH: YES</span>}
-              </div>
-            )}
           </div>
-        </section>
+          <span className="seller-profile-chevron" aria-hidden="true">›</span>
+        </Link>
+
+        <aside className="seller-profile-reminder" role="note">
+          <span aria-hidden="true">ⓘ</span>
+          <div><strong>Stock Reminder</strong><p>Please keep your product stock updated at all times to ensure accurate availability and a smooth buying experience.</p></div>
+        </aside>
 
         <div className="seller-collection-share">
           <div className="seller-collection-share-copy">
