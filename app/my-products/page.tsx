@@ -893,6 +893,25 @@ export default function MyProducts() {
           .seller-brandbar>.seller-top-actions{gap:4px!important;flex-basis:59%!important}
           .seller-brandbar>.seller-top-actions>a{font-size:8px!important;min-height:36px!important;padding:4px 2px!important}
         }
+
+        /* Definitive mobile header fix: remove intrinsic-width pressure and give each item a fixed grid share. */
+        @media(max-width:700px){
+          .seller-brandbar{display:grid!important;grid-template-columns:minmax(0,34%) minmax(0,66%)!important;align-items:center!important;gap:0!important;width:100%!important;min-width:0!important;overflow:visible!important}
+          .seller-brandbar>.seller-brand{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;flex:initial!important;width:100%!important;min-width:0!important;max-width:100%!important;font-size:clamp(8px,2.35vw,10px)!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark{width:27px!important;height:27px!important;flex:0 0 27px!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark:after{width:23px!important;height:23px!important}
+          .seller-brandbar>.seller-brand>span:last-child{display:block!important;min-width:0!important;max-width:100%!important;overflow:visible!important;white-space:nowrap!important;font-size:inherit!important;letter-spacing:-.35px!important}
+          .seller-brandbar>.seller-top-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;justify-content:stretch!important;gap:5px!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;flex:initial!important;overflow:visible!important}
+          .seller-brandbar>.seller-top-actions>a.top-dashboard-button,.seller-brandbar>.seller-top-actions>a.top-post-button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:40px!important;height:auto!important;padding:5px 3px!important;margin:0!important;box-sizing:border-box!important;font-size:clamp(8px,2.3vw,10px)!important;line-height:1.1!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;text-align:center!important;flex:none!important}
+        }
+        @media(max-width:380px){
+          .seller-brandbar{grid-template-columns:minmax(0,32%) minmax(0,68%)!important}
+          .seller-brandbar>.seller-brand{font-size:8px!important;gap:3px!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark{width:25px!important;height:25px!important;flex-basis:25px!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark:after{width:21px!important;height:21px!important}
+          .seller-brandbar>.seller-top-actions{gap:4px!important}
+          .seller-brandbar>.seller-top-actions>a.top-dashboard-button,.seller-brandbar>.seller-top-actions>a.top-post-button{min-height:38px!important;padding:4px 2px!important;font-size:8px!important}
+        }
       `}</style>
 
       {mobileMenuOpen && (
@@ -994,14 +1013,11 @@ export default function MyProducts() {
             <span className="seller-brand-mark" aria-hidden="true">SM</span>
             <span>SOLE MARKET <span>PH</span></span>
           </div>
-          <div
-            className="seller-top-actions"
-            style={{display:"flex",alignItems:"center",justifyContent:"flex-end",marginLeft:"auto",flex:"0 0 auto",minWidth:"max-content",visibility:"visible",opacity:1,position:"relative",zIndex:100}}
-          >
+          <div className="seller-top-actions">
             <Link
               href="/dashboard"
               className="top-dashboard-button"
-              style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:42,padding:"9px 16px",border:"1px solid #a855f7",borderRadius:11,background:"#7e22ce",color:"#ffffff",textDecoration:"none",fontSize:13,fontWeight:850,lineHeight:1.2,whiteSpace:"nowrap",boxShadow:"0 5px 14px rgba(126,34,206,.24)",visibility:"visible",opacity:1,position:"relative",zIndex:101,flex:"0 0 auto"}}
+              
             >
               ▦ Seller Dashboard
             </Link>
