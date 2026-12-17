@@ -453,8 +453,7 @@ export default function MyProducts() {
           .seller-primary-arrow{font-size:24px}
           .product-info h3{font-size:12px!important}.product-info .product-price{font-size:15px!important}
         }
-      `}
-        /* MANAGE PRODUCTS VISUAL REBUILD — scoped to this page */
+/* MANAGE PRODUCTS VISUAL REBUILD — scoped to this page */
         .my-products-light{background:#f4f7fb!important;color:#172b45!important;padding:20px!important}
         .my-products-light .seller-main{max-width:1320px!important}
         .my-products-light .seller-brandbar{padding:13px 16px!important;margin:0 auto 18px!important;border:1px solid #e2e8f0!important;border-radius:16px!important;background:#10213b!important;box-shadow:0 5px 18px rgba(15,35,65,.08)!important}
@@ -524,7 +523,9 @@ export default function MyProducts() {
           .my-products-light .product-info .product-price{font-size:16px!important}
         }
 
-      </style>
+      
+      `}
+        </style>
 
       {mobileMenuOpen && (
         <button
