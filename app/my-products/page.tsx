@@ -323,9 +323,9 @@ export default function MyProducts() {
         .seller-dashboard-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid #a855f7;border-radius:14px;background:rgba(30,20,65,.55);color:#e9d5ff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
         .seller-brandbar .top-post-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #a855f7;border-radius:11px;background:#7e22ce;color:#fff;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap;box-shadow:0 5px 14px rgba(126,34,206,.24)}
         .seller-brandbar .top-post-button:hover{background:#9333ea;border-color:#c084fc}
-        .seller-top-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
-        .seller-brandbar .top-dashboard-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border:1px solid #a855f7;border-radius:11px;background:#7e22ce;color:#fff;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap;box-shadow:0 5px 14px rgba(126,34,206,.24)}
-        .seller-brandbar .top-dashboard-button:hover{background:#9333ea;border-color:#c084fc}
+        .seller-brandbar>.seller-top-actions{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:50!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;min-width:max-content!important;flex:0 0 auto!important;margin-left:auto!important}
+        .seller-brandbar>.seller-top-actions>a.top-dashboard-button,.seller-brandbar>.seller-top-actions>a.top-post-button{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:51!important;align-items:center!important;justify-content:center!important;min-height:42px!important;padding:9px 15px!important;border:1px solid #a855f7!important;border-radius:11px!important;background:#7e22ce!important;color:#fff!important;text-decoration:none!important;font-size:13px!important;font-weight:850!important;white-space:nowrap!important;line-height:1.2!important;box-shadow:0 5px 14px rgba(126,34,206,.24)!important;flex:0 0 auto!important}
+        .seller-brandbar>.seller-top-actions>a.top-dashboard-button:hover,.seller-brandbar>.seller-top-actions>a.top-post-button:hover{background:#9333ea!important;border-color:#c084fc!important}
         .seller-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 13px}
         .page-heading{margin:0!important;color:#f8fafc!important;font-size:clamp(23px,3vw,32px)!important;line-height:1.15;letter-spacing:-.4px}
         .page-subtitle{margin:5px 0 0;color:#aebbd0;font-size:14px;line-height:1.4}
@@ -372,13 +372,12 @@ export default function MyProducts() {
         .product-size-groups{display:flex;flex-direction:column;gap:7px;min-width:0;width:100%;margin-top:2px}
         .product-size-row{display:flex;align-items:center;gap:7px;min-width:0;width:100%}
         .product-size-label{flex:0 0 58px;color:#cbd5e1;font-size:10px;font-weight:850;white-space:nowrap}
-        .product-size-track{display:flex;align-items:center;gap:5px;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:2px 1px 7px;scroll-snap-type:x proximity;scrollbar-width:auto;scrollbar-color:#1685f8 rgba(148,163,184,.18)}
-        .product-size-track::-webkit-scrollbar{height:9px}
-        .product-size-track::-webkit-scrollbar-track{background:rgba(148,163,184,.2);border-radius:99px}
-        .product-size-track::-webkit-scrollbar-thumb{background:#1685f8;border:2px solid rgba(148,163,184,.12);border-radius:99px}
-        .product-size-track::-webkit-scrollbar-thumb:hover{background:#60a5fa}
-        .product-size-track::-webkit-scrollbar-button{display:block;width:13px;background:#1685f8;border-radius:4px}
-        .product-size-chip{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:25px;padding:4px 7px;border:1px solid rgba(96,165,250,.7);border-radius:7px;background:rgba(8,55,105,.96);color:#f8fafc;font-size:10px;font-weight:800;scroll-snap-align:start}
+        .product-size-track{display:flex;align-items:center;gap:5px;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:2px 1px 5px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#64748b transparent}
+        .product-size-track::-webkit-scrollbar{height:5px}
+        .product-size-track::-webkit-scrollbar-track{background:transparent;border-radius:99px}
+        .product-size-track::-webkit-scrollbar-thumb{background:#64748b;border-radius:99px}
+        .product-size-track::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+        .product-size-chip{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:25px;padding:4px 7px;border:1px solid rgba(148,163,184,.35);border-radius:7px;background:rgba(30,45,72,.95);color:#f8fafc;font-size:10px;font-weight:750;scroll-snap-align:start}
         .product-size-chip:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
         .product-info h3{overflow-wrap:anywhere;word-break:normal}
         .product-info .product-brand,.product-info .seller-name{display:none!important}
@@ -408,8 +407,8 @@ export default function MyProducts() {
           .seller-brand{gap:8px;font-size:14px}.seller-brand-mark{width:38px;height:38px;flex-basis:38px}.seller-brand-mark:after{width:32px;height:32px}
           .seller-dashboard-link{min-height:38px;padding:7px 9px;font-size:10px}
           .seller-brandbar .top-post-button{min-height:38px;padding:7px 10px;font-size:11px}
-          .seller-top-actions{gap:6px}
-          .seller-brandbar .top-dashboard-button{min-height:38px;padding:7px 9px;font-size:10px}
+          .seller-brandbar>.seller-top-actions{gap:6px!important;min-width:0!important}
+          .seller-brandbar>.seller-top-actions>a.top-dashboard-button,.seller-brandbar>.seller-top-actions>a.top-post-button{min-height:38px!important;padding:7px 9px!important;font-size:10px!important}
           .product-size-label{flex-basis:52px;font-size:9px}
           .product-size-chip{min-width:23px;padding:4px 6px;font-size:9px}
           .seller-header-row{display:block;margin-bottom:13px}.page-heading{font-size:24px!important}.page-subtitle{font-size:13px}
