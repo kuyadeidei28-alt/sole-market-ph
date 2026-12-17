@@ -29,18 +29,6 @@ export async function POST(request: Request) {
       return Response.json({ error: "Image must be 4 MB or smaller." }, { status: 413 });
     }
 
-    const formData = await request.formData();
-    const image = formData.get("image");
-    if (!(image instanceof File)) {
-      return Response.json({ error: "Please select a shoe photo first." }, { status: 400 });
-    }
-    if (!ALLOWED_TYPES.has(image.type)) {
-      return Response.json({ error: "Unsupported image format. Use JPG, PNG, WEBP, or HEIC." }, { status: 415 });
-    }
-    if (image.size <= 0 || image.size > MAX_IMAGE_BYTES) {
-      return Response.json({ error: "Image must be 4 MB or smaller." }, { status: 413 });
-    }
-
     const rawCandidates = formData.get("candidates");
     let candidates: Array<{ id: string; imageUrl: string }> = [];
     try {
