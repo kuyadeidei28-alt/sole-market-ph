@@ -70,6 +70,8 @@ export default function Home() {
   const [visualSearchStatus, setVisualSearchStatus] = useState("");
   const [visualSearchFile, setVisualSearchFile] = useState<File | null>(null);
   const [visualSearchLoading, setVisualSearchLoading] = useState(false);
+  const [visualSearchProductIds, setVisualSearchProductIds] = useState<string[]>([]);
+  const [visualSearchModel, setVisualSearchModel] = useState("");
   const visualSearchInputRef = useRef<HTMLInputElement | null>(null);
   const [category, setCategory] = useState("All");
   const [province, setProvince] = useState("All Provinces");
@@ -443,7 +445,8 @@ export default function Home() {
 
   const filtered = useMemo(() => products.filter(p => {
     const searchable = `${p.title} ${p.brand || ""} ${p.description || ""} ${p.category || ""} ${p.seller_name || ""} ${p.seller_account_name || ""}`.toLowerCase();
-    const matchesText = searchable.includes(query.toLowerCase().trim());
+    const matchesVisual = visualSearchProductIds.length > 0 ? visualSearchProductIds.includes(p.id) : false;
+    const matchesText = visualSearchProductIds.length > 0 ? matchesVisual : searchable.includes(query.toLowerCase().trim());
     const matchesCategory = (category === "All" || p.category === category) && (sidebarCategories.length === 0 || sidebarCategories.some(value => normalizeLocationName(p.category || "").includes(normalizeLocationName(value))));
     const matchesBrand = (brandFilter === "All Brands" || normalizeLocationName(p.brand || "") === normalizeLocationName(brandFilter)) && (sidebarBrands.length === 0 || sidebarBrands.some(value => normalizeLocationName(p.brand || "").includes(normalizeLocationName(value)) || (value === "Nike / Jordan" && /nike|jordan/i.test(p.brand || ""))));
     const requestedSize = sizeFilter.trim().toLowerCase().replace(/\\s+/g, "");
@@ -467,10 +470,11 @@ export default function Home() {
     const matchesCity = cityMunicipality === "All Cities / Municipalities" || normalizeLocationName(sellerCityById[p.seller_id] || "") === normalizeLocationName(cityMunicipality);
     return matchesText && matchesCategory && matchesBrand && matchesSize && matchesCondition && matchesMinPrice && matchesMaxPrice && matchesProvince && matchesCity && !blockedSellerIds.includes(p.seller_id);
   }).sort((a, b) => {
+    if (visualSearchProductIds.length > 0) return visualSearchProductIds.indexOf(a.id) - visualSearchProductIds.indexOf(b.id);
     if (sort === "price-low") return Number(a.price) - Number(b.price);
     if (sort === "price-high") return Number(b.price) - Number(a.price);
     return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
-  }), [products, query, category, brandFilter, sidebarBrands, sidebarConditions, sidebarCategories, sizeFilter, conditionFilter, minPrice, maxPrice, province, cityMunicipality, sellerProvinceById, sellerCityById, sort, blockedSellerIds]);
+  }), [products, query, visualSearchProductIds, category, brandFilter, sidebarBrands, sidebarConditions, sidebarCategories, sizeFilter, conditionFilter, minPrice, maxPrice, province, cityMunicipality, sellerProvinceById, sellerCityById, sort, blockedSellerIds]);
 
   return (
     <div className="marketplace-page">
@@ -941,15 +945,27 @@ export default function Home() {
                 try {
                   const formData = new FormData();
                   formData.append("image", visualSearchFile);
+                  const candidates = products
+                    .filter(product => !blockedSellerIds.includes(product.seller_id))
+                    .map(product => ({
+                      id: product.id,
+                      imageUrl: product.product_images?.slice().sort((a, b) => a.sort_order - b.sort_order)[0]?.image_url || product.image_url
+                    }))
+                    .filter((item): item is { id: string; imageUrl: string } => typeof item.imageUrl === "string" && item.imageUrl.startsWith("https://"))
+                    .slice(0, 12);
+                  formData.append("candidates", JSON.stringify(candidates));
                   const response = await fetch("/api/visual-search", { method: "POST", body: formData });
                   const result = await response.json();
                   if (!response.ok) throw new Error(result.error || "Visual search is temporarily unavailable.");
-                  const terms = [result.brand, result.model, ...(Array.isArray(result.keywords) ? result.keywords : [])]
-                    .filter((value): value is string => typeof value === "string" && value.trim().length > 0)
-                    .join(" ").trim();
-                  if (!terms) throw new Error("The shoe details could not be identified. Try a clearer photo.");
-                  setQuery(terms);
-                  setVisualSearchStatus("Identified: " + terms + ". Showing matching marketplace listings...");
+                  const rankedIds = Array.isArray(result.ranked)
+                    ? result.ranked.map((item: { id?: string }) => item.id).filter((id: unknown): id is string => typeof id === "string")
+                    : [];
+                  if (!rankedIds.length) throw new Error("Wala pang visually similar listings sa available product photos. Try another angle or clearer photo.");
+                  const modelName = [result.brand, result.model].filter((value: unknown) => typeof value === "string" && value.trim()).join(" ").trim();
+                  setVisualSearchModel(modelName);
+                  setVisualSearchProductIds(rankedIds);
+                  setQuery("");
+                  setVisualSearchStatus((modelName ? "Identified model: " + modelName + ". " : "") + rankedIds.length + " visually similar marketplace listing(s) found. Product titles and spelling are not used for visual ranking.");
                   setShowVisualSearch(false);
                   if (visualSearchPreview) URL.revokeObjectURL(visualSearchPreview);
                   setVisualSearchPreview("");
