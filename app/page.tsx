@@ -611,8 +611,19 @@ export default function Home() {
                 aria-label="Search shoes, brands, models, or sellers"
               />
               {query && <button className="clear-search" type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
-              <button type="button" className="visual-search-trigger" onClick={() => { setShowVisualSearch(true); setVisualSearchStatus(""); }} aria-label="Search by image" title="Search by image">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H8l1.2-1.5h5.6L16 5h1.5A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12" r="3.5"/><path d="m18.5 18.5 2 2"/></svg>
+              <button type="button" className="visual-search-trigger" style={{ background: "linear-gradient(155deg, #7b20ff 0%, #d900b8 42%, #ff426e 68%, #ffad32 100%)", border: "1px solid rgba(255,145,239,.95)", boxShadow: "0 0 0 2px rgba(225,0,190,.16), 0 5px 16px rgba(190,0,190,.32), inset 0 1px 0 rgba(255,255,255,.35)", color: "#fff" }} onClick={() => { setShowVisualSearch(true); setVisualSearchStatus(""); }} aria-label="Search by image" title="Search by image">
+                <svg viewBox="0 0 48 48" aria-hidden="true" style={{ width: 32, height: 32, overflow: "visible" }}>
+                  <g fill="#4b087f" opacity=".72">
+                    <path d="M5 29c1-8 2-13 5-18-1 6-1 10 0 13 2-5 4-8 8-11-3 5-4 9-4 13 3-4 6-6 10-7-4 4-7 8-8 13H5Z"/>
+                    <path d="M43 29c-1-8-2-13-5-18 1 6 1 10 0 13-2-5-4-8-8-11 3 5 4 9 4 13-3-4-6-6-10-7 4 4 7 8 8 13h11Z"/>
+                    <path d="M4 37h40v5H4zM8 33h3v4H8zm6-3h4v7h-4zm7 2h3v5h-3zm6-4h4v9h-4zm7 3h3v6h-3zm6-2h3v8h-3z"/>
+                  </g>
+                  <g fill="none" stroke="white" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M10 15.5A3.5 3.5 0 0 1 13.5 12H18l2.4-3h8.2l2.4 3h3.5a3.5 3.5 0 0 1 3.5 3.5v17a3.5 3.5 0 0 1-3.5 3.5h-21a3.5 3.5 0 0 1-3.5-3.5z"/>
+                    <circle cx="24" cy="24" r="6.2"/>
+                  </g>
+                  <circle cx="24" cy="24" r="3.2" fill="#ffb14a" opacity=".8"/>
+                </svg>
               </button>
             </div>
 
