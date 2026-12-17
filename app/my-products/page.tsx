@@ -345,6 +345,14 @@ export default function MyProducts() {
         .seller-profile-prefs span{display:inline-flex;align-items:center;min-height:32px;padding:6px 11px;border:1px solid rgba(74,222,128,.72);border-radius:999px;background:rgba(20,83,45,.36);color:#bbf7d0;font-size:10px;font-weight:900}
         .seller-profile-reminder{grid-column:1/-1;display:flex;align-items:flex-start;gap:9px;margin:0;padding:12px 14px;border:1px solid rgba(148,163,184,.22);border-radius:13px;background:rgba(8,15,34,.45);color:#d2dbea;font-size:12px;line-height:1.45}
         .seller-profile-reminder span:first-child{color:#c4b5fd;font-size:17px}
+        .seller-primary-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+        .seller-primary-actions a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:104px;padding:16px 20px;border-radius:22px;text-decoration:none;font-size:20px;font-weight:900;line-height:1.2;box-shadow:0 8px 22px rgba(0,0,0,.2);transition:transform .15s ease,filter .15s ease}
+        .seller-primary-actions a:active{transform:scale(.985)}
+        .seller-primary-dashboard{border:1px solid #2797ff;background:linear-gradient(135deg,#087cf0,#0754bd);color:#fff}
+        .seller-primary-post{border:1px solid #ffe45c;background:linear-gradient(135deg,#ffe52b,#ffbf00);color:#101827}
+        .seller-primary-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;font-size:30px}
+        .seller-primary-arrow{font-size:34px;font-weight:400;line-height:1}
+        .seller-primary-actions a:focus-visible{outline:3px solid #fff;outline-offset:3px}
         .stats-grid,.listing-heading{display:none!important}
         .seller-collection-share{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:10px 12px;border:1.5px solid #a855f7;border-radius:14px;background:rgba(15,23,42,.82)}
         .seller-collection-share-copy{display:flex;align-items:center;gap:10px;min-width:0}
@@ -404,6 +412,10 @@ export default function MyProducts() {
         @media(max-width:1100px){.product-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
         @media(max-width:680px){
           .seller-layout{padding:14px 14px 18px}.seller-brandbar{margin-bottom:15px}
+          .seller-primary-actions{gap:10px;margin:0 0 14px}
+          .seller-primary-actions a{min-height:88px;padding:12px 11px;border-radius:18px;gap:7px;font-size:16px}
+          .seller-primary-icon{flex-basis:32px;width:32px;height:32px;font-size:24px}
+          .seller-primary-arrow{font-size:28px}
           .seller-brand{gap:8px;font-size:14px}.seller-brand-mark{width:38px;height:38px;flex-basis:38px}.seller-brand-mark:after{width:32px;height:32px}
           .seller-dashboard-link{min-height:38px;padding:7px 9px;font-size:10px}
           .seller-brandbar .top-post-button{min-height:38px;padding:7px 10px;font-size:11px}
@@ -436,6 +448,9 @@ export default function MyProducts() {
         @media(max-width:380px){
           .seller-profile{grid-template-columns:64px minmax(0,1fr);column-gap:10px;padding:14px 12px}.seller-avatar{width:62px;height:62px}
           .seller-profile h2{font-size:18px}.seller-profile-location{font-size:11px}
+          .seller-primary-actions a{min-height:80px;padding:10px 8px;font-size:14px;border-radius:15px}
+          .seller-primary-icon{flex-basis:27px;width:27px;height:27px;font-size:21px}
+          .seller-primary-arrow{font-size:24px}
           .product-info h3{font-size:12px!important}.product-info .product-price{font-size:15px!important}
         }
       `}</style>
@@ -539,10 +554,6 @@ export default function MyProducts() {
             <span className="seller-brand-mark" aria-hidden="true">SM</span>
             <span>SOLE MARKET <span>PH</span></span>
           </div>
-          <div className="seller-top-actions">
-            <Link className="top-dashboard-button" href="/dashboard">⌂ Seller Dashboard</Link>
-            <Link className="top-post-button" href="/seller">＋ Post a Product</Link>
-          </div>
         </div>
         <section className="seller-profile" aria-label="Seller profile">
           <div className="seller-avatar">
@@ -560,25 +571,25 @@ export default function MyProducts() {
               </div>
             )}
           </div>
-          <small className="seller-profile-reminder"><span>ⓘ</span><span>Manage your listings here. Product edits and listing changes may require admin review before appearing in the marketplace.</span></small>
         </section>
 
-        <div className="seller-header-row">
-          <div>
-            <h1 className="page-heading" style={{ fontSize: "32px", margin: 0 }}>
-              My Product Collection
-            </h1>
-            <p className="page-subtitle">
-              Manage all your approved, pending, and rejected shoe listings.
-            </p>
-          </div>
-
+        <div className="seller-primary-actions" aria-label="Seller actions">
+          <Link className="seller-primary-dashboard" href="/dashboard">
+            <span className="seller-primary-icon" aria-hidden="true">▦</span>
+            <span>Seller<br />Dashboard</span>
+            <span className="seller-primary-arrow" aria-hidden="true">›</span>
+          </Link>
+          <Link className="seller-primary-post" href="/seller">
+            <span className="seller-primary-icon" aria-hidden="true">◇＋</span>
+            <span>Post a<br />Product</span>
+            <span className="seller-primary-arrow" aria-hidden="true">›</span>
+          </Link>
         </div>
 
         <div className="seller-collection-share">
           <div className="seller-collection-share-copy">
             <span aria-hidden="true" style={{display:"grid",placeItems:"center",width:34,height:34,flex:"0 0 34px",borderRadius:10,background:"rgba(168,85,247,.18)",color:"#e9d5ff",fontSize:22}}>↗</span>
-            <div><strong>Share Collection Link</strong><small>Share your available stock with buyers</small></div>
+            <div><strong>Share your available stock with buyers</strong></div>
           </div>
           <button type="button" onClick={() => void copyCollectionLink()}>▣ Copy Link</button>
         </div>
@@ -635,11 +646,6 @@ export default function MyProducts() {
             {message}
           </p>
         )}
-
-        <div className="listing-heading">
-          <div><h2>My Product Collection</h2><p>Browse and manage your approved, pending, and rejected listings.</p></div>
-          <span className="listing-count">{filteredProducts.length} pairs</span>
-        </div>
 
         {filteredProducts.length === 0 ? (
           <div className="empty-state">
