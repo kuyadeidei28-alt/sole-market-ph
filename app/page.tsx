@@ -64,6 +64,11 @@ export default function Home() {
   const [blockedSellerIds, setBlockedSellerIds] = useState<string[]>([]);
   const [sellerMemberships, setSellerMemberships] = useState<Record<string, "silver" | "gold">>({});
   const [query, setQuery] = useState("");
+  const [showVisualSearch, setShowVisualSearch] = useState(false);
+  const [visualSearchPreview, setVisualSearchPreview] = useState("");
+  const [visualSearchFileName, setVisualSearchFileName] = useState("");
+  const [visualSearchStatus, setVisualSearchStatus] = useState("");
+  const visualSearchInputRef = useRef<HTMLInputElement | null>(null);
   const [category, setCategory] = useState("All");
   const [province, setProvince] = useState("All Provinces");
   const [cityMunicipality, setCityMunicipality] = useState("All Cities / Municipalities");
@@ -600,6 +605,9 @@ export default function Home() {
                 aria-label="Search shoes, brands, models, or sellers"
               />
               {query && <button className="clear-search" type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
+              <button type="button" className="visual-search-trigger" onClick={() => { setShowVisualSearch(true); setVisualSearchStatus(""); }} aria-label="Search by image" title="Search by image">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H8l1.2-1.5h5.6L16 5h1.5A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12" r="3.5"/><path d="m18.5 18.5 2 2"/></svg>
+              </button>
             </div>
 
             <div className="marketplace-mobile-filter-toggle">
@@ -888,7 +896,83 @@ export default function Home() {
         </div>
       )}
 
-<style jsx>{`  .marketplace-results-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start;margin-top:16px}
+      {showVisualSearch && (
+        <div className="visual-search-backdrop" role="presentation" onClick={() => setShowVisualSearch(false)}>
+          <section className="visual-search-modal" role="dialog" aria-modal="true" aria-labelledby="visual-search-title" onClick={event => event.stopPropagation()}>
+            <button className="visual-search-close" type="button" aria-label="Close image search" onClick={() => setShowVisualSearch(false)}>×</button>
+            <div className="visual-search-heading">
+              <span className="visual-search-heading-icon" aria-hidden="true">⌕</span>
+              <div><h2 id="visual-search-title">Search by Image</h2><p>Upload a photo of the shoes you’re looking for, and we’ll find matching listings from SOLE MARKET PH.</p></div>
+            </div>
+            <input ref={visualSearchInputRef} className="visual-search-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={event => {
+              const file = event.target.files?.[0];
+              if (!file) return;
+              if (!file.type.startsWith("image/")) { setVisualSearchStatus("Please choose an image file."); return; }
+              if (file.size > 10 * 1024 * 1024) { setVisualSearchStatus("Image must be 10 MB or smaller."); return; }
+              if (visualSearchPreview) URL.revokeObjectURL(visualSearchPreview);
+              setVisualSearchPreview(URL.createObjectURL(file));
+              setVisualSearchFileName(file.name);
+              setVisualSearchStatus("Photo uploaded. AI visual matching will be connected before live results are shown.");
+            }} />
+            <div className="visual-search-content">
+              <div className="visual-search-upload">
+                {visualSearchPreview ? <img className="visual-search-upload-preview" src={visualSearchPreview} alt="Selected shoe for visual search" /> : <div className="visual-search-empty"><span aria-hidden="true">▧</span><strong>Upload or Take a Photo</strong><small>JPG, PNG, or HEIC (max 10MB)</small></div>}
+                <div className="visual-search-upload-actions">
+                  <button type="button" className="visual-search-choose" onClick={() => visualSearchInputRef.current?.click()}>↑ Choose Photo</button>
+                  <button type="button" className="visual-search-take" onClick={() => { if (visualSearchInputRef.current) { visualSearchInputRef.current.setAttribute("capture","environment"); visualSearchInputRef.current.click(); } }}>◎ Take Photo</button>
+                </div>
+                {visualSearchFileName && <small className="visual-search-filename">{visualSearchFileName}</small>}
+              </div>
+              <div className="visual-search-example">
+                <span>Photo Example</span>
+                <div className="visual-search-example-frame"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Example sneaker photo" /></div>
+              </div>
+            </div>
+            {visualSearchStatus && <p className="visual-search-status" role="status">{visualSearchStatus}</p>}
+            <div className="visual-search-footer">
+              <div><strong>Matching Products</strong><small>AI-powered visual matches from marketplace listings</small></div>
+              <button type="button" disabled={!visualSearchPreview} onClick={() => setVisualSearchStatus("Your photo is ready. We’re preparing the secure AI matching connection; no unrelated or guessed matches will be shown.")}>⌕ Find Matching Shoes</button>
+            </div>
+            <p className="visual-search-note">Your uploaded photo is used only to search product listings. It is not posted publicly.</p>
+          </section>
+        </div>
+      )}
+
+<style jsx>{`  .marketplace-page .marketplace-search-input .visual-search-trigger{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 52px!important;width:52px!important;height:52px!important;margin-left:8px!important;border:0!important;border-radius:14px!important;background:linear-gradient(135deg,#8b22e8,#5b16b8)!important;color:#fff!important;cursor:pointer!important;box-shadow:0 5px 14px rgba(91,22,184,.22)!important}
+  .marketplace-page .marketplace-search-input .visual-search-trigger svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .visual-search-backdrop{position:fixed;inset:0;z-index:100000;background:rgba(5,8,20,.76);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+  .visual-search-modal{position:relative;width:min(900px,100%);max-height:92vh;overflow:auto;border:1px solid #b46aff;border-radius:24px;background:#fff;color:#101828;box-shadow:0 24px 90px rgba(0,0,0,.35);padding:24px}
+  .visual-search-close{position:absolute;top:14px;right:16px;border:0;background:transparent;color:#20263a;font-size:30px;cursor:pointer}
+  .visual-search-heading{display:flex;align-items:center;gap:14px;padding-right:38px;margin-bottom:22px}
+  .visual-search-heading-icon{display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;border-radius:17px;background:#f2e7ff;color:#781bd1;font-size:42px;font-weight:900}
+  .visual-search-heading h2{margin:0 0 5px;font-size:25px;font-weight:900;letter-spacing:-.5px}
+  .visual-search-heading p{margin:0;color:#475467;font-size:14px;line-height:1.5}
+  .visual-search-file-input{display:none}
+  .visual-search-content{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+  .visual-search-upload{min-height:250px;border:1.5px dashed #a78bca;border-radius:18px;background:#faf8ff;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  .visual-search-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+  .visual-search-empty span{font-size:48px;color:#791dd2}
+  .visual-search-empty strong{font-size:18px;font-weight:900}
+  .visual-search-empty small,.visual-search-filename{color:#667085;font-size:12px}
+  .visual-search-upload-preview{width:100%;height:210px;object-fit:contain;border-radius:12px;background:#f1f2f5}
+  .visual-search-upload-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .visual-search-choose,.visual-search-take{min-height:44px;padding:10px 17px;border-radius:12px;font-size:14px;font-weight:850;cursor:pointer}
+  .visual-search-choose{border:1px solid #7619c9;background:linear-gradient(135deg,#9227e8,#5d16b5);color:#fff}
+  .visual-search-take{border:1px solid #d0d5dd;background:#fff;color:#20263a}
+  .visual-search-example{position:relative;min-height:250px;border-radius:18px;background:#f2f3f6;padding:18px;display:flex;align-items:center;justify-content:center}
+  .visual-search-example>span{position:absolute;top:12px;left:14px;padding:5px 10px;border-radius:99px;background:#fff;color:#20263a;font-size:11px;font-weight:850}
+  .visual-search-example-frame{width:100%;height:215px;border:3px solid #7b24ce;border-radius:15px;overflow:hidden}
+  .visual-search-example-frame img{width:100%;height:100%;object-fit:contain;background:#e9e9ed}
+  .visual-search-status{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#f4ebff;color:#55208a;font-size:13px;line-height:1.45}
+  .visual-search-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid #e4e7ec}
+  .visual-search-footer>div{display:flex;flex-direction:column;gap:4px}
+  .visual-search-footer strong{font-size:20px;font-weight:900}
+  .visual-search-footer small{color:#667085;font-size:12px}
+  .visual-search-footer button{min-height:44px;padding:10px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#9227e8,#5d16b5);color:#fff;font-weight:900;white-space:nowrap;cursor:pointer}
+  .visual-search-footer button:disabled{opacity:.45;cursor:not-allowed}
+  .visual-search-note{margin:12px 0 0;color:#667085;font-size:11px;line-height:1.4}
+  @media(max-width:640px){.marketplace-page .marketplace-search-input .visual-search-trigger{flex-basis:42px!important;width:42px!important;height:42px!important;margin-left:5px!important;border-radius:12px!important}.marketplace-page .marketplace-search-input .visual-search-trigger svg{width:23px;height:23px}.visual-search-backdrop{padding:9px;align-items:flex-start}.visual-search-modal{margin:12px 0;padding:17px;border-radius:19px;max-height:94vh}.visual-search-heading{gap:10px;margin-bottom:15px}.visual-search-heading-icon{width:44px;height:44px;flex-basis:44px;font-size:32px;border-radius:13px}.visual-search-heading h2{font-size:20px}.visual-search-heading p{font-size:12px}.visual-search-content{grid-template-columns:1fr;gap:12px}.visual-search-upload{min-height:205px;padding:13px}.visual-search-example{min-height:150px;padding:13px}.visual-search-example-frame{height:130px}.visual-search-upload-preview{height:160px}.visual-search-footer{align-items:stretch;flex-direction:column}.visual-search-footer strong{font-size:18px}.visual-search-footer button{width:100%}}
+  .marketplace-results-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start;margin-top:16px}
   .marketplace-results-layout .marketplace-sidebar-filters{display:none}
   .marketplace-results-layout.is-sidebar-visible{grid-template-columns:230px minmax(0,1fr)}
   .marketplace-results-layout.is-sidebar-visible .marketplace-sidebar-filters{display:block}
