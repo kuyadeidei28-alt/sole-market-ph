@@ -861,8 +861,8 @@ export default function MyProducts() {
           aria-label="View seller profile"
           style={{
             display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center",
-            width:"100%", boxSizing:"border-box", margin:"0 auto 14px", padding:"20px 18px 18px",
-            gap:"8px", border:"2px solid #a855f7", borderRadius:"20px",
+            width:"100%", boxSizing:"border-box", margin:"0 auto 12px", padding:"14px 16px 16px",
+            gap:"7px", border:"2px solid #a855f7", borderRadius:"20px",
             background:"linear-gradient(145deg,#171333 0%,#24134d 58%,#151d40 100%)",
             boxShadow:"inset 0 1px 0 rgba(255,255,255,.07),0 9px 24px rgba(0,0,0,.2)",
             color:"#f8fafc", textDecoration:"none", textAlign:"center", overflow:"visible"
@@ -870,7 +870,7 @@ export default function MyProducts() {
         >
           <div style={{display:"flex",alignItems:"center",justifyContent:"center",width:"100%",marginBottom:"2px"}}>
             <div style={{
-              display:"grid",placeItems:"center",flex:"0 0 94px",width:"94px",height:"94px",
+              display:"grid",placeItems:"center",flex:"0 0 86px",width:"86px",height:"86px",
               border:"4px solid #a78bfa",borderRadius:"50%",overflow:"hidden",background:"#312e81",
               boxShadow:"0 0 0 4px rgba(168,85,247,.12)"
             }}>
@@ -879,53 +879,15 @@ export default function MyProducts() {
                 : <span style={{color:"#fff",fontSize:"30px",fontWeight:900}}>{(sellerProfile?.display_name || "S").slice(0,1).toUpperCase()}</span>}
             </div>
           </div>
-          <span style={{
-            display:"inline-flex",alignItems:"center",justifyContent:"center",margin:0,padding:"5px 18px",
-            borderRadius:"999px",background:"rgba(126,34,206,.45)",color:"#e9d5ff",
-            fontSize:"11px",fontWeight:900,letterSpacing:"1.2px",lineHeight:1.3,visibility:"visible",opacity:1
-          }}>SELLER PROFILE</span>
           <h2 style={{
             display:"block",position:"static",visibility:"visible",opacity:1,margin:"1px 0 0",padding:0,
-            color:"#ffffff",fontSize:"clamp(24px,3vw,32px)",fontWeight:900,lineHeight:1.15,textAlign:"center"
+            color:"#ffffff",fontSize:"clamp(24px,3vw,32px)",fontWeight:900,lineHeight:1.15,textAlign:"center",overflowWrap:"anywhere"
           }}>{sellerProfile?.display_name || "SOLE MARKET PH Seller"}</h2>
           <div style={{
             display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"center",gap:"8px",
-            maxWidth:"100%",margin:"1px 0 4px",color:"#e2e8f0",fontSize:"14px",lineHeight:1.4,textAlign:"center"
+            maxWidth:"100%",margin:"1px 0 0",color:"#e2e8f0",fontSize:"14px",lineHeight:1.4,textAlign:"center"
           }}>
             <span style={{color:"#e2e8f0"}}>⌖ {sellerProfile?.location || "Location not set"}</span>
-            <span style={{color:"#a78bfa"}}>·</span>
-            <span style={{color:"#d8b4fe",fontWeight:900,textDecoration:"underline",textUnderlineOffset:"3px"}}>My Collection ↗</span>
-          </div>
-          <div style={{
-            display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"center",gap:"10px",
-            width:"100%",margin:"7px 0 0"
-          }}>
-            <span style={{
-              display:"inline-flex",alignItems:"center",justifyContent:"center",gap:"7px",minHeight:"38px",
-              padding:"6px 13px",border:"1px solid #334e70",borderRadius:"999px",
-              background:"rgba(8,20,40,.78)",color:"#f8fafc",fontSize:"13px",fontWeight:800
-            }}>
-              <b style={{color:"#e9d5ff",fontSize:"17px"}}>▣</b> Video Call:
-              <em style={{
-                display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:"999px",
-                background:sellerProfile?.video_call_open?"#087a45":"#475569",
-                color:sellerProfile?.video_call_open?"#dcfce7":"#f1f5f9",
-                fontSize:"11px",fontStyle:"normal",fontWeight:900
-              }}>{sellerProfile?.video_call_open ? "✓ Yes" : "— No"}</em>
-            </span>
-            <span style={{
-              display:"inline-flex",alignItems:"center",justifyContent:"center",gap:"7px",minHeight:"38px",
-              padding:"6px 13px",border:"1px solid #334e70",borderRadius:"999px",
-              background:"rgba(8,20,40,.78)",color:"#f8fafc",fontSize:"13px",fontWeight:800
-            }}>
-              <b style={{color:"#e9d5ff",fontSize:"17px"}}>◇</b> Vouch:
-              <em style={{
-                display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:"999px",
-                background:sellerProfile?.vouch_verification_open?"#087a45":"#475569",
-                color:sellerProfile?.vouch_verification_open?"#dcfce7":"#f1f5f9",
-                fontSize:"11px",fontStyle:"normal",fontWeight:900
-              }}>{sellerProfile?.vouch_verification_open ? "✓ Yes" : "— No"}</em>
-            </span>
           </div>
         </Link>
 
