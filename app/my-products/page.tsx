@@ -54,6 +54,24 @@ function getSizeGroups(raw: string | null | undefined) {
   return groups.length ? groups : [{ label: "Sizes", values: [raw] }];
 }
 
+function getEditableSizeGroup(raw: string | null | undefined, groupName: "Men" | "Women") {
+  const group = getSizeGroups(raw).find(item => item.label.toLowerCase() === groupName.toLowerCase());
+  return group?.values.join(", ") || "";
+}
+
+function updateEditableSizeGroup(raw: string | null | undefined, groupName: "Men" | "Women", value: string) {
+  const parts = (raw || "").split("|").map(part => part.trim()).filter(Boolean);
+  const matcher = new RegExp("^(?:US\\s*)?" + groupName + "\\s*:", "i");
+  const index = parts.findIndex(part => matcher.test(part));
+  if (index >= 0) {
+    const prefix = parts[index].slice(0, parts[index].indexOf(":") + 1);
+    parts[index] = value.trim() ? prefix + " " + value.trim() : "";
+  } else if (value.trim()) {
+    parts.push("US " + groupName + ": " + value.trim());
+  }
+  return parts.filter(Boolean).join(" | ");
+}
+
 export default function MyProducts() {
   const router = useRouter();
 
@@ -834,7 +852,6 @@ export default function MyProducts() {
                         {[
                           ["Product Title", "title"],
                           ["Brand", "brand"],
-                          ["Size", "size"],
                           ["Messenger URL", "messenger_url"]
                         ].map(([label, field]) => (
                           <label key={field} style={{display:"block",fontWeight:700,fontSize:"13px"}}>
@@ -847,6 +864,24 @@ export default function MyProducts() {
                             />
                           </label>
                         ))}
+                        <label style={{display:"block",fontWeight:800,fontSize:"13px",color:"#172b45"}}>
+                          Men's Size (US)
+                          <input
+                            value={getEditableSizeGroup(editing.size, "Men")}
+                            onChange={e=>setEditing({...editing,size:updateEditableSizeGroup(editing.size,"Men",e.target.value)})}
+                            placeholder="Example: 4, 4.5, 5, 5.5"
+                            style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}}
+                          />
+                        </label>
+                        <label style={{display:"block",fontWeight:800,fontSize:"13px",color:"#172b45"}}>
+                          Women's Size (US)
+                          <input
+                            value={getEditableSizeGroup(editing.size, "Women")}
+                            onChange={e=>setEditing({...editing,size:updateEditableSizeGroup(editing.size,"Women",e.target.value)})}
+                            placeholder="Example: 5, 5.5, 6, 6.5"
+                            style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}}
+                          />
+                        </label>
                         <label style={{display:"block",fontWeight:700,fontSize:"13px"}}>
                           SRP / Original Price (PHP) — Optional
                           <input type="number" min="0.01" step="0.01" value={editing.srp_price ?? ""} onChange={e=>setEditing({...editing,srp_price:e.target.value===""?null:Number(e.target.value)})} placeholder="Leave blank to hide SRP" style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}} />
