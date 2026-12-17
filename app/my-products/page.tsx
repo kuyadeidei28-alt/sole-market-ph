@@ -398,7 +398,7 @@ export default function MyProducts() {
       ctx.save();ctx.shadowColor="#c000ff";ctx.shadowBlur=24;ctx.strokeStyle="#a100ff";ctx.lineWidth=10;
       rounded(16,16,992,1504,42);ctx.stroke();ctx.restore();
       ctx.strokeStyle="#6b21a8";ctx.lineWidth=3;rounded(26,26,972,1484,34);ctx.stroke();
-      const drawPoly=(points:number[][],fill:string)=>{ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);points.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();};
+      const drawPoly=(points:number[][],fill:string|CanvasGradient|CanvasPattern)=>{ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);points.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();};
       drawPoly([[20,20],[260,20],[20,280]],"#140b22");
       drawPoly([[20,20],[310,20],[20,330]],"#6d00c9");
       drawPoly([[20,20],[230,20],[20,230]],"#a900ff");
