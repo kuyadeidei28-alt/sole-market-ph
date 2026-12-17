@@ -483,13 +483,13 @@ export default function MyProducts() {
         .listing-heading h2{margin:0 0 5px;color:#f8fafc;font-size:clamp(23px,3vw,32px);line-height:1.15}
         .listing-heading p{margin:0;color:#aebbd0;font-size:14px;line-height:1.4}
         .listing-count{padding:2px 0;color:#facc15;font-size:19px;font-weight:850;white-space:nowrap}
-        .product-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
-        .product-card{position:relative;display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;overflow:visible;min-width:0;padding:0!important;border:1px solid rgba(191,208,255,.32)!important;border-radius:14px!important;background:rgba(13,22,48,.96)!important;color:#f8fafc!important;box-shadow:0 8px 22px rgba(5,8,28,.18)!important}
+        .product-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:11px}
+        .product-card{position:relative;display:flex!important;flex-direction:column;align-items:stretch;align-self:stretch;height:100%;min-height:390px;box-sizing:border-box;gap:0!important;overflow:visible;min-width:0;padding:0!important;border:1px solid rgba(191,208,255,.32)!important;border-radius:14px!important;background:rgba(13,22,48,.96)!important;color:#f8fafc!important;box-shadow:0 8px 22px rgba(5,8,28,.18)!important}
         .product-card.is-editing{grid-column:span 2;border-color:#60a5fa!important;box-shadow:0 0 0 2px rgba(96,165,250,.18),0 12px 28px rgba(0,0,0,.24)!important}
         .product-image-wrap{width:100%!important;height:160px!important;min-height:0!important;max-width:none!important;border-radius:13px 13px 0 0!important;background:rgba(235,238,248,.98)!important}
         .product-image-wrap>.my-product-gallery,.product-image-wrap>.product-image{width:100%;height:100%;min-height:0!important}
         .product-image-wrap .product-image{object-fit:contain!important}
-        .product-info{display:flex;flex:1 1 auto;flex-direction:column;align-items:stretch;gap:5px;min-width:0;padding:10px!important}
+        .product-info{display:flex;flex:1 1 auto;flex-direction:column;align-items:stretch;gap:5px;min-width:0;min-height:205px;box-sizing:border-box;padding:10px!important}
         .product-info h3{order:1;margin:0!important;color:#fff!important;font-size:14px!important;line-height:1.25!important;white-space:normal;overflow-wrap:anywhere}
         .product-info .product-price{order:2;margin:0!important;color:#facc15!important;font-size:17px!important;line-height:1.2;font-weight:850}
         .product-info .product-meta{order:3;display:block;margin:0!important;color:#cbd5e1!important;font-size:12px!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;min-width:0}
@@ -1001,7 +1001,7 @@ export default function MyProducts() {
             color:"#facc15",fontSize:"27px",boxSizing:"content-box"
           }}>▤</span>
           <div style={{color:"#f8fafc",fontSize:"14px"}}>
-            <strong style={{color:"#facc15",fontSize:"16px"}}>Seller Reminder:</strong> Please keep your listings up to date. Update available sizes and stock status promptly so buyers can shop with confidence.
+            <strong style={{color:"#facc15",fontSize:"16px"}}>Seller Reminder:</strong> Keep your product listings accurate and up to date (stock, sizes, condition, and availability) to avoid order issues, cancellations, and negative feedback. Regular updates help build buyer trust and improve your store's performance.
           </div>
         </aside>
 
