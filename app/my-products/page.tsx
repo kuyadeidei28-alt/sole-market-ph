@@ -869,6 +869,30 @@ export default function MyProducts() {
           .seller-reminder-desktop-icon{flex-basis:30px!important;width:30px!important;height:30px!important;padding-right:10px!important;font-size:22px!important}
           .seller-reminder-content>div>strong{font-size:14px!important}
         }
+
+        /* Mobile compact single-row brand header and balanced reminder height. */
+        @media(max-width:700px){
+          .seller-brandbar{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;width:100%!important;margin-bottom:14px!important;min-height:48px!important}
+          .seller-brandbar>.seller-brand{display:flex!important;align-items:center!important;gap:5px!important;flex:0 1 42%!important;width:auto!important;min-width:0!important;white-space:nowrap!important;font-size:clamp(9px,2.7vw,11px)!important;letter-spacing:0!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark{width:30px!important;height:30px!important;flex:0 0 30px!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark:after{width:25px!important;height:25px!important}
+          .seller-brandbar>.seller-brand>span:last-child{font-size:inherit!important;white-space:nowrap!important;letter-spacing:0!important}
+          .seller-brandbar>.seller-top-actions{display:flex!important;align-items:stretch!important;justify-content:flex-end!important;gap:5px!important;flex:1 1 58%!important;width:auto!important;min-width:0!important;margin:0!important}
+          .seller-brandbar>.seller-top-actions>a{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:1 1 0!important;width:50%!important;min-width:0!important;max-width:none!important;min-height:38px!important;padding:5px 3px!important;font-size:clamp(8px,2.35vw,10px)!important;line-height:1.08!important;white-space:normal!important;text-align:center!important;overflow-wrap:anywhere!important;box-sizing:border-box!important;border-radius:10px!important}
+          .seller-reminder{margin-bottom:14px!important;border-radius:16px!important}
+          .seller-reminder-toggle{min-height:58px!important;padding:8px 13px!important;gap:10px!important}
+          .seller-reminder-toggle>strong{font-size:clamp(15px,4vw,18px)!important;line-height:1.15!important}
+          .seller-reminder-icon{flex-basis:28px!important;width:28px!important;height:28px!important;font-size:22px!important}
+          .seller-reminder-chevron{font-size:22px!important}
+        }
+        @media(max-width:360px){
+          .seller-brandbar{gap:4px!important}
+          .seller-brandbar>.seller-brand{font-size:8.5px!important;gap:4px!important;flex-basis:41%!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark{width:27px!important;height:27px!important;flex-basis:27px!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark:after{width:23px!important;height:23px!important}
+          .seller-brandbar>.seller-top-actions{gap:4px!important;flex-basis:59%!important}
+          .seller-brandbar>.seller-top-actions>a{font-size:8px!important;min-height:36px!important;padding:4px 2px!important}
+        }
       `}</style>
 
       {mobileMenuOpen && (
