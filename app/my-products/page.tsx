@@ -373,124 +373,134 @@ export default function MyProducts() {
     if (!productToolsProduct || productImageDownloading) return;
     setProductImageDownloading(true);
     try {
+      const W = 1024, H = 1536;
       const canvas = document.createElement("canvas");
-      canvas.width = 1080;
-      canvas.height = 1350;
+      canvas.width = W;
+      canvas.height = H;
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Canvas is unavailable");
 
-      const gradient = ctx.createLinearGradient(0, 0, 1080, 1350);
-      gradient.addColorStop(0, "#ffffff");
-      gradient.addColorStop(1, "#f1edff");
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, 1080, 1350);
-      ctx.strokeStyle = "#6b21a8";
-      ctx.lineWidth = 22;
-      ctx.strokeRect(12, 12, 1056, 1326);
+      const rounded = (x:number,y:number,w:number,h:number,r:number) => {
+        ctx.beginPath(); ctx.roundRect(x,y,w,h,r);
+      };
+      const drawTextFit = (text:string,x:number,y:number,maxWidth:number,startSize:number,minSize:number,color:string,weight="900",style="italic") => {
+        let size=startSize;
+        ctx.textAlign="center";
+        while(size>minSize){ctx.font=style+" "+weight+" "+size+"px Arial";if(ctx.measureText(text).width<=maxWidth)break;size-=2;}
+        ctx.fillStyle=color;ctx.fillText(text,x,y);
+      };
+      const wrapWords = (text:string,maxWidth:number,font:string) => {
+        ctx.font=font; const words=text.split(/\\s+/); const rows:string[]=[]; let row="";
+        for(const word of words){const test=row?row+" "+word:word;if(ctx.measureText(test).width>maxWidth&&row){rows.push(row);row=word;}else row=test;}
+        if(row)rows.push(row);return rows;
+      };
 
-      const title = productToolsProduct.title.toUpperCase();
-      ctx.fillStyle = "#111827";
-      ctx.textAlign = "center";
-      ctx.font = "italic 900 66px Arial";
-      const titleWords = title.split(/\s+/);
-      const titleLines: string[] = [];
-      let titleLine = "";
-      for (const word of titleWords) {
-        const test = titleLine ? titleLine + " " + word : word;
-        if (ctx.measureText(test).width > 940 && titleLine) {
-          titleLines.push(titleLine);
-          titleLine = word;
-        } else titleLine = test;
+      const bg=ctx.createLinearGradient(0,0,W,H);
+      bg.addColorStop(0,"#ffffff");bg.addColorStop(.55,"#fbfaff");bg.addColorStop(1,"#f1eff8");
+      ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+
+      // Purple neon frame and diagonal corner accents.
+      ctx.save();ctx.shadowColor="#c000ff";ctx.shadowBlur=24;ctx.strokeStyle="#a100ff";ctx.lineWidth=10;
+      rounded(16,16,992,1504,42);ctx.stroke();ctx.restore();
+      ctx.strokeStyle="#6b21a8";ctx.lineWidth=3;rounded(26,26,972,1484,34);ctx.stroke();
+      const drawPoly=(points:number[][],fill:string)=>{ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);points.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();};
+      drawPoly([[20,20],[260,20],[20,280]],"#140b22");
+      drawPoly([[20,20],[310,20],[20,330]],"#6d00c9");
+      drawPoly([[20,20],[230,20],[20,230]],"#a900ff");
+      drawPoly([[20,20],[160,20],[20,170]],"#080811");
+
+      // Subtle diagonal texture.
+      ctx.save();ctx.globalAlpha=.08;ctx.strokeStyle="#7c3aed";ctx.lineWidth=2;
+      for(let x=-500;x<1400;x+=36){ctx.beginPath();ctx.moveTo(x,300);ctx.lineTo(x+500,0);ctx.stroke();}
+      ctx.restore();
+
+      const title=(productToolsProduct.title||"").trim();
+      const words=title.split(/\\s+/);
+      const mainTitle=words.slice(0,Math.min(2,words.length)).join(" ");
+      const subTitle=words.slice(Math.min(2,words.length)).join(" ");
+      drawTextFit(mainTitle,512,132,900,104,48,"#080810","900","italic");
+      if(subTitle){
+        const band=ctx.createLinearGradient(220,0,850,0);band.addColorStop(0,"#4d00a8");band.addColorStop(.55,"#8a00e8");band.addColorStop(1,"#4d00a8");
+        drawPoly([[205,158],[810,158],[770,262],[150,262]],band);
+        drawTextFit(subTitle,480,230,590,66,34,"#ffffff","900","italic");
+        drawPoly([[820,158],[842,158],[785,262],[763,262]],"#7800d5");
+        drawPoly([[850,158],[872,158],[815,262],[793,262]],"#7800d5");
       }
-      if (titleLine) titleLines.push(titleLine);
-      let titleY = 105;
-      titleLines.slice(0, 2).forEach(line => { ctx.fillText(line, 540, titleY); titleY += 76; });
 
-      const imageUrl = (productToolsProduct.product_images && productToolsProduct.product_images.length
-        ? [...productToolsProduct.product_images].sort((a,b) => a.sort_order-b.sort_order)[0]?.image_url
-        : productToolsProduct.image_url) || productToolsProduct.image_url;
-      if (imageUrl) {
-        const image = new Image();
-        image.crossOrigin = "anonymous";
-        image.src = imageUrl;
-        await new Promise<void>((resolve, reject) => {
-          image.onload = () => resolve();
-          image.onerror = () => reject(new Error("Hindi ma-load ang product photo. Posibleng naka-block ang image export ng image host."));
-        });
-        const maxW = 900, maxH = 590;
-        const scale = Math.min(maxW / image.naturalWidth, maxH / image.naturalHeight);
-        const w = image.naturalWidth * scale, h = image.naturalHeight * scale;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(90, titleY + 8, 900, 610);
-        ctx.drawImage(image, 90 + (900-w)/2, titleY + 8 + (610-h)/2, w, h);
-      }
-
-      const panelY = 800;
-      ctx.fillStyle = "#5b21b6";
-      ctx.fillRect(90, panelY, 430, 170);
-      ctx.fillStyle = "#111827";
-      ctx.fillRect(540, panelY, 450, 170);
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 38px Arial";
-      ctx.fillText("PRICE", 305, panelY + 52);
-      ctx.fillStyle = "#ffdf00";
-      ctx.font = "900 56px Arial";
-      ctx.fillText("₱" + Number(productToolsProduct.price).toLocaleString("en-PH"), 305, panelY + 125);
-      if (productToolsProduct.srp_price) {
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 38px Arial";
-        ctx.fillText("SRP", 765, panelY + 52);
-        ctx.font = "900 48px Arial";
-        ctx.fillText("₱" + Number(productToolsProduct.srp_price).toLocaleString("en-PH"), 765, panelY + 125);
+      // Original seller-uploaded product photo, drawn without AI alteration or retouching.
+      const imageUrl=(productToolsProduct.product_images&&productToolsProduct.product_images.length
+        ? [...productToolsProduct.product_images].sort((a,b)=>a.sort_order-b.sort_order)[0]?.image_url
+        : productToolsProduct.image_url)||productToolsProduct.image_url;
+      if(imageUrl){
+        const image=new Image();image.crossOrigin="anonymous";image.src=imageUrl;
+        await new Promise<void>((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(new Error("Hindi ma-load ang original product photo. Hindi ito papalitan ng ibang larawan."));});
+        ctx.save();rounded(82,292,860,470,42);ctx.clip();
+        ctx.fillStyle="#fff";ctx.fillRect(82,292,860,470);
+        const scale=Math.min(820/image.naturalWidth,430/image.naturalHeight);
+        const iw=image.naturalWidth*scale,ih=image.naturalHeight*scale;
+        ctx.drawImage(image,512-iw/2,527-ih/2,iw,ih);
+        ctx.restore();
+        ctx.save();ctx.shadowColor="#7c00d8";ctx.shadowBlur=18;ctx.strokeStyle="#8a00d8";ctx.lineWidth=8;rounded(82,292,860,470,42);ctx.stroke();ctx.restore();
       } else {
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "900 40px Arial";
-        ctx.fillText("SOLE EVERYDAY", 765, panelY + 100);
+        throw new Error("Walang product photo sa listing na ito.");
       }
 
-      ctx.fillStyle = "#5b21b6";
-      ctx.font = "900 38px Arial";
-      ctx.fillText("SIZE AVAILABLE", 540, 1035);
-      ctx.fillStyle = "#111827";
-      ctx.font = "bold 26px Arial";
-      const groups = getSizeGroups(productToolsProduct.size);
-      let sizeY = 1080;
-      groups.slice(0, 3).forEach(group => {
-        const line = group.label + ": " + group.values.join(" · ");
-        ctx.fillText(line.length > 62 ? line.slice(0, 59) + "…" : line, 540, sizeY);
-        sizeY += 38;
-      });
+      // Price and optional SRP.
+      const priceY=786;
+      const priceGrad=ctx.createLinearGradient(90,priceY,540,priceY+170);priceGrad.addColorStop(0,"#7900d5");priceGrad.addColorStop(1,"#3f087f");
+      drawPoly([[110,priceY],[548,priceY],[515,priceY+170],[80,priceY+170]],priceGrad);
+      drawPoly([[590,priceY],[940,priceY],[905,priceY+170],[555,priceY+170]],"#101018");
+      ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="italic 900 42px Arial";ctx.fillText("PRICE",315,priceY+54);
+      drawTextFit("₱"+Number(productToolsProduct.price).toLocaleString("en-PH"),315,priceY+132,390,72,42,"#ffeb00","900","italic");
+      if(productToolsProduct.srp_price){
+        ctx.fillStyle="#fff";ctx.font="italic 900 42px Arial";ctx.fillText("SRP",750,priceY+54);
+        drawTextFit("₱"+Number(productToolsProduct.srp_price).toLocaleString("en-PH"),750,priceY+132,320,64,36,"#fff","900","italic");
+        ctx.strokeStyle="#ff2525";ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(620,priceY+110);ctx.lineTo(880,priceY+85);ctx.stroke();
+      } else {
+        ctx.fillStyle="#fff";ctx.font="900 38px Arial";ctx.fillText("PRICE ONLY",750,priceY+108);
+      }
 
-      ctx.fillStyle = productToolsProduct.listing_type === "pre_order" ? "#16a34a" : "#15803d";
-      ctx.beginPath();
-      ctx.roundRect(330, 1190, 420, 82, 42);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 38px Arial";
-      ctx.fillText(productToolsProduct.listing_type === "pre_order" ? "PRE-ORDER" : "ON-HAND", 540, 1245);
-      ctx.fillStyle = "#050b18";
-      ctx.beginPath();
-      ctx.roundRect(500, 1290, 80, 42, 10);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 23px Arial";
-      ctx.fillText("SM", 540, 1319);
+      // Sizes as two clearly separated rows with pill cells.
+      const banner=ctx.createLinearGradient(220,0,800,0);banner.addColorStop(0,"#4b008f");banner.addColorStop(.5,"#8a00df");banner.addColorStop(1,"#4b008f");
+      drawPoly([[220,982],[820,982],[790,1050],[190,1050]],banner);
+      ctx.fillStyle="#fff";ctx.font="italic 900 44px Arial";ctx.textAlign="center";ctx.fillText("SIZE AVAILABLE",512,1032);
+      const groups=getSizeGroups(productToolsProduct.size);
+      const drawSizeRow=(label:string,values:string[],y:number)=>{
+        rounded(64,y,205,52,17);ctx.fillStyle="#111018";ctx.fill();
+        ctx.fillStyle="#fff";ctx.font="italic 900 26px Arial";ctx.textAlign="center";ctx.fillText(label.toUpperCase(),166,y+35);
+        const max=8,shown=values.slice(0,max),cellW=Math.min(78,650/Math.max(shown.length,1));
+        const gap=8,total=shown.length*cellW+Math.max(0,shown.length-1)*gap;
+        let x=300+(660-total)/2;
+        shown.forEach(value=>{rounded(x,y,cellW,52,13);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle="#171717";ctx.lineWidth=2;ctx.stroke();drawTextFit(value,x+cellW/2,y+35,cellW-8,27,18,"#101018","900","italic");x+=cellW+gap;});
+      };
+      const men=groups.find(g=>g.label.toLowerCase().includes("men"));
+      const women=groups.find(g=>g.label.toLowerCase().includes("women"));
+      const other=groups.filter(g=>g!==men&&g!==women);
+      if(men)drawSizeRow("MEN'S",men.values,1080);
+      if(women)drawSizeRow("WOMEN'S",women.values,1150);
+      if(other.length&&!men&&!women)drawSizeRow(other[0].label,other[0].values,1080);
 
-      const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error("Hindi nagawa ang PNG file.")), "image/png"));
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = (productToolsProduct.title || "product").replace(/[^a-z0-9-_]+/gi, "-").toLowerCase() + "-sole-market.png";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-    } catch (error) {
-      alert(error instanceof Error ? error.message : "Hindi ma-download ang image. Subukan ulit.");
-    } finally {
-      setProductImageDownloading(false);
-    }
+      // Stock badge.
+      const badgeY=1260;const badgeGrad=ctx.createLinearGradient(0,badgeY,0,badgeY+100);badgeGrad.addColorStop(0,"#00d400");badgeGrad.addColorStop(1,"#00831b");
+      ctx.save();ctx.shadowColor="#00c82b";ctx.shadowBlur=14;rounded(270,badgeY,484,96,50);ctx.fillStyle=badgeGrad;ctx.fill();ctx.restore();
+      ctx.strokeStyle="#005c18";ctx.lineWidth=5;rounded(270,badgeY,484,96,50);ctx.stroke();
+      ctx.fillStyle="#fff";ctx.font="italic 900 56px Arial";ctx.textAlign="center";ctx.fillText(productToolsProduct.listing_type==="pre_order"?"PRE-ORDER":"ON-HAND",512,badgeY+64);
+
+      // Footer waves with small website text only; no logo.
+      drawPoly([[18,1420],[250,1455],[510,1440],[760,1460],[1006,1390],[1006,1510],[18,1510]],"#090811");
+      drawPoly([[18,1450],[220,1470],[390,1450],[520,1460],[18,1500]],"#6500b8");
+      drawPoly([[18,1472],[210,1490],[330,1470],[18,1510]],"#a100ff");
+      drawPoly([[1006,1410],[850,1470],[720,1510],[1006,1510]],"#6500b8");
+      drawPoly([[1006,1440],[870,1490],[790,1510],[1006,1510]],"#a100ff");
+      ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="italic 800 28px Arial";ctx.fillText("solemarket.ph",512,1480);
+
+      const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error("Hindi nagawa ang PNG file.")),"image/png"));
+      const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;
+      link.download=(productToolsProduct.title||"product").replace(/[^a-z0-9-_]+/gi,"-").toLowerCase()+"-solemarket.png";
+      document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+    } catch(error) {
+      alert(error instanceof Error?error.message:"Hindi ma-download ang image. Subukan ulit.");
+    } finally {setProductImageDownloading(false);}
   }
 
   async function copyGeneratedProductText() {
