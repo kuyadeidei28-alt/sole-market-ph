@@ -637,9 +637,8 @@ export default function Home() {
                   <path d="M3 47h8V35h5v12h4V39h5v8h7V33h5v14h4V38h5v9h5V34h5v13h5v13H3z" fill="#171047" />
                   <path d="M9 36c1-8 4-13 8-17-1 5-1 8 0 11 2-4 5-7 9-9-3 4-5 8-5 13h-3c0-4-2-7-5-9 1 4 1 7 0 11z" fill="#100b39" />
                   <path d="M55 36c-1-8-4-13-8-17 1 5 1 8 0 11-2-4-5-7-9-9 3 4 5 8 5 13h3c0-4 2-7 5-9-1 4-1 7 0 11z" fill="#100b39" />
-                  <path d="M17 27a4 4 0 0 1 4-4h5l2-3h9l2 3h5a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4z" fill="#fff" stroke="#fff" strokeWidth="1" />
-                  <path d="M20 27h24v13H20z" fill="#c400a7" />
-                  <circle cx="32" cy="33.5" r="6.2" fill="none" stroke="#fff" strokeWidth="3" />
+                  <path d="M20 28a3.5 3.5 0 0 1 3.5-3.5h4l2-3h5l2 3h4A3.5 3.5 0 0 1 44 28v9a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 20 37z" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="32" cy="32.5" r="4.1" fill="none" stroke="#fff" strokeWidth="2.2" />
                   <path d="M4 51h56" stroke="#36eaff" strokeWidth="1.2" opacity=".9" />
                 </svg>
               </button>
