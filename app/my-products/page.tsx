@@ -308,6 +308,8 @@ export default function MyProducts() {
         .seller-brand-mark:after{content:"";display:block;width:36px;height:36px;background:url('/sole-market-logo.svg') center/contain no-repeat}
         .seller-brand>span:last-child{white-space:nowrap}.seller-brand>span:last-child span{color:#60a5fa}
         .seller-dashboard-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid #a855f7;border-radius:14px;background:rgba(30,20,65,.55);color:#e9d5ff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+        .seller-brandbar .top-post-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #2797ff;border-radius:11px;background:#087cf0;color:#fff;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap;box-shadow:0 5px 14px rgba(0,100,230,.2)}
+        .seller-brandbar .top-post-button:hover{background:#0868d5}
         .seller-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 13px}
         .page-heading{margin:0!important;color:#f8fafc!important;font-size:clamp(23px,3vw,32px)!important;line-height:1.15;letter-spacing:-.4px}
         .page-subtitle{margin:5px 0 0;color:#aebbd0;font-size:14px;line-height:1.4}
@@ -343,13 +345,15 @@ export default function MyProducts() {
         .listing-count{padding:2px 0;color:#facc15;font-size:19px;font-weight:850;white-space:nowrap}
         .product-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
         .product-card{position:relative;display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;overflow:visible;min-width:0;padding:0!important;border:1px solid rgba(191,208,255,.32)!important;border-radius:14px!important;background:rgba(13,22,48,.96)!important;color:#f8fafc!important;box-shadow:0 8px 22px rgba(5,8,28,.18)!important}
+        .product-card.is-editing{grid-column:span 2;border-color:#60a5fa!important;box-shadow:0 0 0 2px rgba(96,165,250,.18),0 12px 28px rgba(0,0,0,.24)!important}
         .product-image-wrap{width:100%!important;height:160px!important;min-height:0!important;max-width:none!important;border-radius:13px 13px 0 0!important;background:rgba(235,238,248,.98)!important}
         .product-image-wrap>.my-product-gallery,.product-image-wrap>.product-image{width:100%;height:100%;min-height:0!important}
         .product-image-wrap .product-image{object-fit:contain!important}
         .product-info{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;padding:10px!important}
         .product-info h3{order:1;margin:0!important;color:#fff!important;font-size:14px!important;line-height:1.25!important;white-space:normal;overflow-wrap:anywhere}
         .product-info .product-price{order:2;margin:0!important;color:#facc15!important;font-size:17px!important;line-height:1.2;font-weight:850}
-        .product-info .product-meta{order:3;margin:0!important;color:#cbd5e1!important;font-size:12px!important;line-height:1.35}
+        .product-info .product-meta{order:3;display:block;margin:0!important;color:#cbd5e1!important;font-size:12px!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;min-width:0}
+        .product-info h3{overflow-wrap:anywhere;word-break:normal}
         .product-info .product-brand,.product-info .seller-name{display:none!important}
         .product-info .product-status{order:0;align-self:flex-start;padding:4px 9px!important;border-radius:99px!important;font-size:10px!important;font-weight:900!important}
         .product-info .product-listing-type{order:4;align-self:flex-start;margin-top:3px!important;padding:4px 9px;border-radius:99px;background:#15803d;color:#fff;font-size:10px;font-weight:900}
@@ -363,8 +367,8 @@ export default function MyProducts() {
         .manage-delete-item{color:#fecaca!important;background:rgba(127,29,29,.18)!important}
         .manage-type-editor{background:#16243e!important;border-color:#475569!important}.manage-type-editor label,.manage-type-editor p{color:#dbeafe!important}
         .manage-type-editor select,.manage-type-editor input{background:#0f172a!important;color:#fff!important;border-color:#475569!important}
-        .inline-edit-panel{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:3000!important;width:min(760px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;margin:0!important;padding:22px!important;border:1px solid #64748b!important;border-radius:18px!important;background:#fff!important;color:#172b45!important;box-shadow:0 24px 80px rgba(8,24,48,.42)!important;box-sizing:border-box!important}
-        .inline-edit-panel::before{content:"";position:fixed;inset:-100vh -100vw;z-index:-1;background:rgba(5,10,25,.72);pointer-events:none}
+        .inline-edit-panel{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;transform:none!important;z-index:1!important;display:block!important;width:calc(100% - 20px)!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:4px 10px 10px!important;padding:18px!important;border:1px solid #64748b!important;border-radius:14px!important;background:#f8fbff!important;color:#172b45!important;box-shadow:none!important;box-sizing:border-box!important}
+        .inline-edit-panel::before{display:none!important}
         .inline-edit-panel .edit-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
         .inline-edit-panel label{min-width:0;color:#172b45!important}
         .inline-edit-panel input,.inline-edit-panel textarea{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;background:#fff!important;color:#172b45!important}
@@ -376,6 +380,7 @@ export default function MyProducts() {
           .seller-layout{padding:14px 14px 18px}.seller-brandbar{margin-bottom:15px}
           .seller-brand{gap:8px;font-size:14px}.seller-brand-mark{width:38px;height:38px;flex-basis:38px}.seller-brand-mark:after{width:32px;height:32px}
           .seller-dashboard-link{min-height:38px;padding:7px 9px;font-size:10px}
+          .seller-brandbar .top-post-button{min-height:38px;padding:7px 10px;font-size:11px}
           .seller-header-row{display:block;margin-bottom:13px}.page-heading{font-size:24px!important}.page-subtitle{font-size:13px}
           .seller-header-actions{display:flex;justify-content:flex-start;margin-top:12px}
           .seller-header-actions .post-button,.seller-header-actions .share-stock-button{min-height:42px;padding:8px 6px;font-size:11px;white-space:normal;text-align:center}
@@ -394,7 +399,8 @@ export default function MyProducts() {
           .product-info .product-meta{font-size:11px!important}.product-info .product-status,.product-info .product-listing-type{font-size:9px!important}
           .product-actions{margin:0 9px 9px!important;gap:6px!important}.product-actions .action-button{min-height:36px!important;padding:7px 5px!important;font-size:10px!important}
           .product-card-menu{width:27px!important;height:27px!important;right:7px!important;top:7px!important}
-          .inline-edit-panel{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important;padding:16px!important;border-radius:15px!important}
+          .product-card.is-editing{grid-column:span 2}
+          .inline-edit-panel{width:calc(100% - 18px)!important;max-width:none!important;max-height:none!important;margin:4px 9px 9px!important;padding:14px!important;border-radius:13px!important}
           .inline-edit-panel .edit-fields{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
         }
         @media(max-width:380px){
@@ -503,7 +509,7 @@ export default function MyProducts() {
             <span className="seller-brand-mark" aria-hidden="true">SM</span>
             <span>SOLE MARKET <span>PH</span></span>
           </div>
-          <span className="seller-dashboard-link">Seller Collection</span>
+          <Link className="top-post-button" href="/seller">＋ Post a Product</Link>
         </div>
         <section className="seller-profile" aria-label="Seller profile">
           <div className="seller-avatar">
@@ -534,23 +540,6 @@ export default function MyProducts() {
             </p>
           </div>
 
-          <div className="seller-header-actions">
-            <Link
-              className="post-button"
-              href="/seller"
-              style={{
-                background: "#075CE5",
-                color: "white",
-                padding: "15px 22px",
-                borderRadius: "10px",
-                textDecoration: "none",
-                fontWeight: "bold"
-              }}
-            >
-              ＋ Post a Product
-            </Link>
-
-          </div>
         </div>
 
         <div className="seller-collection-share">
@@ -628,7 +617,7 @@ export default function MyProducts() {
         ) : (
           <div className="product-list">
             {filteredProducts.map(product => (
-              <article className="product-card" key={product.id}>
+              <article className={`product-card ${editing?.id === product.id ? "is-editing" : ""}`} key={product.id}>
                 <button type="button" className="product-card-menu" aria-label="Open product management menu" aria-expanded={manageOpenId === product.id} title="Manage product" onClick={() => setManageOpenId(current => current === product.id ? null : product.id)}>⋮</button>
                 <div
                   className="product-image-wrap"
@@ -762,7 +751,6 @@ export default function MyProducts() {
                     className="inline-edit-panel"
                     style={{
                       display: "block",
-                      gridColumn: "1 / -1",
                       width: "100%",
                       minWidth: 0,
                       boxSizing: "border-box",
