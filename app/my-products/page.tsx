@@ -372,8 +372,14 @@ export default function MyProducts() {
         .product-size-groups{display:flex;flex-direction:column;gap:7px;min-width:0;width:100%;margin-top:2px}
         .product-size-row{display:flex;align-items:center;gap:7px;min-width:0;width:100%}
         .product-size-label{flex:0 0 58px;color:#cbd5e1;font-size:10px;font-weight:850;white-space:nowrap}
-        .product-size-track{display:flex;align-items:center;gap:5px;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:2px 0 5px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#64748b transparent}
-        .product-size-chip{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:25px;padding:4px 7px;border:1px solid rgba(148,163,184,.35);border-radius:7px;background:rgba(30,45,72,.95);color:#f8fafc;font-size:10px;font-weight:750;scroll-snap-align:start}
+        .product-size-track{display:flex;align-items:center;gap:5px;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:2px 1px 7px;scroll-snap-type:x proximity;scrollbar-width:auto;scrollbar-color:#1685f8 rgba(148,163,184,.18)}
+        .product-size-track::-webkit-scrollbar{height:9px}
+        .product-size-track::-webkit-scrollbar-track{background:rgba(148,163,184,.2);border-radius:99px}
+        .product-size-track::-webkit-scrollbar-thumb{background:#1685f8;border:2px solid rgba(148,163,184,.12);border-radius:99px}
+        .product-size-track::-webkit-scrollbar-thumb:hover{background:#60a5fa}
+        .product-size-track::-webkit-scrollbar-button{display:block;width:13px;background:#1685f8;border-radius:4px}
+        .product-size-chip{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:25px;padding:4px 7px;border:1px solid rgba(96,165,250,.7);border-radius:7px;background:rgba(8,55,105,.96);color:#f8fafc;font-size:10px;font-weight:800;scroll-snap-align:start}
+        .product-size-chip:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
         .product-info h3{overflow-wrap:anywhere;word-break:normal}
         .product-info .product-brand,.product-info .seller-name{display:none!important}
         .product-info .product-status{order:0;align-self:flex-start;padding:4px 9px!important;border-radius:99px!important;font-size:10px!important;font-weight:900!important}
