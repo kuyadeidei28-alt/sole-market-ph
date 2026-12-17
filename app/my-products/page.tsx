@@ -618,8 +618,8 @@ export default function MyProducts() {
         .product-manage-menu .manage-menu-item strong{display:block!important;width:100%!important;color:inherit!important;font-size:14px!important;font-weight:850!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important}
         .product-manage-menu .manage-menu-item small{display:block!important;width:100%!important;margin:0!important;color:#c5d2e5!important;font-size:11px!important;font-weight:500!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important}
         .product-manage-menu .manage-delete-item{border:1px solid rgba(248,113,113,.22)!important}
-        .photo-edit-panel{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(540px,calc(100vw - 28px))!important;max-width:540px!important;max-height:86dvh!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;margin:0!important;padding:18px!important;z-index:1000!important;border:1px solid #4b9bff!important;border-radius:20px!important;background:#0e1d35!important;color:#f8fafc!important;box-shadow:0 0 0 100vmax rgba(2,8,23,.76),0 22px 65px rgba(0,0,0,.5)!important}
-        .photo-edit-heading{position:sticky!important;top:-18px!important;z-index:2!important;background:#0e1d35!important;padding:4px 0 12px!important}
+        .photo-edit-panel{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important;display:block!important;width:calc(100% - 20px)!important;max-width:none!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important;margin:10px!important;padding:14px!important;z-index:1!important;border:1px solid #4b9bff!important;border-radius:15px!important;background:#0e1d35!important;color:#f8fafc!important;box-shadow:0 8px 22px rgba(0,0,0,.22)!important}
+        .photo-edit-heading{position:relative!important;top:auto!important;z-index:1!important;background:transparent!important;padding:0 0 12px!important}
         .photo-edit-heading strong{font-size:20px!important;line-height:1.25!important}
         .photo-edit-heading small{font-size:13px!important;line-height:1.4!important}
         .photo-edit-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
@@ -630,8 +630,8 @@ export default function MyProducts() {
         .photo-edit-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
         .photo-edit-actions button{min-width:0!important;white-space:normal!important;padding:10px 8px!important;font-size:14px!important}
         @media(max-width:420px){
-          .photo-edit-panel{width:calc(100vw - 24px)!important;padding:14px!important;border-radius:17px!important}
-          .photo-edit-heading{top:-14px!important}
+          .photo-edit-panel{width:calc(100% - 16px)!important;max-width:none!important;margin:8px!important;padding:12px!important;border-radius:14px!important}
+          .photo-edit-heading{top:auto!important}
           .photo-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
           .photo-edit-actions button{font-size:13px!important}
           .product-manage-menu{width:min(270px,calc(100% - 12px))!important}
