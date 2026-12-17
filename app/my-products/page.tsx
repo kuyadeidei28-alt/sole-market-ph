@@ -823,6 +823,23 @@ export default function MyProducts() {
           .seller-brandbar>.seller-top-actions{gap:4px!important}
           .seller-brandbar>.seller-top-actions>a{width:68px!important;min-width:68px!important;max-width:68px!important;font-size:8px!important;padding:4px 3px!important}
         }
+
+        /* Compact manage menu: no descriptions, positioned into the card's lower free space. */
+        .product-card{position:relative!important}
+        .product-card .product-manage-menu{position:absolute!important;right:8px!important;left:8px!important;top:auto!important;bottom:8px!important;width:auto!important;max-height:65%!important;overflow-y:auto!important;padding:9px!important;display:flex!important;flex-direction:column!important;gap:7px!important;border:1px solid #2563a8!important;border-radius:16px!important;background:linear-gradient(160deg,#10213b 0%,#0b1830 100%)!important;box-shadow:0 10px 28px rgba(0,0,0,.38)!important;box-sizing:border-box!important}
+        .product-card .product-manage-menu .manage-menu-item{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;min-height:54px!important;padding:10px 12px!important;border:1px solid #174f91!important;border-radius:12px!important;background:#102747!important;color:#f8fafc!important;text-align:left!important;box-sizing:border-box!important}
+        .product-card .product-manage-menu .manage-menu-item>span:first-child{display:grid!important;place-items:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important;border-radius:8px!important;background:#173d6b!important;color:#60b8ff!important;font-size:20px!important}
+        .product-card .product-manage-menu .manage-menu-item>span:last-child{display:block!important;min-width:0!important}
+        .product-card .product-manage-menu .manage-menu-item strong{display:block!important;font-size:14px!important;line-height:1.2!important;font-weight:850!important}
+        .product-card .product-manage-menu .manage-menu-item small{display:none!important}
+        .product-card .product-manage-menu .manage-delete-item{border-color:#dc2626!important;background:rgba(127,29,29,.28)!important;color:#fecaca!important}
+        .product-card .product-manage-menu .manage-delete-item>span:first-child{background:#571f2c!important;color:#fca5a5!important}
+        @media(max-width:700px){
+          .product-card .product-manage-menu{right:7px!important;left:7px!important;bottom:7px!important;padding:7px!important;gap:6px!important;max-height:58%!important}
+          .product-card .product-manage-menu .manage-menu-item{min-height:46px!important;padding:8px 9px!important;gap:9px!important}
+          .product-card .product-manage-menu .manage-menu-item>span:first-child{flex-basis:26px!important;width:26px!important;height:26px!important;font-size:18px!important}
+          .product-card .product-manage-menu .manage-menu-item strong{font-size:12px!important}
+        }
       `}</style>
 
       {mobileMenuOpen && (
@@ -1139,10 +1156,10 @@ export default function MyProducts() {
                 {manageOpenId === product.id && (
                   <div className="product-manage-menu" role="menu" aria-label={"Manage " + product.title}>
                     <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openPhotoEditor(product)}>
-                      <span aria-hidden="true">▧</span><span><strong>Edit Photos</strong><small>Add, replace, or remove product photos</small></span>
+                      <span aria-hidden="true">▧</span><span><strong>Edit Photos</strong></span>
                     </button>
                     <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openListingTypeEditor(product)}>
-                      <span aria-hidden="true">↻</span><span><strong>Change Status</strong><small>Switch between On-Hand and Pre-Order</small></span>
+                      <span aria-hidden="true">↻</span><span><strong>Change Status</strong></span>
                     </button>
                     {typeEditorId === product.id && (
                       <div className="manage-type-editor">
@@ -1170,7 +1187,7 @@ export default function MyProducts() {
                       </Link>
                     )}
                     <button type="button" role="menuitem" className="manage-menu-item manage-delete-item" disabled={actionBusy} onClick={() => { setManageOpenId(null); void deleteProduct(product.id); }}>
-                      <span aria-hidden="true">⌫</span><span><strong>Delete Product</strong><small>Permanently remove this listing</small></span>
+                      <span aria-hidden="true">⌫</span><span><strong>Delete Product</strong></span>
                     </button>
                   </div>
                 )}
