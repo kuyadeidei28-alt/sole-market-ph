@@ -610,9 +610,7 @@ export default function MyProducts() {
           .seller-primary-arrow{font-size:24px}
           .product-info h3{font-size:12px!important}.product-info .product-price{font-size:15px!important}
         }
-      `}
-        
-        /* MANAGE LISTING + PHOTO EDITOR RESPONSIVE CLEANUP */
+/* MANAGE LISTING + PHOTO EDITOR RESPONSIVE CLEANUP */
         .product-manage-menu{position:absolute!important;right:8px!important;left:auto!important;top:45px!important;width:min(280px,calc(100% - 16px))!important;max-width:calc(100vw - 36px)!important;box-sizing:border-box!important;padding:8px!important;display:flex!important;flex-direction:column!important;gap:5px!important;overflow-x:hidden!important}
         .product-manage-menu .manage-menu-item{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:11px 10px!important;border-radius:10px!important;text-align:left!important;white-space:normal!important;line-height:1.3!important}
         .product-manage-menu .manage-menu-item>span:first-child{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;border-radius:9px!important;font-size:18px!important}
@@ -638,8 +636,9 @@ export default function MyProducts() {
           .photo-edit-actions button{font-size:13px!important}
           .product-manage-menu{width:min(270px,calc(100% - 12px))!important}
         }
-
-</style>
+      `}
+        
+        </style>
 
       {mobileMenuOpen && (
         <button
