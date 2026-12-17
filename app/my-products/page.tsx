@@ -912,6 +912,21 @@ export default function MyProducts() {
           .seller-brandbar>.seller-top-actions{gap:4px!important}
           .seller-brandbar>.seller-top-actions>a.top-dashboard-button,.seller-brandbar>.seller-top-actions>a.top-post-button{min-height:38px!important;padding:4px 2px!important;font-size:8px!important}
         }
+
+        /* Restore the earlier safe mobile arrangement: brand row, then both actions side-by-side. */
+        @media(max-width:700px){
+          .seller-brandbar{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-width:0!important;margin-bottom:14px!important;overflow:visible!important}
+          .seller-brandbar>.seller-brand{display:flex!important;align-items:center!important;align-self:flex-start!important;justify-content:flex-start!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;gap:8px!important;font-size:14px!important;white-space:nowrap!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark{width:38px!important;height:38px!important;flex:0 0 38px!important}
+          .seller-brandbar>.seller-brand .seller-brand-mark:after{width:32px!important;height:32px!important}
+          .seller-brandbar>.seller-top-actions{display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:space-between!important;gap:8px!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important;margin:0!important;overflow:visible!important}
+          .seller-brandbar>.seller-top-actions>a.top-dashboard-button,.seller-brandbar>.seller-top-actions>a.top-post-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:1 1 0!important;width:50%!important;min-width:0!important;max-width:50%!important;min-height:42px!important;height:auto!important;margin:0!important;padding:7px 5px!important;box-sizing:border-box!important;border:1px solid #a855f7!important;border-radius:11px!important;background:#7e22ce!important;color:#fff!important;text-decoration:none!important;font-size:clamp(10px,3vw,12px)!important;font-weight:850!important;line-height:1.12!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;text-align:center!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:20!important}
+        }
+        @media(max-width:380px){
+          .seller-brandbar>.seller-brand{font-size:13px!important}
+          .seller-brandbar>.seller-top-actions{gap:6px!important}
+          .seller-brandbar>.seller-top-actions>a.top-dashboard-button,.seller-brandbar>.seller-top-actions>a.top-post-button{font-size:10px!important;padding:6px 3px!important;min-height:40px!important}
+        }
       `}</style>
 
       {mobileMenuOpen && (
@@ -1024,7 +1039,7 @@ export default function MyProducts() {
             <Link
               href="/seller"
               className="top-post-button"
-              style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:42,padding:"9px 16px",border:"1px solid #a855f7",borderRadius:11,background:"#7e22ce",color:"#ffffff",textDecoration:"none",fontSize:13,fontWeight:850,lineHeight:1.2,whiteSpace:"nowrap",boxShadow:"0 5px 14px rgba(126,34,206,.24)",visibility:"visible",opacity:1,position:"relative",zIndex:101,flex:"0 0 auto"}}
+              
             >
               ＋ Post a Product
             </Link>
