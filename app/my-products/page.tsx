@@ -765,6 +765,101 @@ export default function MyProducts() {
           .seller-layout .seller-main .seller-collection-share-copy strong{font-size:11px!important}
           .seller-layout .seller-main .seller-collection-share button{min-height:38px!important;padding:7px 9px!important;font-size:11px!important}
         }
+
+        /* Sample 3: centered seller profile, clean hierarchy and strong contrast. */
+        .seller-layout .seller-main a.seller-profile-centered{
+          display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+          width:100%!important;min-height:0!important;box-sizing:border-box!important;
+          margin:0 auto 14px!important;padding:20px 18px 18px!important;gap:7px!important;
+          border:2px solid #a855f7!important;border-radius:20px!important;
+          background:linear-gradient(145deg,#171333 0%,#24134d 58%,#151d40 100%)!important;
+          box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 9px 24px rgba(0,0,0,.2)!important;
+          color:#f8fafc!important;text-decoration:none!important;text-align:center!important;
+          overflow:visible!important;
+        }
+        .seller-layout .seller-profile-centered .seller-centered-avatar{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0 0 2px!important}
+        .seller-layout .seller-profile-centered .seller-avatar{
+          display:grid!important;place-items:center!important;flex:0 0 94px!important;width:94px!important;height:94px!important;
+          margin:0!important;border:4px solid #a78bfa!important;border-radius:50%!important;overflow:hidden!important;background:#312e81!important;
+          box-shadow:0 0 0 4px rgba(168,85,247,.12)!important;
+        }
+        .seller-layout .seller-profile-centered .seller-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+        .seller-layout .seller-profile-centered .seller-centered-eyebrow{
+          display:inline-flex!important;align-items:center!important;justify-content:center!important;
+          margin:0!important;padding:5px 18px!important;border-radius:999px!important;
+          background:rgba(126,34,206,.45)!important;color:#e9d5ff!important;
+          font-size:11px!important;font-weight:900!important;letter-spacing:1.2px!important;line-height:1.3!important;
+          visibility:visible!important;opacity:1!important;
+        }
+        .seller-layout .seller-profile-centered h2{
+          display:block!important;position:static!important;visibility:visible!important;opacity:1!important;
+          margin:1px 0 0!important;padding:0!important;color:#fff!important;
+          font-size:clamp(24px,3vw,32px)!important;font-weight:900!important;line-height:1.15!important;
+          text-align:center!important;overflow:visible!important;
+        }
+        .seller-layout .seller-profile-centered .seller-centered-location{
+          display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;
+          gap:8px!important;max-width:100%!important;margin:1px 0 4px!important;
+          color:#e2e8f0!important;font-size:14px!important;line-height:1.4!important;text-align:center!important;
+        }
+        .seller-layout .seller-profile-centered .seller-centered-location>span{display:inline!important;color:#e2e8f0!important}
+        .seller-layout .seller-profile-centered .seller-centered-dot{color:#a78bfa!important}
+        .seller-layout .seller-profile-centered .seller-centered-collection{color:#d8b4fe!important;font-weight:900!important;text-decoration:underline!important;text-underline-offset:3px!important}
+        .seller-layout .seller-profile-centered .seller-centered-status{
+          display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;
+          gap:10px!important;width:100%!important;margin:7px 0 0!important;
+        }
+        .seller-layout .seller-profile-centered .seller-status-pill{
+          display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+          min-height:38px!important;padding:6px 13px!important;border:1px solid #334e70!important;border-radius:999px!important;
+          background:rgba(8,20,40,.78)!important;color:#f8fafc!important;font-size:13px!important;font-weight:800!important;
+        }
+        .seller-layout .seller-profile-centered .seller-status-pill b{color:#e9d5ff!important;font-size:17px!important}
+        .seller-layout .seller-profile-centered .seller-status-pill em{
+          display:inline-flex!important;align-items:center!important;padding:4px 10px!important;border-radius:999px!important;
+          font-size:11px!important;font-style:normal!important;font-weight:900!important;
+        }
+        .seller-layout .seller-profile-centered .seller-status-pill .seller-yes{background:#087a45!important;color:#dcfce7!important}
+        .seller-layout .seller-profile-centered .seller-status-pill .seller-no{background:#475569!important;color:#f1f5f9!important}
+        .seller-layout .seller-main .seller-profile-reminder-premium{
+          display:flex!important;align-items:center!important;gap:14px!important;width:100%!important;
+          box-sizing:border-box!important;margin:0 auto 14px!important;padding:12px 16px!important;
+          border:2px solid #a855f7!important;border-radius:16px!important;
+          background:linear-gradient(105deg,#171333 0%,#35136c 58%,#201b55 100%)!important;
+          color:#f8fafc!important;font-size:14px!important;line-height:1.45!important;
+        }
+        .seller-layout .seller-main .seller-profile-reminder-premium>span:first-child{
+          display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;height:40px!important;
+          padding-right:13px!important;border-right:2px solid rgba(196,181,253,.72)!important;
+          color:#facc15!important;font-size:27px!important;box-sizing:content-box!important;
+        }
+        .seller-layout .seller-main .seller-profile-reminder-premium>div{color:#f8fafc!important;font-size:14px!important}
+        .seller-layout .seller-main .seller-profile-reminder-premium strong{color:#facc15!important;font-size:16px!important}
+        .seller-layout .seller-main .seller-collection-share{
+          min-height:66px!important;padding:12px 16px!important;border:1.5px solid #a855f7!important;
+          border-radius:16px!important;background:linear-gradient(100deg,rgba(23,19,51,.96),rgba(15,23,42,.96))!important;
+        }
+        .seller-layout .seller-main .seller-collection-share-copy strong{color:#f8fafc!important;font-size:14px!important;line-height:1.35!important;white-space:normal!important}
+        .seller-layout .seller-main .seller-collection-share button{flex:0 0 auto!important;min-height:42px!important;padding:9px 15px!important;font-size:13px!important}
+        @media(max-width:560px){
+          .seller-layout .seller-main a.seller-profile-centered{padding:14px 12px 13px!important;gap:6px!important;border-radius:17px!important;margin-bottom:11px!important}
+          .seller-layout .seller-profile-centered .seller-avatar{flex-basis:76px!important;width:76px!important;height:76px!important;border-width:3px!important}
+          .seller-layout .seller-profile-centered .seller-centered-eyebrow{font-size:9px!important;padding:4px 14px!important}
+          .seller-layout .seller-profile-centered h2{font-size:22px!important;line-height:1.2!important}
+          .seller-layout .seller-profile-centered .seller-centered-location{gap:6px!important;font-size:11px!important}
+          .seller-layout .seller-profile-centered .seller-centered-status{gap:7px!important;margin-top:5px!important}
+          .seller-layout .seller-profile-centered .seller-status-pill{min-height:32px!important;padding:5px 8px!important;gap:5px!important;font-size:10px!important}
+          .seller-layout .seller-profile-centered .seller-status-pill b{font-size:14px!important}
+          .seller-layout .seller-profile-centered .seller-status-pill em{padding:3px 7px!important;font-size:9px!important}
+          .seller-layout .seller-main .seller-profile-reminder-premium{gap:10px!important;margin-bottom:11px!important;padding:9px 10px!important}
+          .seller-layout .seller-main .seller-profile-reminder-premium>span:first-child{flex-basis:34px!important;width:34px!important;height:34px!important;padding-right:9px!important;font-size:22px!important}
+          .seller-layout .seller-main .seller-profile-reminder-premium>div{font-size:11px!important}
+          .seller-layout .seller-main .seller-profile-reminder-premium strong{font-size:12px!important}
+          .seller-layout .seller-main .seller-collection-share{gap:8px!important;padding:9px 10px!important}
+          .seller-layout .seller-main .seller-collection-share-copy{gap:8px!important}
+          .seller-layout .seller-main .seller-collection-share-copy strong{font-size:11px!important}
+          .seller-layout .seller-main .seller-collection-share button{min-height:38px!important;padding:7px 9px!important;font-size:11px!important}
+        }
       `}</style>
 
       {mobileMenuOpen && (
@@ -871,22 +966,22 @@ export default function MyProducts() {
             <Link href="/seller">＋ Post a Product</Link>
           </div>
         </div>
-        <Link href="/seller-profile" className="seller-profile seller-profile-link seller-profile-premium" aria-label="View seller profile">
-          <div className="seller-profile-primary">
+        <Link href="/seller-profile" className="seller-profile seller-profile-link seller-profile-centered" aria-label="View seller profile">
+          <div className="seller-centered-avatar">
             <div className="seller-avatar">
               {sellerProfile?.avatar_url ? <img src={sellerProfile.avatar_url} alt="Your seller profile" /> : <span>{(sellerProfile?.display_name || "S").slice(0,1).toUpperCase()}</span>}
             </div>
-            <div className="seller-profile-copy">
-              <span className="seller-profile-eyebrow">SELLER PROFILE</span>
-              <h2>{sellerProfile?.display_name || "SOLE MARKET PH Seller"}</h2>
-              <span className="seller-profile-open">View seller profile <span aria-hidden="true">↗</span></span>
-            </div>
           </div>
-          <div className="seller-profile-details">
-            <div className="seller-detail-row"><span className="seller-detail-icon" aria-hidden="true">⌖</span><span><strong>Location:</strong> {sellerProfile?.location || "Not set"}</span></div>
-            <div className="seller-detail-row"><span className="seller-detail-icon" aria-hidden="true">▣</span><span><strong>My Collection:</strong> <u>View Collection</u></span></div>
-            <div className="seller-detail-row"><span className="seller-detail-icon" aria-hidden="true">▣</span><span><strong>Video Call:</strong> <em className={sellerProfile?.video_call_open ? "seller-yes" : "seller-no"}>{sellerProfile?.video_call_open ? "✓ Yes" : "— No"}</em></span></div>
-            <div className="seller-detail-row"><span className="seller-detail-icon" aria-hidden="true">◇</span><span><strong>Vouch:</strong> <em className={sellerProfile?.vouch_verification_open ? "seller-yes" : "seller-no"}>{sellerProfile?.vouch_verification_open ? "✓ Yes" : "— No"}</em></span></div>
+          <span className="seller-centered-eyebrow">SELLER PROFILE</span>
+          <h2>{sellerProfile?.display_name || "SOLE MARKET PH Seller"}</h2>
+          <div className="seller-centered-location">
+            <span>⌖ {sellerProfile?.location || "Location not set"}</span>
+            <span className="seller-centered-dot">·</span>
+            <span className="seller-centered-collection">My Collection ↗</span>
+          </div>
+          <div className="seller-centered-status">
+            <span className="seller-status-pill"><b aria-hidden="true">▣</b> Video Call: <em className={sellerProfile?.video_call_open ? "seller-yes" : "seller-no"}>{sellerProfile?.video_call_open ? "✓ Yes" : "— No"}</em></span>
+            <span className="seller-status-pill"><b aria-hidden="true">◇</b> Vouch: <em className={sellerProfile?.vouch_verification_open ? "seller-yes" : "seller-no"}>{sellerProfile?.vouch_verification_open ? "✓ Yes" : "— No"}</em></span>
           </div>
         </Link>
 
