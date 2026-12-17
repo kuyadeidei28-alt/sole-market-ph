@@ -187,11 +187,10 @@ export default function MyProducts() {
       ["image/jpeg", "image/png", "image/webp"].includes(file.type) && file.size <= 5 * 1024 * 1024
     );
     if (accepted.length !== files.length) setMessage("Only JPG, PNG, or WEBP photos up to 5MB each are allowed.");
-    setPhotoDraft(current => [...current, ...accepted].map(item =>
-      item instanceof File
-        ? { image_url: URL.createObjectURL(item), storage_path: null, file: item }
-        : item
-    ));
+    setPhotoDraft(current => [
+      ...current,
+      ...accepted.map(file => ({ image_url: URL.createObjectURL(file), storage_path: null, file }))
+    ]);
   }
 
   async function saveProductPhotos() {
