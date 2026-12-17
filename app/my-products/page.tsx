@@ -865,7 +865,7 @@ export default function MyProducts() {
                           ["Brand", "brand"],
                           ["Messenger URL", "messenger_url"]
                         ].map(([label, field]) => (
-                          <label key={field} style={{display:"block",fontWeight:700,fontSize:"13px"}}>
+                          <label key={field} style={{display:"block",fontWeight:800,fontSize:"14px",color:"#10213b",opacity:1,lineHeight:1.4}}>
                             {label}
                             <input
                               required={field === "title"}
@@ -875,7 +875,7 @@ export default function MyProducts() {
                             />
                           </label>
                         ))}
-                        <label style={{display:"block",fontWeight:800,fontSize:"13px",color:"#172b45"}}>
+                        <label style={{display:"block",fontWeight:800,fontSize:"14px",color:"#10213b",opacity:1,lineHeight:1.4}}>
                           Men's Size (US)
                           <input
                             value={getEditableSizeGroup(editing.size, "Men")}
@@ -884,7 +884,7 @@ export default function MyProducts() {
                             style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}}
                           />
                         </label>
-                        <label style={{display:"block",fontWeight:800,fontSize:"13px",color:"#172b45"}}>
+                        <label style={{display:"block",fontWeight:800,fontSize:"14px",color:"#10213b",opacity:1,lineHeight:1.4}}>
                           Women's Size (US)
                           <input
                             value={getEditableSizeGroup(editing.size, "Women")}
@@ -893,12 +893,12 @@ export default function MyProducts() {
                             style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}}
                           />
                         </label>
-                        <label style={{display:"block",fontWeight:700,fontSize:"13px"}}>
+                        <label style={{display:"block",fontWeight:800,fontSize:"14px",color:"#10213b",opacity:1,lineHeight:1.4}}>
                           SRP / Original Price (PHP) — Optional
                           <input type="number" min="0.01" step="0.01" value={editing.srp_price ?? ""} onChange={e=>setEditing({...editing,srp_price:e.target.value===""?null:Number(e.target.value)})} placeholder="Leave blank to hide SRP" style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}} />
                           <small style={{display:"block",color:"#64748B",fontWeight:500,marginTop:4}}>Must be higher than the selling price.</small>
                         </label>
-                        <label style={{display:"block",fontWeight:700,fontSize:"13px"}}>
+                        <label style={{display:"block",fontWeight:800,fontSize:"14px",color:"#10213b",opacity:1,lineHeight:1.4}}>
                           Selling Price (PHP)
                           <input type="number" min="1" required value={editing.price} onChange={e=>setEditing({...editing,price:Number(e.target.value)})} style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}} />
                         </label>
