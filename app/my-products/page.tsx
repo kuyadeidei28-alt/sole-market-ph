@@ -569,7 +569,8 @@ export default function MyProducts() {
         .product-card-menu{position:absolute!important;right:8px!important;left:auto!important;top:8px!important;bottom:auto!important;z-index:8!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;line-height:1!important;text-align:center!important;font-size:22px!important;letter-spacing:0!important;border:1px solid #d5deea!important;border-radius:10px!important;background:#fff!important;color:#1e3a5f!important;transform:none!important}
         .product-actions{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;margin:0 10px 10px!important;min-width:0;margin-top:auto!important}
         .product-actions .action-button{width:100%!important;min-height:39px!important;padding:8px 9px!important;border-radius:9px!important;font-size:12px!important;font-weight:850!important}
-        .product-actions .edit-product-action{background:#087cf0!important;border:1px solid #2797ff!important;color:#fff!important}
+        .product-actions .edit-product-action,.product-actions .copy-product-action{background:#087cf0!important;border:1px solid #2797ff!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+        .product-actions .copy-product-action{font-family:inherit!important;appearance:none!important;-webkit-appearance:none!important}
         .product-actions .manage-product-action{display:none!important}
         .product-manage-menu{right:8px;top:45px;z-index:20;width:min(300px,calc(100% - 16px));max-height:70vh;overflow:auto;padding:8px;border:1px solid #475569;border-radius:14px;background:#101a32;box-shadow:0 16px 42px rgba(0,0,0,.4)}
         .manage-menu-item{color:#f8fafc!important;background:transparent!important}.manage-menu-item:hover{background:#1d2b4b!important}.manage-menu-item small{color:#b9c7dc!important}.manage-menu-item>span:first-child{background:#26375a!important;color:#93c5fd!important}
@@ -1285,10 +1286,9 @@ export default function MyProducts() {
                     {editing?.id === product.id ? "✕ Close Editor" : "✎ Edit Product"}
                   </button>
                   <button
-                    className="action-button"
+                    className="action-button copy-product-action"
                     type="button"
                     onClick={() => { setProductToolsProduct(product); setProductToolsTab("image"); setProductTextCopied(false); setManageOpenId(null); }}
-                    style={{background:"linear-gradient(135deg,#7e22ce,#5b21b6)",color:"#fff",border:"1px solid #a855f7"}}
                   >
                     ▧ Copy Product
                   </button>
