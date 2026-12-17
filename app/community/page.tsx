@@ -316,15 +316,17 @@ export default function CommunityPage() {
         }
         /* COMMUNITY MOBILE SECTION HEADING CONSISTENCY
            Match Marketplace and Essentials section headings on phones only. */
-        @media (max-width: 640px) {
-          .community-page-main #community-list-title {
+        @media (max-width: 767px) {
+          .community-page-main section[aria-labelledby="community-list-title"] h2#community-list-title {
             font-size: 25px !important;
             line-height: 1.2 !important;
             letter-spacing: -1px !important;
+            font-weight: 850 !important;
           }
           .community-page-main section[aria-labelledby="community-list-title"] > div > div > p {
             font-size: 10px !important;
             line-height: 1.3 !important;
+            letter-spacing: 1.5px !important;
           }
         }
       `}
