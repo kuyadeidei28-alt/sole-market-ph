@@ -7903,8 +7903,8 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
   margin: 0 !important;
   border: 1px solid rgba(255, 190, 245, .95) !important;
   border-radius: 16px !important;
-  background: linear-gradient(145deg, #25105d 0%, #a000a8 48%, #ff4b82 76%, #ff9b42 100%) !important;
-  box-shadow: 0 0 0 1px rgba(225, 0, 190, .14), 0 4px 13px rgba(175, 0, 170, .26), inset 0 1px 0 rgba(255,255,255,.35) !important;
+  background: linear-gradient(135deg, #6d28d9 0%, #c026d3 38%, #f43f8e 68%, #ff9a3d 100%) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 4px 13px rgba(190, 35, 170, .24), inset 0 1px 0 rgba(255,255,255,.3) !important;
   color: #fff !important;
   line-height: 0 !important;
   overflow: hidden !important;
@@ -7912,12 +7912,12 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
 }
 .marketplace-search-panel .marketplace-search-input .vice-city-camera svg {
   display: block !important;
-  flex: 0 0 48px !important;
-  width: 48px !important;
-  height: 48px !important;
-  max-width: 48px !important;
-  max-height: 48px !important;
-  overflow: hidden !important;
+  flex: 0 0 27px !important;
+  width: 27px !important;
+  height: 27px !important;
+  max-width: 27px !important;
+  max-height: 27px !important;
+  overflow: visible !important;
   pointer-events: none !important;
 }
 @media (max-width: 600px) {
@@ -7937,10 +7937,10 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
     border-radius: 15px !important;
   }
   .marketplace-search-panel .marketplace-search-input .vice-city-camera svg {
-    flex-basis: 46px !important;
-    width: 46px !important;
-    height: 46px !important;
-    max-width: 46px !important;
-    max-height: 46px !important;
+    flex-basis: 26px !important;
+    width: 26px !important;
+    height: 26px !important;
+    max-width: 26px !important;
+    max-height: 26px !important;
   }
 }
