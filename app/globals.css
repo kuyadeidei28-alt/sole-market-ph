@@ -7995,3 +7995,81 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
     max-height: 22px !important;
   }
 }
+
+
+/* My Products: floating menu beside the three-dot trigger; never expands card flow */
+.product-card { position: relative !important; overflow: visible !important; }
+.product-card-menu { z-index: 32 !important; }
+.product-manage-menu {
+  position: absolute !important;
+  top: 48px !important;
+  right: 44px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 31 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  width: min(228px, calc(100vw - 52px)) !important;
+  max-width: calc(100vw - 52px) !important;
+  max-height: min(68vh, 440px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 7px !important;
+  border: 1px solid rgba(72, 157, 235, .78) !important;
+  border-radius: 13px !important;
+  background: #10243d !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .48) !important;
+}
+.product-manage-menu .manage-menu-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-height: 43px !important;
+  box-sizing: border-box !important;
+  padding: 9px 10px !important;
+  border: 1px solid rgba(83, 146, 205, .22) !important;
+  border-radius: 9px !important;
+  color: #f5f9ff !important;
+  background: transparent !important;
+  text-align: left !important;
+  font-size: 13px !important;
+}
+.product-manage-menu .manage-menu-item > span:first-child {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 29px !important;
+  width: 29px !important;
+  height: 29px !important;
+  border-radius: 8px !important;
+  background: #1b3b5d !important;
+  color: #55b7ff !important;
+}
+.product-manage-menu .manage-delete-item {
+  border-color: rgba(239, 68, 68, .75) !important;
+  color: #fecaca !important;
+  background: rgba(127, 29, 29, .2) !important;
+}
+.product-manage-menu .manage-type-editor {
+  position: relative !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 680px) {
+  .product-manage-menu {
+    top: 46px !important;
+    right: 42px !important;
+    width: min(218px, calc(100vw - 42px)) !important;
+    max-width: calc(100vw - 42px) !important;
+    padding: 6px !important;
+  }
+  .product-manage-menu .manage-menu-item {
+    min-height: 40px !important;
+    padding: 7px 8px !important;
+    font-size: 12px !important;
+  }
+}
