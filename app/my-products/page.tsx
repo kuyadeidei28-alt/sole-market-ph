@@ -41,6 +41,19 @@ const navigation = [
   ["⚙", "Profile Settings", "/settings"]
 ];
 
+function getSizeGroups(raw: string | null | undefined) {
+  if (!raw?.trim()) return [{ label: "Sizes", values: ["Not specified"] }];
+  const groups = raw.split("|").map(part => {
+    const splitAt = part.indexOf(":");
+    if (splitAt < 0) return { label: "Sizes", values: part.split(",").map(v => v.trim()).filter(Boolean) };
+    return {
+      label: part.slice(0, splitAt).trim().replace(/^US\\s*/i, ""),
+      values: part.slice(splitAt + 1).split(",").map(v => v.trim()).filter(Boolean)
+    };
+  }).filter(group => group.values.length);
+  return groups.length ? groups : [{ label: "Sizes", values: [raw] }];
+}
+
 export default function MyProducts() {
   const router = useRouter();
 
@@ -310,6 +323,9 @@ export default function MyProducts() {
         .seller-dashboard-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid #a855f7;border-radius:14px;background:rgba(30,20,65,.55);color:#e9d5ff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
         .seller-brandbar .top-post-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #2797ff;border-radius:11px;background:#087cf0;color:#fff;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap;box-shadow:0 5px 14px rgba(0,100,230,.2)}
         .seller-brandbar .top-post-button:hover{background:#0868d5}
+        .seller-top-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+        .seller-brandbar .top-dashboard-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border:1px solid rgba(167,139,250,.8);border-radius:11px;background:rgba(30,20,65,.75);color:#e9d5ff;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap}
+        .seller-brandbar .top-dashboard-button:hover{background:rgba(88,52,150,.8)}
         .seller-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 13px}
         .page-heading{margin:0!important;color:#f8fafc!important;font-size:clamp(23px,3vw,32px)!important;line-height:1.15;letter-spacing:-.4px}
         .page-subtitle{margin:5px 0 0;color:#aebbd0;font-size:14px;line-height:1.4}
@@ -353,6 +369,11 @@ export default function MyProducts() {
         .product-info h3{order:1;margin:0!important;color:#fff!important;font-size:14px!important;line-height:1.25!important;white-space:normal;overflow-wrap:anywhere}
         .product-info .product-price{order:2;margin:0!important;color:#facc15!important;font-size:17px!important;line-height:1.2;font-weight:850}
         .product-info .product-meta{order:3;display:block;margin:0!important;color:#cbd5e1!important;font-size:12px!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;min-width:0}
+        .product-size-groups{display:flex;flex-direction:column;gap:7px;min-width:0;width:100%;margin-top:2px}
+        .product-size-row{display:flex;align-items:center;gap:7px;min-width:0;width:100%}
+        .product-size-label{flex:0 0 58px;color:#cbd5e1;font-size:10px;font-weight:850;white-space:nowrap}
+        .product-size-track{display:flex;align-items:center;gap:5px;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:2px 0 5px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#64748b transparent}
+        .product-size-chip{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:25px;padding:4px 7px;border:1px solid rgba(148,163,184,.35);border-radius:7px;background:rgba(30,45,72,.95);color:#f8fafc;font-size:10px;font-weight:750;scroll-snap-align:start}
         .product-info h3{overflow-wrap:anywhere;word-break:normal}
         .product-info .product-brand,.product-info .seller-name{display:none!important}
         .product-info .product-status{order:0;align-self:flex-start;padding:4px 9px!important;border-radius:99px!important;font-size:10px!important;font-weight:900!important}
@@ -381,6 +402,10 @@ export default function MyProducts() {
           .seller-brand{gap:8px;font-size:14px}.seller-brand-mark{width:38px;height:38px;flex-basis:38px}.seller-brand-mark:after{width:32px;height:32px}
           .seller-dashboard-link{min-height:38px;padding:7px 9px;font-size:10px}
           .seller-brandbar .top-post-button{min-height:38px;padding:7px 10px;font-size:11px}
+          .seller-top-actions{gap:6px}
+          .seller-brandbar .top-dashboard-button{min-height:38px;padding:7px 9px;font-size:10px}
+          .product-size-label{flex-basis:52px;font-size:9px}
+          .product-size-chip{min-width:23px;padding:4px 6px;font-size:9px}
           .seller-header-row{display:block;margin-bottom:13px}.page-heading{font-size:24px!important}.page-subtitle{font-size:13px}
           .seller-header-actions{display:flex;justify-content:flex-start;margin-top:12px}
           .seller-header-actions .post-button,.seller-header-actions .share-stock-button{min-height:42px;padding:8px 6px;font-size:11px;white-space:normal;text-align:center}
@@ -509,7 +534,10 @@ export default function MyProducts() {
             <span className="seller-brand-mark" aria-hidden="true">SM</span>
             <span>SOLE MARKET <span>PH</span></span>
           </div>
-          <Link className="top-post-button" href="/seller">＋ Post a Product</Link>
+          <div className="seller-top-actions">
+            <Link className="top-dashboard-button" href="/dashboard">⌂ Seller Dashboard</Link>
+            <Link className="top-post-button" href="/seller">＋ Post a Product</Link>
+          </div>
         </div>
         <section className="seller-profile" aria-label="Seller profile">
           <div className="seller-avatar">
@@ -675,7 +703,18 @@ export default function MyProducts() {
                     ₱{Number(product.price).toLocaleString("en-PH")}
                   </div>
 
-                  <div className="product-meta">Size: {product.size || "Not specified"}</div>
+                  <div className="product-size-groups" aria-label="Available shoe sizes">
+                    {getSizeGroups(product.size).map((group, groupIndex) => (
+                      <div className="product-size-row" key={`${group.label}-${groupIndex}`}>
+                        <span className="product-size-label">{group.label}</span>
+                        <div className="product-size-track" aria-label={group.label + " sizes"}>
+                          {group.values.map((size, sizeIndex) => (
+                            <span className="product-size-chip" key={`${size}-${sizeIndex}`}>{size}</span>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="product-actions">
