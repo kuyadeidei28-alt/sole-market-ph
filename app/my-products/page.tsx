@@ -873,11 +873,11 @@ export default function MyProducts() {
 
                   <div className="product-size-groups" aria-label="Available shoe sizes">
                     {getSizeGroups(product.size).map((group, groupIndex) => (
-                      <div className="product-size-row" key={`${group.label}-${groupIndex}`}>
+                      <div className="product-size-row" key={group.label + "-" + groupIndex}>
                         <span className="product-size-label">{group.label}</span>
                         <div className="product-size-track" aria-label={group.label + " sizes"}>
                           {group.values.map((size, sizeIndex) => (
-                            <span className="product-size-chip" key={`${size}-${sizeIndex}`}>{size}</span>
+                            <span className="product-size-chip" key={size + "-" + sizeIndex}>{size}</span>
                           ))}
                         </div>
                       </div>
@@ -904,7 +904,7 @@ export default function MyProducts() {
                 </div>
 
                 {manageOpenId === product.id && (
-                  <div className="product-manage-menu" role="menu" aria-label={`Manage ${product.title}`}>
+                  <div className="product-manage-menu" role="menu" aria-label={"Manage " + product.title}>
                     <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openPhotoEditor(product)}>
                       <span aria-hidden="true">▧</span><span><strong>Edit Photos</strong><small>Add, replace, or remove product photos</small></span>
                     </button>
@@ -952,7 +952,7 @@ export default function MyProducts() {
                     <div className="photo-edit-grid">
                       {photoDraft.map((photo, index) => (
                         <div className="photo-edit-item" key={photo.storage_path || photo.image_url}>
-                          <img src={photo.image_url} alt={`Product photo ${index + 1}`} />
+                          <img src={photo.image_url} alt={"Product photo " + (index + 1)} />
                           <button type="button" aria-label="Remove photo" onClick={() => removePhotoDraft(index)}>×</button>
                           {index === 0 && <span>Cover</span>}
                         </div>
