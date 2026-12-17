@@ -68,6 +68,8 @@ export default function Home() {
   const [visualSearchPreview, setVisualSearchPreview] = useState("");
   const [visualSearchFileName, setVisualSearchFileName] = useState("");
   const [visualSearchStatus, setVisualSearchStatus] = useState("");
+  const [visualSearchFile, setVisualSearchFile] = useState<File | null>(null);
+  const [visualSearchLoading, setVisualSearchLoading] = useState(false);
   const visualSearchInputRef = useRef<HTMLInputElement | null>(null);
   const [category, setCategory] = useState("All");
   const [province, setProvince] = useState("All Provinces");
@@ -908,15 +910,16 @@ export default function Home() {
               const file = event.target.files?.[0];
               if (!file) return;
               if (!file.type.startsWith("image/")) { setVisualSearchStatus("Please choose an image file."); return; }
-              if (file.size > 10 * 1024 * 1024) { setVisualSearchStatus("Image must be 10 MB or smaller."); return; }
+              if (file.size > 4 * 1024 * 1024) { setVisualSearchStatus("Image must be 4 MB or smaller for secure search."); return; }
               if (visualSearchPreview) URL.revokeObjectURL(visualSearchPreview);
               setVisualSearchPreview(URL.createObjectURL(file));
+              setVisualSearchFile(file);
               setVisualSearchFileName(file.name);
-              setVisualSearchStatus("Photo uploaded. AI visual matching will be connected before live results are shown.");
+              setVisualSearchStatus("Photo ready. Tap Find Matching Shoes to search marketplace listings.");
             }} />
             <div className="visual-search-content">
               <div className="visual-search-upload">
-                {visualSearchPreview ? <img className="visual-search-upload-preview" src={visualSearchPreview} alt="Selected shoe for visual search" /> : <div className="visual-search-empty"><span aria-hidden="true">▧</span><strong>Upload or Take a Photo</strong><small>JPG, PNG, or HEIC (max 10MB)</small></div>}
+                {visualSearchPreview ? <img className="visual-search-upload-preview" src={visualSearchPreview} alt="Selected shoe for visual search" /> : <div className="visual-search-empty"><span aria-hidden="true">▧</span><strong>Upload or Take a Photo</strong><small>JPG, PNG, WEBP, or HEIC (max 4MB)</small></div>}
                 <div className="visual-search-upload-actions">
                   <button type="button" className="visual-search-choose" onClick={() => visualSearchInputRef.current?.click()}>↑ Choose Photo</button>
                   <button type="button" className="visual-search-take" onClick={() => { if (visualSearchInputRef.current) { visualSearchInputRef.current.setAttribute("capture","environment"); visualSearchInputRef.current.click(); } }}>◎ Take Photo</button>
@@ -931,7 +934,33 @@ export default function Home() {
             {visualSearchStatus && <p className="visual-search-status" role="status">{visualSearchStatus}</p>}
             <div className="visual-search-footer">
               <div><strong>Matching Products</strong><small>AI-powered visual matches from marketplace listings</small></div>
-              <button type="button" disabled={!visualSearchPreview} onClick={() => setVisualSearchStatus("Your photo is ready. We’re preparing the secure AI matching connection; no unrelated or guessed matches will be shown.")}>⌕ Find Matching Shoes</button>
+              <button type="button" disabled={!visualSearchFile || visualSearchLoading} onClick={async () => {
+                if (!visualSearchFile || visualSearchLoading) return;
+                setVisualSearchLoading(true);
+                setVisualSearchStatus("AI is identifying the shoe...");
+                try {
+                  const formData = new FormData();
+                  formData.append("image", visualSearchFile);
+                  const response = await fetch("/api/visual-search", { method: "POST", body: formData });
+                  const result = await response.json();
+                  if (!response.ok) throw new Error(result.error || "Visual search is temporarily unavailable.");
+                  const terms = [result.brand, result.model, ...(Array.isArray(result.keywords) ? result.keywords : [])]
+                    .filter((value): value is string => typeof value === "string" && value.trim().length > 0)
+                    .join(" ").trim();
+                  if (!terms) throw new Error("The shoe details could not be identified. Try a clearer photo.");
+                  setQuery(terms);
+                  setVisualSearchStatus("Identified: " + terms + ". Showing matching marketplace listings...");
+                  setShowVisualSearch(false);
+                  if (visualSearchPreview) URL.revokeObjectURL(visualSearchPreview);
+                  setVisualSearchPreview("");
+                  setVisualSearchFile(null);
+                  setVisualSearchFileName("");
+                } catch (error) {
+                  setVisualSearchStatus(error instanceof Error ? error.message : "Visual search failed. Please try again.");
+                } finally {
+                  setVisualSearchLoading(false);
+                }
+              }}>{visualSearchLoading ? "Analyzing Photo..." : "⌕ Find Matching Shoes"}</button>
             </div>
             <p className="visual-search-note">Your uploaded photo is used only to search product listings. It is not posted publicly.</p>
           </section>
