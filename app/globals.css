@@ -7863,3 +7863,84 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
  .account-settings-back{white-space:normal;text-align:center;max-width:150px}
  .account-settings-verified,.account-settings-unverified{font-size:9px;padding:6px 7px}
 }
+
+
+/* Rebuilt compact Vice City visual-search control */
+.marketplace-search-panel .marketplace-search-input {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+.marketplace-search-panel .marketplace-search-input input {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 0 !important;
+  max-width: 100% !important;
+}
+.marketplace-search-panel .marketplace-search-input .search-icon {
+  flex: 0 0 auto !important;
+}
+.marketplace-search-panel .marketplace-search-input .clear-search {
+  flex: 0 0 27px !important;
+}
+.marketplace-search-panel .marketplace-search-input .vice-city-camera {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 58px !important;
+  width: 58px !important;
+  min-width: 58px !important;
+  max-width: 58px !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  padding: 3px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255, 190, 245, .95) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, #25105d 0%, #a000a8 48%, #ff4b82 76%, #ff9b42 100%) !important;
+  box-shadow: 0 0 0 1px rgba(225, 0, 190, .14), 0 4px 13px rgba(175, 0, 170, .26), inset 0 1px 0 rgba(255,255,255,.35) !important;
+  color: #fff !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+}
+.marketplace-search-panel .marketplace-search-input .vice-city-camera svg {
+  display: block !important;
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+@media (max-width: 600px) {
+  .marketplace-search-panel .marketplace-search-input {
+    gap: 7px !important;
+    padding-left: 12px !important;
+    padding-right: 9px !important;
+  }
+  .marketplace-search-panel .marketplace-search-input .vice-city-camera {
+    flex-basis: 54px !important;
+    width: 54px !important;
+    min-width: 54px !important;
+    max-width: 54px !important;
+    height: 54px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
+    border-radius: 15px !important;
+  }
+  .marketplace-search-panel .marketplace-search-input .vice-city-camera svg {
+    flex-basis: 46px !important;
+    width: 46px !important;
+    height: 46px !important;
+    max-width: 46px !important;
+    max-height: 46px !important;
+  }
+}
