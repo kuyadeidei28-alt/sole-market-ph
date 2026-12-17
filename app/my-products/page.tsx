@@ -941,8 +941,17 @@ export default function MyProducts() {
             <span className="seller-brand-mark" aria-hidden="true">SM</span>
             <span>SOLE MARKET <span>PH</span></span>
           </div>
-          <div className="seller-top-actions">
-            <Link href="/dashboard" className="top-dashboard-button">▦ Seller Dashboard</Link>
+          <div
+            className="seller-top-actions"
+            style={{display:"flex",alignItems:"center",justifyContent:"flex-end",marginLeft:"auto",flex:"0 0 auto",minWidth:"max-content",visibility:"visible",opacity:1,position:"relative",zIndex:100}}
+          >
+            <Link
+              href="/dashboard"
+              className="top-dashboard-button"
+              style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:42,padding:"9px 16px",border:"1px solid #a855f7",borderRadius:11,background:"#7e22ce",color:"#ffffff",textDecoration:"none",fontSize:13,fontWeight:850,lineHeight:1.2,whiteSpace:"nowrap",boxShadow:"0 5px 14px rgba(126,34,206,.24)",visibility:"visible",opacity:1,position:"relative",zIndex:101,flex:"0 0 auto"}}
+            >
+              ▦ Seller Dashboard
+            </Link>
           </div>
         </div>
         <Link
