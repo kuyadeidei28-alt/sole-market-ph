@@ -314,7 +314,21 @@ export default function CommunityPage() {
           }
           .community-discussion-categories > div > span:first-child { font-size: 27px !important; }
         }
-      `}</style>
+      `}
+        /* COMMUNITY MOBILE SECTION HEADING CONSISTENCY
+           Match Marketplace and Essentials section headings on phones only. */
+        @media (max-width: 640px) {
+          .community-page-main #community-list-title {
+            font-size: 25px !important;
+            line-height: 1.2 !important;
+            letter-spacing: -1px !important;
+          }
+          .community-page-main section[aria-labelledby="community-list-title"] > div > div > p {
+            font-size: 10px !important;
+            line-height: 1.3 !important;
+          }
+        }
+      </style>
     </main>
     </>
   );
