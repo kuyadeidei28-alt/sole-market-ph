@@ -389,11 +389,6 @@ export default function MyProducts() {
         while(size>minSize){ctx.font=style+" "+weight+" "+size+"px Arial";if(ctx.measureText(text).width<=maxWidth)break;size-=2;}
         ctx.fillStyle=color;ctx.fillText(text,x,y);
       };
-      const wrapWords = (text:string,maxWidth:number,font:string) => {
-        ctx.font=font; const words=text.split(/\\s+/); const rows:string[]=[]; let row="";
-        for(const word of words){const test=row?row+" "+word:word;if(ctx.measureText(test).width>maxWidth&&row){rows.push(row);row=word;}else row=test;}
-        if(row)rows.push(row);return rows;
-      };
 
       const bg=ctx.createLinearGradient(0,0,W,H);
       bg.addColorStop(0,"#ffffff");bg.addColorStop(.55,"#fbfaff");bg.addColorStop(1,"#f1eff8");
