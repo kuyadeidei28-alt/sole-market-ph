@@ -442,6 +442,9 @@ export default function MyProducts() {
         .seller-brand{display:flex;align-items:center;gap:10px;color:white;font-size:16px;font-weight:900;letter-spacing:.1px}
         .seller-brand-mark{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:0;background:#050b18;color:white;font-size:0}
         .seller-brand-mark:after{content:"";display:block;width:36px;height:36px;background:url('/sole-market-logo.svg') center/contain no-repeat}
+        .seller-brand-copy{display:flex;flex-direction:column;gap:2px;white-space:normal!important;line-height:1.2}
+        .seller-brand-copy strong{color:#fff;font-size:15px;font-weight:900;letter-spacing:.5px}
+        .seller-brand-copy small{color:#aebbd0;font-size:10px;font-weight:600;letter-spacing:.15px}
         .seller-brand>span:last-child{white-space:nowrap}.seller-brand>span:last-child span{color:#60a5fa}
         .seller-dashboard-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid #a855f7;border-radius:14px;background:rgba(30,20,65,.55);color:#e9d5ff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
         .seller-brandbar .top-post-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #a855f7;border-radius:11px;background:#7e22ce;color:#fff;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap;box-shadow:0 5px 14px rgba(126,34,206,.24)}
@@ -1044,7 +1047,10 @@ export default function MyProducts() {
         <div className="seller-brandbar">
           <div className="seller-brand">
             <span className="seller-brand-mark" aria-hidden="true">SM</span>
-            <span>SOLE MARKET <span>PH</span></span>
+            <span className="seller-brand-copy">
+              <strong>SELLER CENTER</strong>
+              <small>Manage your products &amp; stock</small>
+            </span>
           </div>
           <div className="seller-top-actions">
             <Link
@@ -1112,7 +1118,7 @@ export default function MyProducts() {
           <div className="seller-reminder-content" role="note">
             <span aria-hidden="true" className="seller-reminder-desktop-icon">▤</span>
             <div>
-              <strong>Seller Reminder:</strong> Keep your product listings accurate and up to date. Regularly update your stock, available sizes, and product details. This helps maintain buyer trust, avoid order issues, and ensure a smooth transaction.
+              Keep your product listings accurate and up to date. Regularly update your stock, available sizes, and product details. This helps maintain buyer trust, avoid order issues, and ensure a smooth transaction.
             </div>
           </div>
         </section>
