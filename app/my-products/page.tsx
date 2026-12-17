@@ -751,31 +751,35 @@ export default function MyProducts() {
           .seller-layout .seller-main .seller-collection-share button{min-height:38px!important;padding:7px 9px!important;font-size:11px!important}
         }
 
-        .seller-brandbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
-        .seller-brandbar .seller-top-actions .top-copy-link-button{
-          display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
-          padding:9px 14px;border:1px solid #a855f7;border-radius:11px;
-          background:#7e22ce;color:#fff;font-size:13px;font-weight:850;line-height:1.2;
-          white-space:nowrap;box-shadow:0 5px 14px rgba(126,34,206,.24);cursor:pointer;flex:0 0 auto
+        .seller-brandbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:nowrap!important}
+        .seller-brandbar .seller-top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;min-width:0!important;margin-left:auto!important;flex:0 0 auto!important;flex-wrap:nowrap!important}
+        .seller-brandbar .seller-top-actions>a.top-dashboard-button,
+        .seller-brandbar .seller-top-actions>a.top-post-button{
+          display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:51!important;
+          align-items:center!important;justify-content:center!important;min-height:42px!important;padding:9px 13px!important;
+          border:1px solid #a855f7!important;border-radius:11px!important;background:#7e22ce!important;color:#fff!important;
+          text-decoration:none!important;font-size:12px!important;font-weight:850!important;white-space:nowrap!important;
+          line-height:1.2!important;box-shadow:0 5px 14px rgba(126,34,206,.24)!important;flex:0 0 auto!important
         }
-        .seller-brandbar .seller-top-actions .top-copy-link-button:hover{background:#9333ea;border-color:#c084fc}
+        .seller-brandbar .seller-top-actions>a.top-dashboard-button:hover,
+        .seller-brandbar .seller-top-actions>a.top-post-button:hover{background:#9333ea!important;border-color:#c084fc!important}
         @media(max-width:700px){
-          .seller-brandbar{flex-wrap:wrap!important;row-gap:9px!important}
-          .seller-brandbar .seller-top-actions{width:100%!important;justify-content:flex-end!important;gap:7px!important;flex-wrap:nowrap!important}
-          .seller-brandbar .seller-top-actions .top-copy-link-button,
+          .seller-brandbar{flex-wrap:nowrap!important;gap:8px!important}
+          .seller-brand{gap:6px!important;font-size:clamp(11px,3.1vw,14px)!important;min-width:0!important}
+          .seller-brand-mark{width:34px!important;height:34px!important;flex:0 0 34px!important}
+          .seller-brand-mark:after{width:29px!important;height:29px!important}
+          .seller-brandbar .seller-top-actions{width:auto!important;min-width:0!important;gap:6px!important;margin-left:auto!important}
           .seller-brandbar .seller-top-actions>a.top-dashboard-button,
-          .seller-brandbar .seller-top-actions>a.top-post-button{
-            min-height:37px!important;padding:7px 9px!important;font-size:10px!important;border-radius:10px!important
-          }
-          .seller-brandbar .seller-top-actions .top-copy-link-button{flex:1 1 0!important}
-          .seller-brandbar .seller-top-actions>a.top-dashboard-button{flex:1 1 0!important}
-          .seller-brandbar .seller-top-actions>a.top-post-button{flex:1 1 0!important}
+          .seller-brandbar .seller-top-actions>a.top-post-button{min-height:36px!important;padding:7px 8px!important;font-size:10px!important}
         }
         @media(max-width:380px){
-          .seller-brandbar .seller-top-actions{gap:5px!important}
-          .seller-brandbar .seller-top-actions .top-copy-link-button,
+          .seller-brandbar{gap:5px!important}
+          .seller-brand{font-size:10px!important;gap:5px!important}
+          .seller-brand-mark{width:30px!important;height:30px!important;flex-basis:30px!important}
+          .seller-brand-mark:after{width:26px!important;height:26px!important}
+          .seller-brandbar .seller-top-actions{gap:4px!important}
           .seller-brandbar .seller-top-actions>a.top-dashboard-button,
-          .seller-brandbar .seller-top-actions>a.top-post-button{padding:7px 6px!important;font-size:9px!important}
+          .seller-brandbar .seller-top-actions>a.top-post-button{padding:6px 6px!important;font-size:9px!important}
         }
       `}</style>
 
@@ -879,7 +883,6 @@ export default function MyProducts() {
             <span>SOLE MARKET <span>PH</span></span>
           </div>
           <div className="seller-top-actions">
-            <button type="button" className="top-copy-link-button" onClick={() => void copyCollectionLink()} aria-label="Copy seller stock link">▣ Copy Link</button>
             <Link href="/dashboard" className="top-dashboard-button">▦ Seller Dashboard</Link>
             <Link href="/seller" className="top-post-button">＋ Post a Product</Link>
           </div>
