@@ -743,13 +743,6 @@ export default function MyProducts() {
           </div>
         </section>
 
-        <div className="seller-header-row">
-          <div>
-            <h1 className="page-heading">My Product Collection</h1>
-            <p className="page-subtitle">Manage all your approved, pending, and rejected shoe listings.</p>
-          </div>
-        </div>
-
         <div className="seller-collection-share">
           <div className="seller-collection-share-copy">
             <span aria-hidden="true" style={{display:"grid",placeItems:"center",width:34,height:34,flex:"0 0 34px",borderRadius:10,background:"rgba(168,85,247,.18)",color:"#e9d5ff",fontSize:22}}>↗</span>
@@ -912,15 +905,6 @@ export default function MyProducts() {
 
                 {manageOpenId === product.id && (
                   <div className="product-manage-menu" role="menu" aria-label={`Manage ${product.title}`}>
-                    {product.status === "approved" ? (
-                      <Link role="menuitem" className="manage-menu-item" href={`/#product-${product.id}`} onClick={() => setManageOpenId(null)}>
-                        <span aria-hidden="true">↗</span><span><strong>View Listing</strong><small>See this product in the Marketplace</small></span>
-                      </Link>
-                    ) : (
-                      <div className="manage-menu-item manage-menu-disabled" aria-disabled="true">
-                        <span aria-hidden="true">↗</span><span><strong>View Listing</strong><small>Available after admin approval</small></span>
-                      </div>
-                    )}
                     <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openPhotoEditor(product)}>
                       <span aria-hidden="true">▧</span><span><strong>Edit Photos</strong><small>Add, replace, or remove product photos</small></span>
                     </button>
