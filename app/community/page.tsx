@@ -314,7 +314,6 @@ export default function CommunityPage() {
           }
           .community-discussion-categories > div > span:first-child { font-size: 27px !important; }
         }
-      `}
         /* COMMUNITY MOBILE SECTION HEADING CONSISTENCY
            Match Marketplace and Essentials section headings on phones only. */
         @media (max-width: 640px) {
@@ -328,6 +327,7 @@ export default function CommunityPage() {
             line-height: 1.3 !important;
           }
         }
+      `}
       </style>
     </main>
     </>
