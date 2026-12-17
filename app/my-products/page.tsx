@@ -1444,6 +1444,12 @@ export default function MyProducts() {
                     <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openPhotoEditor(product)}>
                       <span aria-hidden="true">▧</span><span><strong>Edit Photos</strong></span>
                     </button>
+                    <button type="button" role="menuitem" className="manage-menu-item" onClick={() => { setManageOpenId(null); openProductEditor(product); }}>
+                      <span aria-hidden="true">✎</span><span><strong>Edit Product</strong></span>
+                    </button>
+                    <button type="button" role="menuitem" className="manage-menu-item" onClick={() => { setProductToolsProduct(product); setProductToolsTab("image"); setProductTextCopied(false); setManageOpenId(null); }}>
+                      <span aria-hidden="true">▧</span><span><strong>Copy Product</strong></span>
+                    </button>
                     <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openListingTypeEditor(product)}>
                       <span aria-hidden="true">↻</span><span><strong>Change Status</strong></span>
                     </button>
