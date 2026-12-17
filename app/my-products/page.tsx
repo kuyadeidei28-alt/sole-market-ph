@@ -813,7 +813,7 @@ export default function MyProducts() {
         ) : (
           <div className="product-list">
             {filteredProducts.map(product => (
-              <article className={`product-card ${editing?.id === product.id ? "is-editing" : ""}`} key={product.id}>
+              <article className={editing && editing.id === product.id ? "product-card is-editing" : "product-card"} key={product.id}>
                 <button type="button" className="product-card-menu" aria-label="Open product management menu" aria-expanded={manageOpenId === product.id} title="Manage product" onClick={() => setManageOpenId(current => current === product.id ? null : product.id)}>⋮</button>
                 <div
                   className="product-image-wrap"
