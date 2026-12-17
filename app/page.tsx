@@ -613,41 +613,34 @@ export default function Home() {
               {query && <button className="clear-search" type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
               <button
                 type="button"
-                className="visual-search-trigger"
-                style={{
-                  appearance: "none",
-                  WebkitAppearance: "none",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flex: "0 0 58px",
-                  width: 58,
-                  minWidth: 58,
-                  height: 58,
-                  padding: 0,
-                  margin: 0,
-                  position: "relative",
-                  overflow: "hidden",
-                  lineHeight: 0,
-                  borderRadius: 17,
-                  border: "1px solid rgba(255, 190, 245, .9)",
-                  background: "linear-gradient(145deg, #7227ff 0%, #c900c8 43%, #fa397d 72%, #ff9c35 100%)",
-                  boxShadow: "0 0 0 1px rgba(225, 0, 190, .16), 0 4px 12px rgba(175, 0, 170, .24), inset 0 1px 0 rgba(255,255,255,.28)",
-                  color: "#fff",
-                  cursor: "pointer"
-                }}
+                className="visual-search-trigger vice-city-camera"
                 onClick={() => { setShowVisualSearch(true); setVisualSearchStatus(""); }}
                 aria-label="Search by image"
                 title="Search by image"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                  style={{ display: "block", width: 27, height: 27, minWidth: 27, flex: "0 0 27px", overflow: "visible", pointerEvents: "none" }}
-                >
-                  <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H8l1.35-1.7h5.3L16 5h1.5A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="12" cy="12" r="3.4" fill="none" stroke="white" strokeWidth="1.8" />
+                <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="viceSunset" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stopColor="#ffdb54" />
+                      <stop offset=".52" stopColor="#ff8b48" />
+                      <stop offset="1" stopColor="#ff3e9b" />
+                    </linearGradient>
+                    <linearGradient id="viceSky" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stopColor="#25105d" />
+                      <stop offset=".55" stopColor="#a000a8" />
+                      <stop offset="1" stopColor="#ff4b82" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="1" y="1" width="62" height="62" rx="13" fill="url(#viceSky)" />
+                  <circle cx="32" cy="25" r="15" fill="url(#viceSunset)" />
+                  <path d="M17 23h30M18 28h28M21 33h22" stroke="#a41491" strokeWidth="2.2" />
+                  <path d="M3 47h8V35h5v12h4V39h5v8h7V33h5v14h4V38h5v9h5V34h5v13h5v13H3z" fill="#171047" />
+                  <path d="M9 36c1-8 4-13 8-17-1 5-1 8 0 11 2-4 5-7 9-9-3 4-5 8-5 13h-3c0-4-2-7-5-9 1 4 1 7 0 11z" fill="#100b39" />
+                  <path d="M55 36c-1-8-4-13-8-17 1 5 1 8 0 11-2-4-5-7-9-9 3 4 5 8 5 13h3c0-4 2-7 5-9-1 4-1 7 0 11z" fill="#100b39" />
+                  <path d="M17 27a4 4 0 0 1 4-4h5l2-3h9l2 3h5a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4z" fill="#fff" stroke="#fff" strokeWidth="1" />
+                  <path d="M20 27h24v13H20z" fill="#c400a7" />
+                  <circle cx="32" cy="33.5" r="6.2" fill="none" stroke="#fff" strokeWidth="3" />
+                  <path d="M4 51h56" stroke="#36eaff" strokeWidth="1.2" opacity=".9" />
                 </svg>
               </button>
             </div>
