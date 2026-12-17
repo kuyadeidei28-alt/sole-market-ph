@@ -791,7 +791,6 @@ export default function MyProducts() {
                         {[
                           ["Product Title", "title"],
                           ["Brand", "brand"],
-                          ["Category", "category"],
                           ["Size", "size"],
                           ["Messenger URL", "messenger_url"]
                         ].map(([label, field]) => (
@@ -815,10 +814,6 @@ export default function MyProducts() {
                           <input type="number" min="1" required value={editing.price} onChange={e=>setEditing({...editing,price:Number(e.target.value)})} style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}} />
                         </label>
                       </div>
-                      <label style={{display:"block",fontWeight:700,fontSize:"13px",marginTop:"13px"}}>
-                        Description
-                        <textarea value={editing.description || ""} onChange={e=>setEditing({...editing,description:e.target.value})} rows={4} style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px",resize:"vertical"}} />
-                      </label>
                       <div style={{display:"flex",gap:"10px",flexWrap:"wrap",marginTop:"15px"}}>
                         <button type="submit" style={{background:"#075CE5",color:"white",border:0,padding:"12px 18px",borderRadius:"8px",fontWeight:800,cursor:"pointer"}}>Save Changes</button>
                         <button type="button" onClick={()=>setEditing(null)} style={{padding:"12px 18px",borderRadius:"8px",border:"1px solid #CBD5E1",background:"white",fontWeight:700,cursor:"pointer"}}>Cancel</button>
