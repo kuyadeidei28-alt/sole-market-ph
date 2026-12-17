@@ -25,7 +25,7 @@ type Product = {
   messenger_url: string;
   seller_name: string | null;
   image_url: string | null;
-  product_images?: { image_url: string; sort_order: number }[];
+  product_images?: { image_url: string; sort_order: number; storage_path?: string | null }[];
   shoe_condition?: string | null;
   selling_tags?: string[] | null;
   courier_options?: string[] | null;
@@ -90,6 +90,8 @@ export default function MyProducts() {
   const [typeDraft, setTypeDraft] = useState<"on_hand" | "pre_order">("on_hand");
   const [etaDraft, setEtaDraft] = useState("");
   const [actionBusy, setActionBusy] = useState(false);
+  const [photoEditorProduct, setPhotoEditorProduct] = useState<Product | null>(null);
+  const [photoDraft, setPhotoDraft] = useState<{ image_url: string; storage_path: string | null; file?: File }[]>([]);
 
   const loadProducts = useCallback(async () => {
     if (!supabase) {
@@ -113,7 +115,7 @@ export default function MyProducts() {
 
     const { data, error } = await supabase
       .from("products")
-      .select("*, product_images(image_url, sort_order)")
+      .select("*, product_images(image_url, sort_order, storage_path)")
       .eq("seller_id", user.id)
       .order("created_at", { ascending: false });
 
@@ -162,6 +164,108 @@ export default function MyProducts() {
     setManageOpenId(null);
     setTypeEditorId(null);
     setEditing(product);
+  }
+
+  function openPhotoEditor(product: Product) {
+    const existing = [...(product.product_images || [])]
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map(image => ({ image_url: image.image_url, storage_path: image.storage_path || null }));
+    if (!existing.length && product.image_url) existing.push({ image_url: product.image_url, storage_path: null });
+    setPhotoEditorProduct(product);
+    setPhotoDraft(existing);
+    setManageOpenId(null);
+    setTypeEditorId(null);
+  }
+
+  function removePhotoDraft(index: number) {
+    setPhotoDraft(current => current.filter((_, i) => i !== index));
+  }
+
+  function addPhotoFiles(files: FileList | null) {
+    if (!files) return;
+    const accepted = Array.from(files).filter(file =>
+      ["image/jpeg", "image/png", "image/webp"].includes(file.type) && file.size <= 5 * 1024 * 1024
+    );
+    if (accepted.length !== files.length) setMessage("Only JPG, PNG, or WEBP photos up to 5MB each are allowed.");
+    setPhotoDraft(current => [...current, ...accepted].map(item =>
+      item instanceof File
+        ? { image_url: URL.createObjectURL(item), storage_path: null, file: item }
+        : item
+    ));
+  }
+
+  async function saveProductPhotos() {
+    if (!supabase || !photoEditorProduct || photoEditorProduct.seller_id !== sellerId || actionBusy) return;
+    setActionBusy(true);
+    setMessage("");
+    const product = photoEditorProduct;
+    const original = [...(product.product_images || [])];
+    const retainedPaths = new Set(photoDraft.map(photo => photo.storage_path).filter(Boolean));
+    const removed = original.filter(photo => photo.storage_path && !retainedPaths.has(photo.storage_path));
+    if (removed.length) {
+      const { error: rowError } = await supabase.from("product_images").delete()
+        .eq("product_id", product.id).eq("seller_id", sellerId)
+        .in("storage_path", removed.map(photo => photo.storage_path as string));
+      if (rowError) {
+        setActionBusy(false);
+        setMessage("Unable to remove selected photos: " + rowError.message);
+        return;
+      }
+      const { error: storageError } = await supabase.storage.from("product-images")
+        .remove(removed.map(photo => photo.storage_path as string));
+      if (storageError) {
+        setActionBusy(false);
+        setMessage("Photo records were updated, but some stored files could not be removed: " + storageError.message);
+        return;
+      }
+    }
+
+    const newRows: { image_url: string; storage_path: string; sort_order: number }[] = [];
+    for (const [index, photo] of photoDraft.entries()) {
+      if (!photo.file) continue;
+      const extension = photo.file.type === "image/png" ? "png" : photo.file.type === "image/webp" ? "webp" : "jpg";
+      const storagePath = `${sellerId}/${crypto.randomUUID()}.${extension}`;
+      const { error: uploadError } = await supabase.storage.from("product-images")
+        .upload(storagePath, photo.file, { upsert: false, contentType: photo.file.type });
+      if (uploadError) {
+        setActionBusy(false);
+        setMessage("Photo upload failed: " + uploadError.message);
+        return;
+      }
+      const { data } = supabase.storage.from("product-images").getPublicUrl(storagePath);
+      newRows.push({ image_url: data.publicUrl, storage_path: storagePath, sort_order: index });
+    }
+    if (newRows.length) {
+      const { error: insertError } = await supabase.from("product_images").insert(
+        newRows.map(row => ({ product_id: product.id, seller_id: sellerId, ...row }))
+      );
+      if (insertError) {
+        await supabase.storage.from("product-images").remove(newRows.map(row => row.storage_path));
+        setActionBusy(false);
+        setMessage("Unable to save uploaded photos: " + insertError.message);
+        return;
+      }
+    }
+    const firstPhoto = photoDraft[0];
+    const firstUrl = firstPhoto?.file
+      ? newRows.find(row => row.sort_order === photoDraft.indexOf(firstPhoto))?.image_url || null
+      : firstPhoto?.image_url || null;
+    const { error: productError } = await supabase.from("products").update({ image_url: firstUrl }).eq("id", product.id).eq("seller_id", sellerId);
+    if (productError) {
+      setActionBusy(false);
+      setMessage("Photos were uploaded, but the cover image could not be updated: " + productError.message);
+      return;
+    }
+    setProducts(current => current.map(item => item.id === product.id
+      ? { ...item, image_url: firstUrl, product_images: [
+          ...photoDraft.filter(photo => !photo.file).map((photo, index) => ({ image_url: photo.image_url, storage_path: photo.storage_path || undefined, sort_order: index })),
+          ...newRows
+        ] }
+      : item));
+    setPhotoEditorProduct(null);
+    setPhotoDraft([]);
+    setActionBusy(false);
+    setMessage("Product photos updated successfully.");
   }
 
   function openListingTypeEditor(product: Product) {
@@ -415,6 +519,25 @@ export default function MyProducts() {
         .product-info .product-brand,.product-info .seller-name{display:none!important}
         .product-info .product-status{order:0;align-self:flex-start;padding:4px 9px!important;border-radius:99px!important;font-size:10px!important;font-weight:900!important}
         .product-info .product-listing-type{order:4;align-self:flex-start;margin-top:3px!important;padding:4px 9px;border-radius:99px;background:#15803d;color:#fff;font-size:10px;font-weight:900}
+        .photo-edit-panel{margin:10px;padding:14px;border:1px solid #3b82f6;border-radius:15px;background:#0e1d35;color:#f8fafc;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+        .photo-edit-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+        .photo-edit-heading strong{display:block;font-size:17px;font-weight:900;color:#fff}
+        .photo-edit-heading small{display:block;margin-top:3px;color:#cbd5e1;font-size:12px}
+        .photo-edit-heading button,.photo-edit-item button{border:0;border-radius:50%;background:#243b5d;color:#fff;width:30px;height:30px;font-size:21px;line-height:1}
+        .photo-edit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+        .photo-edit-item{position:relative;aspect-ratio:1;min-width:0;border:1px solid #64748b;border-radius:10px;overflow:hidden;background:#1e293b}
+        .photo-edit-item img{width:100%;height:100%;object-fit:cover;display:block}
+        .photo-edit-item button{position:absolute;top:5px;right:5px;background:#7f1d1d}
+        .photo-edit-item>span{position:absolute;left:5px;bottom:5px;padding:3px 8px;border-radius:99px;background:#087cf0;color:white;font-size:10px;font-weight:800}
+        .photo-upload-tile{display:flex;aspect-ratio:1;min-width:0;align-items:center;justify-content:center;flex-direction:column;gap:4px;border:1px dashed #93c5fd;border-radius:10px;background:#142943;color:#fff;text-align:center;padding:6px;cursor:pointer}
+        .photo-upload-tile input{display:none}
+        .photo-upload-tile strong{font-size:28px;color:#93c5fd}
+        .photo-upload-tile span{font-size:12px;font-weight:800}
+        .photo-upload-tile small{font-size:9px;color:#cbd5e1}
+        .photo-edit-actions{display:flex;gap:9px;margin-top:13px}
+        .photo-edit-actions button{flex:1;min-height:42px;border-radius:10px;font-weight:850;border:1px solid #64748b;background:#142943;color:#fff}
+        .photo-edit-actions button:last-child{background:#087cf0;border-color:#087cf0}
+        .photo-edit-actions button:disabled{opacity:.55}
         .product-card-menu{position:absolute!important;right:8px!important;left:auto!important;top:8px!important;bottom:auto!important;z-index:8!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;line-height:1!important;text-align:center!important;font-size:22px!important;letter-spacing:0!important;border:1px solid #d5deea!important;border-radius:10px!important;background:#fff!important;color:#1e3a5f!important;transform:none!important}
         .product-actions{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;margin:0 10px 10px!important;min-width:0}
         .product-actions .action-button{width:100%!important;min-height:39px!important;padding:8px 9px!important;border-radius:9px!important;font-size:12px!important;font-weight:850!important}
@@ -791,8 +914,8 @@ export default function MyProducts() {
                         <span aria-hidden="true">↗</span><span><strong>View Listing</strong><small>Available after admin approval</small></span>
                       </div>
                     )}
-                    <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openProductEditor(product)}>
-                      <span aria-hidden="true">✎</span><span><strong>Edit Product</strong><small>Update details, price, sizes and photos</small></span>
+                    <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openPhotoEditor(product)}>
+                      <span aria-hidden="true">▧</span><span><strong>Edit Photos</strong><small>Add, replace, or remove product photos</small></span>
                     </button>
                     <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openListingTypeEditor(product)}>
                       <span aria-hidden="true">↻</span><span><strong>Change Status</strong><small>Switch between On-Hand and Pre-Order</small></span>
@@ -816,9 +939,7 @@ export default function MyProducts() {
                         <p>Changing the listing type sends it for admin review again.</p>
                       </div>
                     )}
-                    <button type="button" role="menuitem" className="manage-menu-item" disabled={actionBusy} onClick={() => void duplicateProduct(product)}>
-                      <span aria-hidden="true">▢</span><span><strong>Duplicate Listing</strong><small>Create a Pending copy of this product</small></span>
-                    </button>
+
                     {product.status === "rejected" && (
                       <Link role="menuitem" className="manage-menu-item" href="/support" onClick={() => setManageOpenId(null)}>
                         <span aria-hidden="true">ⓘ</span><span><strong>Get Rejection Help</strong><small>Contact Support about this rejected listing</small></span>
@@ -828,6 +949,32 @@ export default function MyProducts() {
                       <span aria-hidden="true">⌫</span><span><strong>Delete Product</strong><small>Permanently remove this listing</small></span>
                     </button>
                   </div>
+                )}
+
+                {photoEditorProduct?.id === product.id && (
+                  <section className="photo-edit-panel">
+                    <div className="photo-edit-heading">
+                      <div><strong>Edit Photos</strong><small>Add, replace, or remove product photos</small></div>
+                      <button type="button" onClick={() => { setPhotoEditorProduct(null); setPhotoDraft([]); }}>×</button>
+                    </div>
+                    <div className="photo-edit-grid">
+                      {photoDraft.map((photo, index) => (
+                        <div className="photo-edit-item" key={photo.storage_path || photo.image_url}>
+                          <img src={photo.image_url} alt={`Product photo ${index + 1}`} />
+                          <button type="button" aria-label="Remove photo" onClick={() => removePhotoDraft(index)}>×</button>
+                          {index === 0 && <span>Cover</span>}
+                        </div>
+                      ))}
+                      <label className="photo-upload-tile">
+                        <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={event => { addPhotoFiles(event.target.files); event.currentTarget.value = ""; }} />
+                        <strong>＋</strong><span>Upload Photo</span><small>JPG, PNG, WEBP · Max 5MB</small>
+                      </label>
+                    </div>
+                    <div className="photo-edit-actions">
+                      <button type="button" onClick={() => { setPhotoEditorProduct(null); setPhotoDraft([]); }}>Cancel</button>
+                      <button type="button" disabled={actionBusy} onClick={() => void saveProductPhotos()}>{actionBusy ? "Saving..." : "Save Photos"}</button>
+                    </div>
+                  </section>
                 )}
 
                 {editing?.id === product.id && (
