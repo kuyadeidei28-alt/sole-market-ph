@@ -618,28 +618,9 @@ export default function Home() {
                 aria-label="Search by image"
                 title="Search by image"
               >
-                <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-                  <defs>
-                    <linearGradient id="viceSunset" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stopColor="#ffdb54" />
-                      <stop offset=".52" stopColor="#ff8b48" />
-                      <stop offset="1" stopColor="#ff3e9b" />
-                    </linearGradient>
-                    <linearGradient id="viceSky" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stopColor="#25105d" />
-                      <stop offset=".55" stopColor="#a000a8" />
-                      <stop offset="1" stopColor="#ff4b82" />
-                    </linearGradient>
-                  </defs>
-                  <rect x="1" y="1" width="62" height="62" rx="13" fill="url(#viceSky)" />
-                  <circle cx="32" cy="25" r="15" fill="url(#viceSunset)" />
-                  <path d="M17 23h30M18 28h28M21 33h22" stroke="#a41491" strokeWidth="2.2" />
-                  <path d="M3 47h8V35h5v12h4V39h5v8h7V33h5v14h4V38h5v9h5V34h5v13h5v13H3z" fill="#171047" />
-                  <path d="M9 36c1-8 4-13 8-17-1 5-1 8 0 11 2-4 5-7 9-9-3 4-5 8-5 13h-3c0-4-2-7-5-9 1 4 1 7 0 11z" fill="#100b39" />
-                  <path d="M55 36c-1-8-4-13-8-17 1 5 1 8 0 11-2-4-5-7-9-9 3 4 5 8 5 13h3c0-4 2-7 5-9-1 4-1 7 0 11z" fill="#100b39" />
-                  <path d="M20 28a3.5 3.5 0 0 1 3.5-3.5h4l2-3h5l2 3h4A3.5 3.5 0 0 1 44 28v9a3.5 3.5 0 0 1-3.5 3.5h-17A3.5 3.5 0 0 1 20 37z" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="32" cy="32.5" r="4.1" fill="none" stroke="#fff" strokeWidth="2.2" />
-                  <path d="M4 51h56" stroke="#36eaff" strokeWidth="1.2" opacity=".9" />
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H8l1.35-1.7h5.3L16 5h1.5A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
               </button>
             </div>
