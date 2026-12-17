@@ -51,25 +51,25 @@ export default function SellerProfilePage() {
   return (
     <main className="seller-profile-page">
       <style jsx>{`
-        .seller-profile-page{min-height:100vh;padding:18px;box-sizing:border-box;background:radial-gradient(ellipse at 90% 0%,rgba(126,34,206,.22),transparent 38%),linear-gradient(145deg,#050d1c,#0b1730 60%,#10102c);color:#f8fafc;font-family:Arial,sans-serif}
+        .seller-profile-page{min-height:100vh;padding:18px;box-sizing:border-box;background:#f5f7fb;color:#172033;font-family:Arial,sans-serif}
         .profile-shell{max-width:900px;margin:0 auto}
-        .profile-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px;padding:12px 15px;border-radius:14px;background:#10213b}
-        .brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:#050b18;font-weight:900}
-        .brand-name{font-size:17px;font-weight:900;white-space:nowrap}.brand-name span{color:#60a5fa}
-        .brand-divider{color:#94a3b8}.brand-section{font-size:15px;color:#e2e8f0}
-        .back-link{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:10px 14px;border:1px solid #a855f7;border-radius:999px;background:rgba(88,28,135,.2);color:#f3e8ff;text-decoration:none;font-size:13px;font-weight:800}
+        .profile-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px;padding:12px 15px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+        .brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:#111827;color:#fff;font-weight:900}
+        .brand-name{font-size:17px;font-weight:900;white-space:nowrap;color:#172033}.brand-name span{color:#087cf0}
+        .brand-divider{color:#94a3b8}.brand-section{font-size:15px;color:#64748b}
+        .back-link{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:10px 14px;border:1px solid #bfdbfe;border-radius:999px;background:#eff6ff;color:#0754bd;text-decoration:none;font-size:13px;font-weight:800}
         h1{margin:0 0 16px;font-size:25px}
-        .profile-card,.details-card{border:1px solid #8b5cf6;border-radius:20px;background:linear-gradient(120deg,rgba(27,20,54,.98),rgba(15,23,48,.98));box-shadow:0 12px 28px rgba(0,0,0,.2)}
+        .profile-card,.details-card{border:1px solid #e2e8f0;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.06)}
         .profile-card{display:flex;align-items:center;gap:18px;padding:20px;margin-bottom:16px}
-        .avatar{display:grid;place-items:center;flex:0 0 88px;width:88px;height:88px;overflow:hidden;border:3px solid #a78bfa;border-radius:50%;background:#312e81;font-size:30px;font-weight:900}
+        .avatar{display:grid;place-items:center;flex:0 0 88px;width:88px;height:88px;overflow:hidden;border:3px solid #bfdbfe;border-radius:50%;background:#eff6ff;color:#0754bd;font-size:30px;font-weight:900}
         .avatar img{width:100%;height:100%;object-fit:cover}
-        .profile-card h2{margin:0 0 8px;font-size:25px}.profile-card p{margin:4px 0;color:#dbe4f4;font-size:14px}
-        .eyebrow{margin-bottom:5px;color:#c4b5fd;font-size:10px;font-weight:900;letter-spacing:1.2px}
-        .details-card{padding:17px 18px}.details-card h2{margin:0 0 12px;font-size:18px}
+        .profile-card h2{margin:0 0 8px;font-size:25px;color:#172033}.profile-card p{margin:4px 0;color:#64748b;font-size:14px}
+        .eyebrow{margin-bottom:5px;color:#0754bd;font-size:10px;font-weight:900;letter-spacing:1.2px}
+        .details-card{padding:17px 18px}.details-card h2{margin:0 0 12px;font-size:18px;color:#172033}
         .detail-row{display:grid;grid-template-columns:minmax(110px, .8fr) 1.4fr;gap:12px;padding:10px 0;border-top:1px solid rgba(148,163,184,.18);font-size:13px;overflow-wrap:anywhere}
-        .detail-row span:first-child{color:#aebbd0}.detail-row a{color:#93c5fd;text-decoration:none;overflow-wrap:anywhere}
-        .profile-bio{margin:0 0 14px;padding:13px;border:1px solid rgba(148,163,184,.2);border-radius:12px;color:#dbe4f4;font-size:13px;line-height:1.55;white-space:pre-wrap}
-        .profile-error{padding:12px;border-radius:10px;background:#451a1a;color:#fecaca}
+        .detail-row span:first-child{color:#64748b}.detail-row strong{color:#172033}.detail-row a{color:#0754bd;text-decoration:none;overflow-wrap:anywhere}
+        .profile-bio{margin:0 0 14px;padding:13px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;color:#475569;font-size:13px;line-height:1.55;white-space:pre-wrap}
+        .profile-error{padding:12px;border-radius:10px;background:#fef2f2;color:#b91c1c}
         @media(max-width:560px){.seller-profile-page{padding:13px}.profile-brand{gap:8px;padding:10px}.brand-name{font-size:14px}.brand-section{font-size:12px}.profile-card{gap:13px;padding:15px}.avatar{flex-basis:72px;width:72px;height:72px}.profile-card h2{font-size:21px}.detail-row{grid-template-columns:1fr;gap:4px;padding:9px 0}}
       `}</style>
       <div className="profile-shell">
