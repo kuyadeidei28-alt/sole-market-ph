@@ -88,6 +88,9 @@ export default function MyProducts() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [manageOpenId, setManageOpenId] = useState<string | null>(null);
+  const [productToolsProduct, setProductToolsProduct] = useState<Product | null>(null);
+  const [productToolsTab, setProductToolsTab] = useState<"image" | "text">("image");
+  const [productTextCopied, setProductTextCopied] = useState(false);
   const [typeEditorId, setTypeEditorId] = useState<string | null>(null);
   const [typeDraft, setTypeDraft] = useState<"on_hand" | "pre_order">("on_hand");
   const [etaDraft, setEtaDraft] = useState("");
@@ -341,6 +344,39 @@ export default function MyProducts() {
     setManageOpenId(null);
     setMessage("Product duplicated as a new Pending listing. Review it before resubmission.");
     await loadProducts();
+  }
+
+  function buildProductCaption(product: Product) {
+    const sizeLines = getSizeGroups(product.size).map(group => {
+      const label = group.label.toLowerCase().includes("men") ? "Men's" : group.label.toLowerCase().includes("women") ? "Women's" : group.label;
+      return group.values.length ? `${label}: ${group.values.join(" | ")}` : "";
+    }).filter(Boolean);
+    return [
+      `🔥 ${product.title}`,
+      product.brand ? `Brand: ${product.brand}` : "",
+      "",
+      `💰 Price: ₱${Number(product.price).toLocaleString("en-PH")}`,
+      product.srp_price ? `🏷️ SRP: ₱${Number(product.srp_price).toLocaleString("en-PH")}` : "",
+      "",
+      "📏 SIZE AVAILABLE",
+      ...sizeLines,
+      "",
+      product.listing_type === "pre_order" ? "📦 PRE-ORDER" : "✅ ON-HAND",
+      product.listing_type === "pre_order" && product.estimated_arrival ? `Estimated Arrival: ${new Date(product.estimated_arrival + "T00:00:00").toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" })}` : "",
+      "",
+      "📩 Message seller for orders and inquiries!"
+    ].filter((line, index, arr) => line !== "" || (index > 0 && arr[index - 1] !== "")).join("\n");
+  }
+
+  async function copyGeneratedProductText() {
+    if (!productToolsProduct) return;
+    try {
+      await navigator.clipboard.writeText(buildProductCaption(productToolsProduct));
+      setProductTextCopied(true);
+      window.setTimeout(() => setProductTextCopied(false), 2200);
+    } catch {
+      setProductTextCopied(false);
+    }
   }
 
   async function copyCollectionLink() {
@@ -1249,6 +1285,14 @@ export default function MyProducts() {
                     {editing?.id === product.id ? "✕ Close Editor" : "✎ Edit Product"}
                   </button>
                   <button
+                    className="action-button"
+                    type="button"
+                    onClick={() => { setProductToolsProduct(product); setProductToolsTab("image"); setProductTextCopied(false); setManageOpenId(null); }}
+                    style={{background:"linear-gradient(135deg,#7e22ce,#5b21b6)",color:"#fff",border:"1px solid #a855f7"}}
+                  >
+                    ▧ Copy Product
+                  </button>
+                  <button
                     className="action-button manage-product-action"
                     onClick={() => setManageOpenId(current => current === product.id ? null : product.id)}
                     type="button"
@@ -1412,6 +1456,46 @@ export default function MyProducts() {
           </div>
         )}
 
+      {productToolsProduct && typeof document !== "undefined" && createPortal(
+        <div onClick={() => setProductToolsProduct(null)} style={{position:"fixed",inset:0,zIndex:99999,background:"rgba(3,7,18,.82)",backdropFilter:"blur(8px)",display:"flex",alignItems:"center",justifyContent:"center",padding:"16px",overflowY:"auto"}}>
+          <section role="dialog" aria-modal="true" aria-label="Product tools" onClick={event => event.stopPropagation()} style={{width:"min(960px,100%)",maxHeight:"92vh",overflowY:"auto",border:"1px solid #a855f7",borderRadius:22,background:"linear-gradient(145deg,#171333,#0b1022)",color:"#f8fafc",boxShadow:"0 24px 80px rgba(0,0,0,.55)",padding:18}}>
+            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,marginBottom:16}}>
+              <div style={{display:"flex",alignItems:"center",gap:10,fontSize:20,fontWeight:900}}>◇ Product Tools</div>
+              <button type="button" onClick={() => setProductToolsProduct(null)} aria-label="Close Product Tools" style={{border:0,background:"transparent",color:"#fff",fontSize:28,cursor:"pointer"}}>×</button>
+            </div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10,marginBottom:16}}>
+              <button type="button" onClick={() => setProductToolsTab("image")} style={{padding:"12px 8px",borderRadius:12,border:productToolsTab==="image"?"1px solid #c084fc":"1px solid #6b4b9b",background:productToolsTab==="image"?"linear-gradient(135deg,#7e22ce,#5b21b6)":"#17152b",color:"#fff",fontWeight:800}}>▧ Product Image</button>
+              <button type="button" onClick={() => setProductToolsTab("text")} style={{padding:"12px 8px",borderRadius:12,border:productToolsTab==="text"?"1px solid #c084fc":"1px solid #6b4b9b",background:productToolsTab==="text"?"linear-gradient(135deg,#7e22ce,#5b21b6)":"#17152b",color:"#fff",fontWeight:800}}>▤ Product Text</button>
+            </div>
+            {productToolsTab === "text" ? (
+              <div style={{border:"1px solid #a855f7",borderRadius:16,padding:14,background:"#101329"}}>
+                <div style={{fontWeight:900,fontSize:17,marginBottom:10}}>Generated Caption (Copy Text)</div>
+                <pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",fontFamily:"inherit",fontSize:15,lineHeight:1.65,margin:0,padding:14,borderRadius:12,background:"#080d1d",border:"1px solid #3b3157",color:"#f8fafc"}}>{buildProductCaption(productToolsProduct)}</pre>
+                <button type="button" onClick={() => void copyGeneratedProductText()} style={{width:"100%",marginTop:14,padding:14,border:0,borderRadius:12,background:"linear-gradient(135deg,#9333ea,#6b21a8)",color:"#fff",fontWeight:900,fontSize:16,cursor:"pointer"}}>▣ {productTextCopied ? "Copied!" : "Copy Text"}</button>
+              </div>
+            ) : (
+              <div style={{border:"1px solid #a855f7",borderRadius:16,padding:14,background:"#101329"}}>
+                <div style={{fontWeight:900,fontSize:17,marginBottom:10}}>Product Image Preview</div>
+                <div style={{maxWidth:520,margin:"0 auto",borderRadius:14,overflow:"hidden",background:"#fff",color:"#111827",textAlign:"center",padding:"18px 16px 14px",border:"5px solid #6b21a8",backgroundImage:"linear-gradient(135deg,#fff 0%,#f8fafc 72%,#ede9fe 100%)"}}>
+                  <div style={{fontSize:"clamp(24px,5vw,42px)",fontWeight:1000,fontStyle:"italic",letterSpacing:-1}}>{productToolsProduct.title}</div>
+                  {productToolsProduct.image_url && <img src={productToolsProduct.image_url} alt={productToolsProduct.title} crossOrigin="anonymous" style={{width:"100%",height:230,objectFit:"contain",display:"block",margin:"8px auto"}} />}
+                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginTop:10}}>
+                    <div style={{background:"#5b21b6",color:"#fff",padding:8,fontWeight:900}}>PRICE<br/><span style={{fontSize:24,color:"#ffdf00"}}>₱{Number(productToolsProduct.price).toLocaleString("en-PH")}</span></div>
+                    {productToolsProduct.srp_price ? <div style={{background:"#111827",color:"#fff",padding:8,fontWeight:900}}>SRP<br/><span style={{fontSize:22,textDecoration:"line-through"}}>₱{Number(productToolsProduct.srp_price).toLocaleString("en-PH")}</span></div> : <div style={{background:"#111827",color:"#fff",padding:8,fontWeight:900,display:"grid",placeItems:"center"}}>SOLE EVERYDAY</div>}
+                  </div>
+                  <div style={{marginTop:12,fontWeight:900,color:"#5b21b6",letterSpacing:1}}>SIZE AVAILABLE</div>
+                  <div style={{marginTop:6,fontSize:14,fontWeight:800}}>{getSizeGroups(productToolsProduct.size).map(group => `${group.label}: ${group.values.join(" · ")}`).join("  |  ")}</div>
+                  <div style={{display:"inline-block",marginTop:14,padding:"8px 24px",borderRadius:30,background:productToolsProduct.listing_type==="pre_order"?"#16a34a":"#15803d",color:"#fff",fontWeight:900}}>{productToolsProduct.listing_type==="pre_order"?"PRE-ORDER":"ON-HAND"}</div>
+                  <div style={{marginTop:14,fontSize:10,color:"#475569"}}> <span style={{display:"inline-block",borderRadius:5,background:"#050b18",color:"#fff",padding:"4px 7px",fontWeight:900}}>SM</span> </div>
+                </div>
+                <p style={{fontSize:12,color:"#cbd5e1",lineHeight:1.5,marginBottom:0}}>Preview uses the current product photo and listing details. Image download/export will be added after the poster layout is finalized.</p>
+                <button type="button" onClick={() => setProductToolsTab("text")} style={{width:"100%",marginTop:12,padding:13,border:"1px solid #a855f7",borderRadius:12,background:"#21133d",color:"#fff",fontWeight:900,cursor:"pointer"}}>Go to Copy Text →</button>
+              </div>
+            )}
+          </section>
+        </div>,
+        document.body
+      )}
       </main>
     </div>
   );
