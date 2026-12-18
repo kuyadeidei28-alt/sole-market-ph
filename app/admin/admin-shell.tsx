@@ -51,6 +51,13 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     { href: "/admin/announcements", label: "Updates", icon: "◉" },
   ];
   const showActivityTabs = activityItems.some((item) => pathname.startsWith(item.href));
+  const [adminRole, setAdminRole] = useState<string>("loading");
+  const visibleDesktopGroups = adminRole === "verification"
+    ? [{ label: "SELLER OPERATIONS", items: [{ href: "/admin/verifications", label: "Seller Verification", icon: "✓" }] }]
+    : desktopGroups;
+  const visibleMobileItems = adminRole === "verification"
+    ? [{ href: "/admin/verifications", label: "Seller Verifications", short: "Verify", icon: "✓" }]
+    : mobileItems;
   const [isStandalone, setIsStandalone] = useState(false);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstallBanner, setShowInstallBanner] = useState(false);
@@ -66,7 +73,11 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       if (!active) return;
       if (error || isAdmin !== true) { router.replace("/dashboard"); return; }
       const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-      if (active && aal?.currentLevel !== "aal2") router.replace("/admin/security");
+      if (active && aal?.currentLevel !== "aal2") { router.replace("/admin/security"); return; }
+      const { data: role } = await supabase.rpc("admin_get_current_role");
+      if (!active) return;
+      setAdminRole(typeof role === "string" ? role : "owner");
+      if (role === "verification" && pathname !== "/admin/verifications") router.replace("/admin/verifications");
     }
     void enforceAdminMfa();
     return () => { active = false; };
@@ -113,7 +124,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <span><strong>SOLE MARKET PH</strong><small>ADMIN WORKSPACE</small></span>
         </Link>
         <nav className="admin-nav" aria-label="Admin navigation">
-          {desktopGroups.map((group) => <div className="admin-nav-group" key={group.label}>
+          {visibleDesktopGroups.map((group) => <div className="admin-nav-group" key={group.label}>
             <div className="admin-nav-label">{group.label}</div>
             {group.items.map((item) => {
               const active = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
@@ -157,7 +168,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       <div className="admin-main">
         <header className="admin-topbar">
           <div className="admin-topbar-title"><span className="admin-topbar-eyebrow">SOLE MARKET PH</span><strong>Management Console</strong></div>
-          <div className="admin-topbar-actions"><span className="admin-secure-label"><i /> Secure admin access</span><Link href="/admin">Dashboard</Link></div>
+          <div className="admin-topbar-actions"><span className="admin-secure-label"><i /> Secure admin access</span><Link href={adminRole === "verification" ? "/admin/verifications" : "/admin"}>{adminRole === "verification" ? "Seller Verification" : "Dashboard"}</Link></div>
         </header>
         {showActivityTabs && <nav className="admin-activity-tabs" aria-label="Activity sections">
           {activityItems.map((item) => {
@@ -169,7 +180,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         </nav>}
         <main className="admin-content">{children}</main>
         <nav className="admin-mobile-nav" aria-label="Admin mobile navigation">
-          {mobileItems.map((item) => {
+          {visibleMobileItems.map((item) => {
             const active = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
             return <Link key={item.href} href={item.href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>
               <span>{item.icon}</span><small>{item.short}</small>
