@@ -307,3 +307,23 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.admin_list_seller_verification_history(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.admin_list_seller_verification_history(uuid) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.admin_list_verification_team()
+RETURNS TABLE (user_id uuid, display_name text, email text, status text)
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
+AS $$
+BEGIN
+ IF auth.uid() IS NULL OR NOT private.has_admin_permission('verifications.review') THEN
+   RAISE EXCEPTION 'Not authorized';
+ END IF;
+ RETURN QUERY
+ SELECT a.user_id, coalesce(p.display_name,u.email), u.email, a.status
+ FROM private.admin_role_assignments a
+ JOIN auth.users u ON u.id = a.user_id
+ LEFT JOIN public.profiles p ON p.id = a.user_id
+ WHERE a.role = 'verification'
+ ORDER BY a.created_at;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.admin_list_verification_team() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_list_verification_team() TO authenticated;
