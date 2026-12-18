@@ -120,6 +120,9 @@ DECLARE
   v_assigned uuid;
   v_admin_created_at timestamptz;
 BEGIN
+  PERFORM 1 FROM private.seller_verification_assignment_state
+    WHERE singleton = true FOR UPDATE;
+
   SELECT array_agg(a.user_id ORDER BY a.created_at,a.user_id)
     INTO v_admins
   FROM private.admin_role_assignments a
