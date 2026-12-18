@@ -10,7 +10,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 type SellerProfile = {
-  display_name: string | null; location: string | null; bio: string | null; messenger_url: string | null; avatar_url: string | null; video_call_open: boolean | null; vouch_verification_open: boolean | null;
+  display_name: string | null; location: string | null; bio: string | null; messenger_url: string | null; avatar_url: string | null; cover_image_url: string | null; contact_phone: string | null; video_call_open: boolean | null; vouch_verification_open: boolean | null;
 };
 
 type Product = {
@@ -92,6 +92,7 @@ export default function MyProducts() {
   const [message, setMessage] = useState("");
   const [sellerId, setSellerId] = useState("");
   const [sellerProfile, setSellerProfile] = useState<SellerProfile | null>(null);
+  const [coverBusy, setCoverBusy] = useState(false);
   const [copyNotice, setCopyNotice] = useState("");
   const [sellerReminderOpen, setSellerReminderOpen] = useState(false);
   const [editing, setEditing] = useState<Product | null>(null);
@@ -129,7 +130,7 @@ export default function MyProducts() {
     }
 
     setSellerId(user.id);
-    const { data: profile } = await supabase.from("profiles").select("display_name,location,bio,messenger_url,avatar_url,video_call_open,vouch_verification_open").eq("id", user.id).maybeSingle();
+    const { data: profile } = await supabase.from("profiles").select("display_name,location,bio,messenger_url,avatar_url,cover_image_url,contact_phone,video_call_open,vouch_verification_open").eq("id", user.id).maybeSingle();
     setSellerProfile((profile || null) as SellerProfile | null);
 
     const { data, error } = await supabase
@@ -146,6 +147,34 @@ export default function MyProducts() {
 
     setLoading(false);
   }, [router]);
+
+  async function uploadSellerCover(file: File) {
+    if (!supabase || !sellerId || coverBusy) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      setMessage("Choose a JPG, PNG, or WEBP cover photo up to 5MB.");
+      return;
+    }
+    setCoverBusy(true);
+    setMessage("");
+    try {
+      const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+      const path = `${sellerId}/cover.${extension}`;
+      const { error: uploadError } = await supabase.storage.from("seller-avatars").upload(path, file, {
+        upsert: true, contentType: file.type, cacheControl: "3600"
+      });
+      if (uploadError) throw uploadError;
+      const { data } = supabase.storage.from("seller-avatars").getPublicUrl(path);
+      const { error: profileError } = await supabase.from("profiles")
+        .update({ cover_image_url: data.publicUrl }).eq("id", sellerId);
+      if (profileError) throw profileError;
+      setSellerProfile(current => current ? { ...current, cover_image_url: data.publicUrl } : current);
+      setMessage("Seller cover photo updated successfully.");
+    } catch (uploadError) {
+      setMessage(uploadError instanceof Error ? uploadError.message : "Unable to update the cover photo. Please try again.");
+    } finally {
+      setCoverBusy(false);
+    }
+  }
 
   useEffect(() => {
     void loadProducts();
@@ -636,6 +665,19 @@ export default function MyProducts() {
         .seller-brandbar .seller-top-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0;margin-left:auto;flex:0 0 auto}
         .seller-brandbar .seller-top-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border:1px solid #a855f7;border-radius:11px;background:#7e22ce;color:#fff;text-decoration:none;font-size:13px;font-weight:850;line-height:1.2;white-space:nowrap;box-shadow:0 5px 14px rgba(126,34,206,.24);flex:0 0 auto}
         .seller-brandbar .seller-top-actions a:hover{background:#9333ea;border-color:#c084fc}
+        .seller-cover-card{width:100%;box-sizing:border-box;margin:0 auto 12px;border:1.5px solid rgba(168,85,247,.78);border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#171333 0%,#24134d 58%,#151d40 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 9px 24px rgba(0,0,0,.2)}
+        .seller-cover-photo{position:relative;width:100%;height:clamp(190px,23vw,310px);background-color:#1c1035;background-image:radial-gradient(ellipse at 72% 40%,rgba(147,51,234,.55),transparent 42%),linear-gradient(120deg,#10091f,#2c1451 54%,#111a35);background-position:center;background-size:cover;background-repeat:no-repeat}
+        .seller-cover-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,18,.12),transparent 48%,rgba(5,4,18,.22));pointer-events:none}
+        .seller-cover-actions{position:absolute;z-index:2;right:14px;top:12px;display:flex;flex-direction:column;align-items:stretch;gap:7px}
+        .seller-cover-file{display:none}
+        .seller-cover-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:6px 10px;border:1px solid rgba(216,180,254,.55);border-radius:9px;background:rgba(12,8,28,.58);color:#f8fafc;text-decoration:none;font-size:11px;line-height:1.2;font-weight:750;white-space:nowrap;cursor:pointer;backdrop-filter:blur(7px);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+        .seller-cover-action:hover{background:rgba(91,33,182,.7);border-color:#c084fc}.seller-cover-action:disabled{opacity:.6;cursor:wait}
+        .seller-profile-body{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 16px 15px;margin-top:-42px;text-align:center}
+        .seller-profile-avatar{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 86px;width:86px;height:86px;border:4px solid #a78bfa;border-radius:50%;overflow:hidden;background:#312e81;box-shadow:0 0 0 4px rgba(168,85,247,.12)}
+        .seller-profile-avatar img{display:block;width:100%;height:100%;object-fit:cover}.seller-profile-avatar span{color:#fff;font-size:30px;font-weight:900}
+        .seller-profile-body h2{margin:0;color:#fff;font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+        .seller-profile-meta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 16px;max-width:100%;color:#e2e8f0;font-size:13px;line-height:1.4}
+        .seller-profile-meta>span,.seller-profile-meta>a{display:inline-flex;align-items:center;gap:6px;color:#e2e8f0;text-decoration:none}.seller-profile-meta>span>span,.seller-profile-meta>a>span{color:#c084fc;font-size:16px;font-weight:900}.seller-profile-meta>a:hover{color:#fff;text-decoration:underline}
         .seller-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 13px}
         .seller-header-row .page-heading{margin:0;color:#f8fafc;font-size:32px;line-height:1.15}
         .seller-header-row .page-subtitle{margin:5px 0 0;color:#aebbd0;font-size:14px;line-height:1.4}
@@ -1112,6 +1154,17 @@ export default function MyProducts() {
           .seller-brandbar>.seller-top-actions{flex-basis:66%!important;width:66%!important;max-width:66%!important;gap:4px!important}
           .seller-brandbar>.seller-top-actions>a.top-dashboard-button,.seller-brandbar>.seller-top-actions>a.top-post-button{min-height:36px!important;padding:4px 2px!important;font-size:8px!important}
         }
+        @media(max-width:700px){
+          .seller-cover-card{border-radius:16px;margin-bottom:12px}
+          .seller-cover-photo{height:clamp(150px,42vw,205px)}
+          .seller-cover-actions{right:9px;top:9px;gap:6px}
+          .seller-cover-action{min-height:28px;padding:5px 8px;font-size:10px;border-radius:8px}
+          .seller-profile-body{margin-top:-31px;padding:0 12px 13px;gap:5px}
+          .seller-profile-avatar{width:66px;height:66px;flex-basis:66px;border-width:2px}
+          .seller-profile-avatar span{font-size:24px}
+          .seller-profile-body h2{font-size:clamp(21px,6vw,26px)}
+          .seller-profile-meta{gap:5px 10px;font-size:11px}
+        }
       `}</style>
 
       {mobileMenuOpen && (
@@ -1207,40 +1260,36 @@ export default function MyProducts() {
       </aside>
 
       <main className="seller-main">
-                <Link
-          href="/seller-profile"
-          aria-label="View seller profile"
-          style={{
-            display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center",
-            width:"100%", boxSizing:"border-box", margin:"0 auto 12px", padding:"14px 16px 16px",
-            gap:"7px", border:"2px solid #a855f7", borderRadius:"20px",
-            background:"linear-gradient(145deg,#171333 0%,#24134d 58%,#151d40 100%)",
-            boxShadow:"inset 0 1px 0 rgba(255,255,255,.07),0 9px 24px rgba(0,0,0,.2)",
-            color:"#f8fafc", textDecoration:"none", textAlign:"center", overflow:"visible"
-          }}
-        >
-          <div style={{display:"flex",alignItems:"center",justifyContent:"center",width:"100%",marginBottom:"2px"}}>
-            <div style={{
-              display:"grid",placeItems:"center",flex:"0 0 86px",width:"86px",height:"86px",
-              border:"4px solid #a78bfa",borderRadius:"50%",overflow:"hidden",background:"#312e81",
-              boxShadow:"0 0 0 4px rgba(168,85,247,.12)"
-            }}>
-              {sellerProfile?.avatar_url
-                ? <img src={sellerProfile.avatar_url} alt="Your seller profile" style={{display:"block",width:"100%",height:"100%",objectFit:"cover"}} />
-                : <span style={{color:"#fff",fontSize:"30px",fontWeight:900}}>{(sellerProfile?.display_name || "S").slice(0,1).toUpperCase()}</span>}
+        <section className="seller-cover-card" aria-label="Seller profile">
+          <div className="seller-cover-photo" style={sellerProfile?.cover_image_url ? { backgroundImage: `url("${sellerProfile.cover_image_url}")` } : undefined}>
+            <div className="seller-cover-actions">
+              <input
+                className="seller-cover-file"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                aria-label="Choose seller cover photo"
+                onChange={event => { const file = event.currentTarget.files?.[0]; if (file) void uploadSellerCover(file); event.currentTarget.value = ""; }}
+              />
+              <button type="button" className="seller-cover-action" disabled={coverBusy} onClick={() => {
+                const input = document.querySelector<HTMLInputElement>(".seller-cover-file");
+                input?.click();
+              }}><span aria-hidden="true">▧</span> {coverBusy ? "Uploading…" : "Change Cover"}</button>
+              <Link href="/settings" className="seller-cover-action"><span aria-hidden="true">✎</span> Edit Profile</Link>
             </div>
           </div>
-          <h2 style={{
-            display:"block",position:"static",visibility:"visible",opacity:1,margin:"1px 0 0",padding:0,
-            color:"#ffffff",fontSize:"clamp(24px,3vw,32px)",fontWeight:900,lineHeight:1.15,textAlign:"center",overflowWrap:"anywhere"
-          }}>{sellerProfile?.display_name || "SOLE MARKET PH Seller"}</h2>
-          <div style={{
-            display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"center",gap:"8px",
-            maxWidth:"100%",margin:"1px 0 0",color:"#e2e8f0",fontSize:"14px",lineHeight:1.4,textAlign:"center"
-          }}>
-            <span style={{color:"#e2e8f0"}}>⌖ {sellerProfile?.location || "Location not set"}</span>
+          <div className="seller-profile-body">
+            <div className="seller-profile-avatar">
+              {sellerProfile?.avatar_url
+                ? <img src={sellerProfile.avatar_url} alt="Your seller profile" />
+                : <span>{(sellerProfile?.display_name || "S").slice(0,1).toUpperCase()}</span>}
+            </div>
+            <h2>{sellerProfile?.display_name || "SOLE MARKET PH Seller"}</h2>
+            <div className="seller-profile-meta">
+              <span><span aria-hidden="true">⌖</span> {sellerProfile?.location || "Location not set"}</span>
+              {sellerProfile?.contact_phone && <a href={`tel:${sellerProfile.contact_phone.replace(/[^+\\d]/g, "")}`}><span aria-hidden="true">☎</span> {sellerProfile.contact_phone}</a>}
+            </div>
           </div>
-        </Link>
+        </section>
 
         <section className={sellerReminderOpen ? "seller-reminder is-open" : "seller-reminder"}>
           <button
