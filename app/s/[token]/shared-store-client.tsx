@@ -419,7 +419,6 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         .shared-product-info h3{font-size:12px}
         .shared-product-info strong{font-size:15px}
       }
-    `}
       /* Final cover-profile layout overrides: keep the banner full width and controls discreet. */
       .shared-seller-banner{display:block!important;max-width:1400px!important;margin:0 auto 20px!important;padding:0 0 15px!important;border:1px solid rgba(168,85,247,.78)!important;border-radius:20px!important;background:linear-gradient(100deg,#171126,#0f172a)!important;overflow:hidden!important}
       .shared-cover-photo{display:block!important;width:100%!important;height:clamp(190px,23vw,310px)!important;grid-column:auto!important}
@@ -438,6 +437,8 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         .shared-seller-reminder{margin:10px 12px 0!important;padding:10px 11px!important;font-size:10px!important}
       }
 
+
+    `}
     </style>
   </main>;
 }
