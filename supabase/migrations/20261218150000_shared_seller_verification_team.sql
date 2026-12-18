@@ -77,6 +77,22 @@ BEGIN
   RETURN NEW;
 END;
 $$;
+CREATE OR REPLACE FUNCTION private.capture_seller_verification_submission()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
+AS $
+BEGIN
+  INSERT INTO private.seller_verification_review_history
+    (verification_id,seller_id,application_version,action,new_status,actor_id,created_at)
+  VALUES (NEW.id,NEW.seller_id,1,'submitted',NEW.status,NEW.seller_id,NEW.created_at);
+  RETURN NEW;
+END;
+$;
+DROP TRIGGER IF EXISTS seller_verification_submission_history ON public.seller_verifications;
+CREATE TRIGGER seller_verification_submission_history
+AFTER INSERT ON public.seller_verifications
+FOR EACH ROW EXECUTE FUNCTION private.capture_seller_verification_submission();
+REVOKE ALL ON FUNCTION private.capture_seller_verification_submission() FROM PUBLIC, anon, authenticated;
+
 DROP TRIGGER IF EXISTS seller_verification_reapplication_history ON public.seller_verifications;
 CREATE TRIGGER seller_verification_reapplication_history
 BEFORE UPDATE OF status ON public.seller_verifications
@@ -98,6 +114,17 @@ REVOKE ALL ON FUNCTION public.is_sole_market_admin_identity() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.is_sole_market_admin_identity() TO authenticated;
 
 -- Owner can assign a registered account to the verification-only team.
+CREATE OR REPLACE FUNCTION public.admin_get_current_role()
+RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path = ''
+AS $
+  SELECT a.role FROM private.admin_role_assignments a
+  WHERE a.user_id = auth.uid() AND a.status = 'active'
+    AND coalesce(auth.jwt() ->> 'aal', 'aal1') = 'aal2'
+  LIMIT 1;
+$;
+REVOKE ALL ON FUNCTION public.admin_get_current_role() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_get_current_role() TO authenticated;
+
 CREATE OR REPLACE FUNCTION public.admin_assign_verification_admin(p_email text)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
 AS $$
@@ -107,7 +134,7 @@ BEGIN
     RAISE EXCEPTION 'Not authorized';
   END IF;
   SELECT u.id INTO v_user_id FROM auth.users u
-  WHERE lower(u.email) = lower(trim(p_email))
+  WHERE lower(u.email) = lower(trim(p_email)) AND u.email_confirmed_at IS NOT NULL
   LIMIT 1;
   IF v_user_id IS NULL THEN RAISE EXCEPTION 'No registered account found for that email'; END IF;
   IF EXISTS (SELECT 1 FROM private.admin_role_assignments a WHERE a.user_id = v_user_id AND a.role = 'owner' AND a.status = 'active') THEN
