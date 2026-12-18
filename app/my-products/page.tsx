@@ -158,7 +158,7 @@ export default function MyProducts() {
     setMessage("");
     try {
       const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-      const path = `${sellerId}/cover.${extension}`;
+      const path = `${sellerId}/cover-${crypto.randomUUID()}.${extension}`;
       const { error: uploadError } = await supabase.storage.from("seller-avatars").upload(path, file, {
         upsert: true, contentType: file.type, cacheControl: "3600"
       });
