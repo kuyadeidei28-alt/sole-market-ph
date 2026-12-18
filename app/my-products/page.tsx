@@ -110,7 +110,8 @@ export default function MyProducts() {
   const [etaDraft, setEtaDraft] = useState("");
   const [actionBusy, setActionBusy] = useState(false);
   const [photoEditorProduct, setPhotoEditorProduct] = useState<Product | null>(null);
-  const [photoDraft, setPhotoDraft] = useState<{ image_url: string; storage_path: string | null; file?: File }[]>([]);\n  const [coverUploading, setCoverUploading] = useState(false);
+  const [photoDraft, setPhotoDraft] = useState<{ image_url: string; storage_path: string | null; file?: File }[]>([]);
+  const [coverUploading, setCoverUploading] = useState(false);
 
   const loadProducts = useCallback(async () => {
     if (!supabase) {
