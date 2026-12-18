@@ -327,3 +327,49 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.admin_list_verification_team() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.admin_list_verification_team() TO authenticated;
+
+-- Grant the verification-only role only the document and correction-request access it needs.
+DROP POLICY IF EXISTS "Admins can review seller verification" ON public.seller_verifications;
+CREATE POLICY "Verification admins can review seller verification"
+ON public.seller_verifications FOR UPDATE TO authenticated
+USING (private.has_admin_permission('verifications.review'))
+WITH CHECK (private.has_admin_permission('verifications.review'));
+
+DROP POLICY IF EXISTS "Sellers and admins can view verification edit requests" ON public.seller_verification_edit_requests;
+CREATE POLICY "Sellers and verification admins can view edit requests"
+ON public.seller_verification_edit_requests FOR SELECT TO authenticated
+USING (seller_id = auth.uid() OR private.has_admin_permission('verifications.review'));
+
+DROP POLICY IF EXISTS "Admins can update verification edit requests" ON public.seller_verification_edit_requests;
+CREATE POLICY "Verification admins can update edit requests"
+ON public.seller_verification_edit_requests FOR UPDATE TO authenticated
+USING (private.has_admin_permission('verifications.review'))
+WITH CHECK (private.has_admin_permission('verifications.review'));
+
+DROP POLICY IF EXISTS "Admins can delete verification edit requests" ON public.seller_verification_edit_requests;
+CREATE POLICY "Verification admins can delete verification edit requests"
+ON public.seller_verification_edit_requests FOR DELETE TO authenticated
+USING (private.has_admin_permission('verifications.review'));
+
+DROP POLICY IF EXISTS "Admins view seller verification documents" ON storage.objects;
+CREATE POLICY "Verification admins view seller verification documents"
+ON storage.objects FOR SELECT TO authenticated
+USING (bucket_id = 'seller-verification-docs' AND private.has_admin_permission('verifications.review'));
+
+DROP POLICY IF EXISTS "Admins delete seller verification documents" ON storage.objects;
+CREATE POLICY "Verification admins delete seller verification documents"
+ON storage.objects FOR DELETE TO authenticated
+USING (bucket_id = 'seller-verification-docs' AND private.has_admin_permission('verifications.review'));
+
+CREATE OR REPLACE FUNCTION public.admin_count_seller_verification_reapplications()
+RETURNS bigint LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
+AS $$
+BEGIN
+ IF auth.uid() IS NULL OR NOT private.has_admin_permission('verifications.review') THEN
+   RAISE EXCEPTION 'Not authorized';
+ END IF;
+ RETURN (SELECT count(*) FROM private.seller_verification_review_history WHERE action = 'reapplied');
+END;
+$$;
+REVOKE ALL ON FUNCTION public.admin_count_seller_verification_reapplications() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_count_seller_verification_reapplications() TO authenticated;
