@@ -679,6 +679,10 @@ export default function MyProducts() {
         .seller-profile-meta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 16px;max-width:100%;color:#e2e8f0;font-size:13px;line-height:1.4}
         .seller-profile-meta>span,.seller-profile-meta>a{display:inline-flex;align-items:center;gap:6px;color:#e2e8f0;text-decoration:none}.seller-profile-meta>span>span,.seller-profile-meta>a>span{color:#c084fc;font-size:16px;font-weight:900}.seller-profile-meta>a:hover{color:#fff;text-decoration:underline}
         .seller-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 13px}
+        .my-products-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 14px;padding:0 0 9px;border-bottom:2px solid #a855f7}
+        .my-products-heading h2{margin:0;color:#f8fafc;font-size:clamp(20px,2.4vw,27px);font-weight:900;line-height:1.15;letter-spacing:.35px}
+        .my-products-heading>span{color:#facc15;font-size:14px;font-weight:850;white-space:nowrap}
+        @media(max-width:640px){.my-products-heading{margin:13px 0 11px;padding-bottom:8px}.my-products-heading h2{font-size:19px}.my-products-heading>span{font-size:12px}}
         .seller-header-row .page-heading{margin:0;color:#f8fafc;font-size:32px;line-height:1.15}
         .seller-header-row .page-subtitle{margin:5px 0 0;color:#aebbd0;font-size:14px;line-height:1.4}
         .seller-brandbar>.seller-top-actions{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:50!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;min-width:max-content!important;flex:0 0 auto!important;margin-left:auto!important}
@@ -1260,6 +1264,13 @@ export default function MyProducts() {
       </aside>
 
       <main className="seller-main">
+        <header className="seller-brandbar">
+          <Link href="/" className="seller-brand" aria-label="SOLE MARKET PH home">
+            <span className="seller-brand-mark" aria-hidden="true" />
+            <span className="seller-brand-copy"><strong>SOLE MARKET PH</strong><small>Built for the sneaker community</small></span>
+          </Link>
+          <Link href="/dashboard" className="seller-dashboard-link">← Back to Seller</Link>
+        </header>
         <section className="seller-cover-card" aria-label="Seller profile">
           <div className="seller-cover-photo" style={sellerProfile?.cover_image_url ? { backgroundImage: `url("${sellerProfile.cover_image_url}")` } : undefined}>
             <div className="seller-cover-actions">
@@ -1356,6 +1367,11 @@ export default function MyProducts() {
             <option value="pending">Pending</option>
             <option value="rejected">Rejected</option>
           </select>
+        </div>
+
+        <div className="my-products-heading">
+          <h2>MY PRODUCTS</h2>
+          <span>{filteredProducts.length} {filteredProducts.length===1?"product":"products"}</span>
         </div>
 
         {message && (
