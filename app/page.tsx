@@ -492,6 +492,15 @@ export default function Home() {
     return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
   }), [products, query, visualSearchProductIds, category, brandFilter, sidebarBrands, sidebarConditions, sidebarCategories, sizeFilter, conditionFilter, minPrice, maxPrice, province, cityMunicipality, sellerProvinceById, sellerCityById, sort, blockedSellerIds]);
 
+  useEffect(() => {
+    if (loading || typeof window === "undefined" || !window.location.hash) return;
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    const timer = window.setTimeout(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, [loading, filtered.length]);
+
   return (
     <div className="marketplace-page">
       <header className="site-header">
@@ -775,7 +784,7 @@ export default function Home() {
                         {sellerMemberships[p.seller_id]==="silver"?(
                           <Link
                             className="smp-v2-seller-profile-link"
-                            href={`/seller-stock/${p.seller_id}`}
+                            href={`/seller-stock/${p.seller_id}?returnTo=${encodeURIComponent(`/#product-${p.id}`)}`}
                             aria-label={`View ${p.seller_name||"seller"}'s stock`}
                             title="View seller's stock"
                           >
@@ -875,7 +884,7 @@ export default function Home() {
                         {sellerMemberships[p.seller_id]==="silver"?(
                           <Link
                             className="smp-v2-message-button smp-v2-stock-button"
-                            href={`/seller-stock/${p.seller_id}`}
+                            href={`/seller-stock/${p.seller_id}?returnTo=${encodeURIComponent(`/#product-${p.id}`)}`}
                             style={{display:"flex",position:"static",flexDirection:"row",alignItems:"center",justifyContent:"center",gap:"7px",width:"100%",height:"auto",minWidth:0,minHeight:"46px",margin:0,padding:"8px 9px",boxSizing:"border-box",border:"1px solid #075ce5",borderRadius:"11px",background:"#075ce5",color:"#fff",fontFamily:"inherit",fontSize:"12px",fontWeight:900,lineHeight:1.15,textAlign:"center",textDecoration:"none",whiteSpace:"normal",boxShadow:"none",transform:"none",opacity:1,filter:"none",cursor:"pointer"}}
                           ><span aria-hidden="true" style={{fontSize:"17px",lineHeight:1,color:"#fff"}}>◇</span>View Seller&apos;s Stock</Link>
                         ):(
