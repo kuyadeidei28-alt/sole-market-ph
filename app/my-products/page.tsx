@@ -1286,7 +1286,7 @@ export default function MyProducts() {
             <h2>{sellerProfile?.display_name || "SOLE MARKET PH Seller"}</h2>
             <div className="seller-profile-meta">
               <span><span aria-hidden="true">⌖</span> {sellerProfile?.location || "Location not set"}</span>
-              {sellerProfile?.contact_phone && <a href={`tel:${sellerProfile.contact_phone.replace(/[^+\\d]/g, "")}`}><span aria-hidden="true">☎</span> {sellerProfile.contact_phone}</a>}
+              {sellerProfile?.contact_phone && <a href={`tel:${sellerProfile.contact_phone.replace(/[^0-9+]/g, "")}`}><span aria-hidden="true">☎</span> {sellerProfile.contact_phone}</a>}
             </div>
           </div>
         </section>
