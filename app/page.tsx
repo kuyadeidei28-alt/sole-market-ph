@@ -784,7 +784,7 @@ export default function Home() {
                         {sellerMemberships[p.seller_id]==="silver"?(
                           <Link
                             className="smp-v2-seller-profile-link"
-                            href={`/seller-stock/${p.seller_id}?returnTo=${encodeURIComponent(`/#product-${p.id}`)}`}
+                            href={`/seller-stock/${p.seller_id}?returnTo=${encodeURIComponent(`/#product-${p.id}`)}`} onClick={() => { try { sessionStorage.setItem("smp-seller-stock-return", JSON.stringify({ href: `/#product-${p.id}`, sellerId: p.seller_id, createdAt: Date.now() })); } catch {} }}
                             aria-label={`View ${p.seller_name||"seller"}'s stock`}
                             title="View seller's stock"
                           >
@@ -884,7 +884,7 @@ export default function Home() {
                         {sellerMemberships[p.seller_id]==="silver"?(
                           <Link
                             className="smp-v2-message-button smp-v2-stock-button"
-                            href={`/seller-stock/${p.seller_id}?returnTo=${encodeURIComponent(`/#product-${p.id}`)}`}
+                            href={`/seller-stock/${p.seller_id}?returnTo=${encodeURIComponent(`/#product-${p.id}`)}`} onClick={() => { try { sessionStorage.setItem("smp-seller-stock-return", JSON.stringify({ href: `/#product-${p.id}`, sellerId: p.seller_id, createdAt: Date.now() })); } catch {} }}
                             style={{display:"flex",position:"static",flexDirection:"row",alignItems:"center",justifyContent:"center",gap:"7px",width:"100%",height:"auto",minWidth:0,minHeight:"46px",margin:0,padding:"8px 9px",boxSizing:"border-box",border:"1px solid #075ce5",borderRadius:"11px",background:"#075ce5",color:"#fff",fontFamily:"inherit",fontSize:"12px",fontWeight:900,lineHeight:1.15,textAlign:"center",textDecoration:"none",whiteSpace:"normal",boxShadow:"none",transform:"none",opacity:1,filter:"none",cursor:"pointer"}}
                           ><span aria-hidden="true" style={{fontSize:"17px",lineHeight:1,color:"#fff"}}>◇</span>View Seller&apos;s Stock</Link>
                         ):(
