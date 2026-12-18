@@ -8,6 +8,22 @@ type StoreProduct = { id:string; title:string; brand:string|null; category:strin
 export type StoreData = { seller:{display_name:string;location:string|null;bio:string|null;messenger_url:string|null;avatar_url?:string|null;video_call_open?:boolean;vouch_verification_open?:boolean}; expires_at:string; products:StoreProduct[] };
 
 const STORE_CATEGORIES = ["Basketball Shoes","Casual Shoes","Running Shoes","Lifestyle Shoes","Training Shoes","Walking Shoes","Skateboarding Shoes","Slides & Sandals","Formal Shoes","Others"];
+function compareShoeSizes(a:string,b:string){
+  const numberA=Number.parseFloat(a),numberB=Number.parseFloat(b);
+  const isNumberA=Number.isFinite(numberA),isNumberB=Number.isFinite(numberB);
+  if(isNumberA&&isNumberB&&numberA!==numberB)return numberA-numberB;
+  if(isNumberA!==isNumberB)return isNumberA?-1:1;
+  return a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"});
+}
+function formatProductSizes(raw:string|null|undefined){
+  if(!raw?.trim())return "Message seller";
+  return raw.split("|").map(part=>{
+    const splitAt=part.indexOf(":");
+    const label=splitAt<0?"Sizes":part.slice(0,splitAt).trim();
+    const values=(splitAt<0?part:part.slice(splitAt+1)).split(",").map(value=>value.trim()).filter(Boolean).sort(compareShoeSizes);
+    return values.length?(`${label}: ${values.join(", ")}`):"";
+  }).filter(Boolean).join(" | ")||"Message seller";
+}
 function normalizeCategory(value:string|null|undefined){
   const v=(value||"").trim().toLowerCase();
   if(v.includes("basketball")) return "Basketball Shoes";
@@ -122,7 +138,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
             </div>}
       {copyNotice&&<div className="shared-copy-toast" role="status" aria-live="polite">{copyNotice}</div>}
       <div className="shared-store-filters"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search this collection…"/><select aria-label="Filter by shoe category" value={category} onChange={e=>setCategory(e.target.value)}><option>All categories</option>{STORE_CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></div>
-      {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map((p,index)=><article className="shared-product-card" id={`product-${p.id}`} key={p.id}><div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title} loading={index<2?"eager":"lazy"} decoding="async" fetchPriority={index===0?"high":"auto"}/>:<span className="shared-no-photo">No product photo</span>}</div><div className="shared-product-info"><h3>{p.title}</h3><strong className="shared-product-price-text">₱{Number(p.price).toLocaleString("en-PH")}</strong><small className="shared-product-sizes">Sizes: {p.size||"Message seller"}</small><span className="stock-label">ON-HAND</span>{store.seller.messenger_url&&<a className="shared-product-message" href={store.seller.messenger_url} target="_blank" rel="noopener noreferrer" aria-label={`Message seller about ${p.title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.86-9.5 8.63 0 2.72 1.39 5.15 3.56 6.73v3.64l3.31-1.82c.84.22 1.72.33 2.63.33 5.25 0 9.5-3.86 9.5-8.63S17.25 2.5 12 2.5Z" fill="currentColor"/><path d="m6.9 13.9 4.1-4.35 2.45 1.98 3.75-1.98-4.1 4.35-2.45-1.98-3.75 1.98Z" fill="#087cf0"/></svg><span>Message Seller</span><span className="shared-message-arrow">↗</span></a>}</div></article>)}</div>}
+      {products.length===0?<p className="empty-store">No available On-Hand listings found.</p>:<div className="shared-product-grid">{products.map((p,index)=><article className="shared-product-card" id={`product-${p.id}`} key={p.id}><div className="shared-product-photo">{(p.images?.[0]||p.image_url)?<img src={p.images?.[0]||p.image_url||""} alt={p.title} loading={index<2?"eager":"lazy"} decoding="async" fetchPriority={index===0?"high":"auto"}/>:<span className="shared-no-photo">No product photo</span>}</div><div className="shared-product-info"><h3>{p.title}</h3><strong className="shared-product-price-text">₱{Number(p.price).toLocaleString("en-PH")}</strong><small className="shared-product-sizes">{formatProductSizes(p.size)}</small><span className="stock-label">ON-HAND</span>{store.seller.messenger_url&&<a className="shared-product-message" href={store.seller.messenger_url} target="_blank" rel="noopener noreferrer" aria-label={`Message seller about ${p.title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 3.86-9.5 8.63 0 2.72 1.39 5.15 3.56 6.73v3.64l3.31-1.82c.84.22 1.72.33 2.63.33 5.25 0 9.5-3.86 9.5-8.63S17.25 2.5 12 2.5Z" fill="currentColor"/><path d="m6.9 13.9 4.1-4.35 2.45 1.98 3.75-1.98-4.1 4.35-2.45-1.98-3.75 1.98Z" fill="#087cf0"/></svg><span>Message Seller</span><span className="shared-message-arrow">↗</span></a>}</div></article>)}</div>}
       <section className="shared-store-cta">
         <div className="shared-store-cta-copy">
           <h2>Want to Discover More Shoes?</h2>
