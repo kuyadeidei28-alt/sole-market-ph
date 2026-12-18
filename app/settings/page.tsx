@@ -19,6 +19,7 @@ export default function SellerSettingsPage() {
   const [bio, setBio] = useState("");
   const [messengerUrl, setMessengerUrl] = useState("");
   const [contactPhone, setContactPhone] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
   const [contactHotline, setContactHotline] = useState("");
   const [contactInstagram, setContactInstagram] = useState("");
   const [contactViber, setContactViber] = useState("");
@@ -71,7 +72,7 @@ export default function SellerSettingsPage() {
       if (authError || !auth.session?.user) { router.replace("/login"); return; }
       const { data, error: profileError } = await supabase
         .from("profiles")
-        .select("display_name,location,bio,messenger_url,avatar_url,video_call_open,vouch_verification_open,contact_phone,contact_hotline,contact_instagram_url,contact_viber_url")
+        .select("display_name,location,bio,messenger_url,avatar_url,video_call_open,vouch_verification_open,contact_phone,contact_email,contact_hotline,contact_instagram_url,contact_viber_url")
         .eq("id", auth.session?.user.id)
         .maybeSingle();
       if (!alive) return;
@@ -82,6 +83,7 @@ export default function SellerSettingsPage() {
         setBio(data.bio || "");
         setMessengerUrl(data.messenger_url || "");
         setContactPhone(data.contact_phone || "");
+        setContactEmail(data.contact_email || "");
         setContactHotline(data.contact_hotline || "");
         setContactInstagram(data.contact_instagram_url || "");
         setContactViber(data.contact_viber_url || "");
@@ -141,6 +143,7 @@ export default function SellerSettingsPage() {
     if (!supabase) return;
     const { data: auth } = await supabase.auth.getSession();
     if (!auth.session?.user) { router.replace("/login"); return; }
+    if (!messengerUrl.trim()) { setError("Please enter your primary Messenger link."); return; }
     if (messengerUrl.trim()) {
       try {
         const url = new URL(messengerUrl.trim());
@@ -158,6 +161,7 @@ export default function SellerSettingsPage() {
     const validPhone = (value: string) => !value.trim() || /^\+?[0-9][0-9\s().-]{6,24}$/.test(value.trim());
     if (!contactPhone.trim()) { setError("Please enter your primary contact number."); return; }
     if (!validPhone(contactPhone) || !validPhone(contactHotline)) { setError("Enter a valid cellphone number or hotline number."); return; }
+    if (contactEmail.trim() && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contactEmail.trim())) { setError("Enter a valid email address or leave it blank."); return; }
     if ((selectedProvince && !selectedCity) || (!selectedProvince && selectedCity)) {
       setError("Please select both Province and City / Municipality, or leave the location unchanged.");
       return;
@@ -173,6 +177,7 @@ export default function SellerSettingsPage() {
       bio: bio.trim() || null,
       messenger_url: messengerUrl.trim() || null,
       contact_phone: contactPhone.trim() || null,
+      contact_email: contactEmail.trim() || null,
       contact_hotline: contactHotline.trim() || null,
       contact_instagram_url: contactInstagram.trim() || null,
             contact_viber_url: contactViber.trim() || null,
@@ -261,7 +266,7 @@ export default function SellerSettingsPage() {
         .seller-primary-contact-fields{padding:4px 15px 14px}
         .seller-primary-contact-row{display:grid;grid-template-columns:minmax(118px,.8fr) minmax(0,1.5fr);align-items:center;gap:12px;padding:10px 0}
         .seller-primary-contact-row+ .seller-primary-contact-row{border-top:1px solid #edf1f7}
-        .seller-primary-contact-row label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#1e293b}
+        .seller-primary-contact-row label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#1e293b;flex-wrap:wrap}\n        .seller-primary-contact-field-status{padding:3px 7px;border-radius:99px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:850;white-space:nowrap}\n        .seller-primary-contact-field-optional{padding:3px 7px;border-radius:99px;background:#eef2f7;color:#64748b;font-size:10px;font-weight:850;white-space:nowrap}
         .seller-primary-contact-brand,.seller-primary-contact-phone{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:#eaf2ff;color:#075ce5;font-size:15px}
         .seller-primary-contact-row input{width:100%;min-width:0;height:46px;padding:0 12px;border:1px solid #d1dbea;border-radius:10px;background:#fff;color:#172033;font-size:13px;box-sizing:border-box}
         .seller-primary-contact-row input:focus{outline:2px solid #9fc2ff;border-color:#3987ff}
@@ -349,7 +354,7 @@ export default function SellerSettingsPage() {
                 <input id="messenger" type="url" maxLength={500} value={messengerUrl} onChange={e=>setMessengerUrl(e.target.value)} placeholder="https://m.me/yourpage" />
               </div>
               <div className="seller-primary-contact-row">
-                <label htmlFor="contact-phone"><span className="seller-primary-contact-phone" aria-hidden="true">☎</span> Contact Number</label>
+                <label htmlFor="contact-phone"><span className="seller-primary-contact-phone" aria-hidden="true">☎</span> Contact Number <span className="seller-primary-contact-field-status">Required</span></label>
                 <input id="contact-phone" type="tel" maxLength={30} required value={contactPhone} onChange={e=>setContactPhone(e.target.value)} placeholder="+63 9XX XXX XXXX" />
               </div>
             </div>
