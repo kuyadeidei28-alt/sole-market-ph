@@ -679,10 +679,29 @@ export default function MyProducts() {
         .seller-profile-meta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 16px;max-width:100%;color:#e2e8f0;font-size:13px;line-height:1.4}
         .seller-profile-meta>span,.seller-profile-meta>a{display:inline-flex;align-items:center;gap:6px;color:#e2e8f0;text-decoration:none}.seller-profile-meta>span>span,.seller-profile-meta>a>span{color:#c084fc;font-size:16px;font-weight:900}.seller-profile-meta>a:hover{color:#fff;text-decoration:underline}
         .seller-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 13px}
-        .my-products-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 14px;padding:0 0 9px;border-bottom:2px solid #a855f7}
-        .my-products-heading h2{margin:0;color:#f8fafc;font-size:clamp(20px,2.4vw,27px);font-weight:900;line-height:1.15;letter-spacing:.35px}
-        .my-products-heading>span{color:#facc15;font-size:14px;font-weight:850;white-space:nowrap}
-        @media(max-width:640px){.my-products-heading{margin:13px 0 11px;padding-bottom:8px}.my-products-heading h2{font-size:19px}.my-products-heading>span{font-size:12px}}
+        .my-products-heading{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:14px!important;margin:0 0 13px!important;padding:0!important;border:0!important;background:transparent!important;color:#f8fafc!important}
+        .my-products-heading h2{display:block!important;margin:0 0 5px!important;padding:0!important;color:#f8fafc!important;font-family:Arial,sans-serif!important;font-size:clamp(23px,3vw,32px)!important;font-weight:800!important;line-height:1.15!important;letter-spacing:normal!important;text-transform:none!important}
+        .my-products-heading p{display:block!important;margin:0!important;padding:0!important;color:#aebbd0!important;font-family:Arial,sans-serif!important;font-size:14px!important;font-weight:400!important;line-height:1.4!important;max-width:650px}
+        .my-products-heading strong{display:block!important;padding:2px 0 0!important;color:#facc15!important;font-family:Arial,sans-serif!important;font-size:19px!important;font-weight:800!important;line-height:1.2!important;white-space:nowrap!important}
+        .seller-brandbar-rebuilt,.seller-brandbar-rebuilt *{box-sizing:border-box}
+        .seller-brandbar-rebuilt{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:52px!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+        .seller-brandbar-rebuilt>.seller-brand{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;flex:0 1 auto!important;min-width:0!important;visibility:visible!important;opacity:1!important}
+        .seller-brandbar-rebuilt>.seller-brand .seller-brand-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;visibility:visible!important;opacity:1!important}
+        .seller-brandbar-rebuilt>.seller-top-actions{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;flex:0 0 auto!important;width:auto!important;min-width:max-content!important;max-width:none!important;margin-left:auto!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:50!important}
+        .seller-brandbar-rebuilt>.seller-top-actions>a{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:51!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;min-width:max-content!important;max-width:none!important;min-height:42px!important;height:42px!important;margin:0!important;padding:9px 15px!important;border:1px solid #a855f7!important;border-radius:11px!important;background:#7e22ce!important;color:#fff!important;font-family:Arial,sans-serif!important;font-size:13px!important;font-weight:850!important;line-height:1.2!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:0 5px 14px rgba(126,34,206,.24)!important}
+        .seller-brandbar-rebuilt>.seller-top-actions>a:hover{background:#9333ea!important;border-color:#c084fc!important}
+        @media(max-width:700px){
+          .seller-brandbar-rebuilt{gap:5px!important;min-height:42px!important}
+          .seller-brandbar-rebuilt>.seller-brand{gap:5px!important;flex:0 1 35%!important;max-width:35%!important}
+          .seller-brandbar-rebuilt>.seller-brand .seller-brand-mark{width:30px!important;height:30px!important;min-width:30px!important;flex-basis:30px!important}
+          .seller-brandbar-rebuilt>.seller-brand .seller-brand-copy strong{font-size:clamp(8px,2.5vw,11px)!important;letter-spacing:-.2px!important}
+          .seller-brandbar-rebuilt>.seller-brand .seller-brand-copy small{font-size:clamp(7px,2vw,9px)!important}
+          .seller-brandbar-rebuilt>.seller-top-actions{gap:5px!important;flex:1 1 65%!important;min-width:0!important}
+          .seller-brandbar-rebuilt>.seller-top-actions>a{flex:1 1 0!important;width:50%!important;min-width:0!important;max-width:50%!important;height:auto!important;min-height:38px!important;padding:5px 3px!important;font-size:clamp(8px,2.35vw,11px)!important;line-height:1.1!important;white-space:normal!important;text-align:center!important}
+          .my-products-heading h2{font-size:clamp(21px,6vw,27px)!important}
+          .my-products-heading p{font-size:12px!important}
+          .my-products-heading strong{font-size:14px!important}
+        }
         .seller-header-row .page-heading{margin:0;color:#f8fafc;font-size:32px;line-height:1.15}
         .seller-header-row .page-subtitle{margin:5px 0 0;color:#aebbd0;font-size:14px;line-height:1.4}
         .seller-brandbar>.seller-top-actions{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:50!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;min-width:max-content!important;flex:0 0 auto!important;margin-left:auto!important}
@@ -1264,14 +1283,14 @@ export default function MyProducts() {
       </aside>
 
       <main className="seller-main">
-        <header className="seller-brandbar">
-          <Link href="/" className="seller-brand" aria-label="SOLE MARKET PH home">
-            <span className="seller-brand-mark" aria-hidden="true" />
-            <span className="seller-brand-copy"><strong>SOLE MARKET PH</strong><small>Built for the sneaker community</small></span>
+        <header className="seller-brandbar seller-brandbar-rebuilt" style={{display:"flex",flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:"12px",width:"100%",minHeight:"52px",margin:"0 auto 16px",padding:"0",background:"transparent",border:"0",boxShadow:"none",boxSizing:"border-box"}}>
+          <Link href="/" className="seller-brand" aria-label="SOLE MARKET PH home" style={{display:"flex",flexDirection:"row",alignItems:"center",justifyContent:"flex-start",gap:"10px",flex:"0 1 auto",minWidth:"0",color:"#fff",textDecoration:"none",whiteSpace:"nowrap"}}>
+            <span className="seller-brand-mark" aria-hidden="true" style={{display:"grid",placeItems:"center",width:"44px",height:"44px",minWidth:"44px",flex:"0 0 44px",background:"#050b18"}} />
+            <span className="seller-brand-copy" style={{display:"flex",flexDirection:"column",alignItems:"flex-start",justifyContent:"center",gap:"3px",minWidth:"0",whiteSpace:"nowrap",lineHeight:"1.2"}}><strong style={{display:"block",color:"#fff",fontFamily:"Arial,sans-serif",fontSize:"16px",fontWeight:900,letterSpacing:".1px",lineHeight:"1.2"}}>SOLE MARKET PH</strong><small style={{display:"block",color:"#cbd5e1",fontFamily:"Arial,sans-serif",fontSize:"11px",fontWeight:500,lineHeight:"1.3"}}>Built for the sneaker community</small></span>
           </Link>
-          <div className="seller-top-actions">
-            <Link href="/seller" className="top-post-button"><span aria-hidden="true">＋</span> Post a Product</Link>
-            <Link href="/dashboard" className="top-post-button"><span aria-hidden="true">▦</span> Seller Dashboard</Link>
+          <div className="seller-top-actions" style={{display:"flex",flexDirection:"row",alignItems:"center",justifyContent:"flex-end",gap:"9px",flex:"0 0 auto",minWidth:"max-content",marginLeft:"auto",visibility:"visible",opacity:1,position:"relative",zIndex:50}}>
+            <Link href="/seller" className="top-post-button" style={{display:"inline-flex",visibility:"visible",opacity:1,position:"relative",zIndex:51,alignItems:"center",justifyContent:"center",gap:"6px",minHeight:"42px",padding:"9px 15px",boxSizing:"border-box",border:"1px solid #a855f7",borderRadius:"11px",background:"#7e22ce",color:"#fff",fontFamily:"Arial,sans-serif",fontSize:"13px",fontWeight:850,lineHeight:1.2,textDecoration:"none",whiteSpace:"nowrap",boxShadow:"0 5px 14px rgba(126,34,206,.24)"}}>＋ Post a Product</Link>
+            <Link href="/dashboard" className="top-post-button" style={{display:"inline-flex",visibility:"visible",opacity:1,position:"relative",zIndex:51,alignItems:"center",justifyContent:"center",gap:"6px",minHeight:"42px",padding:"9px 15px",boxSizing:"border-box",border:"1px solid #a855f7",borderRadius:"11px",background:"#7e22ce",color:"#fff",fontFamily:"Arial,sans-serif",fontSize:"13px",fontWeight:850,lineHeight:1.2,textDecoration:"none",whiteSpace:"nowrap",boxShadow:"0 5px 14px rgba(126,34,206,.24)"}}>▦ Seller Dashboard</Link>
           </div>
         </header>
         <section className="seller-cover-card" aria-label="Seller profile">
@@ -1373,8 +1392,11 @@ export default function MyProducts() {
         </div>
 
         <div className="my-products-heading">
-          <h2>MY PRODUCTS</h2>
-          <span>{filteredProducts.length} {filteredProducts.length===1?"product":"products"}</span>
+          <div>
+            <h2>My Products</h2>
+            <p>Manage and update your seller listings.</p>
+          </div>
+          <strong>{filteredProducts.length} {filteredProducts.length===1?"product":"products"}</strong>
         </div>
 
         {message && (
