@@ -626,6 +626,22 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="bulk-orders-promo" aria-labelledby="bulk-orders-promo-title">
+          <Link href="/bulk-orders" className="bulk-orders-promo-heading">
+            <span className="bulk-orders-promo-icon" aria-hidden="true">▣</span>
+            <span className="bulk-orders-promo-title-wrap">
+              <strong id="bulk-orders-promo-title">BULK ORDERS</strong>
+              <small>Wholesale Deals • Bulk Buying • Approved Suppliers Only</small>
+            </span>
+            <span className="bulk-orders-exclusive">♛ EXCLUSIVE</span>
+          </Link>
+          <Link href="/bulk-orders" className="bulk-orders-promo-image" aria-label="Explore Bulk Orders">
+            <img src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=1600&q=85" alt="Sneaker collection for wholesale bulk orders" loading="lazy" />
+            <span className="bulk-orders-image-caption"><strong>BULK ORDER</strong><small>Wholesale footwear • Selected suppliers</small></span>
+          </Link>
+          <Link href="/bulk-orders" className="bulk-orders-view-all">View All Bulk Orders <span aria-hidden="true">→</span></Link>
+        </section>
+
         <section className="listings-section" id="listings">
           <div className="section-heading">
             <div>
