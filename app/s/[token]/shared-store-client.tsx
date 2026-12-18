@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 type StoreProduct = { id:string; title:string; brand:string|null; category:string|null; size:string|null; price:number; description:string|null; image_url:string|null; images:string[] };
-export type StoreData = { seller:{display_name:string;location:string|null;bio:string|null;messenger_url:string|null;avatar_url?:string|null;video_call_open?:boolean;vouch_verification_open?:boolean}; expires_at:string; products:StoreProduct[] };
+export type StoreData = { seller:{display_name:string;location:string|null;bio:string|null;messenger_url:string|null;avatar_url?:string|null;contact_phone?:string|null;cover_photo_url?:string|null;video_call_open?:boolean;vouch_verification_open?:boolean}; expires_at:string; products:StoreProduct[] };
 
 const STORE_CATEGORIES = ["Basketball Shoes","Casual Shoes","Running Shoes","Lifestyle Shoes","Training Shoes","Walking Shoes","Skateboarding Shoes","Slides & Sandals","Formal Shoes","Others"];
 function compareShoeSizes(a:string,b:string){
@@ -49,6 +49,38 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
   const [copyNotice,setCopyNotice]=useState("");
   const [returnHref,setReturnHref]=useState("/");
   const [imageViewer,setImageViewer]=useState<{images:string[];index:number;title:string}|null>(null);
+  const [coverBusy,setCoverBusy]=useState(false);
+  const coverInputRef=useRef<HTMLInputElement|null>(null);
+  async function saveCoverPhoto(file:File){
+    if(!supabase||!sellerId||!isSellerOwner||coverBusy)return;
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){
+      setCopyNotice("Choose a JPG, PNG, or WEBP image up to 5MB.");
+      window.setTimeout(()=>setCopyNotice(""),3200);
+      return;
+    }
+    setCoverBusy(true);
+    try{
+      const extension=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+      const storagePath=`${sellerId}/seller-cover/${crypto.randomUUID()}.${extension}`;
+      const {error:uploadError}=await supabase.storage.from("product-images").upload(storagePath,file,{upsert:false,contentType:file.type});
+      if(uploadError)throw uploadError;
+      const {data}=supabase.storage.from("product-images").getPublicUrl(storagePath);
+      const {error:updateError}=await supabase.from("profiles").update({cover_photo_url:data.publicUrl}).eq("id",sellerId);
+      if(updateError){
+        await supabase.storage.from("product-images").remove([storagePath]);
+        throw updateError;
+      }
+      setStore(current=>current?{...current,seller:{...current.seller,cover_photo_url:data.publicUrl}}:current);
+      setCopyNotice("Cover photo updated successfully.");
+      window.setTimeout(()=>setCopyNotice(""),2600);
+    }catch(error){
+      setCopyNotice(error instanceof Error?error.message:"Unable to update cover photo. Please try again.");
+      window.setTimeout(()=>setCopyNotice(""),3600);
+    }finally{
+      setCoverBusy(false);
+      if(coverInputRef.current)coverInputRef.current.value="";
+    }
+  }
   async function copyShareLink(url:string,label:string){
     try{
       if(navigator.clipboard?.writeText){
@@ -163,7 +195,30 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
       }}>← Back to Seller</a>
       <span className="shared-store-breadcrumb">SOLE MARKET PH <b>›</b> Seller: {store.seller.display_name} <b>›</b> View Seller Stock</span>
     </nav>
-    <section className="shared-seller-banner" aria-label="Seller profile"><div className="seller-avatar">{store.seller.avatar_url?<img src={store.seller.avatar_url} alt={`${store.seller.display_name} profile`} />:<span>{store.seller.display_name.slice(0,1).toUpperCase()}</span>}</div><div className="shared-seller-details"><span className="shared-seller-eyebrow">SELLER PROFILE</span><h1>{store.seller.display_name}</h1><p><span aria-hidden="true">⌖</span> {store.seller.location||"Sneaker seller"} <span className="shared-seller-dot">·</span> <span className="shared-seller-collection-tag">Shared collection</span></p>{store.seller.bio&&<small className="shared-seller-bio">{store.seller.bio}</small>}{(store.seller.video_call_open||store.seller.vouch_verification_open)&&<div className="shared-seller-preferences" aria-label="Seller-declared transaction preferences">{store.seller.video_call_open&&<span>▣ VIDEO CALL: YES</span>}{store.seller.vouch_verification_open&&<span>✓ VOUCH: YES</span>}</div>}</div><small className="shared-seller-reminder"><span aria-hidden="true">ⓘ</span><span>Buyers may request a video call or vouch before proceeding. Always verify before payment.</span></small></section>
+    <section className="shared-seller-banner" aria-label="Seller profile">
+      <div className="shared-cover-photo" style={store.seller.cover_photo_url?{backgroundImage:`linear-gradient(90deg,rgba(9,5,25,.14),rgba(9,5,25,.06)),url("${store.seller.cover_photo_url}")`}:undefined}>
+        {sellerId&&isSellerOwner&&!publicView&&<div className="shared-cover-actions">
+          <input ref={coverInputRef} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose seller cover photo" className="shared-cover-file" onChange={event=>{const file=event.currentTarget.files?.[0];if(file)void saveCoverPhoto(file);}} />
+          <button type="button" className="shared-cover-action" disabled={coverBusy} onClick={()=>coverInputRef.current?.click()}><span aria-hidden="true">▧</span> {coverBusy?"Uploading…":"Change Cover"}</button>
+          <Link href="/seller-profile" className="shared-cover-action"><span aria-hidden="true">✎</span> Edit Profile</Link>
+        </div>}
+      </div>
+      <div className="shared-seller-profile-row">
+        <div className="seller-avatar">{store.seller.avatar_url?<img src={store.seller.avatar_url} alt={`${store.seller.display_name} profile`} />:<span>{store.seller.display_name.slice(0,1).toUpperCase()}</span>}</div>
+        <div className="shared-seller-details">
+          <span className="shared-seller-eyebrow">SELLER PROFILE</span>
+          <h1>{store.seller.display_name}</h1>
+          <div className="shared-seller-contact-row">
+            <span><span aria-hidden="true">⌖</span> {store.seller.location||"Location not provided"}</span>
+            {store.seller.contact_phone&&<a href={`tel:${store.seller.contact_phone.replace(/[^+\\d]/g,"")}`}><span aria-hidden="true">☎</span> {store.seller.contact_phone}</a>}
+            <span className="shared-seller-collection-tag">Shared collection</span>
+          </div>
+          {store.seller.bio&&<small className="shared-seller-bio">{store.seller.bio}</small>}
+          {(store.seller.video_call_open||store.seller.vouch_verification_open)&&<div className="shared-seller-preferences" aria-label="Seller-declared transaction preferences">{store.seller.video_call_open&&<span>▣ VIDEO CALL: YES</span>}{store.seller.vouch_verification_open&&<span>✓ VOUCH: YES</span>}</div>}
+        </div>
+      </div>
+      <small className="shared-seller-reminder"><span aria-hidden="true">ⓘ</span><span>Buyers may request a video call or vouch before proceeding. Always verify before payment.</span></small>
+    </section>
     <section className="shared-store-content">
       <div className="shared-store-title"><div><h2>Available On-Hand</h2><p>Browse this Silver member’s currently approved available stock.</p></div><strong>{products.length} pairs</strong></div>
       {sellerId&&isSellerOwner&&!publicView&&<div className="shared-collection-share">
@@ -206,7 +261,21 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
       .shared-store-header{max-width:1400px;margin:0 auto 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
       .shared-store-logo{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;color:white;text-decoration:none;font-weight:900}.shared-store-logo-mark{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;max-width:44px;overflow:hidden}.shared-store-logo-mark img{display:block!important;width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;min-height:44px!important;max-height:44px!important;object-fit:contain!important;object-position:center!important;flex:0 0 44px!important}.shared-store-brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.2}.shared-store-brand-name{display:block;white-space:nowrap;font-size:16px;letter-spacing:.1px}.shared-store-logo b{color:#60a5fa}.shared-store-logo small{display:block;color:#cbd5e1;font-size:11px;font-weight:500;line-height:1.3}
       .private-badge{flex:0 0 auto;border:1px solid #a855f7;color:#e9d5ff;border-radius:12px;padding:9px 12px;font-weight:800;font-size:12px;line-height:1.25;text-align:center}
-      .shared-seller-banner{max-width:1400px;margin:0 auto 20px;padding:16px 18px;border:1px solid #475569;border-radius:18px;background:linear-gradient(100deg,#171126,#0f172a);display:flex;align-items:center;gap:14px}
+      .shared-seller-banner{max-width:1400px;margin:0 auto 20px;padding:0 0 16px;border:1px solid rgba(168,85,247,.78);border-radius:20px;background:linear-gradient(100deg,#171126,#0f172a);overflow:hidden;box-shadow:0 12px 30px rgba(5,8,28,.2)}
+      .shared-cover-photo{position:relative;width:100%;height:clamp(190px,23vw,310px);background-color:#1c1035;background-image:radial-gradient(ellipse at 72% 40%,rgba(147,51,234,.55),transparent 42%),linear-gradient(120deg,#10091f,#2c1451 54%,#111a35);background-position:center;background-size:cover;background-repeat:no-repeat}
+      .shared-cover-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,18,.15),transparent 48%,rgba(5,4,18,.24));pointer-events:none}
+      .shared-cover-actions{position:absolute;z-index:1;right:16px;top:14px;display:flex;flex-direction:column;align-items:stretch;gap:7px}
+      .shared-cover-file{display:none}
+      .shared-cover-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:6px 10px;border:1px solid rgba(216,180,254,.55);border-radius:9px;background:rgba(12,8,28,.58);color:#f8fafc;text-decoration:none;font-size:11px;line-height:1.2;font-weight:750;white-space:nowrap;cursor:pointer;backdrop-filter:blur(7px);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+      .shared-cover-action:hover{background:rgba(91,33,182,.7);border-color:#c084fc}
+      .shared-cover-action:disabled{opacity:.6;cursor:wait}
+      .shared-seller-profile-row{position:relative;display:flex;align-items:center;gap:15px;padding:0 22px;margin-top:-42px}
+      .shared-seller-contact-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;color:#dbe4f4;font-size:13px;line-height:1.4}
+      .shared-seller-contact-row>span,.shared-seller-contact-row>a{display:inline-flex;align-items:center;gap:6px;color:#dbe4f4;text-decoration:none}
+      .shared-seller-contact-row>span>span,.shared-seller-contact-row>a>span{color:#c084fc;font-size:17px;font-weight:900}
+      .shared-seller-contact-row>a:hover{color:#fff;text-decoration:underline}
+      .shared-seller-profile-row .seller-avatar{position:relative;z-index:2}
+      .shared-seller-profile-row .shared-seller-details{padding-top:42px}
       .seller-avatar{width:76px;height:76px;min-width:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#312e81;border:2px solid #a78bfa;font-size:27px;font-weight:900}.seller-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}.shared-seller-banner h1{margin:0 0 5px;font-size:23px;line-height:1.2}.shared-seller-banner p,.shared-seller-banner small{color:#cbd5e1;margin:0;line-height:1.4}
       .shared-seller-details{min-width:0}.shared-seller-preferences{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.shared-seller-preferences span{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid #4ade80;border-radius:999px;background:rgba(20,83,45,.45);color:#bbf7d0;font-size:10px;font-weight:900;line-height:1.2}.shared-seller-reminder{display:block;margin-top:8px!important;color:#cbd5e1!important;font-size:11px;line-height:1.4}
       .shared-store{background-attachment:scroll}
@@ -233,8 +302,15 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         .shared-store-brand-name{font-size:14px;letter-spacing:0}
         .shared-store-logo small{font-size:10px}
         .private-badge{font-size:10px;padding:7px 8px;max-width:100px}
-        .shared-seller-banner{padding:13px 14px;margin-bottom:18px;gap:11px;border-radius:16px}
-        .seller-avatar{width:66px;height:66px;min-width:66px;flex-basis:66px;font-size:24px}
+        .shared-seller-banner{padding:0 0 13px;margin-bottom:18px;border-radius:16px}
+        .shared-cover-photo{height:clamp(150px,42vw,205px)}
+        .shared-cover-actions{right:9px;top:9px;gap:6px}
+        .shared-cover-action{min-height:28px;padding:5px 8px;font-size:10px;border-radius:8px}
+        .shared-seller-profile-row{align-items:flex-start;gap:10px;padding:0 12px;margin-top:-31px}
+        .shared-seller-profile-row .seller-avatar{flex:0 0 66px;width:66px;height:66px;min-width:66px}
+        .shared-seller-profile-row .shared-seller-details{padding-top:33px;min-width:0}
+        .shared-seller-contact-row{gap:5px 10px;font-size:11px}
+        .shared-seller-profile-row .seller-avatar{font-size:24px}
         .shared-seller-banner h1{font-size:19px;margin-bottom:4px}
         .shared-seller-banner p{font-size:13px;line-height:1.4}
         .shared-seller-banner small{font-size:12px}
