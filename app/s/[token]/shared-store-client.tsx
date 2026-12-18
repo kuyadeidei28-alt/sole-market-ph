@@ -5,7 +5,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 type StoreProduct = { id:string; title:string; brand:string|null; category:string|null; size:string|null; price:number; description:string|null; image_url:string|null; images:string[] };
-export type StoreData = { seller:{display_name:string;location:string|null;bio:string|null;messenger_url:string|null;avatar_url?:string|null;cover_image_url?:string|null;video_call_open?:boolean;vouch_verification_open?:boolean}; expires_at:string; products:StoreProduct[] };
+export type StoreData = { seller:{display_name:string;location:string|null;bio:string|null;messenger_url:string|null;avatar_url?:string|null;video_call_open?:boolean;vouch_verification_open?:boolean}; expires_at:string; products:StoreProduct[] };
 
 const STORE_CATEGORIES = ["Basketball Shoes","Casual Shoes","Running Shoes","Lifestyle Shoes","Training Shoes","Walking Shoes","Skateboarding Shoes","Slides & Sandals","Formal Shoes","Others"];
 function compareShoeSizes(a:string,b:string){
@@ -163,7 +163,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
       }}>← Back to Seller</a>
       <span className="shared-store-breadcrumb">SOLE MARKET PH <b>›</b> Seller: {store.seller.display_name} <b>›</b> View Seller Stock</span>
     </nav>
-    <section className="shared-seller-banner" aria-label="Seller profile"><div className="shared-seller-cover" style={store.seller.cover_image_url?{backgroundImage:`linear-gradient(180deg,rgba(5,8,24,.05),rgba(5,8,24,.36)),url("${store.seller.cover_image_url}")`}:{}} aria-label="Seller store cover photo">{!store.seller.cover_image_url&&<span>SOLE MARKET PH · SELLER STORE</span>}</div><div className="seller-avatar">{store.seller.avatar_url?<img src={store.seller.avatar_url} alt={`${store.seller.display_name} profile`} />:<span>{store.seller.display_name.slice(0,1).toUpperCase()}</span>}</div><div className="shared-seller-details"><span className="shared-seller-eyebrow">SELLER PROFILE</span><h1>{store.seller.display_name}</h1><p><span aria-hidden="true">⌖</span> {store.seller.location||"Sneaker seller"} <span className="shared-seller-dot">·</span> <span className="shared-seller-collection-tag">Shared collection</span></p>{store.seller.bio&&<small className="shared-seller-bio">{store.seller.bio}</small>}{(store.seller.video_call_open||store.seller.vouch_verification_open)&&<div className="shared-seller-preferences" aria-label="Seller-declared transaction preferences">{store.seller.video_call_open&&<span>▣ VIDEO CALL: YES</span>}{store.seller.vouch_verification_open&&<span>✓ VOUCH: YES</span>}</div>}</div><small className="shared-seller-reminder"><span aria-hidden="true">ⓘ</span><span>Buyers may request a video call or vouch before proceeding. Always verify before payment.</span></small></section>
+    <section className="shared-seller-banner" aria-label="Seller profile"><div className="seller-avatar">{store.seller.avatar_url?<img src={store.seller.avatar_url} alt={`${store.seller.display_name} profile`} />:<span>{store.seller.display_name.slice(0,1).toUpperCase()}</span>}</div><div className="shared-seller-details"><span className="shared-seller-eyebrow">SELLER PROFILE</span><h1>{store.seller.display_name}</h1><p><span aria-hidden="true">⌖</span> {store.seller.location||"Sneaker seller"} <span className="shared-seller-dot">·</span> <span className="shared-seller-collection-tag">Shared collection</span></p>{store.seller.bio&&<small className="shared-seller-bio">{store.seller.bio}</small>}{(store.seller.video_call_open||store.seller.vouch_verification_open)&&<div className="shared-seller-preferences" aria-label="Seller-declared transaction preferences">{store.seller.video_call_open&&<span>▣ VIDEO CALL: YES</span>}{store.seller.vouch_verification_open&&<span>✓ VOUCH: YES</span>}</div>}</div><small className="shared-seller-reminder"><span aria-hidden="true">ⓘ</span><span>Buyers may request a video call or vouch before proceeding. Always verify before payment.</span></small></section>
     <section className="shared-store-content">
       <div className="shared-store-title"><div><h2>Available On-Hand</h2><p>Browse this Silver member’s currently approved available stock.</p></div><strong>{products.length} pairs</strong></div>
       {sellerId&&isSellerOwner&&!publicView&&<div className="shared-collection-share">
@@ -269,8 +269,6 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         .shared-store-cta-button b{font-size:25px}
       }
 
-      .shared-seller-cover{grid-column:1/-1;height:clamp(118px,20vw,190px);width:calc(100% + 48px);margin:-22px -24px 0;border-radius:22px 22px 0 0;border-bottom:1px solid rgba(196,181,253,.35);background:linear-gradient(115deg,#39145d 0%,#25205e 55%,#0d4260 100%);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;overflow:hidden}
-      .shared-seller-cover span{color:#e9d5ff;font-size:12px;font-weight:900;letter-spacing:1.2px;text-shadow:0 2px 12px rgba(0,0,0,.65)}
       /* Premium seller profile panel: stronger hierarchy, balanced spacing and consistent marketplace colors. */
       .shared-seller-banner{position:relative;max-width:1400px;margin:0 auto 22px;padding:22px 24px 18px;border:1.5px solid rgba(167,139,250,.72);border-radius:24px;background:linear-gradient(115deg,rgba(27,20,54,.98) 0%,rgba(15,23,48,.98) 58%,rgba(26,35,76,.98) 100%);box-shadow:0 12px 30px rgba(5,8,28,.2),inset 0 1px 0 rgba(255,255,255,.07);display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;column-gap:20px;row-gap:15px}
       .seller-avatar{width:100px;height:100px;min-width:100px;flex:0 0 100px;border:3px solid #a78bfa;box-shadow:0 0 0 5px rgba(139,92,246,.13),0 8px 22px rgba(0,0,0,.22);background:linear-gradient(135deg,#312e81,#1d4ed8)}
@@ -286,7 +284,6 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
       .shared-seller-reminder{grid-column:1 / -1;display:flex!important;align-items:flex-start;gap:9px;margin:0!important;padding:12px 14px;border:1px solid rgba(148,163,184,.22);border-radius:13px;background:rgba(8,15,34,.45);color:#d2dbea!important;font-size:12px!important;line-height:1.45!important}
       .shared-seller-reminder [aria-hidden="true"]{flex:0 0 auto;color:#c4b5fd;font-size:17px;line-height:1}
       @media(max-width:680px){
-        .shared-seller-banner{grid-template-columns:76px minmax(0,1fr);column-gap:13px;row-gap:12px;padding:17px 15px 14px;margin-bottom:19px;border-radius:20px}\n        .shared-seller-cover{height:clamp(105px,28vw,145px);width:calc(100% + 30px);margin:-17px -15px 0;border-radius:18px 18px 0 0}
         .seller-avatar{width:74px;height:74px;min-width:74px;flex-basis:74px;border-width:2px;box-shadow:0 0 0 4px rgba(139,92,246,.12),0 6px 16px rgba(0,0,0,.2)}
         .shared-seller-eyebrow{font-size:9px;letter-spacing:.95px;margin-bottom:4px}
         .shared-seller-banner h1{font-size:20px;margin-bottom:5px;line-height:1.16}
@@ -298,7 +295,6 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         .shared-seller-reminder{padding:10px 11px;font-size:10px!important;line-height:1.4!important}
       }
       @media(max-width:380px){
-        .shared-seller-banner{grid-template-columns:64px minmax(0,1fr);column-gap:10px;padding:14px 12px}\n        .shared-seller-cover{height:105px;width:calc(100% + 24px);margin:-14px -12px 0;border-radius:18px 18px 0 0}
         .seller-avatar{width:62px;height:62px;min-width:62px;flex-basis:62px}
         .shared-seller-banner h1{font-size:18px}.shared-seller-banner p{font-size:11px}
         .shared-seller-preferences span{font-size:8px;padding:5px 7px}
