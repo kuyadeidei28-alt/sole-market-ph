@@ -42,14 +42,25 @@ const navigation = [
   ["⚙", "Profile Settings", "/settings"]
 ];
 
+function compareShoeSizes(a: string, b: string) {
+  const numberA = Number.parseFloat(a);
+  const numberB = Number.parseFloat(b);
+  const isNumberA = Number.isFinite(numberA);
+  const isNumberB = Number.isFinite(numberB);
+  if (isNumberA && isNumberB && numberA !== numberB) return numberA - numberB;
+  if (isNumberA !== isNumberB) return isNumberA ? -1 : 1;
+  return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+}
+
 function getSizeGroups(raw: string | null | undefined) {
   if (!raw?.trim()) return [{ label: "Sizes", values: ["Not specified"] }];
   const groups = raw.split("|").map(part => {
     const splitAt = part.indexOf(":");
-    if (splitAt < 0) return { label: "Sizes", values: part.split(",").map(v => v.trim()).filter(Boolean) };
+    const values = (splitAt < 0 ? part : part.slice(splitAt + 1)).split(",").map(v => v.trim()).filter(Boolean).sort(compareShoeSizes);
+    if (splitAt < 0) return { label: "Sizes", values };
     return {
-      label: part.slice(0, splitAt).trim().replace(/^US\s*/i, ""),
-      values: part.slice(splitAt + 1).split(",").map(v => v.trim()).filter(Boolean)
+      label: part.slice(0, splitAt).trim().replace(/^US\\s*/i, ""),
+      values
     };
   }).filter(group => group.values.length);
   return groups.length ? groups : [{ label: "Sizes", values: [raw] }];
