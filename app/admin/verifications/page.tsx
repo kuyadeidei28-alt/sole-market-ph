@@ -44,7 +44,7 @@ export default function AdminVerifications(){
   const [idReplacement,setIdReplacement]=useState<File|null>(null);
   const [businessReplacement,setBusinessReplacement]=useState<File|null>(null);
 
-  const selected=rows.find(r=>r.id===selectedId)||null;
+  const selected=assignedRows.find(r=>r.id===selectedId)||assignedRows[0]||null;
   const visibleRows=useMemo(()=>rows.filter(r=>{
     const matchesStatus=filter==="all"||r.status===filter;
     const q=search.trim().toLowerCase();
@@ -62,7 +62,10 @@ export default function AdminVerifications(){
     setCurrentRole(typeof roleResult==="string"?roleResult:"verification");
     const list=(data||[]) as RequestRow[];
     setRows(list);
-    setSelectedId(current=>current&&list.some(r=>r.id===current)?current:(list.find(r=>r.status==="pending")?.id||list[0]?.id||""));
+    const userId=userResult.user?.id||"";
+    const role=typeof roleResult==="string"?roleResult:"verification";
+    const visibleForUser=role==="owner"?list:list.filter(r=>r.assigned_to===userId);
+    setSelectedId(current=>current&&visibleForUser.some(r=>r.id===current)?current:(visibleForUser.find(r=>r.status==="pending")?.id||visibleForUser[0]?.id||""));
 
     const [edits,admins,reapplications]=await Promise.all([
       supabase.from("seller_verification_edit_requests").select("id,seller_id,verification_id,reason,status,admin_note,created_at").order("created_at",{ascending:false}),
@@ -91,27 +94,6 @@ export default function AdminVerifications(){
 
   useEffect(()=>{void load();},[]);
   useEffect(()=>{if(selectedId)void loadHistory(selectedId);else setHistory([]);},[selectedId]);
-
-  async function claim(v:RequestRow){
-    if(!supabase)return;
-    setBusy("claim:"+v.id);
-    const {error}=await supabase.rpc("admin_claim_seller_verification",{p_verification_id:v.id});
-    setBusy("");
-    if(error){setMessage(error.message);return;}
-    setMessage("Application claimed by your admin account. Other admins can see who is reviewing it.");
-    await load();
-    await loadHistory(v.id);
-  }
-
-  async function release(v:RequestRow){
-    if(!supabase)return;
-    setBusy("release:"+v.id);
-    const {error}=await supabase.rpc("admin_release_seller_verification",{p_verification_id:v.id});
-    setBusy("");
-    if(error){setMessage(error.message);return;}
-    await load(); await loadHistory(v.id);
-    setMessage("Application returned to the shared queue.");
-  }
 
   async function review(v:RequestRow,approve:boolean){
     if(!supabase)return;
