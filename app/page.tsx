@@ -495,10 +495,19 @@ export default function Home() {
   useEffect(() => {
     if (loading || typeof window === "undefined" || !window.location.hash) return;
     const targetId = decodeURIComponent(window.location.hash.slice(1));
-    const timer = window.setTimeout(() => {
-      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 450);
-    return () => window.clearTimeout(timer);
+    let attempts = 0;
+    let timer: number | undefined;
+    const restoreProductPosition = () => {
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: "auto", block: "center" });
+        return;
+      }
+      attempts += 1;
+      if (attempts < 40) timer = window.setTimeout(restoreProductPosition, 150);
+    };
+    timer = window.setTimeout(restoreProductPosition, 150);
+    return () => { if (timer !== undefined) window.clearTimeout(timer); };
   }, [loading, filtered.length]);
 
   return (
