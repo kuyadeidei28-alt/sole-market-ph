@@ -206,15 +206,11 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
       <div className="shared-seller-profile-row">
         <div className="seller-avatar">{store.seller.avatar_url?<img src={store.seller.avatar_url} alt={`${store.seller.display_name} profile`} />:<span>{store.seller.display_name.slice(0,1).toUpperCase()}</span>}</div>
         <div className="shared-seller-details">
-          <span className="shared-seller-eyebrow">SELLER PROFILE</span>
           <h1>{store.seller.display_name}</h1>
           <div className="shared-seller-contact-row">
             <span><span aria-hidden="true">⌖</span> {store.seller.location||"Location not provided"}</span>
             {store.seller.contact_phone&&<a href={`tel:${store.seller.contact_phone.replace(/[^0-9+]/g,"")}`}><span aria-hidden="true">☎</span> {store.seller.contact_phone}</a>}
-            <span className="shared-seller-collection-tag">Shared collection</span>
           </div>
-          {store.seller.bio&&<small className="shared-seller-bio">{store.seller.bio}</small>}
-          {(store.seller.video_call_open||store.seller.vouch_verification_open)&&<div className="shared-seller-preferences" aria-label="Seller-declared transaction preferences">{store.seller.video_call_open&&<span>▣ VIDEO CALL: YES</span>}{store.seller.vouch_verification_open&&<span>✓ VOUCH: YES</span>}</div>}
         </div>
       </div>
       <small className="shared-seller-reminder"><span aria-hidden="true">ⓘ</span><span>Buyers may request a video call or vouch before proceeding. Always verify before payment.</span></small>
@@ -438,6 +434,24 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
       }
 
 
+
+      /* Centered seller identity to match the Manage Products profile card. */
+      .shared-seller-profile-row{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:0 16px!important;margin-top:-42px!important;text-align:center!important}
+      .shared-seller-profile-row .seller-avatar{position:relative!important;z-index:2!important;display:grid!important;place-items:center!important;flex:0 0 86px!important;width:86px!important;height:86px!important;min-width:86px!important;border:4px solid #a78bfa!important;border-radius:50%!important;overflow:hidden!important;background:#312e81!important;box-shadow:0 0 0 4px rgba(168,85,247,.12)!important}
+      .shared-seller-profile-row .seller-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+      .shared-seller-profile-row .seller-avatar span{color:#fff!important;font-size:30px!important;font-weight:900!important}
+      .shared-seller-profile-row .shared-seller-details{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;min-width:0!important;padding-top:0!important;text-align:center!important}
+      .shared-seller-profile-row .shared-seller-details h1{margin:0!important;padding:0!important;color:#fff!important;font-size:clamp(24px,3vw,32px)!important;font-weight:900!important;line-height:1.15!important;text-align:center!important;overflow-wrap:anywhere!important}
+      .shared-seller-contact-row{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:7px 16px!important;color:#e2e8f0!important;font-size:13px!important;line-height:1.4!important;text-align:center!important}
+      .shared-seller-contact-row>span,.shared-seller-contact-row>a{display:inline-flex!important;align-items:center!important;gap:6px!important;color:#e2e8f0!important;text-decoration:none!important}
+      .shared-seller-contact-row>span>span,.shared-seller-contact-row>a>span{color:#c084fc!important;font-size:16px!important;font-weight:900!important}
+      @media(max-width:680px){
+        .shared-seller-profile-row{align-items:center!important;gap:5px!important;padding:0 12px!important;margin-top:-31px!important}
+        .shared-seller-profile-row .seller-avatar{width:66px!important;height:66px!important;min-width:66px!important;flex:0 0 66px!important;border-width:2px!important}
+        .shared-seller-profile-row .seller-avatar span{font-size:24px!important}
+        .shared-seller-profile-row .shared-seller-details h1{font-size:clamp(21px,6vw,26px)!important}
+        .shared-seller-contact-row{gap:5px 10px!important;font-size:11px!important}
+      }
     `}
     </style>
   </main>;
