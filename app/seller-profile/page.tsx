@@ -11,7 +11,8 @@ type Profile = {
   bio: string | null;
   messenger_url: string | null;
   avatar_url: string | null;
-  contact_phone: string | null;\n  contact_email: string | null;
+  contact_phone: string | null;
+  contact_email: string | null;
   contact_hotline: string | null;
   contact_instagram_url: string | null;
   contact_viber_url: string | null;
