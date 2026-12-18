@@ -159,17 +159,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
     <nav className="shared-store-back-nav" aria-label="Breadcrumb">
       <a href={returnHref} className="shared-back-to-seller" onClick={event=>{
         event.preventDefault();
-        let canGoBack=false;
-        try{
-          const saved=sessionStorage.getItem("smp-seller-stock-return");
-          if(saved){
-            const marker=JSON.parse(saved) as {href?:string;sellerId?:string;createdAt?:number};
-            canGoBack=!!marker.href && marker.href===returnHref && !!marker.createdAt && Date.now()-marker.createdAt<30*60*1000;
-            sessionStorage.removeItem("smp-seller-stock-return");
-          }
-        }catch{}
-        if(canGoBack && window.history.length>1) window.history.back();
-        else window.location.assign(returnHref);
+        window.location.assign(returnHref);
       }}>← Back to Seller</a>
       <span className="shared-store-breadcrumb">SOLE MARKET PH <b>›</b> Seller: {store.seller.display_name} <b>›</b> View Seller Stock</span>
     </nav>
