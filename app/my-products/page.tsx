@@ -1526,7 +1526,7 @@ export default function MyProducts() {
             aria-modal="true"
             aria-label="Edit Product"
             onClick={event => event.stopPropagation()}
-            style={{width:"min(760px,100%)",maxHeight:"94vh",overflowY:"auto",border:"1px solid #a855f7",borderRadius:20,background:"linear-gradient(145deg,#171333,#0b1022)",color:"#f8fafc",boxShadow:"0 24px 80px rgba(0,0,0,.6)",padding:"clamp(14px,3vw,22px)",boxSizing:"border-box"}}
+            style={{width:"min(760px,100%)",maxHeight:"94vh",overflowY:"auto",border:"1px solid #e879f9",borderRadius:20,background:"radial-gradient(ellipse at 88% 8%,rgba(255,91,145,.30) 0%,transparent 34%),radial-gradient(ellipse at 12% 92%,rgba(249,115,22,.20) 0%,transparent 38%),linear-gradient(145deg,#160b2c 0%,#261044 42%,#351044 72%,#24102f 100%)",color:"#ffffff",boxShadow:"0 0 0 1px rgba(232,121,249,.18),0 0 28px rgba(217,70,239,.24),0 24px 80px rgba(0,0,0,.65)",padding:"clamp(14px,3vw,22px)",boxSizing:"border-box"}}
           >
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,marginBottom:16}}>
               <div>
@@ -1536,7 +1536,7 @@ export default function MyProducts() {
               <button type="button" onClick={() => setEditing(null)} aria-label="Close Edit Product" style={{width:36,height:36,flexShrink:0,border:"1px solid #6b4b9b",borderRadius:10,background:"#21183b",color:"#fff",fontSize:24,cursor:"pointer",lineHeight:1}}>×</button>
             </div>
 
-            <div style={{display:"flex",alignItems:"center",gap:12,padding:12,marginBottom:16,border:"1px solid #4c3670",borderRadius:14,background:"rgba(255,255,255,.04)",minWidth:0}}>
+            <div style={{display:"flex",alignItems:"center",gap:12,padding:12,marginBottom:16,border:"1px solid rgba(232,121,249,.55)",borderRadius:14,background:"rgba(8,5,24,.58)",minWidth:0}}>
               {editing.image_url ? (
                 <img src={editing.image_url} alt={editing.title} style={{width:68,height:68,flexShrink:0,objectFit:"contain",borderRadius:10,background:"#fff"}} />
               ) : (
@@ -1585,7 +1585,7 @@ export default function MyProducts() {
                 </label>
               </div>
               <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:18}}>
-                <button type="submit" style={{flex:"1 1 180px",padding:"12px 18px",border:0,borderRadius:10,background:"linear-gradient(135deg,#9333ea,#6b21a8)",color:"#fff",fontWeight:900,cursor:"pointer",fontSize:14}}>Save Changes</button>
+                <button type="submit" style={{flex:"1 1 180px",padding:"12px 18px",border:0,borderRadius:10,background:"linear-gradient(110deg,#ec4899 0%,#c026d3 48%,#7c3aed 100%)",color:"#fff",fontWeight:900,cursor:"pointer",fontSize:14}}>Save Changes</button>
                 <button type="button" onClick={() => setEditing(null)} style={{flex:"1 1 120px",padding:"12px 18px",border:"1px solid #6b4b9b",borderRadius:10,background:"#21183b",color:"#fff",fontWeight:800,cursor:"pointer",fontSize:14}}>Cancel</button>
               </div>
               <p style={{fontSize:11,color:"#a1a1aa",marginBottom:0,marginTop:12}}>After saving, this listing will be sent for admin review again.</p>
