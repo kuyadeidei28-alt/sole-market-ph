@@ -1511,91 +1511,89 @@ export default function MyProducts() {
                   document.body
                 )}
 
-                {editing?.id === product.id && (
-                  <section
-                    className="inline-edit-panel"
-                    style={{
-                      display: "block",
-                      width: "100%",
-                      minWidth: 0,
-                      boxSizing: "border-box",
-                      marginTop: "8px",
-                      padding: "18px",
-                      borderRadius: "12px",
-                      border: "1px solid #93C5FD",
-                      background: "#F8FBFF"
-                    }}
-                  >
-                    <div style={{display:"flex",alignItems:"center",gap:"14px",marginBottom:"16px"}}>
-                      {product.image_url ? (
-                        <img src={product.image_url} alt={product.title} style={{width:"76px",height:"76px",objectFit:"contain",borderRadius:"9px",background:"#EAF1FA"}} />
-                      ) : (
-                        <div style={{width:"76px",height:"76px",display:"grid",placeItems:"center",fontSize:"34px",background:"#EAF1FA",borderRadius:"9px"}}>👟</div>
-                      )}
-                      <div>
-                        <span style={{fontSize:"11px",fontWeight:800,color:"#075CE5",letterSpacing:".7px"}}>EDITING THIS PRODUCT</span>
-                        <h3 style={{margin:"4px 0",fontSize:"18px"}}>{product.title}</h3>
-                        <p style={{margin:0,color:"#64748B",fontSize:"13px"}}>{product.brand || "Brand not set"} · Size {product.size || "N/A"}</p>
-                      </div>
-                    </div>
 
-                    <form onSubmit={saveProduct}>
-                      <div className="edit-fields">
-                        {[
-                          ["Product Title", "title"],
-                          ["Brand", "brand"],
-                          ["Messenger URL", "messenger_url"]
-                        ].map(([label, field]) => (
-                          <label key={field} style={{display:"block",fontWeight:800,fontSize:"14px",color:"#10213b",opacity:1,lineHeight:1.4}}>
-                            {label}
-                            <input
-                              required={field === "title"}
-                              value={(editing[field as keyof Product] as string) || ""}
-                              onChange={e => setEditing({...editing,[field]:e.target.value})}
-                              style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}}
-                            />
-                          </label>
-                        ))}
-                        <label style={{display:"block",fontWeight:800,fontSize:"14px",color:"#10213b",opacity:1,lineHeight:1.4}}>
-                          Men's Size (US)
-                          <input
-                            value={getEditableSizeGroup(editing.size, "Men")}
-                            onChange={e=>setEditing({...editing,size:updateEditableSizeGroup(editing.size,"Men",e.target.value)})}
-                            placeholder="Example: 4, 4.5, 5, 5.5"
-                            style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}}
-                          />
-                        </label>
-                        <label style={{display:"block",fontWeight:800,fontSize:"14px",color:"#10213b",opacity:1,lineHeight:1.4}}>
-                          Women's Size (US)
-                          <input
-                            value={getEditableSizeGroup(editing.size, "Women")}
-                            onChange={e=>setEditing({...editing,size:updateEditableSizeGroup(editing.size,"Women",e.target.value)})}
-                            placeholder="Example: 5, 5.5, 6, 6.5"
-                            style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}}
-                          />
-                        </label>
-                        <label style={{display:"block",fontWeight:800,fontSize:"14px",color:"#10213b",opacity:1,lineHeight:1.4}}>
-                          SRP / Original Price (PHP) — Optional
-                          <input type="number" min="0.01" step="0.01" value={editing.srp_price ?? ""} onChange={e=>setEditing({...editing,srp_price:e.target.value===""?null:Number(e.target.value)})} placeholder="Leave blank to hide SRP" style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}} />
-                          <small style={{display:"block",color:"#64748B",fontWeight:500,marginTop:4}}>Must be higher than the selling price.</small>
-                        </label>
-                        <label style={{display:"block",fontWeight:800,fontSize:"14px",color:"#10213b",opacity:1,lineHeight:1.4}}>
-                          Selling Price (PHP)
-                          <input type="number" min="1" required value={editing.price} onChange={e=>setEditing({...editing,price:Number(e.target.value)})} style={{display:"block",width:"100%",padding:"12px",marginTop:"6px",border:"1px solid #CBD5E1",borderRadius:"8px",boxSizing:"border-box",fontSize:"14px"}} />
-                        </label>
-                      </div>
-                      <div style={{display:"flex",gap:"10px",flexWrap:"wrap",marginTop:"15px"}}>
-                        <button type="submit" style={{background:"#075CE5",color:"white",border:0,padding:"12px 18px",borderRadius:"8px",fontWeight:800,cursor:"pointer"}}>Save Changes</button>
-                        <button type="button" onClick={()=>setEditing(null)} style={{padding:"12px 18px",borderRadius:"8px",border:"1px solid #CBD5E1",background:"white",fontWeight:700,cursor:"pointer"}}>Cancel</button>
-                      </div>
-                      <p style={{fontSize:"12px",color:"#64748B",marginBottom:0}}>After saving, this listing will be sent for admin review again.</p>
-                    </form>
-                  </section>
-                )}
               </article>
             ))}
           </div>
         )}
+      {editing && typeof document !== "undefined" && createPortal(
+        <div
+          onClick={() => setEditing(null)}
+          style={{position:"fixed",inset:0,zIndex:100000,background:"rgba(3,7,18,.82)",backdropFilter:"blur(8px)",display:"flex",alignItems:"center",justifyContent:"center",padding:"12px",overflowY:"auto"}}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-label="Edit Product"
+            onClick={event => event.stopPropagation()}
+            style={{width:"min(760px,100%)",maxHeight:"94vh",overflowY:"auto",border:"1px solid #a855f7",borderRadius:20,background:"linear-gradient(145deg,#171333,#0b1022)",color:"#f8fafc",boxShadow:"0 24px 80px rgba(0,0,0,.6)",padding:"clamp(14px,3vw,22px)",boxSizing:"border-box"}}
+          >
+            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,marginBottom:16}}>
+              <div>
+                <div style={{fontSize:20,fontWeight:900,letterSpacing:"-.3px"}}>✎ Edit Product</div>
+                <div style={{fontSize:12,color:"#c4b5fd",marginTop:4}}>Update your product details anytime.</div>
+              </div>
+              <button type="button" onClick={() => setEditing(null)} aria-label="Close Edit Product" style={{width:36,height:36,flexShrink:0,border:"1px solid #6b4b9b",borderRadius:10,background:"#21183b",color:"#fff",fontSize:24,cursor:"pointer",lineHeight:1}}>×</button>
+            </div>
+
+            <div style={{display:"flex",alignItems:"center",gap:12,padding:12,marginBottom:16,border:"1px solid #4c3670",borderRadius:14,background:"rgba(255,255,255,.04)",minWidth:0}}>
+              {editing.image_url ? (
+                <img src={editing.image_url} alt={editing.title} style={{width:68,height:68,flexShrink:0,objectFit:"contain",borderRadius:10,background:"#fff"}} />
+              ) : (
+                <div style={{width:68,height:68,flexShrink:0,display:"grid",placeItems:"center",fontSize:30,background:"#27203e",borderRadius:10}}>👟</div>
+              )}
+              <div style={{minWidth:0}}>
+                <div style={{fontSize:10,fontWeight:900,color:"#c084fc",letterSpacing:".8px"}}>EDITING THIS PRODUCT</div>
+                <div style={{fontSize:15,fontWeight:850,marginTop:4,overflowWrap:"anywhere"}}>{editing.title}</div>
+                <div style={{fontSize:12,color:"#cbd5e1",marginTop:3}}>{editing.brand || "Brand not set"} · Size {editing.size || "N/A"}</div>
+              </div>
+            </div>
+
+            <form onSubmit={saveProduct}>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,260px),1fr))",gap:12}}>
+                {[
+                  ["Product Title", "title"],
+                  ["Brand", "brand"],
+                  ["Messenger URL", "messenger_url"]
+                ].map(([label, field]) => (
+                  <label key={field} style={{display:"block",minWidth:0,fontWeight:800,fontSize:13,color:"#f8fafc",lineHeight:1.4}}>
+                    {label}
+                    <input
+                      required={field === "title"}
+                      value={(editing[field as keyof Product] as string) || ""}
+                      onChange={e => setEditing({...editing,[field]:e.target.value})}
+                      style={{display:"block",width:"100%",padding:"11px 12px",marginTop:6,border:"1px solid #51416f",borderRadius:9,boxSizing:"border-box",fontSize:14,background:"#0b1022",color:"#fff",outlineColor:"#c084fc"}}
+                    />
+                  </label>
+                ))}
+                <label style={{display:"block",minWidth:0,fontWeight:800,fontSize:13,color:"#f8fafc",lineHeight:1.4}}>
+                  Men's Size (US)
+                  <input value={getEditableSizeGroup(editing.size, "Men")} onChange={e=>setEditing({...editing,size:updateEditableSizeGroup(editing.size,"Men",e.target.value)})} placeholder="Example: 4, 4.5, 5, 5.5" style={{display:"block",width:"100%",padding:"11px 12px",marginTop:6,border:"1px solid #51416f",borderRadius:9,boxSizing:"border-box",fontSize:14,background:"#0b1022",color:"#fff"}} />
+                </label>
+                <label style={{display:"block",minWidth:0,fontWeight:800,fontSize:13,color:"#f8fafc",lineHeight:1.4}}>
+                  Women's Size (US)
+                  <input value={getEditableSizeGroup(editing.size, "Women")} onChange={e=>setEditing({...editing,size:updateEditableSizeGroup(editing.size,"Women",e.target.value)})} placeholder="Example: 5, 5.5, 6, 6.5" style={{display:"block",width:"100%",padding:"11px 12px",marginTop:6,border:"1px solid #51416f",borderRadius:9,boxSizing:"border-box",fontSize:14,background:"#0b1022",color:"#fff"}} />
+                </label>
+                <label style={{display:"block",minWidth:0,fontWeight:800,fontSize:13,color:"#f8fafc",lineHeight:1.4}}>
+                  SRP / Original Price (PHP) — Optional
+                  <input type="number" min="0.01" step="0.01" value={editing.srp_price ?? ""} onChange={e=>setEditing({...editing,srp_price:e.target.value===""?null:Number(e.target.value)})} placeholder="Leave blank to hide SRP" style={{display:"block",width:"100%",padding:"11px 12px",marginTop:6,border:"1px solid #51416f",borderRadius:9,boxSizing:"border-box",fontSize:14,background:"#0b1022",color:"#fff"}} />
+                  <small style={{display:"block",color:"#a78bfa",fontWeight:500,marginTop:4}}>Must be higher than the selling price.</small>
+                </label>
+                <label style={{display:"block",minWidth:0,fontWeight:800,fontSize:13,color:"#f8fafc",lineHeight:1.4}}>
+                  Selling Price (PHP)
+                  <input type="number" min="1" required value={editing.price} onChange={e=>setEditing({...editing,price:Number(e.target.value)})} style={{display:"block",width:"100%",padding:"11px 12px",marginTop:6,border:"1px solid #51416f",borderRadius:9,boxSizing:"border-box",fontSize:14,background:"#0b1022",color:"#fff"}} />
+                </label>
+              </div>
+              <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:18}}>
+                <button type="submit" style={{flex:"1 1 180px",padding:"12px 18px",border:0,borderRadius:10,background:"linear-gradient(135deg,#9333ea,#6b21a8)",color:"#fff",fontWeight:900,cursor:"pointer",fontSize:14}}>Save Changes</button>
+                <button type="button" onClick={() => setEditing(null)} style={{flex:"1 1 120px",padding:"12px 18px",border:"1px solid #6b4b9b",borderRadius:10,background:"#21183b",color:"#fff",fontWeight:800,cursor:"pointer",fontSize:14}}>Cancel</button>
+              </div>
+              <p style={{fontSize:11,color:"#a1a1aa",marginBottom:0,marginTop:12}}>After saving, this listing will be sent for admin review again.</p>
+            </form>
+          </section>
+        </div>,
+        document.body
+      )}
       {productToolsProduct && typeof document !== "undefined" && createPortal(
         <div onClick={() => setProductToolsProduct(null)} style={{position:"fixed",inset:0,zIndex:99999,background:"rgba(3,7,18,.82)",backdropFilter:"blur(8px)",display:"flex",alignItems:"center",justifyContent:"center",padding:"16px",overflowY:"auto"}}>
           <section role="dialog" aria-modal="true" aria-label="Product tools" onClick={event => event.stopPropagation()} style={{width:"min(960px,100%)",maxHeight:"92vh",overflowY:"auto",border:"1px solid #a855f7",borderRadius:22,background:"linear-gradient(145deg,#171333,#0b1022)",color:"#f8fafc",boxShadow:"0 24px 80px rgba(0,0,0,.55)",padding:18}}>
