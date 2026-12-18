@@ -9,13 +9,7 @@ USING (
     WHERE a.user_id=auth.uid() AND a.role='owner' AND a.status='active'
   ))
 )
-WITH CHECK (
-  private.has_admin_permission('verifications.review')
-  AND (assigned_to=auth.uid() OR EXISTS (
-    SELECT 1 FROM private.admin_role_assignments a
-    WHERE a.user_id=auth.uid() AND a.role='owner' AND a.status='active'
-  ))
-);
+WITH CHECK (private.has_admin_permission('verifications.review'));
 
 DROP POLICY IF EXISTS "Sellers and verification admins can view edit requests" ON public.seller_verification_edit_requests;
 CREATE POLICY "Sellers and assigned verification admins can view edit requests"
