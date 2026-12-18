@@ -562,9 +562,11 @@ export default function MyProducts() {
       const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
       const bytes = crypto.getRandomValues(new Uint8Array(48));
       const token = Array.from(bytes, b => alphabet[b & 63]).join("");
-      const { error } = await supabase.rpc("create_seller_store_link", { p_token: token });
+      const baseSlug = (sellerProfile?.display_name || "seller").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "seller";
+      const { data: slug, error } = await supabase.rpc("create_seller_store_link", { p_token: token, p_slug: baseSlug });
       if (error) throw error;
-      const url = window.location.origin + "/s/" + token;
+      if (typeof slug !== "string" || !slug) throw new Error("Unable to create a readable stock link.");
+      const url = window.location.origin + "/stock/" + slug;
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
       else {
         const field = document.createElement("textarea");
