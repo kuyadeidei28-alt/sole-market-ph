@@ -1188,6 +1188,82 @@ export default function MyProducts() {
           .seller-profile-body h2{font-size:clamp(21px,6vw,26px)}
           .seller-profile-meta{gap:5px 10px;font-size:11px}
         }
+
+        /* Approved mobile heading polish — scoped to phones; desktop remains unchanged. */
+        @media(max-width:700px){
+          .seller-main{min-width:0!important}
+          .seller-brandbar{
+            display:flex!important;flex-direction:column!important;align-items:stretch!important;
+            justify-content:flex-start!important;gap:12px!important;margin-bottom:16px!important;
+          }
+          .seller-brandbar>.seller-brand{
+            width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important;
+            gap:10px!important;font-size:18px!important;white-space:normal!important;
+          }
+          .seller-brandbar>.seller-brand .seller-brand-mark{
+            width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;
+          }
+          .seller-brandbar>.seller-brand .seller-brand-mark:after{width:36px!important;height:36px!important}
+          .seller-brandbar>.seller-brand .seller-brand-copy{min-width:0!important;gap:3px!important}
+          .seller-brandbar>.seller-brand .seller-brand-copy strong{
+            font-size:clamp(17px,4.8vw,21px)!important;line-height:1.1!important;letter-spacing:-.35px!important;
+          }
+          .seller-brandbar>.seller-brand .seller-brand-copy small{font-size:12px!important;line-height:1.25!important}
+          .seller-brandbar>.seller-top-actions{
+            display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+            width:100%!important;max-width:100%!important;min-width:0!important;gap:9px!important;
+            margin:0!important;flex:0 0 auto!important;
+          }
+          .seller-brandbar>.seller-top-actions>a.top-post-button{
+            width:100%!important;max-width:100%!important;min-width:0!important;min-height:48px!important;
+            padding:9px 7px!important;font-size:clamp(12px,3.4vw,14px)!important;
+            line-height:1.15!important;white-space:normal!important;overflow-wrap:normal!important;
+            border-radius:14px!important;text-align:center!important;
+          }
+          .seller-reminder{border-radius:17px!important;margin-bottom:14px!important}
+          .seller-reminder-toggle{
+            min-height:66px!important;padding:12px 15px!important;gap:12px!important;
+          }
+          .seller-reminder-toggle>strong{
+            font-size:clamp(18px,5vw,21px)!important;line-height:1.15!important;letter-spacing:-.25px!important;
+          }
+          .seller-reminder-icon{font-size:25px!important;flex-basis:32px!important;width:32px!important;height:32px!important}
+          .seller-reminder-chevron{font-size:24px!important}
+          .seller-collection-share{
+            min-height:76px!important;gap:10px!important;padding:12px!important;border-radius:17px!important;
+          }
+          .seller-collection-share-copy{gap:9px!important;min-width:0!important}
+          .seller-collection-share-copy strong{
+            font-size:clamp(13px,3.8vw,16px)!important;line-height:1.25!important;
+            white-space:normal!important;overflow-wrap:anywhere!important;
+          }
+          .seller-collection-share button{
+            min-height:42px!important;padding:8px 11px!important;font-size:12px!important;
+            border-radius:11px!important;flex:0 0 auto!important;
+          }
+          .my-products-heading{
+            align-items:center!important;gap:9px!important;margin:2px 0 13px!important;
+          }
+          .my-products-heading h2{
+            font-size:clamp(24px,6.5vw,29px)!important;line-height:1.1!important;
+            letter-spacing:-.45px!important;margin-bottom:5px!important;
+          }
+          .my-products-heading p{font-size:12px!important;line-height:1.35!important}
+          .my-products-heading strong{
+            display:inline-flex!important;align-items:center!important;justify-content:center!important;
+            min-height:36px!important;padding:7px 12px!important;border-radius:999px!important;
+            background:#facc15!important;color:#111827!important;font-size:13px!important;
+            line-height:1!important;font-weight:900!important;white-space:nowrap!important;
+          }
+        }
+        @media(max-width:380px){
+          .seller-brandbar>.seller-top-actions{gap:6px!important}
+          .seller-brandbar>.seller-top-actions>a.top-post-button{font-size:11px!important;padding:8px 4px!important}
+          .seller-collection-share-copy strong{font-size:12px!important}
+          .seller-collection-share button{font-size:11px!important;padding:7px 8px!important}
+          .my-products-heading strong{font-size:12px!important;padding:7px 9px!important}
+        }
+
       `}</style>
 
       {mobileMenuOpen && (
