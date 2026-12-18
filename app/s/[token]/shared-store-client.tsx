@@ -65,12 +65,12 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
       const {error:uploadError}=await supabase.storage.from("seller-avatars").upload(storagePath,file,{upsert:true,contentType:file.type});
       if(uploadError)throw uploadError;
       const {data}=supabase.storage.from("seller-avatars").getPublicUrl(storagePath);
-      const {error:updateError}=await supabase.from("profiles").update({cover_photo_url:data.publicUrl}).eq("id",sellerId);
+      const {error:updateError}=await supabase.from("profiles").update({cover_image_url:data.publicUrl}).eq("id",sellerId);
       if(updateError){
         await supabase.storage.from("seller-avatars").remove([storagePath]);
         throw updateError;
       }
-      setStore(current=>current?{...current,seller:{...current.seller,cover_photo_url:data.publicUrl}}:current);
+      setStore(current=>current?{...current,seller:{...current.seller,cover_image_url:data.publicUrl}}:current);
       setCopyNotice("Cover photo updated successfully.");
       window.setTimeout(()=>setCopyNotice(""),2600);
     }catch(error){
@@ -196,7 +196,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
       <span className="shared-store-breadcrumb">SOLE MARKET PH <b>›</b> Seller: {store.seller.display_name} <b>›</b> View Seller Stock</span>
     </nav>
     <section className="shared-seller-banner" aria-label="Seller profile">
-      <div className="shared-cover-photo" style={store.seller.cover_photo_url?{backgroundImage:`linear-gradient(90deg,rgba(9,5,25,.14),rgba(9,5,25,.06)),url("${store.seller.cover_photo_url}")`}:undefined}>
+      <div className="shared-cover-photo" style={store.seller.cover_image_url?{backgroundImage:`linear-gradient(90deg,rgba(9,5,25,.14),rgba(9,5,25,.06)),url("${store.seller.cover_image_url}")`}:undefined}>
         {sellerId&&isSellerOwner&&!publicView&&<div className="shared-cover-actions">
           <input ref={coverInputRef} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose seller cover photo" className="shared-cover-file" onChange={event=>{const file=event.currentTarget.files?.[0];if(file)void saveCoverPhoto(file);}} />
           <button type="button" className="shared-cover-action" disabled={coverBusy} onClick={()=>coverInputRef.current?.click()}><span aria-hidden="true">▧</span> {coverBusy?"Uploading…":"Change Cover"}</button>
@@ -210,7 +210,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
           <h1>{store.seller.display_name}</h1>
           <div className="shared-seller-contact-row">
             <span><span aria-hidden="true">⌖</span> {store.seller.location||"Location not provided"}</span>
-            {store.seller.contact_phone&&<a href={`tel:${store.seller.contact_phone.replace(/[^+\\d]/g,"")}`}><span aria-hidden="true">☎</span> {store.seller.contact_phone}</a>}
+            {store.seller.contact_phone&&<a href={`tel:${store.seller.contact_phone.replace(/[^0-9+]/g,"")}`}><span aria-hidden="true">☎</span> {store.seller.contact_phone}</a>}
             <span className="shared-seller-collection-tag">Shared collection</span>
           </div>
           {store.seller.bio&&<small className="shared-seller-bio">{store.seller.bio}</small>}
