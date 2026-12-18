@@ -256,6 +256,11 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
       .shared-cover-actions{position:absolute;z-index:1;right:16px;top:14px;display:flex;flex-direction:column;align-items:stretch;gap:7px}
       .shared-cover-file{display:none}
       .shared-cover-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:6px 10px;border:1px solid rgba(216,180,254,.55);border-radius:9px;background:rgba(12,8,28,.58);color:#f8fafc;text-decoration:none;font-size:11px;line-height:1.2;font-weight:750;white-space:nowrap;cursor:pointer;backdrop-filter:blur(7px);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+      .shared-cover-actions .shared-cover-action,
+      .shared-cover-actions a.shared-cover-action,
+      .shared-cover-actions button.shared-cover-action{font-family:inherit!important;font-size:11px!important;font-weight:750!important;line-height:1.2!important;letter-spacing:normal!important;text-transform:none!important;text-decoration:none!important;color:#f8fafc!important;min-height:30px!important;padding:6px 10px!important;border:1px solid rgba(216,180,254,.55)!important;border-radius:9px!important;background:rgba(12,8,28,.58)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;box-sizing:border-box!important}
+      .shared-cover-actions a.shared-cover-action:hover,
+      .shared-cover-actions button.shared-cover-action:hover{background:rgba(91,33,182,.7)!important;border-color:#c084fc!important}
       .shared-cover-action:hover{background:rgba(91,33,182,.7);border-color:#c084fc}
       .shared-cover-action:disabled{opacity:.6;cursor:wait}
       .shared-seller-profile-row{position:relative;display:flex;align-items:center;gap:15px;padding:0 22px;margin-top:-42px}
