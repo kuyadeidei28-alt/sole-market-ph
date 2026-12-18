@@ -7,6 +7,20 @@ import { trackMarketplaceEvent } from "@/lib/analytics";
 import { fetchPHCityMunicipalities, normalizeLocationName } from "@/lib/philippine-locations";
 import { convertBrandSize, formatBrandDisplaySize, getBrandSizeSource, type ShoeSizeDisplay } from "@/lib/shoe-size-charts";
 
+type VoiceRecognitionResultEvent = { results: ArrayLike<ArrayLike<{ transcript: string }>> };
+type VoiceRecognitionLike = {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onstart: (() => void) | null;
+  onresult: ((event: VoiceRecognitionResultEvent) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+type VoiceRecognitionConstructor = new () => VoiceRecognitionLike;
+
 type Announcement = { id: string; title: string; body: string; url: string; created_at: string };
 type PublicSellerAvatarRow = { seller_id: string; avatar_url?: string | null; messenger_url?: string | null; contact_phone?: string | null; contact_hotline?: string | null; contact_instagram_url?: string | null; contact_viber_url?: string | null; video_call_open?: boolean | null; vouch_verification_open?: boolean | null; };
 
@@ -65,7 +79,7 @@ export default function Home() {
   const [sellerMemberships, setSellerMemberships] = useState<Record<string, "silver" | "gold">>({});
   const [query, setQuery] = useState("");
   const [isVoiceSearching, setIsVoiceSearching] = useState(false);
-  const voiceRecognitionRef = useRef<any>(null);
+  const voiceRecognitionRef = useRef<VoiceRecognitionLike | null>(null);
   const [showVisualSearch, setShowVisualSearch] = useState(false);
   const [visualSearchPreview, setVisualSearchPreview] = useState("");
   const [visualSearchFileName, setVisualSearchFileName] = useState("");
@@ -617,7 +631,7 @@ export default function Home() {
                 type="button"
                 className={isVoiceSearching ? "voice-search-trigger is-listening" : "voice-search-trigger"}
                 onClick={() => {
-                  const browserWindow = window as any;
+                  const browserWindow = window as Window & { SpeechRecognition?: VoiceRecognitionConstructor; webkitSpeechRecognition?: VoiceRecognitionConstructor };
                   const SpeechRecognition = browserWindow.SpeechRecognition || browserWindow.webkitSpeechRecognition;
                   if (!SpeechRecognition) {
                     window.alert("Voice search is not supported by this browser. Please use Chrome or type your search.");
@@ -634,7 +648,7 @@ export default function Home() {
                   recognition.interimResults = false;
                   recognition.maxAlternatives = 1;
                   recognition.onstart = () => setIsVoiceSearching(true);
-                  recognition.onresult = (event: any) => {
+                  recognition.onresult = (event: VoiceRecognitionResultEvent) => {
                     const spokenQuery = event.results?.[0]?.[0]?.transcript?.trim();
                     if (spokenQuery) setQuery(spokenQuery);
                   };
