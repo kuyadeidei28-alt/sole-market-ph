@@ -38,7 +38,7 @@ function normalizeCategory(value:string|null|undefined){
   return "Others";
 }
 
-export default function SharedStoreClient({ token, sellerId, publicView = false, initialStore, initialError }: { token:string; sellerId?:string; publicView?:boolean; initialStore:StoreData|null; initialError:string }) {
+export default function SharedStoreClient({ token, slug, sellerId, publicView = false, initialStore, initialError }: { token:string; slug?:string; sellerId?:string; publicView?:boolean; initialStore:StoreData|null; initialError:string }) {
   const [store,setStore]=useState<StoreData|null>(initialStore);
   const [loading,setLoading]=useState(!initialStore && !initialError);
   const [query,setQuery]=useState("");
@@ -110,9 +110,11 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
     const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
     const bytes=crypto.getRandomValues(new Uint8Array(48));
     const publicToken=Array.from(bytes,b=>alphabet[b&63]).join("");
-    const {error}=await supabase.rpc("create_seller_store_link",{p_token:publicToken});
+    const baseSlug=(store?.seller.display_name||"seller").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48)||"seller";
+    const {data:publicSlug,error}=await supabase.rpc("create_seller_store_link",{p_token:publicToken,p_slug:baseSlug});
     if(error) throw error;
-    return `${window.location.origin}/s/${publicToken}`;
+    if(typeof publicSlug!=="string"||!publicSlug) throw new Error("Unable to create a readable stock link.");
+    return `${window.location.origin}/stock/${publicSlug}`;
   }
   async function copyCollectionLink(label:string){
     try{
@@ -163,7 +165,9 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         }
         const {data,error}=sellerId
           ? await supabase.rpc("get_marketplace_seller_stock",{p_seller_id:sellerId})
-          : await supabase.rpc("get_shared_seller_store",{p_token:token});
+          : slug
+            ? await supabase.rpc("get_shared_seller_store_by_slug",{p_slug:slug})
+            : await supabase.rpc("get_shared_seller_store",{p_token:token});
         if(!active)return;
         if(error||!data){setError("We could not load this collection. Please ask the seller to create a new link.");setLoading(false);return;}
         const normalized = data as StoreData;
@@ -175,7 +179,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
       }
     }
     load();return()=>{active=false;};
-  },[token,sellerId,initialStore,initialError]);
+  },[token,slug,sellerId,initialStore,initialError]);
   const products=useMemo(()=> (store?.products||[]).filter(p=>(`${p.title} ${p.brand||""} ${p.category||""} ${p.size||""}`).toLowerCase().includes(query.toLowerCase())&&(category==="All categories"||normalizeCategory(p.category)===category)),[store,query,category]);
   useEffect(()=>{
     if(!store || typeof window==="undefined" || !window.location.hash) return;
@@ -184,7 +188,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
   },[store]);
 
   if(loading)return <main className="shared-store-state">Loading shared collection…</main>;
-  if(authRequired)return <main className="shared-store-state"><h1>Sign in to view this stock</h1><p>This seller’s shared collection is available only to registered SOLE MARKET PH buyers. Please sign up or log in to continue.</p><Link href={`/login?redirect=${encodeURIComponent(`/s/${token}`)}`}>Sign Up / Log In</Link><p><Link href="/">Back to SOLE MARKET PH</Link></p></main>;
+  if(authRequired)return <main className="shared-store-state"><h1>Sign in to view this stock</h1><p>This seller’s shared collection is available only to registered SOLE MARKET PH buyers. Please sign up or log in to continue.</p><Link href={`/login?redirect=${encodeURIComponent(slug ? `/stock/${slug}` : `/s/${token}`)}`}>Sign Up / Log In</Link><p><Link href="/">Back to SOLE MARKET PH</Link></p></main>;
   if(error||!store)return <main className="shared-store-state"><h1>Collection unavailable</h1><p>{error}</p><Link href="/">Visit SOLE MARKET PH</Link></main>;
   return <main className="shared-store">
     <header className="shared-store-header"><Link href="/" className="shared-store-logo"><span className="shared-store-logo-mark"><img src="/sole-market-logo.svg" alt="SOLE MARKET PH" /></span><span className="shared-store-brand-copy"><span className="shared-store-brand-name">SOLE MARKET <b>PH</b></span><small>Built for the sneaker community</small></span></Link><a href={returnHref} className="shared-back-to-seller">← Back to Seller</a></header>
