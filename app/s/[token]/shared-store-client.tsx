@@ -419,6 +419,25 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         .shared-product-info h3{font-size:12px}
         .shared-product-info strong{font-size:15px}
       }
-    `}</style>
+    `}
+      /* Final cover-profile layout overrides: keep the banner full width and controls discreet. */
+      .shared-seller-banner{display:block!important;max-width:1400px!important;margin:0 auto 20px!important;padding:0 0 15px!important;border:1px solid rgba(168,85,247,.78)!important;border-radius:20px!important;background:linear-gradient(100deg,#171126,#0f172a)!important;overflow:hidden!important}
+      .shared-cover-photo{display:block!important;width:100%!important;height:clamp(190px,23vw,310px)!important;grid-column:auto!important}
+      .shared-seller-profile-row{display:flex!important;align-items:center!important;gap:15px!important;padding:0 22px!important;margin-top:-42px!important}
+      .shared-seller-profile-row .shared-seller-details{padding-top:42px!important}
+      .shared-seller-reminder{display:flex!important;grid-column:auto!important;margin:13px 18px 0!important}
+      @media(max-width:680px){
+        .shared-seller-banner{padding:0 0 12px!important;margin-bottom:18px!important;border-radius:16px!important}
+        .shared-cover-photo{height:clamp(150px,42vw,205px)!important}
+        .shared-cover-actions{right:9px!important;top:9px!important;gap:6px!important}
+        .shared-cover-action{min-height:28px!important;padding:5px 8px!important;font-size:10px!important}
+        .shared-seller-profile-row{align-items:flex-start!important;gap:10px!important;padding:0 12px!important;margin-top:-31px!important}
+        .shared-seller-profile-row .seller-avatar{width:66px!important;height:66px!important;min-width:66px!important;flex:0 0 66px!important}
+        .shared-seller-profile-row .shared-seller-details{padding-top:33px!important}
+        .shared-seller-contact-row{gap:5px 10px!important;font-size:11px!important}
+        .shared-seller-reminder{margin:10px 12px 0!important;padding:10px 11px!important;font-size:10px!important}
+      }
+
+    </style>
   </main>;
 }
