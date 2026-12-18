@@ -4,13 +4,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import type { ChangeEvent, FormEvent } from "react";
+import type { FormEvent } from "react"
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 type SellerProfile = {
-  display_name: string | null; location: string | null; bio: string | null; messenger_url: string | null; avatar_url: string | null; cover_image_url: string | null; video_call_open: boolean | null; vouch_verification_open: boolean | null;
+  display_name: string | null; location: string | null; bio: string | null; messenger_url: string | null; avatar_url: string | null; video_call_open: boolean | null; vouch_verification_open: boolean | null;
 };
 
 type Product = {
@@ -111,7 +111,6 @@ export default function MyProducts() {
   const [actionBusy, setActionBusy] = useState(false);
   const [photoEditorProduct, setPhotoEditorProduct] = useState<Product | null>(null);
   const [photoDraft, setPhotoDraft] = useState<{ image_url: string; storage_path: string | null; file?: File }[]>([]);
-  const [coverUploading, setCoverUploading] = useState(false);
 
   const loadProducts = useCallback(async () => {
     if (!supabase) {
@@ -130,7 +129,7 @@ export default function MyProducts() {
     }
 
     setSellerId(user.id);
-    const { data: profile } = await supabase.from("profiles").select("display_name,location,bio,messenger_url,avatar_url,cover_image_url,video_call_open,vouch_verification_open").eq("id", user.id).maybeSingle();
+    const { data: profile } = await supabase.from("profiles").select("display_name,location,bio,messenger_url,avatar_url,video_call_open,vouch_verification_open").eq("id", user.id).maybeSingle();
     setSellerProfile((profile || null) as SellerProfile | null);
 
     const { data, error } = await supabase
@@ -151,25 +150,6 @@ export default function MyProducts() {
   useEffect(() => {
     void loadProducts();
   }, [loadProducts]);
-
-  async function handleCoverPhotoChange(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (!file || !supabase || !sellerId || coverUploading) return;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setMessage("Please choose a JPG, PNG, or WEBP image."); return; }
-    if (file.size > 5 * 1024 * 1024) { setMessage("Cover photo must be 5 MB or smaller."); return; }
-    setCoverUploading(true); setMessage("");
-    const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-    const storagePath = `${sellerId}/covers/${crypto.randomUUID()}.${extension}`;
-    const { error: uploadError } = await supabase.storage.from("seller-avatars").upload(storagePath,file,{upsert:false,contentType:file.type,cacheControl:"3600"});
-    if (uploadError) { setMessage("Cover photo upload failed: "+uploadError.message); setCoverUploading(false); return; }
-    const { data } = supabase.storage.from("seller-avatars").getPublicUrl(storagePath);
-    const { error: updateError } = await supabase.from("profiles").update({cover_image_url:data.publicUrl}).eq("id",sellerId);
-    if (updateError) { await supabase.storage.from("seller-avatars").remove([storagePath]); setMessage("Cover photo uploaded but could not be saved: "+updateError.message); setCoverUploading(false); return; }
-    setSellerProfile(current=>current?{...current,cover_image_url:data.publicUrl}:current);
-    setMessage("Seller cover photo updated. It is now visible on View Seller Stock.");
-    setCoverUploading(false);
-  }
 
   async function deleteProduct(id: string) {
     if (!supabase || !confirm("Delete this product?")) return;
@@ -693,7 +673,6 @@ export default function MyProducts() {
         .listing-count{padding:2px 0;color:#facc15;font-size:19px;font-weight:850;white-space:nowrap}
         .product-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:11px}
         .product-card{position:relative;display:flex!important;flex-direction:column;align-items:stretch;align-self:stretch;height:100%;min-height:390px;box-sizing:border-box;gap:0!important;overflow:visible;min-width:0;padding:0!important;border:1px solid rgba(191,208,255,.32)!important;border-radius:14px!important;background:rgba(13,22,48,.96)!important;color:#f8fafc!important;box-shadow:0 8px 22px rgba(5,8,28,.18)!important}
-        .product-card.is-editing{grid-column:span 2;border-color:#60a5fa!important;box-shadow:0 0 0 2px rgba(96,165,250,.18),0 12px 28px rgba(0,0,0,.24)!important}
         .product-image-wrap{width:100%!important;height:160px!important;min-height:0!important;max-width:none!important;border-radius:13px 13px 0 0!important;background:rgba(235,238,248,.98)!important}
         .product-image-wrap>.my-product-gallery,.product-image-wrap>.product-image{width:100%;height:100%;min-height:0!important}
         .product-image-wrap .product-image{object-fit:contain!important}
@@ -745,22 +724,6 @@ export default function MyProducts() {
         .manage-delete-item{color:#fecaca!important;background:rgba(127,29,29,.18)!important}
         .manage-type-editor{background:#16243e!important;border-color:#475569!important}.manage-type-editor label,.manage-type-editor p{color:#dbeafe!important}
         .manage-type-editor select,.manage-type-editor input{background:#0f172a!important;color:#fff!important;border-color:#475569!important}
-        .inline-edit-panel{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;transform:none!important;z-index:1!important;display:block!important;width:calc(100% - 20px)!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:4px 10px 10px!important;padding:18px!important;border:1px solid #64748b!important;border-radius:14px!important;background:#f8fbff!important;color:#172b45!important;box-shadow:none!important;box-sizing:border-box!important}
-        .inline-edit-panel::before{display:none!important}
-        .inline-edit-panel .edit-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
-        .inline-edit-panel label,.inline-edit-panel .edit-field-label{min-width:0!important;color:#10213b!important;font-size:14px!important;font-weight:800!important;line-height:1.35!important;opacity:1!important}
-        .inline-edit-panel{background:#ffffff!important;color:#10213b!important;border:1px solid #cbd5e1!important;border-radius:18px!important}
-        .inline-edit-panel>div:first-child{background:#f1f6ff!important;border:1px solid #dbeafe!important;border-radius:14px!important;padding:12px!important}
-        .inline-edit-panel>div:first-child h3{color:#10213b!important;font-size:19px!important;font-weight:900!important;line-height:1.25!important}
-        .inline-edit-panel>div:first-child p{color:#52647d!important;font-size:13px!important;line-height:1.45!important}
-        .inline-edit-panel .edit-fields{gap:16px!important}
-        .inline-edit-panel input,.inline-edit-panel textarea,.inline-edit-panel select{background:#fff!important;color:#10213b!important;border:1.5px solid #b8c5d6!important;border-radius:11px!important;font-size:15px!important;font-weight:650!important;min-height:48px!important;outline-color:#087cf0!important}
-        .inline-edit-panel input::placeholder,.inline-edit-panel textarea::placeholder{color:#8291a6!important;opacity:1!important}
-        .inline-edit-panel label small{color:#52647d!important}
-        .inline-edit-panel button[type="submit"]{background:#087cf0!important;color:#fff!important;border:1px solid #0758c7!important;border-radius:11px!important;min-height:48px!important;font-weight:900!important}
-        .inline-edit-panel button[type="button"]{background:#eef2f7!important;color:#172b45!important;border:1px solid #cbd5e1!important;border-radius:11px!important;min-height:48px!important;font-weight:800!important}
-        .inline-edit-panel form>p{background:#eff6ff!important;color:#334155!important;border-radius:10px!important;padding:11px 13px!important;line-height:1.45!important}
-        .inline-edit-panel input,.inline-edit-panel textarea{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;background:#fff!important;color:#172b45!important}
         .empty-state{padding:28px 18px;text-align:center;border:1px solid #475569;border-radius:14px;background:rgba(13,22,48,.96);color:#cbd5e1}
         .empty-state strong{color:#fff}
         .copy-notice{position:fixed;z-index:40;left:50%;bottom:20px;transform:translateX(-50%);max-width:calc(100vw - 28px);padding:11px 16px;border:1px solid #22c55e;border-radius:12px;background:#052e24;color:#f0fdf4;font-size:13px;font-weight:800;text-align:center}
@@ -792,9 +755,6 @@ export default function MyProducts() {
           .product-info .product-meta{font-size:11px!important}.product-info .product-status,.product-info .product-listing-type{font-size:9px!important}
           .product-actions{margin:0 9px 9px!important;gap:6px!important}.product-actions .action-button{min-height:36px!important;padding:7px 5px!important;font-size:10px!important}
           .product-card-menu{position:absolute!important;right:7px!important;left:auto!important;top:7px!important;bottom:auto!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;min-height:34px!important;max-height:34px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;font-size:21px!important}
-          .product-card.is-editing{grid-column:span 2}
-          .inline-edit-panel{width:calc(100% - 18px)!important;max-width:none!important;max-height:none!important;margin:4px 9px 9px!important;padding:14px!important;border-radius:13px!important}
-          .inline-edit-panel .edit-fields{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
         }
         @media(max-width:380px){
           .seller-primary-actions a{min-height:80px;padding:10px 8px;font-size:14px;border-radius:15px}
@@ -1247,21 +1207,7 @@ export default function MyProducts() {
       </aside>
 
       <main className="seller-main">
-                <section aria-label="Seller cover photo settings" style={{margin:"0 auto 12px",padding:"12px",border:"1.5px solid #a855f7",borderRadius:"18px",background:"linear-gradient(145deg,rgba(23,19,51,.96),rgba(26,24,67,.96))",boxShadow:"0 8px 22px rgba(0,0,0,.18)"}}>
-          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"10px",marginBottom:"9px"}}>
-            <div style={{minWidth:0}}><strong style={{display:"block",color:"#fff",fontSize:"14px",fontWeight:900}}>Seller Cover Photo</strong><small style={{display:"block",marginTop:"3px",color:"#cbd5e1",fontSize:"11px",lineHeight:1.35}}>Upload a store banner. It will appear automatically on View Seller Stock.</small></div>
-            <label style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:"38px",padding:"8px 12px",border:"1px solid #c084fc",borderRadius:"10px",background:"linear-gradient(110deg,#a21caf,#6d28d9)",color:"#fff",fontSize:"11px",fontWeight:900,whiteSpace:"nowrap",cursor:coverUploading?"wait":"pointer",opacity:coverUploading?0.65:1}}>
-              {coverUploading?"Uploading…":sellerProfile?.cover_image_url?"▣ Change Cover":"＋ Upload Cover"}
-              <input type="file" accept="image/jpeg,image/png,image/webp" disabled={coverUploading} onChange={handleCoverPhotoChange} style={{display:"none"}} />
-            </label>
-          </div>
-          <div style={{position:"relative",height:"clamp(96px,20vw,170px)",minHeight:"96px",overflow:"hidden",border:"1px solid rgba(196,181,253,.55)",borderRadius:"12px",background:sellerProfile?.cover_image_url?"#111827":"linear-gradient(115deg,#39145d 0%,#25205e 55%,#0d4260 100%)"}}>
-            {sellerProfile?.cover_image_url?<img src={sellerProfile.cover_image_url} alt="Seller store cover preview" style={{display:"block",width:"100%",height:"100%",objectFit:"cover"}}/>:<div style={{display:"flex",alignItems:"center",justifyContent:"center",width:"100%",height:"100%",color:"#e9d5ff",fontSize:"12px",fontWeight:900,letterSpacing:"1px"}}>SOLE MARKET PH · SELLER STORE</div>}
-            <span style={{position:"absolute",right:"9px",bottom:"8px",padding:"4px 8px",borderRadius:"8px",background:"rgba(5,8,24,.78)",color:"#fff",fontSize:"10px",fontWeight:800}}>Cover preview</span>
-          </div>
-          <small style={{display:"block",marginTop:"7px",color:"#aebbd0",fontSize:"10px"}}>JPG, PNG or WEBP · Maximum 5 MB · Changes save automatically</small>
-        </section>
-<Link
+                <Link
           href="/seller-profile"
           aria-label="View seller profile"
           style={{
@@ -1385,7 +1331,7 @@ export default function MyProducts() {
         ) : (
           <div className="product-list">
             {filteredProducts.map(product => (
-              <article className={editing && editing.id === product.id ? "product-card is-editing" : "product-card"} key={product.id}>
+              <article className="product-card" key={product.id}>
                 <button type="button" className="product-card-menu" aria-label="Open product management menu" aria-expanded={manageOpenId === product.id} title="Manage product" onClick={() => setManageOpenId(current => current === product.id ? null : product.id)}>⋮</button>
                 <div
                   className="product-image-wrap"
@@ -1460,10 +1406,10 @@ export default function MyProducts() {
                 <div className="product-actions">
                   <button
                     className="action-button edit-product-action"
-                    onClick={() => editing?.id === product.id ? setEditing(null) : openProductEditor(product)}
+                    onClick={() => openProductEditor(product)}
                     type="button"
                   >
-                    {editing?.id === product.id ? "✕ Close Editor" : "✎ Edit Product"}
+                    ✎ Edit Product
                   </button>
                   <button
                     className="action-button copy-product-action"
@@ -1564,14 +1510,14 @@ export default function MyProducts() {
       {editing && typeof document !== "undefined" && createPortal(
         <div
           onClick={() => setEditing(null)}
-          style={{position:"fixed",inset:0,zIndex:100000,background:"rgba(3,7,18,.82)",backdropFilter:"blur(8px)",display:"flex",alignItems:"center",justifyContent:"center",padding:"12px",overflowY:"auto"}}
+          style={{position:"fixed",inset:0,zIndex:100000,background:"rgba(3,7,18,.82)",backdropFilter:"blur(8px)",display:"flex",alignItems:"center",justifyContent:"center",padding:"16px",overflowY:"auto"}}
         >
           <section
             role="dialog"
             aria-modal="true"
             aria-label="Edit Product"
             onClick={event => event.stopPropagation()}
-            style={{width:"min(760px,100%)",maxHeight:"94vh",overflowY:"auto",border:"1px solid #e879f9",borderRadius:20,background:"radial-gradient(ellipse at 88% 8%,rgba(255,91,145,.30) 0%,transparent 34%),radial-gradient(ellipse at 12% 92%,rgba(249,115,22,.20) 0%,transparent 38%),linear-gradient(145deg,#160b2c 0%,#261044 42%,#351044 72%,#24102f 100%)",color:"#ffffff",boxShadow:"0 0 0 1px rgba(232,121,249,.18),0 0 28px rgba(217,70,239,.24),0 24px 80px rgba(0,0,0,.65)",padding:"clamp(14px,3vw,22px)",boxSizing:"border-box"}}
+            style={{width:"min(760px,100%)",maxHeight:"92vh",overflowY:"auto",border:"1px solid #a855f7",borderRadius:22,background:"linear-gradient(145deg,#171333,#0b1022)",color:"#f8fafc",boxShadow:"0 24px 80px rgba(0,0,0,.55)",padding:"clamp(14px,3vw,18px)",boxSizing:"border-box"}}
           >
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,marginBottom:16}}>
               <div>
