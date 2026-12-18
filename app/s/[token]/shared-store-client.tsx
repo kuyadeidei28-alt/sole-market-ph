@@ -187,13 +187,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
   if(authRequired)return <main className="shared-store-state"><h1>Sign in to view this stock</h1><p>This seller’s shared collection is available only to registered SOLE MARKET PH buyers. Please sign up or log in to continue.</p><Link href={`/login?redirect=${encodeURIComponent(`/s/${token}`)}`}>Sign Up / Log In</Link><p><Link href="/">Back to SOLE MARKET PH</Link></p></main>;
   if(error||!store)return <main className="shared-store-state"><h1>Collection unavailable</h1><p>{error}</p><Link href="/">Visit SOLE MARKET PH</Link></main>;
   return <main className="shared-store">
-    <header className="shared-store-header"><Link href="/" className="shared-store-logo"><span className="shared-store-logo-mark"><img src="/sole-market-logo.svg" alt="SOLE MARKET PH" /></span><span className="shared-store-brand-copy"><span className="shared-store-brand-name">SOLE MARKET <b>PH</b></span><small>Built for the sneaker community</small></span></Link><span className="private-badge">Seller Collection</span></header>
-    <nav className="shared-store-back-nav" aria-label="Breadcrumb">
-      <a href={returnHref} className="shared-back-to-seller" onClick={event=>{
-        event.preventDefault();
-        window.location.assign(returnHref);
-      }}>← Back to Seller</a>
-    </nav>
+    <header className="shared-store-header"><Link href="/" className="shared-store-logo"><span className="shared-store-logo-mark"><img src="/sole-market-logo.svg" alt="SOLE MARKET PH" /></span><span className="shared-store-brand-copy"><span className="shared-store-brand-name">SOLE MARKET <b>PH</b></span><small>Built for the sneaker community</small></span></Link><a href={returnHref} className="shared-back-to-seller">← Back to Seller</a></header>
     <section className="shared-seller-banner" aria-label="Seller profile">
       <div className="shared-cover-photo" style={store.seller.cover_image_url?{backgroundImage:`linear-gradient(90deg,rgba(9,5,25,.14),rgba(9,5,25,.06)),url("${store.seller.cover_image_url}")`}:undefined}>
         {sellerId&&isSellerOwner&&!publicView&&<div className="shared-cover-actions">
