@@ -64,6 +64,8 @@ export default function Home() {
   const [blockedSellerIds, setBlockedSellerIds] = useState<string[]>([]);
   const [sellerMemberships, setSellerMemberships] = useState<Record<string, "silver" | "gold">>({});
   const [query, setQuery] = useState("");
+  const [isVoiceSearching, setIsVoiceSearching] = useState(false);
+  const voiceRecognitionRef = useRef<any>(null);
   const [showVisualSearch, setShowVisualSearch] = useState(false);
   const [visualSearchPreview, setVisualSearchPreview] = useState("");
   const [visualSearchFileName, setVisualSearchFileName] = useState("");
@@ -611,6 +613,43 @@ export default function Home() {
                 aria-label="Search shoes, brands, models, or sellers"
               />
               {query && <button className="clear-search" type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
+              <button
+                type="button"
+                className={isVoiceSearching ? "voice-search-trigger is-listening" : "voice-search-trigger"}
+                onClick={() => {
+                  const browserWindow = window as any;
+                  const SpeechRecognition = browserWindow.SpeechRecognition || browserWindow.webkitSpeechRecognition;
+                  if (!SpeechRecognition) {
+                    window.alert("Voice search is not supported by this browser. Please use Chrome or type your search.");
+                    return;
+                  }
+                  if (isVoiceSearching) {
+                    voiceRecognitionRef.current?.stop?.();
+                    setIsVoiceSearching(false);
+                    return;
+                  }
+                  const recognition = new SpeechRecognition();
+                  voiceRecognitionRef.current = recognition;
+                  recognition.lang = "en-PH";
+                  recognition.interimResults = false;
+                  recognition.maxAlternatives = 1;
+                  recognition.onstart = () => setIsVoiceSearching(true);
+                  recognition.onresult = (event: any) => {
+                    const spokenQuery = event.results?.[0]?.[0]?.transcript?.trim();
+                    if (spokenQuery) setQuery(spokenQuery);
+                  };
+                  recognition.onerror = () => setIsVoiceSearching(false);
+                  recognition.onend = () => setIsVoiceSearching(false);
+                  try { recognition.start(); } catch { setIsVoiceSearching(false); }
+                }}
+                aria-label={isVoiceSearching ? "Stop voice search" : "Search by voice"}
+                title={isVoiceSearching ? "Listening — tap to stop" : "Search by voice"}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" strokeWidth="1.9" />
+                  <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+                </svg>
+              </button>
               <button
                 type="button"
                 className="visual-search-trigger vice-city-camera"
