@@ -44,8 +44,9 @@ export default function AdminVerifications(){
   const [idReplacement,setIdReplacement]=useState<File|null>(null);
   const [businessReplacement,setBusinessReplacement]=useState<File|null>(null);
 
+  const assignedRows=useMemo(()=>currentRole==="owner"?rows:rows.filter(r=>r.assigned_to===currentUserId),[rows,currentRole,currentUserId]);
   const selected=assignedRows.find(r=>r.id===selectedId)||assignedRows[0]||null;
-  const visibleRows=useMemo(()=>rows.filter(r=>{
+  const visibleRows=useMemo(()=>assignedRows.filter(r=>{
     const matchesStatus=filter==="all"||r.status===filter;
     const q=search.trim().toLowerCase();
     const matchesSearch=!q||[r.legal_name,r.email,r.phone,r.id,r.seller_id].some(v=>(v||"").toLowerCase().includes(q));
