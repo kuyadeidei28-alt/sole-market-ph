@@ -61,7 +61,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
     setCoverBusy(true);
     try{
       const extension=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-      const storagePath=`${sellerId}/cover.${extension}`;
+      const storagePath=`${sellerId}/cover-${crypto.randomUUID()}.${extension}`;
       const {error:uploadError}=await supabase.storage.from("seller-avatars").upload(storagePath,file,{upsert:true,contentType:file.type});
       if(uploadError)throw uploadError;
       const {data}=supabase.storage.from("seller-avatars").getPublicUrl(storagePath);
