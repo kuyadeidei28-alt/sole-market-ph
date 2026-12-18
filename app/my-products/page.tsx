@@ -1271,7 +1271,7 @@ export default function MyProducts() {
           </Link>
           <div className="seller-top-actions">
             <Link href="/seller" className="top-post-button"><span aria-hidden="true">＋</span> Post a Product</Link>
-            <Link href="/dashboard" className="seller-dashboard-link"><span aria-hidden="true">▦</span> Seller Dashboard</Link>
+            <Link href="/dashboard" className="top-post-button"><span aria-hidden="true">▦</span> Seller Dashboard</Link>
           </div>
         </header>
         <section className="seller-cover-card" aria-label="Seller profile">
