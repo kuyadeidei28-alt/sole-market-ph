@@ -5,7 +5,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 type StoreProduct = { id:string; title:string; brand:string|null; category:string|null; size:string|null; price:number; description:string|null; image_url:string|null; images:string[] };
-export type StoreData = { seller:{display_name:string;location:string|null;bio:string|null;messenger_url:string|null;avatar_url?:string|null;contact_phone?:string|null;cover_photo_url?:string|null;video_call_open?:boolean;vouch_verification_open?:boolean}; expires_at:string; products:StoreProduct[] };
+export type StoreData = { seller:{display_name:string;location:string|null;bio:string|null;messenger_url:string|null;avatar_url?:string|null;contact_phone?:string|null;cover_image_url?:string|null;video_call_open?:boolean;vouch_verification_open?:boolean}; expires_at:string; products:StoreProduct[] };
 
 const STORE_CATEGORIES = ["Basketball Shoes","Casual Shoes","Running Shoes","Lifestyle Shoes","Training Shoes","Walking Shoes","Skateboarding Shoes","Slides & Sandals","Formal Shoes","Others"];
 function compareShoeSizes(a:string,b:string){
@@ -61,13 +61,13 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
     setCoverBusy(true);
     try{
       const extension=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-      const storagePath=`${sellerId}/seller-cover/${crypto.randomUUID()}.${extension}`;
-      const {error:uploadError}=await supabase.storage.from("product-images").upload(storagePath,file,{upsert:false,contentType:file.type});
+      const storagePath=`${sellerId}/cover.${extension}`;
+      const {error:uploadError}=await supabase.storage.from("seller-avatars").upload(storagePath,file,{upsert:true,contentType:file.type});
       if(uploadError)throw uploadError;
-      const {data}=supabase.storage.from("product-images").getPublicUrl(storagePath);
+      const {data}=supabase.storage.from("seller-avatars").getPublicUrl(storagePath);
       const {error:updateError}=await supabase.from("profiles").update({cover_photo_url:data.publicUrl}).eq("id",sellerId);
       if(updateError){
-        await supabase.storage.from("product-images").remove([storagePath]);
+        await supabase.storage.from("seller-avatars").remove([storagePath]);
         throw updateError;
       }
       setStore(current=>current?{...current,seller:{...current.seller,cover_photo_url:data.publicUrl}}:current);
