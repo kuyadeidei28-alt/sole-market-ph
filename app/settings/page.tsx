@@ -350,12 +350,16 @@ export default function SellerSettingsPage() {
             <p className="muted">These are your main contact options and will appear first on your product card in the Marketplace.</p>
             <div className="seller-primary-contact-fields">
               <div className="seller-primary-contact-row">
-                <label htmlFor="messenger"><span className="seller-primary-contact-brand" aria-hidden="true">●</span> Messenger Link</label>
-                <input id="messenger" type="url" maxLength={500} value={messengerUrl} onChange={e=>setMessengerUrl(e.target.value)} placeholder="https://m.me/yourpage" />
+                <label htmlFor="messenger"><span className="seller-primary-contact-brand" aria-hidden="true">●</span> Messenger Link <span className="seller-primary-contact-field-status">Required</span></label>
+                <input id="messenger" type="url" maxLength={500} required value={messengerUrl} onChange={e=>setMessengerUrl(e.target.value)} placeholder="https://m.me/yourpage" />
               </div>
               <div className="seller-primary-contact-row">
                 <label htmlFor="contact-phone"><span className="seller-primary-contact-phone" aria-hidden="true">☎</span> Contact Number <span className="seller-primary-contact-field-status">Required</span></label>
                 <input id="contact-phone" type="tel" maxLength={30} required value={contactPhone} onChange={e=>setContactPhone(e.target.value)} placeholder="+63 9XX XXX XXXX" />
+              </div>
+              <div className="seller-primary-contact-row">
+                <label htmlFor="contact-email"><span className="seller-primary-contact-phone" aria-hidden="true">✉</span> Email Address <span className="seller-primary-contact-field-optional">Optional</span></label>
+                <input id="contact-email" type="email" maxLength={254} value={contactEmail} onChange={e=>setContactEmail(e.target.value)} placeholder="e.g. yourname@email.com" />
               </div>
             </div>
           </section>
