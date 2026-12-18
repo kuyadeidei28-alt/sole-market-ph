@@ -91,6 +91,8 @@ export default function MyProducts() {
   const [productToolsProduct, setProductToolsProduct] = useState<Product | null>(null);
   const [productToolsTab, setProductToolsTab] = useState<"image" | "text">("image");
   const [productTextCopied, setProductTextCopied] = useState(false);
+  const [productCaptionDraft, setProductCaptionDraft] = useState("");
+  const [editingProductCaption, setEditingProductCaption] = useState(false);
   const [productImageDownloading, setProductImageDownloading] = useState(false);
   const [typeEditorId, setTypeEditorId] = useState<string | null>(null);
   const [typeDraft, setTypeDraft] = useState<"on_hand" | "pre_order">("on_hand");
@@ -349,23 +351,22 @@ export default function MyProducts() {
 
   function buildProductCaption(product: Product) {
     const sizeLines = getSizeGroups(product.size).map(group => {
-      const label = group.label.toLowerCase().includes("men") ? "Men's" : group.label.toLowerCase().includes("women") ? "Women's" : group.label;
+      const normalizedLabel = group.label.toLowerCase().replace(/[^a-z]/g, "");
+      const label = normalizedLabel.includes("women") ? "Women's" : normalizedLabel.includes("men") ? "Men's" : group.label;
       return group.values.length ? `${label}: ${group.values.join(" | ")}` : "";
     }).filter(Boolean);
     return [
       `🔥 ${product.title}`,
-      product.brand ? `Brand: ${product.brand}` : "",
       "",
       `💰 Price: ₱${Number(product.price).toLocaleString("en-PH")}`,
       product.srp_price ? `🏷️ SRP: ₱${Number(product.srp_price).toLocaleString("en-PH")}` : "",
+      sellerProfile?.location?.trim() ? `📍 Location: ${sellerProfile.location.trim()}` : "",
       "",
       "📏 SIZE AVAILABLE",
       ...sizeLines,
       "",
       product.listing_type === "pre_order" ? "📦 PRE-ORDER" : "✅ ON-HAND",
-      product.listing_type === "pre_order" && product.estimated_arrival ? `Estimated Arrival: ${new Date(product.estimated_arrival + "T00:00:00").toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" })}` : "",
-      "",
-      "📩 Message seller for orders and inquiries!"
+      product.listing_type === "pre_order" && product.estimated_arrival ? `Estimated Arrival: ${new Date(product.estimated_arrival + "T00:00:00").toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" })}` : ""
     ].filter((line, index, arr) => line !== "" || (index > 0 && arr[index - 1] !== "")).join("\n");
   }
 
@@ -397,8 +398,7 @@ export default function MyProducts() {
       // Purple neon frame and diagonal corner accents.
       ctx.save();ctx.shadowColor="#c000ff";ctx.shadowBlur=24;ctx.strokeStyle="#a100ff";ctx.lineWidth=10;
       rounded(16,16,992,1504,42);ctx.stroke();ctx.restore();
-      ctx.strokeStyle="#6b21a8";ctx.lineWidth=3;rounded(26,26,972,1484,34);ctx.stroke();
-      const drawPoly=(points:number[][],fill:string|CanvasGradient|CanvasPattern)=>{ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);points.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();};
+      ctx.strokeStyle="#6b21a8";ctx.lineWidth=3;rounded(26,26,972,1484,34);ctx.stroke();      const drawPoly=(points:number[][],fill:string|CanvasGradient|CanvasPattern)=>{ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);points.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();};
       drawPoly([[20,20],[260,20],[20,280]],"#140b22");
       drawPoly([[20,20],[310,20],[20,330]],"#6d00c9");
       drawPoly([[20,20],[230,20],[20,230]],"#a900ff");
@@ -508,7 +508,7 @@ export default function MyProducts() {
   async function copyGeneratedProductText() {
     if (!productToolsProduct) return;
     try {
-      await navigator.clipboard.writeText(buildProductCaption(productToolsProduct));
+      await navigator.clipboard.writeText(productCaptionDraft);
       setProductTextCopied(true);
       window.setTimeout(() => setProductTextCopied(false), 2200);
     } catch {
@@ -797,8 +797,7 @@ export default function MyProducts() {
         }
           display:flex!important;align-items:center!important;justify-content:center!important;
           min-height:76px!important;height:100%!important;padding-right:16px!important;
-          border-right:2px solid rgba(196,181,253,.7)!important;box-sizing:border-box!important;
-        }
+          border-right:2px solid rgba(196,181,253,.7)!important;box-sizing:border-box!important;        }
           display:flex!important;align-items:center!important;gap:14px!important;
           margin:0 auto 14px!important;padding:11px 14px!important;
           border:2px solid #a855f7!important;border-radius:17px!important;
@@ -1198,7 +1197,6 @@ export default function MyProducts() {
             margin: "25px 0"
           }}
         />
-
         <Link
           href="/"
           onClick={() => setMobileMenuOpen(false)}
@@ -1425,7 +1423,7 @@ export default function MyProducts() {
                   <button
                     className="action-button copy-product-action"
                     type="button"
-                    onClick={() => { setProductToolsProduct(product); setProductToolsTab("image"); setProductTextCopied(false); setManageOpenId(null); }}
+                    onClick={() => { setProductToolsProduct(product); setProductToolsTab("image"); setProductTextCopied(false); setProductCaptionDraft(buildProductCaption(product)); setEditingProductCaption(false); setManageOpenId(null); }}
                   >
                     ▧ Copy Product
                   </button>
@@ -1447,7 +1445,7 @@ export default function MyProducts() {
                     <button type="button" role="menuitem" className="manage-menu-item" onClick={() => { setManageOpenId(null); openProductEditor(product); }}>
                       <span aria-hidden="true">✎</span><span><strong>Edit Product</strong></span>
                     </button>
-                    <button type="button" role="menuitem" className="manage-menu-item" onClick={() => { setProductToolsProduct(product); setProductToolsTab("image"); setProductTextCopied(false); setManageOpenId(null); }}>
+                    <button type="button" role="menuitem" className="manage-menu-item" onClick={() => { setProductToolsProduct(product); setProductToolsTab("image"); setProductTextCopied(false); setProductCaptionDraft(buildProductCaption(product)); setEditingProductCaption(false); setManageOpenId(null); }}>
                       <span aria-hidden="true">▧</span><span><strong>Copy Product</strong></span>
                     </button>
                     <button type="button" role="menuitem" className="manage-menu-item" onClick={() => openListingTypeEditor(product)}>
@@ -1598,7 +1596,6 @@ export default function MyProducts() {
             ))}
           </div>
         )}
-
       {productToolsProduct && typeof document !== "undefined" && createPortal(
         <div onClick={() => setProductToolsProduct(null)} style={{position:"fixed",inset:0,zIndex:99999,background:"rgba(3,7,18,.82)",backdropFilter:"blur(8px)",display:"flex",alignItems:"center",justifyContent:"center",padding:"16px",overflowY:"auto"}}>
           <section role="dialog" aria-modal="true" aria-label="Product tools" onClick={event => event.stopPropagation()} style={{width:"min(960px,100%)",maxHeight:"92vh",overflowY:"auto",border:"1px solid #a855f7",borderRadius:22,background:"linear-gradient(145deg,#171333,#0b1022)",color:"#f8fafc",boxShadow:"0 24px 80px rgba(0,0,0,.55)",padding:18}}>
@@ -1612,8 +1609,15 @@ export default function MyProducts() {
             </div>
             {productToolsTab === "text" ? (
               <div style={{border:"1px solid #a855f7",borderRadius:16,padding:14,background:"#101329"}}>
-                <div style={{fontWeight:900,fontSize:17,marginBottom:10}}>Generated Caption (Copy Text)</div>
-                <pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",fontFamily:"inherit",fontSize:15,lineHeight:1.65,margin:0,padding:14,borderRadius:12,background:"#080d1d",border:"1px solid #3b3157",color:"#f8fafc"}}>{buildProductCaption(productToolsProduct)}</pre>
+                <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,flexWrap:"wrap",marginBottom:10}}>
+                  <div style={{fontWeight:900,fontSize:17}}>Generated Caption (Copy Text)</div>
+                  <button type="button" onClick={() => setEditingProductCaption(value => !value)} style={{padding:"9px 13px",border:"1px solid #c084fc",borderRadius:10,background:"#24133f",color:"#fff",fontWeight:850,cursor:"pointer",whiteSpace:"nowrap"}}>{editingProductCaption ? "✓ Done Editing" : "✎ Edit Text"}</button>
+                </div>
+                {editingProductCaption ? (
+                  <textarea aria-label="Edit generated product caption" value={productCaptionDraft} onChange={event => setProductCaptionDraft(event.target.value)} rows={12} style={{display:"block",width:"100%",boxSizing:"border-box",resize:"vertical",whiteSpace:"pre-wrap",fontFamily:"inherit",fontSize:15,lineHeight:1.65,margin:0,padding:14,borderRadius:12,background:"#080d1d",border:"1px solid #a855f7",color:"#f8fafc"}} />
+                ) : (
+                  <pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",fontFamily:"inherit",fontSize:15,lineHeight:1.65,margin:0,padding:14,borderRadius:12,background:"#080d1d",border:"1px solid #3b3157",color:"#f8fafc"}}>{productCaptionDraft}</pre>
+                )}
                 <button type="button" onClick={() => void copyGeneratedProductText()} style={{width:"100%",marginTop:14,padding:14,border:0,borderRadius:12,background:"linear-gradient(135deg,#9333ea,#6b21a8)",color:"#fff",fontWeight:900,fontSize:16,cursor:"pointer"}}>▣ {productTextCopied ? "Copied!" : "Copy Text"}</button>
               </div>
             ) : (
