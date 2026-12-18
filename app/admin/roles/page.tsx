@@ -104,7 +104,7 @@ export default function AdminRolesPage() {
               {items.map((item) => <div className="permission" key={item.permission}><span>✓</span>{item.description}</div>)}
               {items.length === 0 && <small>Permissions will appear after the database migration is applied.</small>}
             </div>
-            <span className="role-state">{role === "owner" ? "CURRENT ACTIVE ROLE" : "DESIGNED · NOT ASSIGNABLE YET"}</span>
+            <span className="role-state">{role === "owner" ? "CURRENT ACTIVE ROLE" : role === "verification" ? "ASSIGNABLE · LIMITED ACCESS" : "DESIGNED · NOT ASSIGNABLE YET"}</span>
           </article>
         ))}
       </section>
