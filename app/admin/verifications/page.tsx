@@ -48,7 +48,7 @@ export default function AdminVerifications(){
     const q=search.trim().toLowerCase();
     const matchesSearch=!q||[r.legal_name,r.email,r.phone,r.id,r.seller_id].some(v=>(v||"").toLowerCase().includes(q));
     return matchesStatus&&matchesSearch;
-  }).sort((a,b)=>sortOrder==="newest"?new Date(b.created_at).getTime()-new Date(a.created_at).getTime():new Date(a.created_at).getTime()-new Date(b.created_at).getTime()),[rows,filter,search,sortOrder]);
+  }).sort((a,b)=>sortOrder==="newest"?new Date(b.created_at).getTime()-new Date(a.created_at).getTime():new Date(a.created_at).getTime()-new Date(b.created_at).getTime()),[assignedRows,filter,search,sortOrder]);
 
   async function load(){
     if(!supabase){setMessage("Supabase unavailable.");return;}
