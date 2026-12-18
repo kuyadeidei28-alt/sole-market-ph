@@ -61,7 +61,8 @@ type Product = {
   seller_avatar_url?: string | null;
   seller_video_call_open?: boolean;
   seller_vouch_verification_open?: boolean;
-  seller_contact_phone?: string | null;\n  seller_contact_email?: string | null;
+  seller_contact_phone?: string | null;
+  seller_contact_email?: string | null;
   seller_contact_hotline?: string | null;
   seller_contact_instagram_url?: string | null;
   seller_contact_viber_url?: string | null;
