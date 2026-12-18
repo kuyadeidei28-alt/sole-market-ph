@@ -22,7 +22,7 @@ type VoiceRecognitionLike = {
 type VoiceRecognitionConstructor = new () => VoiceRecognitionLike;
 
 type Announcement = { id: string; title: string; body: string; url: string; created_at: string };
-type PublicSellerAvatarRow = { seller_id: string; avatar_url?: string | null; messenger_url?: string | null; contact_phone?: string | null; contact_hotline?: string | null; contact_instagram_url?: string | null; contact_viber_url?: string | null; video_call_open?: boolean | null; vouch_verification_open?: boolean | null; };
+type PublicSellerAvatarRow = { seller_id: string; avatar_url?: string | null; messenger_url?: string | null; contact_phone?: string | null; contact_email?: string | null; contact_hotline?: string | null; contact_instagram_url?: string | null; contact_viber_url?: string | null; video_call_open?: boolean | null; vouch_verification_open?: boolean | null; };
 
 const PH_PROVINCES = [
   "Abra", "Agusan del Norte", "Agusan del Sur", "Aklan", "Albay", "Antique", "Apayao", "Aurora",
@@ -61,7 +61,7 @@ type Product = {
   seller_avatar_url?: string | null;
   seller_video_call_open?: boolean;
   seller_vouch_verification_open?: boolean;
-  seller_contact_phone?: string | null;
+  seller_contact_phone?: string | null;\n  seller_contact_email?: string | null;
   seller_contact_hotline?: string | null;
   seller_contact_instagram_url?: string | null;
   seller_contact_viber_url?: string | null;
@@ -290,12 +290,12 @@ export default function Home() {
         let messengerMap: Record<string, string> = {};
         let videoCallMap: Record<string, boolean> = {};
         let vouchMap: Record<string, boolean> = {};
-        let contactMap: Record<string, { phone?: string | null; hotline?: string | null; instagram?: string | null; viber?: string | null;  }> = {};
+        let contactMap: Record<string, { phone?: string | null; email?: string | null; hotline?: string | null; instagram?: string | null; viber?: string | null;  }> = {};
         if (avatarSellerIds.length > 0) {
           const { data: avatarRows, error: avatarError } = await supabase.rpc("public_seller_avatars", { p_seller_ids: avatarSellerIds });
           if (!avatarError) {
             const publicAvatarRows = (avatarRows || []) as PublicSellerAvatarRow[];
-            contactMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, { phone: row.contact_phone, hotline: row.contact_hotline, instagram: row.contact_instagram_url, viber: row.contact_viber_url,  }]));
+            contactMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, { phone: row.contact_phone, email: row.contact_email, hotline: row.contact_hotline, instagram: row.contact_instagram_url, viber: row.contact_viber_url,  }]));
             avatarMap = Object.fromEntries(publicAvatarRows.filter((row) => row.avatar_url).map((row) => [row.seller_id, row.avatar_url as string]));
             videoCallMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, row.video_call_open === true]));
             vouchMap = Object.fromEntries(publicAvatarRows.map((row) => [row.seller_id, row.vouch_verification_open === true]));
@@ -316,7 +316,7 @@ export default function Home() {
           seller_avatar_url: avatarMap[row.seller_id] || null,
           seller_video_call_open: videoCallMap[row.seller_id] === true,
           seller_vouch_verification_open: vouchMap[row.seller_id] === true,
-          seller_contact_phone: contactMap[row.seller_id]?.phone || null,
+          seller_contact_phone: contactMap[row.seller_id]?.phone || null,\n          seller_contact_email: contactMap[row.seller_id]?.email || null,
           seller_contact_hotline: contactMap[row.seller_id]?.hotline || null,
           seller_contact_instagram_url: contactMap[row.seller_id]?.instagram || null,
           seller_contact_viber_url: contactMap[row.seller_id]?.viber || null,
@@ -914,7 +914,7 @@ export default function Home() {
                             <summary className="smp-v2-contact-menu-trigger" aria-label="Open seller contact options" title="Contact options">⌄</summary>
                             <div className="smp-v2-contact-menu-panel">
                               <strong>Other ways to contact seller</strong>
-                              {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Cellphone <small>{p.seller_contact_phone}</small></a>}
+                              {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Cellphone <small>{p.seller_contact_phone}</small></a>}\n                              {p.seller_contact_email && <a href={`mailto:${p.seller_contact_email}`}>✉ Email <small>{p.seller_contact_email}</small></a>}
                               {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
                               {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ Instagram ↗</a>}
                             </div>
