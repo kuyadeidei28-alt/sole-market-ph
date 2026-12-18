@@ -115,12 +115,12 @@ GRANT EXECUTE ON FUNCTION public.is_sole_market_admin_identity() TO authenticate
 -- Owner can assign a registered account to the verification-only team.
 CREATE OR REPLACE FUNCTION public.admin_get_current_role()
 RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path = ''
-AS $
+AS $$
   SELECT a.role FROM private.admin_role_assignments a
   WHERE a.user_id = auth.uid() AND a.status = 'active'
     AND coalesce(auth.jwt() ->> 'aal', 'aal1') = 'aal2'
   LIMIT 1;
-$;
+$$;
 REVOKE ALL ON FUNCTION public.admin_get_current_role() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.admin_get_current_role() TO authenticated;
 
