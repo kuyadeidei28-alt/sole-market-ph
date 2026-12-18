@@ -4,13 +4,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import type { FormEvent } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 type SellerProfile = {
-  display_name: string | null; location: string | null; bio: string | null; messenger_url: string | null; avatar_url: string | null; video_call_open: boolean | null; vouch_verification_open: boolean | null;
+  display_name: string | null; location: string | null; bio: string | null; messenger_url: string | null; avatar_url: string | null; cover_image_url: string | null; video_call_open: boolean | null; vouch_verification_open: boolean | null;
 };
 
 type Product = {
@@ -110,7 +110,7 @@ export default function MyProducts() {
   const [etaDraft, setEtaDraft] = useState("");
   const [actionBusy, setActionBusy] = useState(false);
   const [photoEditorProduct, setPhotoEditorProduct] = useState<Product | null>(null);
-  const [photoDraft, setPhotoDraft] = useState<{ image_url: string; storage_path: string | null; file?: File }[]>([]);
+  const [photoDraft, setPhotoDraft] = useState<{ image_url: string; storage_path: string | null; file?: File }[]>([]);\n  const [coverUploading, setCoverUploading] = useState(false);
 
   const loadProducts = useCallback(async () => {
     if (!supabase) {
@@ -129,7 +129,7 @@ export default function MyProducts() {
     }
 
     setSellerId(user.id);
-    const { data: profile } = await supabase.from("profiles").select("display_name,location,bio,messenger_url,avatar_url,video_call_open,vouch_verification_open").eq("id", user.id).maybeSingle();
+    const { data: profile } = await supabase.from("profiles").select("display_name,location,bio,messenger_url,avatar_url,cover_image_url,video_call_open,vouch_verification_open").eq("id", user.id).maybeSingle();
     setSellerProfile((profile || null) as SellerProfile | null);
 
     const { data, error } = await supabase
@@ -150,6 +150,25 @@ export default function MyProducts() {
   useEffect(() => {
     void loadProducts();
   }, [loadProducts]);
+
+  async function handleCoverPhotoChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file || !supabase || !sellerId || coverUploading) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setMessage("Please choose a JPG, PNG, or WEBP image."); return; }
+    if (file.size > 5 * 1024 * 1024) { setMessage("Cover photo must be 5 MB or smaller."); return; }
+    setCoverUploading(true); setMessage("");
+    const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+    const storagePath = `${sellerId}/covers/${crypto.randomUUID()}.${extension}`;
+    const { error: uploadError } = await supabase.storage.from("seller-avatars").upload(storagePath,file,{upsert:false,contentType:file.type,cacheControl:"3600"});
+    if (uploadError) { setMessage("Cover photo upload failed: "+uploadError.message); setCoverUploading(false); return; }
+    const { data } = supabase.storage.from("seller-avatars").getPublicUrl(storagePath);
+    const { error: updateError } = await supabase.from("profiles").update({cover_image_url:data.publicUrl}).eq("id",sellerId);
+    if (updateError) { await supabase.storage.from("seller-avatars").remove([storagePath]); setMessage("Cover photo uploaded but could not be saved: "+updateError.message); setCoverUploading(false); return; }
+    setSellerProfile(current=>current?{...current,cover_image_url:data.publicUrl}:current);
+    setMessage("Seller cover photo updated. It is now visible on View Seller Stock.");
+    setCoverUploading(false);
+  }
 
   async function deleteProduct(id: string) {
     if (!supabase || !confirm("Delete this product?")) return;
@@ -1227,7 +1246,21 @@ export default function MyProducts() {
       </aside>
 
       <main className="seller-main">
-        <Link
+                <section aria-label="Seller cover photo settings" style={{margin:"0 auto 12px",padding:"12px",border:"1.5px solid #a855f7",borderRadius:"18px",background:"linear-gradient(145deg,rgba(23,19,51,.96),rgba(26,24,67,.96))",boxShadow:"0 8px 22px rgba(0,0,0,.18)"}}>
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"10px",marginBottom:"9px"}}>
+            <div style={{minWidth:0}}><strong style={{display:"block",color:"#fff",fontSize:"14px",fontWeight:900}}>Seller Cover Photo</strong><small style={{display:"block",marginTop:"3px",color:"#cbd5e1",fontSize:"11px",lineHeight:1.35}}>Upload a store banner. It will appear automatically on View Seller Stock.</small></div>
+            <label style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:"38px",padding:"8px 12px",border:"1px solid #c084fc",borderRadius:"10px",background:"linear-gradient(110deg,#a21caf,#6d28d9)",color:"#fff",fontSize:"11px",fontWeight:900,whiteSpace:"nowrap",cursor:coverUploading?"wait":"pointer",opacity:coverUploading?0.65:1}}>
+              {coverUploading?"Uploading…":sellerProfile?.cover_image_url?"▣ Change Cover":"＋ Upload Cover"}
+              <input type="file" accept="image/jpeg,image/png,image/webp" disabled={coverUploading} onChange={handleCoverPhotoChange} style={{display:"none"}} />
+            </label>
+          </div>
+          <div style={{position:"relative",height:"clamp(96px,20vw,170px)",minHeight:"96px",overflow:"hidden",border:"1px solid rgba(196,181,253,.55)",borderRadius:"12px",background:sellerProfile?.cover_image_url?"#111827":"linear-gradient(115deg,#39145d 0%,#25205e 55%,#0d4260 100%)"}}>
+            {sellerProfile?.cover_image_url?<img src={sellerProfile.cover_image_url} alt="Seller store cover preview" style={{display:"block",width:"100%",height:"100%",objectFit:"cover"}}/>:<div style={{display:"flex",alignItems:"center",justifyContent:"center",width:"100%",height:"100%",color:"#e9d5ff",fontSize:"12px",fontWeight:900,letterSpacing:"1px"}}>SOLE MARKET PH · SELLER STORE</div>}
+            <span style={{position:"absolute",right:"9px",bottom:"8px",padding:"4px 8px",borderRadius:"8px",background:"rgba(5,8,24,.78)",color:"#fff",fontSize:"10px",fontWeight:800}}>Cover preview</span>
+          </div>
+          <small style={{display:"block",marginTop:"7px",color:"#aebbd0",fontSize:"10px"}}>JPG, PNG or WEBP · Maximum 5 MB · Changes save automatically</small>
+        </section>
+<Link
           href="/seller-profile"
           aria-label="View seller profile"
           style={{
