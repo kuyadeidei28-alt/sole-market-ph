@@ -79,14 +79,14 @@ END;
 $$;
 CREATE OR REPLACE FUNCTION private.capture_seller_verification_submission()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
-AS $
+AS $$
 BEGIN
   INSERT INTO private.seller_verification_review_history
     (verification_id,seller_id,application_version,action,new_status,actor_id,created_at)
   VALUES (NEW.id,NEW.seller_id,1,'submitted',NEW.status,NEW.seller_id,NEW.created_at);
   RETURN NEW;
 END;
-$;
+$$;
 DROP TRIGGER IF EXISTS seller_verification_submission_history ON public.seller_verifications;
 CREATE TRIGGER seller_verification_submission_history
 AFTER INSERT ON public.seller_verifications
