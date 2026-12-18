@@ -9,9 +9,9 @@ type RequestRow = {
   facebook_url:string|null; business_name:string|null; registration_type:string|null; id_document_path:string;
   business_document_path:string|null; status:string; rejection_reason:string|null; created_at:string;
   automatic_check_status:string; automatic_check_notes:string|null; reviewed_by:string|null; reviewed_at:string|null;
-  claimed_by:string|null; claim_expires_at:string|null;
+  claimed_by:string|null; claim_expires_at:string|null; assigned_to:string|null;
 };
-type HistoryRow = { id:number; application_version:number; action:string; previous_status:string|null; new_status:string|null; reason:string|null; admin_note:string|null; actor_id:string|null; actor_name:string|null; created_at:string };
+type HistoryRow = { id:number; application_version:number; action:string; previous_status:string|null; new_status:string|null; reason:string|null; admin_note:string|null; actor_id:string|null; actor_name:string|null; created_at:string; assigned_to:string|null };
 type TeamMember = { user_id:string; display_name:string|null; email:string; status:string };
 type EditDraft = { legal_name:string; phone:string; email:string; address:string; facebook_url:string; business_name:string; registration_type:string };
 
@@ -28,12 +28,15 @@ export default function AdminVerifications(){
   const [rows,setRows]=useState<RequestRow[]>([]);
   const [editRequests,setEditRequests]=useState<EditRequest[]>([]);
   const [team,setTeam]=useState<TeamMember[]>([]);
+  const [currentUserId,setCurrentUserId]=useState("");
+  const [currentRole,setCurrentRole]=useState("verification");
   const [reapplicationsCount,setReapplicationsCount]=useState(0);
   const [links,setLinks]=useState<Record<string,string>>({});
   const [history,setHistory]=useState<HistoryRow[]>([]);
   const [selectedId,setSelectedId]=useState("");
   const [search,setSearch]=useState("");
   const [filter,setFilter]=useState("all");
+  const [sortOrder,setSortOrder]=useState("newest");
   const [message,setMessage]=useState("Loading seller verification queue...");
   const [busy,setBusy]=useState("");
   const [editing,setEditing]=useState<RequestRow|null>(null);
@@ -41,21 +44,29 @@ export default function AdminVerifications(){
   const [idReplacement,setIdReplacement]=useState<File|null>(null);
   const [businessReplacement,setBusinessReplacement]=useState<File|null>(null);
 
-  const selected=rows.find(r=>r.id===selectedId)||null;
-  const visibleRows=useMemo(()=>rows.filter(r=>{
+  const assignedRows=useMemo(()=>currentRole==="owner"?rows:rows.filter(r=>r.assigned_to===currentUserId),[rows,currentRole,currentUserId]);
+  const selected=assignedRows.find(r=>r.id===selectedId)||assignedRows[0]||null;
+  const visibleRows=useMemo(()=>assignedRows.filter(r=>{
     const matchesStatus=filter==="all"||r.status===filter;
     const q=search.trim().toLowerCase();
     const matchesSearch=!q||[r.legal_name,r.email,r.phone,r.id,r.seller_id].some(v=>(v||"").toLowerCase().includes(q));
     return matchesStatus&&matchesSearch;
-  }),[rows,filter,search]);
+  }).sort((a,b)=>sortOrder==="newest"?new Date(b.created_at).getTime()-new Date(a.created_at).getTime():new Date(a.created_at).getTime()-new Date(b.created_at).getTime()),[assignedRows,filter,search,sortOrder]);
 
   async function load(){
     if(!supabase){setMessage("Supabase unavailable.");return;}
-    const {data,error}=await supabase.rpc("admin_list_seller_verifications");
+    const [{data,error},{data:userResult},{data:roleResult}]=await Promise.all([
+      supabase.rpc("admin_list_seller_verifications"),supabase.auth.getUser(),supabase.rpc("admin_get_current_role")
+    ]);
     if(error){setMessage("Unable to load seller verifications: "+error.message);return;}
+    setCurrentUserId(userResult.user?.id||"");
+    setCurrentRole(typeof roleResult==="string"?roleResult:"verification");
     const list=(data||[]) as RequestRow[];
     setRows(list);
-    setSelectedId(current=>current&&list.some(r=>r.id===current)?current:(list.find(r=>r.status==="pending")?.id||list[0]?.id||""));
+    const userId=userResult.user?.id||"";
+    const role=typeof roleResult==="string"?roleResult:"verification";
+    const visibleForUser=role==="owner"?list:list.filter(r=>r.assigned_to===userId);
+    setSelectedId(current=>current&&visibleForUser.some(r=>r.id===current)?current:(visibleForUser.find(r=>r.status==="pending")?.id||visibleForUser[0]?.id||""));
 
     const [edits,admins,reapplications]=await Promise.all([
       supabase.from("seller_verification_edit_requests").select("id,seller_id,verification_id,reason,status,admin_note,created_at").order("created_at",{ascending:false}),
@@ -84,27 +95,6 @@ export default function AdminVerifications(){
 
   useEffect(()=>{void load();},[]);
   useEffect(()=>{if(selectedId)void loadHistory(selectedId);else setHistory([]);},[selectedId]);
-
-  async function claim(v:RequestRow){
-    if(!supabase)return;
-    setBusy("claim:"+v.id);
-    const {error}=await supabase.rpc("admin_claim_seller_verification",{p_verification_id:v.id});
-    setBusy("");
-    if(error){setMessage(error.message);return;}
-    setMessage("Application claimed by your admin account. Other admins can see who is reviewing it.");
-    await load();
-    await loadHistory(v.id);
-  }
-
-  async function release(v:RequestRow){
-    if(!supabase)return;
-    setBusy("release:"+v.id);
-    const {error}=await supabase.rpc("admin_release_seller_verification",{p_verification_id:v.id});
-    setBusy("");
-    if(error){setMessage(error.message);return;}
-    await load(); await loadHistory(v.id);
-    setMessage("Application returned to the shared queue.");
-  }
 
   async function review(v:RequestRow,approve:boolean){
     if(!supabase)return;
@@ -158,8 +148,7 @@ export default function AdminVerifications(){
       const {error}=await supabase.from("seller_verifications").update(update).eq("id",current.id);
       if(error)throw error;
       await supabase.from("seller_verification_edit_requests").update({status:"completed",admin_note:"Administrator applied the requested correction.",reviewed_at:new Date().toISOString()}).eq("verification_id",current.id).eq("status","approved");
-      const oldFiles:string[]=[];if(idReplacement)oldFiles.push(current.id_document_path);if(businessReplacement&&current.business_document_path)oldFiles.push(current.business_document_path);
-      if(oldFiles.length)await supabase.storage.from("seller-verification-docs").remove(oldFiles);
+      // Keep replaced private documents in storage for audit/record-file retention.
       setEditing(null);setDraft(null);setIdReplacement(null);setBusinessReplacement(null);
       await load();await loadHistory(current.id);
       setMessage("Record updated and returned to Pending for a fresh review. The previous decision remains in history.");
@@ -169,9 +158,9 @@ export default function AdminVerifications(){
     }finally{setBusy("");}
   }
 
-  const pending=rows.filter(r=>r.status==="pending").length;
-  const approved=rows.filter(r=>r.status==="verified").length;
-  const rejected=rows.filter(r=>r.status==="rejected").length;
+  const pending=assignedRows.filter(r=>r.status==="pending").length;
+  const approved=assignedRows.filter(r=>r.status==="verified").length;
+  const rejected=assignedRows.filter(r=>r.status==="rejected").length;
   const reapplications=reapplicationsCount;
 
   return <main className="sv-page">
@@ -193,37 +182,38 @@ export default function AdminVerifications(){
     <div className="sv-workspace">
       <section className="sv-queue">
         <div className="sv-section-title"><h2>Seller Verification Requests</h2><span>{visibleRows.length} shown</span></div>
-        <div className="sv-filters"><input aria-label="Search seller applications" placeholder="⌕  Search by name, email, or reference #" value={search} onChange={e=>setSearch(e.target.value)}/><select aria-label="Filter by status" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All Status</option><option value="pending">Pending</option><option value="verified">Approved</option><option value="rejected">Rejected</option><option value="suspended">Suspended</option></select></div>
+        <div className="sv-filters"><input aria-label="Search seller applications" placeholder="⌕  Search by name, email, or reference #" value={search} onChange={e=>setSearch(e.target.value)}/><select aria-label="Filter by status" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All Status</option><option value="pending">Pending</option><option value="verified">Approved</option><option value="rejected">Rejected</option><option value="suspended">Suspended</option></select><select aria-label="Sort applications" value={sortOrder} onChange={e=>setSortOrder(e.target.value)}><option value="newest">Newest First</option><option value="oldest">Oldest First</option></select></div>
         <div className="sv-list">
+          <div className="sv-table-head"><span>REF. NO.</span><span>APPLICANT (SELLER)</span><span>SUBMITTED</span><span>STATUS</span><span>ASSIGNED TO</span></div>
           {visibleRows.map(v=><button type="button" key={v.id} className={"sv-row "+(selectedId===v.id?"selected":"")} onClick={()=>setSelectedId(v.id)}>
-            <span className="sv-ref">{v.id.slice(0,8).toUpperCase()}</span><span className="sv-avatar">{initials(v.legal_name||"Seller")}</span>
-            <span className="sv-seller"><b>{v.legal_name}</b><small>{v.email}</small></span>
+            <span className="sv-ref">{v.id.slice(0,8).toUpperCase()}</span>
+            <span className="sv-applicant"><span className="sv-avatar">{initials(v.legal_name||"Seller")}</span><span className="sv-seller"><b>{v.legal_name}</b><small>{v.email}</small></span></span>
+            <span className="sv-submitted">{dateTime(v.created_at)}</span>
             <span className={"sv-status "+(v.status==="verified"?"approved":v.status)}>{v.status==="verified"?"Approved":v.status==="pending"?"Pending":v.status==="rejected"?"Rejected":v.status}</span>
-            <span className="sv-assignee">{v.claimed_by?(team.find(a=>a.user_id===v.claimed_by)?.display_name||"Claimed"):"—"}</span><span className="sv-chevron">›</span>
+            <span className="sv-assignee">{v.assigned_to?(team.find(a=>a.user_id===v.assigned_to)?.display_name||team.find(a=>a.user_id===v.assigned_to)?.email||"Assigned"):"Awaiting team"}</span><span className="sv-chevron">›</span>
           </button>)}
           {visibleRows.length===0&&<div className="sv-empty">No applications match this filter.</div>}
         </div>
-        <div className="sv-queue-foot">Showing {visibleRows.length} of {rows.length} applications</div>
+        <div className="sv-queue-foot">Showing {visibleRows.length} of {assignedRows.length} assigned applications</div>
         <div className="sv-team-list"><b>Verification Team</b>{team.length?team.map(a=><span key={a.user_id}><i>{initials(a.display_name||a.email)}</i>{a.display_name||a.email}<small>{a.status}</small></span>):<small>No verification admins have been assigned yet.</small>}</div>
       </section>
 
       <section className="sv-details">
         {!selected?<div className="sv-empty large">Select a seller application to review.</div>:<>
-          <div className="sv-detail-top"><div><small>APPLICATION DETAILS</small><h2>{selected.legal_name}</h2><span className="sv-refline">Ref. No.: SV-{selected.id.slice(0,8).toUpperCase()}</span></div><span className={"sv-status "+(selected.status==="verified"?"approved":selected.status)}>{selected.status==="verified"?"Approved":selected.status==="pending"?"Pending Review":selected.status}</span></div>
+          <div className="sv-detail-top"><div className="sv-applicant-heading"><span className="sv-detail-avatar">{initials(selected.legal_name||"Seller")}</span><div><small>APPLICATION DETAILS</small><h2>{selected.legal_name}</h2><span className="sv-refline">Ref. No.: SV-{selected.id.slice(0,8).toUpperCase()}</span></div></div><span className={"sv-status "+(selected.status==="verified"?"approved":selected.status)}>{selected.status==="verified"?"Approved":selected.status==="pending"?"Pending Review":selected.status}</span></div>
           <div className="sv-contact-grid"><div><small>EMAIL</small><b>{selected.email}</b></div><div><small>MOBILE</small><b>{selected.phone}</b></div><div><small>SELLER TYPE</small><b>{selected.seller_type==="personal"?"Personal Seller":"Business / Page Seller"}</b></div><div><small>ADDRESS</small><b>{selected.address}</b></div>{selected.facebook_url&&<div className="wide"><small>FACEBOOK</small><a href={selected.facebook_url} target="_blank" rel="noreferrer">{selected.facebook_url}</a></div>}</div>
           {selected.seller_type==="business"&&<div className="sv-business"><b>{selected.business_name}</b><span>{selected.registration_type} registration</span></div>}
           <div className="sv-subheading">Submitted Requirements</div>
           <div className="sv-docs">
-            <a href={links[selected.id_document_path]||"#"} target="_blank" rel="noreferrer" className={!links[selected.id_document_path]?"disabled":""}><span className="sv-doc-preview">ID</span><b>Government ID</b><small>Private document · 5-minute link</small></a>
-            {selected.business_document_path&&<a href={links[selected.business_document_path]||"#"} target="_blank" rel="noreferrer" className={!links[selected.business_document_path]?"disabled":""}><span className="sv-doc-preview">DTI</span><b>Business Registration</b><small>Private document · 5-minute link</small></a>}
+            <a href={links[selected.id_document_path]||"#"} target="_blank" rel="noreferrer" className={!links[selected.id_document_path]?"disabled":""}>{ /\.(jpe?g|png|webp)$/i.test(selected.id_document_path) ? <img className="sv-doc-image" src={links[selected.id_document_path]} alt="Government ID preview"/> : <span className="sv-doc-preview">PDF</span>}<b>Government ID</b><small>Private document · 5-minute link</small></a>
+            {selected.business_document_path&&<a href={links[selected.business_document_path]||"#"} target="_blank" rel="noreferrer" className={!links[selected.business_document_path]?"disabled":""}>{ /\.(jpe?g|png|webp)$/i.test(selected.business_document_path) ? <img className="sv-doc-image" src={links[selected.business_document_path]} alt="Business registration preview"/> : <span className="sv-doc-preview">FILE</span>}<b>Business Registration</b><small>Private document · 5-minute link</small></a>}
           </div>
           <div className="sv-check"><span>Automatic checks</span><b>{(selected.automatic_check_status||"needs_review").replaceAll("_"," ").toUpperCase()}</b><p>{selected.automatic_check_notes||"No automatic check notes."}</p></div>
           {selected.rejection_reason&&<div className="sv-rejection"><b>Previous rejection reason</b><p>{selected.rejection_reason}</p><small>The seller can correct the issue and reapply.</small></div>}
           <div className="sv-subheading">Application History <span>(Permanent Records)</span></div>
-          <div className="sv-history">{history.length?history.map(h=><div className="sv-history-item" key={h.id}><i className={"dot "+h.action}/><div><b>{h.action==="submitted"?"Submitted (New Application)":h.action==="reapplied"?"Reapplied After Rejection":h.action==="approved"?"Approved":h.action==="rejected"?"Rejected":h.action==="claimed"?"Claimed for Review":h.action==="claim_released"?"Returned to Queue":h.action.replaceAll("_"," ")}</b><small>{h.actor_name||"System"}{h.reason?" · "+h.reason:""}</small></div><time>{dateTime(h.created_at)}</time></div>):<div className="sv-empty">No history available yet.</div>}</div>
-          {selected.claimed_by&&selected.status==="pending"&&<div className="sv-claim-note">This application is currently claimed by an admin. Claim locks expire after 10 minutes.</div>}
+          <div className="sv-history">{history.length?history.map(h=><div className="sv-history-item" key={h.id}><i className={"dot "+h.action}/><div><b>{h.action==="submitted"?"Submitted (New Application)":h.action==="reapplied"?"Reapplied After Rejection":h.action==="approved"?"Approved":h.action==="rejected"?"Rejected":h.action==="claimed"?"Claimed for Review":h.action==="claim_released"?"Returned to Queue":h.action==="assigned"?"Automatically Assigned":h.action==="reassigned"?"Reassigned by Round Robin":h.action.replaceAll("_"," ")}</b><small>{h.actor_name||"System"}{h.assigned_to?" · Assigned to "+(team.find(a=>a.user_id===h.assigned_to)?.display_name||team.find(a=>a.user_id===h.assigned_to)?.email||"Verification Admin"):""}{h.reason?" · "+h.reason:""}{h.admin_note?" · "+h.admin_note:""}</small></div><time>{dateTime(h.created_at)}</time></div>):<div className="sv-empty">No history available yet.</div>}</div>
+          {selected.status==="pending"&&<div className="sv-assignment-banner"><b>Automatically assigned to</b><span>{selected.assigned_to?(team.find(a=>a.user_id===selected.assigned_to)?.display_name||team.find(a=>a.user_id===selected.assigned_to)?.email||"Verification Admin"):"Waiting for an active verification admin"}</span><small>Round-robin distribution keeps assignments balanced across the team.</small></div>}
           {selected.status==="pending"&&<div className="sv-actions">
-            {selected.claimed_by?<button className="sv-secondary" disabled={busy==="release:"+selected.id} onClick={()=>void release(selected)}>Release Claim</button>:<button className="sv-secondary" disabled={busy==="claim:"+selected.id} onClick={()=>void claim(selected)}>Claim for Review</button>}
             <button className="sv-approve" disabled={!!busy} onClick={()=>void review(selected,true)}>✓ Approve & Verify</button>
             <button className="sv-reject" disabled={!!busy} onClick={()=>void review(selected,false)}>× Reject</button>
           </div>}
@@ -261,19 +251,19 @@ export default function AdminVerifications(){
       .sv-workspace{display:grid;grid-template-columns:minmax(420px,.95fr) minmax(480px,1.05fr);gap:16px;align-items:start}
       .sv-queue,.sv-details,.sv-edit-requests{background:#fff;border:1px solid #e6e7ef;border-radius:16px;padding:16px;box-shadow:0 7px 24px #17203a08;min-width:0}
       .sv-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.sv-section-title h2{font-size:17px;font-weight:900;margin:0}.sv-section-title>span{font-size:11px;color:#64748b}
-      .sv-filters{display:grid;grid-template-columns:minmax(0,1fr) 135px;gap:8px;margin-bottom:12px}.sv-filters input,.sv-filters select{min-width:0;width:100%;height:40px;border:1px solid #dce0ea;border-radius:9px;padding:0 11px;background:#fff;color:#273047;font:inherit;font-size:12px}
-      .sv-list{display:grid}.sv-row{display:grid;grid-template-columns:72px 34px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:9px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #edf0f5;padding:11px 6px;cursor:pointer;color:inherit}.sv-row.selected{background:#f5f0ff;border-radius:9px;border-top-color:transparent;box-shadow:inset 0 0 0 1px #e6d8ff}.sv-ref{font-size:9px;font-weight:900;color:#606b80;grid-row:1/3}.sv-avatar{grid-row:1/3;width:32px;height:32px;border-radius:10px;background:#ede9fe;color:#6d28d9;display:grid;place-items:center;font-size:10px;font-weight:900}.sv-seller{min-width:0;display:grid;gap:3px}.sv-seller b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-seller small{font-size:10px;color:#748096;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-status{display:inline-flex;align-items:center;justify-content:center;border-radius:20px;padding:5px 8px;background:#fff1cc;color:#a65b00;font-size:10px;font-weight:900;white-space:nowrap}.sv-status.approved{background:#dcfce7;color:#166534}.sv-status.rejected{background:#fee2e2;color:#991b1b}.sv-status.suspended{background:#e2e8f0;color:#475569}.sv-assignee{grid-column:3;grid-row:2;font-size:9px;color:#6d28d9}.sv-chevron{grid-column:4;grid-row:1/3;color:#7c3aed;font-size:22px}.sv-queue-foot{padding:12px 5px;border-top:1px solid #edf0f5;font-size:10px;color:#748096}
+      .sv-filters{display:grid;grid-template-columns:minmax(0,1fr) 125px 125px;gap:8px;margin-bottom:12px}.sv-filters input,.sv-filters select{min-width:0;width:100%;height:40px;border:1px solid #dce0ea;border-radius:9px;padding:0 11px;background:#fff;color:#273047;font:inherit;font-size:12px}
+      .sv-list{display:grid}.sv-table-head{display:grid;grid-template-columns:65px minmax(120px,1.5fr) minmax(82px,.9fr) auto minmax(65px,.75fr) 10px;gap:7px;padding:9px 6px;background:#f8f7fc;border-radius:8px;color:#7b8497;font-size:8px;font-weight:900;letter-spacing:.45px}.sv-row{display:grid;grid-template-columns:65px minmax(120px,1.5fr) minmax(82px,.9fr) auto minmax(65px,.75fr) 10px;gap:7px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #edf0f5;padding:11px 6px;cursor:pointer;color:inherit}.sv-row.selected{background:#f5f0ff;border-radius:9px;box-shadow:inset 0 0 0 1px #e6d8ff}.sv-ref{font-size:8px;font-weight:900;color:#606b80;overflow-wrap:anywhere}.sv-applicant{display:flex;align-items:center;gap:8px;min-width:0}.sv-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#ede9fe;color:#6d28d9;display:grid;place-items:center;font-size:9px;font-weight:900}.sv-seller{min-width:0;display:grid;gap:3px}.sv-seller b{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-seller small{font-size:9px;color:#748096;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-submitted{font-size:9px;color:#667085;line-height:1.4}.sv-table-head span:nth-child(2){grid-column:2}.sv-status{display:inline-flex;align-items:center;justify-content:center;border-radius:20px;padding:5px 8px;background:#fff1cc;color:#a65b00;font-size:10px;font-weight:900;white-space:nowrap}.sv-status.approved{background:#dcfce7;color:#166534}.sv-status.rejected{background:#fee2e2;color:#991b1b}.sv-status.suspended{background:#e2e8f0;color:#475569}.sv-assignee{font-size:9px;color:#6d28d9;overflow-wrap:anywhere}.sv-chevron{grid-column:4;grid-row:1/3;color:#7c3aed;font-size:22px}.sv-queue-foot{padding:12px 5px;border-top:1px solid #edf0f5;font-size:10px;color:#748096}
       .sv-team-list{display:grid;gap:8px;border-top:1px solid #edf0f5;padding:13px 4px 2px}.sv-team-list>b{font-size:11px}.sv-team-list>span{display:flex;align-items:center;gap:8px;font-size:11px}.sv-team-list i{font-style:normal;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#f1eaff;color:#6d28d9;font-size:9px;font-weight:900}.sv-team-list small{margin-left:auto;color:#64748b;font-size:10px}
-      .sv-detail-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid #edf0f5;padding-bottom:13px}.sv-detail-top small,.sv-contact-grid small{display:block;font-size:9px;letter-spacing:.8px;color:#8a91a2;font-weight:900}.sv-detail-top h2{font-size:20px;font-weight:900;margin:5px 0}.sv-refline{font-size:10px;color:#687187}
+      .sv-detail-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid #edf0f5;padding-bottom:13px}.sv-applicant-heading{display:flex;align-items:center;gap:11px;min-width:0}.sv-detail-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#ede9fe;color:#6d28d9;display:grid;place-items:center;font-size:13px;font-weight:900}.sv-detail-top small,.sv-contact-grid small{display:block;font-size:9px;letter-spacing:.8px;color:#8a91a2;font-weight:900}.sv-detail-top h2{font-size:20px;font-weight:900;margin:5px 0}.sv-refline{font-size:10px;color:#687187}
       .sv-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 0}.sv-contact-grid>div{min-width:0}.sv-contact-grid b,.sv-contact-grid a{display:block;margin-top:4px;font-size:11px;line-height:1.45;overflow-wrap:anywhere;color:#273047}.sv-contact-grid .wide{grid-column:1/-1}.sv-contact-grid a{color:#5b21b6}.sv-business{display:flex;justify-content:space-between;gap:8px;background:#faf8ff;border:1px solid #eee7ff;border-radius:9px;padding:10px;margin-bottom:12px;font-size:11px}.sv-business span{color:#64748b}
-      .sv-subheading{font-size:12px;font-weight:900;border-top:1px solid #edf0f5;padding:13px 0 9px}.sv-subheading span{font-size:10px;color:#7c3aed;font-weight:700}.sv-docs{display:flex;gap:10px;flex-wrap:wrap}.sv-docs a{flex:1;min-width:140px;display:grid;gap:4px;text-decoration:none;border:1px solid #e7e8ef;border-radius:11px;padding:10px;color:#273047}.sv-docs a.disabled{opacity:.45;pointer-events:none}.sv-doc-preview{height:62px;border-radius:8px;background:linear-gradient(135deg,#f3f0ff,#e8edff);display:grid;place-items:center;color:#6d28d9;font-weight:900;font-size:17px}.sv-docs b{font-size:11px}.sv-docs small{font-size:9px;color:#7b8497}
+      .sv-subheading{font-size:12px;font-weight:900;border-top:1px solid #edf0f5;padding:13px 0 9px}.sv-subheading span{font-size:10px;color:#7c3aed;font-weight:700}.sv-docs{display:flex;gap:10px;flex-wrap:wrap}.sv-docs a{flex:1;min-width:140px;display:grid;gap:4px;text-decoration:none;border:1px solid #e7e8ef;border-radius:11px;padding:10px;color:#273047}.sv-docs a.disabled{opacity:.45;pointer-events:none}.sv-doc-preview{height:86px;border-radius:8px;background:linear-gradient(135deg,#f3f0ff,#e8edff);display:grid;place-items:center;color:#6d28d9;font-weight:900;font-size:17px}.sv-doc-image{width:100%;height:86px;object-fit:contain;background:#f8f9fc;border-radius:8px}.sv-docs b{font-size:11px}.sv-docs small{font-size:9px;color:#7b8497}
       .sv-check,.sv-rejection{background:#f8fafc;border:1px solid #e7ebf1;border-radius:10px;padding:11px;margin:12px 0}.sv-check{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sv-check span{font-size:11px;font-weight:800}.sv-check b{font-size:10px;color:#9a5b00}.sv-check p{flex-basis:100%;margin:0;font-size:10px;color:#687187}.sv-rejection{background:#fff7f7;border-color:#fecaca}.sv-rejection b{font-size:11px;color:#991b1b}.sv-rejection p{font-size:11px;margin:6px 0;color:#7f1d1d}.sv-rejection small{font-size:10px;color:#991b1b}
       .sv-history{display:grid;gap:0}.sv-history-item{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:9px;align-items:start;padding:9px 0;border-top:1px solid #f0f1f5}.sv-history-item .dot{width:9px;height:9px;border-radius:50%;background:#a78bfa;margin-top:4px}.sv-history-item .dot.approved{background:#16a34a}.sv-history-item .dot.rejected{background:#dc2626}.sv-history-item b{display:block;font-size:10px;text-transform:capitalize}.sv-history-item small{display:block;font-size:9px;color:#718096;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}.sv-history-item time{font-size:9px;color:#718096;white-space:nowrap}
-      .sv-claim-note{padding:9px 10px;background:#f5f0ff;color:#5b21b6;border-radius:8px;font-size:10px;margin-top:10px}.sv-actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.sv-actions button,.sv-edit-toggle,.sv-edit-requests button{border:0;border-radius:9px;padding:10px 13px;font-size:11px;font-weight:900;cursor:pointer;min-height:38px}.sv-approve{background:#16834a;color:white}.sv-reject{background:#dc2626;color:white}.sv-secondary{background:#f1f5f9;color:#334155}.sv-actions button:disabled{opacity:.55;cursor:wait}.sv-edit-toggle{width:100%;background:#f7f4ff;color:#5b21b6;border:1px solid #e7dcff;margin-top:3px}
+      .sv-assignment-banner{display:grid;gap:4px;padding:10px 12px;background:#f5f0ff;border:1px solid #e6d8ff;border-radius:9px;color:#4c1d95;font-size:11px;margin-top:10px}.sv-assignment-banner span{font-weight:900}.sv-assignment-banner small{font-size:9px;color:#6b5a88}.sv-actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.sv-actions button,.sv-edit-toggle,.sv-edit-requests button{border:0;border-radius:9px;padding:10px 13px;font-size:11px;font-weight:900;cursor:pointer;min-height:38px}.sv-approve{background:#16834a;color:white}.sv-reject{background:#dc2626;color:white}.sv-secondary{background:#f1f5f9;color:#334155}.sv-actions button:disabled{opacity:.55;cursor:wait}.sv-edit-toggle{width:100%;background:#f7f4ff;color:#5b21b6;border:1px solid #e7dcff;margin-top:3px}
       .sv-edit-form{display:grid;gap:11px;padding:14px;border:1px solid #e4ddf5;border-radius:12px;margin-top:12px;background:#fcfbff}.sv-edit-form h3{margin:0;font-size:14px}.sv-edit-form label{display:grid;gap:5px;font-size:11px;font-weight:800}.sv-empty{padding:24px 10px;text-align:center;color:#788196;font-size:11px}.sv-empty.large{padding:100px 20px}
       .sv-edit-requests{margin-top:16px}.sv-edit-requests summary{font-size:13px;font-weight:900;cursor:pointer}.sv-edit-requests summary span{margin-left:8px;color:#6d28d9;font-size:10px}.sv-edit-requests>p{font-size:11px;color:#687187}.sv-edit-requests article{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #edf0f5}.sv-edit-requests article b,.sv-edit-requests article small{display:block;font-size:10px}.sv-edit-requests article small{color:#718096;margin-top:4px}.sv-edit-requests article p{font-size:11px;margin:6px 0}.sv-edit-requests article>div:last-child{display:flex;gap:6px;flex-wrap:wrap}
       @media(max-width:1150px){.sv-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.sv-workspace{grid-template-columns:1fr}.sv-queue,.sv-details{width:100%}}
-      @media(max-width:680px){.sv-heading{display:block}.sv-heading h1{font-size:24px}.sv-team-pill{display:inline-flex;margin-top:12px}.sv-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sv-stats article{padding:10px;gap:8px}.sv-stat-icon{width:34px;height:34px;flex-basis:34px;font-size:19px}.sv-stats small{font-size:9px}.sv-stats strong{font-size:19px}.sv-workspace{gap:12px}.sv-queue,.sv-details,.sv-edit-requests{padding:12px;border-radius:13px}.sv-filters{grid-template-columns:1fr 112px}.sv-row{grid-template-columns:54px 30px minmax(0,1fr) auto;column-gap:6px;padding:10px 2px}.sv-ref{font-size:8px}.sv-avatar{width:28px;height:28px;font-size:9px}.sv-seller b{font-size:10px}.sv-seller small{font-size:9px}.sv-status{font-size:8px;padding:4px 6px}.sv-assignee{font-size:8px}.sv-chevron{font-size:18px}.sv-detail-top h2{font-size:17px}.sv-contact-grid{gap:10px}.sv-contact-grid b,.sv-contact-grid a{font-size:10px}.sv-docs a{min-width:120px}.sv-actions{display:grid;grid-template-columns:1fr 1fr}.sv-actions button{width:100%}.sv-history-item{grid-template-columns:10px minmax(0,1fr)}.sv-history-item time{grid-column:2}.sv-edit-requests article{display:grid}.sv-edit-requests article>div:last-child{width:100%}}
+      @media(max-width:680px){.sv-table-head{display:none}.sv-row{grid-template-columns:48px minmax(0,1fr) auto 12px;gap:6px}.sv-row .sv-applicant{grid-column:2}.sv-row .sv-submitted{display:none}.sv-row .sv-assignee{display:none}.sv-row .sv-ref{font-size:7px}.sv-heading{display:block}.sv-heading h1{font-size:24px}.sv-team-pill{display:inline-flex;margin-top:12px}.sv-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sv-stats article{padding:10px;gap:8px}.sv-stat-icon{width:34px;height:34px;flex-basis:34px;font-size:19px}.sv-stats small{font-size:9px}.sv-stats strong{font-size:19px}.sv-workspace{gap:12px}.sv-queue,.sv-details,.sv-edit-requests{padding:12px;border-radius:13px}.sv-filters{grid-template-columns:1fr 105px}.sv-filters select:last-child{grid-column:1/-1}.sv-row{padding:10px 2px}.sv-avatar{width:28px;height:28px;flex-basis:28px;font-size:9px}.sv-seller b{font-size:10px}.sv-seller small{font-size:9px}.sv-status{font-size:8px;padding:4px 6px}.sv-assignee{font-size:8px}.sv-chevron{font-size:18px}.sv-detail-top h2{font-size:17px}.sv-contact-grid{gap:10px}.sv-contact-grid b,.sv-contact-grid a{font-size:10px}.sv-docs a{min-width:120px}.sv-actions{display:grid;grid-template-columns:1fr 1fr}.sv-actions button{width:100%}.sv-history-item{grid-template-columns:10px minmax(0,1fr)}.sv-history-item time{grid-column:2}.sv-edit-requests article{display:grid}.sv-edit-requests article>div:last-child{width:100%}}
     `}</style>
   </main>;
 }
