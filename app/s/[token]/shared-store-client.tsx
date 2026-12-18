@@ -200,7 +200,7 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         {sellerId&&isSellerOwner&&!publicView&&<div className="shared-cover-actions">
           <input ref={coverInputRef} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose seller cover photo" className="shared-cover-file" onChange={event=>{const file=event.currentTarget.files?.[0];if(file)void saveCoverPhoto(file);}} />
           <button type="button" className="shared-cover-action" disabled={coverBusy} onClick={()=>coverInputRef.current?.click()}><span aria-hidden="true">▧</span> {coverBusy?"Uploading…":"Change Cover"}</button>
-          <Link href="/seller-profile" className="shared-cover-action"><span aria-hidden="true">✎</span> Edit Profile</Link>
+          <Link href="/settings" className="shared-cover-action"><span aria-hidden="true">✎</span> Edit Profile</Link>
         </div>}
       </div>
       <div className="shared-seller-profile-row">
