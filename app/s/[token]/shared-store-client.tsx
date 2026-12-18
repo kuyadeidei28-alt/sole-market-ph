@@ -157,11 +157,11 @@ export default function SharedStoreClient({ token, slug, sellerId, publicView = 
     async function load(){
       try {
         if(!supabase){if(active){setError("Store connection is unavailable. Please try again later.");setLoading(false);}return;}
-        if(sellerId){
+        if(sellerId || slug){
           const {data:authData,error:authError}=await supabase.auth.getSession();
           if(authError)throw authError;
           if(!authData.session?.user){if(active){setAuthRequired(true);setLoading(false);}return;}
-          if(active) setIsSellerOwner(authData.session.user.id===sellerId);
+          if(active && sellerId) setIsSellerOwner(authData.session.user.id===sellerId);
         }
         const {data,error}=sellerId
           ? await supabase.rpc("get_marketplace_seller_stock",{p_seller_id:sellerId})
