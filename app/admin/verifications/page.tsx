@@ -28,6 +28,7 @@ export default function AdminVerifications(){
   const [rows,setRows]=useState<RequestRow[]>([]);
   const [editRequests,setEditRequests]=useState<EditRequest[]>([]);
   const [team,setTeam]=useState<TeamMember[]>([]);
+  const [reapplicationsCount,setReapplicationsCount]=useState(0);
   const [links,setLinks]=useState<Record<string,string>>({});
   const [history,setHistory]=useState<HistoryRow[]>([]);
   const [selectedId,setSelectedId]=useState("");
@@ -56,12 +57,14 @@ export default function AdminVerifications(){
     setRows(list);
     setSelectedId(current=>current&&list.some(r=>r.id===current)?current:(list.find(r=>r.status==="pending")?.id||list[0]?.id||""));
 
-    const [edits,admins]=await Promise.all([
+    const [edits,admins,reapplications]=await Promise.all([
       supabase.from("seller_verification_edit_requests").select("id,seller_id,verification_id,reason,status,admin_note,created_at").order("created_at",{ascending:false}),
-      supabase.rpc("admin_list_verification_team")
+      supabase.rpc("admin_list_verification_team"),
+      supabase.rpc("admin_count_seller_verification_reapplications")
     ]);
     if(!edits.error)setEditRequests((edits.data||[]) as EditRequest[]);
     if(!admins.error)setTeam((admins.data||[]) as TeamMember[]);
+    if(!reapplications.error)setReapplicationsCount(Number(reapplications.data||0));
 
     const urls:Record<string,string>={};
     await Promise.all(list.flatMap(v=>[v.id_document_path,v.business_document_path].filter(Boolean).map(async path=>{
@@ -169,7 +172,7 @@ export default function AdminVerifications(){
   const pending=rows.filter(r=>r.status==="pending").length;
   const approved=rows.filter(r=>r.status==="verified").length;
   const rejected=rows.filter(r=>r.status==="rejected").length;
-  const reapplications=history.filter(h=>h.action==="reapplied").length;
+  const reapplications=reapplicationsCount;
 
   return <main className="sv-page">
     <header className="sv-heading">
@@ -196,7 +199,7 @@ export default function AdminVerifications(){
             <span className="sv-ref">{v.id.slice(0,8).toUpperCase()}</span><span className="sv-avatar">{initials(v.legal_name||"Seller")}</span>
             <span className="sv-seller"><b>{v.legal_name}</b><small>{v.email}</small></span>
             <span className={"sv-status "+(v.status==="verified"?"approved":v.status)}>{v.status==="verified"?"Approved":v.status==="pending"?"Pending":v.status==="rejected"?"Rejected":v.status}</span>
-            <span className="sv-assignee">{v.claimed_by?"Claimed":"—"}</span><span className="sv-chevron">›</span>
+            <span className="sv-assignee">{v.claimed_by?(team.find(a=>a.user_id===v.claimed_by)?.display_name||"Claimed"):"—"}</span><span className="sv-chevron">›</span>
           </button>)}
           {visibleRows.length===0&&<div className="sv-empty">No applications match this filter.</div>}
         </div>
