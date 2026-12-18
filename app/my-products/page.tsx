@@ -1269,7 +1269,10 @@ export default function MyProducts() {
             <span className="seller-brand-mark" aria-hidden="true" />
             <span className="seller-brand-copy"><strong>SOLE MARKET PH</strong><small>Built for the sneaker community</small></span>
           </Link>
-          <Link href="/dashboard" className="seller-dashboard-link">← Back to Seller</Link>
+          <div className="seller-top-actions">
+            <Link href="/seller" className="top-post-button"><span aria-hidden="true">＋</span> Post a Product</Link>
+            <Link href="/dashboard" className="seller-dashboard-link"><span aria-hidden="true">▦</span> Seller Dashboard</Link>
+          </div>
         </header>
         <section className="seller-cover-card" aria-label="Seller profile">
           <div className="seller-cover-photo" style={sellerProfile?.cover_image_url ? { backgroundImage: `url("${sellerProfile.cover_image_url}")` } : undefined}>
