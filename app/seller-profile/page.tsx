@@ -11,7 +11,7 @@ type Profile = {
   bio: string | null;
   messenger_url: string | null;
   avatar_url: string | null;
-  contact_phone: string | null;
+  contact_phone: string | null;\n  contact_email: string | null;
   contact_hotline: string | null;
   contact_instagram_url: string | null;
   contact_viber_url: string | null;
@@ -31,7 +31,7 @@ export default function SellerProfilePage() {
       const { data: auth, error: authError } = await supabase.auth.getSession();
       if (authError || !auth.session?.user) { router.replace("/login"); return; }
       const { data, error: profileError } = await supabase.from("profiles")
-        .select("display_name,location,bio,messenger_url,avatar_url,contact_phone,contact_hotline,contact_instagram_url,contact_viber_url,created_at")
+        .select("display_name,location,bio,messenger_url,avatar_url,contact_phone,contact_email,contact_hotline,contact_instagram_url,contact_viber_url,created_at")
         .eq("id", auth.session.user.id).maybeSingle();
       if (!alive) return;
       if (profileError) setError(profileError.message);
@@ -89,7 +89,7 @@ export default function SellerProfilePage() {
           <h2>Seller Information</h2>
           <div className="detail-row"><span>Store Name</span><strong>{profile?.display_name || "—"}</strong></div>
           <div className="detail-row"><span>Location</span><strong>{profile?.location || "—"}</strong></div>
-          <div className="detail-row"><span>Phone</span><strong>{profile?.contact_phone || "—"}</strong></div>
+          <div className="detail-row"><span>Phone</span><strong>{profile?.contact_phone || "—"}</strong></div>\n          {profile?.contact_email && <div className="detail-row"><span>Email</span><a href={`mailto:${profile.contact_email}`}>{profile.contact_email}</a></div>}
           <div className="detail-row"><span>Hotline</span><strong>{profile?.contact_hotline || "—"}</strong></div>
           <div className="detail-row"><span>Messenger</span>{profile?.messenger_url ? <a href={profile.messenger_url} target="_blank" rel="noreferrer">Open Messenger</a> : <strong>—</strong>}</div>
           <div className="detail-row"><span>Instagram</span>{profile?.contact_instagram_url ? <a href={profile.contact_instagram_url} target="_blank" rel="noreferrer">Open Instagram</a> : <strong>—</strong>}</div>
