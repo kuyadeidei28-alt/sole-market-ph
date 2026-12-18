@@ -28,6 +28,8 @@ export default function AdminVerifications(){
   const [rows,setRows]=useState<RequestRow[]>([]);
   const [editRequests,setEditRequests]=useState<EditRequest[]>([]);
   const [team,setTeam]=useState<TeamMember[]>([]);
+  const [currentUserId,setCurrentUserId]=useState("");
+  const [currentRole,setCurrentRole]=useState("verification");
   const [reapplicationsCount,setReapplicationsCount]=useState(0);
   const [links,setLinks]=useState<Record<string,string>>({});
   const [history,setHistory]=useState<HistoryRow[]>([]);
@@ -52,8 +54,12 @@ export default function AdminVerifications(){
 
   async function load(){
     if(!supabase){setMessage("Supabase unavailable.");return;}
-    const {data,error}=await supabase.rpc("admin_list_seller_verifications");
+    const [{data,error},{data:userResult},{data:roleResult}]=await Promise.all([
+      supabase.rpc("admin_list_seller_verifications"),supabase.auth.getUser(),supabase.rpc("admin_get_current_role")
+    ]);
     if(error){setMessage("Unable to load seller verifications: "+error.message);return;}
+    setCurrentUserId(userResult.user?.id||"");
+    setCurrentRole(typeof roleResult==="string"?roleResult:"verification");
     const list=(data||[]) as RequestRow[];
     setRows(list);
     setSelectedId(current=>current&&list.some(r=>r.id===current)?current:(list.find(r=>r.status==="pending")?.id||list[0]?.id||""));
@@ -170,9 +176,9 @@ export default function AdminVerifications(){
     }finally{setBusy("");}
   }
 
-  const pending=rows.filter(r=>r.status==="pending").length;
-  const approved=rows.filter(r=>r.status==="verified").length;
-  const rejected=rows.filter(r=>r.status==="rejected").length;
+  const pending=assignedRows.filter(r=>r.status==="pending").length;
+  const approved=assignedRows.filter(r=>r.status==="verified").length;
+  const rejected=assignedRows.filter(r=>r.status==="rejected").length;
   const reapplications=reapplicationsCount;
 
   return <main className="sv-page">
@@ -206,7 +212,7 @@ export default function AdminVerifications(){
           </button>)}
           {visibleRows.length===0&&<div className="sv-empty">No applications match this filter.</div>}
         </div>
-        <div className="sv-queue-foot">Showing {visibleRows.length} of {rows.length} applications</div>
+        <div className="sv-queue-foot">Showing {visibleRows.length} of {assignedRows.length} assigned applications</div>
         <div className="sv-team-list"><b>Verification Team</b>{team.length?team.map(a=><span key={a.user_id}><i>{initials(a.display_name||a.email)}</i>{a.display_name||a.email}<small>{a.status}</small></span>):<small>No verification admins have been assigned yet.</small>}</div>
       </section>
 
