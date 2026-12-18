@@ -104,7 +104,6 @@ CREATE OR REPLACE FUNCTION public.is_sole_market_admin_identity()
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = ''
 AS $$
   SELECT auth.uid() IS NOT NULL
-    AND coalesce(auth.jwt() ->> 'aal', 'aal1') = 'aal2'
     AND EXISTS (
       SELECT 1 FROM private.admin_role_assignments a
       WHERE a.user_id = auth.uid() AND a.status = 'active'
