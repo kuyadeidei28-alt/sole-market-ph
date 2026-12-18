@@ -193,7 +193,6 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
         event.preventDefault();
         window.location.assign(returnHref);
       }}>← Back to Seller</a>
-      <span className="shared-store-breadcrumb">SOLE MARKET PH <b>›</b> Seller: {store.seller.display_name} <b>›</b> View Seller Stock</span>
     </nav>
     <section className="shared-seller-banner" aria-label="Seller profile">
       <div className="shared-cover-photo" style={store.seller.cover_image_url?{backgroundImage:`linear-gradient(90deg,rgba(9,5,25,.14),rgba(9,5,25,.06)),url("${store.seller.cover_image_url}")`}:undefined}>
