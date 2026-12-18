@@ -157,7 +157,20 @@ export default function SharedStoreClient({ token, sellerId, publicView = false,
   return <main className="shared-store">
     <header className="shared-store-header"><Link href="/" className="shared-store-logo"><span className="shared-store-logo-mark"><img src="/sole-market-logo.svg" alt="SOLE MARKET PH" /></span><span className="shared-store-brand-copy"><span className="shared-store-brand-name">SOLE MARKET <b>PH</b></span><small>Built for the sneaker community</small></span></Link><span className="private-badge">Seller Collection</span></header>
     <nav className="shared-store-back-nav" aria-label="Breadcrumb">
-      <Link href={returnHref} className="shared-back-to-seller">← Back to Seller</Link>
+      <a href={returnHref} className="shared-back-to-seller" onClick={event=>{
+        event.preventDefault();
+        let canGoBack=false;
+        try{
+          const saved=sessionStorage.getItem("smp-seller-stock-return");
+          if(saved){
+            const marker=JSON.parse(saved) as {href?:string;sellerId?:string;createdAt?:number};
+            canGoBack=!!marker.href && marker.href===returnHref && !!marker.createdAt && Date.now()-marker.createdAt<30*60*1000;
+            sessionStorage.removeItem("smp-seller-stock-return");
+          }
+        }catch{}
+        if(canGoBack && window.history.length>1) window.history.back();
+        else window.location.assign(returnHref);
+      }}>← Back to Seller</a>
       <span className="shared-store-breadcrumb">SOLE MARKET PH <b>›</b> Seller: {store.seller.display_name} <b>›</b> View Seller Stock</span>
     </nav>
     <section className="shared-seller-banner" aria-label="Seller profile"><div className="seller-avatar">{store.seller.avatar_url?<img src={store.seller.avatar_url} alt={`${store.seller.display_name} profile`} />:<span>{store.seller.display_name.slice(0,1).toUpperCase()}</span>}</div><div className="shared-seller-details"><span className="shared-seller-eyebrow">SELLER PROFILE</span><h1>{store.seller.display_name}</h1><p><span aria-hidden="true">⌖</span> {store.seller.location||"Sneaker seller"} <span className="shared-seller-dot">·</span> <span className="shared-seller-collection-tag">Shared collection</span></p>{store.seller.bio&&<small className="shared-seller-bio">{store.seller.bio}</small>}{(store.seller.video_call_open||store.seller.vouch_verification_open)&&<div className="shared-seller-preferences" aria-label="Seller-declared transaction preferences">{store.seller.video_call_open&&<span>▣ VIDEO CALL: YES</span>}{store.seller.vouch_verification_open&&<span>✓ VOUCH: YES</span>}</div>}</div><small className="shared-seller-reminder"><span aria-hidden="true">ⓘ</span><span>Buyers may request a video call or vouch before proceeding. Always verify before payment.</span></small></section>
