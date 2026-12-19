@@ -565,11 +565,10 @@ export default function Home() {
                       </div>
                       <div className="mobile-seller-drawer-profile-copy">
                         <span>WELCOME,</span>
-                        <strong>{sellerMenuProfile.storeName}</strong>
+                        <strong style={{display:"inline-flex",alignItems:"center",gap:6}}>{sellerMenuProfile.storeName}{sellerMenuProfile.verificationStatus === "verified" && <span aria-label="Verified" title="Verified" style={{display:"inline-grid",placeItems:"center",width:17,height:17,borderRadius:"50%",background:"#1877f2",color:"#fff",fontSize:11,fontWeight:900,lineHeight:1}}>✓</span>}</strong>
                         {sellerMenuProfile.verificationStatus !== "verified" && <small className="mobile-seller-pending">{sellerMenuProfile.verificationStatus === "pending" ? "◷ Verification Pending" : "Seller Verification"}</small>}
                       </div>
-                      {sellerMenuProfile.verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:38,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>}
-                      <span className="mobile-seller-crown" aria-hidden="true">♛</span>
+                      {sellerMenuProfile.verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:14,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>
                     </section>
                     <div className="mobile-seller-drawer-heading">
                       <strong>Seller Dashboard</strong>
