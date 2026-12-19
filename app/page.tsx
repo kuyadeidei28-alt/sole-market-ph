@@ -576,12 +576,12 @@ export default function Home() {
                     {isLoggedIn ? (
                       <nav>
                         <Link href="/dashboard" onClick={() => setShowAccountMenu(false)}><span>▦</span> Seller Dashboard</Link>
-                        <Link href="/dashboard#my-products" onClick={() => setShowAccountMenu(false)}><span>▤</span> My Products</Link>
-                        <Link href="/seller-verification" onClick={() => setShowAccountMenu(false)}><span>✓</span> Seller Verification</Link>
-                        <Link href="/dashboard#share-stock" onClick={() => setShowAccountMenu(false)}><span>↗</span> Share Your Available Stock</Link>
+                        <Link href="/my-products" onClick={() => setShowAccountMenu(false)}><span>▤</span> My Products</Link>
+                        <Link href="/verification" onClick={() => setShowAccountMenu(false)}><span>✓</span> Seller Verification</Link>
+                        <Link href="/share-store" onClick={() => setShowAccountMenu(false)}><span>↗</span> Share Your Available Stock</Link>
                         <Link href="/subscription" onClick={() => setShowAccountMenu(false)}><span>◇</span> Subscription</Link>
                         <Link href="/settings" onClick={() => setShowAccountMenu(false)}><span>◎</span> Seller Profile</Link>
-                        <Link href="/referral-dashboard" onClick={() => setShowAccountMenu(false)}><span>↗</span> Referral Dashboard</Link>
+                        <Link href="/referrals" onClick={() => setShowAccountMenu(false)}><span>↗</span> Referral Dashboard</Link>
                         <div className="mobile-seller-drawer-divider" />
                         <Link href="/account-settings" onClick={() => setShowAccountMenu(false)}><span>⚙</span> Account Settings</Link>
                         <button type="button" onClick={() => { setShowAccountMenu(false); setShowLogoutConfirm(true); }}><span>⇥</span> Log Out</button>
