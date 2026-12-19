@@ -36,8 +36,15 @@ export default function AccountMenu() {
       if (!alive || !data) return;
       setStoreName(data.display_name || data.store_name || user.email?.split("@")[0] || "Seller Account");
       setAvatarUrl(data.avatar_url || data.profile_image_url || "");
-      setVerificationStatus(data.verification_status || "");
       setSellerLocation(data.location?.trim() || "");
+      // Use the verification queue as the source of truth; profile status may be stale.
+      const { data: verification } = await supabase
+        .from("seller_verifications")
+        .select("status")
+        .eq("seller_id", user.id)
+        .maybeSingle();
+      if (!alive) return;
+      setVerificationStatus(verification?.status || data.verification_status || "");
     }
     loadAccount();
     return () => { alive = false; };
