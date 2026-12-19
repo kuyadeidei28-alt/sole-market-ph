@@ -8,9 +8,6 @@ import { supabase } from "@/lib/supabase";
 export default function Dashboard() {
   const router = useRouter();
   const [email, setEmail] = useState("");
-  const [storeName, setStoreName] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState("");
-  const [verificationStatus, setVerificationStatus] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -30,19 +27,6 @@ export default function Dashboard() {
       }
 
       setEmail(session.user.email || "");
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("display_name,avatar_url")
-        .eq("id", session.user.id)
-        .maybeSingle();
-      const { data: verification } = await supabase
-        .from("seller_verifications")
-        .select("status")
-        .eq("seller_id", session.user.id)
-        .maybeSingle();
-      setStoreName(profile?.display_name?.trim() || "Your Seller Store");
-      setAvatarUrl(profile?.avatar_url || "");
-      setVerificationStatus(verification?.status || "");
       setLoading(false);
     }
 
@@ -78,31 +62,6 @@ export default function Dashboard() {
             <span className="seller-dashboard-avatar">SM</span>
             <span><small>LOGGED IN AS</small><strong>{email}</strong></span>
           </div>
-        </section>
-
-        <section className="seller-dashboard-mobile-profile" aria-label="Seller profile status">
-          <div className="seller-dashboard-mobile-avatar">
-            {avatarUrl ? <img src={avatarUrl} alt="" /> : <span>{storeName.slice(0, 1).toUpperCase()}</span>}
-          </div>
-          <div className="seller-dashboard-mobile-profile-copy">
-            <span className="seller-dashboard-mobile-welcome">WELCOME,</span>
-            <strong>{storeName}</strong>
-            <div className="seller-dashboard-mobile-badges">
-              {verificationStatus === "verified" ? (
-                <>
-                  <span className="seller-dashboard-approved">✓ Approved Seller</span>
-                  <span className="seller-dashboard-verified">✓ Verified Supplier</span>
-                </>
-              ) : verificationStatus === "pending" ? (
-                <span className="seller-dashboard-pending">◷ Verification Pending</span>
-              ) : verificationStatus === "rejected" || verificationStatus === "suspended" ? (
-                <span className="seller-dashboard-pending">! Verification {verificationStatus}</span>
-              ) : (
-                <span className="seller-dashboard-pending">Verification Not Submitted</span>
-              )}
-            </div>
-          </div>
-          <span className="seller-dashboard-mobile-crown" aria-hidden="true">♛</span>
         </section>
 
         <section className="seller-dashboard-grid" aria-label="Seller tools">
@@ -161,4 +120,3 @@ export default function Dashboard() {
   );
 
 }
-
