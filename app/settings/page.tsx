@@ -209,7 +209,7 @@ export default function SellerSettingsPage() {
   return <>
     <header className="top">
       <Link className="brand" href="/">SOLE MARKET PH</Link>
-      <nav><Link className="dashboard-back-link" href="/dashboard">← Back to Dashboard</Link></nav>
+      <nav><Link className="dashboard-back-link" href="/">← Back to Marketplace</Link></nav>
     </header>
     <main className="seller-settings-page">
       <style jsx>{`
