@@ -73,7 +73,8 @@ export default function AccountMenu() {
           <aside className="mobile-seller-drawer" aria-label="Seller dashboard menu">
             {loggedIn && <section className="mobile-seller-drawer-profile" aria-label="Seller profile">
               <div className="mobile-seller-drawer-avatar">{avatarUrl ? <img src={avatarUrl} alt="" /> : <span>{storeName.slice(0, 1).toUpperCase()}</span>}</div>
-              <div className="mobile-seller-drawer-profile-copy"><span>WELCOME,</span><strong>{storeName}</strong>{verificationStatus === "verified" ? <><b className="mobile-seller-approved">✓ Approved Seller</b><small className="mobile-seller-verified">✓ Verified Supplier</small></> : <small className="mobile-seller-pending">Seller Account</small>}</div>
+              <div className="mobile-seller-drawer-profile-copy"><span>WELCOME,</span><strong>{storeName}</strong>{verificationStatus !== "verified" && <small className="mobile-seller-pending">Verification Pending</small>}</div>
+              {verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:38,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>}
               <span className="mobile-seller-crown" aria-hidden="true">♛</span>
             </section>}
             <div className="mobile-seller-drawer-heading"><strong>Seller Dashboard</strong></div>
