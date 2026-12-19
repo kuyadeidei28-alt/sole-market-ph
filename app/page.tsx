@@ -133,7 +133,7 @@ export default function Home() {
   const [heroSlide, setHeroSlide] = useState(0);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [sellerMenuProfile, setSellerMenuProfile] = useState<{ storeName: string; avatarUrl: string; verificationStatus: string }>({ storeName: "Your Seller Store", avatarUrl: "", verificationStatus: "" });
+  const [sellerMenuProfile, setSellerMenuProfile] = useState<{ storeName: string; avatarUrl: string; verificationStatus: string; location: string }>({ storeName: "Your Seller Store", avatarUrl: "", verificationStatus: "", location: "" });
   const [showAccountMenu, setShowAccountMenu] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
@@ -179,17 +179,18 @@ export default function Home() {
       if (!active) return;
       setIsLoggedIn(!!user);
       if (!user) {
-        setSellerMenuProfile({ storeName: "Your Seller Store", avatarUrl: "", verificationStatus: "" });
+        setSellerMenuProfile({ storeName: "Your Seller Store", avatarUrl: "", verificationStatus: "", location: "" });
         return;
       }
       const [{ data: profile }, { data: verification }] = await Promise.all([
-        supabase.from("profiles").select("display_name,avatar_url").eq("id", user.id).maybeSingle(),
+        supabase.from("profiles").select("display_name,avatar_url,location").eq("id", user.id).maybeSingle(),
         supabase.from("seller_verifications").select("status").eq("seller_id", user.id).maybeSingle()
       ]);
       if (active) setSellerMenuProfile({
         storeName: profile?.display_name?.trim() || "Your Seller Store",
         avatarUrl: profile?.avatar_url || "",
-        verificationStatus: verification?.status || ""
+        verificationStatus: verification?.status || "",
+        location: profile?.location?.trim() || ""
       });
     };
     void loadAuth();
@@ -566,6 +567,7 @@ export default function Home() {
                       <div className="mobile-seller-drawer-profile-copy">
                         <span>WELCOME,</span>
                         <strong style={{display:"inline-flex",alignItems:"center",gap:6}}>{sellerMenuProfile.storeName}{sellerMenuProfile.verificationStatus === "verified" && <span aria-label="Verified" title="Verified" style={{display:"inline-grid",placeItems:"center",width:17,height:17,borderRadius:"50%",background:"#1877f2",color:"#fff",fontSize:11,fontWeight:900,lineHeight:1}}>✓</span>}</strong>
+                        {sellerMenuProfile.location && <small style={{display:"inline-flex",alignItems:"center",gap:5,marginTop:7,padding:"4px 9px",borderRadius:999,background:"rgba(255,255,255,.13)",border:"1px solid rgba(255,255,255,.22)",color:"#fff",fontSize:11,lineHeight:1.2,fontWeight:500,maxWidth:"100%"}}><span aria-hidden="true">📍</span><span>{sellerMenuProfile.location}</span></small>}
                         {sellerMenuProfile.verificationStatus !== "verified" && <small className="mobile-seller-pending">{sellerMenuProfile.verificationStatus === "pending" ? "◷ Verification Pending" : "Seller Verification"}</small>}
                       </div>
                       {sellerMenuProfile.verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:14,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>
