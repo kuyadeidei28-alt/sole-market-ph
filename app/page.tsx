@@ -626,6 +626,16 @@ export default function Home() {
           </div>
         </section>
 
+        <Link href="/bulk-orders" className="home-bulk-orders-card" aria-label="Open Bulk Orders">
+          <span className="home-bulk-orders-icon" aria-hidden="true">▣</span>
+          <span className="home-bulk-orders-copy">
+            <strong>BULK ORDERS</strong>
+            <small>Wholesale Deals • Bulk Buying • Approved Suppliers Only</small>
+          </span>
+          <span className="home-bulk-orders-exclusive">♛ EXCLUSIVE</span>
+          <span className="home-bulk-orders-arrow" aria-hidden="true">›</span>
+        </Link>
+
         <section className="listings-section" id="listings">
           <div className="section-heading">
             <div>
