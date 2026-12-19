@@ -542,17 +542,29 @@ export default function Home() {
                 <svg viewBox="0 0 24 24" aria-hidden="true" style={{display:"block",width:22,height:22,fill:"none",stroke:"currentColor",strokeWidth:1.9,strokeLinecap:"round",strokeLinejoin:"round"}}><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
               </button>
               {showAccountMenu && (
-                <div className="account-menu-panel" role="menu">
-                  {isLoggedIn ? (
-                    <>
-                      <Link href="/dashboard" role="menuitem" onClick={() => setShowAccountMenu(false)}>Seller Dashboard</Link>
-                      <Link href="/account-settings" role="menuitem" onClick={() => setShowAccountMenu(false)}>Account Settings</Link>
-                      <button type="button" role="menuitem" onClick={() => { setShowAccountMenu(false); setShowLogoutConfirm(true); }}>Log Out</button>
-                    </>
-                  ) : (
-                    <Link href="/login" role="menuitem" onClick={() => setShowAccountMenu(false)}>Login</Link>
-                  )}
-                </div>
+                <>
+                  <button className="mobile-seller-drawer-backdrop" aria-label="Close seller menu" onClick={() => setShowAccountMenu(false)} />
+                  <aside className="mobile-seller-drawer" aria-label="Seller dashboard menu">
+                    <div className="mobile-seller-drawer-heading">
+                      <strong>SOLE MARKET PH</strong>
+                      <span>SELLER MENU</span>
+                    </div>
+                    {isLoggedIn ? (
+                      <nav>
+                        <Link href="/dashboard" onClick={() => setShowAccountMenu(false)}><span>▦</span> Seller Dashboard</Link>
+                        <Link href="/dashboard#my-products" onClick={() => setShowAccountMenu(false)}><span>▤</span> My Products</Link>
+                        <Link href="/seller-verification" onClick={() => setShowAccountMenu(false)}><span>✓</span> Seller Verification</Link>
+                        <Link href="/dashboard#share-stock" onClick={() => setShowAccountMenu(false)}><span>↗</span> Share Your Available Stock</Link>
+                        <Link href="/subscription" onClick={() => setShowAccountMenu(false)}><span>◇</span> Subscription</Link>
+                        <Link href="/settings" onClick={() => setShowAccountMenu(false)}><span>◎</span> Seller Profile</Link>
+                        <Link href="/referral-dashboard" onClick={() => setShowAccountMenu(false)}><span>↗</span> Referral Dashboard</Link>
+                        <div className="mobile-seller-drawer-divider" />
+                        <Link href="/account-settings" onClick={() => setShowAccountMenu(false)}><span>⚙</span> Account Settings</Link>
+                        <button type="button" onClick={() => { setShowAccountMenu(false); setShowLogoutConfirm(true); }}><span>⇥</span> Log Out</button>
+                      </nav>
+                    ) : <Link href="/login" onClick={() => setShowAccountMenu(false)}>Login</Link>}
+                  </aside>
+                </>
               )}
             </div>
           </div>
