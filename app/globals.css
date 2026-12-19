@@ -8580,3 +8580,117 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
     display: none !important;
   }
 }
+
+
+/* Referral application form: mobile-first alignment and consistent field sizing */
+.referral-dashboard-panel .referral-invite-card{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:16px;
+  width:100%;
+  max-width:760px;
+  min-width:0;
+  box-sizing:border-box;
+  margin:22px auto 0;
+  padding:clamp(20px,3.2vw,30px);
+  overflow:hidden;
+}
+.referral-dashboard-panel .referral-invite-card > h2{
+  margin:0;
+  color:#124b91;
+  font-size:clamp(23px,3vw,30px);
+  line-height:1.2;
+  letter-spacing:-.55px;
+}
+.referral-dashboard-panel .referral-invite-card > .muted{
+  margin:0;
+  font-size:14px;
+  line-height:1.65;
+}
+.referral-dashboard-panel .referral-field{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  flex:0 0 auto!important;
+  box-sizing:border-box!important;
+  color:#253247;
+  font-size:14px;
+  line-height:1.4;
+  font-weight:750;
+}
+.referral-dashboard-panel .referral-field input,
+.referral-dashboard-panel .referral-field textarea{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:12px 14px!important;
+  border:1px solid #cbd5e1!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  color:#172033!important;
+  font:500 15px/1.45 Manrope,Arial,sans-serif!important;
+  box-shadow:0 1px 2px rgba(15,23,42,.03)!important;
+  outline:none;
+}
+.referral-dashboard-panel .referral-field input{min-height:50px!important}
+.referral-dashboard-panel .referral-field textarea{
+  min-height:118px!important;
+  resize:vertical;
+}
+.referral-dashboard-panel .referral-field input:focus,
+.referral-dashboard-panel .referral-field textarea:focus{
+  border-color:#2673d9!important;
+  box-shadow:0 0 0 3px rgba(38,115,217,.12)!important;
+}
+.referral-dashboard-panel .referral-field input::placeholder,
+.referral-dashboard-panel .referral-field textarea::placeholder{color:#8994a5;opacity:1}
+.referral-dashboard-panel .referral-invite-card .referral-terms-card{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  padding:16px;
+  border:1px solid #dce8f8;
+  border-radius:12px;
+  background:#f5f9ff;
+}
+.referral-dashboard-panel .referral-invite-card .referral-terms-card strong{
+  display:block;
+  color:#174f98;
+  font-size:15px;
+}
+.referral-dashboard-panel .referral-invite-card .referral-terms-card p{
+  margin:7px 0 0;
+  font-size:13px;
+  line-height:1.65;
+}
+.referral-dashboard-panel .referral-invite-card > button{
+  align-self:flex-start;
+  min-height:48px;
+  padding:0 22px;
+  border-radius:11px;
+  font-size:14px;
+}
+@media(max-width:640px){
+  .referral-dashboard-page{padding:16px 10px 34px}
+  .referral-dashboard-panel{padding:20px 14px;border-radius:17px}
+  .referral-dashboard-panel .referral-invite-card{
+    gap:14px;
+    margin-top:18px;
+    padding:20px 16px;
+    border-radius:15px;
+  }
+  .referral-dashboard-panel .referral-invite-card > h2{font-size:25px;line-height:1.22}
+  .referral-dashboard-panel .referral-invite-card > .muted{font-size:13px}
+  .referral-dashboard-panel .referral-field{font-size:13px;gap:7px!important}
+  .referral-dashboard-panel .referral-field input{min-height:48px!important;font-size:14px!important}
+  .referral-dashboard-panel .referral-field textarea{min-height:112px!important;font-size:14px!important}
+  .referral-dashboard-panel .referral-invite-card > button{width:100%;align-self:stretch}
+}
