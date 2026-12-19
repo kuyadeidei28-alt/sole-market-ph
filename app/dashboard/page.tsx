@@ -47,7 +47,7 @@ export default function Dashboard() {
           <span className="seller-dashboard-header-tagline">Built for the sneaker community</span>
         </div>
         <nav>
-          <Link href="/">Marketplace</Link>
+          <Link href="/">← Back to Marketplace</Link>
         </nav>
       </header>
 
