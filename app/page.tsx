@@ -570,7 +570,7 @@ export default function Home() {
                         {sellerMenuProfile.location && <small style={{display:"inline-flex",alignItems:"center",gap:5,marginTop:7,padding:"4px 9px",borderRadius:999,background:"rgba(255,255,255,.13)",border:"1px solid rgba(255,255,255,.22)",color:"#fff",fontSize:11,lineHeight:1.2,fontWeight:500,maxWidth:"100%"}}><span aria-hidden="true">📍</span><span>{sellerMenuProfile.location}</span></small>}
                         {sellerMenuProfile.verificationStatus !== "verified" && <small className="mobile-seller-pending">{sellerMenuProfile.verificationStatus === "pending" ? "◷ Verification Pending" : "Seller Verification"}</small>}
                       </div>
-                      {sellerMenuProfile.verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:14,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>
+                      {sellerMenuProfile.verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:14,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>}
                     </section>
                     <div className="mobile-seller-drawer-heading">
                       <strong>Seller Dashboard</strong>
