@@ -106,7 +106,7 @@ export default function ReferralsPage() {
         </Link>
 
         <nav>
-          <Link className="dashboard-back-link" href="/dashboard">← Back to Dashboard</Link>
+          <Link className="dashboard-back-link" href="/">← Back to Marketplace</Link>
         </nav>
       </header>
 
