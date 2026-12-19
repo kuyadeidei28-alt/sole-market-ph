@@ -213,7 +213,7 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const timer = window.setInterval(() => setBulkOrderSlide(value => (value + 1) % 5), 3000);
+    const timer = window.setInterval(() => setBulkOrderSlide(value => (value + 1) % 5), 2000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -659,16 +659,12 @@ export default function Home() {
                 style={{ display: index === bulkOrderSlide ? "block" : "none" }}
               >
                 <img src={slide.image} alt={slide.alt} loading={index === 0 ? "eager" : "lazy"} />
-                <span className="bulk-orders-image-caption">
-                  <strong>BULK ORDER</strong>
-                  <small>{slide.brand} • ON-HAND • WHOLESALE • BULK DEALS</small>
-                </span>
               </Link>
             ))}
             <button type="button" className="bulk-orders-carousel-arrow bulk-orders-carousel-prev" onClick={() => setBulkOrderSlide(value => (value + 4) % 5)} aria-label="Previous bulk order slide">‹</button>
             <button type="button" className="bulk-orders-carousel-arrow bulk-orders-carousel-next" onClick={() => setBulkOrderSlide(value => (value + 1) % 5)} aria-label="Next bulk order slide">›</button>
             <div className="bulk-orders-carousel-dots" aria-label="Choose bulk order slide">
-              {["SALOMON", "TRAVIS SCOTT", "ONITSUKA TIGER", "KOBE", "JORDAN"].map((brand, index) => (
+              {["PHOTO 1", "PHOTO 2", "PHOTO 3", "PHOTO 4", "PHOTO 5"].map((brand, index) => (
                 <button key={brand} type="button" className={index === bulkOrderSlide ? "is-active" : ""} onClick={() => setBulkOrderSlide(index)} aria-label={`Show ${brand}`} />
               ))}
             </div>
