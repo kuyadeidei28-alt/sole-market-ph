@@ -9,7 +9,7 @@ export default function Dashboard() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(true);
 
   useEffect(() => {
     async function checkUser() {
@@ -57,14 +57,14 @@ export default function Dashboard() {
 
       {menuOpen && (
         <div className="seller-dashboard-drawer-layer">
-          <button className="seller-dashboard-drawer-backdrop" type="button" aria-label="Close seller menu" onClick={() => setMenuOpen(false)} />
+          <button className="seller-dashboard-drawer-backdrop" type="button" aria-label="Close seller menu" onClick={() => router.push("/")} />
           <aside className="seller-dashboard-drawer" aria-label="Seller dashboard menu">
             <div className="seller-dashboard-drawer-head">
               <div className="seller-dashboard-drawer-brand">
                 <img src="/sole-market-logo.svg" alt="" width={42} height={42} />
                 <strong>SOLE MARKET PH</strong>
               </div>
-              <button type="button" className="seller-dashboard-drawer-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>×</button>
+              <button type="button" className="seller-dashboard-drawer-close" aria-label="Close menu" onClick={() => router.push("/")}>×</button>
             </div>
             <nav className="seller-dashboard-drawer-nav">
               <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="is-current"><span>▦</span> Seller Dashboard</Link>
@@ -74,6 +74,9 @@ export default function Dashboard() {
               <Link href="/subscription" onClick={() => setMenuOpen(false)}><span>◇</span> Subscription</Link>
               <Link href="/settings" onClick={() => setMenuOpen(false)}><span>◎</span> Seller Profile</Link>
               <Link href="/referrals" onClick={() => setMenuOpen(false)}><span>↗</span> Referral Dashboard</Link>
+              <div className="seller-dashboard-drawer-divider" />
+              <Link href="/account-settings" onClick={() => setMenuOpen(false)}><span>⚙</span> Account Settings</Link>
+              <button type="button" className="seller-dashboard-drawer-logout" onClick={async () => { if (supabase) await supabase.auth.signOut(); router.replace("/login"); }}><span>⇥</span> Log Out</button>
             </nav>
           </aside>
         </div>
