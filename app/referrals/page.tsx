@@ -56,6 +56,7 @@ export default function ReferralsPage() {
   const [socialUrl,setSocialUrl] = useState("");
   const [promotionPlan,setPromotionPlan] = useState("");
   const [gcashNumber,setGcashNumber] = useState("");
+  const [acceptedPartnerTerms,setAcceptedPartnerTerms] = useState(false);
 
   const load = useCallback(async () => {
     if (!supabase) { setError("Supabase connection unavailable."); setLoading(false); return; }
@@ -139,8 +140,24 @@ export default function ReferralsPage() {
           <label className="referral-field">Facebook / TikTok / Social Media Link<input required type="url" minLength={8} maxLength={500} value={socialUrl} onChange={e=>setSocialUrl(e.target.value)} placeholder="https://facebook.com/yourprofile"/></label>
           <label className="referral-field">How will you promote SOLE MARKET PH?<textarea required minLength={10} maxLength={2000} rows={4} value={promotionPlan} onChange={e=>setPromotionPlan(e.target.value)} placeholder="Tell us how you plan to invite sellers and promote the marketplace."/></label>
           <label className="referral-field">GCash Number for Payouts<input required minLength={8} maxLength={32} value={gcashNumber} onChange={e=>setGcashNumber(e.target.value)} placeholder="09XXXXXXXXX"/></label>
+          <div className="referral-terms-card">
+            <h3>Partner Rules & Conditions</h3>
+            <ul>
+              <li>Applicants must be SOLE MARKET PH sellers who genuinely intend to promote the marketplace. Your referral link will only be activated after admin approval.</li>
+              <li>Earn 5% recurring commission from each verified subscription payment, including renewals, made by sellers who joined directly through your referral link while your partner status is active. Registration alone does not earn commission.</li>
+              <li>Submit a daily activity report and at least one promotional video link every week as proof of your promotional activity.</li>
+              <li>Self-referrals, fake or duplicate accounts, spam, and false or misleading promotions are prohibited. No second-level or override commissions are paid.</li>
+              <li>If activity requirements are missed, an admin may review the account and issue a warning with a 7-day grace period. Suspension or reactivation is subject to admin review; a missed report does not automatically suspend your account.</li>
+              <li>While suspended, no new commissions will accrue. Commissions already earned before suspension are preserved.</li>
+              <li>A platform service fee may be deducted from accumulated commissions when a payout is recorded. Verified payouts are processed by admin through GCash.</li>
+            </ul>
+            <label className="referral-terms-accept">
+              <input type="checkbox" required checked={acceptedPartnerTerms} onChange={e=>setAcceptedPartnerTerms(e.target.checked)} />
+              <span>I have read and agree to the SOLE MARKET PH Referral Partner Rules & Conditions.</span>
+            </label>
+          </div>
           <div className="referral-terms-card"><strong>Commission: 5%</strong><p className="muted">Earn 5% from each verified subscription payment, including renewals, made by sellers who joined through your referral link while your partner status is active.</p></div>
-          <button type="submit" disabled={submitting}>{submitting?"Submitting…":"Submit Partner Application"}</button>
+          <button type="submit" disabled={submitting || !acceptedPartnerTerms}>{submitting?"Submitting…":"Submit Partner Application"}</button>
         </form>}
 
         {summary && <>
