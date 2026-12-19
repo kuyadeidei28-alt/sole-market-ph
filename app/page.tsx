@@ -537,7 +537,7 @@ export default function Home() {
                 aria-label="Open account menu"
                 aria-expanded={showAccountMenu}
                 aria-haspopup="menu"
-                onClick={() => setShowAccountMenu(open => !open)}
+                onClick={() => { if (window.matchMedia("(max-width: 700px)").matches) { window.location.assign(isLoggedIn ? "/dashboard" : "/login"); } else { setShowAccountMenu(open => !open); } }}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true" style={{display:"block",width:22,height:22,fill:"none",stroke:"currentColor",strokeWidth:1.9,strokeLinecap:"round",strokeLinejoin:"round"}}><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
               </button>
