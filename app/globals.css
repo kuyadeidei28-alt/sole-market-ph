@@ -8694,3 +8694,31 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
   .referral-dashboard-panel .referral-field textarea{min-height:112px!important;font-size:14px!important}
   .referral-dashboard-panel .referral-invite-card > button{width:100%;align-self:stretch}
 }
+
+
+/* Referral partner activity reporting */
+.referral-dashboard-panel .referral-activity-form{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin:18px 0;
+  padding:18px;
+  border:1px solid #e1e9f4;
+  border-radius:14px;
+  background:#fbfdff;
+}
+.referral-dashboard-panel .referral-activity-form .referral-field select,
+.referral-dashboard-panel .referral-activity-form .referral-field input,
+.referral-dashboard-panel .referral-activity-form .referral-field textarea{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.referral-dashboard-panel .referral-activity-form button{align-self:flex-start;min-height:46px}
+.referral-dashboard-panel .referral-terms-card h2{margin-top:0}
+.referral-dashboard-panel .referral-terms-card h3{margin:20px 0 8px}
+@media(max-width:640px){
+ .referral-dashboard-panel .referral-activity-form{padding:13px;gap:12px}
+ .referral-dashboard-panel .referral-activity-form button{width:100%}
+}
