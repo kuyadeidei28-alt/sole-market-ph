@@ -131,7 +131,6 @@ export default function Home() {
   const [nearMeStatus, setNearMeStatus] = useState("");
   const [nearMeActive, setNearMeActive] = useState(false);
   const [heroSlide, setHeroSlide] = useState(0);
-  const [bulkOrderSlide, setBulkOrderSlide] = useState(0);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showAccountMenu, setShowAccountMenu] = useState(false);
@@ -211,11 +210,6 @@ export default function Home() {
     setImageZoom(1);
     setImageViewer(current => current ? { ...current, index: (current.index + direction + current.images.length) % current.images.length } : current);
   };
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setBulkOrderSlide(value => (value + 1) % 5), 2000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => setHeroSlide(value => (value + 1) % heroImages.length), 3000);
@@ -643,33 +637,6 @@ export default function Home() {
             </span>
             <span className="bulk-orders-exclusive">♛ EXCLUSIVE</span>
           </Link>
-          <div className="bulk-orders-carousel" aria-label="Featured bulk order brands">
-            {[
-              { brand: "SALOMON", image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=85", alt: "Trail sneakers with wholesale shoe boxes" },
-              { brand: "TRAVIS SCOTT", image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=85", alt: "Limited edition streetwear sneakers" },
-              { brand: "ONITSUKA TIGER", image: "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=1600&q=85", alt: "Classic Onitsuka style sneakers" },
-              { brand: "KOBE", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=85", alt: "Basketball performance sneakers" },
-              { brand: "JORDAN", image: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=1600&q=85", alt: "Jordan style sneakers for bulk orders" }
-            ].map((slide, index) => (
-              <Link
-                key={slide.brand}
-                href="/bulk-orders"
-                className="bulk-orders-promo-image bulk-orders-carousel-slide"
-                aria-label={`Explore ${slide.brand} bulk orders`}
-                style={{ display: index === bulkOrderSlide ? "block" : "none" }}
-              >
-                <img src={slide.image} alt={slide.alt} loading={index === 0 ? "eager" : "lazy"} />
-              </Link>
-            ))}
-            <button type="button" className="bulk-orders-carousel-arrow bulk-orders-carousel-prev" onClick={() => setBulkOrderSlide(value => (value + 4) % 5)} aria-label="Previous bulk order slide">‹</button>
-            <button type="button" className="bulk-orders-carousel-arrow bulk-orders-carousel-next" onClick={() => setBulkOrderSlide(value => (value + 1) % 5)} aria-label="Next bulk order slide">›</button>
-            <div className="bulk-orders-carousel-dots" aria-label="Choose bulk order slide">
-              {["PHOTO 1", "PHOTO 2", "PHOTO 3", "PHOTO 4", "PHOTO 5"].map((brand, index) => (
-                <button key={brand} type="button" className={index === bulkOrderSlide ? "is-active" : ""} onClick={() => setBulkOrderSlide(index)} aria-label={`Show ${brand}`} />
-              ))}
-            </div>
-          </div>
-          <Link href="/bulk-orders" className="bulk-orders-view-all">View All Bulk Orders <span aria-hidden="true">→</span></Link>
         </section>
 
         <section className="listings-section" id="listings">
