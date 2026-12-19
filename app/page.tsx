@@ -131,6 +131,7 @@ export default function Home() {
   const [nearMeStatus, setNearMeStatus] = useState("");
   const [nearMeActive, setNearMeActive] = useState(false);
   const [heroSlide, setHeroSlide] = useState(0);
+  const [bulkOrderSlide, setBulkOrderSlide] = useState(0);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showAccountMenu, setShowAccountMenu] = useState(false);
@@ -210,6 +211,11 @@ export default function Home() {
     setImageZoom(1);
     setImageViewer(current => current ? { ...current, index: (current.index + direction + current.images.length) % current.images.length } : current);
   };
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setBulkOrderSlide(value => (value + 1) % 5), 3000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => setHeroSlide(value => (value + 1) % heroImages.length), 3000);
@@ -637,10 +643,36 @@ export default function Home() {
             </span>
             <span className="bulk-orders-exclusive">♛ EXCLUSIVE</span>
           </Link>
-          <Link href="/bulk-orders" className="bulk-orders-promo-image" aria-label="Explore Bulk Orders">
-            <img src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=1600&q=85" alt="Sneaker collection for wholesale bulk orders" loading="lazy" />
-            <span className="bulk-orders-image-caption"><strong>BULK ORDER</strong><small>Wholesale footwear • Selected suppliers</small></span>
-          </Link>
+          <div className="bulk-orders-carousel" aria-label="Featured bulk order brands">
+            {[
+              { brand: "SALOMON", image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=85", alt: "Trail sneakers with wholesale shoe boxes" },
+              { brand: "TRAVIS SCOTT", image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=85", alt: "Limited edition streetwear sneakers" },
+              { brand: "ONITSUKA TIGER", image: "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=1600&q=85", alt: "Classic Onitsuka style sneakers" },
+              { brand: "KOBE", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=85", alt: "Basketball performance sneakers" },
+              { brand: "JORDAN", image: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=1600&q=85", alt: "Jordan style sneakers for bulk orders" }
+            ].map((slide, index) => (
+              <Link
+                key={slide.brand}
+                href="/bulk-orders"
+                className="bulk-orders-promo-image bulk-orders-carousel-slide"
+                aria-label={`Explore ${slide.brand} bulk orders`}
+                style={{ display: index === bulkOrderSlide ? "block" : "none" }}
+              >
+                <img src={slide.image} alt={slide.alt} loading={index === 0 ? "eager" : "lazy"} />
+                <span className="bulk-orders-image-caption">
+                  <strong>BULK ORDER</strong>
+                  <small>{slide.brand} • ON-HAND • WHOLESALE • BULK DEALS</small>
+                </span>
+              </Link>
+            ))}
+            <button type="button" className="bulk-orders-carousel-arrow bulk-orders-carousel-prev" onClick={() => setBulkOrderSlide(value => (value + 4) % 5)} aria-label="Previous bulk order slide">‹</button>
+            <button type="button" className="bulk-orders-carousel-arrow bulk-orders-carousel-next" onClick={() => setBulkOrderSlide(value => (value + 1) % 5)} aria-label="Next bulk order slide">›</button>
+            <div className="bulk-orders-carousel-dots" aria-label="Choose bulk order slide">
+              {["SALOMON", "TRAVIS SCOTT", "ONITSUKA TIGER", "KOBE", "JORDAN"].map((brand, index) => (
+                <button key={brand} type="button" className={index === bulkOrderSlide ? "is-active" : ""} onClick={() => setBulkOrderSlide(index)} aria-label={`Show ${brand}`} />
+              ))}
+            </div>
+          </div>
           <Link href="/bulk-orders" className="bulk-orders-view-all">View All Bulk Orders <span aria-hidden="true">→</span></Link>
         </section>
 
@@ -2485,6 +2517,16 @@ export default function Home() {
         </div>
       </section>
       <style jsx>{`
+  .bulk-orders-carousel{position:relative;overflow:hidden;border-radius:24px}
+  .bulk-orders-carousel-slide{width:100%;min-height:260px}
+  .bulk-orders-carousel-slide img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block}
+  .bulk-orders-carousel-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.96);color:#111;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+  .bulk-orders-carousel-prev{left:14px}.bulk-orders-carousel-next{right:14px}
+  .bulk-orders-carousel-dots{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:9px;padding:8px 12px;border-radius:30px;background:rgba(0,0,0,.58)}
+  .bulk-orders-carousel-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:#fff;opacity:.8;cursor:pointer}
+  .bulk-orders-carousel-dots button.is-active{background:#8b2cf5;opacity:1;transform:scale(1.2)}
+  @media(max-width:640px){.bulk-orders-carousel-slide,.bulk-orders-carousel-slide img{min-height:220px}.bulk-orders-carousel-arrow{width:36px;height:36px;font-size:28px}.bulk-orders-carousel-prev{left:10px}.bulk-orders-carousel-next{right:10px}}
+      `}</style>
         .marketplace-about-accordion { margin-top:0 !important; background:#FFFFFF !important; color:#172033 !important; }
         .marketplace-about-accordion button { border-top:1px solid #E5E7EB !important; border-radius:0 !important; color:#172033 !important; }
         .marketplace-footer-dark { display:block; width:100%; box-sizing:border-box; margin-top:0 !important; padding:22px 22px 20px !important; background:#FFFFFF !important; border-top:1px solid #E5E7EB !important; color:#475569 !important; }
