@@ -20,6 +20,7 @@ export default function AccountMenu() {
   const [storeName, setStoreName] = useState("Seller Account");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [verificationStatus, setVerificationStatus] = useState("");
+  const [sellerLocation, setSellerLocation] = useState("");
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -36,6 +37,7 @@ export default function AccountMenu() {
       setStoreName(data.display_name || data.store_name || user.email?.split("@")[0] || "Seller Account");
       setAvatarUrl(data.avatar_url || data.profile_image_url || "");
       setVerificationStatus(data.verification_status || "");
+      setSellerLocation(data.location?.trim() || "");
     }
     loadAccount();
     return () => { alive = false; };
@@ -73,7 +75,7 @@ export default function AccountMenu() {
           <aside className="mobile-seller-drawer" aria-label="Seller dashboard menu">
             {loggedIn && <section className="mobile-seller-drawer-profile" aria-label="Seller profile">
               <div className="mobile-seller-drawer-avatar">{avatarUrl ? <img src={avatarUrl} alt="" /> : <span>{storeName.slice(0, 1).toUpperCase()}</span>}</div>
-              <div className="mobile-seller-drawer-profile-copy"><span>WELCOME,</span><strong style={{display:"inline-flex",alignItems:"center",gap:6}}>{storeName}{verificationStatus === "verified" && <span aria-label="Verified" title="Verified" style={{display:"inline-grid",placeItems:"center",width:17,height:17,borderRadius:"50%",background:"#1877f2",color:"#fff",fontSize:11,fontWeight:900,lineHeight:1}}>✓</span>}</strong>{verificationStatus !== "verified" && <small className="mobile-seller-pending">Verification Pending</small>}</div>
+              <div className="mobile-seller-drawer-profile-copy"><span>WELCOME,</span><strong style={{display:"inline-flex",alignItems:"center",gap:6}}>{storeName}{verificationStatus === "verified" && <span aria-label="Verified" title="Verified" style={{display:"inline-grid",placeItems:"center",width:17,height:17,borderRadius:"50%",background:"#1877f2",color:"#fff",fontSize:11,fontWeight:900,lineHeight:1}}>✓</span>}</strong>{sellerLocation && <small style={{display:"inline-flex",alignItems:"center",gap:5,marginTop:7,padding:"4px 9px",borderRadius:999,background:"rgba(255,255,255,.13)",border:"1px solid rgba(255,255,255,.22)",color:"#fff",fontSize:11,lineHeight:1.2,fontWeight:500,maxWidth:"100%"}}><span aria-hidden="true">📍</span><span>{sellerLocation}</span></small>}{verificationStatus !== "verified" && <small className="mobile-seller-pending">Verification Pending</small>}</div>
               {verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:14,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>}
             </section>}
             <div className="mobile-seller-drawer-heading"><strong>Seller Dashboard</strong></div>
