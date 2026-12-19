@@ -61,7 +61,8 @@ type Product = {
   seller_avatar_url?: string | null;
   seller_video_call_open?: boolean;
   seller_vouch_verification_open?: boolean;
-  seller_contact_phone?: string | null;\n  seller_contact_email?: string | null;
+  seller_contact_phone?: string | null;
+  seller_contact_email?: string | null;
   seller_contact_hotline?: string | null;
   seller_contact_instagram_url?: string | null;
   seller_contact_viber_url?: string | null;
@@ -316,7 +317,8 @@ export default function Home() {
           seller_avatar_url: avatarMap[row.seller_id] || null,
           seller_video_call_open: videoCallMap[row.seller_id] === true,
           seller_vouch_verification_open: vouchMap[row.seller_id] === true,
-          seller_contact_phone: contactMap[row.seller_id]?.phone || null,\n          seller_contact_email: contactMap[row.seller_id]?.email || null,
+          seller_contact_phone: contactMap[row.seller_id]?.phone || null,
+          seller_contact_email: contactMap[row.seller_id]?.email || null,
           seller_contact_hotline: contactMap[row.seller_id]?.hotline || null,
           seller_contact_instagram_url: contactMap[row.seller_id]?.instagram || null,
           seller_contact_viber_url: contactMap[row.seller_id]?.viber || null,
@@ -924,7 +926,8 @@ export default function Home() {
                             <summary className="smp-v2-contact-menu-trigger" aria-label="Open seller contact options" title="Contact options">⌄</summary>
                             <div className="smp-v2-contact-menu-panel">
                               <strong>Other ways to contact seller</strong>
-                              {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Cellphone <small>{p.seller_contact_phone}</small></a>}\n                              {p.seller_contact_email && <a href={`mailto:${p.seller_contact_email}`}>✉ Email <small>{p.seller_contact_email}</small></a>}
+                              {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Cellphone <small>{p.seller_contact_phone}</small></a>}
+                              {p.seller_contact_email && <a href={`mailto:${p.seller_contact_email}`}>✉ Email <small>{p.seller_contact_email}</small></a>}
                               {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
                               {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ Instagram ↗</a>}
                             </div>
