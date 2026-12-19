@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
+import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 const QR_IMAGES = [
@@ -271,7 +272,7 @@ export default function SubscriptionPage() {
     <main className="subscription-page">
       <div className="subscription-shell">
         <header className="subscription-header">
-          <a href="/" className="dashboard-back-link subscription-back">← Back to Marketplace</a>
+          <Link href="/" className="dashboard-back-link subscription-back">← Back to Marketplace</Link>
           <div className="subscription-brand-row"><div className="subscription-brand-mark"><img src="/sole-market-logo.svg" alt="SOLE MARKET PH logo" /></div><div><h1>SOLE MARKET PH</h1><p>Seller Subscription</p></div></div>
         </header>
         {error && <div className="subscription-alert subscription-alert-error" role="alert">{error}</div>}
