@@ -8208,3 +8208,204 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
 @media(max-width:380px){
  .bulk-market-page .bulk-market-results-head{flex-direction:column}
 }
+
+
+/* Bulk Orders mobile rebuild: compact, aligned and fully visible */
+@media (max-width: 700px) {
+  .bulk-market-page {
+    padding: 14px 16px 42px !important;
+    background: #f6f7fb;
+  }
+  .bulk-market-topbar {
+    gap: 8px;
+    margin-bottom: 14px;
+    min-height: 28px;
+  }
+  .bulk-market-back { font-size: 12px; white-space: nowrap; }
+  .bulk-market-top-label { font-size: 8px; letter-spacing: .9px; text-align: right; }
+
+  .bulk-market-page .bulk-market-hero {
+    min-height: 0 !important;
+    margin: 0 auto 25px !important;
+    padding: 24px 20px 22px !important;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(35,12,70,.13);
+  }
+  .bulk-market-page .bulk-market-hero-copy {
+    max-width: 100%;
+  }
+  .bulk-market-page .bulk-market-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.35px;
+  }
+  .bulk-market-page .bulk-market-hero h1 {
+    margin: 10px 0 9px;
+    font-size: clamp(31px, 9vw, 39px);
+    line-height: 1.04;
+    letter-spacing: -1.4px;
+  }
+  .bulk-market-page .bulk-market-hero p {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .bulk-market-page .bulk-market-trust-row {
+    gap: 7px;
+    margin-top: 15px;
+  }
+  .bulk-market-page .bulk-market-trust-row span {
+    padding: 7px 9px;
+    font-size: 9px;
+    line-height: 1.2;
+  }
+  .bulk-market-page .bulk-market-hero-art {
+    display: none !important;
+  }
+  .bulk-market-page .bulk-market-hero:after {
+    width: 35%;
+    right: -12%;
+    bottom: 15px;
+    opacity: .55;
+  }
+
+  .bulk-market-page .bulk-market-heading {
+    margin: 0 0 16px !important;
+  }
+  .bulk-market-page .bulk-market-heading .bulk-market-kicker {
+    margin-bottom: 6px;
+    font-size: 9px;
+    letter-spacing: 1.45px;
+  }
+  .bulk-market-page .bulk-market-heading h2 {
+    margin: 0 0 5px;
+    font-size: 25px;
+    line-height: 1.14;
+    letter-spacing: -.8px;
+  }
+  .bulk-market-page .bulk-market-heading p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .bulk-market-page .bulk-market-search-row {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .bulk-market-page .bulk-market-search {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 13px;
+    gap: 9px;
+    border-radius: 12px;
+  }
+  .bulk-market-page .bulk-market-search > span { font-size: 22px; }
+  .bulk-market-page .bulk-market-search input { font-size: 12px; }
+  .bulk-market-page .bulk-market-filter-note {
+    display: block;
+    margin: 0 2px;
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .bulk-market-page .bulk-market-categories {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    overflow: visible !important;
+    margin: 0 0 21px;
+    padding: 0;
+  }
+  .bulk-market-page .bulk-market-categories button {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 0 5px;
+    border-radius: 10px;
+    font-size: 10px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .bulk-market-page .bulk-market-results-head {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center !important;
+    gap: 8px 10px;
+    min-height: 0 !important;
+    margin: 0 0 12px !important;
+    padding: 2px 0 2px 11px !important;
+    border-left: 4px solid #7c3aed;
+  }
+  .bulk-market-page .bulk-market-results-title {
+    min-width: 0;
+    gap: 3px;
+  }
+  .bulk-market-page .bulk-market-results-title strong {
+    font-size: 18px !important;
+    line-height: 1.15;
+    letter-spacing: -.4px;
+  }
+  .bulk-market-page .bulk-market-results-title span {
+    font-size: 10px !important;
+    line-height: 1.35;
+  }
+  .bulk-market-page .bulk-market-zero {
+    max-width: 105px;
+    padding: 7px 8px !important;
+    font-size: 9px !important;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal !important;
+  }
+
+  .bulk-market-page .bulk-market-empty {
+    min-height: 190px !important;
+    padding: 22px 16px !important;
+    border-radius: 15px;
+  }
+  .bulk-market-page .bulk-market-empty-icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 9px;
+    border-radius: 13px;
+    font-size: 23px;
+  }
+  .bulk-market-page .bulk-market-empty-tag {
+    font-size: 9px;
+    letter-spacing: 1.1px;
+  }
+  .bulk-market-page .bulk-market-empty h3 {
+    margin: 7px 0 5px;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .bulk-market-page .bulk-market-empty p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .bulk-market-page .bulk-market-seller-cta {
+    margin-top: 13px;
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+  .bulk-market-page .bulk-market-empty > small {
+    margin-top: 10px;
+    font-size: 9px;
+  }
+  .bulk-market-page .bulk-market-footer-note {
+    margin-top: 13px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+}
+
+@media (min-width: 701px) {
+  .bulk-market-page .bulk-market-hero { min-height: 245px; }
+  .bulk-market-page .bulk-market-categories { flex-wrap: wrap; }
+}
