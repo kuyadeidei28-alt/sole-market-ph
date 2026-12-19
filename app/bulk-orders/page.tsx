@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 const CATEGORIES = ["All Bulk Orders", "Sneakers", "Runners", "Slides", "Casual", "Others"];
 
