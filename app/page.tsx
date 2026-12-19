@@ -2526,7 +2526,7 @@ export default function Home() {
   .bulk-orders-carousel-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:#fff;opacity:.8;cursor:pointer}
   .bulk-orders-carousel-dots button.is-active{background:#8b2cf5;opacity:1;transform:scale(1.2)}
   @media(max-width:640px){.bulk-orders-carousel-slide,.bulk-orders-carousel-slide img{min-height:220px}.bulk-orders-carousel-arrow{width:36px;height:36px;font-size:28px}.bulk-orders-carousel-prev{left:10px}.bulk-orders-carousel-next{right:10px}}
-      `}</style>
+
         .marketplace-about-accordion { margin-top:0 !important; background:#FFFFFF !important; color:#172033 !important; }
         .marketplace-about-accordion button { border-top:1px solid #E5E7EB !important; border-radius:0 !important; color:#172033 !important; }
         .marketplace-footer-dark { display:block; width:100%; box-sizing:border-box; margin-top:0 !important; padding:22px 22px 20px !important; background:#FFFFFF !important; border-top:1px solid #E5E7EB !important; color:#475569 !important; }
