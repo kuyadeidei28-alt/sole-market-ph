@@ -577,10 +577,10 @@ export default function Home() {
                       <nav>
                         <Link href="/dashboard" onClick={() => setShowAccountMenu(false)}><span>▦</span> Seller Dashboard</Link>
                         <Link href="/my-products" onClick={() => setShowAccountMenu(false)}><span>▤</span> My Products</Link>
+                        <Link href="/settings" onClick={() => setShowAccountMenu(false)}><span>◎</span> Seller Profile</Link>
                         <Link href="/verification" onClick={() => setShowAccountMenu(false)}><span>✓</span> Seller Verification</Link>
                         <Link href="/share-store" onClick={() => setShowAccountMenu(false)}><span>↗</span> Share Your Available Stock</Link>
                         <Link href="/subscription" onClick={() => setShowAccountMenu(false)}><span>◇</span> Subscription</Link>
-                        <Link href="/settings" onClick={() => setShowAccountMenu(false)}><span>◎</span> Seller Profile</Link>
                         <Link href="/referrals" onClick={() => setShowAccountMenu(false)}><span>↗</span> Referral Dashboard</Link>
                         <div className="mobile-seller-drawer-divider" />
                         <Link href="/account-settings" onClick={() => setShowAccountMenu(false)}><span>⚙</span> Account Settings</Link>
