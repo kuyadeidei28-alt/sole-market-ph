@@ -8572,3 +8572,11 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
     box-shadow:-12px 0 36px rgba(15,23,42,.16) !important;
   }
 }
+
+
+/* Mobile uses the full seller drawer only; hide the desktop dropdown duplicate. */
+@media (max-width:700px) {
+  .site-header .account-menu-panel {
+    display: none !important;
+  }
+}
