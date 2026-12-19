@@ -9,6 +9,7 @@ export default function Dashboard() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     async function checkUser() {
@@ -40,6 +41,9 @@ export default function Dashboard() {
   return (
     <div className="seller-dashboard-page">
       <header className="top seller-dashboard-top">
+        <button className="seller-dashboard-menu-toggle" type="button" aria-label={menuOpen ? "Close seller menu" : "Open seller menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}>
+          <span></span><span></span><span></span>
+        </button>
         <div className="seller-dashboard-brand-group">
           <Link className="seller-dashboard-logo-link" href="/" aria-label="SOLE MARKET PH home">
             <img src="/sole-market-logo.svg" alt="SOLE MARKET PH" width={42} height={42} style={{ width: 42, height: 42, maxWidth: 42, maxHeight: 42, display: "block", objectFit: "contain" }} />
@@ -50,6 +54,30 @@ export default function Dashboard() {
           <Link href="/">Marketplace</Link>
         </nav>
       </header>
+
+      {menuOpen && (
+        <div className="seller-dashboard-drawer-layer">
+          <button className="seller-dashboard-drawer-backdrop" type="button" aria-label="Close seller menu" onClick={() => setMenuOpen(false)} />
+          <aside className="seller-dashboard-drawer" aria-label="Seller dashboard menu">
+            <div className="seller-dashboard-drawer-head">
+              <div className="seller-dashboard-drawer-brand">
+                <img src="/sole-market-logo.svg" alt="" width={42} height={42} />
+                <strong>SOLE MARKET PH</strong>
+              </div>
+              <button type="button" className="seller-dashboard-drawer-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>×</button>
+            </div>
+            <nav className="seller-dashboard-drawer-nav">
+              <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="is-current"><span>▦</span> Seller Dashboard</Link>
+              <Link href="/my-products" onClick={() => setMenuOpen(false)}><span>▤</span> My Products</Link>
+              <Link href="/verification" onClick={() => setMenuOpen(false)}><span>✓</span> Seller Verification</Link>
+              <Link href="/share-store" onClick={() => setMenuOpen(false)}><span>↗</span> Share Your Available Stock</Link>
+              <Link href="/subscription" onClick={() => setMenuOpen(false)}><span>◇</span> Subscription</Link>
+              <Link href="/settings" onClick={() => setMenuOpen(false)}><span>◎</span> Seller Profile</Link>
+              <Link href="/referrals" onClick={() => setMenuOpen(false)}><span>↗</span> Referral Dashboard</Link>
+            </nav>
+          </aside>
+        </div>
+      )}
 
       <main className="seller-dashboard-main">
         <section className="seller-dashboard-heading">
