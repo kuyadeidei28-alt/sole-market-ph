@@ -8409,3 +8409,30 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
   .bulk-market-page .bulk-market-hero { min-height: 245px; }
   .bulk-market-page .bulk-market-categories { flex-wrap: wrap; }
 }
+
+
+/* Keep the three Bulk Orders trust labels on one clean mobile row */
+@media (max-width: 700px) {
+  .bulk-market-page .bulk-market-trust-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 5px !important;
+    width: 100%;
+    min-width: 0;
+  }
+  .bulk-market-page .bulk-market-trust-row span {
+    display: inline-flex;
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 4px !important;
+    border-radius: 999px;
+    font-size: clamp(7px, 2.15vw, 9px) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.15px;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
