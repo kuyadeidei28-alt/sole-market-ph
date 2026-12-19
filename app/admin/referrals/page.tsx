@@ -7,6 +7,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
+type Application = {
+  id: string; user_id: string; full_name: string; email: string | null;
+  social_url: string; promotion_plan: string; gcash_number: string;
+  status: "pending" | "approved" | "rejected"; submitted_at: string;
+};
+
 type Partner = {
   user_id: string;
   display_name: string | null;
@@ -25,6 +31,7 @@ export default function AdminReferralsPage() {
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
   const [partners, setPartners] = useState<Partner[]>([]);
+  const [applications, setApplications] = useState<Application[]>([]);
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -76,23 +83,21 @@ export default function AdminReferralsPage() {
     if (settingsError) setError(settingsError.message);
     else setPlatformFeeRate(String(settings.platform_fee_rate ?? 5));
 
-    const { data, error: partnersError } =
-      await client.rpc("admin_list_referral_partners");
+    const [{ data, error: partnersError }, { data: applicationRows, error: applicationsError }] = await Promise.all([
+      client.rpc("admin_list_referral_partners"),
+      client.rpc("admin_list_referral_partner_applications"),
+    ]);
 
-    if (partnersError) {
-      setError(partnersError.message);
-    } else {
+    if (partnersError) setError(partnersError.message);
+    else {
       const rows = (data || []) as Partner[];
       setPartners(rows);
-
       const initialRates: Record<string, string> = {};
-      rows.forEach((partner) => {
-        initialRates[partner.user_id] =
-          String(partner.commission_rate);
-      });
-
+      rows.forEach((partner) => { initialRates[partner.user_id] = String(partner.commission_rate); });
       setRates(initialRates);
     }
+    if (applicationsError) setError((current) => current || applicationsError.message);
+    else setApplications((applicationRows || []) as Application[]);
 
     setLoading(false);
   }, [router]);
@@ -174,14 +179,26 @@ export default function AdminReferralsPage() {
     setBusy("");
   }
 
+  async function reviewApplication(application: Application, decision: "approved" | "rejected") {
+    const client = supabase;
+    if (!client) return;
+    const label = decision === "approved" ? "approve" : "reject";
+    if (!window.confirm(`Are you sure you want to ${label} ${application.full_name}'s referral partner application?${decision === "approved" ? "\\n\\nThey will receive a personal referral code and a 5% commission rate." : ""}`)) return;
+    setBusy(application.id); setError(""); setMessage("");
+    const { error: rpcError } = await client.rpc("admin_review_referral_partner_application", { p_application_id: application.id, p_decision: decision });
+    if (rpcError) setError(rpcError.message);
+    else { setMessage(`Application ${decision} successfully.`); await loadData(); }
+    setBusy("");
+  }
+
   async function updateRate(partner: Partner) {
     const client = supabase;
     if (!client) return;
 
     const rate = Number(rates[partner.user_id]);
 
-    if (!Number.isFinite(rate) || rate < 0 || rate > 15) {
-      setError("Commission rate must be between 0% and 15%.");
+    if (!Number.isFinite(rate) || rate < 0 || rate > 5) {
+      setError("Commission rate must be between 0% and 5%.");
       return;
     }
 
@@ -255,8 +272,8 @@ export default function AdminReferralsPage() {
       return;
     }
 
-    if (Number(partner.approved_commission) <= 0) {
-      setError("This partner has no approved commission to pay.");
+    if (Number(partner.approved_commission) < 100) {
+      setError("Minimum payout is ₱100 in approved unpaid commissions.");
       return;
     }
 
@@ -383,16 +400,30 @@ export default function AdminReferralsPage() {
 
         <section style={styles.card}>
           <h2 className="referral-section-title">Referral Program Rules</h2>
-          <p>Commission rate: <strong>15% per approved monthly payment and renewal</strong></p>
-          <p>Rate review: <strong>Every 6 months</strong></p>
-          <p>Platform service fee: <strong>{platformFeeRate}% of referral commissions</strong></p>
-          <p>Commission: <strong>Every approved monthly subscription payment and successful renewal</strong></p>
+          <p>Commission rate: <strong>5% of the first verified subscription payment only</strong></p>
+          <p>Renewals: <strong>No additional commission</strong></p>
           <p>Referral type: <strong>Direct referrals only</strong></p>
-          <p>Registration: <strong>Free; referral code is optional</strong></p>
-          <p style={styles.muted}>
-            Rate changes apply prospectively. Previously earned
-            commissions are not recalculated.
-          </p>
+          <p>Minimum payout: <strong>₱100 approved unpaid commission</strong></p>
+          <p>Platform service fee: <strong>{platformFeeRate}% of referral commissions at payout</strong></p>
+          <p>Registration: <strong>Apply first; admin approval required</strong></p>
+          <p style={styles.muted}>Rate changes apply prospectively. Existing commission records and completed payouts remain unchanged.</p>
+        </section>
+
+        <section style={styles.card}>
+          <h2 className="referral-section-title">Partner Applications</h2>
+          {applications.filter((a) => a.status === "pending").length === 0 ? <p style={styles.muted}>No pending partner applications.</p> : applications.filter((a) => a.status === "pending").map((application) => (
+            <article key={application.id} style={styles.partner}>
+              <h3 className="referral-partner-name">{application.full_name}</h3>
+              <p className="referral-partner-email">{application.email || "No email"} · Submitted {new Date(application.submitted_at).toLocaleDateString("en-PH")}</p>
+              <p><strong>Social profile:</strong> <a href={application.social_url} target="_blank" rel="noreferrer">{application.social_url}</a></p>
+              <p><strong>Promotion plan:</strong> {application.promotion_plan}</p>
+              <p><strong>GCash payout number:</strong> {application.gcash_number}</p>
+              <div style={styles.rateRow}>
+                <button style={styles.button} disabled={busy !== ""} onClick={() => void reviewApplication(application, "approved")}>{busy === application.id ? "Processing..." : "Approve · 5% Commission"}</button>
+                <button style={styles.secondaryButton} disabled={busy !== ""} onClick={() => void reviewApplication(application, "rejected")}>Reject</button>
+              </div>
+            </article>
+          ))}
         </section>
 
         <section style={styles.card}>
@@ -497,7 +528,7 @@ export default function AdminReferralsPage() {
                     <input
                       type="number"
                       min="0"
-                      max="15"
+                      max="5"
                       step="0.01"
                       value={rates[partner.user_id] ?? ""}
                       onChange={(e) =>
