@@ -61,7 +61,8 @@ type Product = {
   seller_avatar_url?: string | null;
   seller_video_call_open?: boolean;
   seller_vouch_verification_open?: boolean;
-  seller_contact_phone?: string | null;\n  seller_contact_email?: string | null;
+  seller_contact_phone?: string | null;
+  seller_contact_email?: string | null;
   seller_contact_hotline?: string | null;
   seller_contact_instagram_url?: string | null;
   seller_contact_viber_url?: string | null;
@@ -316,7 +317,8 @@ export default function Home() {
           seller_avatar_url: avatarMap[row.seller_id] || null,
           seller_video_call_open: videoCallMap[row.seller_id] === true,
           seller_vouch_verification_open: vouchMap[row.seller_id] === true,
-          seller_contact_phone: contactMap[row.seller_id]?.phone || null,\n          seller_contact_email: contactMap[row.seller_id]?.email || null,
+          seller_contact_phone: contactMap[row.seller_id]?.phone || null,
+          seller_contact_email: contactMap[row.seller_id]?.email || null,
           seller_contact_hotline: contactMap[row.seller_id]?.hotline || null,
           seller_contact_instagram_url: contactMap[row.seller_id]?.instagram || null,
           seller_contact_viber_url: contactMap[row.seller_id]?.viber || null,
@@ -624,6 +626,22 @@ export default function Home() {
             <article className="hero-feature"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="25" cy="19" r="10"/><circle cx="46" cy="23" r="7"/><path d="M5 55c1-13 8-20 20-20s19 7 20 20M42 38c9 0 15 6 17 15"/></svg><h2>Community Driven</h2><p>Built for the Filipino sneaker community.</p></article>
             <article className="hero-feature"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="m36 3-25 34h18l-2 24 26-37H34l2-21Z"/></svg><h2>Simple &amp; Direct</h2><p>Contact sellers easily via Messenger.</p></article>
           </div>
+        </section>
+
+        <section className="bulk-orders-promo" aria-labelledby="bulk-orders-promo-title">
+          <Link href="/bulk-orders" className="bulk-orders-promo-heading">
+            <span className="bulk-orders-promo-icon" aria-hidden="true">▣</span>
+            <span className="bulk-orders-promo-title-wrap">
+              <strong id="bulk-orders-promo-title">BULK ORDERS</strong>
+              <small>Wholesale Deals • Bulk Buying • Approved Suppliers Only</small>
+            </span>
+            <span className="bulk-orders-exclusive">♛ EXCLUSIVE</span>
+          </Link>
+          <Link href="/bulk-orders" className="bulk-orders-promo-image" aria-label="Explore Bulk Orders">
+            <img src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=1600&q=85" alt="Sneaker collection for wholesale bulk orders" loading="lazy" />
+            <span className="bulk-orders-image-caption"><strong>BULK ORDER</strong><small>Wholesale footwear • Selected suppliers</small></span>
+          </Link>
+          <Link href="/bulk-orders" className="bulk-orders-view-all">View All Bulk Orders <span aria-hidden="true">→</span></Link>
         </section>
 
         <section className="listings-section" id="listings">

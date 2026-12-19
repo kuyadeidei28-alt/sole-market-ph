@@ -8126,3 +8126,62 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
     flex-basis: 20px !important;
   }
 }
+
+
+
+/* Bulk Orders homepage promotion and dedicated landing page (isolated styles). */
+.bulk-orders-promo { margin: 22px 0 34px; padding: 0; }
+.bulk-orders-promo-heading { display:flex; align-items:center; gap:15px; min-height:88px; box-sizing:border-box; padding:15px 20px; border:2px solid #7C3AED; border-radius:19px; background:linear-gradient(105deg,#10072e 0%,#25105b 58%,#090d24 100%); color:#fff; text-decoration:none; box-shadow:0 8px 22px rgba(76,29,149,.13); }
+.bulk-orders-promo-icon { display:grid; place-items:center; flex:0 0 54px; width:54px; height:54px; border:2px solid #fff; border-radius:13px; color:#fff; font-size:34px; line-height:1; }
+.bulk-orders-promo-title-wrap { display:flex; flex:1; min-width:0; flex-direction:column; gap:5px; }
+.bulk-orders-promo-title-wrap strong { color:#fff; font-family:Manrope,sans-serif; font-size:clamp(22px,3vw,34px); font-weight:950; font-style:italic; letter-spacing:-.8px; line-height:1.05; }
+.bulk-orders-promo-title-wrap small { color:#f3efff; font-size:12px; line-height:1.35; }
+.bulk-orders-exclusive { flex:0 0 auto; padding:10px 13px; border:1px solid #a855f7; border-radius:999px; background:#581c87; color:#fde047; font-size:10px; font-weight:900; white-space:nowrap; }
+.bulk-orders-promo-image { position:relative; display:block; height:clamp(190px,31vw,330px); margin-top:8px; overflow:hidden; border:1px solid #d8c4ff; border-radius:18px; background:#111827; }
+.bulk-orders-promo-image::after { position:absolute; inset:45% 0 0; content:""; background:linear-gradient(0deg,rgba(4,8,20,.78),transparent); pointer-events:none; }
+.bulk-orders-promo-image img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 52%; }
+.bulk-orders-image-caption { position:absolute; z-index:1; left:18px; bottom:16px; display:flex; flex-direction:column; gap:3px; color:#fff; text-shadow:0 2px 8px #000; }
+.bulk-orders-image-caption strong { font-size:20px; font-weight:950; letter-spacing:.6px; }
+.bulk-orders-image-caption small { font-size:11px; font-weight:650; }
+.bulk-orders-view-all { display:flex; align-items:center; justify-content:center; gap:12px; min-height:48px; margin-top:12px; border:2px solid #7c3aed; border-radius:999px; background:#fff; color:#6d28d9; font-size:15px; font-weight:900; text-decoration:none; box-shadow:0 5px 15px rgba(109,40,217,.08); }
+.bulk-orders-view-all span { font-size:22px; line-height:1; }
+.bulk-orders-page { max-width:1220px; min-height:70vh; margin:0 auto; padding:22px 26px 56px; }
+.bulk-orders-page-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.bulk-orders-back { color:#075ce5; font-size:13px; font-weight:850; text-decoration:none; }
+.bulk-orders-page-title { margin:0; color:#111827; font-family:Manrope,sans-serif; font-size:clamp(25px,4vw,36px); font-weight:950; letter-spacing:-1.2px; }
+.bulk-orders-page-hero { position:relative; display:flex; min-height:220px; flex-direction:column; justify-content:flex-end; overflow:hidden; padding:28px; border-radius:20px; background:#12072d; color:#fff; isolation:isolate; }
+.bulk-orders-page-hero img { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; opacity:.56; }
+.bulk-orders-page-hero::after { position:absolute; z-index:-1; inset:0; content:""; background:linear-gradient(90deg,rgba(17,7,45,.95),rgba(17,7,45,.55) 65%,rgba(17,7,45,.25)); }
+.bulk-orders-page-hero h2 { max-width:600px; margin:0 0 8px; color:#fff; font-size:clamp(30px,5vw,48px); font-weight:950; font-style:italic; letter-spacing:-1.4px; }
+.bulk-orders-page-hero h2 span { color:#facc15; }
+.bulk-orders-page-hero p { max-width:570px; margin:0; color:#f3efff; font-size:14px; line-height:1.6; }
+.bulk-orders-benefits { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:14px; overflow:hidden; border:1px solid #e5ddf7; border-radius:14px; background:#fff; }
+.bulk-orders-benefit { padding:14px 10px; color:#33215e; text-align:center; font-size:11px; font-weight:800; }
+.bulk-orders-benefit + .bulk-orders-benefit { border-left:1px solid #eee8f7; }
+.bulk-orders-empty { display:flex; min-height:250px; flex-direction:column; align-items:center; justify-content:center; margin-top:24px; padding:28px; border:1px dashed #cfc5e6; border-radius:18px; background:#fbfaff; text-align:center; }
+.bulk-orders-empty-icon { display:grid; place-items:center; width:58px; height:58px; margin-bottom:12px; border-radius:17px; background:#efe7ff; color:#6d28d9; font-size:30px; }
+.bulk-orders-empty h3 { margin:0 0 7px; color:#172033; font-size:19px; }
+.bulk-orders-empty p { max-width:460px; margin:0; color:#64718a; font-size:13px; line-height:1.6; }
+.bulk-orders-note { margin-top:15px; color:#64718a; font-size:11px; line-height:1.6; text-align:center; }
+@media(max-width:640px) {
+ .bulk-orders-promo { margin:18px 0 28px; }
+ .bulk-orders-promo-heading { min-height:76px; gap:10px; padding:11px 12px; border-radius:15px; }
+ .bulk-orders-promo-icon { flex-basis:42px; width:42px; height:42px; border-radius:11px; font-size:27px; }
+ .bulk-orders-promo-title-wrap strong { font-size:clamp(19px,5.5vw,25px); }
+ .bulk-orders-promo-title-wrap small { font-size:9px; }
+ .bulk-orders-exclusive { padding:8px 9px; font-size:8px; }
+ .bulk-orders-promo-image { height:210px; border-radius:14px; }
+ .bulk-orders-image-caption { left:13px; bottom:12px; }
+ .bulk-orders-image-caption strong { font-size:17px; }
+ .bulk-orders-image-caption small { font-size:10px; }
+ .bulk-orders-view-all { min-height:45px; font-size:13px; }
+ .bulk-orders-page { padding:16px 15px 42px; }
+ .bulk-orders-page-top { margin-bottom:13px; }
+ .bulk-orders-page-hero { min-height:190px; padding:20px; border-radius:16px; }
+ .bulk-orders-page-hero p { font-size:12px; }
+ .bulk-orders-benefits { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .bulk-orders-benefit { padding:12px 8px; }
+ .bulk-orders-benefit:nth-child(3) { border-left:0; border-top:1px solid #eee8f7; }
+ .bulk-orders-benefit:nth-child(4) { border-top:1px solid #eee8f7; }
+ .bulk-orders-empty { min-height:220px; padding:22px 16px; }
+}

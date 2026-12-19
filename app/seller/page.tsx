@@ -11,7 +11,7 @@ export default function Seller() {
   const [brand, setBrand] = useState("Nike");
   const [listingType, setListingType] = useState<"on_hand">("on_hand");
   type ShoeSizeSystem = "US Men" | "US Women" | "UK" | "EU" | "CM" | "GS";
-  const primarySizeSystems: ("US Men" | "US Women")[] = ["US Men", "US Women"];
+  const primarySizeSystems: ShoeSizeSystem[] = ["US Men", "US Women"];
   const optionalSizeSystems: ("UK" | "EU" | "CM" | "GS")[] = ["UK", "EU", "CM", "GS"];
   const [selectedSizeSystems, setSelectedSizeSystems] = useState<ShoeSizeSystem[]>(["US Men"]);
   const [activeSizeSystem, setActiveSizeSystem] = useState<ShoeSizeSystem>("US Men");
@@ -314,8 +314,6 @@ export default function Seller() {
           </div>
           {authChecked && !signedInEmail && <Link className="listing-login-link" href="/login">Seller Login</Link>}
         </div>
-
-
 
         <form className="listing-form" onSubmit={submit}>
           <section className="listing-form-section">
@@ -645,7 +643,7 @@ export default function Seller() {
         .listing-size-systems { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:8px 0 12px; }
         .listing-size-system { min-height:42px; padding:8px 5px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:#172033; font-size:13px; font-weight:750; cursor:pointer; }
         .listing-size-system.active { border:2px solid #9333ea; background:#f3e8ff; color:#6b21a8; }
-        .listing-size-system.selected { border-color:#a78bfa; background:#faf5ff; color:#6b21a8; }\n
+        .listing-size-system.selected { border-color:#a78bfa; background:#faf5ff; color:#6b21a8; }
         .listing-size-grid { display:flex; flex-wrap:nowrap; gap:8px; width:100%; overflow-x:auto; overflow-y:hidden; padding:2px 1px 10px; scroll-snap-type:x mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
         .listing-size-grid::-webkit-scrollbar { display:none; }
         .listing-size-option { flex:0 0 54px; width:54px; min-width:54px; min-height:48px; border:1px solid #d1d5db; border-radius:12px; background:#fff; color:#172033; font-size:14px; font-weight:700; cursor:pointer; scroll-snap-align:start; }
