@@ -3,17 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 
-const CATEGORIES = ["All Bulk Orders", "Sneakers", "Runners", "Slides", "Casual", "Others"];
-
 export default function BulkOrdersPage() {
-  const [category, setCategory] = useState("All Bulk Orders");
   const [query, setQuery] = useState("");
 
   const hasApprovedOffers = false;
   const searchActive = query.trim().length > 0;
-  const emptyTitle = searchActive || category !== "All Bulk Orders"
-    ? "No matching bulk offers yet"
-    : "Approved bulk offers are coming soon";
+  const emptyTitle = searchActive ? "No matching bulk offers yet" : "Approved bulk offers are coming soon";
 
   return (
     <main className="bulk-market-page">
@@ -54,12 +49,6 @@ export default function BulkOrdersPage() {
             {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
           </label>
           <span className="bulk-market-filter-note">Approved supplier offers only</span>
-        </div>
-
-        <div className="bulk-market-categories" aria-label="Bulk order categories">
-          {CATEGORIES.map(item => (
-            <button key={item} type="button" className={category === item ? "is-active" : ""} onClick={() => setCategory(item)} aria-pressed={category === item}>{item}</button>
-          ))}
         </div>
 
         <div className="bulk-market-results-head">
