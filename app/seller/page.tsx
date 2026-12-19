@@ -315,8 +315,6 @@ export default function Seller() {
           {authChecked && !signedInEmail && <Link className="listing-login-link" href="/login">Seller Login</Link>}
         </div>
 
-
-
         <form className="listing-form" onSubmit={submit}>
           <section className="listing-form-section">
             <div className="listing-section-heading">
