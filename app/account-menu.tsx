@@ -4,11 +4,42 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
+const items = [
+  ["/dashboard", "▦", "Seller Dashboard"],
+  ["/my-products", "▤", "My Products"],
+  ["/verification", "✓", "Seller Verification"],
+  ["/share-store", "↗", "Share Your Available Stock"],
+  ["/subscription", "◇", "Subscription"],
+  ["/settings", "◎", "Seller Profile"],
+  ["/referrals", "↗", "Referral Dashboard"],
+] as const;
+
 export default function AccountMenu() {
   const [open, setOpen] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [storeName, setStoreName] = useState("Seller Account");
+  const [avatarUrl, setAvatarUrl] = useState("");
+  const [verificationStatus, setVerificationStatus] = useState("");
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let alive = true;
+    async function loadAccount() {
+      if (!supabase) return;
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!alive || !user) return;
+      setLoggedIn(true);
+      const { data } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+      if (!alive || !data) return;
+      setStoreName(data.display_name || data.store_name || user.email?.split("@")[0] || "Seller Account");
+      setAvatarUrl(data.avatar_url || data.profile_image_url || "");
+      setVerificationStatus(data.verification_status || "");
+    }
+    loadAccount();
+    return () => { alive = false; };
+  }, []);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
@@ -25,28 +56,39 @@ export default function AccountMenu() {
     };
   }, []);
 
+  const close = () => setOpen(false);
+  const menuLinks = loggedIn ? items.map(([href, icon, label]) => (
+    <Link key={href} href={href} onClick={close}><span>{icon}</span> {label}</Link>
+  )) : <Link href="/login" onClick={close}>Seller Login</Link>;
+
   return (
     <div ref={root} className="account-menu-wrap" style={{ order: 2, position: "relative", display: "inline-flex", flex: "0 0 43px", width: 43, height: 43, alignItems: "center", justifyContent: "center", zIndex: 1002 }}>
-      <button
-        type="button"
-        className="account-menu-trigger"
-        aria-label="Open account menu"
-        aria-expanded={open}
-        aria-haspopup="menu"
-        onClick={() => setOpen(value => !value)}
-        style={{ all: "unset", boxSizing: "border-box", display: "grid", placeItems: "center", width: 43, height: 43, minHeight: 43, padding: 0, border: "1.5px solid #075ce5", borderRadius: 12, background: "#fff", color: "#075ce5", cursor: "pointer" }}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" style={{ display: "block", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round", strokeLinejoin: "round" }}>
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5" />
-        </svg>
+      <button type="button" className="account-menu-trigger" aria-label="Open account menu" aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen(value => !value)}
+        style={{ all: "unset", boxSizing: "border-box", display: "grid", placeItems: "center", width: 43, height: 43, minHeight: 43, padding: 0, border: "1.5px solid #075ce5", borderRadius: 12, background: "#fff", color: "#075ce5", cursor: "pointer" }}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" style={{ display: "block", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round", strokeLinejoin: "round" }}><circle cx="12" cy="8" r="4" /><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5" /></svg>
       </button>
       {open && (
-        <div className="account-menu-panel" role="menu" style={{ position: "absolute", right: 0, top: "calc(100% + 8px)", zIndex: 1100, display: "flex", flexDirection: "column", gap: 2, width: 196, maxWidth: "calc(100vw - 28px)", padding: 7, border: "1px solid #dbe3ef", borderRadius: 13, background: "#fff", boxShadow: "0 12px 30px rgba(15,23,42,.18)" }}>
-          <Link href="/dashboard" role="menuitem" onClick={() => setOpen(false)}>Seller Dashboard</Link>
-          <Link href="/account-settings" role="menuitem" onClick={() => setOpen(false)}>Account Settings</Link>
-          <button type="button" role="menuitem" onClick={() => { setOpen(false); setShowLogoutConfirm(true); }}>Log Out</button>
-        </div>
+        <>
+          <button className="mobile-seller-drawer-backdrop" aria-label="Close seller menu" onClick={close} />
+          <aside className="mobile-seller-drawer" aria-label="Seller dashboard menu">
+            {loggedIn && <section className="mobile-seller-drawer-profile" aria-label="Seller profile">
+              <div className="mobile-seller-drawer-avatar">{avatarUrl ? <img src={avatarUrl} alt="" /> : <span>{storeName.slice(0, 1).toUpperCase()}</span>}</div>
+              <div className="mobile-seller-drawer-profile-copy"><span>WELCOME,</span><strong>{storeName}</strong>{verificationStatus === "verified" ? <><b className="mobile-seller-approved">✓ Approved Seller</b><small className="mobile-seller-verified">✓ Verified Supplier</small></> : <small className="mobile-seller-pending">Seller Account</small>}</div>
+              <span className="mobile-seller-crown" aria-hidden="true">♛</span>
+            </section>}
+            <div className="mobile-seller-drawer-heading"><strong>Seller Dashboard</strong></div>
+            {loggedIn ? <nav>
+              {menuLinks}
+              <div className="mobile-seller-drawer-divider" />
+              <Link href="/account-settings" onClick={close}><span>⚙</span> Account Settings</Link>
+              <button type="button" onClick={() => { close(); setShowLogoutConfirm(true); }}><span>⇥</span> Log Out</button>
+            </nav> : <nav>{menuLinks}</nav>}
+          </aside>
+          <div className="account-menu-panel" role="menu" style={{ position: "absolute", right: 0, top: "calc(100% + 8px)", zIndex: 1100, display: "flex", flexDirection: "column", gap: 2, width: 230, maxWidth: "calc(100vw - 28px)", padding: 7, border: "1px solid #dbe3ef", borderRadius: 13, background: "#fff", boxShadow: "0 12px 30px rgba(15,23,42,.18)" }}>
+            {menuLinks}
+            {loggedIn && <><Link href="/account-settings" role="menuitem" onClick={close}>Account Settings</Link><button type="button" role="menuitem" onClick={() => { close(); setShowLogoutConfirm(true); }}>Log Out</button></>}
+          </div>
+        </>
       )}
       {showLogoutConfirm && (
         <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !isSigningOut) setShowLogoutConfirm(false); }} style={{ position: "fixed", inset: 0, zIndex: 12000, display: "grid", placeItems: "center", padding: 20, background: "rgba(15,23,42,.55)", backdropFilter: "blur(3px)" }}>
