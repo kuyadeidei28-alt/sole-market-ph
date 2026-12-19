@@ -133,6 +133,7 @@ export default function Home() {
   const [heroSlide, setHeroSlide] = useState(0);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [sellerMenuProfile, setSellerMenuProfile] = useState<{ storeName: string; avatarUrl: string; verificationStatus: string }>({ storeName: "Your Seller Store", avatarUrl: "", verificationStatus: "" });
   const [showAccountMenu, setShowAccountMenu] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
@@ -173,13 +174,26 @@ export default function Home() {
     let active = true;
     const loadAuth = async () => {
       if (!supabase) return;
-      const { data } = await supabase.auth.getUser();
-      if (active) setIsLoggedIn(!!data.user);
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
+      if (!active) return;
+      setIsLoggedIn(!!user);
+      if (!user) {
+        setSellerMenuProfile({ storeName: "Your Seller Store", avatarUrl: "", verificationStatus: "" });
+        return;
+      }
+      const [{ data: profile }, { data: verification }] = await Promise.all([
+        supabase.from("profiles").select("display_name,avatar_url").eq("id", user.id).maybeSingle(),
+        supabase.from("seller_verifications").select("status").eq("seller_id", user.id).maybeSingle()
+      ]);
+      if (active) setSellerMenuProfile({
+        storeName: profile?.display_name?.trim() || "Your Seller Store",
+        avatarUrl: profile?.avatar_url || "",
+        verificationStatus: verification?.status || ""
+      });
     };
     void loadAuth();
-    const { data: authListener } = supabase?.auth.onAuthStateChange((_event, session) => {
-      if (active) setIsLoggedIn(!!session?.user);
-    }) || { data: { subscription: null } };
+    const { data: authListener } = supabase?.auth.onAuthStateChange(() => { void loadAuth(); }) || { data: { subscription: null } };
     return () => { active = false; authListener?.subscription?.unsubscribe(); };
   }, []);
 
@@ -545,9 +559,19 @@ export default function Home() {
                 <>
                   <button className="mobile-seller-drawer-backdrop" aria-label="Close seller menu" onClick={() => setShowAccountMenu(false)} />
                   <aside className="mobile-seller-drawer" aria-label="Seller dashboard menu">
+                    <section className="mobile-seller-drawer-profile" aria-label="Seller profile">
+                      <div className="mobile-seller-drawer-avatar">
+                        {sellerMenuProfile.avatarUrl ? <img src={sellerMenuProfile.avatarUrl} alt="" /> : <span>{sellerMenuProfile.storeName.slice(0, 1).toUpperCase()}</span>}
+                      </div>
+                      <div className="mobile-seller-drawer-profile-copy">
+                        <span>WELCOME,</span>
+                        <strong>{sellerMenuProfile.storeName}</strong>
+                        {sellerMenuProfile.verificationStatus === "verified" ? <><b className="mobile-seller-approved">✓ Approved Seller</b><small className="mobile-seller-verified">✓ Verified Supplier</small></> : <small className="mobile-seller-pending">{sellerMenuProfile.verificationStatus === "pending" ? "◷ Verification Pending" : "Seller Verification"}</small>}
+                      </div>
+                      <span className="mobile-seller-crown" aria-hidden="true">♛</span>
+                    </section>
                     <div className="mobile-seller-drawer-heading">
-                      <strong>SOLE MARKET PH</strong>
-                      <span>SELLER MENU</span>
+                      <strong>Seller Dashboard</strong>
                     </div>
                     {isLoggedIn ? (
                       <nav>
