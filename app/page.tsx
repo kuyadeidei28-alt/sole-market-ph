@@ -927,7 +927,8 @@ export default function Home() {
                             <summary className="smp-v2-contact-menu-trigger" aria-label="Open seller contact options" title="Contact options">⌄</summary>
                             <div className="smp-v2-contact-menu-panel">
                               <strong>Other ways to contact seller</strong>
-                              {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Cellphone <small>{p.seller_contact_phone}</small></a>}\n                              {p.seller_contact_email && <a href={`mailto:${p.seller_contact_email}`}>✉ Email <small>{p.seller_contact_email}</small></a>}
+                              {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Cellphone <small>{p.seller_contact_phone}</small></a>}
+                              {p.seller_contact_email && <a href={`mailto:${p.seller_contact_email}`}>✉ Email <small>{p.seller_contact_email}</small></a>}
                               {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
                               {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ Instagram ↗</a>}
                             </div>
