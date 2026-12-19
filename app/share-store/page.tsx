@@ -15,7 +15,7 @@ export default function ShareStorePage() {
           <img src="/sole-market-logo.svg" alt="SOLE MARKET PH" width="42" height="42" style={{objectFit:"contain"}}/>
           <span>SOLE MARKET <b style={{color:"#60a5fa"}}>PH</b><small style={{display:"block",fontSize:11,color:"#c4b5fd",marginTop:3}}>Built for the sneaker community</small></span>
         </Link>
-        <Link href="/dashboard" style={{color:"#dbeafe",fontWeight:700,textDecoration:"none"}}>← Dashboard</Link>
+        <Link href="/" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:42,padding:"10px 16px",border:"1px solid #a855f7",borderRadius:12,background:"linear-gradient(135deg,#7e22ce,#6b21b6)",color:"#fff",fontWeight:800,textDecoration:"none",whiteSpace:"nowrap"}}>← Back to Marketplace</Link>
       </header>
       <section style={{maxWidth:720,margin:"0 auto",background:"#1b2433",border:"1px solid #66518c",borderRadius:22,padding:"clamp(22px,5vw,42px)",boxShadow:"0 20px 60px rgba(0,0,0,.3)"}}>
         <span style={{fontSize:12,letterSpacing:2,color:"#c4b5fd",fontWeight:900}}>SELLER TOOLS</span>
