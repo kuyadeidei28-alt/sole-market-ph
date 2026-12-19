@@ -73,9 +73,8 @@ export default function AccountMenu() {
           <aside className="mobile-seller-drawer" aria-label="Seller dashboard menu">
             {loggedIn && <section className="mobile-seller-drawer-profile" aria-label="Seller profile">
               <div className="mobile-seller-drawer-avatar">{avatarUrl ? <img src={avatarUrl} alt="" /> : <span>{storeName.slice(0, 1).toUpperCase()}</span>}</div>
-              <div className="mobile-seller-drawer-profile-copy"><span>WELCOME,</span><strong>{storeName}</strong>{verificationStatus !== "verified" && <small className="mobile-seller-pending">Verification Pending</small>}</div>
-              {verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:38,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>}
-              <span className="mobile-seller-crown" aria-hidden="true">♛</span>
+              <div className="mobile-seller-drawer-profile-copy"><span>WELCOME,</span><strong style={{display:"inline-flex",alignItems:"center",gap:6}}>{storeName}{verificationStatus === "verified" && <span aria-label="Verified" title="Verified" style={{display:"inline-grid",placeItems:"center",width:17,height:17,borderRadius:"50%",background:"#1877f2",color:"#fff",fontSize:11,fontWeight:900,lineHeight:1}}>✓</span>}</strong>{verificationStatus !== "verified" && <small className="mobile-seller-pending">Verification Pending</small>}</div>
+              {verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:14,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>}
             </section>}
             <div className="mobile-seller-drawer-heading"><strong>Seller Dashboard</strong></div>
             {loggedIn ? <nav>
