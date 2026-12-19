@@ -566,8 +566,9 @@ export default function Home() {
                       <div className="mobile-seller-drawer-profile-copy">
                         <span>WELCOME,</span>
                         <strong>{sellerMenuProfile.storeName}</strong>
-                        {sellerMenuProfile.verificationStatus === "verified" ? <><b className="mobile-seller-approved">✓ Approved Seller</b><small className="mobile-seller-verified">✓ Verified Supplier</small></> : <small className="mobile-seller-pending">{sellerMenuProfile.verificationStatus === "pending" ? "◷ Verification Pending" : "Seller Verification"}</small>}
+                        {sellerMenuProfile.verificationStatus !== "verified" && <small className="mobile-seller-pending">{sellerMenuProfile.verificationStatus === "pending" ? "◷ Verification Pending" : "Seller Verification"}</small>}
                       </div>
+                      {sellerMenuProfile.verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:38,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>}
                       <span className="mobile-seller-crown" aria-hidden="true">♛</span>
                     </section>
                     <div className="mobile-seller-drawer-heading">
