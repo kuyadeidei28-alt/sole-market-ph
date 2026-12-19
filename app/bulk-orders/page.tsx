@@ -63,7 +63,10 @@ export default function BulkOrdersPage() {
         </div>
 
         <div className="bulk-market-results-head">
-          <div><strong>{hasApprovedOffers ? "Approved offers" : "Supplier offers"}</strong><span> · Verified listings only</span></div>
+          <div className="bulk-market-results-title">
+            <strong>{hasApprovedOffers ? "Approved Offers" : "Supplier Offers"}</strong>
+            <span>Verified wholesale listings from approved suppliers.</span>
+          </div>
           <span className="bulk-market-zero">0 approved offers</span>
         </div>
 
