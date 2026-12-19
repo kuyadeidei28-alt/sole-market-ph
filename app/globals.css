@@ -8468,3 +8468,37 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
   .seller-dashboard-mobile-crown { position:absolute; right:13px; top:17px; color:rgba(217,70,239,.65); font-size:46px; line-height:1; pointer-events:none; }
   .seller-dashboard-mobile-profile-copy { padding-right:14px; }
 }
+
+
+/* Mobile marketplace seller drawer; desktop account dropdown is unchanged. */
+.mobile-seller-drawer-backdrop,.mobile-seller-drawer { display:none; }
+@media (max-width:700px) {
+  .mobile-seller-drawer-backdrop {
+    display:block; position:fixed; inset:0; z-index:11990; border:0; padding:0;
+    background:rgba(15,23,42,.28); opacity:1;
+  }
+  .mobile-seller-drawer {
+    display:block; position:fixed; z-index:12000; top:0; right:0; bottom:0;
+    width:min(50vw,390px); min-width:270px; max-width:390px; overflow-y:auto;
+    padding:calc(env(safe-area-inset-top) + 22px) 15px 28px;
+    box-sizing:border-box; background:#fff; box-shadow:-18px 0 48px rgba(15,23,42,.18);
+    animation:sellerDrawerIn .28s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .mobile-seller-drawer-heading { padding:4px 4px 18px; border-bottom:1px solid #e8eaf0; margin-bottom:14px; }
+  .mobile-seller-drawer-heading strong { display:block; color:#101828; font-size:14px; font-weight:900; }
+  .mobile-seller-drawer-heading span { display:block; margin-top:5px; color:#7c3aed; font-size:9px; font-weight:850; letter-spacing:1.2px; }
+  .mobile-seller-drawer nav { display:flex; flex-direction:column; gap:5px; }
+  .mobile-seller-drawer nav a,.mobile-seller-drawer nav button {
+    display:flex; align-items:center; gap:10px; width:100%; min-height:47px; padding:9px 8px;
+    border:0; border-radius:12px; background:transparent; color:#263244;
+    font:700 12px/1.25 inherit; text-align:left; text-decoration:none; box-sizing:border-box;
+  }
+  .mobile-seller-drawer nav a span,.mobile-seller-drawer nav button span {
+    display:grid; place-items:center; flex:0 0 30px; width:30px; height:30px;
+    border-radius:9px; background:#f2eaff; color:#7626cf; font-size:17px; font-weight:900;
+  }
+  .mobile-seller-drawer nav a:active,.mobile-seller-drawer nav button:active { background:#f4edff; }
+  .mobile-seller-drawer-divider { height:1px; margin:10px 0; background:#e6e8ee; }
+  .mobile-seller-drawer nav button { cursor:pointer; }
+}
+@keyframes sellerDrawerIn { from { transform:translateX(100%); } to { transform:translateX(0); } }
