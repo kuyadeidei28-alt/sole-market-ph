@@ -8529,3 +8529,29 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
   .mobile-seller-drawer nav a,.mobile-seller-drawer nav button { min-height:42px; gap:8px; padding:6px; font-size:11px; }
   .mobile-seller-drawer nav a span,.mobile-seller-drawer nav button span { flex-basis:27px; width:27px; height:27px; font-size:15px; }
 }
+
+/* Keep the marketplace visible behind the mobile seller drawer. */
+@media (max-width:700px) {
+  .mobile-seller-drawer-backdrop {
+    position:fixed !important;
+    inset:0 !important;
+    z-index:11990 !important;
+    display:block !important;
+    width:100vw !important;
+    height:100dvh !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    padding:0 !important;
+    background:rgba(15,23,42,.38) !important;
+    opacity:1 !important;
+    box-shadow:none !important;
+  }
+  .mobile-seller-drawer {
+    z-index:12000 !important;
+    width:min(56vw,410px) !important;
+    min-width:0 !important;
+    max-width:410px !important;
+    background:#fff !important;
+  }
+}
