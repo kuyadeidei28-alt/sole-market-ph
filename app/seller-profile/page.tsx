@@ -78,7 +78,7 @@ export default function SellerProfilePage() {
           <span className="brand-mark">SM</span><strong className="brand-name">SOLE MARKET <span>PH</span></strong>
           <span className="brand-divider">|</span><span className="brand-section">Seller Dashboard</span>
         </header>
-        <Link href="/my-products" className="back-link">← Back to Manage Product</Link>
+        <Link href="/" className="back-link">← Back to Marketplace</Link>
         <h1>Seller Profile</h1>
         {error && <p className="profile-error">{error}</p>}
         <section className="profile-card">
