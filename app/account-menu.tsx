@@ -7,10 +7,10 @@ import { supabase } from "@/lib/supabase";
 const items = [
   ["/dashboard", "▦", "Seller Dashboard"],
   ["/my-products", "▤", "My Products"],
+  ["/settings", "◎", "Seller Profile"],
   ["/verification", "✓", "Seller Verification"],
   ["/share-store", "↗", "Share Your Available Stock"],
   ["/subscription", "◇", "Subscription"],
-  ["/settings", "◎", "Seller Profile"],
   ["/referrals", "↗", "Referral Dashboard"],
 ] as const;
 
