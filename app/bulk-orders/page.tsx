@@ -8,7 +8,8 @@ type BulkPost = {
   id: string;
   supplier_id: string;
   supplier_name: string;
-  supplier_avatar_url: string | null;\n  supplier_contact_url: string | null;
+  supplier_avatar_url: string | null;
+  supplier_contact_url: string | null;
   caption: string;
   product_title: string;
   brand: string | null;
