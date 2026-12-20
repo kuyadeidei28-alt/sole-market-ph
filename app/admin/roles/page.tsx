@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 
 type Assignment = {
   user_id: string;
+  email: string | null;
   role: "owner" | "moderator" | "support" | "verification";
   status: "active" | "suspended";
   assigned_by: string | null;
@@ -78,7 +79,7 @@ export default function AdminRolesPage() {
           <div className="assignment-list">{assignments.map((a) => (
             <article className="assignment" key={a.user_id}>
               <div className="avatar">{a.role === "owner" ? "O" : a.role === "moderator" ? "M" : "S"}</div>
-              <div className="identity"><strong>{roleMeta[a.role].title}</strong><small>{a.user_id}</small><small>Added {new Date(a.created_at).toLocaleDateString("en-PH")}</small></div>
+              <div className="identity"><strong>{roleMeta[a.role].title}</strong><small className="admin-email">{a.email || "Email unavailable"}</small><small>Added {new Date(a.created_at).toLocaleDateString("en-PH")}</small></div>
               <div className="assignment-controls">
                 <span className={"status " + a.status}>{a.status}</span>
                 {a.role === "verification" && (
@@ -163,7 +164,7 @@ button{border:0;border-radius:10px;background:#075ce5;color:white;padding:11px 1
 .count{background:#f3eafa;border-radius:20px;padding:6px 10px;color:#6b21a8;font-size:11px;font-weight:800}
 .assignment-list{display:grid;margin-top:14px}.assignment{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #edf1f6;min-width:0}
 .avatar,.role-mark{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:900}
-.identity{display:grid;gap:4px;min-width:0;flex:1}.identity strong{font-size:14px}.identity small{font-size:10px;color:#64748b;overflow-wrap:anywhere}
+.identity{display:grid;gap:4px;min-width:0;flex:1}.identity strong{font-size:14px}.identity small{font-size:10px;color:#64748b;overflow-wrap:anywhere}.identity .admin-email{font-size:12px;font-weight:700;color:#5b2187}
 .status{font-size:10px;text-transform:uppercase;font-weight:900;border-radius:20px;padding:6px 10px;background:#dcfce7;color:#166534}.status.suspended{background:#fee2e2;color:#991b1b}
 .assignment-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.access-toggle{font-size:11px;padding:9px 11px;min-height:36px;border-radius:10px;white-space:nowrap}.access-toggle.suspend{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}.access-toggle.restore{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
 .assign-panel>p{font-size:13px;color:#64748b;line-height:1.55}.assign-panel form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.assign-panel input{flex:1;min-width:220px;border:1px solid #cbd5e1;border-radius:11px;padding:12px;font:inherit}.assign-message{font-size:12px;color:#166534}
