@@ -8,7 +8,7 @@ type BulkPost = {
   id: string;
   supplier_id: string;
   supplier_name: string;
-  supplier_avatar_url: string | null;
+  supplier_avatar_url: string | null;\n  supplier_contact_url: string | null;
   caption: string;
   product_title: string;
   brand: string | null;
@@ -26,7 +26,7 @@ export default function BulkOrdersPage() {
   const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
   const [userId, setUserId] = useState<string | null>(null);
   const [supplierApproved, setSupplierApproved] = useState(false);
-  const [supplierName, setSupplierName] = useState("");
+  const [supplierName, setSupplierName] = useState("");\n  const [supplierContactUrl, setSupplierContactUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [pageError, setPageError] = useState("");
   const [showComposer, setShowComposer] = useState(false);
@@ -53,12 +53,12 @@ export default function BulkOrdersPage() {
     setUserId(user?.id ?? null);
     if (user) {
       const { data: application } = await supabase.from("bulk_supplier_applications")
-        .select("contact_person,status").eq("applicant_id", user.id).eq("status", "approved").maybeSingle();
+        .select("contact_person,status,facebook_url,instagram_url,other_store_url").eq("applicant_id", user.id).eq("status", "approved").maybeSingle();
       setSupplierApproved(!!application);
-      setSupplierName(application?.contact_person || "");
+      setSupplierName(application?.contact_person || "");\n      setSupplierContactUrl(application?.facebook_url || application?.instagram_url || application?.other_store_url || null);
     } else {
       setSupplierApproved(false);
-      setSupplierName("");
+      setSupplierName("");\n      setSupplierContactUrl(null);
     }
     if (error) setPageError(error.message);
     const rows = (data || []) as BulkPost[];
@@ -115,7 +115,7 @@ export default function BulkOrdersPage() {
       }
       const { error } = await supabase.from("bulk_order_posts").insert({
         supplier_id: userId,
-        supplier_name: supplierName || "Approved Supplier",
+        supplier_name: supplierName || "Approved Supplier",\n        supplier_contact_url: supplierContactUrl,
         caption: caption.trim(),
         product_title: productTitle.trim(),
         brand: brand.trim() || null,
@@ -195,7 +195,7 @@ export default function BulkOrdersPage() {
                 {(comments[post.id] || []).map(comment => <div className="bulk-feed-comment" key={comment.id}><b>{comment.author_name}</b><span>{comment.body}</span></div>)}
                 <div className="bulk-feed-comment-form"><input value={commentDrafts[post.id] || ""} onChange={event => setCommentDrafts(current => ({ ...current, [post.id]: event.target.value }))} placeholder={userId ? "Write a comment…" : "Log in to comment"} onKeyDown={event => { if (event.key === "Enter") void submitComment(post.id); }} /><button onClick={() => void submitComment(post.id)}>Comment</button></div>
               </div>
-              <div className="bulk-feed-actions"><a href={userId ? "/messages" : "/login?next=/bulk-orders"}>Message Supplier</a><span>Comments only · No public phone numbers</span></div>
+              <div className="bulk-feed-actions">{post.supplier_contact_url ? <a href={post.supplier_contact_url} target="_blank" rel="noreferrer">Contact Supplier ↗</a> : <span>Supplier contact link unavailable</span>}<span>Comments only · No public phone numbers</span></div>
             </article>
           ))}
         </section>
