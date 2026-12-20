@@ -27,7 +27,8 @@ export default function BulkOrdersPage() {
   const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
   const [userId, setUserId] = useState<string | null>(null);
   const [supplierApproved, setSupplierApproved] = useState(false);
-  const [supplierName, setSupplierName] = useState("");\n  const [supplierContactUrl, setSupplierContactUrl] = useState<string | null>(null);
+  const [supplierName, setSupplierName] = useState("");
+  const [supplierContactUrl, setSupplierContactUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [pageError, setPageError] = useState("");
   const [showComposer, setShowComposer] = useState(false);
