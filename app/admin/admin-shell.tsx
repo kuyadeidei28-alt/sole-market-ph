@@ -16,6 +16,7 @@ const desktopGroups = [
     { href: "/admin#subscription-control", label: "Subscription Control", icon: "♛" },
     { href: "/admin/verifications", label: "Seller Verification", icon: "✓" },
     { href: "/admin/referrals", label: "Partners & Referrals", icon: "↗" },
+    { href: "/admin/sponsored", label: "Sponsored Products", icon: "★" },
   ]},
   { label: "COMMUNITY & SUPPORT", items: [
     { href: "/admin/announcements", label: "Announcements", icon: "◉" },
