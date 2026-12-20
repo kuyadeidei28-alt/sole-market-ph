@@ -3449,47 +3449,72 @@ export default function Home() {
 
 
 
-  /* Mobile-only seller location pill, sourced from the public Seller Profile location. */
+  /* Mobile seller header: keep seller identity on row one and location directly below on every card. */
   .marketplace-page .smp-v2-seller-location{display:none!important}
-  @media(max-width:640px){
-    .marketplace-page .smp-v2-seller-heading{gap:5px!important}
-    .marketplace-page .smp-v2-seller{flex-wrap:wrap!important;gap:5px!important;min-width:0!important}
-    .marketplace-page .smp-v2-seller-location{
-      display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;gap:4px!important;
-      max-width:155px!important;min-width:0!important;box-sizing:border-box!important;
-      padding:4px 8px!important;border:1px solid #d5e6fb!important;border-radius:999px!important;
-      background:#edf5ff!important;color:#174b91!important;font-size:9px!important;font-weight:850!important;
-      line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
-    }
-    .marketplace-page .smp-v2-seller-location svg{display:block!important;flex:0 0 12px!important;width:12px!important;height:12px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-
-  /* Keep the seller location as one compact, unbroken pill on mobile. */
   @media(max-width:640px){
     .marketplace-page .smp-v2-seller-heading{
       align-items:flex-start!important;
-      gap:6px!important;
+      justify-content:space-between!important;
+      gap:8px!important;
     }
-    .marketplace-page .smp-v2-seller{
+    .marketplace-page .smp-v2-seller-profile-link{
+      display:block!important;
       flex:1 1 auto!important;
       min-width:0!important;
-      flex-wrap:wrap!important;
+      max-width:calc(100% - 88px)!important;
+      text-decoration:none!important;
+    }
+    .marketplace-page .smp-v2-seller{
+      display:grid!important;
+      grid-template-columns:34px minmax(0,1fr) auto!important;
+      grid-template-rows:34px auto!important;
       align-items:center!important;
+      justify-content:start!important;
       column-gap:6px!important;
       row-gap:4px!important;
+      width:100%!important;
+      min-width:0!important;
+      margin:0!important;
+    }
+    .marketplace-page .smp-v2-seller>img,
+    .marketplace-page .smp-v2-seller>.smp-v2-seller-fallback{
+      grid-column:1!important;
+      grid-row:1!important;
+    }
+    .marketplace-page .smp-v2-seller>span[title]{
+      grid-column:2!important;
+      grid-row:1!important;
+      display:block!important;
+      min-width:0!important;
+      max-width:100%!important;
+      overflow:hidden!important;
+      text-overflow:ellipsis!important;
+      white-space:nowrap!important;
+    }
+    .marketplace-page .smp-v2-seller>.smp-v2-seller-link-arrow{
+      grid-column:3!important;
+      grid-row:1!important;
+      justify-self:start!important;
     }
     .marketplace-page .smp-v2-seller-location{
       display:inline-flex!important;
-      flex:0 0 auto!important;
-      flex-direction:row!important;
-      flex-wrap:nowrap!important;
+      grid-column:2 / 4!important;
+      grid-row:2!important;
+      justify-self:start!important;
       align-items:center!important;
-      justify-content:flex-start!important;
+      flex:0 0 auto!important;
       gap:4px!important;
       width:max-content!important;
-      max-width:min(210px,100%)!important;
+      max-width:100%!important;
       min-width:0!important;
-      padding:4px 8px!important;
+      box-sizing:border-box!important;
+      padding:4px 9px!important;
+      border:1px solid #d5e6fb!important;
+      border-radius:999px!important;
+      background:#edf5ff!important;
+      color:#174b91!important;
       font-size:10px!important;
+      font-weight:850!important;
       line-height:1.2!important;
       white-space:nowrap!important;
       overflow:hidden!important;
@@ -3497,15 +3522,21 @@ export default function Home() {
       word-break:keep-all!important;
     }
     .marketplace-page .smp-v2-seller-location svg{
+      display:block!important;
       flex:0 0 13px!important;
       width:13px!important;
       height:13px!important;
+      fill:none!important;
+      stroke:currentColor!important;
+      stroke-width:2!important;
+      stroke-linecap:round!important;
+      stroke-linejoin:round!important;
     }
     .marketplace-page .smp-v2-status-badge{
+      flex:0 0 auto!important;
       align-self:flex-start!important;
       margin-top:2px!important;
     }
-  }
   }
       `}
 </style>
