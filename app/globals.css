@@ -9719,3 +9719,27 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
  .bulk-feed-empty{margin:14px 10px;padding:43px 18px}
  .bulk-compose-overlay{padding:10px}.bulk-compose-modal{max-height:calc(100dvh - 20px);padding:23px 17px;border-radius:19px}.bulk-compose-modal h2{font-size:22px}.bulk-compose-row{grid-template-columns:1fr;gap:0}.bulk-compose-previews{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Bulk Orders responsive refinement */
+.bulk-feed-section{width:calc(100% - 32px);max-width:1100px;margin:22px auto 16px}
+.bulk-feed-section-heading{display:block;margin:0;padding:0 4px 12px}
+.bulk-feed-section-heading .bulk-feed-eyebrow{margin:0 0 5px;font-size:9px;line-height:1.2;letter-spacing:1.4px}
+.bulk-feed-section-heading h2{display:block;margin:0 0 5px;font-size:clamp(20px,2.4vw,24px);line-height:1.2}
+.bulk-feed-section-heading p{margin:0;font-size:13px;line-height:1.45}
+.bulk-feed-tools{display:flex;flex-flow:row nowrap;align-items:stretch;gap:10px;width:100%;padding:0}
+.bulk-feed-tools input{flex:1 1 0;width:1%;min-width:0;height:48px}
+.bulk-feed-tools .bulk-feed-create{flex:0 0 auto;min-width:150px;max-width:none;min-height:48px;padding:0 14px;white-space:nowrap;font-size:12px}
+@media(max-width:700px){
+ .bulk-feed-section{width:auto;margin:18px 14px 14px}
+ .bulk-feed-section-heading{padding:0 2px 10px}
+ .bulk-feed-section-heading .bulk-feed-eyebrow{font-size:8px;margin-bottom:4px}
+ .bulk-feed-section-heading h2{font-size:21px;margin-bottom:4px}
+ .bulk-feed-section-heading p{font-size:12px;line-height:1.4}
+ .bulk-feed-tools{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px}
+ .bulk-feed-tools input{flex:1 1 auto;width:0;min-width:0;height:44px;padding:0 10px;font-size:11px;border-radius:11px}
+ .bulk-feed-tools .bulk-feed-create{flex:0 0 auto;width:auto;min-width:0;max-width:145px;min-height:44px;height:44px;padding:0 10px;border-radius:11px;font-size:10px;line-height:1.15;white-space:normal;text-align:center}
+}
+@media(max-width:380px){
+ .bulk-feed-tools{gap:6px}
+ .bulk-feed-tools .bulk-feed-create{max-width:124px;padding:0 8px;font-size:9px}
+}
