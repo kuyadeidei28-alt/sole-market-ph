@@ -65,6 +65,10 @@ export default function AdminDashboard() {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
+  type BulkSupplierApplication = { id:string; applicant_id:string; contact_person:string; mobile_number:string; email:string; business_type:string; registration_type:string; business_address:string; description:string; facebook_url:string|null; instagram_url:string|null; other_store_url:string|null; status:string; created_at:string };
+  const [bulkSupplierApplications, setBulkSupplierApplications] = useState<BulkSupplierApplication[]>([]);
+  const [supplierReviewBusy, setSupplierReviewBusy] = useState("");
+
   const [overview, setOverview] = useState({ members: 0, sellers: 0, listings: 0, verifiedSellers: 0 });
   const [overviewWarning, setOverviewWarning] = useState("");
   const [opsCounts, setOpsCounts] = useState({ verifications: null as number | null, reports: null as number | null, support: null as number | null, deletionRequests: null as number | null });
@@ -109,6 +113,9 @@ export default function AdminDashboard() {
 
       setAdminCheckMessage("");
       setIsAdmin(true);
+      const { data: supplierRows, error: supplierRowsError } = await client.from("bulk_supplier_applications").select("*").order("created_at", { ascending: false });
+      if (!supplierRowsError) setBulkSupplierApplications((supplierRows || []) as BulkSupplierApplication[]);
+
 
       const [
         { data: settings, error: settingsError },
@@ -814,6 +821,29 @@ export default function AdminDashboard() {
               </div>
             ))
           )}
+        </section>
+
+        {/* BULK SUPPLIER APPLICATIONS */}
+        <section id="bulk-supplier-applications" className="dashboard-panel" style={styles.card}>
+          <h2>Bulk Supplier Applications</h2>
+          <p style={styles.muted}>Review supplier details and decide who may be featured in Bulk Orders.</p>
+          {bulkSupplierApplications.length === 0 ? <p style={styles.muted}>No supplier applications yet.</p> : bulkSupplierApplications.map(application => (
+            <div key={application.id} style={styles.item}>
+              <p><strong>Contact Person:</strong> {application.contact_person}</p>
+              <p><strong>Contact:</strong> {application.mobile_number} · {application.email}</p>
+              <p><strong>Business Type:</strong> {application.business_type.replace("_"," / ")}</p>
+              <p><strong>Registration:</strong> {application.registration_type}</p>
+              <p><strong>Address:</strong> {application.business_address}</p>
+              <p><strong>Business Description:</strong></p>
+              <p style={{whiteSpace:"pre-wrap"}}>{application.description}</p>
+              <p><strong>Links:</strong> {[application.facebook_url,application.instagram_url,application.other_store_url].filter(Boolean).map((url,i)=><span key={i}><a href={url!} target="_blank" rel="noreferrer" style={{color:"#6d28d9",marginRight:10}}>Open link {i+1}</a></span>)}</p>
+              <p><strong>Status:</strong> {application.status.toUpperCase()} · {new Date(application.created_at).toLocaleString()}</p>
+              {application.status === "pending" && <div style={styles.actions}>
+                <button style={styles.approve} disabled={supplierReviewBusy!==""} onClick={async()=>{setSupplierReviewBusy(application.id);const {error}=await supabase!.from("bulk_supplier_applications").update({status:"approved",reviewed_by:(await supabase!.auth.getUser()).data.user?.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",application.id);if(error)setError(error.message);else setBulkSupplierApplications(rows=>rows.map(row=>row.id===application.id?{...row,status:"approved"}:row));setSupplierReviewBusy("");}}>Approve</button>
+                <button style={styles.reject} disabled={supplierReviewBusy!==""} onClick={async()=>{setSupplierReviewBusy(application.id);const {error}=await supabase!.from("bulk_supplier_applications").update({status:"rejected",reviewed_by:(await supabase!.auth.getUser()).data.user?.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",application.id);if(error)setError(error.message);else setBulkSupplierApplications(rows=>rows.map(row=>row.id===application.id?{...row,status:"rejected"}:row));setSupplierReviewBusy("");}}>Reject</button>
+              </div>}
+            </div>
+          ))}
         </section>
 
         {/* ADMIN CAPABILITY GAPS */}
