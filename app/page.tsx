@@ -95,6 +95,7 @@ export default function Home() {
   const [cityMunicipality, setCityMunicipality] = useState("All Cities / Municipalities");
   const [sellerProvinceById, setSellerProvinceById] = useState<Record<string, string>>({});
   const [sellerCityById, setSellerCityById] = useState<Record<string, string>>({});
+  const [sellerLocationById, setSellerLocationById] = useState<Record<string, string>>({});
   const [officialCityMunicipalities, setOfficialCityMunicipalities] = useState<Array<{ name: string; province: string; region: string }>>([]);
   const provinceOptions = PH_PROVINCES as readonly string[];
   const cityMunicipalityOptions = Array.from(new Set([
@@ -345,10 +346,12 @@ export default function Home() {
         if (!directoryError && active) {
           const provinceMap: Record<string, string> = {};
           const cityMap: Record<string, string> = {};
+          const locationMap: Record<string, string> = {};
           for (const seller of directoryRows || []) {
             const rawLocation = String(seller.location || "").trim();
             const parts = rawLocation.split(",").map((part: string) => part.replace(/\\s+/g, " ").trim()).filter(Boolean);
             if (!seller.seller_id || parts.length === 0) continue;
+            locationMap[seller.seller_id] = rawLocation;
             const provinceName = parts.length > 1 ? parts[parts.length - 1] : parts[0];
             const cityName = parts.length > 1 ? parts[parts.length - 2] : "";
             provinceMap[seller.seller_id] = provinceName;
@@ -356,6 +359,7 @@ export default function Home() {
           }
           setSellerProvinceById(provinceMap);
           setSellerCityById(cityMap);
+          setSellerLocationById(locationMap);
         } else if (directoryError) {
           console.warn("Seller province filter unavailable; showing all listings.", directoryError);
         }
@@ -848,12 +852,14 @@ export default function Home() {
                               {p.seller_avatar_url?<img src={p.seller_avatar_url} alt="" loading="lazy"/>:<span className="smp-v2-seller-fallback">{(p.seller_name||"S").trim().slice(0,1).toUpperCase()}</span>}
                               <span title={p.seller_name||"Marketplace seller"}>{p.seller_name||"Marketplace seller"}</span>
                               <b className="smp-v2-seller-link-arrow" aria-hidden="true">↗</b>
+                              {sellerLocationById[p.seller_id] && <span className="smp-v2-seller-location" title={sellerLocationById[p.seller_id]}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{sellerLocationById[p.seller_id]}</span>}
                             </span>
                           </Link>
                         ):(
                           <div className="smp-v2-seller">
                             {p.seller_avatar_url?<img src={p.seller_avatar_url} alt="" loading="lazy"/>:<span className="smp-v2-seller-fallback">{(p.seller_name||"S").trim().slice(0,1).toUpperCase()}</span>}
                             <span title={p.seller_name||"Marketplace seller"}>{p.seller_name||"Marketplace seller"}</span>
+                            {sellerLocationById[p.seller_id] && <span className="smp-v2-seller-location" title={sellerLocationById[p.seller_id]}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{sellerLocationById[p.seller_id]}</span>}
                           </div>
                         )}
                         <span className="smp-v2-status-badge">✓ ON HAND</span>
@@ -3444,7 +3450,22 @@ export default function Home() {
 
 
       `}
-      </style>
+      
+  /* Mobile-only seller location pill, sourced from the public Seller Profile location. */
+  .marketplace-page .smp-v2-seller-location{display:none!important}
+  @media(max-width:640px){
+    .marketplace-page .smp-v2-seller-heading{gap:5px!important}
+    .marketplace-page .smp-v2-seller{flex-wrap:wrap!important;gap:5px!important;min-width:0!important}
+    .marketplace-page .smp-v2-seller-location{
+      display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;gap:4px!important;
+      max-width:155px!important;min-width:0!important;box-sizing:border-box!important;
+      padding:4px 8px!important;border:1px solid #d5e6fb!important;border-radius:999px!important;
+      background:#edf5ff!important;color:#174b91!important;font-size:9px!important;font-weight:850!important;
+      line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    }
+    .marketplace-page .smp-v2-seller-location svg{display:block!important;flex:0 0 12px!important;width:12px!important;height:12px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  }
+</style>
       <footer className="site-footer marketplace-footer-dark">
         <div className="marketplace-footer-inner">
           <div className="marketplace-footer-legal">
