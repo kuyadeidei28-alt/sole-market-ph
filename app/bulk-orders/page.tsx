@@ -166,7 +166,7 @@ export default function BulkOrdersPage() {
       <header className="bulk-feed-topbar">
         <Link href="/" className="bulk-feed-back">← Marketplace</Link>
         <strong>SOLE MARKET PH <span>WHOLESALE</span></strong>
-        {supplierApproved ? <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button> : userId ? <span className="bulk-feed-approved-note">Supplier posting is available to approved accounts</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in as an approved supplier</Link>}
+
       </header>
 
       <section className="bulk-feed-banner">
@@ -175,10 +175,15 @@ export default function BulkOrdersPage() {
         <div className="bulk-feed-banner-shoe">👟</div>
       </section>
 
-      <div className="bulk-feed-tools">
-        <div><h2>Supplier Feed</h2><p>Discover wholesale offers from approved suppliers.</p></div>
-        <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
-      </div>
+      <section className="bulk-feed-section">
+        <div className="bulk-feed-section-heading">
+          <div><span className="bulk-feed-eyebrow">WHOLESALE MARKETPLACE</span><h2>Supplier Feed</h2><p>Discover wholesale offers from approved suppliers.</p></div>
+        </div>
+        <div className="bulk-feed-tools">
+          <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
+          {supplierApproved ? <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button> : userId ? <span className="bulk-feed-approved-note">Approved suppliers can publish offers</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in to publish</Link>}
+        </div>
+      </section>
 
       {pageError && <div className="bulk-feed-alert" role="alert">{pageError}<button onClick={() => setPageError("")} aria-label="Dismiss">×</button></div>}
       {loading ? <div className="bulk-feed-empty">Loading Bulk Orders…</div> : filteredPosts.length === 0 ? (
