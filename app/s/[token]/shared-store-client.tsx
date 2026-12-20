@@ -163,7 +163,7 @@ export default function SharedStoreClient({ token, slug, sellerId, publicView = 
           if(active && authData.session?.user) setIsSellerOwner(authData.session.user.id===sellerId);
         }
         const {data,error}=sellerId
-          ? await supabase.rpc("get_marketplace_seller_stock",{p_seller_id:sellerId})
+          ? await supabase.rpc("get_public_marketplace_seller_stock",{p_seller_id:sellerId})
           : slug
             ? await supabase.rpc("get_shared_seller_store_by_slug",{p_slug:slug})
             : await supabase.rpc("get_shared_seller_store",{p_token:token});
