@@ -850,7 +850,7 @@ export default function Home() {
                           >
                             <span className="smp-v2-seller">
                               {p.seller_avatar_url?<img src={p.seller_avatar_url} alt="" loading="lazy"/>:<span className="smp-v2-seller-fallback">{(p.seller_name||"S").trim().slice(0,1).toUpperCase()}</span>}
-                              <span title={p.seller_name||"Marketplace seller"}>{p.seller_name||"Marketplace seller"}</span>
+                              <span className="smp-v2-seller-name" title={p.seller_name||"Marketplace seller"}>{p.seller_name||"Marketplace seller"}</span>
                               <b className="smp-v2-seller-link-arrow" aria-hidden="true">↗</b>
                               {sellerLocationById[p.seller_id] && <span className="smp-v2-seller-location" title={sellerLocationById[p.seller_id]}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{sellerLocationById[p.seller_id]}</span>}
                             </span>
@@ -858,7 +858,7 @@ export default function Home() {
                         ):(
                           <div className="smp-v2-seller">
                             {p.seller_avatar_url?<img src={p.seller_avatar_url} alt="" loading="lazy"/>:<span className="smp-v2-seller-fallback">{(p.seller_name||"S").trim().slice(0,1).toUpperCase()}</span>}
-                            <span title={p.seller_name||"Marketplace seller"}>{p.seller_name||"Marketplace seller"}</span>
+                            <span className="smp-v2-seller-name" title={p.seller_name||"Marketplace seller"}>{p.seller_name||"Marketplace seller"}</span>
                             {sellerLocationById[p.seller_id] && <span className="smp-v2-seller-location" title={sellerLocationById[p.seller_id]}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{sellerLocationById[p.seller_id]}</span>}
                           </div>
                         )}
@@ -3481,7 +3481,21 @@ export default function Home() {
       grid-column:1!important;
       grid-row:1!important;
     }
-    .marketplace-page .smp-v2-seller>span[title]{
+
+    .marketplace-page .smp-v2-seller>.smp-v2-seller-name{
+      grid-column:2!important;
+      grid-row:1!important;
+      display:block!important;
+      visibility:visible!important;
+      opacity:1!important;
+      min-width:0!important;
+      max-width:100%!important;
+      color:#253247!important;
+      overflow:hidden!important;
+      text-overflow:ellipsis!important;
+      white-space:nowrap!important;
+    }
+    .marketplace-page .smp-v2-seller>.smp-v2-seller-name{
       grid-column:2!important;
       grid-row:1!important;
       display:block!important;
