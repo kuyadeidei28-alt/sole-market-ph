@@ -119,7 +119,8 @@ export default function BulkOrdersPage() {
       }
       const { error } = await supabase.from("bulk_order_posts").insert({
         supplier_id: userId,
-        supplier_name: supplierName || "Approved Supplier",\n        supplier_contact_url: supplierContactUrl,
+        supplier_name: supplierName || "Approved Supplier",
+        supplier_contact_url: supplierContactUrl,
         caption: caption.trim(),
         product_title: productTitle.trim(),
         brand: brand.trim() || null,
