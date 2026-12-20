@@ -3462,6 +3462,50 @@ export default function Home() {
       line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
     }
     .marketplace-page .smp-v2-seller-location svg{display:block!important;flex:0 0 12px!important;width:12px!important;height:12px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+
+  /* Keep the seller location as one compact, unbroken pill on mobile. */
+  @media(max-width:640px){
+    .marketplace-page .smp-v2-seller-heading{
+      align-items:flex-start!important;
+      gap:6px!important;
+    }
+    .marketplace-page .smp-v2-seller{
+      flex:1 1 auto!important;
+      min-width:0!important;
+      flex-wrap:wrap!important;
+      align-items:center!important;
+      column-gap:6px!important;
+      row-gap:4px!important;
+    }
+    .marketplace-page .smp-v2-seller-location{
+      display:inline-flex!important;
+      flex:0 0 auto!important;
+      flex-direction:row!important;
+      flex-wrap:nowrap!important;
+      align-items:center!important;
+      justify-content:flex-start!important;
+      gap:4px!important;
+      width:max-content!important;
+      max-width:min(210px,100%)!important;
+      min-width:0!important;
+      padding:4px 8px!important;
+      font-size:10px!important;
+      line-height:1.2!important;
+      white-space:nowrap!important;
+      overflow:hidden!important;
+      text-overflow:ellipsis!important;
+      word-break:keep-all!important;
+    }
+    .marketplace-page .smp-v2-seller-location svg{
+      flex:0 0 13px!important;
+      width:13px!important;
+      height:13px!important;
+    }
+    .marketplace-page .smp-v2-status-badge{
+      align-self:flex-start!important;
+      margin-top:2px!important;
+    }
+  }
   }
       `}
 </style>
