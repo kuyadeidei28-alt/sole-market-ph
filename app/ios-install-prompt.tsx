@@ -8,7 +8,7 @@ type InstallPromptEvent = Event & {
 };
 
 export default function IOSInstallPrompt() {
-  const [platform, setPlatform] = useState<"ios" | "native" | null>(null);
+  const [platform, setPlatform] = useState<"ios" | "native" | "android-chrome" | null>(null);
   const [open, setOpen] = useState(false);
   const [installEvent, setInstallEvent] = useState<InstallPromptEvent | null>(null);
 
@@ -21,7 +21,14 @@ export default function IOSInstallPrompt() {
 
     if (isInstalled) return;
 
+    const params = new URLSearchParams(window.location.search);
+    const isOwnerInvite = params.get("source") === "owner";
+    const isAndroid = /Android/i.test(ua);
+    const isChrome = /Chrome\//i.test(ua) && !/(Edg|OPR|SamsungBrowser|FBAN|FBAV|Instagram|Line\/)/i.test(ua);
+    const isInAppBrowser = /(FBAN|FBAV|Instagram|Line\/|; wv\))/i.test(ua);
+
     if (isAppleMobile) setPlatform("ios");
+    else if (isAndroid && isOwnerInvite && (!isChrome || isInAppBrowser)) setPlatform("android-chrome");
 
     const onBeforeInstall = (event: Event) => {
       event.preventDefault();
@@ -44,6 +51,12 @@ export default function IOSInstallPrompt() {
     return () => window.removeEventListener("beforeinstallprompt", onBeforeInstall);
   }, []);
 
+  const openChrome = () => {
+    const fallback = window.location.href;
+    const target = "intent://" + window.location.host + window.location.pathname + window.location.search + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
+    window.location.href = target;
+  };
+
   const install = async () => {
     if (!installEvent) return;
     await installEvent.prompt();
@@ -63,10 +76,10 @@ export default function IOSInstallPrompt() {
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 700, fontSize: 14 }}>Install SOLE MARKET PH</div>
           <div style={{ color: "#cbd5e1", fontSize: 12, marginTop: 2 }}>
-            {platform === "ios" ? "Add it to your iPhone Home Screen" : "Install the app on this device"}
+            {platform === "ios" ? "Add it to your iPhone Home Screen" : platform === "android-chrome" ? "Open this invitation in Google Chrome to install" : "Install the app on this device"}
           </div>
         </div>
-        <button onClick={() => platform === "ios" ? setOpen(true) : void install()} style={{ border: 0, borderRadius: 10, background: "#087cf0", color: "white", padding: "9px 12px", fontWeight: 700, fontSize: 13 }}>Install</button>
+        <button onClick={() => platform === "ios" ? setOpen(true) : platform === "android-chrome" ? openChrome() : void install()} style={{ border: 0, borderRadius: 10, background: "#087cf0", color: "white", padding: "9px 12px", fontWeight: 700, fontSize: 13 }}>{platform === "android-chrome" ? "Open Chrome" : "Install"}</button>
         <button aria-label="Dismiss install prompt" onClick={() => setPlatform(null)} style={{ border: 0, background: "transparent", color: "#cbd5e1", fontSize: 20, padding: "2px 4px" }}>×</button>
       </div>
       {open && platform === "ios" && (
