@@ -329,6 +329,49 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           .admin-mobile-nav a.active{color:#6d28d9;background:#f2eaff}
         }
 
+
+        /* Unified premium admin design across every admin route */
+        .admin-app{background:#f6f4fa!important;color:#1d1730!important}
+        .admin-sidebar{background:linear-gradient(180deg,#211034 0%,#130b22 100%)!important;border-right:1px solid #352047}
+        .admin-brand{padding-bottom:24px!important}
+        .admin-brand-mark{background:linear-gradient(145deg,#a855f7,#6d28d9)!important}
+        .admin-nav-group{gap:5px!important;margin-bottom:19px!important}
+        .admin-nav-label{font-size:9px!important;letter-spacing:1.5px!important;color:#a994c4!important}
+        .admin-nav a{min-height:42px;border:1px solid transparent;transition:background .16s,border-color .16s,transform .16s}
+        .admin-nav a.active{background:linear-gradient(100deg,#6d28d9,#9333ea)!important;border-color:#a855f744!important;box-shadow:0 8px 20px #7e22ce33!important}
+        .admin-nav a.active .admin-nav-icon{color:#fff}
+        .admin-sidebar-footer{border-color:#39294b!important}
+        .admin-topbar{background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e9e1f1!important;box-shadow:0 3px 14px #2d174508}
+        .admin-topbar-eyebrow{color:#7c3aed!important}
+        .admin-topbar-actions a{color:#6d28d9!important}
+        .admin-secure-label{color:#16845a!important}
+        .admin-activity-tabs{padding-top:13px!important}
+        .admin-activity-tabs a{border-color:#e7dcef!important;background:#fff!important;color:#6d5a7e!important;border-radius:12px!important}
+        .admin-activity-tabs a.active{background:linear-gradient(100deg,#6d28d9,#9333ea)!important;border-color:#7c3aed!important;color:#fff!important}
+        .admin-content{max-width:1540px!important}
+        .admin-content h1,.admin-content h2,.admin-content h3{color:#211632!important}
+        .admin-content .panel,.admin-content .card,.admin-content section[style*="border-radius"]{border-color:#e9e1f1!important;box-shadow:0 6px 22px rgba(43,20,65,.045)!important}
+        .admin-content button{border-radius:11px!important}
+        .admin-content input,.admin-content select,.admin-content textarea{border-color:#ded5e9!important;border-radius:11px!important}
+        .admin-content input:focus,.admin-content select:focus,.admin-content textarea:focus{outline:3px solid #f0e7ff!important;border-color:#a78bfa!important}
+        .admin-content a{color:#6d28d9}
+        .admin-mobile-nav{background:rgba(255,255,255,.97)!important;border-top:1px solid #e8e0f0!important;box-shadow:0 -8px 25px rgba(41,20,61,.08)!important;backdrop-filter:blur(14px)}
+        .admin-mobile-nav a{border-radius:12px!important;transition:background .15s,color .15s}
+        .admin-mobile-nav a.active{background:#f2eaff!important;color:#6d28d9!important}
+        .admin-mobile-nav a.active span{font-weight:900}
+        .sole-admin-install-promo{border:1px solid #50336c!important;background:linear-gradient(120deg,#211034,#3b1760)!important}
+        @media(max-width:680px){
+          .admin-topbar{height:68px!important;padding:0 13px!important}
+          .admin-topbar-title strong{font-size:14px!important}
+          .admin-content{padding:16px 12px 34px!important}
+          .admin-activity-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:10px 12px 0!important}
+          .admin-activity-tabs a{min-height:40px;font-size:11px!important}
+          .admin-content .panel,.admin-content .card{border-radius:16px!important}
+          .admin-content button{min-height:42px}
+          .admin-mobile-nav{padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important}
+          .admin-mobile-nav a{min-width:70px!important;flex:1 1 0!important;padding:7px 2px!important}
+          .admin-mobile-nav a small{font-size:9px!important}
+        }
       `}</style>
     </div>
   );
