@@ -458,13 +458,13 @@ export default function AdminDashboard() {
       <div style={styles.container}>
         <header style={styles.header} className="dashboard-hero">
           <div>
-            <p style={{ color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 2, margin: "0 0 8px" }}>SOLE MARKET PH · MANAGEMENT CONSOLE</p>
+            <p style={{ color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 2, margin: "0 0 8px" }}>SOLE MARKET PH · ADMIN WORKSPACE</p>
             <h1 style={styles.title}>Admin Dashboard</h1>
-            <p style={styles.muted}>Monitor marketplace activity and manage seller operations.</p>
+            <p style={styles.muted}>Your marketplace control center. Review activity, manage sellers, and handle pending requests.</p>
           </div>
 
           <div style={styles.actions}>
-            <span style={{ color: "#64748b", fontSize: 12, fontWeight: 700 }}>Live admin overview</span>
+            <span style={{ color: "#64748b", fontSize: 12, fontWeight: 700 }}>LIVE OVERVIEW</span>
             <Link href="/admin/announcements" style={{ ...styles.refresh, textDecoration: "none" }}>📣 Announcements</Link>
             <Link href="/admin/analytics" style={{ ...styles.refresh, textDecoration: "none" }}>Marketplace Analytics ↗</Link>
             <button style={styles.refresh} disabled={busy !== ""} onClick={refreshDashboard}>↻ Refresh data</button>
@@ -529,40 +529,40 @@ export default function AdminDashboard() {
         <section className="dashboard-panel quick-actions-panel" style={styles.card}>
           <div style={styles.sectionHeader}>
             <div>
-              <h2>Admin Action Center</h2>
-              <p style={styles.muted}>Start with the items that need review. Counts come from the admin queues.</p>
+              <h2>Quick Actions</h2>
+              <p style={styles.muted}>Go directly to the tasks that need your attention.</p>
             </div>
             <span style={{ ...styles.pendingBadge, background: "#eaf3ff", color: "#075ce5" }}>WORK QUEUE</span>
           </div>
           <div className="actionGrid" style={styles.actionGrid}>
             <Link href="/admin/verifications" style={styles.actionTile}>
-              <span>Seller verification</span><strong>{opsCounts.verifications ?? "—"}</strong><small>Applications waiting for review</small>
+              <i aria-hidden="true">✓</i><span>Seller Verification</span><strong>{opsCounts.verifications ?? "—"}</strong><small>Applications waiting for review</small>
             </Link>
             <Link href="/admin/reports" style={styles.actionTile}>
-              <span>Reported listings</span><strong>{opsCounts.reports ?? "—"}</strong><small>Buyer reports awaiting action</small>
+              <i aria-hidden="true">⚑</i><span>Reports</span><strong>{opsCounts.reports ?? "—"}</strong><small>Buyer reports awaiting action</small>
             </Link>
             <Link href="/admin/support" style={styles.actionTile}>
-              <span>Support inbox</span><strong>{opsCounts.support ?? "—"}</strong><small>Requests awaiting response</small>
+              <i aria-hidden="true">✉</i><span>Support Inbox</span><strong>{opsCounts.support ?? "—"}</strong><small>Requests awaiting response</small>
             </Link>
             <Link href="/admin/deletion-requests" style={styles.actionTile}>
-              <span>Deletion requests</span><strong>{opsCounts.deletionRequests ?? "—"}</strong><small>Privacy requests to process</small>
+              <i aria-hidden="true">⌫</i><span>Deletion Requests</span><strong>{opsCounts.deletionRequests ?? "—"}</strong><small>Privacy requests to process</small>
             </Link>
             <Link href="/admin/referrals" style={styles.actionTile}>
-              <span>Partners & referrals</span><strong>Open</strong><small>Manage partners, commissions and payouts</small>
+              <i aria-hidden="true">↗</i><span>Partners & Referrals</span><strong>Open</strong><small>Manage partners, commissions and payouts</small>
             </Link>
             <Link href="/admin/announcements" style={styles.actionTile}>
-              <span>Announcements</span><strong>Open</strong><small>Publish marketplace updates</small>
+              <i aria-hidden="true">◉</i><span>Announcements</span><strong>Open</strong><small>Publish marketplace updates</small>
             </Link>
             <Link href="/admin/activity-logs" style={styles.actionTile}>
-              <span>Admin Activity Log</span><strong>Open</strong><small>Review administrative changes and timestamps</small>
+              <i aria-hidden="true">≡</i><span>Activity Logs</span><strong>Open</strong><small>Review administrative changes and timestamps</small>
             </Link>
             <Link href="/admin/roles" style={styles.actionTile}>
-              <span>Roles & Permissions</span><strong>Open</strong><small>Review Owner, Moderator and Support access</small>
+              <i aria-hidden="true">♙</i><span>Roles & Permissions</span><strong>Open</strong><small>Manage admin access and roles</small>
             </Link>
           </div>
         </section>
 
-                {/* ADMIN OPERATIONS SUMMARY */}
+                {/* PAYMENTS & MEMBERSHIPS */}
         <section className="dashboard-metrics" style={styles.stats}>
           <div style={styles.stat}><p>Pending Payments</p><h2>{pendingPayments.length}</h2></div>
           <div style={styles.stat}><p>Active Subscriptions</p><h2>{active.length}</h2></div>
@@ -855,8 +855,8 @@ export default function AdminDashboard() {
         <section className="dashboard-panel" style={styles.card}>
           <div style={styles.sectionHeader}>
             <div>
-              <h2>Admin Features Still To Build</h2>
-              <p style={styles.muted}>These controls are not yet available in the current admin workspace. They are shown separately so no one mistakes them for working features.</p>
+              <h2>Planned Admin Tools</h2>
+              <p style={styles.muted}>These tools are planned and are not active yet.</p>
             </div>
             <span style={{ ...styles.pendingBadge, background: "#fff7ed", color: "#9a3412" }}>NOT YET AVAILABLE</span>
           </div>
@@ -874,6 +874,51 @@ export default function AdminDashboard() {
         </p>
       </div>
       <style jsx global>{`
+        .admin-dashboard{background:#f7f5fa!important;color:#211632!important}
+        .admin-dashboard .dashboard-hero{position:relative;overflow:hidden;padding:28px 30px!important;border:0!important;border-radius:22px!important;background:linear-gradient(125deg,#211034 0%,#4c1678 58%,#8736c0 100%)!important;color:#fff;box-shadow:0 12px 30px rgba(62,22,96,.16)!important}
+        .admin-dashboard .dashboard-hero:after{content:"";position:absolute;width:230px;height:230px;right:-45px;top:-105px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);pointer-events:none}
+        .admin-dashboard .dashboard-hero>div{position:relative;z-index:1}
+        .admin-dashboard .dashboard-hero h1{color:#fff!important;font-size:clamp(28px,3vw,38px)!important}
+        .admin-dashboard .dashboard-hero>div:first-child>p:first-child{color:#e9d5ff!important}
+        .admin-dashboard .dashboard-hero>div:first-child>p:last-child{color:#f3e8ff!important}
+        .admin-dashboard .dashboard-hero>div:last-child>span{color:#e9d5ff!important}
+        .admin-dashboard .dashboard-hero a,.admin-dashboard .dashboard-hero button{border:1px solid rgba(255,255,255,.32)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;backdrop-filter:blur(8px)}
+        .admin-dashboard .dashboard-panel{border:1px solid #e9e1f1!important;border-radius:19px!important;box-shadow:0 6px 22px rgba(43,20,65,.045)!important}
+        .admin-dashboard .dashboard-panel h2{color:#241333!important}
+        .admin-dashboard .overviewGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+        .admin-dashboard .overviewStat{border-color:#e9def3!important;background:linear-gradient(145deg,#fff,#fbf8ff)!important}
+        .admin-dashboard .overviewNumber{color:#55217e!important}
+        .admin-dashboard .actionGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:11px!important}
+        .admin-dashboard .actionGrid a{position:relative;align-content:start;gap:7px!important;padding:16px!important;border:1px solid #e7d9f2!important;border-radius:15px!important;background:linear-gradient(145deg,#fff,#fbf7ff)!important;transition:transform .16s,box-shadow .16s}
+        .admin-dashboard .actionGrid a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(78,35,111,.09)}
+        .admin-dashboard .actionGrid a i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#f0e5fb;color:#7024ad;font-size:19px;font-style:normal;font-weight:900}
+        .admin-dashboard .actionGrid a span{font-size:13px;font-weight:850;color:#2b173d}
+        .admin-dashboard .actionGrid a strong{font-size:25px;color:#7024ad;line-height:1.1}
+        .admin-dashboard .actionGrid a small{font-size:11px;color:#81748d;line-height:1.4}
+        .admin-dashboard .dashboard-metrics>div{border:1px solid #e9e1f1!important;box-shadow:0 5px 18px rgba(43,20,65,.04)}
+        .admin-dashboard .dashboard-metrics h2{color:#7024ad}
+        @media(max-width:980px){.admin-dashboard .overviewGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.admin-dashboard .actionGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+        @media(max-width:680px){
+          .admin-dashboard{padding:0 12px 96px!important}
+          .admin-dashboard .dashboard-hero{margin:0 -12px 14px!important;padding:22px 17px!important;border-radius:0 0 21px 21px!important;gap:14px!important}
+          .admin-dashboard .dashboard-hero h1{font-size:27px!important}
+          .admin-dashboard .dashboard-hero>div:last-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+          .admin-dashboard .dashboard-hero>div:last-child>span{grid-column:1/-1}
+          .admin-dashboard .dashboard-hero a,.admin-dashboard .dashboard-hero button{width:100%;min-height:43px!important;padding:9px!important;font-size:11px!important;box-sizing:border-box}
+          .admin-dashboard .dashboard-panel{padding:15px!important;margin-top:12px!important;border-radius:16px!important}
+          .admin-dashboard .overviewGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-top:12px!important}
+          .admin-dashboard .overviewStat{min-height:105px!important;padding:12px!important;border-radius:13px!important}
+          .admin-dashboard .overviewNumber{font-size:25px!important}
+          .admin-dashboard .actionGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:12px!important}
+          .admin-dashboard .actionGrid a{padding:12px!important;gap:5px!important;border-radius:13px!important}
+          .admin-dashboard .actionGrid a i{width:32px;height:32px;font-size:17px}
+          .admin-dashboard .actionGrid a span{font-size:12px!important}
+          .admin-dashboard .actionGrid a strong{font-size:22px!important}
+          .admin-dashboard .actionGrid a small{font-size:10px!important}
+          .admin-dashboard .dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+          .admin-dashboard .dashboard-metrics>div{padding:13px!important;border-radius:13px!important}
+        }
+
         .admin-content h1{font-size:30px!important;font-weight:900!important;letter-spacing:-.8px;color:#172033}
         .admin-content section{border:1px solid #e5eaf2!important;border-radius:20px!important;box-shadow:0 8px 28px rgba(15,35,65,.055)!important}
         .admin-content section h2{font-size:20px;font-weight:850;letter-spacing:-.3px}
