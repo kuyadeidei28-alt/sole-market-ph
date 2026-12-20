@@ -99,6 +99,14 @@ export default function Dashboard() {
           </article>
 
           <article className="seller-dashboard-card">
+            <span className="seller-dashboard-card-icon">★</span>
+            <span className="seller-dashboard-card-kicker">PROMOTE YOUR LISTINGS</span>
+            <h2>Sponsored Products</h2>
+            <p>Request a featured placement for your approved shoe listings.</p>
+            <Link className="seller-dashboard-action" href="/sponsored-products">Promote a Product <span>→</span></Link>
+          </article>
+
+          <article className="seller-dashboard-card">
             <span className="seller-dashboard-card-icon">◎</span>
             <span className="seller-dashboard-card-kicker">YOUR STORE</span>
             <h2>Seller Profile</h2>
