@@ -21,14 +21,6 @@ export default function ShareStorePage() {
         <span style={{fontSize:12,letterSpacing:2,color:"#c4b5fd",fontWeight:900}}>SELLER TOOLS</span>
         <h1 style={{fontSize:"clamp(30px,5vw,44px)",lineHeight:1.1,margin:"12px 0",color:"#fff"}}>Share Your Available Stock</h1>
         <p style={{color:"#d5deea",lineHeight:1.65}}>Let your customers browse your available shoes through one store link. Simply create your link and share it through Messenger.</p>
-        <div style={{display:"flex",alignItems:"flex-start",gap:12,margin:"22px 0 18px",padding:"16px 18px",border:"1px solid rgba(96,165,250,.55)",borderLeft:"4px solid #60a5fa",borderRadius:12,background:"rgba(37,99,235,.12)"}}>
-          <span aria-hidden="true" style={{fontSize:20,lineHeight:1}}>✦</span>
-          <div>
-            <strong style={{display:"block",color:"#fff",fontSize:15,marginBottom:5}}>Silver Membership Required</strong>
-            <p style={{margin:0,color:"#d5deea",fontSize:14,lineHeight:1.55}}>This feature is available to active Silver members only. Subscribe to Silver to create and manage your store link.</p>
-            <Link href="/subscription" style={{display:"inline-flex",alignItems:"center",gap:6,marginTop:10,color:"#93c5fd",fontSize:14,fontWeight:800,textDecoration:"none"}}>View Silver Membership <span aria-hidden="true">→</span></Link>
-          </div>
-        </div>
         <div style={{display:"grid",gridTemplateColumns:"1fr",gap:12,margin:"20px 0 24px",color:"#e2e8f0",fontSize:14,lineHeight:1.5}}>
           <strong style={{color:"#fff",fontSize:16}}>How it works</strong>
           {["Only approved On-Hand products can be shared.","Create your store link.","Send your link to customers through Messenger.","Customers must log in to view your products.","Your link automatically expires after 30 days.","You can deactivate your link anytime."].map((step,index)=><div key={step} style={{display:"flex",alignItems:"flex-start",gap:10}}><span style={{display:"grid",placeItems:"center",flex:"0 0 24px",width:24,height:24,borderRadius:99,background:"rgba(96,165,250,.16)",color:"#93c5fd",fontWeight:800,fontSize:12}}>{index+1}</span><span>{step}</span></div>)}
