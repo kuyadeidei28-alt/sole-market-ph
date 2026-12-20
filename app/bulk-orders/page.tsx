@@ -57,10 +57,12 @@ export default function BulkOrdersPage() {
       const { data: application } = await supabase.from("bulk_supplier_applications")
         .select("contact_person,status,facebook_url,instagram_url,other_store_url").eq("applicant_id", user.id).eq("status", "approved").maybeSingle();
       setSupplierApproved(!!application);
-      setSupplierName(application?.contact_person || "");\n      setSupplierContactUrl(application?.facebook_url || application?.instagram_url || application?.other_store_url || null);
+      setSupplierName(application?.contact_person || "");
+      setSupplierContactUrl(application?.facebook_url || application?.instagram_url || application?.other_store_url || null);
     } else {
       setSupplierApproved(false);
-      setSupplierName("");\n      setSupplierContactUrl(null);
+      setSupplierName("");
+      setSupplierContactUrl(null);
     }
     if (error) setPageError(error.message);
     const rows = (data || []) as BulkPost[];
