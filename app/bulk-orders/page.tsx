@@ -1,180 +1,218 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
+type BulkPost = {
+  id: string;
+  supplier_id: string;
+  supplier_name: string;
+  supplier_avatar_url: string | null;
+  caption: string;
+  product_title: string;
+  brand: string | null;
+  price_from: number | null;
+  minimum_order_qty: number;
+  fulfillment_type: "on_hand" | "pre_order";
+  image_urls: string[];
+  created_at: string;
+};
+type BulkComment = { id: string; post_id: string; author_name: string; body: string; created_at: string };
+
 export default function BulkOrdersPage() {
-  const [query, setQuery] = useState("");
-  const [showSupplierForm, setShowSupplierForm] = useState(false);
-  const [supplierStep, setSupplierStep] = useState(1);
-  const [contactPerson, setContactPerson] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [email, setEmail] = useState("");
-  const [businessType, setBusinessType] = useState("retailer_reseller");
-  const [registrationType, setRegistrationType] = useState("DTI");
-  const [address, setAddress] = useState("");
-  const [description, setDescription] = useState("");
-  const [facebook, setFacebook] = useState("");
-  const [instagram, setInstagram] = useState("");
-  const [otherLink, setOtherLink] = useState("");
-  const [supplierMessage, setSupplierMessage] = useState("");
-  const [supplierGateMessage, setSupplierGateMessage] = useState("");
-  const [submittingSupplier, setSubmittingSupplier] = useState(false);
+  const [posts, setPosts] = useState<BulkPost[]>([]);
+  const [comments, setComments] = useState<Record<string, BulkComment[]>>({});
+  const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
+  const [userId, setUserId] = useState<string | null>(null);
+  const [supplierApproved, setSupplierApproved] = useState(false);
+  const [supplierName, setSupplierName] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [pageError, setPageError] = useState("");
+  const [showComposer, setShowComposer] = useState(false);
+  const [caption, setCaption] = useState("");
+  const [productTitle, setProductTitle] = useState("");
+  const [brand, setBrand] = useState("");
+  const [priceFrom, setPriceFrom] = useState("");
+  const [minimumQty, setMinimumQty] = useState("1");
+  const [fulfillment, setFulfillment] = useState<"on_hand" | "pre_order">("on_hand");
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [publishing, setPublishing] = useState(false);
+  const [search, setSearch] = useState("");
+  const fileInput = useRef<HTMLInputElement>(null);
 
-  async function openSupplierApplication() {
-    setSupplierGateMessage("");
-    if (!supabase) {
-      setSupplierGateMessage("Connection unavailable. Please try again later.");
-      return;
+  async function loadFeed() {
+    if (!supabase) { setPageError("Marketplace connection is unavailable."); setLoading(false); return; }
+    setLoading(true);
+    setPageError("");
+    const [{ data: auth }, { data, error }] = await Promise.all([
+      supabase.auth.getUser(),
+      supabase.from("bulk_order_posts").select("*").eq("status", "published").order("created_at", { ascending: false }).limit(60)
+    ]);
+    const user = auth.user;
+    setUserId(user?.id ?? null);
+    if (user) {
+      const { data: application } = await supabase.from("bulk_supplier_applications")
+        .select("contact_person,status").eq("applicant_id", user.id).eq("status", "approved").maybeSingle();
+      setSupplierApproved(!!application);
+      setSupplierName(application?.contact_person || "");
+    } else {
+      setSupplierApproved(false);
+      setSupplierName("");
     }
-    const { data: auth, error: authError } = await supabase.auth.getSession();
-    if (authError || !auth.session?.user) {
-      window.location.href = "/login?next=/bulk-orders";
-      return;
-    }
-    const { data: verification, error: verificationError } = await supabase
-      .from("seller_verifications")
-      .select("id")
-      .eq("seller_id", auth.session.user.id)
-      .eq("status", "verified")
-      .limit(1)
-      .maybeSingle();
-    if (verificationError) {
-      setSupplierGateMessage("We couldn't confirm your seller verification right now. Please try again.");
-      return;
-    }
-    if (!verification) {
-      setSupplierGateMessage("Supplier applications are available to verified sellers only. Please complete seller verification and wait for approval before applying.");
-      return;
-    }
-    setShowSupplierForm(true);
-    setSupplierStep(1);
-    setSupplierMessage("");
+    if (error) setPageError(error.message);
+    const rows = (data || []) as BulkPost[];
+    setPosts(rows);
+    if (rows.length) {
+      const { data: commentRows } = await supabase.from("bulk_order_comments").select("*")
+        .in("post_id", rows.map(post => post.id)).order("created_at", { ascending: true });
+      const grouped: Record<string, BulkComment[]> = {};
+      (commentRows || []).forEach((comment: BulkComment) => {
+        (grouped[comment.post_id] ||= []).push(comment);
+      });
+      setComments(grouped);
+    } else setComments({});
+    setLoading(false);
   }
 
-  async function continueSupplierApplication() {
-    setSupplierMessage("");
-    if (!contactPerson.trim() || !mobile.trim() || !email.trim() || !address.trim() || description.trim().length < 30) {
-      setSupplierMessage("Please complete all required fields. Description must be at least 30 characters."); return;
-    }
-    if (![facebook, instagram, otherLink].some(value => value.trim())) {
-      setSupplierMessage("Please provide at least one store or business link."); return;
-    }
-    if (!supabase) { setSupplierMessage("Connection unavailable. Please try again later."); return; }
-    const { data: auth } = await supabase.auth.getSession();
-    if (!auth.session?.user) { window.location.href = "/login?next=/bulk-orders"; return; }
-    setSupplierStep(2);
+  useEffect(() => { void loadFeed(); }, []);
+
+  const filteredPosts = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    if (!term) return posts;
+    return posts.filter(post => [post.product_title, post.brand || "", post.caption, post.supplier_name].join(" ").toLowerCase().includes(term));
+  }, [posts, search]);
+
+  function addPhotos(files: FileList | null) {
+    if (!files) return;
+    const incoming = Array.from(files);
+    const valid = incoming.filter(file => ["image/jpeg", "image/png", "image/webp"].includes(file.type) && file.size <= 10 * 1024 * 1024);
+    if (valid.length !== incoming.length) setPageError("Use JPG, PNG, or WEBP photos up to 10 MB each.");
+    setPhotos(current => [...current, ...valid].slice(0, 10));
   }
 
-  async function submitSupplierApplication() {
-    setSupplierMessage("");
-    if (!supabase) { setSupplierMessage("Connection unavailable. Please try again later."); return; }
-    setSubmittingSupplier(true);
+  async function publishPost() {
+    if (!supabase || !userId) { window.location.href = "/login?next=/bulk-orders"; return; }
+    if (!supplierApproved) { setPageError("Only approved suppliers can publish Bulk Orders."); return; }
+    if (productTitle.trim().length < 2 || caption.trim().length < 5 || photos.length === 0) {
+      setPageError("Add a product name, a caption, and at least one product photo."); return;
+    }
+    const minQty = Number(minimumQty);
+    const price = priceFrom.trim() ? Number(priceFrom) : null;
+    if (!Number.isInteger(minQty) || minQty < 1 || (price !== null && (!Number.isFinite(price) || price <= 0))) {
+      setPageError("Check the minimum order quantity and wholesale price."); return;
+    }
+    setPublishing(true);
+    setPageError("");
+    const uploaded: string[] = [];
     try {
-      const { data: auth, error: authError } = await supabase.auth.getUser();
-      if (authError || !auth.user) { window.location.href = "/login?next=/bulk-orders"; return; }
-      const { error } = await supabase.from("bulk_supplier_applications").insert({
-        applicant_id: auth.user.id, contact_person: contactPerson.trim(), mobile_number: mobile.trim(), email: email.trim(),
-        business_type: businessType, registration_type: registrationType, business_address: address.trim(), description: description.trim(),
-        facebook_url: facebook.trim() || null, instagram_url: instagram.trim() || null, other_store_url: otherLink.trim() || null
+      for (const file of photos) {
+        const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
+        const path = `${userId}/${crypto.randomUUID()}.${extension}`;
+        const { error: uploadError } = await supabase.storage.from("bulk-order-images").upload(path, file, { contentType: file.type, upsert: false });
+        if (uploadError) throw uploadError;
+        uploaded.push(supabase.storage.from("bulk-order-images").getPublicUrl(path).data.publicUrl);
+      }
+      const { error } = await supabase.from("bulk_order_posts").insert({
+        supplier_id: userId,
+        supplier_name: supplierName || "Approved Supplier",
+        caption: caption.trim(),
+        product_title: productTitle.trim(),
+        brand: brand.trim() || null,
+        price_from: price,
+        minimum_order_qty: minQty,
+        fulfillment_type: fulfillment,
+        image_urls: uploaded,
+        status: "published"
       });
       if (error) throw error;
-      setSupplierMessage("Application submitted! It is now pending admin review.");
-      setSupplierStep(3);
+      setCaption(""); setProductTitle(""); setBrand(""); setPriceFrom(""); setMinimumQty("1");
+      setFulfillment("on_hand"); setPhotos([]); setShowComposer(false);
+      await loadFeed();
     } catch (error) {
-      setSupplierMessage(error instanceof Error && error.message.includes("duplicate") ? "You already have a pending supplier application." : (error instanceof Error ? error.message : "Could not submit application."));
-    } finally { setSubmittingSupplier(false); }
+      setPageError(error instanceof Error ? error.message : "Could not publish this bulk order. Please try again.");
+    } finally { setPublishing(false); }
   }
 
-  const hasApprovedOffers = false;
-  const searchActive = query.trim().length > 0;
-  const emptyTitle = searchActive ? "No matching bulk offers yet" : "Approved bulk offers are coming soon";
+  async function submitComment(postId: string) {
+    if (!supabase) return;
+    if (!userId) { window.location.href = "/login?next=/bulk-orders"; return; }
+    const body = (commentDrafts[postId] || "").trim();
+    if (!body) return;
+    const { data: profile } = await supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle();
+    const authorName = profile?.display_name || "Marketplace Member";
+    const { data, error } = await supabase.from("bulk_order_comments").insert({
+      post_id: postId, author_id: userId, author_name: authorName, body
+    }).select("*").single();
+    if (error) { setPageError(error.message); return; }
+    setComments(current => ({ ...current, [postId]: [...(current[postId] || []), data as BulkComment] }));
+    setCommentDrafts(current => ({ ...current, [postId]: "" }));
+  }
 
   return (
-    <main className="bulk-market-page">
-      <div className="bulk-market-topbar">
-        <Link href="/" className="bulk-market-back">← Back to Marketplace</Link>
-        <span className="bulk-market-top-label">SOLE MARKET PH · WHOLESALE</span>
+    <main className="bulk-feed-page">
+      <header className="bulk-feed-topbar">
+        <Link href="/" className="bulk-feed-back">← Marketplace</Link>
+        <strong>SOLE MARKET PH <span>WHOLESALE</span></strong>
+        {supplierApproved ? <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button> : <span className="bulk-feed-approved-note">Approved suppliers only</span>}
+      </header>
+
+      <section className="bulk-feed-banner">
+        <div className="bulk-feed-banner-icon">▦</div>
+        <div><small>WHOLESALE • DEALER • RESELLER</small><h1>BULK ORDERS</h1><p>Store supply · Bulk discounts · Wholesale deals</p></div>
+        <div className="bulk-feed-banner-shoe">👟</div>
+      </section>
+
+      <div className="bulk-feed-tools">
+        <div><h2>Supplier Feed</h2><p>Discover wholesale offers from approved suppliers.</p></div>
+        <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
       </div>
 
-      <section className="bulk-market-hero">
-        <div className="bulk-market-hero-copy">
-          <span className="bulk-market-eyebrow">SOLE MARKET PH EXCLUSIVE</span>
-          <h1>BULK <span>ORDERS</span></h1>
-          <p>Wholesale deals • Bulk buying • Approved suppliers only. Discover larger-quantity offers from trusted marketplace suppliers.</p>
-          <div className="bulk-market-trust-row">
-            <span>✓ Approved Sellers</span>
-            <span>▦ Wholesale Deals</span>
-            <span>✓ Verified Suppliers</span>
-          </div>
-        </div>
-        <div className="bulk-market-hero-art" aria-hidden="true">
-          <div className="bulk-market-box bulk-market-box-one">SM</div>
-          <div className="bulk-market-box bulk-market-box-two">SM</div>
-          <div className="bulk-market-box bulk-market-box-three">SM</div>
-        </div>
-      </section>
-
-      <section className="bulk-market-content">
-        <div className="bulk-market-heading">
-          <span className="bulk-market-kicker">WHOLESALE MARKETPLACE</span>
-          <h2>Find Bulk Suppliers</h2>
-          <p>Explore wholesale offers from suppliers approved by SOLE MARKET PH.</p>
-        </div>
-
-        <div className="bulk-market-search-row">
-          <label className="bulk-market-search">
-            <span aria-hidden="true">⌕</span>
-            <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search bulk orders, brands, or models..." aria-label="Search bulk orders, brands, or models" />
-            {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
-          </label>
-          <span className="bulk-market-filter-note">Approved supplier offers only</span>
-        </div>
-
-        <div className="bulk-market-results-head">
-          <div className="bulk-market-results-title">
-            <strong>{hasApprovedOffers ? "Approved Offers" : "Supplier Offers"}</strong>
-            <span>Verified wholesale listings from approved suppliers.</span>
-          </div>
-          <span className="bulk-market-zero">0 approved offers</span>
-        </div>
-
-        <section className="bulk-market-empty" aria-live="polite">
-          <div className="bulk-market-empty-icon" aria-hidden="true">▣</div>
-          <span className="bulk-market-empty-tag">COMING SOON</span>
-          <h3>{emptyTitle}</h3>
-          <p>We’re preparing this space for approved wholesale suppliers. Bulk offers will appear here after they pass SOLE MARKET PH’s review.</p>
-          <button type="button" className="bulk-market-seller-cta" onClick={openSupplierApplication}>Become a Supplier <span>↗</span></button>
-          {supplierGateMessage && <p className="bulk-supplier-gate-message" role="status">{supplierGateMessage}</p>}
-          <small>Regular on-hand marketplace listings remain separate.</small>
+      {pageError && <div className="bulk-feed-alert" role="alert">{pageError}<button onClick={() => setPageError("")} aria-label="Dismiss">×</button></div>}
+      {loading ? <div className="bulk-feed-empty">Loading Bulk Orders…</div> : filteredPosts.length === 0 ? (
+        <div className="bulk-feed-empty"><div>▦</div><h3>{search ? "No matching bulk orders" : "No bulk offers posted yet"}</h3><p>{supplierApproved ? "You’re approved. Start by publishing your first wholesale offer." : "Approved supplier offers will appear here."}</p>{supplierApproved && <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create your first post</button>}</div>
+      ) : (
+        <section className="bulk-feed-list">
+          {filteredPosts.map(post => (
+            <article className="bulk-feed-card" key={post.id}>
+              <div className="bulk-feed-card-head">
+                <div className="bulk-feed-avatar">{post.supplier_name.trim().slice(0, 1).toUpperCase()}</div>
+                <div className="bulk-feed-supplier"><strong>{post.supplier_name} <span className="bulk-feed-verified">✦</span></strong><small>{new Date(post.created_at).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" })} · Approved Supplier</small></div>
+                <span className="bulk-feed-pill">▦ BULK ORDER</span>
+              </div>
+              <div className="bulk-feed-caption"><h3>{post.product_title}</h3><p>{post.caption}</p></div>
+              <div className="bulk-feed-meta">
+                {post.brand && <span>{post.brand}</span>}
+                <span>{post.fulfillment_type === "on_hand" ? "On-hand & Ready to Ship" : "Pre-order"}</span>
+                <span>Minimum order: {post.minimum_order_qty} pair(s)</span>
+                {post.price_from !== null && <strong>From ₱{Number(post.price_from).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>}
+              </div>
+              <div className={post.image_urls.length === 1 ? "bulk-feed-images single" : "bulk-feed-images"}>
+                {post.image_urls.slice(0, 10).map((url, index) => <a href={url} target="_blank" rel="noreferrer" key={url}><img src={url} alt={post.product_title + " photo " + (index + 1)} loading="lazy" /></a>)}
+              </div>
+              <div className="bulk-feed-comments">
+                <strong>{(comments[post.id] || []).length} Comments</strong>
+                {(comments[post.id] || []).map(comment => <div className="bulk-feed-comment" key={comment.id}><b>{comment.author_name}</b><span>{comment.body}</span></div>)}
+                <div className="bulk-feed-comment-form"><input value={commentDrafts[post.id] || ""} onChange={event => setCommentDrafts(current => ({ ...current, [post.id]: event.target.value }))} placeholder={userId ? "Write a comment…" : "Log in to comment"} onKeyDown={event => { if (event.key === "Enter") void submitComment(post.id); }} /><button onClick={() => void submitComment(post.id)}>Comment</button></div>
+              </div>
+              <div className="bulk-feed-actions"><a href={userId ? "/messages" : "/login?next=/bulk-orders"}>Message Supplier</a><span>Comments only · No public phone numbers</span></div>
+            </article>
+          ))}
         </section>
+      )}
 
-        <div className="bulk-market-footer-note">
-          <span>✓</span> Supplier access is reviewed by SOLE MARKET PH to help keep wholesale offers reliable.
-        </div>
-      </section>
-      {showSupplierForm && <div className="bulk-supplier-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setShowSupplierForm(false); }}>
-        <section className="bulk-supplier-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-supplier-title">
-          <button className="bulk-supplier-close" type="button" onClick={() => setShowSupplierForm(false)} aria-label="Close">×</button>
-          <h2 id="bulk-supplier-title">🤝 Become a Supplier</h2><p>Apply to be a verified wholesale supplier on SOLE MARKET PH.</p>
-          <div className="bulk-supplier-steps"><span className={supplierStep===1?"active":""}>1 · Supplier Details</span><span className={supplierStep===2?"active":""}>2 · Review</span><span className={supplierStep===3?"active":""}>3 · Submitted</span></div>
-          {supplierStep===1 && <>
-            <h3>Supplier Details</h3>
-            <label>Contact Person (Full Name) *<input required value={contactPerson} onChange={e=>setContactPerson(e.target.value)} placeholder="e.g. Juan Dela Cruz"/></label>
-            <div className="bulk-supplier-two"><label>Mobile Number *<input required value={mobile} onChange={e=>setMobile(e.target.value)} placeholder="09XX XXX XXXX"/></label><label>Email Address *<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="supplier@email.com"/></label></div>
-            <label>Business Type *<select value={businessType} onChange={e=>setBusinessType(e.target.value)}><option value="retailer_reseller">Retailer / Reseller</option><option value="wholesaler">Wholesaler</option><option value="distributor">Distributor</option><option value="manufacturer">Manufacturer</option></select></label>
-            <label>Business Registration Type *<select value={registrationType} onChange={e=>setRegistrationType(e.target.value)}><option value="DTI">DTI</option><option value="SEC">SEC</option><option value="CDA">CDA</option><option value="BARANGAY_PERMIT">Barangay Business Permit</option><option value="MAYORS_PERMIT">Mayor’s / Business Permit</option><option value="NOT_REGISTERED">Not Yet Registered</option></select></label>
-            <label>Business Address *<textarea rows={2} value={address} onChange={e=>setAddress(e.target.value)} placeholder="Complete address (Barangay, City/Municipality, Province)"/></label>
-            <label className="bulk-supplier-description">Tell Us About Your Wholesale Business *<small>Please introduce your business and describe the shoe brands and products you plan to offer.</small><textarea rows={7} maxLength={1000} value={description} onChange={e=>setDescription(e.target.value)} placeholder={"You can include:\n• Shoe brands: Nike, Adidas, Jordan, New Balance, ASICS\n• Product types: Sneakers, Running, Basketball, Slides\n• Available quantities and wholesale deals\n• Source of products and minimum order\n• Other important business details"}/><small className="bulk-supplier-count">{description.length} / 1,000</small></label>
-            <label>Facebook Page / Profile<input value={facebook} onChange={e=>setFacebook(e.target.value)} placeholder="https://facebook.com/yourstore"/></label>
-            <div className="bulk-supplier-two"><label>Instagram (Optional)<input value={instagram} onChange={e=>setInstagram(e.target.value)} placeholder="Instagram link"/></label><label>Other Store Link (Optional)<input value={otherLink} onChange={e=>setOtherLink(e.target.value)} placeholder="Shopee, Lazada, TikTok"/></label></div>
-            <p className="bulk-supplier-note">At least one store/business link is required. Only legitimate suppliers approved by SOLE MARKET PH will be featured. Supporting documents may be requested during review.</p>
-            <button type="button" className="bulk-supplier-primary" onClick={continueSupplierApplication}>Review Application →</button>
-          </>}
-          {supplierStep===2 && <><h3>Review & Submit</h3><p>Please check your contact details, business registration, address, store links, and description before submitting. Applications are reviewed by the SOLE MARKET PH admin team.</p><div className="bulk-supplier-review"><strong>{contactPerson}</strong><span>{email} · {mobile}</span><span>{businessType.replace("_"," / ")} · {registrationType}</span><p>{description}</p></div><button type="button" className="bulk-supplier-primary" disabled={submittingSupplier} onClick={submitSupplierApplication}>{submittingSupplier?"Submitting…":"Submit Application →"}</button><button type="button" className="bulk-supplier-secondary" onClick={()=>setSupplierStep(1)}>← Edit Details</button></>}
-          {supplierStep===3 && <><h3>Application Submitted</h3><p>Your supplier application has been received and is pending admin review. Approval is not automatic.</p><button type="button" className="bulk-supplier-primary" onClick={()=>setShowSupplierForm(false)}>Done</button></>}
-          {supplierMessage && <p className="bulk-supplier-message" role="status">{supplierMessage}</p>}
+      {showComposer && <div className="bulk-compose-overlay" onMouseDown={event => { if (event.target === event.currentTarget && !publishing) setShowComposer(false); }}>
+        <section className="bulk-compose-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-compose-title">
+          <button className="bulk-compose-close" onClick={() => setShowComposer(false)} aria-label="Close">×</button>
+          <small>APPROVED SUPPLIER</small><h2 id="bulk-compose-title">Create Bulk Order</h2><p>Share your wholesale offer with SOLE MARKET PH buyers and resellers.</p>
+          <label>Product Name *<input value={productTitle} onChange={event => setProductTitle(event.target.value)} placeholder="e.g. Nike Vomero 5" maxLength={160} /></label>
+          <label>Brand<input value={brand} onChange={event => setBrand(event.target.value)} placeholder="e.g. Nike" maxLength={80} /></label>
+          <label>Post Caption *<textarea value={caption} onChange={event => setCaption(event.target.value)} rows={4} maxLength={3000} placeholder="Describe your bulk offer, available colors, wholesale terms, and how buyers can order…" /></label>
+          <div className="bulk-compose-row"><label>Wholesale Price From (₱)<input type="number" min="1" step="0.01" value={priceFrom} onChange={event => setPriceFrom(event.target.value)} placeholder="Optional" /></label><label>Minimum Order (pairs)<input type="number" min="1" step="1" value={minimumQty} onChange={event => setMinimumQty(event.target.value)} /></label></div>
+          <label>Availability<select value={fulfillment} onChange={event => setFulfillment(event.target.value as "on_hand" | "pre_order")}><option value="on_hand">On-hand & Ready to Ship</option><option value="pre_order">Pre-order</option></select></label>
+          <div className="bulk-compose-upload"><div><b>Product Photos *</b><small>Up to 10 photos · JPG, PNG, WEBP · 10 MB each</small></div><button type="button" onClick={() => fileInput.current?.click()}>＋ Add Photos</button><input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={event => addPhotos(event.target.files)} /></div>
+          {photos.length > 0 && <div className="bulk-compose-previews">{photos.map((file, index) => <div key={file.name + index}><img src={URL.createObjectURL(file)} alt={file.name} /><button type="button" onClick={() => setPhotos(current => current.filter((_, i) => i !== index))}>×</button></div>)}</div>}
+          <button className="bulk-compose-publish" disabled={publishing} onClick={() => void publishPost()}>{publishing ? "Uploading & Publishing…" : "Publish Bulk Order"}</button>
         </section>
       </div>}
     </main>
