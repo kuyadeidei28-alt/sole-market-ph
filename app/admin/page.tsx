@@ -114,7 +114,7 @@ export default function AdminDashboard() {
       setAdminCheckMessage("");
       setIsAdmin(true);
       // Load supplier applications after the first dashboard render.
-      void client.from("bulk_supplier_applications").select("*").order("created_at", { ascending: false }).then(({ data, error }) => { if (!error) setBulkSupplierApplications((data || []) as BulkSupplierApplication[]); }).catch(() => undefined);
+      void (async () => { try { const { data, error } = await client.from("bulk_supplier_applications").select("*").order("created_at", { ascending: false }); if (!error) setBulkSupplierApplications((data || []) as BulkSupplierApplication[]); } catch { /* keep dashboard available if this secondary request fails */ } })();
 
       const [
         { data: settings, error: settingsError },
@@ -151,7 +151,7 @@ export default function AdminDashboard() {
       // Render product rows first; hydrate their gallery images after the dashboard is visible.
       setProducts(loadedProducts);
       if (loadedProducts.length) {
-        void client.from("product_images").select("product_id,image_url,sort_order").in("product_id", loadedProducts.map(product => product.id)).then(({ data, error }) => {
+        void (async () => { try { const { data, error } = await client.from("product_images").select("product_id,image_url,sort_order").in("product_id", loadedProducts.map(product => product.id));
           if (error) return;
           const imagesById = new Map<string, { image_url: string; sort_order: number }[]>();
           for (const image of data || []) {
@@ -160,7 +160,7 @@ export default function AdminDashboard() {
             imagesById.set(image.product_id, current);
           }
           setProducts(loadedProducts.map(product => ({ ...product, product_images: imagesById.get(product.id) || [] })));
-        }).catch(() => undefined);
+        } catch { /* gallery images are optional for the first dashboard render */ } })();
       }
       const countResults = await Promise.allSettled([
         client.from("profiles").select("id", { count: "exact", head: true }),
