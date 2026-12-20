@@ -19,7 +19,39 @@ export default function BulkOrdersPage() {
   const [instagram, setInstagram] = useState("");
   const [otherLink, setOtherLink] = useState("");
   const [supplierMessage, setSupplierMessage] = useState("");
+  const [supplierGateMessage, setSupplierGateMessage] = useState("");
   const [submittingSupplier, setSubmittingSupplier] = useState(false);
+
+  async function openSupplierApplication() {
+    setSupplierGateMessage("");
+    if (!supabase) {
+      setSupplierGateMessage("Connection unavailable. Please try again later.");
+      return;
+    }
+    const { data: auth, error: authError } = await supabase.auth.getSession();
+    if (authError || !auth.session?.user) {
+      window.location.href = "/login?next=/bulk-orders";
+      return;
+    }
+    const { data: verification, error: verificationError } = await supabase
+      .from("seller_verifications")
+      .select("id")
+      .eq("seller_id", auth.session.user.id)
+      .eq("status", "verified")
+      .limit(1)
+      .maybeSingle();
+    if (verificationError) {
+      setSupplierGateMessage("We couldn't confirm your seller verification right now. Please try again.");
+      return;
+    }
+    if (!verification) {
+      setSupplierGateMessage("Supplier applications are available to verified sellers only. Please complete seller verification and wait for approval before applying.");
+      return;
+    }
+    setShowSupplierForm(true);
+    setSupplierStep(1);
+    setSupplierMessage("");
+  }
 
   async function continueSupplierApplication() {
     setSupplierMessage("");
@@ -113,7 +145,8 @@ export default function BulkOrdersPage() {
           <span className="bulk-market-empty-tag">COMING SOON</span>
           <h3>{emptyTitle}</h3>
           <p>We’re preparing this space for approved wholesale suppliers. Bulk offers will appear here after they pass SOLE MARKET PH’s review.</p>
-          <button type="button" className="bulk-market-seller-cta" onClick={() => { setShowSupplierForm(true); setSupplierStep(1); setSupplierMessage(""); }}>Become a Supplier <span>↗</span></button>
+          <button type="button" className="bulk-market-seller-cta" onClick={openSupplierApplication}>Become a Supplier <span>↗</span></button>
+          {supplierGateMessage && <p className="bulk-supplier-gate-message" role="status">{supplierGateMessage}</p>}
           <small>Regular on-hand marketplace listings remain separate.</small>
         </section>
 
