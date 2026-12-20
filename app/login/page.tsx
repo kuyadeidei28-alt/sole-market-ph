@@ -90,9 +90,22 @@ export default function Login() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const code = params.get("invite");
-
-    if (code) setInviteCode(code.trim().toUpperCase());
+    const code = params.get("invite")?.trim().toUpperCase() || "";
+    let savedCode = "";
+    if (/^[A-Z0-9_-]{3,64}$/.test(code)) {
+      setInviteCode(code);
+      try {
+        window.localStorage.setItem("sole_market_referral_invite",JSON.stringify({code,expiresAt:Date.now()+30*24*60*60*1000}));
+      } catch {}
+    } else {
+      try {
+        const raw=window.localStorage.getItem("sole_market_referral_invite");
+        const saved=raw?JSON.parse(raw) as {code?:string;expiresAt?:number}:null;
+        if(saved?.code && /^[A-Z0-9_-]{3,64}$/.test(saved.code) && typeof saved.expiresAt==="number" && saved.expiresAt>Date.now()) savedCode=saved.code;
+        else window.localStorage.removeItem("sole_market_referral_invite");
+      } catch {}
+      if(savedCode) setInviteCode(savedCode);
+    }
     if (params.get("mode") === "signup") setIsCreateAccount(true);
 
     void routeSignedInUser();
@@ -205,6 +218,8 @@ export default function Login() {
       setMessage(error.message);
       return;
     }
+
+    try { window.localStorage.removeItem("sole_market_referral_invite"); } catch {}
 
     if (data.session) {
       await supabase.auth.signOut();
