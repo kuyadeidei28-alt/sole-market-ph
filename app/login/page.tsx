@@ -23,6 +23,7 @@ export default function Login() {
   const [confirmPassword, setConfirmPassword] = useState(signupDraft.confirmPassword);
   const [acceptedTerms, setAcceptedTerms] = useState(signupDraft.acceptedTerms);
   const [inviteCode, setInviteCode] = useState(signupDraft.inviteCode);
+  const [isOwnerInvitation, setIsOwnerInvitation] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [verificationPending, setVerificationPending] = useState(false);
@@ -91,20 +92,28 @@ export default function Login() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const code = params.get("invite")?.trim().toUpperCase() || "";
+    const ownerInvite = params.get("source") === "owner";
     let savedCode = "";
+    let savedOwnerInvite = false;
     if (/^[A-Z0-9_-]{3,64}$/.test(code)) {
       setInviteCode(code);
+      setIsOwnerInvitation(ownerInvite);
       try {
-        window.localStorage.setItem("sole_market_referral_invite",JSON.stringify({code,expiresAt:Date.now()+30*24*60*60*1000}));
+        window.localStorage.setItem("sole_market_referral_invite", JSON.stringify({ code, owner: ownerInvite, expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000 }));
       } catch {}
     } else {
       try {
-        const raw=window.localStorage.getItem("sole_market_referral_invite");
-        const saved=raw?JSON.parse(raw) as {code?:string;expiresAt?:number}:null;
-        if(saved?.code && /^[A-Z0-9_-]{3,64}$/.test(saved.code) && typeof saved.expiresAt==="number" && saved.expiresAt>Date.now()) savedCode=saved.code;
-        else window.localStorage.removeItem("sole_market_referral_invite");
+        const raw = window.localStorage.getItem("sole_market_referral_invite");
+        const saved = raw ? JSON.parse(raw) as { code?: string; owner?: boolean; expiresAt?: number } : null;
+        if (saved?.code && /^[A-Z0-9_-]{3,64}$/.test(saved.code) && typeof saved.expiresAt === "number" && saved.expiresAt > Date.now()) {
+          savedCode = saved.code;
+          savedOwnerInvite = saved.owner === true;
+        } else window.localStorage.removeItem("sole_market_referral_invite");
       } catch {}
-      if(savedCode) setInviteCode(savedCode);
+      if (savedCode) {
+        setInviteCode(savedCode);
+        setIsOwnerInvitation(savedOwnerInvite);
+      }
     }
     if (params.get("mode") === "signup") setIsCreateAccount(true);
 
@@ -351,11 +360,12 @@ export default function Login() {
                         </div>
                       )}
                       <div className="field">
-                        <label htmlFor="referralCode">Referral Code <span>(Optional)</span></label>
+                        <label htmlFor="referralCode">{isOwnerInvitation ? "Official Owner Invitation" : "Referral Code"} {!isOwnerInvitation && <span>(Optional)</span>}</label>
                         <input id="referralCode" type="text" autoComplete="off"
                           placeholder="Enter a referral code if you have one"
-                          value={inviteCode} onChange={(e) => { const value = e.target.value.toUpperCase(); signupDraft.inviteCode = value; setInviteCode(value); }} />
-                        <small>You can register without a referral code.</small>
+                          value={inviteCode} readOnly={isOwnerInvitation}
+                          onChange={(e) => { const value = e.target.value.toUpperCase(); signupDraft.inviteCode = value; setInviteCode(value); }} />
+                        <small>{isOwnerInvitation ? "Owner invitation detected. This code is saved automatically and cannot be changed." : "You can register without a referral code."}</small>
                       </div>
                       <div className="seller-auth-terms">
                         <input id="acceptTerms" type="checkbox" checked={acceptedTerms}
