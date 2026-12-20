@@ -116,11 +116,7 @@ export default function SharedStoreClient({ token, slug, sellerId, publicView = 
     if(typeof publicSlug!=="string"||!publicSlug) throw new Error("Unable to create a readable stock link.");
     const {data:authData,error:authError}=await supabase.auth.getUser();
     if(authError) throw authError;
-    const {data:profile,error:profileError}=await supabase.from("profiles").select("referral_code").eq("id",authData.user.id).maybeSingle();
-    if(profileError) throw profileError;
     const link=new URL(`/stock/${publicSlug}`,window.location.origin);
-    const referralCode=typeof profile?.referral_code==="string"?profile.referral_code.trim().toUpperCase():"";
-    if(referralCode) link.searchParams.set("invite",referralCode);
     return link.toString();
   }
   async function copyCollectionLink(label:string){
@@ -133,18 +129,6 @@ export default function SharedStoreClient({ token, slug, sellerId, publicView = 
     }
   }
 
-  useEffect(()=>{
-    if(typeof window==="undefined")return;
-    const params=new URLSearchParams(window.location.search);
-    const invite=params.get("invite")?.trim().toUpperCase()||"";
-    if(/^[A-Z0-9_-]{3,64}$/.test(invite)){
-      try{
-        window.localStorage.setItem("sole_market_referral_invite",JSON.stringify({code:invite,expiresAt:Date.now()+30*24*60*60*1000}));
-      }catch{}
-    }
-    const requested=params.get("returnTo");
-    if(requested && requested.startsWith("/") && !requested.startsWith("//"))setReturnHref(requested);
-  },[]);
   useEffect(()=>{
     if(!imageViewer)return;
     const previousOverflow=document.body.style.overflow;
