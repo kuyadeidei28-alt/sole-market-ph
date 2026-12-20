@@ -874,7 +874,52 @@ export default function AdminDashboard() {
         .admin-content section h2{font-size:20px;font-weight:850;letter-spacing:-.3px}
         .admin-content button{border-radius:11px!important;font-weight:800!important}
         .admin-content button:focus-visible,.admin-content a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
-        @media(max-width:680px){.admin-content h1{font-size:25px!important}.admin-content section{padding:18px!important}.admin-content section h2{font-size:18px}}
+        @media(max-width:680px){
+          .admin-content h1{font-size:25px!important}
+          .admin-content section{padding:18px!important}
+          .admin-content section h2{font-size:18px}
+          .admin-dashboard{padding:14px 12px 92px!important}
+          .admin-dashboard .dashboard-hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;padding:8px 2px 4px}
+          .admin-dashboard .dashboard-hero h1{font-size:27px!important;line-height:1.12!important;margin:0 0 7px!important}
+          .admin-dashboard .dashboard-hero p{font-size:14px!important;line-height:1.5!important;margin-bottom:0!important}
+          .admin-dashboard .dashboard-hero>div:last-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;align-items:stretch!important}
+          .admin-dashboard .dashboard-hero>div:last-child>span{grid-column:1/-1}
+          .admin-dashboard .dashboard-hero>div:last-child a,
+          .admin-dashboard .dashboard-hero>div:last-child button{width:100%;min-height:44px!important;padding:10px 9px!important;font-size:12px!important;box-sizing:border-box;text-align:center}
+          .admin-dashboard .dashboard-panel{margin-top:14px!important;padding:16px!important;border-radius:18px!important}
+          .admin-dashboard .dashboard-panel h2{font-size:18px!important;line-height:1.25!important;margin:0 0 8px!important}
+          .admin-dashboard .dashboard-panel p{font-size:14px;line-height:1.5}
+          .admin-dashboard .subscription-panel{display:grid;gap:7px}
+          .admin-dashboard .subscription-panel>p{margin:3px 0!important}
+          .admin-dashboard .subscription-panel button{width:100%;min-height:46px;margin-top:5px}
+          .admin-dashboard .overview-panel .sectionHeader,
+          .admin-dashboard .quick-actions-panel .sectionHeader{align-items:flex-start!important;gap:9px!important}
+          .admin-dashboard .overviewGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-top:14px!important}
+          .admin-dashboard .overviewStat{min-height:102px!important;padding:12px!important;gap:5px!important;border-radius:13px!important}
+          .admin-dashboard .overviewLabel{font-size:9px!important;letter-spacing:.65px!important}
+          .admin-dashboard .overviewNumber{font-size:25px!important}
+          .admin-dashboard .overviewHint{font-size:10px!important}
+          .admin-dashboard .actionGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:12px!important}
+          .admin-dashboard .actionGrid a{padding:12px!important;gap:4px!important;border-radius:12px!important}
+          .admin-dashboard .actionGrid a span{font-size:12px!important;font-weight:750}
+          .admin-dashboard .actionGrid a strong{font-size:23px!important;line-height:1.1}
+          .admin-dashboard .actionGrid a small{font-size:10px!important;line-height:1.35}
+          .admin-dashboard .dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:14px!important}
+          .admin-dashboard .dashboard-metrics>div{padding:13px!important;border-radius:13px!important;min-width:0}
+          .admin-dashboard .dashboard-metrics p{font-size:11px!important;line-height:1.35;margin:0 0 6px!important}
+          .admin-dashboard .dashboard-metrics h2{font-size:23px!important;margin:0!important}
+          .admin-dashboard .productItem{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;padding:14px 0!important}
+          .admin-dashboard .productDetails{min-width:0!important}
+          .admin-dashboard .productDetails>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+          .admin-dashboard .productDetails button{min-height:44px}
+          .admin-dashboard .dashboard-panel button{max-width:100%}
+          .admin-dashboard .dashboard-panel a{overflow-wrap:anywhere}
+        }
+        @media(max-width:380px){
+          .admin-dashboard .actionGrid{grid-template-columns:1fr!important}
+          .admin-dashboard .dashboard-hero>div:last-child{grid-template-columns:1fr!important}
+          .admin-dashboard .dashboard-hero>div:last-child>span{grid-column:auto}
+        }
       `}</style>
     </main>
   );
