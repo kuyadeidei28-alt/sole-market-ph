@@ -3449,8 +3449,6 @@ export default function Home() {
 
 
 
-      `}
-      
   /* Mobile-only seller location pill, sourced from the public Seller Profile location. */
   .marketplace-page .smp-v2-seller-location{display:none!important}
   @media(max-width:640px){
@@ -3465,6 +3463,7 @@ export default function Home() {
     }
     .marketplace-page .smp-v2-seller-location svg{display:block!important;flex:0 0 12px!important;width:12px!important;height:12px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
   }
+      `}
 </style>
       <footer className="site-footer marketplace-footer-dark">
         <div className="marketplace-footer-inner">
