@@ -9658,3 +9658,16 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
   .bulk-supplier-modal{padding:28px 24px}
   .bulk-supplier-two{grid-template-columns:1fr 1fr;gap:12px}
 }
+
+.bulk-supplier-gate-message{
+  max-width:680px;
+  margin:14px auto 0;
+  padding:13px 16px;
+  border:1px solid #e7ddfa;
+  border-radius:13px;
+  background:#f7f3ff;
+  color:#59427f;
+  font-size:13px;
+  line-height:1.6;
+  text-align:center;
+}
