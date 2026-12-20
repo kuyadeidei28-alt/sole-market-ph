@@ -22,12 +22,16 @@ export default function ShareStoreActions() {
       if(sessionError)throw sessionError;
       if(!sessionData.session?.user){setMessage("Please log in to create your store link.");return;}
       const token=makeToken();
-      const {data,error}=await supabase.rpc("create_seller_store_link",{p_token:token});
+      const {data:profile,error:profileError}=await supabase.from("profiles").select("display_name").eq("id",sessionData.session.user.id).maybeSingle();
+      if(profileError)throw profileError;
+      const baseSlug=(profile?.display_name||"seller").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48)||"seller";
+      const {data:slug,error}=await supabase.rpc("create_seller_store_link",{p_token:token,p_slug:baseSlug});
       if(error)throw error;
-      setShareUrl(window.location.origin+"/s/"+token);
-      setExpiresAt(String(data));
-      setMessage("Your store link is ready. Buyers must log in to view your available products. It expires in 30 days.");
-    }catch(error){setMessage(error instanceof Error?error.message:"Unable to create your store link. An active Silver membership is required.");}
+      if(typeof slug!=="string"||!slug)throw new Error("Unable to create your public stock link.");
+      setShareUrl(window.location.origin+"/stock/"+slug);
+      setExpiresAt(new Date(Date.now()+30*24*60*60*1000).toISOString());
+      setMessage("Your public store link is ready. Anyone can view your approved On-Hand products without logging in. It expires in 30 days.");
+    }catch(error){setMessage(error instanceof Error?error.message:"Only verified sellers can create a public stock link. Please complete seller verification first.");}
     finally{setBusy(false);}
   }
   async function shareLink(){

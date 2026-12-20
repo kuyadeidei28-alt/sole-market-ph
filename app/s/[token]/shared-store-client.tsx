@@ -121,7 +121,7 @@ export default function SharedStoreClient({ token, slug, sellerId, publicView = 
       const url=await collectionUrl();
       await copyShareLink(url,label);
     }catch{
-      setCopyNotice("Unable to create a public link. Please check your Silver membership and try again.");
+      setCopyNotice("Unable to create a public link. Only verified sellers can create a stock link.");
       window.setTimeout(()=>setCopyNotice(""),3500);
     }
   }
@@ -212,7 +212,7 @@ export default function SharedStoreClient({ token, slug, sellerId, publicView = 
       <small className="shared-seller-reminder"><span aria-hidden="true">ⓘ</span><span>Buyers may request a video call or vouch before proceeding. Always verify before payment.</span></small>
     </section>
     <section className="shared-store-content">
-      <div className="shared-store-title"><div><h2>Available On-Hand</h2><p>Browse this Silver member’s currently approved available stock.</p></div><strong>{products.length} pairs</strong></div>
+      <div className="shared-store-title"><div><h2>Available On-Hand</h2><p>Browse this verified seller’s currently approved available stock.</p></div><strong>{products.length} pairs</strong></div>
       {sellerId&&isSellerOwner&&!publicView&&<div className="shared-collection-share">
               <div className="shared-collection-share-copy"><span className="shared-link-icon" aria-hidden="true">↗</span><div><strong>Share Collection Link</strong><small>Share this available stock with buyers</small></div></div>
               <button type="button" className="shared-copy-collection" onClick={()=>void copyCollectionLink("Collection link")}><span aria-hidden="true">▣</span> Copy Link</button>

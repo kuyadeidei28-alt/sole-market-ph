@@ -23,7 +23,7 @@ export default function ShareStorePage() {
         <p style={{color:"#d5deea",lineHeight:1.65}}>Let your customers browse your available shoes through one store link. Simply create your link and share it through Messenger.</p>
         <div style={{display:"grid",gridTemplateColumns:"1fr",gap:12,margin:"20px 0 24px",color:"#e2e8f0",fontSize:14,lineHeight:1.5}}>
           <strong style={{color:"#fff",fontSize:16}}>How it works</strong>
-          {["Only approved On-Hand products can be shared.","Create your store link.","Send your link to customers through Messenger.","Customers must log in to view your products.","Your link automatically expires after 30 days.","You can deactivate your link anytime."].map((step,index)=><div key={step} style={{display:"flex",alignItems:"flex-start",gap:10}}><span style={{display:"grid",placeItems:"center",flex:"0 0 24px",width:24,height:24,borderRadius:99,background:"rgba(96,165,250,.16)",color:"#93c5fd",fontWeight:800,fontSize:12}}>{index+1}</span><span>{step}</span></div>)}
+          {["Only approved On-Hand products can be shared.","Create your store link.","Send your link to customers through Messenger.","Anyone can view your shared products without logging in, as long as your seller account is verified.","Your link automatically expires after 30 days.","You can deactivate your link anytime."].map((step,index)=><div key={step} style={{display:"flex",alignItems:"flex-start",gap:10}}><span style={{display:"grid",placeItems:"center",flex:"0 0 24px",width:24,height:24,borderRadius:99,background:"rgba(96,165,250,.16)",color:"#93c5fd",fontWeight:800,fontSize:12}}>{index+1}</span><span>{step}</span></div>)}
         </div>
         <ShareStoreActions />
       </section>
