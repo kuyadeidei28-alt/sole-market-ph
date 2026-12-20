@@ -47,3 +47,4 @@ drop policy if exists "Approved suppliers can upload bulk order images" on stora
 create policy "Approved suppliers can upload bulk order images" on storage.objects for insert to authenticated with check (bucket_id='bulk-order-images' and (storage.foldername(name))[1]=(select auth.uid())::text and exists (select 1 from public.bulk_supplier_applications a where a.applicant_id=auth.uid() and a.status='approved'));
 drop policy if exists "Suppliers can delete own bulk order images" on storage.objects;
 create policy "Suppliers can delete own bulk order images" on storage.objects for delete to authenticated using (bucket_id='bulk-order-images' and (storage.foldername(name))[1]=(select auth.uid())::text);
+\nalter table public.bulk_order_posts add column if not exists supplier_contact_url text;\n
