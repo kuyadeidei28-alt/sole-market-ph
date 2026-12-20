@@ -54,9 +54,16 @@ export default function BulkOrdersPage() {
     const user = auth.user;
     setUserId(user?.id ?? null);
     if (user) {
-      const { data: application } = await supabase.from("bulk_supplier_applications")
-        .select("contact_person,status,facebook_url,instagram_url,other_store_url").eq("applicant_id", user.id).eq("status", "approved").maybeSingle();
-      setSupplierApproved(!!application);
+      const { data: application, error: applicationError } = await supabase.from("bulk_supplier_applications")
+        .select("contact_person,status,facebook_url,instagram_url,other_store_url")
+        .eq("applicant_id", user.id)
+        .eq("status", "approved")
+        .maybeSingle();
+      if (applicationError) {
+        console.error("Bulk supplier approval lookup failed:", applicationError);
+        setPageError("We couldn't verify your supplier approval. Please refresh or contact support. (" + applicationError.message + ")");
+      }
+      setSupplierApproved(!applicationError && !!application);
       setSupplierName(application?.contact_person || "");
       setSupplierContactUrl(application?.facebook_url || application?.instagram_url || application?.other_store_url || null);
     } else {
@@ -159,7 +166,7 @@ export default function BulkOrdersPage() {
       <header className="bulk-feed-topbar">
         <Link href="/" className="bulk-feed-back">← Marketplace</Link>
         <strong>SOLE MARKET PH <span>WHOLESALE</span></strong>
-        {supplierApproved ? <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button> : <span className="bulk-feed-approved-note">Approved suppliers only</span>}
+        {supplierApproved ? <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button> : userId ? <span className="bulk-feed-approved-note">Supplier posting is available to approved accounts</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in as an approved supplier</Link>}
       </header>
 
       <section className="bulk-feed-banner">
