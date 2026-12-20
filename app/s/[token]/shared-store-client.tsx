@@ -121,7 +121,7 @@ export default function SharedStoreClient({ token, slug, sellerId, publicView = 
       const url=await collectionUrl();
       await copyShareLink(url,label);
     }catch{
-      setCopyNotice("Unable to create a public link. Please check your Silver membership and try again.");
+      setCopyNotice("Unable to create a public link. Only verified sellers can create a stock link.");
       window.setTimeout(()=>setCopyNotice(""),3500);
     }
   }
