@@ -113,9 +113,8 @@ export default function AdminDashboard() {
 
       setAdminCheckMessage("");
       setIsAdmin(true);
-      const { data: supplierRows, error: supplierRowsError } = await client.from("bulk_supplier_applications").select("*").order("created_at", { ascending: false });
-      if (!supplierRowsError) setBulkSupplierApplications((supplierRows || []) as BulkSupplierApplication[]);
-
+      // Load supplier applications after the first dashboard render.
+      void client.from("bulk_supplier_applications").select("*").order("created_at", { ascending: false }).then(({ data, error }) => { if (!error) setBulkSupplierApplications((data || []) as BulkSupplierApplication[]); }).catch(() => undefined);
 
       const [
         { data: settings, error: settingsError },
@@ -149,17 +148,20 @@ export default function AdminDashboard() {
       setPayments(loadedPayments);
 
       const loadedProducts = (productRows || []) as Product[];
-      const { data: productImageRows, error: productImagesError } = loadedProducts.length
-        ? await client.from("product_images").select("product_id,image_url,sort_order").in("product_id", loadedProducts.map(product => product.id))
-        : { data: [], error: null };
-      if (productImagesError) throw productImagesError;
-      const productImagesById = new Map<string, { image_url: string; sort_order: number }[]>();
-      for (const image of productImageRows || []) {
-        const current = productImagesById.get(image.product_id) || [];
-        current.push({ image_url: image.image_url, sort_order: image.sort_order });
-        productImagesById.set(image.product_id, current);
+      // Render product rows first; hydrate their gallery images after the dashboard is visible.
+      setProducts(loadedProducts);
+      if (loadedProducts.length) {
+        void client.from("product_images").select("product_id,image_url,sort_order").in("product_id", loadedProducts.map(product => product.id)).then(({ data, error }) => {
+          if (error) return;
+          const imagesById = new Map<string, { image_url: string; sort_order: number }[]>();
+          for (const image of data || []) {
+            const current = imagesById.get(image.product_id) || [];
+            current.push({ image_url: image.image_url, sort_order: image.sort_order });
+            imagesById.set(image.product_id, current);
+          }
+          setProducts(loadedProducts.map(product => ({ ...product, product_images: imagesById.get(product.id) || [] })));
+        }).catch(() => undefined);
       }
-      setProducts(loadedProducts.map(product => ({ ...product, product_images: productImagesById.get(product.id) || [] })));
       const countResults = await Promise.allSettled([
         client.from("profiles").select("id", { count: "exact", head: true }),
         client.from("profiles").select("id", { count: "exact", head: true }).eq("role", "seller"),
@@ -169,6 +171,9 @@ export default function AdminDashboard() {
       const countValues = countResults.map((result) => result.status === "fulfilled" && !result.value.error ? result.value.count ?? 0 : null);
       setOverview({ members: countValues[0] ?? 0, sellers: countValues[1] ?? 0, listings: countValues[2] ?? 0, verifiedSellers: countValues[3] ?? 0 });
       setOverviewWarning(countValues.some((value) => value === null) ? "Some totals are unavailable because of database permissions or query errors." : "");
+
+      // Display the dashboard once core overview data is ready; secondary queues load afterward.
+      setLoading(false);
 
       // Reuse the same admin-only read RPCs used by each management page.
       // A failed queue is shown as unavailable, never as a false zero.
