@@ -9355,3 +9355,32 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
     font-size:8px!important;
   }
 }
+
+
+/* Bulk supplier application modal */
+.bulk-supplier-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,10,28,.58);backdrop-filter:blur(5px)}
+.bulk-supplier-modal{position:relative;width:min(760px,100%);max-height:min(92vh,900px);overflow:auto;padding:28px;border:1px solid #e9ddff;border-radius:24px;background:#fff;box-shadow:0 24px 80px #16052e55;color:#171326}
+.bulk-supplier-close{position:absolute;right:17px;top:12px;border:0;background:transparent;color:#333;font-size:30px}
+.bulk-supplier-modal h2{margin:0 38px 5px 0;font-size:25px;font-weight:900}
+.bulk-supplier-modal>p{margin:0 0 18px;color:#667085;line-height:1.5}
+.bulk-supplier-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:20px 0;padding-bottom:14px;border-bottom:1px solid #eee}
+.bulk-supplier-steps span{padding:9px 5px;border-radius:10px;background:#f5f3f8;color:#777;text-align:center;font-size:11px;font-weight:800}
+.bulk-supplier-steps span.active{background:#f1e8ff;color:#6d28d9}
+.bulk-supplier-modal h3{margin:12px 0 15px;font-size:19px}
+.bulk-supplier-modal label{display:flex;flex-direction:column;gap:7px;margin:12px 0;color:#252033;font-size:13px;font-weight:800}
+.bulk-supplier-modal input,.bulk-supplier-modal select,.bulk-supplier-modal textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid #cfd2dc;border-radius:11px;background:#fff;color:#202033;font-size:14px;outline:none}
+.bulk-supplier-modal input:focus,.bulk-supplier-modal select:focus,.bulk-supplier-modal textarea:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf622}
+.bulk-supplier-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bulk-supplier-description{padding:14px;border-radius:14px;background:#f5edff}
+.bulk-supplier-description small{font-size:11px;font-weight:500;color:#5f5574;line-height:1.45}
+.bulk-supplier-description textarea{min-height:150px;resize:vertical}
+.bulk-supplier-count{text-align:right}
+.bulk-supplier-note{padding:13px;border-radius:12px;background:#f1e8ff;color:#4c1d95!important;font-size:12px;line-height:1.55}
+.bulk-supplier-primary,.bulk-supplier-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:10px 8px 0 0;padding:0 18px;border:0;border-radius:11px;background:#6d28d9;color:#fff;font-weight:850}
+.bulk-supplier-secondary{border:1px solid #d5c7ec;background:#fff;color:#5b21b6}
+.bulk-supplier-review{display:grid;gap:8px;margin:14px 0;padding:16px;border:1px solid #e5d8f7;border-radius:13px;background:#faf7ff;font-size:13px}
+.bulk-supplier-review span{color:#667085}
+.bulk-supplier-review p{white-space:pre-wrap;line-height:1.5}
+.bulk-supplier-message{padding:11px 13px;border-radius:10px;background:#fef3c7;color:#92400e!important;font-size:13px}
+.bulk-market-seller-cta{border:0;cursor:pointer;font-family:inherit}
+@media(max-width:600px){.bulk-supplier-overlay{align-items:flex-end;padding:0}.bulk-supplier-modal{width:100%;max-height:94dvh;padding:22px 17px calc(22px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}.bulk-supplier-modal h2{font-size:21px}.bulk-supplier-two{grid-template-columns:1fr;gap:0}.bulk-supplier-steps span{font-size:9px;padding:8px 3px}}
