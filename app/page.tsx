@@ -3552,10 +3552,10 @@ export default function Home() {
       margin-top:2px!important;
     }
   }
-      `}
 
   /* Location pill temporarily removed from all marketplace product cards. */
   .marketplace-page .smp-v2-seller-location{display:none!important}
+      `}
 </style>
       <footer className="site-footer marketplace-footer-dark">
         <div className="marketplace-footer-inner">
