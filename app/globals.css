@@ -9675,16 +9675,17 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 
 /* Approved supplier Bulk Orders publishing feed */
 .bulk-feed-page{min-height:100vh;background:#f4f5f8;color:#111827;padding-bottom:56px}
-.bulk-feed-topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px max(20px,calc((100vw - 1100px)/2));background:#050505;color:#fff}
-.bulk-feed-back{color:#fff;text-decoration:none;font-weight:750;font-size:13px}
+.bulk-feed-topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:flex-start;gap:24px;padding:14px max(20px,calc((100vw - 1100px)/2));background:#050505;color:#fff}
+.bulk-feed-back{color:#fff;text-decoration:none;font-weight:750;font-size:13px;white-space:nowrap}
 .bulk-feed-topbar>strong{font-size:17px;letter-spacing:.3px}.bulk-feed-topbar>strong span{display:block;font-size:9px;letter-spacing:1.8px;color:#b9a0ff}
-.bulk-feed-create{border:0;border-radius:999px;padding:11px 17px;background:#6824bd;color:#fff;font:800 13px inherit;cursor:pointer}
-.bulk-feed-approved-note{font-size:11px;color:#d9c8ff;font-weight:700}
+.bulk-feed-create{flex:none;border:0;border-radius:13px;padding:0 18px;min-height:46px;background:#075fe5;color:#fff;font:800 13px inherit;cursor:pointer;box-shadow:0 4px 12px #075fe526}
+.bulk-feed-approved-note{font-size:11px;color:#6940a0;font-weight:750;white-space:nowrap}
 .bulk-feed-banner{max-width:1100px;margin:22px auto 0;padding:24px 32px;min-height:122px;border-radius:22px;background:linear-gradient(110deg,#381078,#080513 65%,#21104a);color:#fff;display:flex;align-items:center;gap:22px;overflow:hidden;box-shadow:0 10px 28px #24104420}
 .bulk-feed-banner-icon{font-size:48px}.bulk-feed-banner small{font-size:11px;letter-spacing:2px;color:#d6baff;font-weight:800}.bulk-feed-banner h1{font-size:clamp(28px,5vw,42px);line-height:1;margin:7px 0;font-weight:950;letter-spacing:-1.5px}.bulk-feed-banner p{margin:0;color:#e5d9fa;font-size:13px}.bulk-feed-banner-shoe{margin-left:auto;font-size:64px;filter:grayscale(1)}
-.bulk-feed-tools{max-width:1100px;margin:25px auto 16px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 4px}
-.bulk-feed-tools h2{font-size:22px;margin:0 0 4px;font-weight:900}.bulk-feed-tools p{font-size:13px;color:#697386;margin:0}
-.bulk-feed-tools input{width:min(420px,48%);height:44px;border:1px solid #dce1ea;border-radius:13px;padding:0 15px;background:white;color:#172033;font-size:14px}
+.bulk-feed-section{max-width:1100px;margin:26px auto 16px}
+.bulk-feed-section-heading{padding:0 4px 12px}.bulk-feed-eyebrow{display:block;margin-bottom:5px;color:#6b35a7;font-size:9px;font-weight:900;letter-spacing:1.5px}.bulk-feed-section-heading h2{font-size:22px;line-height:1.2;margin:0 0 4px;font-weight:900;color:#172033}.bulk-feed-section-heading p{font-size:13px;color:#697386;margin:0}
+.bulk-feed-tools{display:flex;align-items:center;gap:10px;padding:0 4px}
+.bulk-feed-tools input{flex:1;min-width:0;height:46px;border:1px solid #dce1ea;border-radius:13px;padding:0 15px;background:white;color:#172033;font-size:14px}
 .bulk-feed-list{max-width:1100px;margin:0 auto;display:grid;gap:22px}
 .bulk-feed-card{overflow:hidden;border:1px solid #e1e4eb;border-radius:20px;background:#fff;box-shadow:0 3px 14px #1720330b}
 .bulk-feed-card-head{display:flex;align-items:center;gap:12px;padding:18px 20px 10px}
@@ -9709,9 +9710,9 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 .bulk-compose-previews{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}.bulk-compose-previews>div{position:relative;aspect-ratio:1;overflow:hidden;border-radius:10px;background:#eee}.bulk-compose-previews img{width:100%;height:100%;object-fit:cover}.bulk-compose-previews button{position:absolute;right:4px;top:4px;width:24px;height:24px;border:0;border-radius:50%;background:#171717d9;color:white;font-size:17px}
 .bulk-compose-publish{width:100%;min-height:48px;margin-top:17px;border:0;border-radius:12px;background:#6824bd;color:#fff;font-size:14px;font-weight:900}.bulk-compose-publish:disabled{opacity:.6;cursor:wait}
 @media(max-width:700px){
- .bulk-feed-topbar{padding:12px 14px;gap:8px}.bulk-feed-back{font-size:11px}.bulk-feed-topbar>strong{font-size:13px}.bulk-feed-create{padding:10px 11px;font-size:11px}.bulk-feed-approved-note{font-size:9px}
+ .bulk-feed-topbar{padding:12px 14px;gap:18px}.bulk-feed-back{font-size:11px}.bulk-feed-topbar>strong{font-size:14px}.bulk-feed-topbar>strong span{font-size:8px}
  .bulk-feed-banner{margin:13px 12px 0;padding:19px 17px;min-height:104px;border-radius:16px;gap:12px}.bulk-feed-banner-icon{font-size:34px}.bulk-feed-banner small{font-size:8px;letter-spacing:1.2px}.bulk-feed-banner h1{font-size:29px}.bulk-feed-banner p{font-size:10px}.bulk-feed-banner-shoe{font-size:42px}
- .bulk-feed-tools{margin:20px 14px 13px;display:grid;gap:12px}.bulk-feed-tools h2{font-size:19px}.bulk-feed-tools p{font-size:11px}.bulk-feed-tools input{width:100%;height:43px}
+ .bulk-feed-section{margin:20px 14px 13px}.bulk-feed-section-heading{padding:0 2px 11px}.bulk-feed-section-heading h2{font-size:20px}.bulk-feed-section-heading p{font-size:11px;line-height:1.45}.bulk-feed-tools{padding:0;gap:8px}.bulk-feed-tools input{height:44px;font-size:12px;padding:0 11px}.bulk-feed-tools .bulk-feed-create{min-height:44px;padding:0 11px;border-radius:12px;font-size:10px;max-width:142px;white-space:normal;line-height:1.2}.bulk-feed-approved-note{font-size:9px;white-space:normal}
  .bulk-feed-list{margin:0 10px;gap:14px}.bulk-feed-card{border-radius:16px}.bulk-feed-card-head{padding:14px 13px 8px;gap:9px}.bulk-feed-avatar{width:42px;height:42px;font-size:17px}.bulk-feed-supplier strong{font-size:13px}.bulk-feed-supplier small{font-size:9px}.bulk-feed-pill{padding:8px 9px;font-size:9px}
  .bulk-feed-caption{padding:5px 14px 9px}.bulk-feed-caption h3{font-size:16px}.bulk-feed-caption p{font-size:12px}.bulk-feed-meta{padding:0 14px 11px;gap:6px}.bulk-feed-meta span,.bulk-feed-meta strong{font-size:9px;padding:5px 8px}
  .bulk-feed-images{padding:0 9px;gap:3px}.bulk-feed-comments{padding:12px 14px 10px}.bulk-feed-actions{padding:12px 14px}.bulk-feed-actions a{font-size:12px}.bulk-feed-actions span{font-size:9px}
