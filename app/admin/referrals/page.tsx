@@ -43,7 +43,7 @@ export default function AdminReferralsPage() {
   const [periodStart, setPeriodStart] = useState("");
   const [periodEnd, setPeriodEnd] = useState("");
   const [references, setReferences] = useState<Record<string, string>>({});
-  const [initialInviteUrl, setInitialInviteUrl] = useState("");
+  const [ownerInviteUrl, setOwnerInviteUrl] = useState("");
   const [platformFeeRate, setPlatformFeeRate] = useState("5");
 
   const loadData = useCallback(async () => {
@@ -126,28 +126,28 @@ export default function AdminReferralsPage() {
     }
   }
 
-  async function createInitialInvite() {
+  async function createOwnerInvite() {
     const client = supabase;
     if (!client) return;
 
-    if (!window.confirm("Create the initial invitation link for your first referral partner?")) {
+    if (!window.confirm("Create or retrieve your permanent owner invitation link? People who register through it will be attributed to you but will not receive referral privileges.")) {
       return;
     }
 
-    setBusy("initial-invite");
+    setBusy("owner-invite");
     setError("");
     setMessage("");
 
-    const { data, error: rpcError } = await client.rpc("admin_create_referral_invite");
+    const { data, error: rpcError } = await client.rpc("admin_get_owner_invitation_code");
 
     if (rpcError) {
       setError(rpcError.message);
     } else if (typeof data !== "string" || !data) {
       setError("The invitation was created, but no token was returned. Refresh and check before creating another.");
     } else {
-      const url = makeInviteUrl(data);
-      setInitialInviteUrl(url);
-      setMessage("Initial invitation link created successfully.");
+      const url = `${window.location.origin}/login?invite=${encodeURIComponent(data)}&source=owner`;
+      setOwnerInviteUrl(url);
+      setMessage("Your permanent owner invitation link is ready.");
     }
 
     setBusy("");
@@ -483,33 +483,32 @@ export default function AdminReferralsPage() {
 
           <div style={styles.invitePanel}>
             <p>
-              <strong>Initial Partner Invitation</strong>
+              <strong>Official Owner Invitation Link</strong>
             </p>
             <p style={styles.muted}>
-              Create this link for your first invited partner. The person who signs up
-              through it becomes eligible to invite their own direct referrals.
+              This permanent link is issued for the SOLE MARKET PH owner only. Android visitors can open it in Chrome to install the app; iPhone visitors will see Safari Add to Home Screen guidance. Every signup through this link is attributed directly to the owner. Invited members do not become referral partners and do not receive their own referral code.
             </p>
             <button
               style={styles.button}
               disabled={busy !== ""}
-              onClick={() => void createInitialInvite()}
+              onClick={() => void createOwnerInvite()}
             >
-              {busy === "initial-invite" ? "Creating..." : "Create Initial Invitation Link"}
+              {busy === "owner-invite" ? "Preparing..." : ownerInviteUrl ? "Refresh Owner Invitation Link" : "Generate Owner Invitation Link"}
             </button>
-            {initialInviteUrl && (
+            {ownerInviteUrl && (
               <div style={styles.inviteLinkBox}>
                 <input
                   type="text"
                   readOnly
-                  value={initialInviteUrl}
+                  value={ownerInviteUrl}
                   onFocus={(e) => e.currentTarget.select()}
                   style={styles.input}
                 />
                 <button
                   style={styles.secondaryButton}
-                  onClick={() => void copyInviteUrl(initialInviteUrl)}
+                  onClick={() => void copyInviteUrl(ownerInviteUrl)}
                 >
-                  Copy Link
+                  Copy Official Link
                 </button>
               </div>
             )}
