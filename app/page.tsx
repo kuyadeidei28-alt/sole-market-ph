@@ -572,9 +572,6 @@ export default function Home() {
                       {sellerMenuProfile.location && <div className="mobile-seller-location-row"><small className="mobile-seller-location"><span aria-hidden="true">📍</span><span>{sellerMenuProfile.location}</span></small></div>}
                       {sellerMenuProfile.verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:10,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>}
                     </section>
-                    <div className="mobile-seller-drawer-heading">
-                      <strong>Seller Dashboard</strong>
-                    </div>
                     {isLoggedIn ? (
                       <nav>
                         <Link href="/dashboard" onClick={() => setShowAccountMenu(false)}><span>▦</span> Seller Dashboard</Link>
