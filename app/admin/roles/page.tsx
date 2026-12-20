@@ -61,19 +61,19 @@ export default function AdminRolesPage() {
   return (
     <main className="roles-page">
       <header className="roles-header">
-        <div><p className="eyebrow">SECURITY & ACCESS CONTROL</p><h1>Admin Roles & Permissions</h1><p className="intro">Review the access levels designed for the SOLE MARKET PH admin team.</p></div>
+        <div><p className="eyebrow">SECURITY & ACCESS CONTROL</p><h1>Admin Access Control</h1><p className="intro">Manage who can access each admin area.</p></div>
         <button type="button" onClick={() => void load(true)} disabled={refreshing}>{refreshing ? "Refreshing..." : "Refresh"}</button>
       </header>
 
       <section className="safety">
-        <strong>Owner protection is active</strong>
-        <span>Admin database access continues to require an approved admin account and AAL2 two-step verification. Role assignment is intentionally locked while the existing admin operations are being migrated to permission-by-permission checks. This prevents a new Moderator or Support account from accidentally inheriting Owner-level access.</span>
+        <strong>🔒 Owner account protected</strong>
+        <span>Only approved admins with two-step verification can enter the Admin Workspace. You can activate or suspend Verification Admin access below. Moderator and Support roles are not yet available.</span>
       </section>
 
       {error && <p className="error" role="alert">{error}</p>}
 
       <section className="panel">
-        <div className="panel-heading"><div><h2>Registered administrators</h2><p>Only accounts already authorized in the admin registry are listed here.</p></div><span className="count">{assignments.length} account{assignments.length === 1 ? "" : "s"}</span></div>
+        <div className="panel-heading"><div><h2>Current admin accounts</h2><p>Check each account status. You can suspend or restore Verification Admin anytime.</p></div><span className="count">{assignments.length} account{assignments.length === 1 ? "" : "s"}</span></div>
         {loading ? <p className="empty">Loading admin roles...</p> : assignments.length === 0 && !error ? <p className="empty">No admin assignments were returned.</p> : (
           <div className="assignment-list">{assignments.map((a) => (
             <article className="assignment" key={a.user_id}>
@@ -114,8 +114,8 @@ export default function AdminRolesPage() {
       </section>
 
       <section className="panel assign-panel">
-        <h2>Add Seller Verification Admin</h2>
-        <p>Enter the email of an existing SOLE MARKET PH account with a confirmed email address. The account will receive access to Seller Verification only and must enable two-step verification before signing in to Admin Workspace.</p>
+        <h2>➕ Add Verification Admin</h2>
+        <p>Enter the email of an existing member with a confirmed email. They will only be able to review Seller Verification and must enable two-step verification.</p>
         <form onSubmit={async (event) => { event.preventDefault(); if (!supabase || !verificationEmail.trim()) return; setAssigning(true); setAssignMessage(""); const { error } = await supabase.rpc("admin_assign_verification_admin", { p_email: verificationEmail.trim() }); setAssigning(false); if (error) { setAssignMessage(error.message); return; } setVerificationEmail(""); setAssignMessage("Verification admin assigned successfully."); await load(true); }}>
           <input type="email" required placeholder="admin@example.com" value={verificationEmail} onChange={event => setVerificationEmail(event.target.value)} />
           <button type="submit" disabled={assigning}>{assigning ? "Adding..." : "Add Verification Admin"}</button>
@@ -148,9 +148,29 @@ export default function AdminRolesPage() {
       </section>
 
       <style jsx>{`
-        .assign-panel>p{font-size:12px;color:#64748b;line-height:1.6}.assign-panel form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.assign-panel input{flex:1;min-width:220px;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font:inherit}.assign-message{font-size:12px;color:#166534}
-        .roles-page{max-width:1200px;margin:0 auto;color:#172033}.roles-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:900;color:#075ce5;margin:0 0 8px}h1{font-size:clamp(24px,3vw,32px);margin:0;font-weight:900;letter-spacing:-.7px}.intro{margin:8px 0 0;color:#64748b;font-size:14px}button{border:0;border-radius:10px;background:#075ce5;color:white;padding:11px 16px;font-weight:800;min-height:42px}button:disabled{opacity:.6}
-        .safety{display:grid;gap:5px;padding:15px 17px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:13px;color:#1e40af;font-size:13px;line-height:1.55;margin-bottom:18px}.safety strong{color:#1d4ed8}.error{padding:13px 15px;border-radius:10px;background:#fff1f2;color:#9f1239}.panel,.role-card,.next{background:white;border:1px solid #e2e8f0;border-radius:15px;padding:18px;margin-bottom:16px}.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panel h2,.role-card h2,.next h2{font-size:17px;margin:0 0 6px;font-weight:850}.panel-heading p,.role-card>p{font-size:12px;color:#64748b;margin:0;line-height:1.5}.count{background:#f1f5f9;border-radius:20px;padding:6px 10px;color:#475569;font-size:11px;font-weight:800}.assignment-list{display:grid;margin-top:14px}.assignment{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #edf1f6;min-width:0}.avatar,.role-mark{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:900}.identity{display:grid;gap:3px;min-width:0;flex:1}.identity strong{font-size:13px}.identity small{font-size:10px;color:#64748b;overflow-wrap:anywhere}.status{font-size:10px;text-transform:uppercase;font-weight:900;border-radius:20px;padding:5px 9px;background:#dcfce7;color:#166534}.status.suspended{background:#fee2e2;color:#991b1b}.assignment-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.access-toggle{font-size:10px;padding:7px 9px;min-height:32px;border-radius:9px;white-space:nowrap}.access-toggle.suspend{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}.access-toggle.restore{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}.role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.role-card{margin:0;min-width:0}.role-mark.owner{background:#dbeafe;color:#1d4ed8}.role-mark.moderator{background:#fef3c7;color:#92400e}.role-mark.support{background:#dcfce7;color:#166534}.role-card h2{margin-top:12px}.permission-list{display:grid;gap:10px;margin:17px 0;min-height:120px}.permission{display:flex;gap:8px;font-size:12px;line-height:1.45;color:#334155}.permission span{color:#15803d;font-weight:900}.role-state{display:inline-block;font-size:9px;font-weight:900;letter-spacing:.8px;color:#64748b;background:#f1f5f9;border-radius:20px;padding:7px 9px}.empty{padding:20px;text-align:center;color:#64748b;font-size:13px}.next{margin-top:16px}.next ol{padding-left:20px;margin:12px 0 0;color:#475569;font-size:13px;line-height:1.8}@media(max-width:800px){.role-grid{grid-template-columns:1fr}.permission-list{min-height:0}.panel,.role-card,.next{padding:15px}}
+.roles-page{max-width:1200px;margin:0 auto;color:#172033;padding-bottom:20px}
+.roles-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:900;color:#6d28a8;margin:0 0 8px}
+h1{font-size:clamp(24px,3vw,32px);margin:0;font-weight:900;letter-spacing:-.7px}
+.intro{margin:8px 0 0;color:#64748b;font-size:14px}
+button{border:0;border-radius:10px;background:#075ce5;color:white;padding:11px 16px;font-weight:800;min-height:42px}button:disabled{opacity:.6}
+.safety{display:grid;gap:5px;padding:13px 15px;border:1px solid #e4d5f4;background:#f8f2ff;border-radius:13px;color:#4c1d75;font-size:13px;line-height:1.5;margin-bottom:14px}.safety strong{color:#6b21a8}
+.error{padding:13px 15px;border-radius:10px;background:#fff1f2;color:#9f1239}
+.panel,.role-card,.next{background:white;border:1px solid #e8e1ef;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 15px rgba(49,20,74,.04)}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.panel h2,.role-card h2,.next h2{font-size:17px;margin:0 0 6px;font-weight:850}
+.panel-heading p,.role-card>p{font-size:12px;color:#64748b;margin:0;line-height:1.5}
+.count{background:#f3eafa;border-radius:20px;padding:6px 10px;color:#6b21a8;font-size:11px;font-weight:800}
+.assignment-list{display:grid;margin-top:14px}.assignment{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #edf1f6;min-width:0}
+.avatar,.role-mark{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:900}
+.identity{display:grid;gap:4px;min-width:0;flex:1}.identity strong{font-size:14px}.identity small{font-size:10px;color:#64748b;overflow-wrap:anywhere}
+.status{font-size:10px;text-transform:uppercase;font-weight:900;border-radius:20px;padding:6px 10px;background:#dcfce7;color:#166534}.status.suspended{background:#fee2e2;color:#991b1b}
+.assignment-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.access-toggle{font-size:11px;padding:9px 11px;min-height:36px;border-radius:10px;white-space:nowrap}.access-toggle.suspend{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}.access-toggle.restore{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.assign-panel>p{font-size:13px;color:#64748b;line-height:1.55}.assign-panel form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.assign-panel input{flex:1;min-width:220px;border:1px solid #cbd5e1;border-radius:11px;padding:12px;font:inherit}.assign-message{font-size:12px;color:#166534}
+.role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.role-card{margin:0;min-width:0}.role-mark.owner{background:#dbeafe;color:#1d4ed8}.role-mark.moderator{background:#fef3c7;color:#92400e}.role-mark.support{background:#dcfce7;color:#166534}.role-card h2{margin-top:10px}
+.permission-list{display:grid;gap:9px;margin:14px 0;min-height:0}.permission{display:flex;gap:8px;font-size:12px;line-height:1.45;color:#334155}.permission span{color:#15803d;font-weight:900}
+.role-state{display:inline-block;font-size:9px;font-weight:900;letter-spacing:.5px;color:#64748b;background:#f1f5f9;border-radius:20px;padding:7px 9px}.empty{padding:20px;text-align:center;color:#64748b;font-size:13px}.next{margin-top:14px}.next ol{padding-left:20px;margin:12px 0 0;color:#475569;font-size:13px;line-height:1.8}
+@media(max-width:680px){.roles-page{padding:0 12px 20px}.roles-header{align-items:stretch;gap:12px;margin-bottom:12px}.roles-header h1{font-size:25px;line-height:1.15}.roles-header .intro{font-size:13px}.roles-header>button{width:100%;min-height:44px}.safety{font-size:12px;padding:12px 13px;margin-bottom:12px}.panel,.role-card,.next{padding:15px;border-radius:15px;margin-bottom:12px}.panel-heading{align-items:flex-start}.panel-heading>div{min-width:0;flex:1}.panel-heading p{font-size:11px}.assignment{display:grid;grid-template-columns:42px minmax(0,1fr);gap:9px 11px;padding:13px 0}.identity small{font-size:10px;line-height:1.35}.assignment-controls{grid-column:2;justify-content:flex-start;align-items:center}.access-toggle{min-height:38px;font-size:11px;padding:9px 12px}.assign-panel>p{font-size:12px;margin:8px 0 12px}.assign-panel form{display:grid;grid-template-columns:1fr;gap:9px}.assign-panel input{width:100%;min-width:0;box-sizing:border-box;min-height:46px;font-size:14px}.assign-panel form button{width:100%;min-height:46px}.role-grid{grid-template-columns:1fr;gap:10px}.role-card{padding:15px}.permission-list{gap:8px;margin:12px 0}.permission{font-size:12px}.role-state{font-size:9px}.next ol{font-size:12px;line-height:1.65}}
       `}</style>
     </main>
   );
