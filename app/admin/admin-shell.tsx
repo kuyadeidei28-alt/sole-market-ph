@@ -30,10 +30,11 @@ const desktopGroups = [
   ]},
 ];
 const mobileItems = [
-  { href: "/admin", label: "Dashboard", short: "Home", icon: "⌂" },
+  { href: "/admin", label: "Dashboard", short: "Dashboard", icon: "⌂" },
   { href: "/admin/verifications", label: "Seller Verifications", short: "Verify", icon: "✓" },
-  { href: "/admin/reports", label: "Reports & Activity", short: "Activity", icon: "⚑" },
-  { href: "/admin/referrals", label: "Partners & Referrals", short: "Referrals", icon: "↗" },
+  { href: "/admin#pending-products", label: "Product Reviews", short: "Listings", icon: "▣" },
+  { href: "/admin/reports", label: "Reports & Activity", short: "Reports", icon: "⚑" },
+  { href: "/admin/roles", label: "More admin tools", short: "More", icon: "•••" },
 ];
 
 type BeforeInstallPromptEvent = Event & {
@@ -167,7 +168,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       )}
       <div className="admin-main">
         <header className="admin-topbar">
-          <div className="admin-topbar-title"><span className="admin-topbar-eyebrow">SOLE MARKET PH</span><strong>Management Console</strong></div>
+          <div className="admin-topbar-title"><span className="admin-topbar-mark">SM</span><span className="admin-topbar-copy"><span className="admin-topbar-eyebrow">SOLE MARKET PH</span><strong>Admin Workspace</strong></span></div>
           <div className="admin-topbar-actions"><span className="admin-secure-label"><i /> Secure admin access</span><Link href={adminRole === "verification" ? "/admin/verifications" : "/admin"}>{adminRole === "verification" ? "Seller Verification" : "Dashboard"}</Link></div>
         </header>
         {showActivityTabs && <nav className="admin-activity-tabs" aria-label="Activity sections">
@@ -372,6 +373,43 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           .admin-mobile-nav a{min-width:70px!important;flex:1 1 0!important;padding:7px 2px!important}
           .admin-mobile-nav a small{font-size:9px!important}
         }
+
+        .admin-app{--admin-purple:#7024ad;--admin-purple-deep:#2a1044;--admin-ink:#211632;--admin-muted:#756a82;--admin-line:#e9e1f1;background:#f7f5fa;color:var(--admin-ink)}
+        .admin-sidebar{background:linear-gradient(180deg,#241039 0%,#170b25 100%);border-right:1px solid #3b2450}
+        .admin-brand-mark{background:linear-gradient(145deg,#a855f7,#6d28d9);box-shadow:0 8px 20px #7e22ce55}
+        .admin-nav-label{color:#a995bc}
+        .admin-nav a.active{background:linear-gradient(100deg,#6d28d9,#9333ea);box-shadow:0 8px 20px #7e22ce33}
+        .admin-topbar{background:rgba(255,255,255,.97);border-bottom-color:#e9e1f1}
+        .admin-topbar-title{display:flex;align-items:center;gap:10px}
+        .admin-topbar-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#a855f7,#6d28d9);color:white;font-size:12px;font-weight:950;letter-spacing:-.5px}
+        .admin-topbar-copy{display:grid;gap:2px}
+        .admin-topbar-eyebrow{color:#7c3aed}
+        .admin-topbar-copy strong{font-size:15px;color:#241333}
+        .admin-topbar-actions a{color:#6d28d9}
+        .admin-mobile-nav{background:rgba(255,255,255,.97);border-top:1px solid #e9e1f1;box-shadow:0 -8px 25px rgba(41,20,61,.08);backdrop-filter:blur(14px)}
+        .admin-mobile-nav a{min-width:0!important;flex:1 1 0!important;border-radius:12px;color:#7a7183}
+        .admin-mobile-nav a.active{background:#f2eaff;color:#6d28d9}
+        .admin-mobile-nav a span{font-size:18px}
+        .admin-mobile-nav a small{font-size:9px;letter-spacing:.1px}
+        .admin-content{max-width:1500px}
+        .admin-content .panel,.admin-content .card{border-color:#e9e1f1;box-shadow:0 6px 22px rgba(43,20,65,.045)}
+        .admin-content input:focus,.admin-content select:focus,.admin-content textarea:focus{outline:3px solid #f0e7ff;border-color:#a78bfa}
+        .admin-content a{color:#6d28d9}
+        .admin-content button:focus-visible,.admin-content a:focus-visible{outline:3px solid #c4a4ed;outline-offset:2px}
+        @media(max-width:680px){
+          .admin-topbar{height:68px;padding:0 13px}
+          .admin-topbar-mark{width:35px;height:35px;flex:0 0 35px}
+          .admin-topbar-copy strong{font-size:14px}
+          .admin-secure-label{font-size:9px}
+          .admin-topbar-actions{gap:8px}
+          .admin-topbar-actions a{font-size:10px}
+          .admin-content{padding:16px 12px 32px}
+          .admin-mobile-nav{padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+          .admin-mobile-nav a{min-width:0!important;flex:1 1 0!important;padding:7px 1px!important;gap:4px}
+          .admin-mobile-nav a span{font-size:17px;line-height:20px}
+          .admin-mobile-nav a small{font-size:9px!important}
+        }
+
       `}</style>
     </div>
   );
