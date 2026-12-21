@@ -346,10 +346,7 @@ export default function BulkOrdersPage() {
               touchStartX.current = null;
             }}>
             <img src={photoViewer.images[photoViewer.index]} alt={photoViewer.title + " photo " + (photoViewer.index + 1)} />
-            {photoViewer.images.length > 1 && <>
-              <button type="button" className="bulk-photo-viewer-nav prev" onClick={() => setPhotoViewer(current => current ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length } : null)} aria-label="Previous photo">‹</button>
-              <button type="button" className="bulk-photo-viewer-nav next" onClick={() => setPhotoViewer(current => current ? { ...current, index: (current.index + 1) % current.images.length } : null)} aria-label="Next photo">›</button>
-            </>}
+
           </div>
           {photoViewer.images.length > 1 && <div className="bulk-photo-viewer-thumbs">{photoViewer.images.map((url, index) => <button type="button" key={url} className={index === photoViewer.index ? "active" : ""} onClick={() => setPhotoViewer(current => current ? { ...current, index } : null)} aria-label={"Show photo " + (index + 1)}><img src={url} alt="" /></button>)}</div>}
         </div>
