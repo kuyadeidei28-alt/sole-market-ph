@@ -132,6 +132,7 @@ export default function BulkOrdersPage() {
   const [photoViewer, setPhotoViewer] = useState<{ images: string[]; index: number; title: string } | null>(null);
   const [openActionsPostId, setOpenActionsPostId] = useState<string | null>(null);
   const [editingPost, setEditingPost] = useState<BulkPost | null>(null);
+  const [editingMode, setEditingMode] = useState<"listing" | "photos" | null>(null);
   const [editDraft, setEditDraft] = useState({ product_title: "", caption: "", brand: "", price_from: "", minimum_order_qty: "1", fulfillment_type: "on_hand" as "on_hand" | "pre_order" });
   const [editPhotoItems, setEditPhotoItems] = useState<{ url: string; file?: File }[]>([]);
   const [listingActionBusy, setListingActionBusy] = useState(false);
@@ -230,6 +231,7 @@ export default function BulkOrdersPage() {
     if (!userId || post.supplier_id !== userId) return;
     setOpenActionsPostId(null);
     setEditingPost(post);
+    setEditingMode("listing");
     setEditDraft({
       product_title: post.product_title || "",
       caption: post.caption || "",
@@ -244,6 +246,7 @@ export default function BulkOrdersPage() {
     if (!userId || post.supplier_id !== userId) return;
     setOpenActionsPostId(null);
     setEditingPost(post);
+    setEditingMode("photos");
     setEditPhotoItems((post.image_urls || []).slice(0, 10).map(url => ({ url })));
   }
 
@@ -279,7 +282,7 @@ export default function BulkOrdersPage() {
       }).eq("id", editingPost.id).eq("supplier_id", userId).select("*").single();
       if (error) throw error;
       setPosts(current => current.map(item => item.id === editingPost.id ? { ...item, ...(data as BulkPost) } : item));
-      setEditingPost(null);
+      setEditingPost(null); setEditingMode(null);
     } catch (error) {
       setPageError(error instanceof Error ? error.message : "Unable to update this listing.");
     } finally {
@@ -482,8 +485,8 @@ export default function BulkOrdersPage() {
 
       {editingPost && <div className="bulk-owner-edit-overlay" onMouseDown={event => { if (event.target === event.currentTarget && !listingActionBusy) setEditingPost(null); }}>
         <section className="bulk-owner-edit-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-owner-edit-title">
-          <div className="bulk-owner-edit-head"><div><small>MANAGE YOUR BULK ORDER</small><h2 id="bulk-owner-edit-title">{editPhotoItems.length || editingPost.image_urls?.length ? "Edit Photos / Listing" : "Edit Listing"}</h2></div><button type="button" onClick={() => setEditingPost(null)} disabled={listingActionBusy} aria-label="Close">×</button></div>
-          {editPhotoItems.length > 0 || (editingPost && openActionsPostId === null && false) ? <>
+          <div className="bulk-owner-edit-head"><div><small>MANAGE YOUR BULK ORDER</small><h2 id="bulk-owner-edit-title">{editingMode === "photos" ? "Edit Photos" : "Edit Listing"}</h2></div><button type="button" onClick={() => setEditingPost(null)} disabled={listingActionBusy} aria-label="Close">×</button></div>
+          {editingMode === "photos" ? <>
             <p className="bulk-owner-edit-help">Add or remove photos. Changes will appear on this listing after saving.</p>
             <div className="bulk-owner-photo-grid">{editPhotoItems.map((item, index) => <div key={item.url}><img src={item.url} alt={"Product photo " + (index + 1)} /><button type="button" onClick={() => setEditPhotoItems(current => current.filter((_, i) => i !== index))} aria-label={"Remove photo " + (index + 1)}>×</button></div>)}</div>
             <input ref={editPhotoInput} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={event => addEditPhotos(event.target.files)} />
