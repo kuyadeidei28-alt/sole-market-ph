@@ -34,6 +34,7 @@ export default function BulkOrdersPage() {
   const [userId, setUserId] = useState<string | null>(null);
   const [supplierApproved, setSupplierApproved] = useState(false);
   const [supplierName, setSupplierName] = useState("");
+  const [supplierAvatarUrl, setSupplierAvatarUrl] = useState<string | null>(null);
   const [supplierContactUrl, setSupplierContactUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [pageError, setPageError] = useState("");
@@ -69,12 +70,22 @@ export default function BulkOrdersPage() {
         console.error("Bulk supplier approval lookup failed:", applicationError);
         setPageError("We couldn't verify your supplier approval. Please refresh or contact support. (" + applicationError.message + ")");
       }
+      const { data: sellerProfile, error: sellerProfileError } = await supabase.from("profiles")
+        .select("display_name,avatar_url")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (sellerProfileError) {
+        console.error("Seller profile lookup failed for Bulk Orders:", sellerProfileError);
+        setPageError("We couldn't load your Seller Profile. Please refresh and try again.");
+      }
       setSupplierApproved(!applicationError && !!application);
-      setSupplierName(application?.contact_person || "");
+      setSupplierName(sellerProfile?.display_name?.trim() || "");
+      setSupplierAvatarUrl(sellerProfile?.avatar_url || null);
       setSupplierContactUrl(application?.facebook_url || application?.instagram_url || application?.other_store_url || null);
     } else {
       setSupplierApproved(false);
       setSupplierName("");
+      setSupplierAvatarUrl(null);
       setSupplierContactUrl(null);
     }
     if (error) setPageError(error.message);
@@ -82,7 +93,7 @@ export default function BulkOrdersPage() {
     if (rows.length) {
       const supplierIds = Array.from(new Set(rows.map(post => post.supplier_id).filter(Boolean)));
       const [{ data: supplierProfiles, error: supplierProfilesError }, { data: publicContacts, error: publicContactsError }] = await Promise.all([
-        supabase.from("profiles").select("id,avatar_url,location").in("id", supplierIds),
+        supabase.from("profiles").select("id,display_name,avatar_url,location").in("id", supplierIds),
         supabase.rpc("public_seller_avatars", { p_seller_ids: supplierIds })
       ]);
       if (publicContactsError) console.warn("Could not load seller contact options for Bulk Orders:", publicContactsError);
@@ -106,7 +117,8 @@ export default function BulkOrdersPage() {
         const contact = contactBySeller.get(post.supplier_id);
         return {
           ...post,
-          supplier_avatar_url: post.supplier_avatar_url || profile?.avatar_url || null,
+          supplier_name: profile?.display_name?.trim() || post.supplier_name,
+          supplier_avatar_url: profile?.avatar_url || post.supplier_avatar_url || null,
           supplier_location: profile?.location || null,
           supplier_messenger_url: contact?.messenger_url || null,
           supplier_contact_phone: contact?.contact_phone || null,
@@ -213,7 +225,8 @@ export default function BulkOrdersPage() {
       }
       const { error } = await supabase.from("bulk_order_posts").insert({
         supplier_id: userId,
-        supplier_name: supplierName || "Approved Supplier",
+        supplier_name: supplierName || "Marketplace Seller",
+        supplier_avatar_url: supplierAvatarUrl,
         supplier_contact_url: supplierContactUrl,
         caption: caption.trim(),
         product_title: productTitle.trim(),
