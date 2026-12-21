@@ -321,7 +321,7 @@ export default function BulkOrdersPage() {
   async function copyBulkOrderLink(post: BulkPost) {
     if (!userId || post.supplier_id !== userId) return;
     setOpenActionsPostId(null);
-    const url = new URL("/bulk-orders#bulk-order-" + encodeURIComponent(post.id), window.location.origin).toString();
+    const url = new URL("/bulk-orders#bulk-supplier-" + encodeURIComponent(post.supplier_id), window.location.origin).toString();
     try {
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
       else {
@@ -411,7 +411,7 @@ export default function BulkOrdersPage() {
             const post = sellerPosts[activeIndex];
             const seller = sellerPosts[0];
             return (
-              <article className="bulk-feed-card" id={"bulk-order-" + post.id} key={group.supplierId}>
+              <article className="bulk-feed-card" id={"bulk-supplier-" + group.supplierId} key={group.supplierId}>
                 <div className="bulk-feed-card-head">
                   <div className="bulk-feed-avatar">{seller.supplier_avatar_url ? <img src={seller.supplier_avatar_url} alt={seller.supplier_name + " profile"} /> : seller.supplier_name.trim().slice(0, 1).toUpperCase()}</div>
                   <div className="bulk-feed-supplier"><strong>{seller.supplier_name} <span className="bulk-feed-verified">✦</span></strong><small>{seller.supplier_location ? "📍 " + seller.supplier_location.split(",").map((part: string) => part.trim()).filter(Boolean).slice(-2).join(", ") : "📍 Location not set"}</small></div>
