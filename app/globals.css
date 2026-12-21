@@ -10078,3 +10078,9 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 .bulk-feed-contact-dismiss{position:fixed!important;inset:0!important;z-index:29!important;width:100vw!important;height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;opacity:1!important;cursor:default!important;appearance:none!important;-webkit-appearance:none!important}
 @keyframes bulkContactPop{from{opacity:0;transform:translateY(5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.bulk-feed-contact-popover{right:0;width:min(260px,calc(100vw - 34px))}.bulk-feed-contact-popover strong{font-size:12px}}
+
+/* Bulk Orders: keep a simple return link and remove the decorative page headings. */
+.bulk-feed-topbar{position:static;justify-content:flex-start;min-height:54px;padding:12px max(20px,calc((100vw - 1100px)/2));background:transparent;color:#172033;border:0;box-shadow:none}
+.bulk-feed-back{color:#075fe5;text-decoration:none;font-weight:800;font-size:14px;white-space:nowrap}
+.bulk-feed-section{margin:8px auto 16px}
+@media(max-width:700px){.bulk-feed-topbar{min-height:48px;padding:10px 16px}.bulk-feed-section{margin:8px auto 14px}}
