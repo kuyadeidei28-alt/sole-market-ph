@@ -403,20 +403,22 @@ export default function BulkOrdersPage() {
 
   return (
     <main className="bulk-feed-page">
-      <header className="bulk-feed-topbar">
-        <Link className="bulk-feed-brand" href="/" aria-label="Sole Market PH home">
-          <img src="/sole-market-logo.svg" alt="Sole Market PH logo" />
-          <span>SOLE MARKET <b>PH</b></span>
-        </Link>
-        <div className="bulk-feed-header-actions">
-          <button type="button" className="bulk-feed-header-action" onClick={() => {
-            if (!userId) { window.location.href = "/login?next=/bulk-orders"; return; }
-            if (!supplierApproved) { setPageError("Only approved suppliers can publish Bulk Orders."); return; }
-            setShowComposer(true);
-          }}>＋ Create Bulk Order</button>
-          <Link className="bulk-feed-profile-link" href="/seller" aria-label="Open seller profile">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
+      <header className="site-header bulk-feed-topbar">
+        <div className="header-inner">
+          <Link className="brand" href="/" aria-label="Sole Market PH home">
+            <img className="brand-mark-image" src="/sole-market-logo.svg" alt="Sole Market PH logo" />
+            <span>SOLE MARKET <b>PH</b></span>
           </Link>
+          <div className="header-actions">
+            <button type="button" className="btn bulk-feed-header-action" onClick={() => {
+              if (!userId) { window.location.href = "/login?next=/bulk-orders"; return; }
+              if (!supplierApproved) { setPageError("Only approved suppliers can publish Bulk Orders."); return; }
+              setShowComposer(true);
+            }}>＋ Create Bulk Order</button>
+            <Link className="profile-link bulk-feed-profile-link" href="/seller" aria-label="Open seller profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
+            </Link>
+          </div>
         </div>
       </header>
       <div className="bulk-feed-back-row"><Link className="bulk-feed-back" href="/">← Back to Marketplace</Link></div>
