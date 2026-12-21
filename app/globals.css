@@ -8582,6 +8582,89 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
 }
 
 
+/* Desktop account menu: mirror the mobile seller dashboard panel without changing mobile layout. */
+@media (min-width:701px) {
+  .mobile-seller-drawer-backdrop {
+    display:block !important;
+    position:fixed !important;
+    inset:82px 0 0 0 !important;
+    z-index:11990 !important;
+    width:100vw !important;
+    height:calc(100dvh - 82px) !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:rgba(15,23,42,.22) !important;
+    box-shadow:none !important;
+  }
+  .mobile-seller-drawer {
+    display:block !important;
+    position:fixed !important;
+    z-index:12000 !important;
+    top:82px !important;
+    right:clamp(24px, calc((100vw - 1480px)/2), 84px) !important;
+    bottom:24px !important;
+    width:380px !important;
+    min-width:0 !important;
+    max-width:min(380px, calc(100vw - 48px)) !important;
+    overflow-y:auto !important;
+    padding:18px 14px 24px !important;
+    box-sizing:border-box !important;
+    border-radius:22px !important;
+    background:#fff !important;
+    box-shadow:0 18px 50px rgba(15,23,42,.2) !important;
+    animation:sellerDrawerIn .22s ease-out both;
+  }
+  .mobile-seller-drawer-profile {
+    position:relative !important;
+    display:flex !important;
+    align-items:center !important;
+    gap:14px !important;
+    min-height:150px !important;
+    margin:0 0 18px !important;
+    padding:22px 18px !important;
+    overflow:hidden !important;
+    box-sizing:border-box !important;
+    border-radius:22px !important;
+    color:#fff !important;
+    background:radial-gradient(circle at 12% 0%,#b946e7 0,#5c13a7 40%,#17052f 100%) !important;
+  }
+  .mobile-seller-drawer-avatar {
+    display:grid !important;
+    flex:0 0 66px !important;
+    place-items:center !important;
+    width:66px !important;
+    height:66px !important;
+    overflow:hidden !important;
+    border:3px solid #fff !important;
+    border-radius:50% !important;
+    background:#111 !important;
+    color:#fff !important;
+    font-size:24px !important;
+    font-weight:900 !important;
+  }
+  .mobile-seller-drawer-avatar img { width:100% !important;height:100% !important;object-fit:cover !important; }
+  .mobile-seller-drawer-profile-copy { position:relative !important;z-index:1 !important;display:flex !important;flex-direction:column !important;align-items:flex-start !important;min-width:0 !important;gap:6px !important; }
+  .mobile-seller-drawer-profile-copy>span { color:#e9d5ff !important;font-size:11px !important;font-weight:800 !important;letter-spacing:1.2px !important; }
+  .mobile-seller-drawer-profile-copy>strong { max-width:100% !important;color:#fff !important;font-size:18px !important;line-height:1.2 !important;font-weight:900 !important;overflow-wrap:anywhere !important; }
+  .mobile-seller-approved { position:absolute !important;top:14px !important;right:14px !important;display:inline-flex !important;align-items:center !important;padding:5px 9px !important;border-radius:20px !important;background:#16b94b !important;color:#fff !important;font-size:10px !important;line-height:1 !important;white-space:nowrap !important; }
+  .mobile-seller-location-row { flex:0 0 100% !important;width:100% !important;margin:8px 0 0 80px !important; }
+  .mobile-seller-location { color:#f3e8ff !important;font-size:13px !important;line-height:1.4 !important; }
+  .mobile-seller-drawer nav { display:flex !important;flex-direction:column !important;gap:4px !important; }
+  .mobile-seller-drawer nav a,.mobile-seller-drawer nav button {
+    display:flex !important;align-items:center !important;gap:12px !important;width:100% !important;min-height:48px !important;
+    padding:8px 10px !important;border:0 !important;border-radius:12px !important;background:transparent !important;
+    color:#263244 !important;font:700 14px/1.25 inherit !important;text-align:left !important;text-decoration:none !important;box-sizing:border-box !important;
+  }
+  .mobile-seller-drawer nav a span,.mobile-seller-drawer nav button span {
+    display:grid !important;place-items:center !important;flex:0 0 38px !important;width:38px !important;height:38px !important;
+    border-radius:12px !important;background:#f2eaff !important;color:#7626cf !important;font-size:19px !important;font-weight:900 !important;
+  }
+  .mobile-seller-drawer nav a:hover,.mobile-seller-drawer nav button:hover { background:#f7f2fc !important; }
+  .mobile-seller-drawer-divider { height:1px !important;margin:12px 0 !important;background:#e6e8ee !important; }
+}
+ 
 /* Referral application form: mobile-first alignment and consistent field sizing */
 .referral-dashboard-panel .referral-invite-card{
   display:flex;
