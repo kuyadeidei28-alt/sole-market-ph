@@ -424,7 +424,7 @@ export default function BulkOrdersPage() {
         <nav className="bulk-social-tabs" aria-label="Bulk Orders sections">
           <button type="button" className={feedTab === "news" ? "active" : ""} onClick={() => setFeedTab("news")}><span aria-hidden="true">▤</span><b>News Feed</b></button>
           <button type="button" className={feedTab === "mine" ? "active" : ""} onClick={() => setFeedTab("mine")}><span aria-hidden="true">♙</span><b>My Feed</b></button>
-          <Link href="/bulk-orders/chat" className="bulk-social-chat-link"><span aria-hidden="true">▢</span><b>Chat Box</b>{unreadChatCount > 0 && <em>{unreadChatCount > 99 ? "99+" : unreadChatCount}</em>}</Link>
+          <Link href="/bulk-orders/chat" className="bulk-social-chat-link"><span aria-hidden="true">▢</span><b>Sole Talk</b>{unreadChatCount > 0 && <em>{unreadChatCount > 99 ? "99+" : unreadChatCount}</em>}</Link>
         </nav>
       </section>
 
@@ -451,7 +451,7 @@ export default function BulkOrdersPage() {
                   <div className="bulk-feed-avatar">{seller.supplier_avatar_url ? <img src={seller.supplier_avatar_url} alt={seller.supplier_name + " profile"} /> : seller.supplier_name.trim().slice(0, 1).toUpperCase()}</div>
                   <div className="bulk-feed-supplier"><strong>{seller.supplier_name} <span className="bulk-feed-verified">✦</span></strong><small>{seller.supplier_location ? "📍 " + seller.supplier_location.split(",").map((part: string) => part.trim()).filter(Boolean).slice(-2).join(", ") : "📍 Location not set"}</small></div>
                   <div className="bulk-feed-card-head-actions">
-                    <span className="bulk-feed-pill">▦ BULK ORDER</span>
+                    <Link href={userId && userId !== post.supplier_id ? "/bulk-orders/chat?seller=" + encodeURIComponent(post.supplier_id) : "/login?next=/bulk-orders/chat"} className="bulk-feed-pill bulk-feed-talk-link" aria-label={"Sole Talk with " + seller.supplier_name}><span aria-hidden="true">◉</span> Sole Talk</Link>
                     {userId === post.supplier_id && <div className="bulk-feed-owner-actions">
                       <button type="button" className="bulk-feed-owner-menu-trigger" aria-label="Manage listing" aria-expanded={openActionsPostId === post.id} onClick={() => setOpenActionsPostId(current => current === post.id ? null : post.id)}>⋮</button>
                       {openActionsPostId === post.id && <><button type="button" className="bulk-feed-menu-backdrop" aria-label="Close listing menu" onClick={() => setOpenActionsPostId(null)} /><div className="bulk-feed-owner-menu" role="menu">
