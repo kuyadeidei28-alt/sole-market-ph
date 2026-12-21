@@ -94,6 +94,46 @@ export default function BulkOrdersPage() {
     return posts.filter(post => [post.product_title, post.brand || "", post.caption, post.supplier_name].join(" ").toLowerCase().includes(term));
   }, [posts, search]);
 
+  // Keep each supplier's listings together so their seller details appear only once.
+  const supplierGroups = useMemo(() => {
+    const groups = new Map<string, BulkPost[]>();
+    filteredPosts.forEach(post => {
+      const key = post.supplier_id || post.supplier_name.trim().toLowerCase();
+      const current = groups.get(key) || [];
+      current.push(post);
+      groups.set(key, current);
+    });
+    return Array.from(groups.entries()).map(([supplierId, supplierPosts]) => ({ supplierId, posts: supplierPosts }));
+  }, [filteredPosts]);
+
+  const [activePostIndexes, setActivePostIndexes] = useState<Record<string, number>>({});
+  const [autoPaused, setAutoPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  // Advance each supplier's product carousel automatically; pause during direct interaction.
+  useEffect(() => {
+    if (autoPaused || supplierGroups.length === 0) return;
+    const timer = window.setInterval(() => {
+      setActivePostIndexes(current => {
+        const next = { ...current };
+        supplierGroups.forEach(group => {
+          if (group.posts.length > 1) {
+            next[group.supplierId] = ((current[group.supplierId] || 0) + 1) % group.posts.length;
+          }
+        });
+        return next;
+      });
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [autoPaused, supplierGroups]);
+
+  function changeSupplierPost(supplierId: string, total: number, direction: -1 | 1) {
+    setActivePostIndexes(current => {
+      const index = current[supplierId] || 0;
+      return { ...current, [supplierId]: (index + direction + total) % total };
+    });
+  }
+
   function addPhotos(files: FileList | null) {
     if (!files) return;
     const incoming = Array.from(files);
@@ -190,31 +230,66 @@ export default function BulkOrdersPage() {
         <div className="bulk-feed-empty"><div>▦</div><h3>{search ? "No matching bulk orders" : "No bulk offers posted yet"}</h3><p>{supplierApproved ? "You’re approved. Start by publishing your first wholesale offer." : "Approved supplier offers will appear here."}</p>{supplierApproved && <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create your first post</button>}</div>
       ) : (
         <section className="bulk-feed-list">
-          {filteredPosts.map(post => (
-            <article className="bulk-feed-card" key={post.id}>
-              <div className="bulk-feed-card-head">
-                <div className="bulk-feed-avatar">{post.supplier_name.trim().slice(0, 1).toUpperCase()}</div>
-                <div className="bulk-feed-supplier"><strong>{post.supplier_name} <span className="bulk-feed-verified">✦</span></strong><small>{new Date(post.created_at).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" })} · Approved Supplier</small></div>
-                <span className="bulk-feed-pill">▦ BULK ORDER</span>
-              </div>
-              <div className="bulk-feed-caption"><h3>{post.product_title}</h3><p>{post.caption}</p></div>
-              <div className="bulk-feed-meta">
-                {post.brand && <span>{post.brand}</span>}
-                <span>{post.fulfillment_type === "on_hand" ? "On-hand & Ready to Ship" : "Pre-order"}</span>
-                <span>Minimum order: {post.minimum_order_qty} pair(s)</span>
-                {post.price_from !== null && <strong>From ₱{Number(post.price_from).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>}
-              </div>
-              <div className={post.image_urls.length === 1 ? "bulk-feed-images single" : "bulk-feed-images"}>
-                {post.image_urls.slice(0, 10).map((url, index) => <a href={url} target="_blank" rel="noreferrer" key={url}><img src={url} alt={post.product_title + " photo " + (index + 1)} loading="lazy" /></a>)}
-              </div>
-              <div className="bulk-feed-comments">
-                <strong>{(comments[post.id] || []).length} Comments</strong>
-                {(comments[post.id] || []).map(comment => <div className="bulk-feed-comment" key={comment.id}><b>{comment.author_name}</b><span>{comment.body}</span></div>)}
-                <div className="bulk-feed-comment-form"><input value={commentDrafts[post.id] || ""} onChange={event => setCommentDrafts(current => ({ ...current, [post.id]: event.target.value }))} placeholder={userId ? "Write a comment…" : "Log in to comment"} onKeyDown={event => { if (event.key === "Enter") void submitComment(post.id); }} /><button onClick={() => void submitComment(post.id)}>Comment</button></div>
-              </div>
-              <div className="bulk-feed-actions">{post.supplier_contact_url ? <a href={post.supplier_contact_url} target="_blank" rel="noreferrer">Contact Supplier ↗</a> : <span>Supplier contact link unavailable</span>}<span>Comments only · No public phone numbers</span></div>
-            </article>
-          ))}
+          {supplierGroups.map(group => {
+            const sellerPosts = group.posts;
+            const activeIndex = Math.min(activePostIndexes[group.supplierId] || 0, sellerPosts.length - 1);
+            const post = sellerPosts[activeIndex];
+            const seller = sellerPosts[0];
+            return (
+              <article className="bulk-feed-card" key={group.supplierId}>
+                <div className="bulk-feed-card-head">
+                  <div className="bulk-feed-avatar">{seller.supplier_name.trim().slice(0, 1).toUpperCase()}</div>
+                  <div className="bulk-feed-supplier"><strong>{seller.supplier_name} <span className="bulk-feed-verified">✦</span></strong><small>{new Date(seller.created_at).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" })} · Approved Supplier</small></div>
+                  <span className="bulk-feed-pill">▦ BULK ORDER</span>
+                </div>
+
+                {sellerPosts.length > 1 && (
+                  <div className="bulk-feed-carousel-status" aria-label={seller.supplier_name + " product posts"}>
+                    <div className="bulk-feed-progress"><span style={{width: ((activeIndex + 1) / sellerPosts.length * 100) + "%"}} /></div>
+                    <span aria-live="polite">Post {activeIndex + 1} of {sellerPosts.length}</span>
+                    <div className="bulk-feed-dots">{sellerPosts.map((item, index) => <button key={item.id} type="button" className={index === activeIndex ? "active" : ""} onClick={() => setActivePostIndexes(current => ({...current, [group.supplierId]: index}))} aria-label={"Show post " + (index + 1)} />)}</div>
+                  </div>
+                )}
+
+                <div
+                  key={post.id}
+                  onTouchStart={event => { setAutoPaused(true); touchStartX.current = event.touches[0]?.clientX ?? null; }}
+                  onTouchEnd={event => {
+                    if (touchStartX.current === null || sellerPosts.length < 2) return;
+                    const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+                    if (Math.abs(delta) > 45) changeSupplierPost(group.supplierId, sellerPosts.length, delta < 0 ? 1 : -1);
+                    touchStartX.current = null;
+                    setAutoPaused(false);
+                  }}
+                >
+                  <div className="bulk-feed-caption"><h3>{post.product_title}</h3><p>{post.caption}</p></div>
+                  <div className="bulk-feed-meta">
+                    {post.brand && <span>{post.brand}</span>}
+                    <span>{post.fulfillment_type === "on_hand" ? "On-hand & Ready to Ship" : "Pre-order"}</span>
+                    <span>Minimum order: {post.minimum_order_qty} pair(s)</span>
+                    {post.price_from !== null && <strong>From ₱{Number(post.price_from).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>}
+                  </div>
+                  <div className={sellerPosts.length > 1 ? "bulk-feed-media-peek" : "bulk-feed-media-peek single-post"}>
+                    <div className={post.image_urls.length === 1 ? "bulk-feed-images single" : "bulk-feed-images"}>
+                      {post.image_urls.slice(0, 10).map((url, index) => <a href={url} target="_blank" rel="noreferrer" key={url}><img src={url} alt={post.product_title + " photo " + (index + 1)} loading="lazy" /></a>)}
+                    </div>
+                    {sellerPosts.length > 1 && sellerPosts[(activeIndex + 1) % sellerPosts.length]?.image_urls?.[0] && (
+                      <button type="button" className="bulk-feed-next-peek" onClick={() => changeSupplierPost(group.supplierId, sellerPosts.length, 1)} aria-label="Preview next product post">
+                        <img src={sellerPosts[(activeIndex + 1) % sellerPosts.length].image_urls[0]} alt={"Next product: " + sellerPosts[(activeIndex + 1) % sellerPosts.length].product_title} loading="lazy" />
+                        <span>Next</span>
+                      </button>
+                    )}
+                  </div>
+                  <div className="bulk-feed-comments">
+                    <strong>{(comments[post.id] || []).length} Comments</strong>
+                    {(comments[post.id] || []).map(comment => <div className="bulk-feed-comment" key={comment.id}><b>{comment.author_name}</b><span>{comment.body}</span></div>)}
+                    <div className="bulk-feed-comment-form"><input value={commentDrafts[post.id] || ""} onChange={event => setCommentDrafts(current => ({ ...current, [post.id]: event.target.value }))} placeholder={userId ? "Write a comment…" : "Log in to comment"} onKeyDown={event => { if (event.key === "Enter") void submitComment(post.id); }} /><button onClick={() => void submitComment(post.id)}>Comment</button></div>
+                  </div>
+                  <div className="bulk-feed-actions">{post.supplier_contact_url ? <a href={post.supplier_contact_url} target="_blank" rel="noreferrer">Contact Supplier ↗</a> : <span>Supplier contact link unavailable</span>}<span>Comments only · No public phone numbers</span></div>
+                </div>
+              </article>
+            );
+          })}
         </section>
       )}
 
