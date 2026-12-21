@@ -421,7 +421,7 @@ export default function BulkOrdersPage() {
           </div>
         </div>
       </header>
-      <div className="bulk-feed-back-row"><Link className="bulk-feed-back" href="/">← Back to Marketplace</Link></div>
+
 
       <section className="bulk-feed-banner">
         <div className="bulk-feed-banner-icon">▦</div>
