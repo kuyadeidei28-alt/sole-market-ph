@@ -9743,3 +9743,26 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
  .bulk-feed-tools{gap:6px}
  .bulk-feed-tools .bulk-feed-create{max-width:124px;padding:0 8px;font-size:9px}
 }
+
+
+/* Supplier product carousel: automatic slide status + real next-post peek */
+.bulk-feed-carousel-status{display:grid;grid-template-columns:minmax(70px,1fr) auto;align-items:center;gap:8px 14px;margin:14px 20px 18px;color:#6422a7;font-size:12px;font-weight:850}
+.bulk-feed-progress{height:5px;border-radius:99px;background:#eee6f8;overflow:hidden}
+.bulk-feed-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6824bd,#a56ae2);transition:width .35s ease}
+.bulk-feed-dots{grid-column:1/-1;display:flex;justify-content:center;gap:7px}
+.bulk-feed-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#ded5eb;transition:all .25s ease}
+.bulk-feed-dots button.active{width:19px;border-radius:8px;background:#6824bd}
+.bulk-feed-media-peek{display:flex;align-items:stretch;gap:7px;overflow:hidden;padding:0 0 0 14px;touch-action:pan-y}
+.bulk-feed-media-peek .bulk-feed-images{flex:1 1 auto;min-width:0;padding:0;gap:4px}
+.bulk-feed-media-peek .bulk-feed-images a{border-radius:2px}
+.bulk-feed-next-peek{position:relative;flex:0 0 64px;min-width:0;align-self:stretch;overflow:hidden;padding:0;border:0;border-radius:16px 0 0 16px;background:#eee6f8;cursor:pointer}
+.bulk-feed-next-peek img{width:100%;height:100%;display:block;object-fit:cover}
+.bulk-feed-next-peek span{position:absolute;left:0;right:0;bottom:0;padding:5px 2px;background:#211333b8;color:#fff;font-size:9px;font-weight:850;text-align:center}
+.bulk-feed-media-peek.single-post{padding-right:14px}
+.bulk-feed-media-peek.single-post .bulk-feed-images{width:100%}
+@media(max-width:700px){
+ .bulk-feed-carousel-status{margin:12px 14px 16px;gap:8px 10px;font-size:11px}
+ .bulk-feed-media-peek{gap:5px;padding-left:9px}
+ .bulk-feed-next-peek{flex-basis:54px;border-radius:13px 0 0 13px}
+ .bulk-feed-media-peek.single-post{padding-right:9px}
+}
