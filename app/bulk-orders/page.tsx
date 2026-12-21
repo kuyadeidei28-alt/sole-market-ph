@@ -451,9 +451,11 @@ export default function BulkOrdersPage() {
                     </div>
                   )}
                   <div className="bulk-feed-comments">
-                    <strong>{(comments[post.id] || []).length} Comments</strong>
+                    <div className="bulk-feed-comments-heading">
+                      <strong>{(comments[post.id] || []).length} Comments</strong>
+                      {(comments[post.id] || []).length > 2 && <button type="button" className="bulk-feed-view-all-comments" onClick={() => setExpandedComments(current => ({ ...current, [post.id]: !current[post.id] }))}>{expandedComments[post.id] ? "Show less" : "View all comments"} <span aria-hidden="true">›</span></button>}
+                    </div>
                     {(expandedComments[post.id] ? (comments[post.id] || []) : (comments[post.id] || []).slice(0, 2)).map(comment => <div className="bulk-feed-comment" key={comment.id}><b>{comment.author_name}</b><span>{comment.body}</span></div>)}
-                    {(comments[post.id] || []).length > 2 && <button type="button" className="bulk-feed-view-all-comments" onClick={() => setExpandedComments(current => ({ ...current, [post.id]: !current[post.id] }))}>{expandedComments[post.id] ? "Show less" : "View all comments (" + (comments[post.id] || []).length + ")"}</button>}
                     <div className="bulk-feed-comment-actions">
                       <div className="bulk-feed-comment-form"><input value={commentDrafts[post.id] || ""} onChange={event => setCommentDrafts(current => ({ ...current, [post.id]: event.target.value }))} placeholder={userId ? "Write a comment…" : "Log in to comment"} onKeyDown={event => { if (event.key === "Enter") void submitComment(post.id); }} /><button type="button" aria-label="Send comment" title="Send comment" onClick={() => void submitComment(post.id)} disabled={!userId || !(commentDrafts[post.id] || "").trim()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 20 4l-6.8 16-2.1-6.1-7.6-2.4Z" /><path d="m11.1 13.9 4.2-4.2" /></svg></button></div>
                       {post.supplier_contact_url ? <a className="bulk-feed-contact-button" href={post.supplier_contact_url} target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span> Contact Supplier</a> : <span className="bulk-feed-contact-unavailable">Supplier contact link unavailable</span>}
