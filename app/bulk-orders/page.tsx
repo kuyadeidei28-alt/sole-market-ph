@@ -48,6 +48,7 @@ export default function BulkOrdersPage() {
   const [photos, setPhotos] = useState<File[]>([]);
   const [publishing, setPublishing] = useState(false);
   const [search, setSearch] = useState("");
+  const [feedTab, setFeedTab] = useState<"news" | "mine">("news");
   const fileInput = useRef<HTMLInputElement>(null);
 
   async function loadFeed() {
@@ -145,9 +146,11 @@ export default function BulkOrdersPage() {
 
   const filteredPosts = useMemo(() => {
     const term = search.trim().toLowerCase();
-    if (!term) return posts;
-    return posts.filter(post => [post.product_title, post.brand || "", post.caption, post.supplier_name].join(" ").toLowerCase().includes(term));
-  }, [posts, search]);
+    return posts.filter(post => {
+      if (feedTab === "mine" && (!userId || post.supplier_id !== userId)) return false;
+      return !term || [post.product_title, post.brand || "", post.caption, post.supplier_name].join(" ").toLowerCase().includes(term);
+    });
+  }, [posts, search, feedTab, userId]);
 
   // Keep each supplier's listings together so their seller details appear only once.
   const supplierGroups = useMemo(() => {
@@ -415,6 +418,11 @@ export default function BulkOrdersPage() {
           <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
           {supplierApproved ? <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button> : userId ? <span className="bulk-feed-approved-note">Approved suppliers can publish offers</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in to publish</Link>}
         </div>
+        <nav className="bulk-social-tabs" aria-label="Bulk Orders sections">
+          <button type="button" className={feedTab === "news" ? "active" : ""} onClick={() => setFeedTab("news")}><span aria-hidden="true">▤</span><b>News Feed</b></button>
+          <button type="button" className={feedTab === "mine" ? "active" : ""} onClick={() => setFeedTab("mine")}><span aria-hidden="true">♙</span><b>My Feed</b></button>
+          <Link href="/bulk-orders/chat" className="bulk-social-chat-link"><span aria-hidden="true">▢</span><b>Chat Box</b></Link>
+        </nav>
       </section>
 
       {pageError && <div className="bulk-feed-alert" role="alert">{pageError}<button onClick={() => setPageError("")} aria-label="Dismiss">×</button></div>}
