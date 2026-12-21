@@ -10084,3 +10084,12 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 .bulk-feed-back{color:#075fe5;text-decoration:none;font-weight:800;font-size:14px;white-space:nowrap}
 .bulk-feed-section{margin:8px auto 16px}
 @media(max-width:700px){.bulk-feed-topbar{min-height:48px;padding:10px 16px}.bulk-feed-section{margin:8px auto 14px}}
+
+
+/* Bulk Orders social navigation */
+.bulk-social-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 4px 0}
+.bulk-social-tabs>a,.bulk-social-tabs>button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:58px;padding:9px 12px;border:1px solid #e1e4eb;border-radius:15px;background:#fff;color:#172033;text-decoration:none;font:800 13px inherit;cursor:pointer;box-shadow:0 2px 8px rgba(23,32,51,.04)}
+.bulk-social-tabs>a span,.bulk-social-tabs>button span{font-size:21px;line-height:1;color:#6424a9}
+.bulk-social-tabs>button.active{border-color:#6424a9;background:linear-gradient(110deg,#6424a9,#42127e);color:#fff;box-shadow:0 5px 14px rgba(100,36,169,.18)}
+.bulk-social-tabs>button.active span{color:#fff}
+@media(max-width:700px){.bulk-social-tabs{gap:6px;margin:13px 0 0}.bulk-social-tabs>a,.bulk-social-tabs>button{min-height:54px;gap:5px;padding:8px 4px;border-radius:13px;font-size:11px}.bulk-social-tabs>a span,.bulk-social-tabs>button span{font-size:19px}}
