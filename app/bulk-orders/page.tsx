@@ -253,6 +253,7 @@ export default function BulkOrdersPage() {
 
                 <div
                   key={post.id}
+                  className="bulk-feed-slide-content"
                   onTouchStart={event => { setAutoPaused(true); touchStartX.current = event.touches[0]?.clientX ?? null; }}
                   onTouchEnd={event => {
                     if (touchStartX.current === null || sellerPosts.length < 2) return;
