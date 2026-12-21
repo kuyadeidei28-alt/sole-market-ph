@@ -9771,3 +9771,8 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 .bulk-feed-avatar{overflow:hidden;flex:0 0 auto}
 .bulk-feed-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .bulk-feed-supplier small{display:block;line-height:1.35}
+
+/* Only the product-photo strip transitions; seller and product details stay still. */
+.bulk-feed-media-slide{animation:bulkFeedPhotoSlide .42s cubic-bezier(.22,.8,.25,1) both;cursor:zoom-in}
+@keyframes bulkFeedPhotoSlide{from{opacity:.72;transform:translate3d(16px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:reduce){.bulk-feed-media-slide{animation:none}}
