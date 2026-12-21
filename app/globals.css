@@ -9948,3 +9948,25 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
   color:#6424a9;font-size:13px;font-weight:800;cursor:pointer;
 }
 .bulk-feed-view-all-comments:hover{text-decoration:underline}
+
+
+/* Bulk Orders: compact inline comment count and expansion link. */
+.bulk-feed-comments-heading{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  margin:0 0 8px;min-height:22px;
+}
+.bulk-feed-comments-heading>strong{
+  margin:0!important;color:#747783;font-size:13px;font-weight:750;line-height:1.4;
+}
+.bulk-feed-comments-heading .bulk-feed-view-all-comments{
+  display:inline-flex!important;align-items:center;gap:3px;
+  margin:0!important;padding:0!important;min-height:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;color:#6424a9!important;
+  font-size:13px!important;font-weight:750!important;line-height:1.4;
+  text-decoration:none!important;cursor:pointer;
+}
+.bulk-feed-comments-heading .bulk-feed-view-all-comments span{
+  font-size:17px;line-height:1;
+}
+.bulk-feed-comments-heading .bulk-feed-view-all-comments:hover{text-decoration:underline!important}
