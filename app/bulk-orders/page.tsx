@@ -385,29 +385,10 @@ export default function BulkOrdersPage() {
   return (
     <main className="bulk-feed-page">
       <header className="bulk-feed-topbar">
-        <Link className="bulk-feed-brand" href="/" aria-label="Sole Market PH home">
-          <img src="/sole-market-logo.svg" alt="" />
-          <span>SOLE MARKET <b>PH</b></span>
-        </Link>
-        <nav className="bulk-feed-main-nav" aria-label="Main navigation">
-          <Link href="/">Marketplace</Link>
-          <Link href="/apparel">Essentials</Link>
-          <Link href="/community">Community</Link>
-          <Link className="active" href="/bulk-orders">Bulk Orders</Link>
-        </nav>
-        <Link className="bulk-feed-header-action" href="/seller">+ Post a Product</Link>
+        <Link className="bulk-feed-back" href="/">← Back to Marketplace</Link>
       </header>
 
-      <section className="bulk-feed-banner">
-        <div className="bulk-feed-banner-icon">▦</div>
-        <div><small>WHOLESALE • DEALER • RESELLER</small><h1>BULK ORDERS</h1><p>Store supply · Bulk discounts · Wholesale deals</p></div>
-        <div className="bulk-feed-banner-shoe">👟</div>
-      </section>
-
       <section className="bulk-feed-section">
-        <div className="bulk-feed-section-heading">
-          <div><span className="bulk-feed-eyebrow">WHOLESALE MARKETPLACE</span><h2>Supplier Feed</h2><p>Discover wholesale offers from approved suppliers.</p></div>
-        </div>
         <div className="bulk-feed-tools">
           <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
           {supplierApproved ? <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button> : userId ? <span className="bulk-feed-approved-note">Approved suppliers can publish offers</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in to publish</Link>}
