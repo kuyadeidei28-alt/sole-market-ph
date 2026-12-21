@@ -9776,3 +9776,32 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 .bulk-feed-media-slide{animation:bulkFeedPhotoSlide .42s cubic-bezier(.22,.8,.25,1) both;cursor:zoom-in}
 @keyframes bulkFeedPhotoSlide{from{opacity:.72;transform:translate3d(16px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @media(prefers-reduced-motion:reduce){.bulk-feed-media-slide{animation:none}}
+
+
+/* In-site product photo gallery for Bulk Orders */
+.bulk-feed-photo-trigger{display:block;width:100%;height:100%;min-width:0;min-height:0;padding:0;border:0;background:transparent;overflow:hidden;cursor:zoom-in}
+.bulk-feed-photo-trigger img{width:100%;height:100%;display:block;object-fit:cover}
+.bulk-photo-viewer{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,8,12,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.bulk-photo-viewer-panel{width:min(100%,760px);max-height:min(88dvh,900px);display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:24px;background:#101014;color:#fff;box-shadow:0 24px 80px rgba(0,0,0,.45);overflow:hidden}
+.bulk-photo-viewer-head{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;min-height:42px}
+.bulk-photo-viewer-head button{width:42px;height:42px;border:0;border-radius:50%;background:#29292f;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.bulk-photo-viewer-head strong{text-align:center;font-size:17px;font-weight:800}
+.bulk-photo-viewer-head span{display:none}
+.bulk-photo-viewer-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:180px;height:min(58dvh,620px);overflow:hidden;border-radius:14px;background:#08080a;touch-action:pan-y}
+.bulk-photo-viewer-stage>img{width:100%;height:100%;display:block;object-fit:contain}
+.bulk-photo-viewer-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:54px;border:1px solid rgba(255,255,255,.2);border-radius:28px;background:rgba(0,0,0,.55);color:#fff;font-size:38px;line-height:1;cursor:pointer}
+.bulk-photo-viewer-nav.prev{left:12px}
+.bulk-photo-viewer-nav.next{right:12px}
+.bulk-photo-viewer-thumbs{display:flex;gap:9px;justify-content:center;overflow-x:auto;padding:2px 2px 5px}
+.bulk-photo-viewer-thumbs button{flex:0 0 76px;width:76px;height:76px;padding:2px;border:2px solid transparent;border-radius:12px;background:#29292f;overflow:hidden;cursor:pointer}
+.bulk-photo-viewer-thumbs button.active{border-color:#9333ea}
+.bulk-photo-viewer-thumbs img{width:100%;height:100%;display:block;object-fit:cover;border-radius:8px}
+@media(max-width:700px){
+ .bulk-photo-viewer{padding:12px}
+ .bulk-photo-viewer-panel{width:100%;max-height:86dvh;padding:9px;border-radius:19px;gap:10px}
+ .bulk-photo-viewer-stage{height:min(56dvh,560px);border-radius:12px}
+ .bulk-photo-viewer-nav{width:40px;height:48px;font-size:34px}
+ .bulk-photo-viewer-thumbs{justify-content:flex-start}
+ .bulk-photo-viewer-thumbs button{flex-basis:68px;width:68px;height:68px}
+}
+@media(prefers-reduced-motion:reduce){.bulk-photo-viewer *{scroll-behavior:auto}}
