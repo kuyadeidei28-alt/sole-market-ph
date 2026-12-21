@@ -129,8 +129,20 @@ export default function BulkOrdersPage() {
 
   const [activePostIndexes, setActivePostIndexes] = useState<Record<string, number>>({});
   const [autoPaused, setAutoPaused] = useState(false);
+  const [photoViewer, setPhotoViewer] = useState<{ images: string[]; index: number; title: string } | null>(null);
   const touchStartX = useRef<number | null>(null);
   const didSwipeRef = useRef(false);
+
+  useEffect(() => {
+    if (!photoViewer) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPhotoViewer(null);
+      if (event.key === "ArrowRight") setPhotoViewer(current => current ? { ...current, index: (current.index + 1) % current.images.length } : null);
+      if (event.key === "ArrowLeft") setPhotoViewer(current => current ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length } : null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [photoViewer]);
 
   // Advance each supplier's product carousel automatically; pause during direct interaction.
   useEffect(() => {
@@ -289,7 +301,7 @@ export default function BulkOrdersPage() {
                     title={autoPaused ? "Tap to resume automatic sliding" : "Tap to pause automatic sliding"}
                   >
                     <div className={post.image_urls.length === 1 ? "bulk-feed-images single" : "bulk-feed-images"}>
-                      {post.image_urls.slice(0, 10).map((url, index) => <a href={url} target="_blank" rel="noreferrer" key={url}><img src={url} alt={post.product_title + " photo " + (index + 1)} loading="lazy" /></a>)}
+                      {post.image_urls.slice(0, 10).map((url, index) => <button type="button" className="bulk-feed-photo-trigger" key={url} onClick={() => { setAutoPaused(true); setPhotoViewer({ images: post.image_urls.slice(0, 10), index, title: post.product_title }); }} aria-label={"Open " + post.product_title + " photo " + (index + 1)}><img src={url} alt={post.product_title + " photo " + (index + 1)} loading="lazy" /></button>)}
                     </div>
                     {sellerPosts.length > 1 && sellerPosts[(activeIndex + 1) % sellerPosts.length]?.image_urls?.[0] && (
                       <button type="button" className="bulk-feed-next-peek" onClick={() => changeSupplierPost(group.supplierId, sellerPosts.length, 1)} aria-label="Preview next product post">
@@ -317,6 +329,31 @@ export default function BulkOrdersPage() {
           })}
         </section>
       )}
+
+      {photoViewer && <div className="bulk-photo-viewer" role="dialog" aria-modal="true" aria-label={photoViewer.title + " photo gallery"} onMouseDown={event => { if (event.target === event.currentTarget) setPhotoViewer(null); }}>
+        <div className="bulk-photo-viewer-panel">
+          <div className="bulk-photo-viewer-head">
+            <button type="button" onClick={() => setPhotoViewer(null)} aria-label="Close photo viewer">×</button>
+            <strong>{photoViewer.index + 1} of {photoViewer.images.length}</strong>
+            <span>{photoViewer.title}</span>
+          </div>
+          <div className="bulk-photo-viewer-stage"
+            onTouchStart={event => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
+            onTouchEnd={event => {
+              if (touchStartX.current === null) return;
+              const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+              if (Math.abs(delta) > 45) setPhotoViewer(current => current ? { ...current, index: (current.index + (delta < 0 ? 1 : -1) + current.images.length) % current.images.length } : null);
+              touchStartX.current = null;
+            }}>
+            <img src={photoViewer.images[photoViewer.index]} alt={photoViewer.title + " photo " + (photoViewer.index + 1)} />
+            {photoViewer.images.length > 1 && <>
+              <button type="button" className="bulk-photo-viewer-nav prev" onClick={() => setPhotoViewer(current => current ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length } : null)} aria-label="Previous photo">‹</button>
+              <button type="button" className="bulk-photo-viewer-nav next" onClick={() => setPhotoViewer(current => current ? { ...current, index: (current.index + 1) % current.images.length } : null)} aria-label="Next photo">›</button>
+            </>}
+          </div>
+          {photoViewer.images.length > 1 && <div className="bulk-photo-viewer-thumbs">{photoViewer.images.map((url, index) => <button type="button" key={url} className={index === photoViewer.index ? "active" : ""} onClick={() => setPhotoViewer(current => current ? { ...current, index } : null)} aria-label={"Show photo " + (index + 1)}><img src={url} alt="" /></button>)}</div>}
+        </div>
+      </div>}
 
       {showComposer && <div className="bulk-compose-overlay" onMouseDown={event => { if (event.target === event.currentTarget && !publishing) setShowComposer(false); }}>
         <section className="bulk-compose-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-compose-title">
