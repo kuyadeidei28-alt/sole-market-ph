@@ -11,6 +11,11 @@ type BulkPost = {
   supplier_avatar_url: string | null;
   supplier_location?: string | null;
   supplier_contact_url: string | null;
+  supplier_messenger_url?: string | null;
+  supplier_contact_phone?: string | null;
+  supplier_contact_email?: string | null;
+  supplier_contact_viber_url?: string | null;
+  supplier_contact_instagram_url?: string | null;
   caption: string;
   product_title: string;
   brand: string | null;
@@ -76,10 +81,12 @@ export default function BulkOrdersPage() {
     let rows = (data || []) as BulkPost[];
     if (rows.length) {
       const supplierIds = Array.from(new Set(rows.map(post => post.supplier_id).filter(Boolean)));
-      const { data: supplierProfiles, error: supplierProfilesError } = await supabase
-        .from("profiles")
-        .select("id,avatar_url,location")
-        .in("id", supplierIds);
+      const [{ data: supplierProfiles, error: supplierProfilesError }, { data: publicContacts, error: publicContactsError }] = await Promise.all([
+        supabase.from("profiles").select("id,avatar_url,location").in("id", supplierIds),
+        supabase.rpc("public_seller_avatars", { p_seller_ids: supplierIds })
+      ]);
+      if (publicContactsError) console.warn("Could not load seller contact options for Bulk Orders:", publicContactsError);
+      const contactBySeller = new Map((publicContacts || []).map((contact: any) => [contact.seller_id, contact]));
       if (supplierProfilesError) {
         console.warn("Could not load supplier profile details for Bulk Orders:", supplierProfilesError);
       } else {
@@ -89,7 +96,12 @@ export default function BulkOrdersPage() {
           return {
             ...post,
             supplier_avatar_url: post.supplier_avatar_url || profile?.avatar_url || null,
-            supplier_location: profile?.location || null
+            supplier_location: profile?.location || null,
+            supplier_messenger_url: contactBySeller.get(post.supplier_id)?.messenger_url || null,
+            supplier_contact_phone: contactBySeller.get(post.supplier_id)?.contact_phone || null,
+            supplier_contact_email: contactBySeller.get(post.supplier_id)?.contact_email || null,
+            supplier_contact_viber_url: contactBySeller.get(post.supplier_id)?.contact_viber_url || null,
+            supplier_contact_instagram_url: contactBySeller.get(post.supplier_id)?.contact_instagram_url || null
           };
         });
       }
@@ -394,6 +406,13 @@ export default function BulkOrdersPage() {
             const activeIndex = Math.min(activePostIndexes[group.supplierId] || 0, sellerPosts.length - 1);
             const post = sellerPosts[activeIndex];
             const seller = sellerPosts[0];
+            const contactOptions = [
+              post.supplier_messenger_url && { key: "messenger", label: "Message Seller", detail: "Open Messenger", icon: "◉", href: post.supplier_messenger_url },
+              post.supplier_contact_phone && { key: "phone", label: "Cellphone", detail: post.supplier_contact_phone, icon: "☎", href: "tel:" + post.supplier_contact_phone.replace(/[^+0-9]/g, "") },
+              post.supplier_contact_email && { key: "email", label: "Email", detail: post.supplier_contact_email, icon: "✉", href: "mailto:" + post.supplier_contact_email },
+              post.supplier_contact_viber_url && { key: "viber", label: "Viber", detail: "Open Viber", icon: "◉", href: post.supplier_contact_viber_url },
+              post.supplier_contact_instagram_url && { key: "instagram", label: "Instagram", detail: "Open Instagram", icon: "◎", href: post.supplier_contact_instagram_url }
+            ].filter(Boolean) as { key: string; label: string; detail: string; icon: string; href: string }[];
             return (
               <article className="bulk-feed-card" id={"bulk-supplier-" + group.supplierId} key={group.supplierId}>
                 <div className="bulk-feed-card-head">
@@ -459,19 +478,19 @@ export default function BulkOrdersPage() {
                     {(expandedComments[post.id] ? (comments[post.id] || []) : (comments[post.id] || []).slice(0, 2)).map(comment => <div className="bulk-feed-comment" key={comment.id}><b>{comment.author_name}</b><span>{comment.body}</span></div>)}
                     <div className="bulk-feed-comment-actions">
                       <div className="bulk-feed-comment-form"><input value={commentDrafts[post.id] || ""} onChange={event => setCommentDrafts(current => ({ ...current, [post.id]: event.target.value }))} placeholder={userId ? "Write a comment…" : "Log in to comment"} onKeyDown={event => { if (event.key === "Enter") void submitComment(post.id); }} /><button type="button" aria-label="Send comment" title="Send comment" onClick={() => void submitComment(post.id)} disabled={!userId || !(commentDrafts[post.id] || "").trim()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 20 4l-6.8 16-2.1-6.1-7.6-2.4Z" /><path d="m11.1 13.9 4.2-4.2" /></svg></button></div>
-                      {post.supplier_contact_url ? <div className="bulk-feed-contact-wrap">
+                      {contactOptions.length > 0 ? <div className="bulk-feed-contact-wrap">
                         <button type="button" className="bulk-feed-contact-button" aria-haspopup="true" aria-expanded={openContactPostId === post.id} onClick={() => setOpenContactPostId(current => current === post.id ? null : post.id)}><span aria-hidden="true">◉</span> Contact Supplier</button>
                         {openContactPostId === post.id && <>
                           <button type="button" className="bulk-feed-contact-dismiss" aria-label="Close contact options" onClick={() => setOpenContactPostId(null)} />
                           <div className="bulk-feed-contact-popover" role="menu" aria-label="Supplier contact options">
-                            <a role="menuitem" href={post.supplier_contact_url} target="_blank" rel="noreferrer" onClick={() => setOpenContactPostId(null)}>
-                              <span className="bulk-feed-contact-option-icon" aria-hidden="true">{/instagram\.com/i.test(post.supplier_contact_url) ? "◎" : /facebook\.com|m\.me/i.test(post.supplier_contact_url) ? "f" : "↗"}</span>
-                              <span><strong>{/instagram\.com/i.test(post.supplier_contact_url) ? "Open Instagram" : /facebook\.com|m\.me/i.test(post.supplier_contact_url) ? "Message on Facebook" : "Open Contact Link"}</strong><small>{/instagram\.com/i.test(post.supplier_contact_url) ? "Visit the supplier’s Instagram" : /facebook\.com|m\.me/i.test(post.supplier_contact_url) ? "Contact the supplier on Facebook" : "Continue to the supplier’s contact page"}</small></span>
+                            {contactOptions.map(option => <a key={option.key} role="menuitem" href={option.href} target={option.key === "phone" || option.key === "email" ? undefined : "_blank"} rel="noreferrer" onClick={() => setOpenContactPostId(null)}>
+                              <span className={"bulk-feed-contact-option-icon " + option.key} aria-hidden="true">{option.icon}</span>
+                              <span><strong>{option.label}</strong><small>{option.detail}</small></span>
                               <span className="bulk-feed-contact-chevron" aria-hidden="true">›</span>
-                            </a>
+                            </a>)}
                           </div>
                         </>}
-                      </div> : <span className="bulk-feed-contact-unavailable">Supplier contact link unavailable</span>}
+                      </div> : <span className="bulk-feed-contact-unavailable">Supplier contact options unavailable</span>}
                     </div>
                   </div>
                 </div>
