@@ -130,6 +130,7 @@ export default function BulkOrdersPage() {
   const [activePostIndexes, setActivePostIndexes] = useState<Record<string, number>>({});
   const [autoPaused, setAutoPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
+  const didSwipeRef = useRef(false);
 
   // Advance each supplier's product carousel automatically; pause during direct interaction.
   useEffect(() => {
@@ -266,11 +267,11 @@ export default function BulkOrdersPage() {
 
                 <div
                   key={post.id}
-                  onTouchStart={event => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
+                  onTouchStart={event => { didSwipeRef.current = false; touchStartX.current = event.touches[0]?.clientX ?? null; }}
                   onTouchEnd={event => {
                     if (touchStartX.current === null || sellerPosts.length < 2) return;
                     const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
-                    if (Math.abs(delta) > 45) changeSupplierPost(group.supplierId, sellerPosts.length, delta < 0 ? 1 : -1);
+                    if (Math.abs(delta) > 45) { didSwipeRef.current = true; changeSupplierPost(group.supplierId, sellerPosts.length, delta < 0 ? 1 : -1); }
                     touchStartX.current = null;
                   }}
                 >
@@ -283,7 +284,7 @@ export default function BulkOrdersPage() {
                   </div>
                   <div
                     className={sellerPosts.length > 1 ? "bulk-feed-media-peek bulk-feed-media-slide" : "bulk-feed-media-peek single-post"}
-                    onClick={() => { if (sellerPosts.length > 1) setAutoPaused(current => !current); }}
+                    onClick={() => { if (didSwipeRef.current) { didSwipeRef.current = false; return; } if (sellerPosts.length > 1) setAutoPaused(current => !current); }}
                     aria-label={autoPaused ? "Carousel paused. Tap product photos to resume." : "Tap product photos to pause automatic sliding."}
                     title={autoPaused ? "Tap to resume automatic sliding" : "Tap to pause automatic sliding"}
                   >
