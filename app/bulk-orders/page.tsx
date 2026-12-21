@@ -107,7 +107,25 @@ export default function BulkOrdersPage() {
   }, [filteredPosts]);
 
   const [activePostIndexes, setActivePostIndexes] = useState<Record<string, number>>({});
+  const [autoPaused, setAutoPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  // Advance each supplier's product carousel automatically; pause during direct interaction.
+  useEffect(() => {
+    if (autoPaused || supplierGroups.length === 0) return;
+    const timer = window.setInterval(() => {
+      setActivePostIndexes(current => {
+        const next = { ...current };
+        supplierGroups.forEach(group => {
+          if (group.posts.length > 1) {
+            next[group.supplierId] = ((current[group.supplierId] || 0) + 1) % group.posts.length;
+          }
+        });
+        return next;
+      });
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [autoPaused, supplierGroups]);
 
   function changeSupplierPost(supplierId: string, total: number, direction: -1 | 1) {
     setActivePostIndexes(current => {
@@ -226,21 +244,22 @@ export default function BulkOrdersPage() {
                 </div>
 
                 {sellerPosts.length > 1 && (
-                  <div className="bulk-feed-post-switcher" aria-label={seller.supplier_name + " product posts"} style={{display:"flex",alignItems:"center",gap:10,margin:"14px 0 18px"}}>
-                    <button type="button" onClick={() => changeSupplierPost(group.supplierId, sellerPosts.length, -1)} aria-label="Previous seller post" style={{flex:"0 0 42px",height:42,border:"1px solid #e5d5f7",borderRadius:12,background:"#f5edfc",color:"#6b21a8",fontSize:24,fontWeight:800}}>‹</button>
-                    <span aria-live="polite" style={{flex:1,textAlign:"center",fontSize:14,fontWeight:800,color:"#6b21a8"}}>Post {activeIndex + 1} of {sellerPosts.length}</span>
-                    <button type="button" onClick={() => changeSupplierPost(group.supplierId, sellerPosts.length, 1)} aria-label="Next seller post" style={{flex:"0 0 42px",height:42,border:"1px solid #e5d5f7",borderRadius:12,background:"#f5edfc",color:"#6b21a8",fontSize:24,fontWeight:800}}>›</button>
+                  <div className="bulk-feed-carousel-status" aria-label={seller.supplier_name + " product posts"}>
+                    <div className="bulk-feed-progress"><span style={{width: ((activeIndex + 1) / sellerPosts.length * 100) + "%"}} /></div>
+                    <span aria-live="polite">Post {activeIndex + 1} of {sellerPosts.length}</span>
+                    <div className="bulk-feed-dots">{sellerPosts.map((item, index) => <button key={item.id} type="button" className={index === activeIndex ? "active" : ""} onClick={() => setActivePostIndexes(current => ({...current, [group.supplierId]: index}))} aria-label={"Show post " + (index + 1)} />)}</div>
                   </div>
                 )}
 
                 <div
                   key={post.id}
-                  onTouchStart={event => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
+                  onTouchStart={event => { setAutoPaused(true); touchStartX.current = event.touches[0]?.clientX ?? null; }}
                   onTouchEnd={event => {
                     if (touchStartX.current === null || sellerPosts.length < 2) return;
                     const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
                     if (Math.abs(delta) > 45) changeSupplierPost(group.supplierId, sellerPosts.length, delta < 0 ? 1 : -1);
                     touchStartX.current = null;
+                    setAutoPaused(false);
                   }}
                 >
                   <div className="bulk-feed-caption"><h3>{post.product_title}</h3><p>{post.caption}</p></div>
@@ -250,8 +269,16 @@ export default function BulkOrdersPage() {
                     <span>Minimum order: {post.minimum_order_qty} pair(s)</span>
                     {post.price_from !== null && <strong>From ₱{Number(post.price_from).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>}
                   </div>
-                  <div className={post.image_urls.length === 1 ? "bulk-feed-images single" : "bulk-feed-images"}>
-                    {post.image_urls.slice(0, 10).map((url, index) => <a href={url} target="_blank" rel="noreferrer" key={url}><img src={url} alt={post.product_title + " photo " + (index + 1)} loading="lazy" /></a>)}
+                  <div className={sellerPosts.length > 1 ? "bulk-feed-media-peek" : "bulk-feed-media-peek single-post"}>
+                    <div className={post.image_urls.length === 1 ? "bulk-feed-images single" : "bulk-feed-images"}>
+                      {post.image_urls.slice(0, 10).map((url, index) => <a href={url} target="_blank" rel="noreferrer" key={url}><img src={url} alt={post.product_title + " photo " + (index + 1)} loading="lazy" /></a>)}
+                    </div>
+                    {sellerPosts.length > 1 && sellerPosts[(activeIndex + 1) % sellerPosts.length]?.image_urls?.[0] && (
+                      <button type="button" className="bulk-feed-next-peek" onClick={() => changeSupplierPost(group.supplierId, sellerPosts.length, 1)} aria-label="Preview next product post">
+                        <img src={sellerPosts[(activeIndex + 1) % sellerPosts.length].image_urls[0]} alt={"Next product: " + sellerPosts[(activeIndex + 1) % sellerPosts.length].product_title} loading="lazy" />
+                        <span>Next</span>
+                      </button>
+                    )}
                   </div>
                   <div className="bulk-feed-comments">
                     <strong>{(comments[post.id] || []).length} Comments</strong>
