@@ -404,8 +404,22 @@ export default function BulkOrdersPage() {
   return (
     <main className="bulk-feed-page">
       <header className="bulk-feed-topbar">
-        <Link className="bulk-feed-back" href="/">← Back to Marketplace</Link>
+        <Link className="bulk-feed-brand" href="/" aria-label="Sole Market PH home">
+          <img src="/sole-market-logo.svg" alt="Sole Market PH logo" />
+          <span>SOLE MARKET <b>PH</b></span>
+        </Link>
+        <div className="bulk-feed-header-actions">
+          <button type="button" className="bulk-feed-header-action" onClick={() => {
+            if (!userId) { window.location.href = "/login?next=/bulk-orders"; return; }
+            if (!supplierApproved) { setPageError("Only approved suppliers can publish Bulk Orders."); return; }
+            setShowComposer(true);
+          }}>＋ Create Bulk Order</button>
+          <Link className="bulk-feed-profile-link" href="/seller" aria-label="Open seller profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
+          </Link>
+        </div>
       </header>
+      <div className="bulk-feed-back-row"><Link className="bulk-feed-back" href="/">← Back to Marketplace</Link></div>
 
       <section className="bulk-feed-banner">
         <div className="bulk-feed-banner-icon">▦</div>
@@ -416,7 +430,7 @@ export default function BulkOrdersPage() {
       <section className="bulk-feed-section">
         <div className="bulk-feed-tools">
           <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
-          {supplierApproved ? <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button> : userId ? <span className="bulk-feed-approved-note">Approved suppliers can publish offers</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in to publish</Link>}
+          {!supplierApproved && (userId ? <span className="bulk-feed-approved-note">Approved suppliers can publish offers</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in to publish</Link>)}
         </div>
         <nav className="bulk-social-tabs" aria-label="Bulk Orders sections">
           <button type="button" className={feedTab === "news" ? "active" : ""} onClick={() => setFeedTab("news")}><span aria-hidden="true">▤</span><b>News Feed</b></button>
