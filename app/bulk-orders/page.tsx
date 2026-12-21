@@ -268,7 +268,7 @@ export default function BulkOrdersPage() {
                     {sellerPosts.length > 1 && sellerPosts[(activeIndex + 1) % sellerPosts.length]?.image_urls?.[0] && (
                       <button type="button" className="bulk-feed-next-peek" onClick={() => changeSupplierPost(group.supplierId, sellerPosts.length, 1)} aria-label="Preview next product post">
                         <img src={sellerPosts[(activeIndex + 1) % sellerPosts.length].image_urls[0]} alt={"Next product: " + sellerPosts[(activeIndex + 1) % sellerPosts.length].product_title} loading="lazy" />
-                        <span>Next</span>
+                        
                       </button>
                     )}
                   </div>
