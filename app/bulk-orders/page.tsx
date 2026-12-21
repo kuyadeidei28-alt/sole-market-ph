@@ -266,13 +266,12 @@ export default function BulkOrdersPage() {
 
                 <div
                   key={post.id}
-                  onTouchStart={event => { setAutoPaused(true); touchStartX.current = event.touches[0]?.clientX ?? null; }}
+                  onTouchStart={event => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
                   onTouchEnd={event => {
                     if (touchStartX.current === null || sellerPosts.length < 2) return;
                     const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
                     if (Math.abs(delta) > 45) changeSupplierPost(group.supplierId, sellerPosts.length, delta < 0 ? 1 : -1);
                     touchStartX.current = null;
-                    setAutoPaused(false);
                   }}
                 >
                   <div className="bulk-feed-caption"><h3>{post.product_title}</h3><p>{post.caption}</p></div>
@@ -282,7 +281,12 @@ export default function BulkOrdersPage() {
                     <span>Minimum order: {post.minimum_order_qty} pair(s)</span>
                     {post.price_from !== null && <strong>From ₱{Number(post.price_from).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>}
                   </div>
-                  <div className={sellerPosts.length > 1 ? "bulk-feed-media-peek" : "bulk-feed-media-peek single-post"}>
+                  <div
+                    className={sellerPosts.length > 1 ? "bulk-feed-media-peek bulk-feed-media-slide" : "bulk-feed-media-peek single-post"}
+                    onClick={() => { if (sellerPosts.length > 1) setAutoPaused(current => !current); }}
+                    aria-label={autoPaused ? "Carousel paused. Tap product photos to resume." : "Tap product photos to pause automatic sliding."}
+                    title={autoPaused ? "Tap to resume automatic sliding" : "Tap to pause automatic sliding"}
+                  >
                     <div className={post.image_urls.length === 1 ? "bulk-feed-images single" : "bulk-feed-images"}>
                       {post.image_urls.slice(0, 10).map((url, index) => <a href={url} target="_blank" rel="noreferrer" key={url}><img src={url} alt={post.product_title + " photo " + (index + 1)} loading="lazy" /></a>)}
                     </div>
