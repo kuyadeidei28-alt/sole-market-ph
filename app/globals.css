@@ -9885,3 +9885,37 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
  .bulk-owner-edit-row{grid-template-columns:1fr 1fr;gap:9px}
  .bulk-owner-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 }
+
+
+/* Compact, transparent owner menu controls: never cover the page with a blue button skin. */
+.bulk-feed-card .bulk-feed-card-head{position:relative;min-width:0}
+.bulk-feed-card .bulk-feed-card-head-actions{gap:7px;flex:0 0 auto;min-width:0}
+.bulk-feed-card .bulk-feed-owner-menu-trigger,
+.bulk-feed-card .bulk-feed-owner-menu-trigger:hover,
+.bulk-feed-card .bulk-feed-owner-menu-trigger:focus,
+.bulk-feed-card .bulk-feed-owner-menu-trigger:active{
+  appearance:none!important;-webkit-appearance:none!important;
+  display:grid!important;place-items:center!important;
+  width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+  padding:0!important;margin:0!important;
+  border:0!important;border-radius:50%!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#54209a!important;font-size:23px!important;font-weight:900!important;line-height:1!important;
+}
+.bulk-feed-card .bulk-feed-menu-backdrop,
+.bulk-feed-card .bulk-feed-menu-backdrop:hover,
+.bulk-feed-card .bulk-feed-menu-backdrop:focus,
+.bulk-feed-card .bulk-feed-menu-backdrop:active{
+  appearance:none!important;-webkit-appearance:none!important;
+  position:fixed!important;inset:0!important;z-index:20!important;
+  display:block!important;width:100vw!important;height:100dvh!important;
+  min-width:0!important;min-height:0!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;opacity:1!important;
+}
+.bulk-feed-card .bulk-feed-owner-actions{z-index:22!important}
+.bulk-feed-card .bulk-feed-owner-menu{z-index:23!important}
+@media(max-width:600px){
+ .bulk-feed-card .bulk-feed-card-head-actions{gap:5px}
+ .bulk-feed-card .bulk-feed-owner-menu-trigger{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;font-size:22px!important}
+}
