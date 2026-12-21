@@ -9919,3 +9919,23 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
  .bulk-feed-card .bulk-feed-card-head-actions{gap:5px}
  .bulk-feed-card .bulk-feed-owner-menu-trigger{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;font-size:22px!important}
 }
+
+
+/* Bulk Orders: compact comment composer with Contact Supplier as the primary action */
+.bulk-feed-comment-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:14px}
+.bulk-feed-comment-form{position:relative;display:flex;align-items:center;min-width:0;margin:0}
+.bulk-feed-comment-form input{width:100%;height:48px;min-width:0;padding:0 50px 0 16px;border:1px solid #dedfe6;border-radius:999px;background:#fff;color:#202033;font-size:14px;outline:none}
+.bulk-feed-comment-form input:focus{border-color:#8b5ac4;box-shadow:0 0 0 3px rgba(104,43,174,.09)}
+.bulk-feed-comment-form>button{position:absolute;right:5px;top:5px;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#f0e7fb;color:#6424a9;cursor:pointer}
+.bulk-feed-comment-form>button:disabled{opacity:.42;cursor:not-allowed}
+.bulk-feed-comment-form>button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bulk-feed-contact-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 17px;border:0;border-radius:999px;background:#6424a9;color:#fff!important;text-decoration:none!important;font-size:14px;font-weight:850;white-space:nowrap;box-shadow:0 4px 12px rgba(100,36,169,.12)}
+.bulk-feed-contact-button span{font-size:17px;line-height:1}
+.bulk-feed-contact-button:active{transform:translateY(1px)}
+.bulk-feed-contact-unavailable{max-width:145px;color:#85808d;font-size:11px;line-height:1.35;text-align:center}
+@media(max-width:600px){
+ .bulk-feed-comment-actions{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .bulk-feed-comment-form input{height:46px;padding-left:13px;padding-right:44px;font-size:13px}
+ .bulk-feed-comment-form>button{width:36px;height:36px;right:5px;top:5px}
+ .bulk-feed-contact-button{min-height:46px;padding:0 12px;font-size:12px;gap:6px}
+}
