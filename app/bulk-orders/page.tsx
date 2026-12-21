@@ -9,6 +9,7 @@ type BulkPost = {
   supplier_id: string;
   supplier_name: string;
   supplier_avatar_url: string | null;
+  supplier_location?: string | null;
   supplier_contact_url: string | null;
   caption: string;
   product_title: string;
@@ -72,7 +73,27 @@ export default function BulkOrdersPage() {
       setSupplierContactUrl(null);
     }
     if (error) setPageError(error.message);
-    const rows = (data || []) as BulkPost[];
+    let rows = (data || []) as BulkPost[];
+    if (rows.length) {
+      const supplierIds = Array.from(new Set(rows.map(post => post.supplier_id).filter(Boolean)));
+      const { data: supplierProfiles, error: supplierProfilesError } = await supabase
+        .from("profiles")
+        .select("id,avatar_url,location")
+        .in("id", supplierIds);
+      if (supplierProfilesError) {
+        console.warn("Could not load supplier profile details for Bulk Orders:", supplierProfilesError);
+      } else {
+        const profileById = new Map((supplierProfiles || []).map(profile => [profile.id, profile]));
+        rows = rows.map(post => {
+          const profile = profileById.get(post.supplier_id);
+          return {
+            ...post,
+            supplier_avatar_url: post.supplier_avatar_url || profile?.avatar_url || null,
+            supplier_location: profile?.location || null
+          };
+        });
+      }
+    }
     setPosts(rows);
     if (rows.length) {
       const { data: commentRows } = await supabase.from("bulk_order_comments").select("*")
@@ -238,8 +259,8 @@ export default function BulkOrdersPage() {
             return (
               <article className="bulk-feed-card" key={group.supplierId}>
                 <div className="bulk-feed-card-head">
-                  <div className="bulk-feed-avatar">{seller.supplier_name.trim().slice(0, 1).toUpperCase()}</div>
-                  <div className="bulk-feed-supplier"><strong>{seller.supplier_name} <span className="bulk-feed-verified">✦</span></strong><small>{new Date(seller.created_at).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" })} · Approved Supplier</small></div>
+                  <div className="bulk-feed-avatar">{seller.supplier_avatar_url ? <img src={seller.supplier_avatar_url} alt={seller.supplier_name + " profile"} /> : seller.supplier_name.trim().slice(0, 1).toUpperCase()}</div>
+                  <div className="bulk-feed-supplier"><strong>{seller.supplier_name} <span className="bulk-feed-verified">✦</span></strong><small>{seller.supplier_location ? "📍 " + seller.supplier_location.split(",").map((part: string) => part.trim()).filter(Boolean).slice(-2).join(", ") : "📍 Location not set"}</small></div>
                   <span className="bulk-feed-pill">▦ BULK ORDER</span>
                 </div>
 
