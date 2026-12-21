@@ -409,14 +409,11 @@ export default function BulkOrdersPage() {
 
       <section className="bulk-feed-banner">
         <div className="bulk-feed-banner-icon">▦</div>
-        <div><small>WHOLESALE • DEALER • RESELLER</small><h1>BULK ORDERS</h1><p>Store supply · Bulk discounts · Wholesale deals</p></div>
+        <div><small>WHOLESALE • DEALER • RESELLER</small><h1>SUPPLIER FEED</h1><p>Store supply · Bulk discounts · Wholesale deals</p></div>
         <div className="bulk-feed-banner-shoe">👟</div>
       </section>
 
       <section className="bulk-feed-section">
-        <div className="bulk-feed-section-heading">
-          <div><span className="bulk-feed-eyebrow">WHOLESALE MARKETPLACE</span><h2>Supplier Feed</h2><p>Discover wholesale offers from approved suppliers.</p></div>
-        </div>
         <div className="bulk-feed-tools">
           <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
           {supplierApproved ? <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button> : userId ? <span className="bulk-feed-approved-note">Approved suppliers can publish offers</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in to publish</Link>}
