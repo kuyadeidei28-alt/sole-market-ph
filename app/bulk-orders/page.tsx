@@ -49,6 +49,7 @@ export default function BulkOrdersPage() {
   const [publishing, setPublishing] = useState(false);
   const [search, setSearch] = useState("");
   const [feedTab, setFeedTab] = useState<"news" | "mine">("news");
+  const [unreadChatCount, setUnreadChatCount] = useState(0);
   const fileInput = useRef<HTMLInputElement>(null);
 
   async function loadFeed() {
@@ -62,6 +63,8 @@ export default function BulkOrdersPage() {
     const user = auth.user;
     setUserId(user?.id ?? null);
     if (user) {
+      const { count: unreadCount } = await supabase.from("bulk_chat_messages").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).is("read_at", null);
+      setUnreadChatCount(unreadCount || 0);
       const { data: application, error: applicationError } = await supabase.from("bulk_supplier_applications")
         .select("contact_person,status,facebook_url,instagram_url,other_store_url")
         .eq("applicant_id", user.id)
@@ -421,7 +424,7 @@ export default function BulkOrdersPage() {
         <nav className="bulk-social-tabs" aria-label="Bulk Orders sections">
           <button type="button" className={feedTab === "news" ? "active" : ""} onClick={() => setFeedTab("news")}><span aria-hidden="true">▤</span><b>News Feed</b></button>
           <button type="button" className={feedTab === "mine" ? "active" : ""} onClick={() => setFeedTab("mine")}><span aria-hidden="true">♙</span><b>My Feed</b></button>
-          <Link href="/bulk-orders/chat" className="bulk-social-chat-link"><span aria-hidden="true">▢</span><b>Chat Box</b></Link>
+          <Link href="/bulk-orders/chat" className="bulk-social-chat-link"><span aria-hidden="true">▢</span><b>Chat Box</b>{unreadChatCount > 0 && <em>{unreadChatCount > 99 ? "99+" : unreadChatCount}</em>}</Link>
         </nav>
       </section>
 
