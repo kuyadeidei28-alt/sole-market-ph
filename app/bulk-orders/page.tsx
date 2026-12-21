@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 type BulkPost = {
@@ -31,7 +32,12 @@ export default function BulkOrdersPage() {
   const [posts, setPosts] = useState<BulkPost[]>([]);
   const [comments, setComments] = useState<Record<string, BulkComment[]>>({});
   const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
+  const router = useRouter();
   const [userId, setUserId] = useState<string | null>(null);
+  const [showAccountMenu, setShowAccountMenu] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [sellerMenuProfile, setSellerMenuProfile] = useState<{ storeName: string; avatarUrl: string; verificationStatus: string; location: string }>({ storeName: "Your Seller Store", avatarUrl: "", verificationStatus: "", location: "" });
   const [supplierApproved, setSupplierApproved] = useState(false);
   const [supplierName, setSupplierName] = useState("");
   const [supplierAvatarUrl, setSupplierAvatarUrl] = useState<string | null>(null);
@@ -144,6 +150,34 @@ export default function BulkOrdersPage() {
     } else setComments({});
     setLoading(false);
   }
+
+  useEffect(() => {
+    let active = true;
+    const loadSellerMenuProfile = async () => {
+      if (!supabase) return;
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
+      if (!active) return;
+      setUserId(user?.id ?? null);
+      if (!user) {
+        setSellerMenuProfile({ storeName: "Your Seller Store", avatarUrl: "", verificationStatus: "", location: "" });
+        return;
+      }
+      const [{ data: profile }, { data: verification }] = await Promise.all([
+        supabase.from("profiles").select("display_name,avatar_url,location").eq("id", user.id).maybeSingle(),
+        supabase.from("seller_verifications").select("status").eq("seller_id", user.id).maybeSingle()
+      ]);
+      if (active) setSellerMenuProfile({
+        storeName: profile?.display_name?.trim() || "Your Seller Store",
+        avatarUrl: profile?.avatar_url || "",
+        verificationStatus: verification?.status || "",
+        location: profile?.location?.trim() || ""
+      });
+    };
+    void loadSellerMenuProfile();
+    const { data: authListener } = supabase?.auth.onAuthStateChange(() => { void loadSellerMenuProfile(); }) || { data: { subscription: null } };
+    return () => { active = false; authListener?.subscription?.unsubscribe(); };
+  }, []);
 
   useEffect(() => { void loadFeed(); }, []);
 
@@ -415,9 +449,38 @@ export default function BulkOrdersPage() {
               if (!supplierApproved) { setPageError("Only approved suppliers can publish Bulk Orders."); return; }
               setShowComposer(true);
             }}>＋ Create Bulk Order</button>
-            <Link className="profile-link bulk-feed-profile-link" href="/seller" aria-label="Open seller profile">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
-            </Link>
+            <div className="account-menu-wrap bulk-account-menu-wrap">
+              <button type="button" className="account-menu-trigger bulk-feed-profile-link" aria-label="Open account menu" aria-expanded={showAccountMenu} aria-haspopup="menu" onClick={() => setShowAccountMenu(open => !open)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
+              </button>
+              {showAccountMenu && <>
+                <button className="mobile-seller-drawer-backdrop" aria-label="Close seller menu" onClick={() => setShowAccountMenu(false)} />
+                <aside className="mobile-seller-drawer" aria-label="Seller dashboard menu">
+                  <section className="mobile-seller-drawer-profile" aria-label="Seller profile">
+                    <div className="mobile-seller-drawer-avatar">{sellerMenuProfile.avatarUrl ? <img src={sellerMenuProfile.avatarUrl} alt="" /> : <span>{sellerMenuProfile.storeName.slice(0,1).toUpperCase()}</span>}</div>
+                    <div className="mobile-seller-drawer-profile-copy">
+                      <span>WELCOME,</span>
+                      <strong>{sellerMenuProfile.storeName}{sellerMenuProfile.verificationStatus === "verified" && <span className="bulk-menu-verified-check">✓</span>}</strong>
+                      {sellerMenuProfile.verificationStatus !== "verified" && <small className="mobile-seller-pending">{sellerMenuProfile.verificationStatus === "pending" ? "◷ Verification Pending" : "Seller Verification"}</small>}
+                    </div>
+                    {sellerMenuProfile.location && <div className="mobile-seller-location-row"><small className="mobile-seller-location"><span aria-hidden="true">📍</span><span>{sellerMenuProfile.location}</span></small></div>}
+                    {sellerMenuProfile.verificationStatus === "verified" && <b className="mobile-seller-approved">✓ VERIFIED SELLER</b>}
+                  </section>
+                  {userId ? <nav>
+                    <Link href="/dashboard" onClick={() => setShowAccountMenu(false)}><span>▦</span> Seller Dashboard</Link>
+                    <Link href="/my-products" onClick={() => setShowAccountMenu(false)}><span>▤</span> My Products</Link>
+                    <Link href="/settings" onClick={() => setShowAccountMenu(false)}><span>◎</span> Seller Profile</Link>
+                    <Link href="/verification" onClick={() => setShowAccountMenu(false)}><span>✓</span> Seller Verification</Link>
+                    <Link href="/share-store" onClick={() => setShowAccountMenu(false)}><span>↗</span> Share Your Available Stock</Link>
+                    <Link href="/subscription" onClick={() => setShowAccountMenu(false)}><span>◇</span> Subscription</Link>
+                    <Link href="/referrals" onClick={() => setShowAccountMenu(false)}><span>↗</span> Referral Dashboard</Link>
+                    <div className="mobile-seller-drawer-divider" />
+                    <Link href="/account-settings" onClick={() => setShowAccountMenu(false)}><span>⚙</span> Account Settings</Link>
+                    <button type="button" onClick={() => { setShowAccountMenu(false); setShowLogoutConfirm(true); }}><span>⇥</span> Log Out</button>
+                  </nav> : <Link href="/login" onClick={() => setShowAccountMenu(false)}>Login</Link>}
+                </aside>
+              </>}
+            </div>
           </div>
         </div>
       </header>
@@ -545,6 +608,12 @@ export default function BulkOrdersPage() {
         </section>
       )}
 
+      {showLogoutConfirm && <div className="bulk-logout-overlay" role="presentation" onMouseDown={event => { if(event.target===event.currentTarget && !isSigningOut) setShowLogoutConfirm(false); }}>
+        <section role="alertdialog" aria-modal="true" aria-labelledby="bulk-logout-title">
+          <h2 id="bulk-logout-title">Log out of your account?</h2><p>Are you sure you want to log out of SOLE MARKET PH?</p>
+          <div><button type="button" onClick={() => setShowLogoutConfirm(false)} disabled={isSigningOut}>Cancel</button><button type="button" disabled={isSigningOut} onClick={async () => { if(!supabase)return; setIsSigningOut(true); const {error}=await supabase.auth.signOut(); setIsSigningOut(false); if(error){setPageError("Unable to log out. Please try again.");setShowLogoutConfirm(false);return;} setShowLogoutConfirm(false);setUserId(null);router.push("/"); }}>{isSigningOut ? "Logging out…" : "Yes, Log Out"}</button></div>
+        </section>
+      </div>}
       {editingPost && <div className="bulk-owner-edit-overlay" onMouseDown={event => { if (event.target === event.currentTarget && !listingActionBusy) setEditingPost(null); }}>
         <section className="bulk-owner-edit-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-owner-edit-title">
           <div className="bulk-owner-edit-head"><div><small>MANAGE YOUR BULK ORDER</small><h2 id="bulk-owner-edit-title">{editingMode === "photos" ? "Edit Photos" : "Edit Listing"}</h2></div><button type="button" onClick={() => setEditingPost(null)} disabled={listingActionBusy} aria-label="Close">×</button></div>
