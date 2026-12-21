@@ -9939,3 +9939,12 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
  .bulk-feed-comment-form>button{width:36px;height:36px;right:5px;top:5px}
  .bulk-feed-contact-button{min-height:46px;padding:0 12px;font-size:12px;gap:6px}
 }
+
+
+/* Bulk Orders: keep comment previews compact and reveal the full thread on demand. */
+.bulk-feed-view-all-comments{
+  display:inline-flex;align-items:center;justify-content:flex-start;
+  margin:8px 0 2px;padding:5px 0;border:0;background:transparent;
+  color:#6424a9;font-size:13px;font-weight:800;cursor:pointer;
+}
+.bulk-feed-view-all-comments:hover{text-decoration:underline}
