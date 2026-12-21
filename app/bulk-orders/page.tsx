@@ -243,14 +243,6 @@ export default function BulkOrdersPage() {
                   <span className="bulk-feed-pill">▦ BULK ORDER</span>
                 </div>
 
-                {sellerPosts.length > 1 && (
-                  <div className="bulk-feed-carousel-status" aria-label={seller.supplier_name + " product posts"}>
-                    <div className="bulk-feed-progress"><span style={{width: ((activeIndex + 1) / sellerPosts.length * 100) + "%"}} /></div>
-                    <span aria-live="polite">Post {activeIndex + 1} of {sellerPosts.length}</span>
-                    <div className="bulk-feed-dots">{sellerPosts.map((item, index) => <button key={item.id} type="button" className={index === activeIndex ? "active" : ""} onClick={() => setActivePostIndexes(current => ({...current, [group.supplierId]: index}))} aria-label={"Show post " + (index + 1)} />)}</div>
-                  </div>
-                )}
-
                 <div
                   key={post.id}
                   onTouchStart={event => { setAutoPaused(true); touchStartX.current = event.touches[0]?.clientX ?? null; }}
@@ -280,6 +272,13 @@ export default function BulkOrdersPage() {
                       </button>
                     )}
                   </div>
+                  {sellerPosts.length > 1 && (
+                    <div className="bulk-feed-carousel-status" aria-label={seller.supplier_name + " product posts"}>
+                      <div className="bulk-feed-progress"><span style={{width: ((activeIndex + 1) / sellerPosts.length * 100) + "%"}} /></div>
+                      <span aria-live="polite">Post {activeIndex + 1} of {sellerPosts.length}</span>
+                      <div className="bulk-feed-dots">{sellerPosts.map((item, index) => <button key={item.id} type="button" className={index === activeIndex ? "active" : ""} onClick={() => setActivePostIndexes(current => ({...current, [group.supplierId]: index}))} aria-label={"Show post " + (index + 1)} />)}</div>
+                    </div>
+                  )}
                   <div className="bulk-feed-comments">
                     <strong>{(comments[post.id] || []).length} Comments</strong>
                     {(comments[post.id] || []).map(comment => <div className="bulk-feed-comment" key={comment.id}><b>{comment.author_name}</b><span>{comment.body}</span></div>)}
