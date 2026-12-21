@@ -128,7 +128,6 @@ export default function BulkOrdersPage() {
   }, [filteredPosts]);
 
   const [activePostIndexes, setActivePostIndexes] = useState<Record<string, number>>({});
-  const [autoPaused, setAutoPaused] = useState(false);
   const [photoViewer, setPhotoViewer] = useState<{ images: string[]; index: number; title: string } | null>(null);
   const [openActionsPostId, setOpenActionsPostId] = useState<string | null>(null);
   const [editingPost, setEditingPost] = useState<BulkPost | null>(null);
@@ -150,23 +149,6 @@ export default function BulkOrdersPage() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [photoViewer]);
-
-  // Advance each supplier's product carousel automatically; pause during direct interaction.
-  useEffect(() => {
-    if (autoPaused || supplierGroups.length === 0) return;
-    const timer = window.setInterval(() => {
-      setActivePostIndexes(current => {
-        const next = { ...current };
-        supplierGroups.forEach(group => {
-          if (group.posts.length > 1) {
-            next[group.supplierId] = ((current[group.supplierId] || 0) + 1) % group.posts.length;
-          }
-        });
-        return next;
-      });
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, [autoPaused, supplierGroups]);
 
   function changeSupplierPost(supplierId: string, total: number, direction: -1 | 1) {
     setActivePostIndexes(current => {
@@ -449,12 +431,9 @@ export default function BulkOrdersPage() {
                   </div>
                   <div
                     className={sellerPosts.length > 1 ? "bulk-feed-media-peek bulk-feed-media-slide" : "bulk-feed-media-peek single-post"}
-                    onClick={() => { if (didSwipeRef.current) { didSwipeRef.current = false; return; } if (sellerPosts.length > 1) setAutoPaused(current => !current); }}
-                    aria-label={autoPaused ? "Carousel paused. Tap product photos to resume." : "Tap product photos to pause automatic sliding."}
-                    title={autoPaused ? "Tap to resume automatic sliding" : "Tap to pause automatic sliding"}
                   >
                     <div className={post.image_urls.length === 1 ? "bulk-feed-images single" : "bulk-feed-images"}>
-                      {post.image_urls.slice(0, 10).map((url, index) => <button type="button" className="bulk-feed-photo-trigger" key={url} onClick={() => { setAutoPaused(true); setPhotoViewer({ images: post.image_urls.slice(0, 10), index, title: post.product_title }); }} aria-label={"Open " + post.product_title + " photo " + (index + 1)}><img src={url} alt={post.product_title + " photo " + (index + 1)} loading="lazy" /></button>)}
+                      {post.image_urls.slice(0, 10).map((url, index) => <button type="button" className="bulk-feed-photo-trigger" key={url} onClick={() => { if (didSwipeRef.current) { didSwipeRef.current = false; return; } setPhotoViewer({ images: post.image_urls.slice(0, 10), index, title: post.product_title }); }} aria-label={"Open " + post.product_title + " photo " + (index + 1)}><img src={url} alt={post.product_title + " photo " + (index + 1)} loading="lazy" /></button>)}
                     </div>
                     {sellerPosts.length > 1 && sellerPosts[(activeIndex + 1) % sellerPosts.length]?.image_urls?.[0] && (
                       <button type="button" className="bulk-feed-next-peek" onClick={() => changeSupplierPost(group.supplierId, sellerPosts.length, 1)} aria-label="Preview next product post">
