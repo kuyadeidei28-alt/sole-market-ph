@@ -130,6 +130,13 @@ export default function BulkOrdersPage() {
   const [activePostIndexes, setActivePostIndexes] = useState<Record<string, number>>({});
   const [autoPaused, setAutoPaused] = useState(false);
   const [photoViewer, setPhotoViewer] = useState<{ images: string[]; index: number; title: string } | null>(null);
+  const [openActionsPostId, setOpenActionsPostId] = useState<string | null>(null);
+  const [editingPost, setEditingPost] = useState<BulkPost | null>(null);
+  const [editingMode, setEditingMode] = useState<"listing" | "photos" | null>(null);
+  const [editDraft, setEditDraft] = useState({ product_title: "", caption: "", brand: "", price_from: "", minimum_order_qty: "1", fulfillment_type: "on_hand" as "on_hand" | "pre_order" });
+  const [editPhotoItems, setEditPhotoItems] = useState<{ url: string; file?: File }[]>([]);
+  const [listingActionBusy, setListingActionBusy] = useState(false);
+  const editPhotoInput = useRef<HTMLInputElement>(null);
   const touchStartX = useRef<number | null>(null);
   const didSwipeRef = useRef(false);
 
@@ -220,6 +227,140 @@ export default function BulkOrdersPage() {
     } finally { setPublishing(false); }
   }
 
+  function beginEditListing(post: BulkPost) {
+    if (!userId || post.supplier_id !== userId) return;
+    setOpenActionsPostId(null);
+    setEditingPost(post);
+    setEditingMode("listing");
+    setEditDraft({
+      product_title: post.product_title || "",
+      caption: post.caption || "",
+      brand: post.brand || "",
+      price_from: post.price_from === null ? "" : String(post.price_from),
+      minimum_order_qty: String(post.minimum_order_qty || 1),
+      fulfillment_type: post.fulfillment_type || "on_hand"
+    });
+  }
+
+  function beginEditPhotos(post: BulkPost) {
+    if (!userId || post.supplier_id !== userId) return;
+    setOpenActionsPostId(null);
+    setEditingPost(post);
+    setEditingMode("photos");
+    setEditPhotoItems((post.image_urls || []).slice(0, 10).map(url => ({ url })));
+  }
+
+  function addEditPhotos(files: FileList | null) {
+    if (!files) return;
+    const incoming = Array.from(files);
+    const valid = incoming.filter(file => ["image/jpeg", "image/png", "image/webp"].includes(file.type) && file.size <= 10 * 1024 * 1024);
+    if (valid.length !== incoming.length) setPageError("Use JPG, PNG, or WEBP photos up to 10 MB each.");
+    setEditPhotoItems(current => [...current, ...valid.map(file => ({ url: URL.createObjectURL(file), file }))].slice(0, 10));
+    if (editPhotoInput.current) editPhotoInput.current.value = "";
+  }
+
+  async function saveListingEdits() {
+    if (!supabase || !userId || !editingPost || editingPost.supplier_id !== userId) return;
+    const minQty = Number(editDraft.minimum_order_qty);
+    const price = editDraft.price_from.trim() ? Number(editDraft.price_from) : null;
+    if (editDraft.product_title.trim().length < 2 || editDraft.caption.trim().length < 5 ||
+        !Number.isInteger(minQty) || minQty < 1 ||
+        (price !== null && (!Number.isFinite(price) || price <= 0))) {
+      setPageError("Check the product name, caption, minimum order, and price.");
+      return;
+    }
+    setListingActionBusy(true);
+    setPageError("");
+    try {
+      const { data, error } = await supabase.from("bulk_order_posts").update({
+        product_title: editDraft.product_title.trim(),
+        caption: editDraft.caption.trim(),
+        brand: editDraft.brand.trim() || null,
+        price_from: price,
+        minimum_order_qty: minQty,
+        fulfillment_type: editDraft.fulfillment_type
+      }).eq("id", editingPost.id).eq("supplier_id", userId).select("*").single();
+      if (error) throw error;
+      setPosts(current => current.map(item => item.id === editingPost.id ? { ...item, ...(data as BulkPost) } : item));
+      setEditingPost(null); setEditingMode(null);
+    } catch (error) {
+      setPageError(error instanceof Error ? error.message : "Unable to update this listing.");
+    } finally {
+      setListingActionBusy(false);
+    }
+  }
+
+  async function savePhotoEdits() {
+    if (!supabase || !userId || !editingPost || editingPost.supplier_id !== userId) return;
+    if (editPhotoItems.length < 1) { setPageError("Keep at least one product photo."); return; }
+    setListingActionBusy(true);
+    setPageError("");
+    try {
+      const uploaded: string[] = [];
+      for (const item of editPhotoItems) {
+        if (!item.file) { uploaded.push(item.url); continue; }
+        const extension = item.file.name.split(".").pop()?.toLowerCase() || "jpg";
+        const path = `${userId}/${crypto.randomUUID()}.${extension}`;
+        const { error: uploadError } = await supabase.storage.from("bulk-order-images").upload(path, item.file, { contentType: item.file.type, upsert: false });
+        if (uploadError) throw uploadError;
+        uploaded.push(supabase.storage.from("bulk-order-images").getPublicUrl(path).data.publicUrl);
+      }
+      const { error } = await supabase.from("bulk_order_posts").update({ image_urls: uploaded })
+        .eq("id", editingPost.id).eq("supplier_id", userId);
+      if (error) throw error;
+      setPosts(current => current.map(item => item.id === editingPost.id ? { ...item, image_urls: uploaded } : item));
+      setEditingPost(null);
+      setEditPhotoItems([]);
+    } catch (error) {
+      setPageError(error instanceof Error ? error.message : "Unable to update product photos.");
+    } finally {
+      setListingActionBusy(false);
+    }
+  }
+
+  async function copyBulkOrderLink(post: BulkPost) {
+    if (!userId || post.supplier_id !== userId) return;
+    setOpenActionsPostId(null);
+    const url = new URL("/bulk-orders#bulk-supplier-" + encodeURIComponent(post.supplier_id), window.location.origin).toString();
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
+      else {
+        const field = document.createElement("textarea");
+        field.value = url;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        if (!copied) throw new Error("Clipboard copy failed");
+      }
+      setPageError("Bulk Order link copied. You can paste it into Messenger.");
+    } catch {
+      setPageError("Unable to copy the link. Please try again.");
+    }
+  }
+
+  async function deleteBulkListing(post: BulkPost) {
+    if (!supabase || !userId || post.supplier_id !== userId) return;
+    setOpenActionsPostId(null);
+    if (!window.confirm("Delete this Bulk Order listing permanently? This cannot be undone.")) return;
+    setListingActionBusy(true);
+    setPageError("");
+    try {
+      const { error } = await supabase.from("bulk_order_posts").delete().eq("id", post.id).eq("supplier_id", userId);
+      if (error) throw error;
+      setPosts(current => current.filter(item => item.id !== post.id));
+      setComments(current => { const next = { ...current }; delete next[post.id]; return next; });
+      setActivePostIndexes(current => ({ ...current, [post.supplier_id]: 0 }));
+    } catch (error) {
+      setPageError(error instanceof Error ? error.message : "Unable to delete this listing.");
+    } finally {
+      setListingActionBusy(false);
+    }
+  }
+
   async function submitComment(postId: string) {
     if (!supabase) return;
     if (!userId) { window.location.href = "/login?next=/bulk-orders"; return; }
@@ -270,11 +411,23 @@ export default function BulkOrdersPage() {
             const post = sellerPosts[activeIndex];
             const seller = sellerPosts[0];
             return (
-              <article className="bulk-feed-card" key={group.supplierId}>
+              <article className="bulk-feed-card" id={"bulk-supplier-" + group.supplierId} key={group.supplierId}>
                 <div className="bulk-feed-card-head">
                   <div className="bulk-feed-avatar">{seller.supplier_avatar_url ? <img src={seller.supplier_avatar_url} alt={seller.supplier_name + " profile"} /> : seller.supplier_name.trim().slice(0, 1).toUpperCase()}</div>
                   <div className="bulk-feed-supplier"><strong>{seller.supplier_name} <span className="bulk-feed-verified">✦</span></strong><small>{seller.supplier_location ? "📍 " + seller.supplier_location.split(",").map((part: string) => part.trim()).filter(Boolean).slice(-2).join(", ") : "📍 Location not set"}</small></div>
-                  <span className="bulk-feed-pill">▦ BULK ORDER</span>
+                  <div className="bulk-feed-card-head-actions">
+                    <span className="bulk-feed-pill">▦ BULK ORDER</span>
+                    {userId === post.supplier_id && <div className="bulk-feed-owner-actions">
+                      <button type="button" className="bulk-feed-owner-menu-trigger" aria-label="Manage listing" aria-expanded={openActionsPostId === post.id} onClick={() => setOpenActionsPostId(current => current === post.id ? null : post.id)}>⋮</button>
+                      {openActionsPostId === post.id && <><button type="button" className="bulk-feed-menu-backdrop" aria-label="Close listing menu" onClick={() => setOpenActionsPostId(null)} /><div className="bulk-feed-owner-menu" role="menu">
+                        <button type="button" role="menuitem" onClick={() => beginEditListing(post)}><span>✎</span> Edit Listing</button>
+                        <button type="button" role="menuitem" onClick={() => beginEditPhotos(post)}><span>▧</span> Edit Photos</button>
+                        <button type="button" role="menuitem" onClick={() => void copyBulkOrderLink(post)}><span>↗</span> Copy Link</button>
+                        <div className="bulk-feed-menu-divider" />
+                        <button type="button" role="menuitem" className="danger" onClick={() => void deleteBulkListing(post)}><span>⌫</span> Delete Listing</button>
+                      </div></>}
+                    </div>}
+                  </div>
                 </div>
 
                 <div
@@ -329,6 +482,26 @@ export default function BulkOrdersPage() {
           })}
         </section>
       )}
+
+      {editingPost && <div className="bulk-owner-edit-overlay" onMouseDown={event => { if (event.target === event.currentTarget && !listingActionBusy) setEditingPost(null); }}>
+        <section className="bulk-owner-edit-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-owner-edit-title">
+          <div className="bulk-owner-edit-head"><div><small>MANAGE YOUR BULK ORDER</small><h2 id="bulk-owner-edit-title">{editingMode === "photos" ? "Edit Photos" : "Edit Listing"}</h2></div><button type="button" onClick={() => setEditingPost(null)} disabled={listingActionBusy} aria-label="Close">×</button></div>
+          {editingMode === "photos" ? <>
+            <p className="bulk-owner-edit-help">Add or remove photos. Changes will appear on this listing after saving.</p>
+            <div className="bulk-owner-photo-grid">{editPhotoItems.map((item, index) => <div key={item.url}><img src={item.url} alt={"Product photo " + (index + 1)} /><button type="button" onClick={() => setEditPhotoItems(current => current.filter((_, i) => i !== index))} aria-label={"Remove photo " + (index + 1)}>×</button></div>)}</div>
+            <input ref={editPhotoInput} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={event => addEditPhotos(event.target.files)} />
+            <button type="button" className="bulk-owner-add-photos" onClick={() => editPhotoInput.current?.click()}>＋ Add Photos</button>
+            <button type="button" className="bulk-owner-save" disabled={listingActionBusy} onClick={() => void savePhotoEdits()}>{listingActionBusy ? "Saving…" : "Save Photos"}</button>
+          </> : <>
+            <label>Product Name<input value={editDraft.product_title} onChange={event => setEditDraft(current => ({ ...current, product_title: event.target.value }))} maxLength={160} /></label>
+            <label>Post Caption<textarea value={editDraft.caption} onChange={event => setEditDraft(current => ({ ...current, caption: event.target.value }))} rows={4} maxLength={3000} /></label>
+            <label>Brand<input value={editDraft.brand} onChange={event => setEditDraft(current => ({ ...current, brand: event.target.value }))} maxLength={80} /></label>
+            <div className="bulk-owner-edit-row"><label>Price From (₱)<input type="number" min="1" step="0.01" value={editDraft.price_from} onChange={event => setEditDraft(current => ({ ...current, price_from: event.target.value }))} placeholder="Optional" /></label><label>Minimum Order<input type="number" min="1" step="1" value={editDraft.minimum_order_qty} onChange={event => setEditDraft(current => ({ ...current, minimum_order_qty: event.target.value }))} /></label></div>
+            <label>Availability<select value={editDraft.fulfillment_type} onChange={event => setEditDraft(current => ({ ...current, fulfillment_type: event.target.value as "on_hand" | "pre_order" }))}><option value="on_hand">On-hand & Ready to Ship</option><option value="pre_order">Pre-order</option></select></label>
+            <button type="button" className="bulk-owner-save" disabled={listingActionBusy} onClick={() => void saveListingEdits()}>{listingActionBusy ? "Saving…" : "Save Changes"}</button>
+          </>}
+        </section>
+      </div>}
 
       {photoViewer && <div className="bulk-photo-viewer" role="dialog" aria-modal="true" aria-label={photoViewer.title + " photo gallery"} onMouseDown={event => { if (event.target === event.currentTarget) setPhotoViewer(null); }}>
         <div className="bulk-photo-viewer-panel">
