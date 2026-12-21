@@ -473,9 +473,11 @@ export default function BulkOrdersPage() {
                   <div className="bulk-feed-comments">
                     <strong>{(comments[post.id] || []).length} Comments</strong>
                     {(comments[post.id] || []).map(comment => <div className="bulk-feed-comment" key={comment.id}><b>{comment.author_name}</b><span>{comment.body}</span></div>)}
-                    <div className="bulk-feed-comment-form"><input value={commentDrafts[post.id] || ""} onChange={event => setCommentDrafts(current => ({ ...current, [post.id]: event.target.value }))} placeholder={userId ? "Write a comment…" : "Log in to comment"} onKeyDown={event => { if (event.key === "Enter") void submitComment(post.id); }} /><button onClick={() => void submitComment(post.id)}>Comment</button></div>
+                    <div className="bulk-feed-comment-actions">
+                      <div className="bulk-feed-comment-form"><input value={commentDrafts[post.id] || ""} onChange={event => setCommentDrafts(current => ({ ...current, [post.id]: event.target.value }))} placeholder={userId ? "Write a comment…" : "Log in to comment"} onKeyDown={event => { if (event.key === "Enter") void submitComment(post.id); }} /><button type="button" aria-label="Send comment" title="Send comment" onClick={() => void submitComment(post.id)} disabled={!userId || !(commentDrafts[post.id] || "").trim()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 20 4l-6.8 16-2.1-6.1-7.6-2.4Z" /><path d="m11.1 13.9 4.2-4.2" /></svg></button></div>
+                      {post.supplier_contact_url ? <a className="bulk-feed-contact-button" href={post.supplier_contact_url} target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span> Contact Supplier</a> : <span className="bulk-feed-contact-unavailable">Supplier contact link unavailable</span>}
+                    </div>
                   </div>
-                  <div className="bulk-feed-actions">{post.supplier_contact_url ? <a href={post.supplier_contact_url} target="_blank" rel="noreferrer">Contact Supplier ↗</a> : <span>Supplier contact link unavailable</span>}<span>Comments only · No public phone numbers</span></div>
                 </div>
               </article>
             );
