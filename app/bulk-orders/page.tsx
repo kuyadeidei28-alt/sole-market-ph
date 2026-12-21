@@ -385,9 +385,17 @@ export default function BulkOrdersPage() {
   return (
     <main className="bulk-feed-page">
       <header className="bulk-feed-topbar">
-        <Link href="/" className="bulk-feed-back">← Marketplace</Link>
-        <strong>SOLE MARKET PH <span>WHOLESALE</span></strong>
-
+        <Link className="bulk-feed-brand" href="/" aria-label="Sole Market PH home">
+          <img src="/sole-market-logo.svg" alt="" />
+          <span>SOLE MARKET <b>PH</b></span>
+        </Link>
+        <nav className="bulk-feed-main-nav" aria-label="Main navigation">
+          <Link href="/">Marketplace</Link>
+          <Link href="/apparel">Essentials</Link>
+          <Link href="/community">Community</Link>
+          <Link className="active" href="/bulk-orders">Bulk Orders</Link>
+        </nav>
+        <Link className="bulk-feed-header-action" href="/seller">+ Post a Product</Link>
       </header>
 
       <section className="bulk-feed-banner">
