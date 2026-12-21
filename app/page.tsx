@@ -667,10 +667,10 @@ export default function Home() {
           </div>
         </section>
 
-        <Link href="/bulk-orders" className="home-bulk-orders-card" aria-label="Open Bulk Orders">
+        <Link href="/bulk-orders" className="home-bulk-orders-card" aria-label="Open Supplier Hub">
           <span className="home-bulk-orders-icon" aria-hidden="true">▣</span>
           <span className="home-bulk-orders-copy">
-            <strong>BULK ORDERS</strong>
+            <strong>SUPPLIER HUB</strong>
             <small>Wholesale Deals • Bulk Buying • Approved Suppliers Only</small>
           </span>
           <span className="home-bulk-orders-exclusive">♛ EXCLUSIVE</span>
@@ -678,14 +678,6 @@ export default function Home() {
         </Link>
 
         <section className="listings-section" id="listings">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">DISCOVER • COMPARE • CONNECT</span>
-              <h2>Find your next pair</h2>
-              <p>Browse fresh On-Hand finds from sellers across the Philippines.</p>
-            </div>
-          </div>
-
           <div className="search-panel marketplace-search-panel">
             <div className="searchrow searchrow-modern marketplace-search-input">
               <span className="search-icon" aria-hidden="true">⌕</span>
