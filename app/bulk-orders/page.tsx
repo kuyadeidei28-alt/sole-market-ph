@@ -465,8 +465,8 @@ export default function BulkOrdersPage() {
                           <button type="button" className="bulk-feed-contact-dismiss" aria-label="Close contact options" onClick={() => setOpenContactPostId(null)} />
                           <div className="bulk-feed-contact-popover" role="menu" aria-label="Supplier contact options">
                             <a role="menuitem" href={post.supplier_contact_url} target="_blank" rel="noreferrer" onClick={() => setOpenContactPostId(null)}>
-                              <span className="bulk-feed-contact-option-icon" aria-hidden="true">{/instagram\\.com/i.test(post.supplier_contact_url) ? "◎" : /facebook\\.com|m\\.me/i.test(post.supplier_contact_url) ? "f" : "↗"}</span>
-                              <span><strong>{/instagram\\.com/i.test(post.supplier_contact_url) ? "Open Instagram" : /facebook\\.com|m\\.me/i.test(post.supplier_contact_url) ? "Message on Facebook" : "Open Contact Link"}</strong><small>{/instagram\\.com/i.test(post.supplier_contact_url) ? "Visit the supplier’s Instagram" : /facebook\\.com|m\\.me/i.test(post.supplier_contact_url) ? "Contact the supplier on Facebook" : "Continue to the supplier’s contact page"}</small></span>
+                              <span className="bulk-feed-contact-option-icon" aria-hidden="true">{/instagram\.com/i.test(post.supplier_contact_url) ? "◎" : /facebook\.com|m\.me/i.test(post.supplier_contact_url) ? "f" : "↗"}</span>
+                              <span><strong>{/instagram\.com/i.test(post.supplier_contact_url) ? "Open Instagram" : /facebook\.com|m\.me/i.test(post.supplier_contact_url) ? "Message on Facebook" : "Open Contact Link"}</strong><small>{/instagram\.com/i.test(post.supplier_contact_url) ? "Visit the supplier’s Instagram" : /facebook\.com|m\.me/i.test(post.supplier_contact_url) ? "Contact the supplier on Facebook" : "Continue to the supplier’s contact page"}</small></span>
                               <span className="bulk-feed-contact-chevron" aria-hidden="true">›</span>
                             </a>
                           </div>
