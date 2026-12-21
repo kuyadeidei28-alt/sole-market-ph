@@ -131,6 +131,7 @@ export default function BulkOrdersPage() {
   const [expandedComments, setExpandedComments] = useState<Record<string, boolean>>({});
   const [photoViewer, setPhotoViewer] = useState<{ images: string[]; index: number; title: string } | null>(null);
   const [openActionsPostId, setOpenActionsPostId] = useState<string | null>(null);
+  const [openContactPostId, setOpenContactPostId] = useState<string | null>(null);
   const [editingPost, setEditingPost] = useState<BulkPost | null>(null);
   const [editingMode, setEditingMode] = useState<"listing" | "photos" | null>(null);
   const [editDraft, setEditDraft] = useState({ product_title: "", caption: "", brand: "", price_from: "", minimum_order_qty: "1", fulfillment_type: "on_hand" as "on_hand" | "pre_order" });
@@ -458,7 +459,19 @@ export default function BulkOrdersPage() {
                     {(expandedComments[post.id] ? (comments[post.id] || []) : (comments[post.id] || []).slice(0, 2)).map(comment => <div className="bulk-feed-comment" key={comment.id}><b>{comment.author_name}</b><span>{comment.body}</span></div>)}
                     <div className="bulk-feed-comment-actions">
                       <div className="bulk-feed-comment-form"><input value={commentDrafts[post.id] || ""} onChange={event => setCommentDrafts(current => ({ ...current, [post.id]: event.target.value }))} placeholder={userId ? "Write a comment…" : "Log in to comment"} onKeyDown={event => { if (event.key === "Enter") void submitComment(post.id); }} /><button type="button" aria-label="Send comment" title="Send comment" onClick={() => void submitComment(post.id)} disabled={!userId || !(commentDrafts[post.id] || "").trim()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 20 4l-6.8 16-2.1-6.1-7.6-2.4Z" /><path d="m11.1 13.9 4.2-4.2" /></svg></button></div>
-                      {post.supplier_contact_url ? <a className="bulk-feed-contact-button" href={post.supplier_contact_url} target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span> Contact Supplier</a> : <span className="bulk-feed-contact-unavailable">Supplier contact link unavailable</span>}
+                      {post.supplier_contact_url ? <div className="bulk-feed-contact-wrap">
+                        <button type="button" className="bulk-feed-contact-button" aria-haspopup="true" aria-expanded={openContactPostId === post.id} onClick={() => setOpenContactPostId(current => current === post.id ? null : post.id)}><span aria-hidden="true">◉</span> Contact Supplier</button>
+                        {openContactPostId === post.id && <>
+                          <button type="button" className="bulk-feed-contact-dismiss" aria-label="Close contact options" onClick={() => setOpenContactPostId(null)} />
+                          <div className="bulk-feed-contact-popover" role="menu" aria-label="Supplier contact options">
+                            <a role="menuitem" href={post.supplier_contact_url} target="_blank" rel="noreferrer" onClick={() => setOpenContactPostId(null)}>
+                              <span className="bulk-feed-contact-option-icon" aria-hidden="true">{/instagram\\.com/i.test(post.supplier_contact_url) ? "◎" : /facebook\\.com|m\\.me/i.test(post.supplier_contact_url) ? "f" : "↗"}</span>
+                              <span><strong>{/instagram\\.com/i.test(post.supplier_contact_url) ? "Open Instagram" : /facebook\\.com|m\\.me/i.test(post.supplier_contact_url) ? "Message on Facebook" : "Open Contact Link"}</strong><small>{/instagram\\.com/i.test(post.supplier_contact_url) ? "Visit the supplier’s Instagram" : /facebook\\.com|m\\.me/i.test(post.supplier_contact_url) ? "Contact the supplier on Facebook" : "Continue to the supplier’s contact page"}</small></span>
+                              <span className="bulk-feed-contact-chevron" aria-hidden="true">›</span>
+                            </a>
+                          </div>
+                        </>}
+                      </div> : <span className="bulk-feed-contact-unavailable">Supplier contact link unavailable</span>}
                     </div>
                   </div>
                 </div>
