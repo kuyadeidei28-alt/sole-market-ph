@@ -9766,3 +9766,8 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
  .bulk-feed-next-peek{flex-basis:54px;border-radius:13px;background:transparent!important}
  .bulk-feed-media-peek.single-post{padding-right:9px}
 }
+
+/* Bulk Orders seller identity: real profile photo and concise location */
+.bulk-feed-avatar{overflow:hidden;flex:0 0 auto}
+.bulk-feed-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.bulk-feed-supplier small{display:block;line-height:1.35}
