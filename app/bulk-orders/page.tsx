@@ -86,25 +86,35 @@ export default function BulkOrdersPage() {
         supabase.rpc("public_seller_avatars", { p_seller_ids: supplierIds })
       ]);
       if (publicContactsError) console.warn("Could not load seller contact options for Bulk Orders:", publicContactsError);
-      const contactBySeller = new Map((publicContacts || []).map((contact: any) => [contact.seller_id, contact]));
+      type PublicSellerContact = {
+        seller_id: string;
+        messenger_url?: string | null;
+        contact_phone?: string | null;
+        contact_email?: string | null;
+        contact_viber_url?: string | null;
+        contact_instagram_url?: string | null;
+      };
+      const contactBySeller = new Map<string, PublicSellerContact>(
+        ((publicContacts || []) as PublicSellerContact[]).map(contact => [contact.seller_id, contact])
+      );
       if (supplierProfilesError) {
         console.warn("Could not load supplier profile details for Bulk Orders:", supplierProfilesError);
-      } else {
-        const profileById = new Map((supplierProfiles || []).map(profile => [profile.id, profile]));
-        rows = rows.map(post => {
-          const profile = profileById.get(post.supplier_id);
-          return {
-            ...post,
-            supplier_avatar_url: post.supplier_avatar_url || profile?.avatar_url || null,
-            supplier_location: profile?.location || null,
-            supplier_messenger_url: contactBySeller.get(post.supplier_id)?.messenger_url || null,
-            supplier_contact_phone: contactBySeller.get(post.supplier_id)?.contact_phone || null,
-            supplier_contact_email: contactBySeller.get(post.supplier_id)?.contact_email || null,
-            supplier_contact_viber_url: contactBySeller.get(post.supplier_id)?.contact_viber_url || null,
-            supplier_contact_instagram_url: contactBySeller.get(post.supplier_id)?.contact_instagram_url || null
-          };
-        });
       }
+      const profileById = new Map((supplierProfiles || []).map(profile => [profile.id, profile]));
+      rows = rows.map(post => {
+        const profile = profileById.get(post.supplier_id);
+        const contact = contactBySeller.get(post.supplier_id);
+        return {
+          ...post,
+          supplier_avatar_url: post.supplier_avatar_url || profile?.avatar_url || null,
+          supplier_location: profile?.location || null,
+          supplier_messenger_url: contact?.messenger_url || null,
+          supplier_contact_phone: contact?.contact_phone || null,
+          supplier_contact_email: contact?.contact_email || null,
+          supplier_contact_viber_url: contact?.contact_viber_url || null,
+          supplier_contact_instagram_url: contact?.contact_instagram_url || null
+        };
+      });
     }
     setPosts(rows);
     if (rows.length) {
