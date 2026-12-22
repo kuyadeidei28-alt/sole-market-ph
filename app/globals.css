@@ -10717,3 +10717,21 @@ img, video, canvas, iframe { max-width: 100%; }
     padding: 9px 10px !important; font-size: 11px !important;
   }
 }
+
+
+/* Supplier Hub header must begin at the very top of the page, like Marketplace. */
+.bulk-feed-page > .site-header.bulk-feed-topbar {
+  margin-top: 0 !important;
+  inset-block-start: 0 !important;
+}
+@media (max-width: 640px) {
+  .bulk-feed-page > .site-header.bulk-feed-topbar {
+    position: relative !important;
+    top: 0 !important;
+    transform: none !important;
+  }
+  .bulk-feed-page > .site-header.bulk-feed-topbar .header-inner {
+    margin-top: 0 !important;
+    padding-top: 12px !important;
+  }
+}
