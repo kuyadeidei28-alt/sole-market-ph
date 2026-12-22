@@ -65,8 +65,9 @@ export default function AdminDashboard() {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
-  type BulkSupplierApplication = { id:string; applicant_id:string; contact_person:string; mobile_number:string; email:string; business_type:string; registration_type:string; business_address:string; description:string; facebook_url:string|null; instagram_url:string|null; other_store_url:string|null; status:string; admin_note:string|null; created_at:string };
+  type BulkSupplierApplication = { id:string; applicant_id:string; contact_person:string; mobile_number:string; email:string; business_type:string; registration_type:string; business_address:string; description:string; registration_document_path:string|null; government_id_1_path:string|null; government_id_2_path:string|null; facebook_url:string|null; instagram_url:string|null; other_store_url:string|null; status:string; admin_note:string|null; created_at:string };
   const [bulkSupplierApplications, setBulkSupplierApplications] = useState<BulkSupplierApplication[]>([]);
+  const [supplierDocumentUrls, setSupplierDocumentUrls] = useState<Record<string,string>>({});
   const [supplierReviewBusy, setSupplierReviewBusy] = useState("");
 
   const [overview, setOverview] = useState({ members: 0, sellers: 0, listings: 0, verifiedSellers: 0 });
@@ -114,7 +115,26 @@ export default function AdminDashboard() {
       setAdminCheckMessage("");
       setIsAdmin(true);
       // Load supplier applications after the first dashboard render.
-      void (async () => { try { const { data, error } = await client.from("bulk_supplier_applications").select("*").order("created_at", { ascending: false }); if (!error) setBulkSupplierApplications((data || []) as BulkSupplierApplication[]); } catch { /* keep dashboard available if this secondary request fails */ } })();
+      void (async () => {
+        try {
+          const { data, error } = await client.from("bulk_supplier_applications").select("*").order("created_at", { ascending: false });
+          if (error) throw error;
+          const applications = (data || []) as BulkSupplierApplication[];
+          setBulkSupplierApplications(applications);
+          const paths = applications.flatMap(application => [
+            application.registration_document_path,
+            application.government_id_1_path,
+            application.government_id_2_path
+          ].filter((path): path is string => Boolean(path)));
+          const signedEntries = await Promise.all(paths.map(async path => {
+            const { data: signed, error: signedError } = await client.storage.from("supplier-application-docs").createSignedUrl(path, 300);
+            return signedError || !signed?.signedUrl ? null : [path, signed.signedUrl] as const;
+          }));
+          setSupplierDocumentUrls(Object.fromEntries(signedEntries.filter((entry): entry is readonly [string,string] => Boolean(entry))));
+        } catch (applicationLoadError) {
+          console.error("Supplier verification applications could not be loaded:", applicationLoadError);
+        }
+      })();
 
       const [
         { data: settings, error: settingsError },
@@ -850,6 +870,13 @@ export default function AdminDashboard() {
               <p><strong>Contact:</strong> {application.mobile_number} · {application.email}</p>
               <p><strong>Business Type:</strong> {application.business_type.replace("_"," / ")}</p>
               <p><strong>Registration:</strong> {application.registration_type}</p>
+              <div style={{display:"grid",gap:8,margin:"10px 0"}}>
+                <strong>Verification Documents</strong>
+                {application.registration_document_path && (supplierDocumentUrls[application.registration_document_path] ? <a href={supplierDocumentUrls[application.registration_document_path]} target="_blank" rel="noreferrer" style={{color:"#6d28d9",fontWeight:800}}>View Business Registration Document ↗</a> : <span style={styles.muted}>Business registration document loading…</span>)}
+                {application.government_id_1_path && (supplierDocumentUrls[application.government_id_1_path] ? <a href={supplierDocumentUrls[application.government_id_1_path]} target="_blank" rel="noreferrer" style={{color:"#6d28d9",fontWeight:800}}>View Government ID 1 ↗</a> : <span style={styles.muted}>Government ID 1 loading…</span>)}
+                {application.government_id_2_path && (supplierDocumentUrls[application.government_id_2_path] ? <a href={supplierDocumentUrls[application.government_id_2_path]} target="_blank" rel="noreferrer" style={{color:"#6d28d9",fontWeight:800}}>View Government ID 2 ↗</a> : <span style={styles.muted}>Government ID 2 loading…</span>)}
+                {!application.registration_document_path && !application.government_id_1_path && !application.government_id_2_path && <span style={{color:"#b45309",fontSize:13}}>No verification documents attached.</span>}
+              </div>
               <p><strong>Address:</strong> {application.business_address}</p>
               <p><strong>Business Description:</strong></p>
               <p style={{whiteSpace:"pre-wrap"}}>{application.description}</p>
