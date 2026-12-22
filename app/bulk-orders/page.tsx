@@ -31,7 +31,7 @@ type BulkPost = {
   created_at: string;
 };
 type BulkComment = { id: string; post_id: string; author_name: string; body: string; created_at: string };
-type BulkSupplierApplication = { id: string; status: "pending" | "approved" | "rejected"; admin_note?: string | null; contact_person: string; mobile_number: string; email: string; business_type: string; registration_type: string; business_address: string; description: string; facebook_url?: string | null; instagram_url?: string | null; other_store_url?: string | null };
+type BulkSupplierApplication = { id: string; created_at: string; status: "pending" | "approved" | "rejected"; admin_note?: string | null; contact_person: string; mobile_number: string; email: string; business_type: string; registration_type: string; business_address: string; description: string; facebook_url?: string | null; instagram_url?: string | null; other_store_url?: string | null };
 
 export default function BulkOrdersPage() {
   const [posts, setPosts] = useState<BulkPost[]>([]);
@@ -561,7 +561,7 @@ export default function BulkOrdersPage() {
               </div>
             </div>
             {supplierApplication?.status === "pending" ? (
-              <div className="supplier-application-status"><span>◷</span><div><strong>Pending Admin Review</strong><small>Submitted {new Date(supplierApplication.id ? (supplierApplication as any).created_at || Date.now() : Date.now()).toLocaleDateString("en-PH")}. We’ll update your access after review.</small></div></div>
+              <div className="supplier-application-status"><span>◷</span><div><strong>Pending Admin Review</strong><small>Submitted {new Date(supplierApplication.created_at).toLocaleDateString("en-PH")}. We’ll update your access after review.</small></div></div>
             ) : !sellerVerified ? (
               <div className="supplier-application-status supplier-application-warning"><span>!</span><div><strong>Seller Verification Required</strong><small>Complete Marketplace Seller Verification first. After your account is verified, you can apply to become a Supplier.</small><Link href="/verification">Go to Seller Verification →</Link></div></div>
             ) : (
