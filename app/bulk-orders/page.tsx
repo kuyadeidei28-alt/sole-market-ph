@@ -46,6 +46,7 @@ export default function BulkOrdersPage() {
   const [supplierApproved, setSupplierApproved] = useState(false);
   const [sellerVerified, setSellerVerified] = useState(false);
   const [supplierApplication, setSupplierApplication] = useState<BulkSupplierApplication | null>(null);
+  const [showSupplierApplication, setShowSupplierApplication] = useState(false);
   const [applicationDraft, setApplicationDraft] = useState({ contact_person: "", mobile_number: "", email: "", business_type: "retailer_reseller", registration_type: "NOT_REGISTERED", business_address: "", description: "", facebook_url: "", instagram_url: "", other_store_url: "" });
   const [applicationSubmitting, setApplicationSubmitting] = useState(false);
   const [applicationMessage, setApplicationMessage] = useState("");
@@ -537,7 +538,7 @@ export default function BulkOrdersPage() {
           <div className="header-actions">
             <button type="button" className="btn bulk-feed-header-action" onClick={() => {
               if (!userId) { window.location.href = "/login?next=/bulk-orders"; return; }
-              if (!supplierApproved) { document.getElementById("supplier-application")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+              if (!supplierApproved) { setShowSupplierApplication(true); window.setTimeout(() => document.getElementById("supplier-application")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0); return; }
               setShowComposer(true);
             }}>{supplierApproved ? "＋ Create Bulk Order" : "Become a Supplier"}</button>
             <div className="account-menu-wrap bulk-account-menu-wrap">
@@ -598,7 +599,15 @@ export default function BulkOrdersPage() {
               <div className="supplier-application-status"><span>◷</span><div><strong>Pending Admin Review</strong><small>Submitted {new Date(supplierApplication.created_at).toLocaleDateString("en-PH")}. We’ll update your access after review.</small></div></div>
             ) : !sellerVerified ? (
               <div className="supplier-application-status supplier-application-warning"><span>!</span><div><strong>Seller Verification Required</strong><small>Complete Marketplace Seller Verification first. After your account is verified, you can apply to become a Supplier.</small><Link href="/verification">Go to Seller Verification →</Link></div></div>
+            ) : !showSupplierApplication ? (
+              <div className="supplier-apply-cta">
+                <p>{supplierApplication?.status === "rejected" ? "Review and update your supplier details, then send them back for approval." : "Ready to offer wholesale and bulk deals? Start your supplier application when you’re ready."}</p>
+                <button type="button" className="supplier-apply-submit" onClick={() => setShowSupplierApplication(true)}>{supplierApplication?.status === "rejected" ? "Update Application  ›" : "Apply Now  ›"}</button>
+                <small className="supplier-apply-cta-note">Your details and documents will only be requested after you continue.</small>
+              </div>
             ) : (
+              <>
+              <button type="button" className="supplier-application-back" onClick={() => setShowSupplierApplication(false)}>← Back to Supplier Hub</button>
               <form className="supplier-application-form" onSubmit={event => { event.preventDefault(); void submitSupplierApplication(); }}>
                 <div className="supplier-form-grid">
                   <label>Contact Person *<input required value={applicationDraft.contact_person} onChange={event => setApplicationDraft(v => ({...v,contact_person:event.target.value}))} placeholder="Full name" /></label>
@@ -624,6 +633,7 @@ export default function BulkOrdersPage() {
                 {applicationMessage && <p className="supplier-application-message" role="status">{applicationMessage}</p>}
                 <button className="supplier-apply-submit" type="submit" disabled={applicationSubmitting}>{applicationSubmitting ? "Submitting Application…" : "Apply to Become a Supplier  ›"}</button>
               </form>
+              </>
             )}
             {applicationMessage && supplierApplication?.status === "pending" && <p className="supplier-application-message" role="status">{applicationMessage}</p>}
             <div className="supplier-apply-benefits"><h3>Supplier Benefits</h3><div><span>▦<small>Publish Bulk Offers</small></span><span>％<small>Access Bulk Buyers</small></span><span>⌂<small>Grow Your Business</small></span></div></div>
