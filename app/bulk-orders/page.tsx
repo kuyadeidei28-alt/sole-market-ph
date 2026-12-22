@@ -157,29 +157,38 @@ export default function BulkOrdersPage() {
       setUnreadChatCount(unreadCount || 0);
       const [{ data: applications, error: applicationError }, { data: verification }] = await Promise.all([
         supabase.from("bulk_supplier_applications").select("*").eq("applicant_id", user.id).order("created_at", { ascending: false }).limit(1),
-        supabase.from("seller_verifications").select("status").eq("seller_id", user.id).maybeSingle()
+        supabase.from("seller_verifications").select("status,legal_name,phone,email,facebook_url").eq("seller_id", user.id).maybeSingle()
       ]);
       const application = ((applications || []) as BulkSupplierApplication[])[0] || null;
       setSupplierApplication(application);
       setSellerVerified(verification?.status === "verified");
-      if (application) setApplicationDraft({
-        contact_person: application.contact_person || "", mobile_number: application.mobile_number || "", email: application.email || "",
-        business_type: application.business_type || "retailer_reseller", registration_type: application.registration_type || "NOT_REGISTERED",
-        business_address: application.business_address || "", description: application.description || "",
-        facebook_url: application.facebook_url || "", instagram_url: application.instagram_url || "", other_store_url: application.other_store_url || ""
-      });
       if (applicationError) {
         console.error("Bulk supplier approval lookup failed:", applicationError);
         setPageError("We couldn't verify your supplier approval. Please refresh or contact support. (" + applicationError.message + ")");
       }
       const { data: sellerProfile, error: sellerProfileError } = await supabase.from("profiles")
-        .select("display_name,avatar_url")
+        .select("display_name,avatar_url,contact_phone,contact_email,messenger_url,contact_instagram_url")
         .eq("id", user.id)
         .maybeSingle();
       if (sellerProfileError) {
         console.error("Seller profile lookup failed for Bulk Orders:", sellerProfileError);
         setPageError("We couldn't load your Seller Profile. Please refresh and try again.");
       }
+      // Reuse the contact details already submitted in Seller Verification and Seller Profile.
+      // Verification is the source of truth for legal name, verified phone, and Facebook link;
+      // the authenticated account email and profile contacts fill the remaining fields.
+      setApplicationDraft({
+        contact_person: verification?.legal_name || sellerProfile?.display_name || application?.contact_person || "",
+        mobile_number: verification?.phone || sellerProfile?.contact_phone || application?.mobile_number || "",
+        email: user.email || verification?.email || sellerProfile?.contact_email || application?.email || "",
+        business_type: application?.business_type || "retailer_reseller",
+        registration_type: application?.registration_type || "NOT_REGISTERED",
+        business_address: application?.business_address || "",
+        description: application?.description || "",
+        facebook_url: verification?.facebook_url || sellerProfile?.messenger_url || application?.facebook_url || "",
+        instagram_url: sellerProfile?.contact_instagram_url || application?.instagram_url || "",
+        other_store_url: application?.other_store_url || ""
+      });
       setSupplierApproved(!applicationError && application?.status === "approved");
       setSupplierName(sellerProfile?.display_name?.trim() || "");
       setSupplierAvatarUrl(sellerProfile?.avatar_url || null);
