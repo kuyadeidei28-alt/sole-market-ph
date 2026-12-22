@@ -10509,3 +10509,32 @@ img, video, canvas, iframe { max-width: 100%; }
   .header-inner { width: 100%; padding-left: 16px; padding-right: 16px; }
   .product-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
 }
+
+
+/* Supplier Hub desktop-only product header alignment.
+   Keep the mobile card layout unchanged. */
+@media (min-width: 761px) {
+  .bulk-feed-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bulk-feed-supplier {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .bulk-feed-card-head-actions {
+    margin-left: auto;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+  .bulk-feed-card-head-actions .bulk-feed-talk-link {
+    margin-left: 0;
+  }
+  .bulk-feed-owner-actions {
+    flex: 0 0 auto;
+  }
+}
