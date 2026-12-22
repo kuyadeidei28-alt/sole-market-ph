@@ -46,7 +46,7 @@ export default function BulkOrdersPage() {
   const [supplierApproved, setSupplierApproved] = useState(false);
   const [sellerVerified, setSellerVerified] = useState(false);
   const [supplierApplication, setSupplierApplication] = useState<BulkSupplierApplication | null>(null);
-  const [applicationDraft, setApplicationDraft] = useState({ contact_person: "", mobile_number: "", email: "", business_type: "individual", registration_type: "none", business_address: "", description: "", facebook_url: "", instagram_url: "", other_store_url: "" });
+  const [applicationDraft, setApplicationDraft] = useState({ contact_person: "", mobile_number: "", email: "", business_type: "retailer_reseller", registration_type: "NOT_REGISTERED", business_address: "", description: "", facebook_url: "", instagram_url: "", other_store_url: "" });
   const [applicationSubmitting, setApplicationSubmitting] = useState(false);
   const [applicationMessage, setApplicationMessage] = useState("");
   const [supplierName, setSupplierName] = useState("");
@@ -99,7 +99,7 @@ export default function BulkOrdersPage() {
       setSellerVerified(verification?.status === "verified");
       if (application) setApplicationDraft({
         contact_person: application.contact_person || "", mobile_number: application.mobile_number || "", email: application.email || "",
-        business_type: application.business_type || "individual", registration_type: application.registration_type || "none",
+        business_type: application.business_type || "retailer_reseller", registration_type: application.registration_type || "NOT_REGISTERED",
         business_address: application.business_address || "", description: application.description || "",
         facebook_url: application.facebook_url || "", instagram_url: application.instagram_url || "", other_store_url: application.other_store_url || ""
       });
@@ -570,10 +570,10 @@ export default function BulkOrdersPage() {
                   <label>Contact Person *<input required value={applicationDraft.contact_person} onChange={event => setApplicationDraft(v => ({...v,contact_person:event.target.value}))} placeholder="Full name" /></label>
                   <label>Mobile Number *<input required value={applicationDraft.mobile_number} onChange={event => setApplicationDraft(v => ({...v,mobile_number:event.target.value}))} placeholder="09XXXXXXXXX" inputMode="tel" /></label>
                   <label>Email Address *<input required type="email" value={applicationDraft.email} onChange={event => setApplicationDraft(v => ({...v,email:event.target.value}))} placeholder="you@example.com" /></label>
-                  <label>Business Type *<select value={applicationDraft.business_type} onChange={event => setApplicationDraft(v => ({...v,business_type:event.target.value}))}><option value="individual">Individual / Reseller</option><option value="sole_proprietorship">Sole Proprietorship</option><option value="partnership">Partnership</option><option value="corporation">Corporation</option><option value="cooperative">Cooperative</option></select></label>
-                  <label>Business Registration *<select value={applicationDraft.registration_type} onChange={event => setApplicationDraft(v => ({...v,registration_type:event.target.value}))}><option value="none">Not registered / Individual</option><option value="dti">DTI</option><option value="sec">SEC</option><option value="cda">CDA</option><option value="other">Other</option></select></label>
+                  <label>Business Type *<select value={applicationDraft.business_type} onChange={event => setApplicationDraft(v => ({...v,business_type:event.target.value}))}><option value="retailer_reseller">Retailer / Reseller</option><option value="wholesaler">Wholesaler</option><option value="distributor">Distributor</option><option value="manufacturer">Manufacturer</option></select></label>
+                  <label>Business Registration *<select value={applicationDraft.registration_type} onChange={event => setApplicationDraft(v => ({...v,registration_type:event.target.value}))}><option value="NOT_REGISTERED">Not Registered</option><option value="DTI">DTI</option><option value="SEC">SEC</option><option value="CDA">CDA</option><option value="BARANGAY_PERMIT">Barangay Permit</option><option value="MAYORS_PERMIT">Mayor’s Permit</option></select></label>
                   <label className="supplier-form-full">Business Address *<input required value={applicationDraft.business_address} onChange={event => setApplicationDraft(v => ({...v,business_address:event.target.value}))} placeholder="Complete business address" /></label>
-                  <label className="supplier-form-full">Business Description *<textarea required rows={4} maxLength={2000} value={applicationDraft.description} onChange={event => setApplicationDraft(v => ({...v,description:event.target.value}))} placeholder="Tell us about your products, wholesale supply, and business experience." /></label>
+                  <label className="supplier-form-full">Business Description *<textarea required rows={4} minLength={30} maxLength={1000} value={applicationDraft.description} onChange={event => setApplicationDraft(v => ({...v,description:event.target.value}))} minLength={30} placeholder="Tell us about your products, wholesale supply, and business experience (at least 30 characters)." /></label>
                   <label>Facebook URL<input type="url" value={applicationDraft.facebook_url} onChange={event => setApplicationDraft(v => ({...v,facebook_url:event.target.value}))} placeholder="https://facebook.com/..." /></label>
                   <label>Instagram URL<input type="url" value={applicationDraft.instagram_url} onChange={event => setApplicationDraft(v => ({...v,instagram_url:event.target.value}))} placeholder="https://instagram.com/..." /></label>
                   <label className="supplier-form-full">Other Store / Website URL<input type="url" value={applicationDraft.other_store_url} onChange={event => setApplicationDraft(v => ({...v,other_store_url:event.target.value}))} placeholder="Optional" /></label>
