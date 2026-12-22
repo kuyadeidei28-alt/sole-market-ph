@@ -10497,3 +10497,15 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 .bulk-feed-page .supplier-document-upload .supplier-document-selected{color:#55217e;font-weight:800;overflow-wrap:anywhere}
 .bulk-feed-page .supplier-document-privacy{margin:14px 0 0;color:#667085;font-size:12px;line-height:1.5}
 @media(max-width:600px){.bulk-feed-page .supplier-document-upload{padding:12px;border-radius:12px}.bulk-feed-page .supplier-document-upload input[type=file]{font-size:11px}}
+
+/* Shared responsive safeguards: preserve the same content and components across viewport sizes. */
+html, body { width: 100%; max-width: 100%; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+img, video, canvas, iframe { max-width: 100%; }
+:where(main, section, article, aside, nav, header, footer, form) { min-width: 0; }
+:where(input, select, textarea, button) { max-width: 100%; }
+@media (max-width: 760px) {
+  .home-main { width: 100%; padding-left: 16px; padding-right: 16px; }
+  .header-inner { width: 100%; padding-left: 16px; padding-right: 16px; }
+  .product-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+}
