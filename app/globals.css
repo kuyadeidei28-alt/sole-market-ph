@@ -10756,3 +10756,42 @@ img, video, canvas, iframe { max-width: 100%; }
     padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
   }
 }
+
+
+/* Supplier Hub hero banner: larger visual box, same heading scale, yellow HUB accent. */
+.bulk-feed-page .bulk-feed-banner-hub {
+  color: #ffd21f;
+}
+@media (max-width: 700px) {
+  .bulk-feed-page .bulk-feed-banner {
+    min-height: 178px !important;
+    padding: 25px 18px !important;
+    margin: 14px 12px 0 !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    gap: 12px !important;
+    border-radius: 22px !important;
+  }
+  .bulk-feed-page .bulk-feed-banner h1 {
+    font-size: 29px !important;
+    line-height: 1.08 !important;
+    letter-spacing: -1px !important;
+    white-space: nowrap !important;
+  }
+  .bulk-feed-page .bulk-feed-banner-hub {
+    color: #ffd21f !important;
+  }
+  .bulk-feed-page .bulk-feed-banner p {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    margin-top: 9px !important;
+  }
+  .bulk-feed-page .bulk-feed-banner-icon {
+    flex: 0 0 auto;
+    font-size: 34px !important;
+  }
+  .bulk-feed-page .bulk-feed-banner-shoe {
+    flex: 0 0 auto;
+    font-size: 42px !important;
+  }
+}
