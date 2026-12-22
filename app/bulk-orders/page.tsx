@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+
+type VoiceRecognitionResultEvent = { results: ArrayLike<ArrayLike<{ transcript: string }>> };
+type VoiceRecognitionLike = { lang: string; interimResults: boolean; maxAlternatives: number; onstart: (() => void) | null; onresult: ((event: VoiceRecognitionResultEvent) => void) | null; onerror: (() => void) | null; onend: (() => void) | null; start: () => void; stop: () => void };
+type VoiceRecognitionConstructor = new () => VoiceRecognitionLike;
 import { supabase } from "@/lib/supabase";
 
 type BulkPost = {
@@ -54,6 +58,15 @@ export default function BulkOrdersPage() {
   const [photos, setPhotos] = useState<File[]>([]);
   const [publishing, setPublishing] = useState(false);
   const [search, setSearch] = useState("");
+  const [isVoiceSearching, setIsVoiceSearching] = useState(false);
+  const voiceRecognitionRef = useRef<VoiceRecognitionLike | null>(null);
+  const [showBulkVisualSearch, setShowBulkVisualSearch] = useState(false);
+  const [bulkVisualFile, setBulkVisualFile] = useState<File | null>(null);
+  const [bulkVisualPreview, setBulkVisualPreview] = useState("");
+  const [bulkVisualStatus, setBulkVisualStatus] = useState("");
+  const [bulkVisualLoading, setBulkVisualLoading] = useState(false);
+  const [bulkVisualPostIds, setBulkVisualPostIds] = useState<string[]>([]);
+  const bulkVisualInputRef = useRef<HTMLInputElement>(null);
   const [feedTab, setFeedTab] = useState<"news" | "mine">("news");
   const [unreadChatCount, setUnreadChatCount] = useState(0);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -185,9 +198,10 @@ export default function BulkOrdersPage() {
     const term = search.trim().toLowerCase();
     return posts.filter(post => {
       if (feedTab === "mine" && (!userId || post.supplier_id !== userId)) return false;
+      if (bulkVisualPostIds.length) return bulkVisualPostIds.includes(post.id);
       return !term || [post.product_title, post.brand || "", post.caption, post.supplier_name].join(" ").toLowerCase().includes(term);
     });
-  }, [posts, search, feedTab, userId]);
+  }, [posts, search, feedTab, userId, bulkVisualPostIds]);
 
   // Keep each supplier's listings together so their seller details appear only once.
   const supplierGroups = useMemo(() => {
@@ -493,8 +507,29 @@ export default function BulkOrdersPage() {
       </section>
 
       <section className="bulk-feed-section">
-        <div className="bulk-feed-tools">
-          <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
+        <div className="bulk-feed-tools bulk-feed-search-tools">
+          <div className="bulk-feed-searchbox">
+            <span className="bulk-feed-search-symbol" aria-hidden="true">⌕</span>
+            <input value={search} onChange={event => { setSearch(event.target.value); if (bulkVisualPostIds.length) setBulkVisualPostIds([]); }} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
+            {search && <button type="button" className="bulk-feed-search-clear" onClick={() => setSearch("")} aria-label="Clear search">×</button>}
+            <button type="button" className={isVoiceSearching ? "bulk-feed-search-action is-listening" : "bulk-feed-search-action"} onClick={() => {
+              const browserWindow = window as Window & { SpeechRecognition?: VoiceRecognitionConstructor; webkitSpeechRecognition?: VoiceRecognitionConstructor };
+              const SpeechRecognition = browserWindow.SpeechRecognition || browserWindow.webkitSpeechRecognition;
+              if (!SpeechRecognition) { window.alert("Voice search is not supported by this browser. Please use Chrome or type your search."); return; }
+              if (isVoiceSearching) { voiceRecognitionRef.current?.stop?.(); setIsVoiceSearching(false); return; }
+              const recognition = new SpeechRecognition(); voiceRecognitionRef.current = recognition;
+              recognition.lang = "en-PH"; recognition.interimResults = false; recognition.maxAlternatives = 1;
+              recognition.onstart = () => setIsVoiceSearching(true);
+              recognition.onresult = (event: VoiceRecognitionResultEvent) => { const spoken = event.results?.[0]?.[0]?.transcript?.trim(); if (spoken) { setSearch(spoken); setBulkVisualPostIds([]); } };
+              recognition.onerror = () => setIsVoiceSearching(false); recognition.onend = () => setIsVoiceSearching(false);
+              try { recognition.start(); } catch { setIsVoiceSearching(false); }
+            }} aria-label={isVoiceSearching ? "Stop voice search" : "Search by voice"} title={isVoiceSearching ? "Listening — tap to stop" : "Search by voice"}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6"/></svg>
+            </button>
+            <button type="button" className="bulk-feed-search-action bulk-feed-camera-action" onClick={() => { setBulkVisualStatus(""); setShowBulkVisualSearch(true); }} aria-label="Search by image" title="Search by image">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H8l1.35-1.7h5.3L16 5h1.5A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12" r="3.4"/></svg>
+            </button>
+          </div>
           {!supplierApproved && (userId ? <span className="bulk-feed-approved-note">Approved suppliers can publish offers</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in to publish</Link>)}
         </div>
         <nav className="bulk-social-tabs" aria-label="Bulk Orders sections">
