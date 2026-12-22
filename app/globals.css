@@ -10599,3 +10599,9 @@ img, video, canvas, iframe { max-width: 100%; }
  .sole-talk-compose{padding:9px}
  .sole-talk-compose input,.sole-talk-compose button{height:42px}
 }
+
+/* Center the Sole Talk popup on desktop; mobile keeps its bottom-sheet layout. */
+@media (min-width: 701px) {
+  .sole-talk-backdrop { justify-content: center; align-items: center; }
+  .sole-talk-panel { margin: auto; }
+}
