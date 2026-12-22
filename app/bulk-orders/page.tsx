@@ -33,6 +33,7 @@ export default function BulkOrdersPage() {
   const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
   const [userId, setUserId] = useState<string | null>(null);
   const [supplierApproved, setSupplierApproved] = useState(false);
+  const [sellerVerified, setSellerVerified] = useState(false);
   const [supplierName, setSupplierName] = useState("");
   const [supplierAvatarUrl, setSupplierAvatarUrl] = useState<string | null>(null);
   const [supplierContactUrl, setSupplierContactUrl] = useState<string | null>(null);
@@ -48,7 +49,69 @@ export default function BulkOrdersPage() {
   const [photos, setPhotos] = useState<File[]>([]);
   const [publishing, setPublishing] = useState(false);
   const [search, setSearch] = useState("");
+  const [unreadChatCount, setUnreadChatCount] = useState(0);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatConversations, setChatConversations] = useState<{id:string;participant_one:string;participant_two:string;updated_at:string}[]>([]);
+  const [chatMessages, setChatMessages] = useState<{id:string;conversation_id:string;sender_id:string;recipient_id:string;body:string;created_at:string;read_at:string|null}[]>([]);
+  const [chatSellers, setChatSellers] = useState<{id:string;display_name:string|null;avatar_url:string|null}[]>([]);
+  const [activeChatId, setActiveChatId] = useState<string|null>(null);
+  const [chatDraft, setChatDraft] = useState("");
+  const [chatBusy, setChatBusy] = useState(false);
+  const [chatSearch, setChatSearch] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
+
+  async function loadPopupChats() {
+    if (!supabase || !userId) return;
+    const [{ data: conversations, error: conversationsError }, { data: people }, { data: messages }] = await Promise.all([
+      supabase.from("bulk_chat_conversations").select("*").or("participant_one.eq."+userId+",participant_two.eq."+userId).order("updated_at", { ascending: false }),
+      supabase.rpc("list_bulk_chat_sellers"),
+      supabase.from("bulk_chat_messages").select("*").or("sender_id.eq."+userId+",recipient_id.eq."+userId).order("created_at", { ascending: true }).limit(500)
+    ]);
+    if (conversationsError) { setPageError(conversationsError.message); return; }
+    setChatConversations((conversations || []) as typeof chatConversations);
+    setChatSellers(((people || []) as typeof chatSellers).filter(person => person.id !== userId));
+    setChatMessages((messages || []) as typeof chatMessages);
+  }
+
+  async function openSoleTalk(sellerId?: string) {
+    if (!userId) { window.location.href = "/login?next=/bulk-orders"; return; }
+    setChatOpen(true);
+    await loadPopupChats();
+    if (!sellerId || sellerId === userId || !supabase) return;
+    setChatBusy(true);
+    const pair = [userId, sellerId].sort();
+    let { data, error } = await supabase.from("bulk_chat_conversations").select("*").eq("participant_one", pair[0]).eq("participant_two", pair[1]).maybeSingle();
+    if (!data && !error) {
+      const created = await supabase.from("bulk_chat_conversations").insert({ participant_one: pair[0], participant_two: pair[1] }).select("*").single();
+      data = created.data;
+      error = created.error;
+    }
+    if (error) setPageError(error.message);
+    if (data) {
+      setActiveChatId(data.id);
+      await loadPopupChats();
+    }
+    setChatBusy(false);
+  }
+
+  async function sendPopupMessage() {
+    if (!supabase || !userId || !activeChatId || !chatDraft.trim()) return;
+    const conversation = chatConversations.find(item => item.id === activeChatId);
+    if (!conversation) return;
+    const recipientId = conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one;
+    setChatBusy(true);
+    const { data, error } = await supabase.from("bulk_chat_messages").insert({
+      conversation_id: activeChatId, sender_id: userId, recipient_id: recipientId, body: chatDraft.trim()
+    }).select("*").single();
+    if (error) setPageError(error.message);
+    else {
+      setChatMessages(current => [...current, data as typeof chatMessages[number]]);
+      setChatDraft("");
+      await supabase.from("bulk_chat_conversations").update({ updated_at: new Date().toISOString() }).eq("id", activeChatId);
+      await loadPopupChats();
+    }
+    setChatBusy(false);
+  }
 
   async function loadFeed() {
     if (!supabase) { setPageError("Marketplace connection is unavailable."); setLoading(false); return; }
@@ -79,11 +142,19 @@ export default function BulkOrdersPage() {
         setPageError("We couldn't load your Seller Profile. Please refresh and try again.");
       }
       setSupplierApproved(!applicationError && !!application);
+      const { data: verification } = await supabase.from("seller_verifications").select("status").eq("seller_id", user.id).maybeSingle();
+      setSellerVerified(!!application && verification?.status === "verified");
+      if (application && verification?.status === "verified") {
+        const { count } = await supabase.from("bulk_chat_messages").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).is("read_at", null);
+        setUnreadChatCount(count || 0);
+      } else { setUnreadChatCount(0); }
       setSupplierName(sellerProfile?.display_name?.trim() || "");
       setSupplierAvatarUrl(sellerProfile?.avatar_url || null);
       setSupplierContactUrl(application?.facebook_url || application?.instagram_url || application?.other_store_url || null);
     } else {
       setSupplierApproved(false);
+      setSellerVerified(false);
+      setUnreadChatCount(0);
       setSupplierName("");
       setSupplierAvatarUrl(null);
       setSupplierContactUrl(null);
@@ -140,6 +211,24 @@ export default function BulkOrdersPage() {
     } else setComments({});
     setLoading(false);
   }
+
+  useEffect(() => {
+    if (!supabase || !chatOpen || !userId) return;
+    const channel = supabase.channel("supplier-hub-popup-chat-" + userId)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "bulk_chat_messages", filter: "recipient_id=eq." + userId }, () => { void loadPopupChats(); })
+      .subscribe();
+    return () => { void supabase?.removeChannel(channel); };
+  }, [chatOpen, userId]);
+
+  useEffect(() => {
+    if (!supabase || !userId || !chatOpen || !activeChatId) return;
+    const unreadIds = chatMessages.filter(message => message.conversation_id === activeChatId && message.recipient_id === userId && !message.read_at).map(message => message.id);
+    if (!unreadIds.length) return;
+    const readAt = new Date().toISOString();
+    void supabase.from("bulk_chat_messages").update({ read_at: readAt }).in("id", unreadIds);
+    setChatMessages(current => current.map(message => unreadIds.includes(message.id) ? { ...message, read_at: readAt } : message));
+    setUnreadChatCount(current => Math.max(0, current - unreadIds.length));
+  }, [activeChatId, chatMessages, chatOpen, userId]);
 
   useEffect(() => { void loadFeed(); }, []);
 
@@ -417,6 +506,23 @@ export default function BulkOrdersPage() {
         </div>
       </section>
 
+      {sellerVerified && <div className="bulk-feed-tools" style={{justifyContent:"flex-end"}}><button type="button" className="bulk-feed-create" onClick={() => void openSoleTalk()}><span aria-hidden="true">◉</span> Sole Talk{unreadChatCount > 0 ? ` (${unreadChatCount > 99 ? "99+" : unreadChatCount})` : ""}</button></div>}
+      {chatOpen && <div className="sole-talk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setChatOpen(false); }}>
+        <section className="sole-talk-panel" role="dialog" aria-modal="true" aria-label="Sole Talk messages">
+          <header className="sole-talk-panel-head"><div><span className="sole-talk-head-icon">▣</span><div><strong>Sole Talk</strong><small>Supplier Hub messages</small></div></div><div className="sole-talk-head-actions"><button type="button" onClick={() => setChatOpen(false)} aria-label="Minimize Sole Talk">—</button><button type="button" onClick={() => setChatOpen(false)} aria-label="Close Sole Talk">×</button></div></header>
+          <div className={"sole-talk-panel-body" + (activeChatId ? "" : " thread-collapsed")}>
+            <aside className="sole-talk-conversations"><div className="sole-talk-list-title"><strong>Messages</strong><span>{chatConversations.length} chats</span></div>
+              <input value={chatSearch} onChange={event => setChatSearch(event.target.value)} placeholder="Search conversations…" />
+              {chatConversations.filter(conversation => { const peerId = conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one; const name = chatSellers.find(person => person.id === peerId)?.display_name || "Seller"; return name.toLowerCase().includes(chatSearch.trim().toLowerCase()); }).map(conversation => { const peerId = conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one; const peer = chatSellers.find(person => person.id === peerId); const last = chatMessages.filter(message => message.conversation_id === conversation.id).slice(-1)[0]; return <button type="button" key={conversation.id} className={"sole-talk-conversation "+(activeChatId===conversation.id?"active":"")} onClick={() => setActiveChatId(current => current === conversation.id ? null : conversation.id)}><span className="sole-talk-avatar">{peer?.avatar_url ? <img src={peer.avatar_url} alt="" /> : (peer?.display_name || "S").slice(0,1).toUpperCase()}</span><span><b>{peer?.display_name || "Seller"}</b><small>{last?.body || "Start a conversation"}</small></span></button>; })}
+              {chatConversations.length===0 && <p className="sole-talk-empty-list">Your conversations will appear here.</p>}
+            </aside>
+            <section className={"sole-talk-thread" + (activeChatId ? "" : " is-collapsed")}>
+              {activeChatId ? (() => { const conversation = chatConversations.find(item => item.id === activeChatId); const peerId = conversation ? (conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one) : ""; const peer = chatSellers.find(person => person.id === peerId); const messages = chatMessages.filter(message => message.conversation_id === activeChatId); return <><div className="sole-talk-thread-head"><span className="sole-talk-avatar">{peer?.avatar_url ? <img src={peer.avatar_url} alt="" /> : (peer?.display_name || "S").slice(0,1).toUpperCase()}</span><div><strong>{peer?.display_name || "Seller"}</strong><small>SOLE MARKET PH member</small></div></div><div className="sole-talk-thread-messages">{messages.map(message => <div key={message.id} className={message.sender_id===userId?"mine":""}><p>{message.body}</p><small>{new Date(message.created_at).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}</small></div>)}</div><form className="sole-talk-compose" onSubmit={event => {event.preventDefault();void sendPopupMessage();}}><input value={chatDraft} onChange={event => setChatDraft(event.target.value)} placeholder="Type a message…" maxLength={4000} /><button type="submit" disabled={!chatDraft.trim()||chatBusy} aria-label="Send message">➤</button></form></>; })() : <div className="sole-talk-thread-empty"><span>▣</span><strong>Your conversations</strong><p>Select a chat to continue, or open Sole Talk from a supplier’s post.</p></div>}
+            </section>
+          </div>
+          {chatBusy && <div className="sole-talk-loading">Updating messages…</div>}
+        </section>
+      </div>}
       {pageError && <div className="bulk-feed-alert" role="alert">{pageError}<button onClick={() => setPageError("")} aria-label="Dismiss">×</button></div>}
       {loading ? <div className="bulk-feed-empty">Loading Bulk Orders…</div> : filteredPosts.length === 0 ? (
         <div className="bulk-feed-empty"><div>▦</div><h3>{search ? "No matching bulk orders" : "No bulk offers posted yet"}</h3><p>{supplierApproved ? "You’re approved. Start by publishing your first wholesale offer." : "Approved supplier offers will appear here."}</p>{supplierApproved && <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create your first post</button>}</div>
@@ -440,7 +546,7 @@ export default function BulkOrdersPage() {
                   <div className="bulk-feed-avatar">{seller.supplier_avatar_url ? <img src={seller.supplier_avatar_url} alt={seller.supplier_name + " profile"} /> : seller.supplier_name.trim().slice(0, 1).toUpperCase()}</div>
                   <div className="bulk-feed-supplier"><strong>{seller.supplier_name} <span className="bulk-feed-verified">✦</span></strong><small>{seller.supplier_location ? "📍 " + seller.supplier_location.split(",").map((part: string) => part.trim()).filter(Boolean).slice(-2).join(", ") : "📍 Location not set"}</small></div>
                   <div className="bulk-feed-card-head-actions">
-                    <span className="bulk-feed-pill">▦ BULK ORDER</span>
+                    {sellerVerified && <button type="button" className="bulk-feed-pill bulk-feed-talk-link" onClick={() => void openSoleTalk(post.supplier_id)}>◉ Sole Talk</button>}<span className="bulk-feed-pill">▦ BULK ORDER</span>
                     {userId === post.supplier_id && <div className="bulk-feed-owner-actions">
                       <button type="button" className="bulk-feed-owner-menu-trigger" aria-label="Manage listing" aria-expanded={openActionsPostId === post.id} onClick={() => setOpenActionsPostId(current => current === post.id ? null : post.id)}>⋮</button>
                       {openActionsPostId === post.id && <><button type="button" className="bulk-feed-menu-backdrop" aria-label="Close listing menu" onClick={() => setOpenActionsPostId(null)} /><div className="bulk-feed-owner-menu" role="menu">

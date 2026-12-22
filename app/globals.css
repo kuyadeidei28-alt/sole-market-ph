@@ -10084,3 +10084,73 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 .bulk-feed-back{color:#075fe5;text-decoration:none;font-weight:800;font-size:14px;white-space:nowrap}
 .bulk-feed-section{margin:8px auto 16px}
 @media(max-width:700px){.bulk-feed-topbar{min-height:48px;padding:10px 16px}.bulk-feed-section{margin:8px auto 14px}}
+
+
+/* Sole Talk persistent conversation panel — desktop dock and mobile full-screen. */
+.sole-talk-backdrop{position:fixed;inset:0;z-index:16000;display:flex;align-items:stretch;justify-content:flex-end;padding:18px;background:rgba(15,12,24,.38);backdrop-filter:blur(3px)}
+.sole-talk-panel{display:flex;flex-direction:column;width:min(760px,calc(100vw - 36px));height:min(780px,calc(100dvh - 36px));margin:auto 0;border:1px solid #e8e1f1;border-radius:24px;background:#fff;box-shadow:0 24px 80px rgba(20,10,40,.28);overflow:hidden;color:#172033}
+.sole-talk-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px;padding:12px 18px;background:linear-gradient(110deg,#4c1388,#210b43);color:#fff}
+.sole-talk-panel-head>div:first-child{display:flex;align-items:center;gap:12px;min-width:0}
+.sole-talk-head-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff45;border-radius:13px;background:#ffffff18;font-size:22px}
+.sole-talk-panel-head strong{display:block;font-size:18px;font-weight:900}
+.sole-talk-panel-head small{display:block;margin-top:3px;color:#e8d9fa;font-size:11px}
+.sole-talk-head-actions{display:flex;gap:8px}
+.sole-talk-head-actions button{display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff18;color:#fff;font-size:22px;cursor:pointer}
+.sole-talk-panel-body{display:grid;grid-template-columns:260px minmax(0,1fr);flex:1;min-height:0}
+.sole-talk-panel-body.thread-collapsed{grid-template-columns:minmax(0,1fr)}
+.sole-talk-thread.is-collapsed{display:none}
+.sole-talk-conversations{display:flex;flex-direction:column;min-width:0;overflow:auto;border-right:1px solid #ece8f1;background:#fff;padding:14px 10px}
+.sole-talk-list-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 7px 11px}
+.sole-talk-list-title strong{font-size:14px;font-weight:900}.sole-talk-list-title span{color:#858092;font-size:10px}
+.sole-talk-conversations>input{width:100%;height:40px;margin-bottom:10px;padding:0 12px;border:1px solid #e6e2ec;border-radius:12px;background:#faf9fc;font-size:12px;outline:none}
+.sole-talk-conversations>input:focus{border-color:#8b4bc2;box-shadow:0 0 0 3px #7628c914}
+.sole-talk-conversation{display:flex;align-items:center;gap:10px;width:100%;min-width:0;padding:10px 8px;border:0;border-radius:13px;background:#fff;text-align:left;cursor:pointer}
+.sole-talk-conversation:hover,.sole-talk-conversation.active{background:#f4edfb}
+.sole-talk-conversation>span:last-child{display:grid;gap:4px;min-width:0}
+.sole-talk-conversation b{overflow:hidden;color:#242033;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.sole-talk-conversation small{overflow:hidden;color:#817b8c;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.sole-talk-avatar{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;overflow:hidden;border-radius:50%;background:#eee5fa;color:#6321a0;font-size:14px;font-weight:900}
+.sole-talk-avatar img{width:100%;height:100%;object-fit:cover}
+.sole-talk-empty-list{padding:14px 8px;color:#858092;font-size:12px;line-height:1.5}
+.sole-talk-thread{display:flex;flex-direction:column;min-width:0;min-height:0;background:#fff}
+.sole-talk-thread-head{display:flex;align-items:center;gap:10px;min-height:65px;padding:10px 16px;border-bottom:1px solid #eeeaf3}
+.sole-talk-thread-head>div{display:grid;gap:3px}.sole-talk-thread-head strong{font-size:13px}.sole-talk-thread-head small{color:#858092;font-size:10px}
+.sole-talk-thread-messages{display:flex;flex:1;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:18px;background:linear-gradient(180deg,#fbfaff,#fff)}
+.sole-talk-thread-messages>div{align-self:flex-start;max-width:82%;padding:10px 13px;border:1px solid #eeeaf3;border-radius:16px 16px 16px 5px;background:#f1eff5;color:#262033}
+.sole-talk-thread-messages>div.mine{align-self:flex-end;border-color:#6b1fb5;border-radius:16px 16px 5px 16px;background:linear-gradient(135deg,#7826c6,#4e138e);color:#fff}
+.sole-talk-thread-messages p{margin:0;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+.sole-talk-thread-messages small{display:block;margin-top:5px;text-align:right;font-size:9px;opacity:.7}
+.sole-talk-compose{display:flex;align-items:center;gap:8px;padding:12px;border-top:1px solid #eeeaf3;background:#fff}
+.sole-talk-compose input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid #e3dfeb;border-radius:22px;background:#faf9fc;color:#211b2a;font-size:13px;outline:none}
+.sole-talk-compose input:focus{border-color:#7b2aba;box-shadow:0 0 0 3px #7628c914}
+.sole-talk-compose button{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:14px;background:linear-gradient(135deg,#7b20c6,#50108f);color:#fff;font-size:20px;cursor:pointer}
+.sole-talk-compose button:disabled{opacity:.45;cursor:not-allowed}
+.sole-talk-thread-empty{display:grid;place-content:center;justify-items:center;flex:1;padding:24px;text-align:center}
+.sole-talk-thread-empty>span{display:grid;place-items:center;width:58px;height:58px;margin-bottom:12px;border-radius:18px;background:#f2e8fc;color:#6c20aa;font-size:27px}
+.sole-talk-thread-empty strong{font-size:16px}.sole-talk-thread-empty p{max-width:260px;color:#858092;font-size:12px;line-height:1.5}
+.sole-talk-loading{padding:7px 12px;border-top:1px solid #eeeaf3;color:#777085;font-size:10px}
+.bulk-feed-page .bulk-feed-card-head-actions .bulk-feed-talk-link{border:0;cursor:pointer;font:inherit;font-size:11px}
+@media(max-width:700px){
+ .sole-talk-backdrop{align-items:flex-end;justify-content:center;padding:0;background:rgba(15,12,24,.48)}
+ .sole-talk-panel{width:100%;height:min(88dvh,820px);margin:0;border-radius:22px 22px 0 0;border-bottom:0}
+ .sole-talk-panel-head{min-height:62px;padding:10px 14px}
+ .sole-talk-panel-head strong{font-size:16px}
+ .sole-talk-panel-body{grid-template-columns:1fr;grid-template-rows:minmax(112px,30%) minmax(0,1fr)}
+ .sole-talk-panel-body.thread-collapsed{grid-template-rows:minmax(0,1fr)}
+ .sole-talk-conversations{border-right:0;border-bottom:1px solid #ece8f1;padding:8px;overflow:auto}
+ .sole-talk-list-title{padding:0 5px 7px}
+ .sole-talk-conversations>input{height:36px;margin-bottom:5px}
+ .sole-talk-conversation{padding:6px 7px}
+ .sole-talk-avatar{flex-basis:32px;width:32px;height:32px}
+ .sole-talk-thread-head{min-height:52px;padding:7px 12px}
+ .sole-talk-thread-messages{padding:12px}
+ .sole-talk-thread-messages>div{max-width:88%}
+ .sole-talk-compose{padding:9px}
+ .sole-talk-compose input,.sole-talk-compose button{height:42px}
+}
+
+/* Center the Sole Talk popup on desktop; mobile keeps its bottom-sheet layout. */
+@media (min-width: 701px) {
+  .sole-talk-backdrop { justify-content: center; align-items: center; }
+  .sole-talk-panel { margin: auto; }
+}
