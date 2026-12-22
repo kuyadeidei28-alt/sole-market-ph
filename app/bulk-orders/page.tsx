@@ -273,6 +273,24 @@ export default function BulkOrdersPage() {
     return () => { active = false; authListener?.subscription?.unsubscribe(); };
   }, []);
 
+  useEffect(() => {
+    if (!supabase || !chatOpen || !userId) return;
+    const channel = supabase.channel("supplier-hub-popup-chat-" + userId)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "bulk_chat_messages", filter: "recipient_id=eq." + userId }, () => { void loadPopupChats(); })
+      .subscribe();
+    return () => { void supabase?.removeChannel(channel); };
+  }, [chatOpen, userId]);
+
+  useEffect(() => {
+    if (!supabase || !userId || !chatOpen || !activeChatId) return;
+    const unreadIds = chatMessages.filter(message => message.conversation_id === activeChatId && message.recipient_id === userId && !message.read_at).map(message => message.id);
+    if (!unreadIds.length) return;
+    const readAt = new Date().toISOString();
+    void supabase.from("bulk_chat_messages").update({ read_at: readAt }).in("id", unreadIds);
+    setChatMessages(current => current.map(message => unreadIds.includes(message.id) ? { ...message, read_at: readAt } : message));
+    setUnreadChatCount(current => Math.max(0, current - unreadIds.length));
+  }, [activeChatId, chatMessages, chatOpen, userId]);
+
   useEffect(() => { void loadFeed(); }, []);
 
   const filteredPosts = useMemo(() => {
@@ -742,7 +760,7 @@ export default function BulkOrdersPage() {
           <div className="sole-talk-panel-body">
             <aside className="sole-talk-conversations"><div className="sole-talk-list-title"><strong>Messages</strong><span>{chatConversations.length} chats</span></div>
               <input value={chatSearch} onChange={event => setChatSearch(event.target.value)} placeholder="Search conversations…" />
-              {chatConversations.map(conversation => { const peerId = conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one; const peer = chatSellers.find(person => person.id === peerId); const last = chatMessages.filter(message => message.conversation_id === conversation.id).slice(-1)[0]; return <button type="button" key={conversation.id} className={"sole-talk-conversation "+(activeChatId===conversation.id?"active":"")} onClick={() => setActiveChatId(conversation.id)}><span className="sole-talk-avatar">{peer?.avatar_url ? <img src={peer.avatar_url} alt="" /> : (peer?.display_name || "S").slice(0,1).toUpperCase()}</span><span><b>{peer?.display_name || "Seller"}</b><small>{last?.body || "Start a conversation"}</small></span></button>; })}
+              {chatConversations.filter(conversation => { const peerId = conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one; const name = chatSellers.find(person => person.id === peerId)?.display_name || "Seller"; return name.toLowerCase().includes(chatSearch.trim().toLowerCase()); }).map(conversation => { const peerId = conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one; const peer = chatSellers.find(person => person.id === peerId); const last = chatMessages.filter(message => message.conversation_id === conversation.id).slice(-1)[0]; return <button type="button" key={conversation.id} className={"sole-talk-conversation "+(activeChatId===conversation.id?"active":"")} onClick={() => setActiveChatId(conversation.id)}><span className="sole-talk-avatar">{peer?.avatar_url ? <img src={peer.avatar_url} alt="" /> : (peer?.display_name || "S").slice(0,1).toUpperCase()}</span><span><b>{peer?.display_name || "Seller"}</b><small>{last?.body || "Start a conversation"}</small></span></button>; })}
               {chatConversations.length===0 && <p className="sole-talk-empty-list">Your conversations will appear here.</p>}
             </aside>
             <section className="sole-talk-thread">
