@@ -10656,3 +10656,64 @@ img, video, canvas, iframe { max-width: 100%; }
     padding: 10px 14px !important;
   }
 }
+
+
+/* Match Supplier Hub header dimensions to the Marketplace mobile header. */
+@media (max-width: 640px) {
+  .bulk-feed-page .site-header.bulk-feed-topbar {
+    box-sizing: border-box !important;
+    display: block !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+  .bulk-feed-page .site-header.bulk-feed-topbar .header-inner {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 12px 14px 10px !important;
+    column-gap: 10px !important;
+  }
+  .bulk-feed-page .site-header.bulk-feed-topbar .header-inner > .brand {
+    gap: 8px !important;
+    font-size: 16px !important;
+    letter-spacing: -.45px !important;
+  }
+  .bulk-feed-page .site-header.bulk-feed-topbar .header-inner > .brand .brand-mark-image {
+    width: 40px !important;
+    height: 40px !important;
+    flex-basis: 40px !important;
+    border-radius: 10px !important;
+  }
+  .bulk-feed-page .site-header.bulk-feed-topbar .header-inner > .header-actions {
+    gap: 6px !important;
+  }
+  .bulk-feed-page .site-header.bulk-feed-topbar .header-inner > .header-actions .bulk-feed-header-action {
+    height: auto !important;
+    min-height: 43px !important;
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+  }
+  .bulk-feed-page .site-header.bulk-feed-topbar .header-inner > .header-actions .bulk-feed-profile-link {
+    width: 43px !important;
+    height: 43px !important;
+    min-height: 43px !important;
+    flex-basis: 43px !important;
+    border-radius: 12px !important;
+  }
+}
+@media (max-width: 380px) {
+  .bulk-feed-page .site-header.bulk-feed-topbar .header-inner > .brand { font-size: 14px !important; }
+  .bulk-feed-page .site-header.bulk-feed-topbar .header-inner > .brand .brand-mark-image {
+    width: 36px !important; height: 36px !important; flex-basis: 36px !important;
+  }
+  .bulk-feed-page .site-header.bulk-feed-topbar .header-inner > .header-actions .bulk-feed-header-action {
+    padding: 9px 10px !important; font-size: 11px !important;
+  }
+}
