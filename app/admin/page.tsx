@@ -445,6 +445,9 @@ export default function AdminDashboard() {
   const pendingPayments = payments.filter(
     (p) => p.status === "pending"
   );
+  const pendingSupplierApplications = bulkSupplierApplications.filter(
+    (application) => application.status === "pending"
+  ).length;
 
   const active = subscriptions.filter(
     (s) =>
@@ -535,8 +538,11 @@ export default function AdminDashboard() {
             <span style={{ ...styles.pendingBadge, background: "#eaf3ff", color: "#075ce5" }}>WORK QUEUE</span>
           </div>
           <div className="actionGrid" style={styles.actionGrid}>
+            <Link href="#bulk-supplier-applications" style={styles.actionTile}>
+              <i aria-hidden="true">◇</i><span>Supplier Verification</span><strong>{pendingSupplierApplications}</strong><small>Supplier applications waiting for approval</small>
+            </Link>
             <Link href="/admin/verifications" style={styles.actionTile}>
-              <i aria-hidden="true">✓</i><span>Seller Verification</span><strong>{opsCounts.verifications ?? "—"}</strong><small>Applications waiting for review</small>
+              <i aria-hidden="true">✓</i><span>Seller Verification</span><strong>{opsCounts.verifications ?? "—"}</strong><small>Marketplace seller identity checks</small>
             </Link>
             <Link href="/admin/reports" style={styles.actionTile}>
               <i aria-hidden="true">⚑</i><span>Reports</span><strong>{opsCounts.reports ?? "—"}</strong><small>Buyer reports awaiting action</small>
@@ -828,12 +834,18 @@ export default function AdminDashboard() {
           )}
         </section>
 
-        {/* BULK SUPPLIER APPLICATIONS */}
+        {/* SUPPLIER VERIFICATION */}
         <section id="bulk-supplier-applications" className="dashboard-panel" style={styles.card}>
-          <h2>Bulk Supplier Applications</h2>
-          <p style={styles.muted}>Review supplier details and decide who may be featured in Bulk Orders.</p>
+          <div style={styles.sectionHeader}>
+            <div>
+              <h2>Supplier Verification</h2>
+              <p style={styles.muted}>Review every Supplier Hub application here. Only approved applicants can publish wholesale offers.</p>
+            </div>
+            <span style={styles.pendingBadge}>{pendingSupplierApplications} Pending Review</span>
+          </div>
           {bulkSupplierApplications.length === 0 ? <p style={styles.muted}>No supplier applications yet.</p> : bulkSupplierApplications.map(application => (
             <div key={application.id} style={styles.item}>
+              <p><strong>Applicant ID:</strong> <span style={{fontSize:12,overflowWrap:"anywhere"}}>{application.applicant_id}</span></p>
               <p><strong>Contact Person:</strong> {application.contact_person}</p>
               <p><strong>Contact:</strong> {application.mobile_number} · {application.email}</p>
               <p><strong>Business Type:</strong> {application.business_type.replace("_"," / ")}</p>
@@ -843,9 +855,10 @@ export default function AdminDashboard() {
               <p style={{whiteSpace:"pre-wrap"}}>{application.description}</p>
               <p><strong>Links:</strong> {[application.facebook_url,application.instagram_url,application.other_store_url].filter(Boolean).map((url,i)=><span key={i}><a href={url!} target="_blank" rel="noreferrer" style={{color:"#6d28d9",marginRight:10}}>Open link {i+1}</a></span>)}</p>
               <p><strong>Status:</strong> {application.status.toUpperCase()} · {new Date(application.created_at).toLocaleString()}</p>
+              {application.admin_note && <p><strong>Admin Note:</strong> {application.admin_note}</p>}
               {application.status === "pending" && <div style={styles.actions}>
-                <button style={styles.approve} disabled={supplierReviewBusy!==""} onClick={async()=>{setSupplierReviewBusy(application.id);const {error}=await supabase!.from("bulk_supplier_applications").update({status:"approved",reviewed_by:(await supabase!.auth.getUser()).data.user?.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",application.id);if(error)setError(error.message);else setBulkSupplierApplications(rows=>rows.map(row=>row.id===application.id?{...row,status:"approved"}:row));setSupplierReviewBusy("");}}>Approve</button>
-                <button style={styles.reject} disabled={supplierReviewBusy!==""} onClick={async()=>{setSupplierReviewBusy(application.id);const {error}=await supabase!.from("bulk_supplier_applications").update({status:"rejected",reviewed_by:(await supabase!.auth.getUser()).data.user?.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",application.id);if(error)setError(error.message);else setBulkSupplierApplications(rows=>rows.map(row=>row.id===application.id?{...row,status:"rejected"}:row));setSupplierReviewBusy("");}}>Reject</button>
+                <button style={styles.approve} disabled={supplierReviewBusy!==""} onClick={async()=>{setSupplierReviewBusy(application.id);try{const user=(await supabase!.auth.getUser()).data.user;const {error}=await supabase!.from("bulk_supplier_applications").update({status:"approved",admin_note:null,reviewed_by:user?.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",application.id);if(error)throw error;setBulkSupplierApplications(rows=>rows.map(row=>row.id===application.id?{...row,status:"approved",admin_note:null}:row));setMessage("Supplier application approved. The applicant can now access Supplier Hub.");}catch(e){setError(e instanceof Error?e.message:"Unable to approve supplier application.");}finally{setSupplierReviewBusy("");}}}>{supplierReviewBusy===application.id?"Saving…":"Approve Supplier"}</button>
+                <button style={styles.reject} disabled={supplierReviewBusy!==""} onClick={async()=>{const reason=window.prompt("Reason for rejecting this supplier application:");if(reason===null)return;if(!reason.trim()){setError("Please enter a rejection reason.");return;}setSupplierReviewBusy(application.id);try{const user=(await supabase!.auth.getUser()).data.user;const {error}=await supabase!.from("bulk_supplier_applications").update({status:"rejected",admin_note:reason.trim(),reviewed_by:user?.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",application.id);if(error)throw error;setBulkSupplierApplications(rows=>rows.map(row=>row.id===application.id?{...row,status:"rejected",admin_note:reason.trim()}:row));setMessage("Supplier application rejected and the reason was saved.");}catch(e){setError(e instanceof Error?e.message:"Unable to reject supplier application.");}finally{setSupplierReviewBusy("");}}}>Reject</button>
               </div>}
             </div>
           ))}
