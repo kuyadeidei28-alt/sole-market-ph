@@ -1,4 +1,4 @@
-const CACHE_NAME = "sole-market-ph-v1";
+const CACHE_NAME = "sole-market-ph-v2";
 const APP_SHELL = ["/", "/manifest.webmanifest", "/sole-market-app-icon-v2.svg"];
 
 self.addEventListener("install", (event) => {
@@ -17,8 +17,21 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
+
+  // Always try the current network response first. Do not let an old cached
+  // homepage stand in for another route (for example, /bulk-orders).
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request).then((cached) => cached || caches.match("/")))
+    fetch(new Request(event.request, { cache: "no-store" })).catch(async () => {
+      const cached = await caches.match(event.request, { ignoreSearch: true });
+      if (cached) return cached;
+      if (event.request.mode === "navigate") {
+        return new Response("You are offline. Reconnect to load the latest SOLE MARKET PH page.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
+      }
+      return Response.error();
+    })
   );
 });
 
