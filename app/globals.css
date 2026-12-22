@@ -10735,3 +10735,24 @@ img, video, canvas, iframe { max-width: 100%; }
     padding-top: 12px !important;
   }
 }
+
+
+/* Keep the Supplier Hub account drawer completely below the full mobile header. */
+@media (max-width: 700px) {
+  .bulk-feed-page .mobile-seller-drawer-backdrop {
+    top: 86px !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    height: auto !important;
+  }
+  .bulk-feed-page .mobile-seller-drawer {
+    top: 86px !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: auto !important;
+    max-height: calc(100dvh - 86px) !important;
+    padding-top: 18px !important;
+    padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+  }
+}
