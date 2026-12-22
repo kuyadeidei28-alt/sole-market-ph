@@ -600,14 +600,14 @@ export default function BulkOrdersPage() {
             ) : !sellerVerified ? (
               <div className="supplier-application-status supplier-application-warning"><span>!</span><div><strong>Seller Verification Required</strong><small>Complete Marketplace Seller Verification first. After your account is verified, you can apply to become a Supplier.</small><Link href="/verification">Go to Seller Verification →</Link></div></div>
             ) : !showSupplierApplication ? (
-              <div className="supplier-apply-cta">
-                <p>{supplierApplication?.status === "rejected" ? "Review and update your supplier details, then send them back for approval." : "Ready to offer wholesale and bulk deals? Start your supplier application when you’re ready."}</p>
+              <div className="supplier-apply-cta" style={{display:"grid",gap:12,marginTop:22,padding:20,border:"1px solid #e8def5",borderRadius:18,background:"linear-gradient(135deg,#fbf8ff,#ffffff)"}}>
+                <p style={{margin:0,color:"#5f5b68",lineHeight:1.6}}>{supplierApplication?.status === "rejected" ? "Review and update your supplier details, then send them back for approval." : "Ready to offer wholesale and bulk deals? Start your supplier application when you’re ready."}</p>
                 <button type="button" className="supplier-apply-submit" onClick={() => setShowSupplierApplication(true)}>{supplierApplication?.status === "rejected" ? "Update Application  ›" : "Apply Now  ›"}</button>
-                <small className="supplier-apply-cta-note">Your details and documents will only be requested after you continue.</small>
+                <small className="supplier-apply-cta-note" style={{color:"#77717f",lineHeight:1.5}}>Your details and documents will only be requested after you continue.</small>
               </div>
             ) : (
               <>
-              <button type="button" className="supplier-application-back" onClick={() => setShowSupplierApplication(false)}>← Back to Supplier Hub</button>
+              <button type="button" className="supplier-application-back" onClick={() => setShowSupplierApplication(false)} style={{justifySelf:"start",border:0,background:"transparent",color:"#6230a0",fontWeight:700,padding:"8px 0",cursor:"pointer"}}>← Back to Supplier Hub</button>
               <form className="supplier-application-form" onSubmit={event => { event.preventDefault(); void submitSupplierApplication(); }}>
                 <div className="supplier-form-grid">
                   <label>Contact Person *<input required value={applicationDraft.contact_person} onChange={event => setApplicationDraft(v => ({...v,contact_person:event.target.value}))} placeholder="Full name" /></label>
