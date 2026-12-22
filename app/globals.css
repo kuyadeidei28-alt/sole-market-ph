@@ -10432,3 +10432,60 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
  .bulk-feed-page .bulk-feed-search-action svg{width:20px;height:20px}
  .bulk-visual-modal{padding:20px;border-radius:18px}
 }
+
+
+/* Supplier Hub application gate for sellers who are not yet approved suppliers. */
+.bulk-feed-page .supplier-apply-page{display:grid;gap:22px;margin:24px auto 56px;width:100%;max-width:1040px}
+.bulk-feed-page .supplier-apply-card,.bulk-feed-page .supplier-locked-feed{overflow:hidden;border:1px solid #e8e1f2;border-radius:24px;background:#fff;box-shadow:0 8px 28px rgba(34,18,62,.06)}
+.bulk-feed-page .supplier-apply-card{padding:26px;background:linear-gradient(145deg,#faf6ff 0%,#fff 68%)}
+.bulk-feed-page .supplier-apply-intro{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:22px;margin-bottom:22px}
+.bulk-feed-page .supplier-apply-icon{display:grid;place-items:center;width:112px;height:112px;border-radius:24px;background:#f1e7ff;color:#6720b5;font-size:58px}
+.bulk-feed-page .supplier-verified-chip{display:inline-flex;margin-bottom:8px;padding:6px 11px;border-radius:20px;background:#f0e3ff;color:#6820b4;font-size:11px;font-weight:900;letter-spacing:.5px}
+.bulk-feed-page .supplier-apply-intro h2{margin:0 0 8px;color:#101828;font-size:clamp(24px,4vw,34px);line-height:1.1;font-weight:900}
+.bulk-feed-page .supplier-apply-intro p{margin:0;color:#586174;font-size:15px;line-height:1.55}
+.bulk-feed-page .supplier-application-form{padding-top:4px}
+.bulk-feed-page .supplier-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bulk-feed-page .supplier-form-grid label{display:flex;flex-direction:column;gap:7px;min-width:0;color:#30384a;font-size:13px;font-weight:800}
+.bulk-feed-page .supplier-form-grid input,.bulk-feed-page .supplier-form-grid select,.bulk-feed-page .supplier-form-grid textarea{width:100%;min-width:0;min-height:46px;padding:11px 13px;box-sizing:border-box;border:1px solid #dfe3eb;border-radius:12px;background:#fff;color:#1d2939;font:inherit;font-size:14px;font-weight:500;outline:none}
+.bulk-feed-page .supplier-form-grid textarea{min-height:110px;resize:vertical}
+.bulk-feed-page .supplier-form-grid input:focus,.bulk-feed-page .supplier-form-grid select:focus,.bulk-feed-page .supplier-form-grid textarea:focus{border-color:#7628c9;box-shadow:0 0 0 3px rgba(118,40,201,.1)}
+.bulk-feed-page .supplier-form-full{grid-column:1/-1}
+.bulk-feed-page .supplier-apply-submit{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:20px;padding:12px 18px;border:0;border-radius:14px;background:linear-gradient(100deg,#6d1bb5,#4c0d91);color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+.bulk-feed-page .supplier-apply-submit:disabled{opacity:.6;cursor:wait}
+.bulk-feed-page .supplier-application-message{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#edf5ff;color:#24528b;font-size:13px;line-height:1.45}
+.bulk-feed-page .supplier-application-status{display:flex;align-items:flex-start;gap:13px;padding:17px;border:1px solid #e6d9fa;border-radius:15px;background:#f7f1ff;color:#59239a}
+.bulk-feed-page .supplier-application-status>span{font-size:24px;font-weight:900}
+.bulk-feed-page .supplier-application-status div{display:flex;flex-direction:column;gap:5px}
+.bulk-feed-page .supplier-application-status strong{font-size:16px}
+.bulk-feed-page .supplier-application-status small{color:#5f6472;font-size:13px;line-height:1.5}
+.bulk-feed-page .supplier-application-status a{margin-top:5px;color:#5f1ca8;font-size:13px;font-weight:800;text-decoration:none}
+.bulk-feed-page .supplier-application-warning{border-color:#f3dfb4;background:#fff9eb;color:#8a5700}
+.bulk-feed-page .supplier-apply-benefits{margin:24px -26px 0;padding:22px 26px 4px;border-top:1px solid #eee8f5;background:#fff}
+.bulk-feed-page .supplier-apply-benefits h3{margin:0 0 18px;color:#172033;font-size:20px;font-weight:900}
+.bulk-feed-page .supplier-apply-benefits>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bulk-feed-page .supplier-apply-benefits>div>span{display:flex;flex-direction:column;align-items:center;gap:8px;color:#6a20b7;font-size:29px;text-align:center}
+.bulk-feed-page .supplier-apply-benefits small{color:#344054;font-size:12px;font-weight:700;line-height:1.3}
+.bulk-feed-page .supplier-apply-note{margin:20px 0 0;padding:15px 17px;border-radius:14px;background:#eaf3ff;color:#284c7d;font-size:13px;line-height:1.55}
+.bulk-feed-page .supplier-locked-feed{display:flex;flex-direction:column;align-items:center;padding:26px 22px 30px;text-align:center}
+.bulk-feed-page .supplier-locked-feed>span{color:#6b21a8;font-size:28px}
+.bulk-feed-page .supplier-locked-feed h3{margin:8px 0;color:#172033;font-size:23px;font-weight:900}
+.bulk-feed-page .supplier-locked-feed p{max-width:560px;margin:0;color:#667085;font-size:14px;line-height:1.5}
+.bulk-feed-page .supplier-locked-feed>div{margin:18px 0 10px;color:#d0d5dd;font-size:72px}
+.bulk-feed-page .supplier-locked-feed>small{max-width:520px;color:#667085;font-size:14px;line-height:1.5}
+@media(max-width:600px){
+ .bulk-feed-page .supplier-apply-page{gap:16px;margin:18px auto 36px}
+ .bulk-feed-page .supplier-apply-card{padding:18px 15px;border-radius:19px}
+ .bulk-feed-page .supplier-apply-intro{grid-template-columns:62px minmax(0,1fr);gap:12px;margin-bottom:18px}
+ .bulk-feed-page .supplier-apply-icon{width:62px;height:62px;border-radius:17px;font-size:34px}
+ .bulk-feed-page .supplier-apply-intro h2{font-size:23px}
+ .bulk-feed-page .supplier-apply-intro p{font-size:13px;line-height:1.45}
+ .bulk-feed-page .supplier-form-grid{grid-template-columns:1fr;gap:12px}
+ .bulk-feed-page .supplier-form-full{grid-column:auto}
+ .bulk-feed-page .supplier-form-grid input,.bulk-feed-page .supplier-form-grid select{min-height:44px}
+ .bulk-feed-page .supplier-apply-benefits{margin:20px -15px 0;padding:18px 12px 2px}
+ .bulk-feed-page .supplier-apply-benefits h3{font-size:18px}
+ .bulk-feed-page .supplier-apply-benefits small{font-size:10px}
+ .bulk-feed-page .supplier-apply-note{font-size:12px;padding:13px}
+ .bulk-feed-page .supplier-locked-feed{padding:22px 16px;border-radius:19px}
+ .bulk-feed-page .supplier-locked-feed h3{font-size:20px}
+}
