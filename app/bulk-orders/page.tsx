@@ -31,7 +31,7 @@ type BulkPost = {
   created_at: string;
 };
 type BulkComment = { id: string; post_id: string; author_name: string; body: string; created_at: string };
-type BulkSupplierApplication = { id: string; created_at: string; status: "pending" | "approved" | "rejected"; admin_note?: string | null; contact_person: string; mobile_number: string; email: string; business_type: string; registration_type: string; business_address: string; description: string; facebook_url?: string | null; instagram_url?: string | null; other_store_url?: string | null };
+type BulkSupplierApplication = { id: string; created_at: string; status: "pending" | "approved" | "rejected"; admin_note?: string | null; contact_person: string; mobile_number: string; email: string; business_type: string; registration_type: string; business_address: string; description: string; registration_document_path?: string | null; government_id_1_path?: string | null; government_id_2_path?: string | null; facebook_url?: string | null; instagram_url?: string | null; other_store_url?: string | null };
 
 export default function BulkOrdersPage() {
   const [posts, setPosts] = useState<BulkPost[]>([]);
@@ -49,6 +49,9 @@ export default function BulkOrdersPage() {
   const [applicationDraft, setApplicationDraft] = useState({ contact_person: "", mobile_number: "", email: "", business_type: "retailer_reseller", registration_type: "NOT_REGISTERED", business_address: "", description: "", facebook_url: "", instagram_url: "", other_store_url: "" });
   const [applicationSubmitting, setApplicationSubmitting] = useState(false);
   const [applicationMessage, setApplicationMessage] = useState("");
+  const [registrationDocument, setRegistrationDocument] = useState<File | null>(null);
+  const [governmentIdOne, setGovernmentIdOne] = useState<File | null>(null);
+  const [governmentIdTwo, setGovernmentIdTwo] = useState<File | null>(null);
   const [supplierName, setSupplierName] = useState("");
   const [supplierAvatarUrl, setSupplierAvatarUrl] = useState<string | null>(null);
   const [supplierContactUrl, setSupplierContactUrl] = useState<string | null>(null);
@@ -276,7 +279,34 @@ export default function BulkOrdersPage() {
     if (!sellerVerified) { setApplicationMessage("Please complete Seller Verification first."); return; }
     const required = ["contact_person","mobile_number","email","business_address","description"] as const;
     if (required.some(key => !applicationDraft[key].trim())) { setApplicationMessage("Please complete all required fields before submitting."); return; }
+    const registered = applicationDraft.registration_type !== "NOT_REGISTERED";
+    if (registered && !registrationDocument) { setApplicationMessage("Please upload your business registration document."); return; }
+    if (!registered && (!governmentIdOne || !governmentIdTwo)) { setApplicationMessage("Please upload two valid government IDs."); return; }
+    const acceptedTypes = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+    const selectedFiles = [registrationDocument, governmentIdOne, governmentIdTwo].filter(Boolean) as File[];
+    if (selectedFiles.some(file => !acceptedTypes.includes(file.type) || file.size > 10 * 1024 * 1024)) { setApplicationMessage("Documents must be JPG, PNG, WEBP, or PDF and no larger than 10 MB each."); return; }
     setApplicationSubmitting(true); setApplicationMessage("");
+    const uploadDocument = async (file: File, label: string) => {
+      const extension = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const path = userId + "/" + crypto.randomUUID() + "-" + label + "." + extension;
+      const { error } = await supabase!.storage.from("supplier-application-docs").upload(path, file, { contentType: file.type, upsert: false });
+      if (error) throw error;
+      return path;
+    };
+    let registrationPath: string | null = null;
+    let governmentIdOnePath: string | null = null;
+    let governmentIdTwoPath: string | null = null;
+    try {
+      if (registered && registrationDocument) registrationPath = await uploadDocument(registrationDocument, "business-registration");
+      if (!registered && governmentIdOne && governmentIdTwo) {
+        governmentIdOnePath = await uploadDocument(governmentIdOne, "government-id-1");
+        governmentIdTwoPath = await uploadDocument(governmentIdTwo, "government-id-2");
+      }
+    } catch (uploadError) {
+      setApplicationSubmitting(false);
+      setApplicationMessage(uploadError instanceof Error ? uploadError.message : "Unable to upload verification documents. Please try again.");
+      return;
+    }
     const payload = {
       applicant_id: userId,
       contact_person: applicationDraft.contact_person.trim(),
@@ -286,6 +316,9 @@ export default function BulkOrdersPage() {
       registration_type: applicationDraft.registration_type,
       business_address: applicationDraft.business_address.trim(),
       description: applicationDraft.description.trim(),
+      registration_document_path: registrationPath,
+      government_id_1_path: governmentIdOnePath,
+      government_id_2_path: governmentIdTwoPath,
       facebook_url: applicationDraft.facebook_url.trim() || null,
       instagram_url: applicationDraft.instagram_url.trim() || null,
       other_store_url: applicationDraft.other_store_url.trim() || null,
@@ -295,7 +328,8 @@ export default function BulkOrdersPage() {
     setApplicationSubmitting(false);
     if (error) { setApplicationMessage(error.message); return; }
     setSupplierApplication(data as BulkSupplierApplication);
-    setApplicationMessage("Application submitted successfully. Our team will review your details.");
+    setRegistrationDocument(null); setGovernmentIdOne(null); setGovernmentIdTwo(null);
+    setApplicationMessage("Application and verification documents submitted successfully. Our team will review your details.");
   }
 
   async function publishPost() {
@@ -571,13 +605,22 @@ export default function BulkOrdersPage() {
                   <label>Mobile Number *<input required value={applicationDraft.mobile_number} onChange={event => setApplicationDraft(v => ({...v,mobile_number:event.target.value}))} placeholder="09XXXXXXXXX" inputMode="tel" /></label>
                   <label>Email Address *<input required type="email" value={applicationDraft.email} onChange={event => setApplicationDraft(v => ({...v,email:event.target.value}))} placeholder="you@example.com" /></label>
                   <label>Business Type *<select value={applicationDraft.business_type} onChange={event => setApplicationDraft(v => ({...v,business_type:event.target.value}))}><option value="retailer_reseller">Retailer / Reseller</option><option value="wholesaler">Wholesaler</option><option value="distributor">Distributor</option><option value="manufacturer">Manufacturer</option></select></label>
-                  <label>Business Registration *<select value={applicationDraft.registration_type} onChange={event => setApplicationDraft(v => ({...v,registration_type:event.target.value}))}><option value="NOT_REGISTERED">Not Registered</option><option value="DTI">DTI</option><option value="SEC">SEC</option><option value="CDA">CDA</option><option value="BARANGAY_PERMIT">Barangay Permit</option><option value="MAYORS_PERMIT">Mayor’s Permit</option></select></label>
+                  <label>Business Registration *<select value={applicationDraft.registration_type} onChange={event => { setApplicationDraft(v => ({...v,registration_type:event.target.value})); setRegistrationDocument(null); setGovernmentIdOne(null); setGovernmentIdTwo(null); }}><option value="NOT_REGISTERED">Not Registered</option><option value="DTI">DTI</option><option value="SEC">SEC</option><option value="CDA">CDA</option><option value="BARANGAY_PERMIT">Barangay Permit</option><option value="MAYORS_PERMIT">Mayor’s Permit</option></select></label>
+                  {applicationDraft.registration_type !== "NOT_REGISTERED" ? (
+                    <label className="supplier-form-full supplier-document-upload">Business Registration Document *<small>Upload a clear photo or scanned copy of your {applicationDraft.registration_type === "BARANGAY_PERMIT" ? "Barangay Permit" : applicationDraft.registration_type === "MAYORS_PERMIT" ? "Mayor’s Permit" : applicationDraft.registration_type + " certificate"}.</small><input required type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={event => setRegistrationDocument(event.target.files?.[0] || null)} /><small>JPG, PNG, WEBP, or PDF · Maximum 10 MB</small>{registrationDocument && <small className="supplier-document-selected">Selected: {registrationDocument.name}</small>}</label>
+                  ) : (
+                    <>
+                      <label className="supplier-document-upload">Government ID 1 *<small>Upload one valid government-issued ID.</small><input required type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={event => setGovernmentIdOne(event.target.files?.[0] || null)} /><small>JPG, PNG, WEBP, or PDF · Maximum 10 MB</small>{governmentIdOne && <small className="supplier-document-selected">Selected: {governmentIdOne.name}</small>}</label>
+                      <label className="supplier-document-upload">Government ID 2 *<small>Upload a second valid government-issued ID.</small><input required type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={event => setGovernmentIdTwo(event.target.files?.[0] || null)} /><small>JPG, PNG, WEBP, or PDF · Maximum 10 MB</small>{governmentIdTwo && <small className="supplier-document-selected">Selected: {governmentIdTwo.name}</small>}</label>
+                    </>
+                  )}
                   <label className="supplier-form-full">Business Address *<input required value={applicationDraft.business_address} onChange={event => setApplicationDraft(v => ({...v,business_address:event.target.value}))} placeholder="Complete business address" /></label>
                   <label className="supplier-form-full">Business Description *<textarea required rows={4} minLength={30} maxLength={1000} value={applicationDraft.description} onChange={event => setApplicationDraft(v => ({...v,description:event.target.value}))} placeholder="Tell us about your products, wholesale supply, and business experience (at least 30 characters)." /></label>
                   <label>Facebook URL<input type="url" value={applicationDraft.facebook_url} onChange={event => setApplicationDraft(v => ({...v,facebook_url:event.target.value}))} placeholder="https://facebook.com/..." /></label>
                   <label>Instagram URL<input type="url" value={applicationDraft.instagram_url} onChange={event => setApplicationDraft(v => ({...v,instagram_url:event.target.value}))} placeholder="https://instagram.com/..." /></label>
                   <label className="supplier-form-full">Other Store / Website URL<input type="url" value={applicationDraft.other_store_url} onChange={event => setApplicationDraft(v => ({...v,other_store_url:event.target.value}))} placeholder="Optional" /></label>
                 </div>
+                <p className="supplier-document-privacy">Your verification documents are stored privately and can only be reviewed by authorized SOLE MARKET PH admins.</p>
                 {applicationMessage && <p className="supplier-application-message" role="status">{applicationMessage}</p>}
                 <button className="supplier-apply-submit" type="submit" disabled={applicationSubmitting}>{applicationSubmitting ? "Submitting Application…" : "Apply to Become a Supplier  ›"}</button>
               </form>
