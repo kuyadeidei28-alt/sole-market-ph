@@ -10605,3 +10605,31 @@ img, video, canvas, iframe { max-width: 100%; }
   .sole-talk-backdrop { justify-content: center; align-items: center; }
   .sole-talk-panel { margin: auto; }
 }
+
+
+/* Restore the clean Supplier Hub feed composition shown in the approved reference.
+   Keep the same section order and card structure on desktop and mobile. */
+.bulk-feed-page .bulk-feed-banner,
+.bulk-feed-page .bulk-feed-section,
+.bulk-feed-page .bulk-feed-list {
+  width: min(1100px, calc(100% - 32px));
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.bulk-feed-page .bulk-feed-banner { margin-top: 22px; }
+.bulk-feed-page .bulk-feed-section { margin-top: 18px; }
+.bulk-feed-page .bulk-feed-search-tools { display:flex; flex-direction:column; align-items:stretch; gap:10px; }
+.bulk-feed-page .bulk-social-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:16px 0 0; }
+.bulk-feed-page .bulk-feed-card-head { display:flex; align-items:center; gap:12px; }
+.bulk-feed-page .bulk-feed-supplier { flex:1 1 auto; min-width:0; }
+.bulk-feed-page .bulk-feed-card-head-actions { margin-left:auto; display:flex; align-items:center; justify-content:flex-end; gap:10px; flex:0 0 auto; }
+.bulk-feed-page .bulk-feed-card-head-actions .bulk-feed-talk-link { margin-left:0; }
+@media (max-width:700px) {
+  .bulk-feed-page .bulk-feed-banner { width:auto; margin:13px 12px 0; }
+  .bulk-feed-page .bulk-feed-section { width:auto; margin:18px 14px 14px; }
+  .bulk-feed-page .bulk-social-tabs { gap:6px; margin:13px 0 0; }
+  .bulk-feed-page .bulk-feed-list { width:auto; margin:0 10px; gap:14px; }
+  .bulk-feed-page .bulk-feed-card-head { padding:14px 13px 8px; gap:9px; }
+  .bulk-feed-page .bulk-feed-card-head-actions { gap:6px; }
+}
