@@ -238,17 +238,24 @@ export default function BulkOrdersPage() {
     return posts.filter(post => [post.product_title, post.brand || "", post.caption, post.supplier_name].join(" ").toLowerCase().includes(term));
   }, [posts, search]);
 
+  // News Feed shows all approved supplier offers; My Feed shows the signed-in seller's own posts.
+  const [activeFeed, setActiveFeed] = useState<"news" | "mine">("news");
+  const visiblePosts = useMemo(
+    () => activeFeed === "mine" ? filteredPosts.filter(post => !!userId && post.supplier_id === userId) : filteredPosts,
+    [activeFeed, filteredPosts, userId]
+  );
+
   // Keep each supplier's listings together so their seller details appear only once.
   const supplierGroups = useMemo(() => {
     const groups = new Map<string, BulkPost[]>();
-    filteredPosts.forEach(post => {
+    visiblePosts.forEach(post => {
       const key = post.supplier_id || post.supplier_name.trim().toLowerCase();
       const current = groups.get(key) || [];
       current.push(post);
       groups.set(key, current);
     });
     return Array.from(groups.entries()).map(([supplierId, supplierPosts]) => ({ supplierId, posts: supplierPosts }));
-  }, [filteredPosts]);
+  }, [visiblePosts]);
 
   const [activePostIndexes, setActivePostIndexes] = useState<Record<string, number>>({});
   const [expandedComments, setExpandedComments] = useState<Record<string, boolean>>({});
@@ -487,18 +494,31 @@ export default function BulkOrdersPage() {
   return (
     <main className="bulk-feed-page">
       <header className="bulk-feed-topbar">
-        <Link className="bulk-feed-back" href="/">← Back to Marketplace</Link>
+        <Link className="bulk-feed-brand" href="/" aria-label="Sole Market PH home">
+          <img src="/sole-market-logo.svg" alt="" />
+          <span>SOLE MARKET <b>PH</b></span>
+        </Link>
+        <nav className="bulk-feed-main-nav" aria-label="Main navigation">
+          <Link href="/">Marketplace</Link>
+          <Link href="/apparel">Essentials</Link>
+          <Link href="/community">Community</Link>
+          <Link className="active" href="/bulk-orders" aria-current="page">Supplier Hub</Link>
+        </nav>
       </header>
 
       <section className="bulk-feed-banner">
         <div className="bulk-feed-banner-icon">▦</div>
-        <div><small>WHOLESALE • DEALER • RESELLER</small><h1>BULK ORDERS</h1><p>Store supply · Bulk discounts · Wholesale deals</p></div>
+        <div><small>WHOLESALE • DEALER • RESELLER</small><h1>SUPPLIER HUB</h1><p>Store supply · Bulk discounts · Wholesale deals</p></div>
         <div className="bulk-feed-banner-shoe">👟</div>
       </section>
 
       <section className="bulk-feed-section">
         <div className="bulk-feed-section-heading">
           <div><span className="bulk-feed-eyebrow">WHOLESALE MARKETPLACE</span><h2>Supplier Feed</h2><p>Discover wholesale offers from approved suppliers.</p></div>
+        </div>
+        <div className="bulk-feed-tabs" role="tablist" aria-label="Supplier Hub feeds" style={{display:"flex",gap:8,margin:"0 0 14px",overflowX:"auto",WebkitOverflowScrolling:"touch"}}>
+          <button type="button" role="tab" aria-selected={activeFeed === "news"} onClick={() => setActiveFeed("news")} style={{flex:"0 0 auto",minHeight:40,padding:"0 18px",borderRadius:999,border:"1px solid #075fe5",background:activeFeed === "news" ? "#075fe5" : "#fff",color:activeFeed === "news" ? "#fff" : "#075fe5",fontWeight:800}}>News Feed</button>
+          <button type="button" role="tab" aria-selected={activeFeed === "mine"} onClick={() => { if (!userId) { window.location.href="/login?next=/bulk-orders"; return; } setActiveFeed("mine"); }} style={{flex:"0 0 auto",minHeight:40,padding:"0 18px",borderRadius:999,border:"1px solid #075fe5",background:activeFeed === "mine" ? "#075fe5" : "#fff",color:activeFeed === "mine" ? "#fff" : "#075fe5",fontWeight:800}}>My Feed</button>
         </div>
         <div className="bulk-feed-tools">
           <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
@@ -524,8 +544,8 @@ export default function BulkOrdersPage() {
         </section>
       </div>}
       {pageError && <div className="bulk-feed-alert" role="alert">{pageError}<button onClick={() => setPageError("")} aria-label="Dismiss">×</button></div>}
-      {loading ? <div className="bulk-feed-empty">Loading Bulk Orders…</div> : filteredPosts.length === 0 ? (
-        <div className="bulk-feed-empty"><div>▦</div><h3>{search ? "No matching bulk orders" : "No bulk offers posted yet"}</h3><p>{supplierApproved ? "You’re approved. Start by publishing your first wholesale offer." : "Approved supplier offers will appear here."}</p>{supplierApproved && <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create your first post</button>}</div>
+      {loading ? <div className="bulk-feed-empty">Loading Supplier Hub…</div> : visiblePosts.length === 0 ? (
+        <div className="bulk-feed-empty"><div>▦</div><h3>{activeFeed === "mine" ? "You haven’t posted any bulk offers yet" : search ? "No matching bulk orders" : "No bulk offers posted yet"}</h3><p>{supplierApproved ? "You’re approved. Start by publishing your first wholesale offer." : "Approved supplier offers will appear here."}</p>{supplierApproved && <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create your first post</button>}</div>
       ) : (
         <section className="bulk-feed-list">
           {supplierGroups.map(group => {
