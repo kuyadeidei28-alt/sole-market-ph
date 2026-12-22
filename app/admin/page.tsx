@@ -65,7 +65,7 @@ export default function AdminDashboard() {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
-  type BulkSupplierApplication = { id:string; applicant_id:string; contact_person:string; mobile_number:string; email:string; business_type:string; registration_type:string; business_address:string; description:string; facebook_url:string|null; instagram_url:string|null; other_store_url:string|null; status:string; created_at:string };
+  type BulkSupplierApplication = { id:string; applicant_id:string; contact_person:string; mobile_number:string; email:string; business_type:string; registration_type:string; business_address:string; description:string; facebook_url:string|null; instagram_url:string|null; other_store_url:string|null; status:string; admin_note:string|null; created_at:string };
   const [bulkSupplierApplications, setBulkSupplierApplications] = useState<BulkSupplierApplication[]>([]);
   const [supplierReviewBusy, setSupplierReviewBusy] = useState("");
 
