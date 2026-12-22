@@ -668,7 +668,7 @@ export default function BulkOrdersPage() {
 
       <section className="bulk-feed-banner">
         <div className="bulk-feed-banner-icon">▦</div>
-        <div><small>WHOLESALE • DEALER • RESELLER</small><h1>SUPPLIER HUB</h1><p>Store supply · Bulk discounts · Wholesale deals</p></div>
+        <div><small>WHOLESALE • DEALER • RESELLER</small><h1>SUPPLIER <span className="bulk-feed-banner-hub">HUB</span></h1><p>Store supply · Bulk discounts · Wholesale deals</p></div>
         <div className="bulk-feed-banner-shoe">👟</div>
       </section>
 
