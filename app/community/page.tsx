@@ -30,6 +30,7 @@ const featuredPages = [
   { name: "YENZEN.s2", category: "Footwear Store", followers: "10K followers", image: "/featured-pages/yenzen.svg", url: "https://www.facebook.com/share/19x1xCzLCh/", verified: false },
   { name: "Toe to Trust", category: "Shopping & retail", followers: "26K followers", image: "/featured-pages/toe-to-trust.svg", url: "https://www.facebook.com/share/1BDXwirRT2/", verified: false },
   { name: "Lesus Footwear", category: "Footwear Store", followers: "9.6K followers", image: "/featured-pages/lesus-footwear.svg", url: "https://www.facebook.com/share/1Fj9njpcc6/", verified: false },
+  { name: "SoleJam", category: "Footwear Store", followers: "1.5K followers", image: "/featured-pages/solejam.svg", url: "https://www.facebook.com/share/15574GWXNru/", verified: false },
 ];
 
 
