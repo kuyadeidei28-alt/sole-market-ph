@@ -421,6 +421,42 @@ export default function BulkOrdersPage() {
     setApplicationMessage("Application and verification documents submitted successfully. Our team will review your details.");
   }
 
+  async function runBulkVisualSearch() {
+    if (!bulkVisualFile || bulkVisualLoading) return;
+    setBulkVisualLoading(true);
+    setBulkVisualStatus("AI is comparing your photo with Supplier Hub listings...");
+    try {
+      const formData = new FormData();
+      formData.append("image", bulkVisualFile);
+      const candidates = posts
+        .filter(post => post.status !== "rejected")
+        .map(post => ({ id: post.id, imageUrl: post.image_urls?.[0] }))
+        .filter((item): item is { id: string; imageUrl: string } => typeof item.imageUrl === "string" && item.imageUrl.startsWith("https://"))
+        .slice(0, 12);
+      if (!candidates.length) throw new Error("There are no Supplier Hub product photos available to compare yet.");
+      formData.append("candidates", JSON.stringify(candidates));
+      const response = await fetch("/api/visual-search", { method: "POST", body: formData });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Visual search is temporarily unavailable.");
+      const rankedIds = Array.isArray(result.ranked)
+        ? result.ranked.map((item: { id?: string }) => item.id).filter((id: unknown): id is string => typeof id === "string")
+        : [];
+      if (!rankedIds.length) throw new Error("No visually similar Supplier Hub posts found. Try a clearer shoe photo or another angle.");
+      setBulkVisualPostIds(rankedIds);
+      setFeedTab("news");
+      setSearch("");
+      setBulkVisualStatus(rankedIds.length + " matching Supplier Hub post(s) found.");
+      setShowBulkVisualSearch(false);
+      if (bulkVisualPreview) URL.revokeObjectURL(bulkVisualPreview);
+      setBulkVisualPreview("");
+      setBulkVisualFile(null);
+    } catch (error) {
+      setBulkVisualStatus(error instanceof Error ? error.message : "Visual search failed. Please try again.");
+    } finally {
+      setBulkVisualLoading(false);
+    }
+  }
+
   async function publishPost() {
     if (!supabase || !userId) { window.location.href = "/login?next=/bulk-orders"; return; }
     if (!supplierApproved) { setPageError("Only approved suppliers can publish Bulk Orders."); return; }
@@ -750,20 +786,10 @@ export default function BulkOrdersPage() {
             }} aria-label={isVoiceSearching ? "Stop voice search" : "Search by voice"} title={isVoiceSearching ? "Listening — tap to stop" : "Search by voice"}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6"/></svg>
             </button>
-            <button type="button" className="bulk-feed-search-action bulk-feed-camera-action" onClick={() => { setBulkVisualStatus(""); bulkVisualInputRef.current?.click(); }} aria-label="Choose a photo" title="Choose a photo">
+            <button type="button" className="bulk-feed-search-action bulk-feed-camera-action" onClick={() => { setBulkVisualStatus(""); setShowBulkVisualSearch(true); }} aria-label="Search by image" title="Search by image">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H8l1.35-1.7h5.3L16 5h1.5A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12" r="3.4"/></svg>
             </button>
-            <input ref={bulkVisualInputRef} type="file" accept="image/*" hidden onChange={event => {
-              const file = event.target.files?.[0] || null;
-              if (!file) return;
-              if (!file.type.startsWith("image/")) { setBulkVisualStatus("Please choose an image file."); return; }
-              if (file.size > 10 * 1024 * 1024) { setBulkVisualStatus("Choose an image up to 10 MB."); return; }
-              setBulkVisualFile(file);
-              setBulkVisualPreview(URL.createObjectURL(file));
-              setBulkVisualPostIds([]);
-              setBulkVisualStatus("Photo selected: " + file.name);
-              event.target.value = "";
-            }} />
+
           </div>
           {!supplierApproved && (userId ? <span className="bulk-feed-approved-note">Approved suppliers can publish offers</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in to publish</Link>)}
           {bulkVisualPreview && <div className="bulk-visual-selected" style={{display:"flex",alignItems:"center",gap:12,marginTop:10,padding:10,border:"1px solid #e4d9f2",borderRadius:14,background:"#fff"}}>
@@ -773,6 +799,10 @@ export default function BulkOrdersPage() {
           </div>}
           {bulkVisualStatus && <p role="status" style={{margin:"6px 2px 0",fontSize:12,color:"#6230a0"}}>{bulkVisualStatus}</p>}
         </div>
+        {bulkVisualPostIds.length > 0 && <div className="bulk-visual-results-note" role="status" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,marginTop:10,padding:"10px 12px",borderRadius:12,background:"#f4edff",color:"#51218b",fontSize:13}}>
+          <span>Showing {bulkVisualPostIds.length} visually matching supplier post(s).</span>
+          <button type="button" onClick={() => { setBulkVisualPostIds([]); setBulkVisualStatus(""); }} style={{border:0,background:"transparent",color:"#51218b",fontWeight:700}}>Clear</button>
+        </div>}
         <nav className="bulk-social-tabs" aria-label="Bulk Orders sections">
           <button type="button" className={feedTab === "news" ? "active" : ""} onClick={() => setFeedTab("news")}><span aria-hidden="true">▤</span><b>News Feed</b></button>
           <button type="button" className={feedTab === "mine" ? "active" : ""} onClick={() => setFeedTab("mine")}><span aria-hidden="true">♙</span><b>My Feed</b></button>
@@ -794,6 +824,43 @@ export default function BulkOrdersPage() {
             </section>
           </div>
           {chatBusy && <div className="sole-talk-loading">Updating messages…</div>}
+        </section>
+      </div>}
+      {showBulkVisualSearch && <div className="visual-search-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !bulkVisualLoading) setShowBulkVisualSearch(false); }}>
+        <section className="visual-search-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-visual-search-title">
+          <button type="button" className="visual-search-close" aria-label="Close image search" onClick={() => setShowBulkVisualSearch(false)} disabled={bulkVisualLoading}>×</button>
+          <div className="visual-search-heading">
+            <span className="visual-search-heading-icon" aria-hidden="true">⌕</span>
+            <div><h2 id="bulk-visual-search-title">Search Supplier Hub by Image</h2><p>Upload a shoe photo and we’ll automatically find visually similar supplier posts.</p></div>
+          </div>
+          <input ref={bulkVisualInputRef} className="visual-search-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={event => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith("image/")) { setBulkVisualStatus("Please choose an image file."); return; }
+            if (file.size > 4 * 1024 * 1024) { setBulkVisualStatus("Image must be 4 MB or smaller for visual search."); return; }
+            if (bulkVisualPreview) URL.revokeObjectURL(bulkVisualPreview);
+            setBulkVisualPreview(URL.createObjectURL(file));
+            setBulkVisualFile(file);
+            setBulkVisualStatus("Photo ready. Tap Find Matching Shoes to compare Supplier Hub posts.");
+            event.target.value = "";
+          }} />
+          <div className="visual-search-content">
+            <div className="visual-search-upload">
+              {bulkVisualPreview ? <img className="visual-search-upload-preview" src={bulkVisualPreview} alt="Selected shoe for visual search" /> : <div className="visual-search-empty"><span aria-hidden="true">▧</span><strong>Upload or Take a Photo</strong><small>JPG, PNG, WEBP, or HEIC (max 4MB)</small></div>}
+              <div className="visual-search-upload-actions">
+                <button type="button" className="visual-search-choose" onClick={() => { bulkVisualInputRef.current?.removeAttribute("capture"); bulkVisualInputRef.current?.click(); }}>↑ Choose Photo</button>
+                <button type="button" className="visual-search-take" onClick={() => { bulkVisualInputRef.current?.setAttribute("capture","environment"); bulkVisualInputRef.current?.click(); }}>◎ Take Photo</button>
+              </div>
+              {bulkVisualFile && <small className="visual-search-filename">{bulkVisualFile.name}</small>}
+            </div>
+            {bulkVisualPreview && <div className="visual-search-example"><span>Selected Photo</span><div className="visual-search-example-frame"><img src={bulkVisualPreview} alt="Selected shoe photo" /></div></div>}
+          </div>
+          {bulkVisualStatus && <p className="visual-search-status" role="status">{bulkVisualStatus}</p>}
+          <div className="visual-search-footer">
+            <div><strong>Matching Supplier Posts</strong><small>AI compares the uploaded photo with product images in Supplier Hub.</small></div>
+            <button type="button" disabled={!bulkVisualFile || bulkVisualLoading} onClick={() => void runBulkVisualSearch()}>{bulkVisualLoading ? "Analyzing Photo..." : "⌕ Find Matching Shoes"}</button>
+          </div>
+          <p className="visual-search-note">Your uploaded photo is used only to compare supplier listings. It is not posted publicly.</p>
         </section>
       </div>}
       {pageError && <div className="bulk-feed-alert" role="alert">{pageError}<button onClick={() => setPageError("")} aria-label="Dismiss">×</button></div>}
