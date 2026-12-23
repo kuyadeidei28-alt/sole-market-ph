@@ -2,8 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+
+type VoiceRecognitionResultEvent = { results: ArrayLike<ArrayLike<{ transcript: string }>> };
+type VoiceRecognitionLike = { lang: string; interimResults: boolean; maxAlternatives: number; onstart: (() => void) | null; onresult: ((event: VoiceRecognitionResultEvent) => void) | null; onerror: (() => void) | null; onend: (() => void) | null; start: () => void; stop: () => void };
+type VoiceRecognitionConstructor = new () => VoiceRecognitionLike;
 import { supabase } from "@/lib/supabase";
-import AccountMenu from "@/app/account-menu";
 
 type BulkPost = {
   id: string;
@@ -27,14 +31,28 @@ type BulkPost = {
   created_at: string;
 };
 type BulkComment = { id: string; post_id: string; author_name: string; body: string; created_at: string };
+type BulkSupplierApplication = { id: string; created_at: string; status: "pending" | "approved" | "rejected"; admin_note?: string | null; contact_person: string; mobile_number: string; email: string; business_type: string; registration_type: string; business_address: string; description: string; registration_document_path?: string | null; government_id_1_path?: string | null; government_id_2_path?: string | null; facebook_url?: string | null; instagram_url?: string | null; other_store_url?: string | null };
 
 export default function BulkOrdersPage() {
   const [posts, setPosts] = useState<BulkPost[]>([]);
   const [comments, setComments] = useState<Record<string, BulkComment[]>>({});
   const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
+  const router = useRouter();
   const [userId, setUserId] = useState<string | null>(null);
+  const [showAccountMenu, setShowAccountMenu] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [sellerMenuProfile, setSellerMenuProfile] = useState<{ storeName: string; avatarUrl: string; verificationStatus: string; location: string }>({ storeName: "Your Seller Store", avatarUrl: "", verificationStatus: "", location: "" });
   const [supplierApproved, setSupplierApproved] = useState(false);
   const [sellerVerified, setSellerVerified] = useState(false);
+  const [supplierApplication, setSupplierApplication] = useState<BulkSupplierApplication | null>(null);
+  const [showSupplierApplication, setShowSupplierApplication] = useState(false);
+  const [applicationDraft, setApplicationDraft] = useState({ contact_person: "", mobile_number: "", email: "", business_type: "retailer_reseller", registration_type: "NOT_REGISTERED", business_address: "", description: "", facebook_url: "", instagram_url: "", other_store_url: "" });
+  const [applicationSubmitting, setApplicationSubmitting] = useState(false);
+  const [applicationMessage, setApplicationMessage] = useState("");
+  const [registrationDocument, setRegistrationDocument] = useState<File | null>(null);
+  const [governmentIdOne, setGovernmentIdOne] = useState<File | null>(null);
+  const [governmentIdTwo, setGovernmentIdTwo] = useState<File | null>(null);
   const [supplierName, setSupplierName] = useState("");
   const [supplierAvatarUrl, setSupplierAvatarUrl] = useState<string | null>(null);
   const [supplierContactUrl, setSupplierContactUrl] = useState<string | null>(null);
@@ -50,6 +68,16 @@ export default function BulkOrdersPage() {
   const [photos, setPhotos] = useState<File[]>([]);
   const [publishing, setPublishing] = useState(false);
   const [search, setSearch] = useState("");
+  const [isVoiceSearching, setIsVoiceSearching] = useState(false);
+  const voiceRecognitionRef = useRef<VoiceRecognitionLike | null>(null);
+  const [showBulkVisualSearch, setShowBulkVisualSearch] = useState(false);
+  const [bulkVisualFile, setBulkVisualFile] = useState<File | null>(null);
+  const [bulkVisualPreview, setBulkVisualPreview] = useState("");
+  const [bulkVisualStatus, setBulkVisualStatus] = useState("");
+  const [bulkVisualLoading, setBulkVisualLoading] = useState(false);
+  const [bulkVisualPostIds, setBulkVisualPostIds] = useState<string[]>([]);
+  const bulkVisualInputRef = useRef<HTMLInputElement>(null);
+  const [feedTab, setFeedTab] = useState<"news" | "mine">("news");
   const [unreadChatCount, setUnreadChatCount] = useState(0);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatConversations, setChatConversations] = useState<{id:string;participant_one:string;participant_two:string;updated_at:string}[]>([]);
@@ -125,37 +153,50 @@ export default function BulkOrdersPage() {
     const user = auth.user;
     setUserId(user?.id ?? null);
     if (user) {
-      const { data: application, error: applicationError } = await supabase.from("bulk_supplier_applications")
-        .select("contact_person,status,facebook_url,instagram_url,other_store_url")
-        .eq("applicant_id", user.id)
-        .eq("status", "approved")
-        .maybeSingle();
+      const { count: unreadCount } = await supabase.from("bulk_chat_messages").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).is("read_at", null);
+      setUnreadChatCount(unreadCount || 0);
+      const [{ data: applications, error: applicationError }, { data: verification }] = await Promise.all([
+        supabase.from("bulk_supplier_applications").select("*").eq("applicant_id", user.id).order("created_at", { ascending: false }).limit(1),
+        supabase.from("seller_verifications").select("status,legal_name,phone,email,facebook_url").eq("seller_id", user.id).maybeSingle()
+      ]);
+      const application = ((applications || []) as BulkSupplierApplication[])[0] || null;
+      setSupplierApplication(application);
+      setSellerVerified(verification?.status === "verified");
       if (applicationError) {
         console.error("Bulk supplier approval lookup failed:", applicationError);
         setPageError("We couldn't verify your supplier approval. Please refresh or contact support. (" + applicationError.message + ")");
       }
       const { data: sellerProfile, error: sellerProfileError } = await supabase.from("profiles")
-        .select("display_name,avatar_url")
+        .select("display_name,avatar_url,contact_phone,contact_email,messenger_url,contact_instagram_url")
         .eq("id", user.id)
         .maybeSingle();
       if (sellerProfileError) {
         console.error("Seller profile lookup failed for Bulk Orders:", sellerProfileError);
         setPageError("We couldn't load your Seller Profile. Please refresh and try again.");
       }
-      setSupplierApproved(!applicationError && !!application);
-      const { data: verification } = await supabase.from("seller_verifications").select("status").eq("seller_id", user.id).maybeSingle();
-      setSellerVerified(!!application && verification?.status === "verified");
-      if (application && verification?.status === "verified") {
-        const { count } = await supabase.from("bulk_chat_messages").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).is("read_at", null);
-        setUnreadChatCount(count || 0);
-      } else { setUnreadChatCount(0); }
+      // Reuse the contact details already submitted in Seller Verification and Seller Profile.
+      // Verification is the source of truth for legal name, verified phone, and Facebook link;
+      // the authenticated account email and profile contacts fill the remaining fields.
+      setApplicationDraft({
+        contact_person: verification?.legal_name || sellerProfile?.display_name || application?.contact_person || "",
+        mobile_number: verification?.phone || sellerProfile?.contact_phone || application?.mobile_number || "",
+        email: user.email || verification?.email || sellerProfile?.contact_email || application?.email || "",
+        business_type: application?.business_type || "retailer_reseller",
+        registration_type: application?.registration_type || "NOT_REGISTERED",
+        business_address: application?.business_address || "",
+        description: application?.description || "",
+        facebook_url: verification?.facebook_url || sellerProfile?.messenger_url || application?.facebook_url || "",
+        instagram_url: sellerProfile?.contact_instagram_url || application?.instagram_url || "",
+        other_store_url: application?.other_store_url || ""
+      });
+      setSupplierApproved(!applicationError && application?.status === "approved");
       setSupplierName(sellerProfile?.display_name?.trim() || "");
       setSupplierAvatarUrl(sellerProfile?.avatar_url || null);
       setSupplierContactUrl(application?.facebook_url || application?.instagram_url || application?.other_store_url || null);
     } else {
       setSupplierApproved(false);
       setSellerVerified(false);
-      setUnreadChatCount(0);
+      setSupplierApplication(null);
       setSupplierName("");
       setSupplierAvatarUrl(null);
       setSupplierContactUrl(null);
@@ -214,6 +255,34 @@ export default function BulkOrdersPage() {
   }
 
   useEffect(() => {
+    let active = true;
+    const loadSellerMenuProfile = async () => {
+      if (!supabase) return;
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
+      if (!active) return;
+      setUserId(user?.id ?? null);
+      if (!user) {
+        setSellerMenuProfile({ storeName: "Your Seller Store", avatarUrl: "", verificationStatus: "", location: "" });
+        return;
+      }
+      const [{ data: profile }, { data: verification }] = await Promise.all([
+        supabase.from("profiles").select("display_name,avatar_url,location").eq("id", user.id).maybeSingle(),
+        supabase.from("seller_verifications").select("status").eq("seller_id", user.id).maybeSingle()
+      ]);
+      if (active) setSellerMenuProfile({
+        storeName: profile?.display_name?.trim() || "Your Seller Store",
+        avatarUrl: profile?.avatar_url || "",
+        verificationStatus: verification?.status || "",
+        location: profile?.location?.trim() || ""
+      });
+    };
+    void loadSellerMenuProfile();
+    const { data: authListener } = supabase?.auth.onAuthStateChange(() => { void loadSellerMenuProfile(); }) || { data: { subscription: null } };
+    return () => { active = false; authListener?.subscription?.unsubscribe(); };
+  }, []);
+
+  useEffect(() => {
     if (!supabase || !chatOpen || !userId) return;
     const channel = supabase.channel("supplier-hub-popup-chat-" + userId)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "bulk_chat_messages", filter: "recipient_id=eq." + userId }, () => { void loadPopupChats(); })
@@ -235,28 +304,24 @@ export default function BulkOrdersPage() {
 
   const filteredPosts = useMemo(() => {
     const term = search.trim().toLowerCase();
-    if (!term) return posts;
-    return posts.filter(post => [post.product_title, post.brand || "", post.caption, post.supplier_name].join(" ").toLowerCase().includes(term));
-  }, [posts, search]);
-
-  // News Feed shows all approved supplier offers; My Feed shows the signed-in seller's own posts.
-  const [activeFeed, setActiveFeed] = useState<"news" | "mine">("news");
-  const visiblePosts = useMemo(
-    () => activeFeed === "mine" ? filteredPosts.filter(post => !!userId && post.supplier_id === userId) : filteredPosts,
-    [activeFeed, filteredPosts, userId]
-  );
+    return posts.filter(post => {
+      if (feedTab === "mine" && (!userId || post.supplier_id !== userId)) return false;
+      if (bulkVisualPostIds.length) return bulkVisualPostIds.includes(post.id);
+      return !term || [post.product_title, post.brand || "", post.caption, post.supplier_name].join(" ").toLowerCase().includes(term);
+    });
+  }, [posts, search, feedTab, userId, bulkVisualPostIds]);
 
   // Keep each supplier's listings together so their seller details appear only once.
   const supplierGroups = useMemo(() => {
     const groups = new Map<string, BulkPost[]>();
-    visiblePosts.forEach(post => {
+    filteredPosts.forEach(post => {
       const key = post.supplier_id || post.supplier_name.trim().toLowerCase();
       const current = groups.get(key) || [];
       current.push(post);
       groups.set(key, current);
     });
     return Array.from(groups.entries()).map(([supplierId, supplierPosts]) => ({ supplierId, posts: supplierPosts }));
-  }, [visiblePosts]);
+  }, [filteredPosts]);
 
   const [activePostIndexes, setActivePostIndexes] = useState<Record<string, number>>({});
   const [expandedComments, setExpandedComments] = useState<Record<string, boolean>>({});
@@ -296,6 +361,64 @@ export default function BulkOrdersPage() {
     const valid = incoming.filter(file => ["image/jpeg", "image/png", "image/webp"].includes(file.type) && file.size <= 10 * 1024 * 1024);
     if (valid.length !== incoming.length) setPageError("Use JPG, PNG, or WEBP photos up to 10 MB each.");
     setPhotos(current => [...current, ...valid].slice(0, 10));
+  }
+
+  async function submitSupplierApplication() {
+    if (!supabase || !userId) { window.location.href = "/login?next=/bulk-orders"; return; }
+    if (!sellerVerified) { setApplicationMessage("Please complete Seller Verification first."); return; }
+    const required = ["contact_person","mobile_number","email","business_address","description"] as const;
+    if (required.some(key => !applicationDraft[key].trim())) { setApplicationMessage("Please complete all required fields before submitting."); return; }
+    const registered = applicationDraft.registration_type !== "NOT_REGISTERED";
+    if (registered && !registrationDocument) { setApplicationMessage("Please upload your business registration document."); return; }
+    if (!registered && (!governmentIdOne || !governmentIdTwo)) { setApplicationMessage("Please upload two valid government IDs."); return; }
+    const acceptedTypes = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+    const selectedFiles = [registrationDocument, governmentIdOne, governmentIdTwo].filter(Boolean) as File[];
+    if (selectedFiles.some(file => !acceptedTypes.includes(file.type) || file.size > 10 * 1024 * 1024)) { setApplicationMessage("Documents must be JPG, PNG, WEBP, or PDF and no larger than 10 MB each."); return; }
+    setApplicationSubmitting(true); setApplicationMessage("");
+    const uploadDocument = async (file: File, label: string) => {
+      const extension = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const path = userId + "/" + crypto.randomUUID() + "-" + label + "." + extension;
+      const { error } = await supabase!.storage.from("supplier-application-docs").upload(path, file, { contentType: file.type, upsert: false });
+      if (error) throw error;
+      return path;
+    };
+    let registrationPath: string | null = null;
+    let governmentIdOnePath: string | null = null;
+    let governmentIdTwoPath: string | null = null;
+    try {
+      if (registered && registrationDocument) registrationPath = await uploadDocument(registrationDocument, "business-registration");
+      if (!registered && governmentIdOne && governmentIdTwo) {
+        governmentIdOnePath = await uploadDocument(governmentIdOne, "government-id-1");
+        governmentIdTwoPath = await uploadDocument(governmentIdTwo, "government-id-2");
+      }
+    } catch (uploadError) {
+      setApplicationSubmitting(false);
+      setApplicationMessage(uploadError instanceof Error ? uploadError.message : "Unable to upload verification documents. Please try again.");
+      return;
+    }
+    const payload = {
+      applicant_id: userId,
+      contact_person: applicationDraft.contact_person.trim(),
+      mobile_number: applicationDraft.mobile_number.trim(),
+      email: applicationDraft.email.trim(),
+      business_type: applicationDraft.business_type,
+      registration_type: applicationDraft.registration_type,
+      business_address: applicationDraft.business_address.trim(),
+      description: applicationDraft.description.trim(),
+      registration_document_path: registrationPath,
+      government_id_1_path: governmentIdOnePath,
+      government_id_2_path: governmentIdTwoPath,
+      facebook_url: applicationDraft.facebook_url.trim() || null,
+      instagram_url: applicationDraft.instagram_url.trim() || null,
+      other_store_url: applicationDraft.other_store_url.trim() || null,
+      status: "pending"
+    };
+    const { data, error } = await supabase.from("bulk_supplier_applications").insert(payload).select("*").single();
+    setApplicationSubmitting(false);
+    if (error) { setApplicationMessage(error.message); return; }
+    setSupplierApplication(data as BulkSupplierApplication);
+    setRegistrationDocument(null); setGovernmentIdOne(null); setGovernmentIdTwo(null);
+    setApplicationMessage("Application and verification documents submitted successfully. Our team will review your details.");
   }
 
   async function publishPost() {
@@ -494,16 +617,54 @@ export default function BulkOrdersPage() {
 
   return (
     <main className="bulk-feed-page">
-      <header className="bulk-feed-topbar">
-        <Link className="bulk-feed-brand" href="/" aria-label="Sole Market PH home">
-          <img src="/sole-market-logo.svg" alt="" />
-          <span>SOLE MARKET <b>PH</b></span>
-        </Link>
-        <div className="bulk-feed-header-actions">
-          {supplierApproved && <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button>}
-          <AccountMenu />
+      <header className="site-header bulk-feed-topbar">
+        <div className="header-inner">
+          <Link className="brand" href="/" aria-label="Sole Market PH home">
+            <img className="brand-mark-image" src="/sole-market-logo.svg" alt="Sole Market PH logo" />
+            <span>SOLE MARKET <b>PH</b></span>
+          </Link>
+          <div className="header-actions">
+            <button type="button" className="btn bulk-feed-header-action" onClick={() => {
+              if (!userId) { window.location.href = "/login?next=/bulk-orders"; return; }
+              if (!supplierApproved) { setShowSupplierApplication(true); window.setTimeout(() => document.getElementById("supplier-application")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0); return; }
+              setShowComposer(true);
+            }}>{supplierApproved ? "＋ Create Bulk Order" : "Become a Supplier"}</button>
+            <div className="account-menu-wrap bulk-account-menu-wrap">
+              <button type="button" className="account-menu-trigger bulk-feed-profile-link" aria-label="Open account menu" aria-expanded={showAccountMenu} aria-haspopup="menu" onClick={() => setShowAccountMenu(open => !open)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.2-6.5 8-6.5s7.5 2.3 8 6.5"/></svg>
+              </button>
+              {showAccountMenu && <>
+                <button className="mobile-seller-drawer-backdrop" aria-label="Close seller menu" onClick={() => setShowAccountMenu(false)} />
+                <aside className="mobile-seller-drawer" aria-label="Seller dashboard menu">
+                  <section className="mobile-seller-drawer-profile" aria-label="Seller profile">
+                    <div className="mobile-seller-drawer-avatar">{sellerMenuProfile.avatarUrl ? <img src={sellerMenuProfile.avatarUrl} alt="" /> : <span>{sellerMenuProfile.storeName.slice(0,1).toUpperCase()}</span>}</div>
+                    <div className="mobile-seller-drawer-profile-copy">
+                      <span>WELCOME,</span>
+                      <strong>{sellerMenuProfile.storeName}{sellerMenuProfile.verificationStatus === "verified" && <span className="bulk-menu-verified-check">✓</span>}</strong>
+                      {sellerMenuProfile.verificationStatus !== "verified" && <small className="mobile-seller-pending">{sellerMenuProfile.verificationStatus === "pending" ? "◷ Verification Pending" : "Seller Verification"}</small>}
+                    </div>
+                    {sellerMenuProfile.location && <div className="mobile-seller-location-row"><small className="mobile-seller-location"><span aria-hidden="true">📍</span><span>{sellerMenuProfile.location}</span></small></div>}
+                    {sellerMenuProfile.verificationStatus === "verified" && <b className="mobile-seller-approved">✓ VERIFIED SELLER</b>}
+                  </section>
+                  {userId ? <nav>
+                    <Link href="/dashboard" onClick={() => setShowAccountMenu(false)}><span>▦</span> Seller Dashboard</Link>
+                    <Link href="/my-products" onClick={() => setShowAccountMenu(false)}><span>▤</span> My Products</Link>
+                    <Link href="/settings" onClick={() => setShowAccountMenu(false)}><span>◎</span> Seller Profile</Link>
+                    <Link href="/verification" onClick={() => setShowAccountMenu(false)}><span>✓</span> Seller Verification</Link>
+                    <Link href="/share-store" onClick={() => setShowAccountMenu(false)}><span>↗</span> Share Your Available Stock</Link>
+                    <Link href="/subscription" onClick={() => setShowAccountMenu(false)}><span>◇</span> Subscription</Link>
+                    <Link href="/referrals" onClick={() => setShowAccountMenu(false)}><span>↗</span> Referral Dashboard</Link>
+                    <div className="mobile-seller-drawer-divider" />
+                    <Link href="/account-settings" onClick={() => setShowAccountMenu(false)}><span>⚙</span> Account Settings</Link>
+                    <button type="button" onClick={() => { setShowAccountMenu(false); setShowLogoutConfirm(true); }}><span>⇥</span> Log Out</button>
+                  </nav> : <Link href="/login" onClick={() => setShowAccountMenu(false)}>Login</Link>}
+                </aside>
+              </>}
+            </div>
+          </div>
         </div>
       </header>
+
 
       <section className="bulk-feed-banner">
         <div className="bulk-feed-banner-icon">▦</div>
@@ -511,30 +672,107 @@ export default function BulkOrdersPage() {
         <div className="bulk-feed-banner-shoe">👟</div>
       </section>
 
+      {loading ? <div className="bulk-feed-empty">Loading Supplier Hub…</div> : !supplierApproved ? (
+        <section className="supplier-apply-page" id="supplier-application">
+          <div className="supplier-apply-card">
+            <div className="supplier-apply-intro">
+              <div className="supplier-apply-icon">▣</div>
+              <div>
+                {sellerVerified && <span className="supplier-verified-chip">✓ VERIFIED SELLER</span>}
+                <h2>{supplierApplication?.status === "pending" ? "Application Under Review" : supplierApplication?.status === "rejected" ? "Update Your Supplier Application" : "Become a Supplier"}</h2>
+                <p>{supplierApplication?.status === "pending" ? "Your application has been submitted. You can access the Supplier Hub once our admin team approves it." : supplierApplication?.status === "rejected" ? "Your previous application was not approved. Review the details below and submit an updated application." : "Apply to become an approved supplier and publish wholesale and bulk offers in the Supplier Hub."}</p>
+              </div>
+            </div>
+            {supplierApplication?.status === "pending" ? (
+              <div className="supplier-application-status"><span>◷</span><div><strong>Pending Admin Review</strong><small>Submitted {new Date(supplierApplication.created_at).toLocaleDateString("en-PH")}. We’ll update your access after review.</small></div></div>
+            ) : !sellerVerified ? (
+              <div className="supplier-application-status supplier-application-warning"><span>!</span><div><strong>Seller Verification Required</strong><small>Complete Marketplace Seller Verification first. After your account is verified, you can apply to become a Supplier.</small><Link href="/verification">Go to Seller Verification →</Link></div></div>
+            ) : !showSupplierApplication ? (
+              <div className="supplier-apply-cta" style={{display:"grid",gap:12,marginTop:22,padding:20,border:"1px solid #e8def5",borderRadius:18,background:"linear-gradient(135deg,#fbf8ff,#ffffff)"}}>
+                <p style={{margin:0,color:"#5f5b68",lineHeight:1.6}}>{supplierApplication?.status === "rejected" ? "Review and update your supplier details, then send them back for approval." : "Ready to offer wholesale and bulk deals? Start your supplier application when you’re ready."}</p>
+                <button type="button" className="supplier-apply-submit" onClick={() => setShowSupplierApplication(true)}>{supplierApplication?.status === "rejected" ? "Update Application  ›" : "Apply Now  ›"}</button>
+                <small className="supplier-apply-cta-note" style={{color:"#77717f",lineHeight:1.5}}>Your details and documents will only be requested after you continue.</small>
+              </div>
+            ) : (
+              <>
+              <button type="button" className="supplier-application-back" onClick={() => setShowSupplierApplication(false)} style={{justifySelf:"start",border:0,background:"transparent",color:"#6230a0",fontWeight:700,padding:"8px 0",cursor:"pointer"}}>← Back to Supplier Hub</button>
+              <form className="supplier-application-form" onSubmit={event => { event.preventDefault(); void submitSupplierApplication(); }}>
+                <div className="supplier-form-grid">
+                  <label>Contact Person *<input required value={applicationDraft.contact_person} onChange={event => setApplicationDraft(v => ({...v,contact_person:event.target.value}))} placeholder="Full name" /></label>
+                  <label>Mobile Number *<input required value={applicationDraft.mobile_number} onChange={event => setApplicationDraft(v => ({...v,mobile_number:event.target.value}))} placeholder="09XXXXXXXXX" inputMode="tel" /></label>
+                  <label>Email Address *<input required type="email" value={applicationDraft.email} onChange={event => setApplicationDraft(v => ({...v,email:event.target.value}))} placeholder="you@example.com" /></label>
+                  <label>Business Type *<select value={applicationDraft.business_type} onChange={event => setApplicationDraft(v => ({...v,business_type:event.target.value}))}><option value="retailer_reseller">Retailer / Reseller</option><option value="wholesaler">Wholesaler</option><option value="distributor">Distributor</option><option value="manufacturer">Manufacturer</option></select></label>
+                  <label>Business Registration *<select value={applicationDraft.registration_type} onChange={event => { setApplicationDraft(v => ({...v,registration_type:event.target.value})); setRegistrationDocument(null); setGovernmentIdOne(null); setGovernmentIdTwo(null); }}><option value="NOT_REGISTERED">Not Registered</option><option value="DTI">DTI</option><option value="SEC">SEC</option><option value="CDA">CDA</option><option value="BARANGAY_PERMIT">Barangay Permit</option><option value="MAYORS_PERMIT">Mayor’s Permit</option></select></label>
+                  {applicationDraft.registration_type !== "NOT_REGISTERED" ? (
+                    <label className="supplier-form-full supplier-document-upload">Business Registration Document *<small>Upload a clear photo or scanned copy of your {applicationDraft.registration_type === "BARANGAY_PERMIT" ? "Barangay Permit" : applicationDraft.registration_type === "MAYORS_PERMIT" ? "Mayor’s Permit" : applicationDraft.registration_type + " certificate"}.</small><input required type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={event => setRegistrationDocument(event.target.files?.[0] || null)} /><small>JPG, PNG, WEBP, or PDF · Maximum 10 MB</small>{registrationDocument && <small className="supplier-document-selected">Selected: {registrationDocument.name}</small>}</label>
+                  ) : (
+                    <>
+                      <label className="supplier-document-upload">Government ID 1 *<small>Upload one valid government-issued ID.</small><input required type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={event => setGovernmentIdOne(event.target.files?.[0] || null)} /><small>JPG, PNG, WEBP, or PDF · Maximum 10 MB</small>{governmentIdOne && <small className="supplier-document-selected">Selected: {governmentIdOne.name}</small>}</label>
+                      <label className="supplier-document-upload">Government ID 2 *<small>Upload a second valid government-issued ID.</small><input required type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={event => setGovernmentIdTwo(event.target.files?.[0] || null)} /><small>JPG, PNG, WEBP, or PDF · Maximum 10 MB</small>{governmentIdTwo && <small className="supplier-document-selected">Selected: {governmentIdTwo.name}</small>}</label>
+                    </>
+                  )}
+                  <label className="supplier-form-full">Business Address *<input required value={applicationDraft.business_address} onChange={event => setApplicationDraft(v => ({...v,business_address:event.target.value}))} placeholder="Complete business address" /></label>
+                  <label className="supplier-form-full">Business Description *<textarea required rows={4} minLength={30} maxLength={1000} value={applicationDraft.description} onChange={event => setApplicationDraft(v => ({...v,description:event.target.value}))} placeholder="Tell us about your products, wholesale supply, and business experience (at least 30 characters)." /></label>
+                  <label>Facebook URL<input type="url" value={applicationDraft.facebook_url} onChange={event => setApplicationDraft(v => ({...v,facebook_url:event.target.value}))} placeholder="https://facebook.com/..." /></label>
+                  <label>Instagram URL<input type="url" value={applicationDraft.instagram_url} onChange={event => setApplicationDraft(v => ({...v,instagram_url:event.target.value}))} placeholder="https://instagram.com/..." /></label>
+                  <label className="supplier-form-full">Other Store / Website URL<input type="url" value={applicationDraft.other_store_url} onChange={event => setApplicationDraft(v => ({...v,other_store_url:event.target.value}))} placeholder="Optional" /></label>
+                </div>
+                <p className="supplier-document-privacy">Your verification documents are stored privately and can only be reviewed by authorized SOLE MARKET PH admins.</p>
+                {applicationMessage && <p className="supplier-application-message" role="status">{applicationMessage}</p>}
+                <button className="supplier-apply-submit" type="submit" disabled={applicationSubmitting}>{applicationSubmitting ? "Submitting Application…" : "Apply to Become a Supplier  ›"}</button>
+              </form>
+              </>
+            )}
+            {applicationMessage && supplierApplication?.status === "pending" && <p className="supplier-application-message" role="status">{applicationMessage}</p>}
+            <div className="supplier-apply-benefits"><h3>Supplier Benefits</h3><div><span>▦<small>Publish Bulk Offers</small></span><span>％<small>Access Bulk Buyers</small></span><span>⌂<small>Grow Your Business</small></span></div></div>
+            <p className="supplier-apply-note">Note: Supplier Hub access is exclusive to approved suppliers. Even if you are a Verified Seller, you still need to apply and receive admin approval.</p>
+          </div>
+          <div className="supplier-locked-feed"><span>♙</span><h3>Supplier Hub Feed</h3><p>Only approved suppliers can publish and view wholesale offers.</p><div>▣</div><small>Supplier offers will appear here once your application is approved.</small></div>
+        </section>
+      ) : <>
       <section className="bulk-feed-section">
-        <div className="bulk-feed-tools bulk-feed-search-row">
-          <label className="bulk-feed-search-box">
-            <span aria-hidden="true">⌕</span>
-            <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
-          </label>
-          <div className="bulk-feed-search-actions" aria-hidden="true"><span>🎙</span><span>▣</span></div>
+        <div className="bulk-feed-tools bulk-feed-search-tools">
+          <div className="bulk-feed-searchbox">
+            <span className="bulk-feed-search-symbol" aria-hidden="true">⌕</span>
+            <input value={search} onChange={event => { setSearch(event.target.value); if (bulkVisualPostIds.length) setBulkVisualPostIds([]); }} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
+            {search && <button type="button" className="bulk-feed-search-clear" onClick={() => setSearch("")} aria-label="Clear search">×</button>}
+            <button type="button" className={isVoiceSearching ? "bulk-feed-search-action is-listening" : "bulk-feed-search-action"} onClick={() => {
+              const browserWindow = window as Window & { SpeechRecognition?: VoiceRecognitionConstructor; webkitSpeechRecognition?: VoiceRecognitionConstructor };
+              const SpeechRecognition = browserWindow.SpeechRecognition || browserWindow.webkitSpeechRecognition;
+              if (!SpeechRecognition) { window.alert("Voice search is not supported by this browser. Please use Chrome or type your search."); return; }
+              if (isVoiceSearching) { voiceRecognitionRef.current?.stop?.(); setIsVoiceSearching(false); return; }
+              const recognition = new SpeechRecognition(); voiceRecognitionRef.current = recognition;
+              recognition.lang = "en-PH"; recognition.interimResults = false; recognition.maxAlternatives = 1;
+              recognition.onstart = () => setIsVoiceSearching(true);
+              recognition.onresult = (event: VoiceRecognitionResultEvent) => { const spoken = event.results?.[0]?.[0]?.transcript?.trim(); if (spoken) { setSearch(spoken); setBulkVisualPostIds([]); } };
+              recognition.onerror = () => setIsVoiceSearching(false); recognition.onend = () => setIsVoiceSearching(false);
+              try { recognition.start(); } catch { setIsVoiceSearching(false); }
+            }} aria-label={isVoiceSearching ? "Stop voice search" : "Search by voice"} title={isVoiceSearching ? "Listening — tap to stop" : "Search by voice"}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6"/></svg>
+            </button>
+            <button type="button" className="bulk-feed-search-action bulk-feed-camera-action" onClick={() => { setBulkVisualStatus(""); setShowBulkVisualSearch(true); }} aria-label="Search by image" title="Search by image">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H8l1.35-1.7h5.3L16 5h1.5A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12" r="3.4"/></svg>
+            </button>
+          </div>
+          {!supplierApproved && (userId ? <span className="bulk-feed-approved-note">Approved suppliers can publish offers</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in to publish</Link>)}
         </div>
-        <div className="bulk-feed-tabs" role="tablist" aria-label="Supplier Hub feeds">
-          <button type="button" role="tab" aria-selected={activeFeed === "news"} onClick={() => setActiveFeed("news")}>▤ <span>News Feed</span></button>
-          <button type="button" role="tab" aria-selected={activeFeed === "mine"} onClick={() => { if (!userId) { window.location.href="/login?next=/bulk-orders"; return; } setActiveFeed("mine"); }}>♙ <span>My Feed</span></button>
-          {sellerVerified && <button type="button" className="bulk-feed-sole-talk-tab" onClick={() => void openSoleTalk()}>▢ <span>Sole Talk</span>{unreadChatCount > 0 ? ` ${unreadChatCount}` : ""}</button>}
-        </div>
+        <nav className="bulk-social-tabs" aria-label="Bulk Orders sections">
+          <button type="button" className={feedTab === "news" ? "active" : ""} onClick={() => setFeedTab("news")}><span aria-hidden="true">▤</span><b>News Feed</b></button>
+          <button type="button" className={feedTab === "mine" ? "active" : ""} onClick={() => setFeedTab("mine")}><span aria-hidden="true">♙</span><b>My Feed</b></button>
+          <button type="button" className="bulk-social-chat-link" onClick={() => void openSoleTalk()}><span aria-hidden="true">▢</span><b>Sole Talk</b>{unreadChatCount > 0 && <em>{unreadChatCount > 99 ? "99+" : unreadChatCount}</em>}</button>
+        </nav>
       </section>
+
       {chatOpen && <div className="sole-talk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setChatOpen(false); }}>
         <section className="sole-talk-panel" role="dialog" aria-modal="true" aria-label="Sole Talk messages">
           <header className="sole-talk-panel-head"><div><span className="sole-talk-head-icon">▣</span><div><strong>Sole Talk</strong><small>Supplier Hub messages</small></div></div><div className="sole-talk-head-actions"><button type="button" onClick={() => setChatOpen(false)} aria-label="Minimize Sole Talk">—</button><button type="button" onClick={() => setChatOpen(false)} aria-label="Close Sole Talk">×</button></div></header>
-          <div className={"sole-talk-panel-body" + (activeChatId ? "" : " thread-collapsed")}>
+          <div className="sole-talk-panel-body">
             <aside className="sole-talk-conversations"><div className="sole-talk-list-title"><strong>Messages</strong><span>{chatConversations.length} chats</span></div>
               <input value={chatSearch} onChange={event => setChatSearch(event.target.value)} placeholder="Search conversations…" />
               {chatConversations.filter(conversation => { const peerId = conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one; const name = chatSellers.find(person => person.id === peerId)?.display_name || "Seller"; return name.toLowerCase().includes(chatSearch.trim().toLowerCase()); }).map(conversation => { const peerId = conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one; const peer = chatSellers.find(person => person.id === peerId); const last = chatMessages.filter(message => message.conversation_id === conversation.id).slice(-1)[0]; return <button type="button" key={conversation.id} className={"sole-talk-conversation "+(activeChatId===conversation.id?"active":"")} onClick={() => setActiveChatId(current => current === conversation.id ? null : conversation.id)}><span className="sole-talk-avatar">{peer?.avatar_url ? <img src={peer.avatar_url} alt="" /> : (peer?.display_name || "S").slice(0,1).toUpperCase()}</span><span><b>{peer?.display_name || "Seller"}</b><small>{last?.body || "Start a conversation"}</small></span></button>; })}
               {chatConversations.length===0 && <p className="sole-talk-empty-list">Your conversations will appear here.</p>}
             </aside>
-            <section className={"sole-talk-thread" + (activeChatId ? "" : " is-collapsed")}>
+            <section className="sole-talk-thread">
               {activeChatId ? (() => { const conversation = chatConversations.find(item => item.id === activeChatId); const peerId = conversation ? (conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one) : ""; const peer = chatSellers.find(person => person.id === peerId); const messages = chatMessages.filter(message => message.conversation_id === activeChatId); return <><div className="sole-talk-thread-head"><span className="sole-talk-avatar">{peer?.avatar_url ? <img src={peer.avatar_url} alt="" /> : (peer?.display_name || "S").slice(0,1).toUpperCase()}</span><div><strong>{peer?.display_name || "Seller"}</strong><small>SOLE MARKET PH member</small></div></div><div className="sole-talk-thread-messages">{messages.map(message => <div key={message.id} className={message.sender_id===userId?"mine":""}><p>{message.body}</p><small>{new Date(message.created_at).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}</small></div>)}</div><form className="sole-talk-compose" onSubmit={event => {event.preventDefault();void sendPopupMessage();}}><input value={chatDraft} onChange={event => setChatDraft(event.target.value)} placeholder="Type a message…" maxLength={4000} /><button type="submit" disabled={!chatDraft.trim()||chatBusy} aria-label="Send message">➤</button></form></>; })() : <div className="sole-talk-thread-empty"><span>▣</span><strong>Your conversations</strong><p>Select a chat to continue, or open Sole Talk from a supplier’s post.</p></div>}
             </section>
           </div>
@@ -542,8 +780,8 @@ export default function BulkOrdersPage() {
         </section>
       </div>}
       {pageError && <div className="bulk-feed-alert" role="alert">{pageError}<button onClick={() => setPageError("")} aria-label="Dismiss">×</button></div>}
-      {loading ? <div className="bulk-feed-empty">Loading Supplier Hub…</div> : visiblePosts.length === 0 ? (
-        <div className="bulk-feed-empty"><div>▦</div><h3>{activeFeed === "mine" ? "You haven’t posted any bulk offers yet" : search ? "No matching bulk orders" : "No bulk offers posted yet"}</h3><p>{supplierApproved ? "You’re approved. Start by publishing your first wholesale offer." : "Approved supplier offers will appear here."}</p>{supplierApproved && <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create your first post</button>}</div>
+      {loading ? <div className="bulk-feed-empty">Loading Bulk Orders…</div> : filteredPosts.length === 0 ? (
+        <div className="bulk-feed-empty"><div>▦</div><h3>{search ? "No matching bulk orders" : "No bulk offers posted yet"}</h3><p>{supplierApproved ? "You’re approved. Start by publishing your first wholesale offer." : "Approved supplier offers will appear here."}</p>{supplierApproved && <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create your first post</button>}</div>
       ) : (
         <section className="bulk-feed-list">
           {supplierGroups.map(group => {
@@ -564,7 +802,7 @@ export default function BulkOrdersPage() {
                   <div className="bulk-feed-avatar">{seller.supplier_avatar_url ? <img src={seller.supplier_avatar_url} alt={seller.supplier_name + " profile"} /> : seller.supplier_name.trim().slice(0, 1).toUpperCase()}</div>
                   <div className="bulk-feed-supplier"><strong>{seller.supplier_name} <span className="bulk-feed-verified">✦</span></strong><small>{seller.supplier_location ? "📍 " + seller.supplier_location.split(",").map((part: string) => part.trim()).filter(Boolean).slice(-2).join(", ") : "📍 Location not set"}</small></div>
                   <div className="bulk-feed-card-head-actions">
-                    {sellerVerified && <button type="button" className="bulk-feed-pill bulk-feed-talk-link" onClick={() => void openSoleTalk(post.supplier_id)}>◉ Sole Talk</button>}<span className="bulk-feed-pill">▦ BULK ORDER</span>
+                    <button type="button" className="bulk-feed-pill bulk-feed-talk-link" onClick={() => void openSoleTalk(post.supplier_id)} aria-label={"Sole Talk with " + seller.supplier_name}><span aria-hidden="true">◉</span> Sole Talk</button>
                     {userId === post.supplier_id && <div className="bulk-feed-owner-actions">
                       <button type="button" className="bulk-feed-owner-menu-trigger" aria-label="Manage listing" aria-expanded={openActionsPostId === post.id} onClick={() => setOpenActionsPostId(current => current === post.id ? null : post.id)}>⋮</button>
                       {openActionsPostId === post.id && <><button type="button" className="bulk-feed-menu-backdrop" aria-label="Close listing menu" onClick={() => setOpenActionsPostId(null)} /><div className="bulk-feed-owner-menu" role="menu">
@@ -644,7 +882,14 @@ export default function BulkOrdersPage() {
           })}
         </section>
       )}
+      </>}
 
+      {showLogoutConfirm && <div className="bulk-logout-overlay" role="presentation" onMouseDown={event => { if(event.target===event.currentTarget && !isSigningOut) setShowLogoutConfirm(false); }}>
+        <section role="alertdialog" aria-modal="true" aria-labelledby="bulk-logout-title">
+          <h2 id="bulk-logout-title">Log out of your account?</h2><p>Are you sure you want to log out of SOLE MARKET PH?</p>
+          <div><button type="button" onClick={() => setShowLogoutConfirm(false)} disabled={isSigningOut}>Cancel</button><button type="button" disabled={isSigningOut} onClick={async () => { if(!supabase)return; setIsSigningOut(true); const {error}=await supabase.auth.signOut(); setIsSigningOut(false); if(error){setPageError("Unable to log out. Please try again.");setShowLogoutConfirm(false);return;} setShowLogoutConfirm(false);setUserId(null);router.push("/"); }}>{isSigningOut ? "Logging out…" : "Yes, Log Out"}</button></div>
+        </section>
+      </div>}
       {editingPost && <div className="bulk-owner-edit-overlay" onMouseDown={event => { if (event.target === event.currentTarget && !listingActionBusy) setEditingPost(null); }}>
         <section className="bulk-owner-edit-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-owner-edit-title">
           <div className="bulk-owner-edit-head"><div><small>MANAGE YOUR BULK ORDER</small><h2 id="bulk-owner-edit-title">{editingMode === "photos" ? "Edit Photos" : "Edit Listing"}</h2></div><button type="button" onClick={() => setEditingPost(null)} disabled={listingActionBusy} aria-label="Close">×</button></div>
@@ -701,60 +946,6 @@ export default function BulkOrdersPage() {
           <button className="bulk-compose-publish" disabled={publishing} onClick={() => void publishPost()}>{publishing ? "Uploading & Publishing…" : "Publish Bulk Order"}</button>
         </section>
       </div>}
-      <style>{`
-        .bulk-feed-header-actions{display:flex;align-items:center;gap:12px}
-        .bulk-feed-header-actions .bulk-feed-create{min-height:48px;padding:0 18px;border:0;border-radius:15px;background:#075fe5;color:#fff;font-size:14px;font-weight:850;white-space:nowrap}
-        .bulk-feed-search-row{display:flex;align-items:center;gap:0;min-height:58px;padding:0 7px 0 15px;border:1px solid #e7e7ef;border-radius:18px;background:#fff;box-shadow:0 5px 16px rgba(25,20,50,.04)}
-        .bulk-feed-search-box{display:flex;align-items:center;gap:10px;flex:1;min-width:0;color:#687080}
-        .bulk-feed-search-box>span{font-size:29px;line-height:1}
-        .bulk-feed-search-box input{width:100%;min-width:0;height:54px;padding:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#202033;font-size:15px}
-        .bulk-feed-search-actions{display:flex;align-items:center;gap:8px}
-        .bulk-feed-search-actions span{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#f1eafd;color:#5b19a3;font-size:22px}
-        .bulk-feed-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 20px;overflow:visible}
-        .bulk-feed-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:54px;padding:8px 10px;border:1px solid #eeeaf3;border-radius:18px;background:#fff;color:#211b2a;font-size:14px;font-weight:850;white-space:nowrap;box-shadow:0 4px 12px rgba(30,20,50,.06)}
-        .bulk-feed-tabs button[aria-selected="true"]{border-color:#5b16a5;background:linear-gradient(120deg,#6818b7,#3b0878);color:#fff}
-        .bulk-feed-tabs .bulk-feed-sole-talk-tab{color:#4d128e}
-        .bulk-feed-card-head{display:flex;align-items:center;gap:12px;min-width:0}
-        .bulk-feed-supplier{flex:1;min-width:0}
-        .bulk-feed-card-head-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-        @media(max-width:700px){
-          .bulk-feed-topbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:12px 16px!important;min-height:78px!important;background:#fff!important}
-          .bulk-feed-brand{min-width:0;gap:9px!important}
-          .bulk-feed-brand img{width:48px!important;height:48px!important}
-          .bulk-feed-brand span{font-size:clamp(15px,4vw,19px)!important;white-space:nowrap}
-          .bulk-feed-header-actions{gap:8px}
-          .bulk-feed-header-actions .bulk-feed-create{min-height:46px;padding:0 12px;font-size:12px;border-radius:13px}
-          .bulk-feed-banner{margin:16px 14px 18px!important;padding:22px 16px!important;min-height:150px!important;border-radius:22px!important}
-          .bulk-feed-banner h1{font-size:clamp(27px,7vw,38px)!important;white-space:nowrap}
-          .bulk-feed-banner p{font-size:13px!important;line-height:1.45!important}
-          .bulk-feed-section{margin:0 14px 18px!important}
-          .bulk-feed-section-heading{display:none!important}
-          .bulk-feed-search-row{min-height:58px}
-          .bulk-feed-search-box input{font-size:14px}
-          .bulk-feed-search-actions span{width:42px;height:42px}
-          .bulk-feed-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 20px}
-          .bulk-feed-tabs button{min-height:52px;padding:7px 4px;gap:5px;border-radius:16px;font-size:12px}
-          .bulk-feed-tabs button span{white-space:nowrap}
-          .bulk-feed-list{padding:0 14px!important}
-          .bulk-feed-card{padding:16px!important;border-radius:22px!important}
-          .bulk-feed-card-head{display:grid!important;grid-template-columns:54px minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important}
-          .bulk-feed-avatar{width:54px!important;height:54px!important;flex:0 0 54px!important}
-          .bulk-feed-supplier strong{font-size:14px!important;line-height:1.25!important}
-          .bulk-feed-supplier small{font-size:11px!important;line-height:1.35!important}
-          .bulk-feed-card-head-actions{display:flex!important;align-items:center!important;gap:6px!important}
-          .bulk-feed-card-head-actions .bulk-feed-pill{font-size:10px!important;padding:8px 9px!important;white-space:nowrap}
-          .bulk-feed-card-head-actions .bulk-feed-talk-link{min-height:42px!important;padding:0 10px!important;font-size:11px!important}
-          .bulk-feed-caption h3{font-size:22px!important}
-          .bulk-feed-caption p{font-size:14px!important;line-height:1.55!important}
-        }
-        @media(max-width:390px){
-          .bulk-feed-header-actions .bulk-feed-create{font-size:10px;padding:0 8px}
-          .bulk-feed-brand span{font-size:14px!important}
-          .bulk-feed-card-head{grid-template-columns:46px minmax(0,1fr) auto!important;gap:7px!important}
-          .bulk-feed-avatar{width:46px!important;height:46px!important}
-          .bulk-feed-card-head-actions .bulk-feed-pill{font-size:9px!important;padding:7px!important}
-        }
-      `}</style>
     </main>
   );
 }
