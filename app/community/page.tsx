@@ -27,6 +27,7 @@ const featuredPages = [
   { name: "Foot Action", category: "Footwear Store", followers: "7.7K followers", image: "/featured-pages/foot-action.svg", url: "https://www.facebook.com/share/19YdPEfFco/", verified: true },
   { name: "27Kicks", category: "Footwear Store", followers: "117K followers", image: "/featured-pages/27kicks.svg", url: "https://www.facebook.com/share/1JRv8AicXV/", verified: true },
   { name: "SOLE EVERYDAY", category: "Footwear Store", followers: "3.2K followers", image: "/featured-pages/sole-everyday.svg", url: "https://www.facebook.com/share/1A3AxuHVmv/", verified: true },
+  { name: "YENZEN.s2", category: "Footwear Store", followers: "10K followers", image: "/featured-pages/yenzen.svg", url: "https://www.facebook.com/share/19x1xCzLCh/", verified: false },
 ];
 
 
