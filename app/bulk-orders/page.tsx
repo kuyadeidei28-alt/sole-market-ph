@@ -750,11 +750,28 @@ export default function BulkOrdersPage() {
             }} aria-label={isVoiceSearching ? "Stop voice search" : "Search by voice"} title={isVoiceSearching ? "Listening — tap to stop" : "Search by voice"}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6"/></svg>
             </button>
-            <button type="button" className="bulk-feed-search-action bulk-feed-camera-action" onClick={() => { setBulkVisualStatus(""); setShowBulkVisualSearch(true); }} aria-label="Search by image" title="Search by image">
+            <button type="button" className="bulk-feed-search-action bulk-feed-camera-action" onClick={() => { setBulkVisualStatus(""); bulkVisualInputRef.current?.click(); }} aria-label="Choose a photo" title="Choose a photo">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H8l1.35-1.7h5.3L16 5h1.5A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12" r="3.4"/></svg>
             </button>
+            <input ref={bulkVisualInputRef} type="file" accept="image/*" hidden onChange={event => {
+              const file = event.target.files?.[0] || null;
+              if (!file) return;
+              if (!file.type.startsWith("image/")) { setBulkVisualStatus("Please choose an image file."); return; }
+              if (file.size > 10 * 1024 * 1024) { setBulkVisualStatus("Choose an image up to 10 MB."); return; }
+              setBulkVisualFile(file);
+              setBulkVisualPreview(URL.createObjectURL(file));
+              setBulkVisualPostIds([]);
+              setBulkVisualStatus("Photo selected: " + file.name);
+              event.target.value = "";
+            }} />
           </div>
           {!supplierApproved && (userId ? <span className="bulk-feed-approved-note">Approved suppliers can publish offers</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in to publish</Link>)}
+          {bulkVisualPreview && <div className="bulk-visual-selected" style={{display:"flex",alignItems:"center",gap:12,marginTop:10,padding:10,border:"1px solid #e4d9f2",borderRadius:14,background:"#fff"}}>
+            <img src={bulkVisualPreview} alt="Selected search" style={{width:64,height:64,objectFit:"cover",borderRadius:10}} />
+            <div style={{minWidth:0,flex:1}}><strong style={{display:"block",fontSize:13}}>Photo selected</strong><small style={{display:"block",overflowWrap:"anywhere",color:"#6b6474"}}>{bulkVisualFile?.name || "Selected image"}</small></div>
+            <button type="button" onClick={() => { if (bulkVisualPreview) URL.revokeObjectURL(bulkVisualPreview); setBulkVisualPreview(""); setBulkVisualFile(null); setBulkVisualStatus(""); setBulkVisualPostIds([]); }} style={{border:0,background:"transparent",color:"#6230a0",fontWeight:700,padding:8}}>Remove</button>
+          </div>}
+          {bulkVisualStatus && <p role="status" style={{margin:"6px 2px 0",fontSize:12,color:"#6230a0"}}>{bulkVisualStatus}</p>}
         </div>
         <nav className="bulk-social-tabs" aria-label="Bulk Orders sections">
           <button type="button" className={feedTab === "news" ? "active" : ""} onClick={() => setFeedTab("news")}><span aria-hidden="true">▤</span><b>News Feed</b></button>
