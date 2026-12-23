@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import AccountMenu from "@/app/account-menu";
 
 type BulkPost = {
   id: string;
@@ -498,12 +499,10 @@ export default function BulkOrdersPage() {
           <img src="/sole-market-logo.svg" alt="" />
           <span>SOLE MARKET <b>PH</b></span>
         </Link>
-        <nav className="bulk-feed-main-nav" aria-label="Main navigation">
-          <Link href="/">Marketplace</Link>
-          <Link href="/apparel">Essentials</Link>
-          <Link href="/community">Community</Link>
-          <Link className="active" href="/bulk-orders" aria-current="page">Supplier Hub</Link>
-        </nav>
+        <div className="bulk-feed-header-actions">
+          {supplierApproved && <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button>}
+          <AccountMenu />
+        </div>
       </header>
 
       <section className="bulk-feed-banner">
@@ -513,20 +512,19 @@ export default function BulkOrdersPage() {
       </section>
 
       <section className="bulk-feed-section">
-        <div className="bulk-feed-section-heading">
-          <div><span className="bulk-feed-eyebrow">WHOLESALE MARKETPLACE</span><h2>Supplier Feed</h2><p>Discover wholesale offers from approved suppliers.</p></div>
+        <div className="bulk-feed-tools bulk-feed-search-row">
+          <label className="bulk-feed-search-box">
+            <span aria-hidden="true">⌕</span>
+            <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
+          </label>
+          <div className="bulk-feed-search-actions" aria-hidden="true"><span>🎙</span><span>▣</span></div>
         </div>
-        <div className="bulk-feed-tabs" role="tablist" aria-label="Supplier Hub feeds" style={{display:"flex",gap:8,margin:"0 0 14px",overflowX:"auto",WebkitOverflowScrolling:"touch"}}>
-          <button type="button" role="tab" aria-selected={activeFeed === "news"} onClick={() => setActiveFeed("news")} style={{flex:"0 0 auto",minHeight:40,padding:"0 18px",borderRadius:999,border:"1px solid #075fe5",background:activeFeed === "news" ? "#075fe5" : "#fff",color:activeFeed === "news" ? "#fff" : "#075fe5",fontWeight:800}}>News Feed</button>
-          <button type="button" role="tab" aria-selected={activeFeed === "mine"} onClick={() => { if (!userId) { window.location.href="/login?next=/bulk-orders"; return; } setActiveFeed("mine"); }} style={{flex:"0 0 auto",minHeight:40,padding:"0 18px",borderRadius:999,border:"1px solid #075fe5",background:activeFeed === "mine" ? "#075fe5" : "#fff",color:activeFeed === "mine" ? "#fff" : "#075fe5",fontWeight:800}}>My Feed</button>
-        </div>
-        <div className="bulk-feed-tools">
-          <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands, suppliers…" aria-label="Search bulk orders" />
-          {supplierApproved ? <button className="bulk-feed-create" onClick={() => setShowComposer(true)}>＋ Create Bulk Order</button> : userId ? <span className="bulk-feed-approved-note">Approved suppliers can publish offers</span> : <Link className="bulk-feed-approved-note" href="/login?next=/bulk-orders">Log in to publish</Link>}
+        <div className="bulk-feed-tabs" role="tablist" aria-label="Supplier Hub feeds">
+          <button type="button" role="tab" aria-selected={activeFeed === "news"} onClick={() => setActiveFeed("news")}>▤ <span>News Feed</span></button>
+          <button type="button" role="tab" aria-selected={activeFeed === "mine"} onClick={() => { if (!userId) { window.location.href="/login?next=/bulk-orders"; return; } setActiveFeed("mine"); }}>♙ <span>My Feed</span></button>
+          {sellerVerified && <button type="button" className="bulk-feed-sole-talk-tab" onClick={() => void openSoleTalk()}>▢ <span>Sole Talk</span>{unreadChatCount > 0 ? ` ${unreadChatCount}` : ""}</button>}
         </div>
       </section>
-
-      {sellerVerified && <div className="bulk-feed-tools" style={{justifyContent:"flex-end"}}><button type="button" className="bulk-feed-create" onClick={() => void openSoleTalk()}><span aria-hidden="true">◉</span> Sole Talk{unreadChatCount > 0 ? ` (${unreadChatCount > 99 ? "99+" : unreadChatCount})` : ""}</button></div>}
       {chatOpen && <div className="sole-talk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setChatOpen(false); }}>
         <section className="sole-talk-panel" role="dialog" aria-modal="true" aria-label="Sole Talk messages">
           <header className="sole-talk-panel-head"><div><span className="sole-talk-head-icon">▣</span><div><strong>Sole Talk</strong><small>Supplier Hub messages</small></div></div><div className="sole-talk-head-actions"><button type="button" onClick={() => setChatOpen(false)} aria-label="Minimize Sole Talk">—</button><button type="button" onClick={() => setChatOpen(false)} aria-label="Close Sole Talk">×</button></div></header>
@@ -703,6 +701,60 @@ export default function BulkOrdersPage() {
           <button className="bulk-compose-publish" disabled={publishing} onClick={() => void publishPost()}>{publishing ? "Uploading & Publishing…" : "Publish Bulk Order"}</button>
         </section>
       </div>}
+      <style>{`
+        .bulk-feed-header-actions{display:flex;align-items:center;gap:12px}
+        .bulk-feed-header-actions .bulk-feed-create{min-height:48px;padding:0 18px;border:0;border-radius:15px;background:#075fe5;color:#fff;font-size:14px;font-weight:850;white-space:nowrap}
+        .bulk-feed-search-row{display:flex;align-items:center;gap:0;min-height:58px;padding:0 7px 0 15px;border:1px solid #e7e7ef;border-radius:18px;background:#fff;box-shadow:0 5px 16px rgba(25,20,50,.04)}
+        .bulk-feed-search-box{display:flex;align-items:center;gap:10px;flex:1;min-width:0;color:#687080}
+        .bulk-feed-search-box>span{font-size:29px;line-height:1}
+        .bulk-feed-search-box input{width:100%;min-width:0;height:54px;padding:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#202033;font-size:15px}
+        .bulk-feed-search-actions{display:flex;align-items:center;gap:8px}
+        .bulk-feed-search-actions span{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#f1eafd;color:#5b19a3;font-size:22px}
+        .bulk-feed-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 20px;overflow:visible}
+        .bulk-feed-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:54px;padding:8px 10px;border:1px solid #eeeaf3;border-radius:18px;background:#fff;color:#211b2a;font-size:14px;font-weight:850;white-space:nowrap;box-shadow:0 4px 12px rgba(30,20,50,.06)}
+        .bulk-feed-tabs button[aria-selected="true"]{border-color:#5b16a5;background:linear-gradient(120deg,#6818b7,#3b0878);color:#fff}
+        .bulk-feed-tabs .bulk-feed-sole-talk-tab{color:#4d128e}
+        .bulk-feed-card-head{display:flex;align-items:center;gap:12px;min-width:0}
+        .bulk-feed-supplier{flex:1;min-width:0}
+        .bulk-feed-card-head-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+        @media(max-width:700px){
+          .bulk-feed-topbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:12px 16px!important;min-height:78px!important;background:#fff!important}
+          .bulk-feed-brand{min-width:0;gap:9px!important}
+          .bulk-feed-brand img{width:48px!important;height:48px!important}
+          .bulk-feed-brand span{font-size:clamp(15px,4vw,19px)!important;white-space:nowrap}
+          .bulk-feed-header-actions{gap:8px}
+          .bulk-feed-header-actions .bulk-feed-create{min-height:46px;padding:0 12px;font-size:12px;border-radius:13px}
+          .bulk-feed-banner{margin:16px 14px 18px!important;padding:22px 16px!important;min-height:150px!important;border-radius:22px!important}
+          .bulk-feed-banner h1{font-size:clamp(27px,7vw,38px)!important;white-space:nowrap}
+          .bulk-feed-banner p{font-size:13px!important;line-height:1.45!important}
+          .bulk-feed-section{margin:0 14px 18px!important}
+          .bulk-feed-section-heading{display:none!important}
+          .bulk-feed-search-row{min-height:58px}
+          .bulk-feed-search-box input{font-size:14px}
+          .bulk-feed-search-actions span{width:42px;height:42px}
+          .bulk-feed-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 20px}
+          .bulk-feed-tabs button{min-height:52px;padding:7px 4px;gap:5px;border-radius:16px;font-size:12px}
+          .bulk-feed-tabs button span{white-space:nowrap}
+          .bulk-feed-list{padding:0 14px!important}
+          .bulk-feed-card{padding:16px!important;border-radius:22px!important}
+          .bulk-feed-card-head{display:grid!important;grid-template-columns:54px minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important}
+          .bulk-feed-avatar{width:54px!important;height:54px!important;flex:0 0 54px!important}
+          .bulk-feed-supplier strong{font-size:14px!important;line-height:1.25!important}
+          .bulk-feed-supplier small{font-size:11px!important;line-height:1.35!important}
+          .bulk-feed-card-head-actions{display:flex!important;align-items:center!important;gap:6px!important}
+          .bulk-feed-card-head-actions .bulk-feed-pill{font-size:10px!important;padding:8px 9px!important;white-space:nowrap}
+          .bulk-feed-card-head-actions .bulk-feed-talk-link{min-height:42px!important;padding:0 10px!important;font-size:11px!important}
+          .bulk-feed-caption h3{font-size:22px!important}
+          .bulk-feed-caption p{font-size:14px!important;line-height:1.55!important}
+        }
+        @media(max-width:390px){
+          .bulk-feed-header-actions .bulk-feed-create{font-size:10px;padding:0 8px}
+          .bulk-feed-brand span{font-size:14px!important}
+          .bulk-feed-card-head{grid-template-columns:46px minmax(0,1fr) auto!important;gap:7px!important}
+          .bulk-feed-avatar{width:46px!important;height:46px!important}
+          .bulk-feed-card-head-actions .bulk-feed-pill{font-size:9px!important;padding:7px!important}
+        }
+      `}</style>
     </main>
   );
 }
