@@ -429,7 +429,6 @@ export default function BulkOrdersPage() {
       const formData = new FormData();
       formData.append("image", bulkVisualFile);
       const candidates = posts
-        .filter(post => post.status !== "rejected")
         .map(post => ({ id: post.id, imageUrl: post.image_urls?.[0] }))
         .filter((item): item is { id: string; imageUrl: string } => typeof item.imageUrl === "string" && item.imageUrl.startsWith("https://"))
         .slice(0, 12);
@@ -826,11 +825,11 @@ export default function BulkOrdersPage() {
           {chatBusy && <div className="sole-talk-loading">Updating messages…</div>}
         </section>
       </div>}
-      {showBulkVisualSearch && <div className="visual-search-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !bulkVisualLoading) setShowBulkVisualSearch(false); }}>
-        <section className="visual-search-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-visual-search-title">
+      {showBulkVisualSearch && <div className="visual-search-overlay" role="presentation" style={{position:"fixed",inset:0,zIndex:1000,background:"rgba(15,12,22,.78)",display:"flex",alignItems:"center",justifyContent:"center",padding:12}} onMouseDown={event => { if (event.target === event.currentTarget && !bulkVisualLoading) setShowBulkVisualSearch(false); }}>
+        <section className="visual-search-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-visual-search-title" style={{position:"relative",width:"min(680px,100%)",maxHeight:"92vh",overflowY:"auto",border:"1px solid #b46aff",borderRadius:22,background:"#fff",color:"#101828",boxShadow:"0 24px 90px rgba(0,0,0,.35)",padding:20}}>
           <button type="button" className="visual-search-close" aria-label="Close image search" onClick={() => setShowBulkVisualSearch(false)} disabled={bulkVisualLoading}>×</button>
-          <div className="visual-search-heading">
-            <span className="visual-search-heading-icon" aria-hidden="true">⌕</span>
+          <div className="visual-search-heading" style={{display:"flex",alignItems:"center",gap:12,paddingRight:34,marginBottom:18}}>
+            <span className="visual-search-heading-icon" aria-hidden="true" style={{display:"grid",placeItems:"center",width:48,height:48,flex:"0 0 48px",borderRadius:14,background:"#f2e7ff",color:"#781bd1",fontSize:34,fontWeight:900}}>⌕</span>
             <div><h2 id="bulk-visual-search-title">Search Supplier Hub by Image</h2><p>Upload a shoe photo and we’ll automatically find visually similar supplier posts.</p></div>
           </div>
           <input ref={bulkVisualInputRef} className="visual-search-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={event => {
@@ -845,20 +844,20 @@ export default function BulkOrdersPage() {
             event.target.value = "";
           }} />
           <div className="visual-search-content">
-            <div className="visual-search-upload">
-              {bulkVisualPreview ? <img className="visual-search-upload-preview" src={bulkVisualPreview} alt="Selected shoe for visual search" /> : <div className="visual-search-empty"><span aria-hidden="true">▧</span><strong>Upload or Take a Photo</strong><small>JPG, PNG, WEBP, or HEIC (max 4MB)</small></div>}
-              <div className="visual-search-upload-actions">
-                <button type="button" className="visual-search-choose" onClick={() => { bulkVisualInputRef.current?.removeAttribute("capture"); bulkVisualInputRef.current?.click(); }}>↑ Choose Photo</button>
-                <button type="button" className="visual-search-take" onClick={() => { bulkVisualInputRef.current?.setAttribute("capture","environment"); bulkVisualInputRef.current?.click(); }}>◎ Take Photo</button>
+            <div className="visual-search-upload" style={{minHeight:210,border:"1.5px dashed #a78bca",borderRadius:18,background:"#faf8ff",padding:16,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14}}>
+              {bulkVisualPreview ? <img className="visual-search-upload-preview" style={{width:"100%",height:190,objectFit:"contain",borderRadius:12,background:"#f1f2f5"}} src={bulkVisualPreview} alt="Selected shoe for visual search" /> : <div className="visual-search-empty" style={{display:"flex",flexDirection:"column",alignItems:"center",gap:8,textAlign:"center"}}><span aria-hidden="true">▧</span><strong>Upload or Take a Photo</strong><small>JPG, PNG, WEBP, or HEIC (max 4MB)</small></div>}
+              <div className="visual-search-upload-actions" style={{display:"flex",gap:10,flexWrap:"wrap",justifyContent:"center"}}>
+                <button type="button" className="visual-search-choose" style={{minHeight:44,padding:"10px 17px",borderRadius:12,border:"1px solid #7619c9",background:"linear-gradient(135deg,#9227e8,#5d16b5)",color:"#fff",fontSize:14,fontWeight:850}} onClick={() => { bulkVisualInputRef.current?.removeAttribute("capture"); bulkVisualInputRef.current?.click(); }}>↑ Choose Photo</button>
+                <button type="button" className="visual-search-take" style={{minHeight:44,padding:"10px 17px",borderRadius:12,border:"1px solid #d0d5dd",background:"#fff",color:"#20263a",fontSize:14,fontWeight:850}} onClick={() => { bulkVisualInputRef.current?.setAttribute("capture","environment"); bulkVisualInputRef.current?.click(); }}>◎ Take Photo</button>
               </div>
               {bulkVisualFile && <small className="visual-search-filename">{bulkVisualFile.name}</small>}
             </div>
             {bulkVisualPreview && <div className="visual-search-example"><span>Selected Photo</span><div className="visual-search-example-frame"><img src={bulkVisualPreview} alt="Selected shoe photo" /></div></div>}
           </div>
           {bulkVisualStatus && <p className="visual-search-status" role="status">{bulkVisualStatus}</p>}
-          <div className="visual-search-footer">
+          <div className="visual-search-footer" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:14,marginTop:18,paddingTop:16,borderTop:"1px solid #e4e7ec",flexWrap:"wrap"}}>
             <div><strong>Matching Supplier Posts</strong><small>AI compares the uploaded photo with product images in Supplier Hub.</small></div>
-            <button type="button" disabled={!bulkVisualFile || bulkVisualLoading} onClick={() => void runBulkVisualSearch()}>{bulkVisualLoading ? "Analyzing Photo..." : "⌕ Find Matching Shoes"}</button>
+            <button type="button" disabled={!bulkVisualFile || bulkVisualLoading} onClick={() => void runBulkVisualSearch()} style={{minHeight:46,padding:"11px 18px",border:0,borderRadius:12,background:"linear-gradient(135deg,#9227e8,#5d16b5)",color:"#fff",fontWeight:900,whiteSpace:"nowrap",opacity:!bulkVisualFile || bulkVisualLoading ? .45 : 1}}>{bulkVisualLoading ? "Analyzing Photo..." : "⌕ Find Matching Shoes"}</button>
           </div>
           <p className="visual-search-note">Your uploaded photo is used only to compare supplier listings. It is not posted publicly.</p>
         </section>
