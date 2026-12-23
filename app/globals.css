@@ -10154,3 +10154,95 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
   .sole-talk-backdrop { justify-content: center; align-items: center; }
   .sole-talk-panel { margin: auto; }
 }
+
+
+/* Supplier Hub: match the approved compact, aligned mobile reference */
+.bulk-feed-page .bulk-feed-topbar{
+  box-sizing:border-box;width:100%;min-height:82px;display:flex;flex-flow:row nowrap;
+  align-items:center;justify-content:space-between;gap:16px;padding:12px max(20px,calc((100vw - 1100px)/2));
+  background:#fff;border-bottom:1px solid #e9edf4;box-shadow:0 3px 14px rgba(15,23,42,.04)
+}
+.bulk-feed-page .bulk-feed-brand{min-width:0;gap:10px;font-size:20px}
+.bulk-feed-page .bulk-feed-header-actions{display:flex;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:10px}
+.bulk-feed-page .bulk-feed-header-actions .bulk-feed-create{min-height:46px;padding:0 18px;font-size:13px;white-space:nowrap}
+.bulk-feed-page .bulk-feed-header-actions .account-menu-wrap{flex:0 0 43px!important;width:43px!important;height:43px!important}
+.bulk-feed-page .bulk-feed-banner{width:calc(100% - 48px);max-width:1100px;min-height:150px;margin:22px auto 0;padding:27px 32px;border-radius:24px}
+.bulk-feed-page .bulk-feed-section{width:calc(100% - 48px);max-width:1100px;margin:22px auto 18px}
+.bulk-feed-page .bulk-feed-search-row{display:flex;align-items:center;gap:10px;padding:0}
+.bulk-feed-page .bulk-feed-search-box{display:flex;flex:1 1 auto;align-items:center;gap:12px;min-width:0;height:54px;padding:0 16px;border:1px solid #e0e3eb;border-radius:18px;background:#fff;box-shadow:0 7px 22px rgba(22,28,45,.06)}
+.bulk-feed-page .bulk-feed-search-box>span{flex:0 0 auto;color:#687184;font-size:28px;line-height:1}
+.bulk-feed-page .bulk-feed-search-box input{width:100%;height:100%;min-width:0;padding:0;border:0;background:transparent;font-size:14px;outline:0;box-shadow:none}
+.bulk-feed-page .bulk-feed-search-box input:focus{border:0;outline:0;box-shadow:none}
+.bulk-feed-page .bulk-feed-search-actions{display:flex;flex:0 0 auto;align-items:center;gap:8px}
+.bulk-feed-page .bulk-feed-search-actions span{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#f2eafa;color:#6422a7;font-size:22px}
+.bulk-feed-page .bulk-feed-search-actions span:first-child{background:#eaf3ff;color:#075fe5}
+.bulk-feed-page .bulk-feed-tabs{display:flex;align-items:stretch;gap:10px;width:100%;margin:18px 0 0}
+.bulk-feed-page .bulk-feed-tabs button{display:flex;flex:1 1 0;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:58px;padding:0 12px;border:1px solid #e5e7ed;border-radius:19px;background:#fff;color:#202033;font-size:14px;font-weight:850;white-space:nowrap;box-shadow:0 5px 16px rgba(20,24,40,.04)}
+.bulk-feed-page .bulk-feed-tabs button[aria-selected="true"]{border-color:#5d16a3;background:linear-gradient(120deg,#6b1db2,#3f087d);color:#fff;box-shadow:0 7px 18px rgba(88,20,145,.16)}
+.bulk-feed-page .bulk-feed-tabs .bulk-feed-sole-talk-tab{color:#54208d}
+.bulk-feed-page .bulk-feed-tabs .bulk-feed-sole-talk-tab[aria-selected="true"]{color:#fff}
+.bulk-feed-page .bulk-feed-list{width:calc(100% - 48px);max-width:1100px;margin:0 auto;gap:18px}
+.bulk-feed-page .bulk-feed-card{border-radius:22px}
+.bulk-feed-page .bulk-feed-card-head{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;padding:18px 20px 10px}
+.bulk-feed-page .bulk-feed-card-head-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+.bulk-feed-page .bulk-feed-card-head-actions>.bulk-feed-pill:not(.bulk-feed-talk-link){display:none}
+.bulk-feed-page .bulk-feed-talk-link{min-height:42px;padding:0 16px;border-radius:13px;background:#075fe5;color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
+.bulk-feed-page .bulk-feed-owner-menu-trigger{width:38px;height:38px;border:0;background:transparent;color:#6422a7}
+.bulk-feed-page .bulk-feed-caption{padding:7px 20px 10px}
+.bulk-feed-page .bulk-feed-caption h3{font-size:20px}
+.bulk-feed-page .bulk-feed-caption p{font-size:14px;line-height:1.55}
+.bulk-feed-page .bulk-feed-meta{padding:0 20px 15px}
+.bulk-feed-page .bulk-feed-meta span,.bulk-feed-page .bulk-feed-meta strong{font-size:11px;padding:7px 11px}
+.bulk-feed-page .bulk-feed-media-peek{padding-left:14px;gap:7px}
+.bulk-feed-page .bulk-feed-media-peek.single-post{padding-right:14px}
+@media(max-width:700px){
+ .bulk-feed-page .bulk-feed-topbar{flex-flow:row nowrap;justify-content:space-between;gap:8px;min-height:72px;padding:10px 13px}
+ .bulk-feed-page .bulk-feed-brand{gap:7px;font-size:14px;letter-spacing:-.35px}
+ .bulk-feed-page .bulk-feed-brand img{width:38px;height:38px;border-radius:10px}
+ .bulk-feed-page .bulk-feed-header-actions{gap:7px}
+ .bulk-feed-page .bulk-feed-header-actions .bulk-feed-create{min-height:42px;padding:0 10px;border-radius:12px;font-size:10px;letter-spacing:-.1px}
+ .bulk-feed-page .bulk-feed-header-actions .account-menu-wrap{flex-basis:40px!important;width:40px!important;height:40px!important}
+ .bulk-feed-page .bulk-feed-header-actions .account-menu-trigger{width:40px!important;height:40px!important;min-height:40px!important;border-radius:12px!important}
+ .bulk-feed-page .bulk-feed-banner{width:calc(100% - 48px);margin:14px auto 0;min-height:122px;padding:21px 18px;border-radius:19px;gap:12px}
+ .bulk-feed-page .bulk-feed-banner-icon{font-size:34px}
+ .bulk-feed-page .bulk-feed-banner small{font-size:8px;letter-spacing:1.1px}
+ .bulk-feed-page .bulk-feed-banner h1{font-size:clamp(24px,6.8vw,31px);letter-spacing:-1px}
+ .bulk-feed-page .bulk-feed-banner p{font-size:11px;line-height:1.45}
+ .bulk-feed-page .bulk-feed-banner-shoe{font-size:42px}
+ .bulk-feed-page .bulk-feed-section{width:calc(100% - 48px);margin:18px auto 14px}
+ .bulk-feed-page .bulk-feed-search-row{gap:7px}
+ .bulk-feed-page .bulk-feed-search-box{height:50px;gap:8px;padding:0 11px;border-radius:16px}
+ .bulk-feed-page .bulk-feed-search-box>span{font-size:24px}
+ .bulk-feed-page .bulk-feed-search-box input{font-size:12px}
+ .bulk-feed-page .bulk-feed-search-actions{gap:6px}
+ .bulk-feed-page .bulk-feed-search-actions span{width:42px;height:42px;border-radius:13px;font-size:19px}
+ .bulk-feed-page .bulk-feed-tabs{gap:7px;margin-top:14px}
+ .bulk-feed-page .bulk-feed-tabs button{min-height:52px;padding:0 7px;gap:5px;border-radius:16px;font-size:11px}
+ .bulk-feed-page .bulk-feed-tabs button span{overflow:hidden;text-overflow:ellipsis}
+ .bulk-feed-page .bulk-feed-list{width:calc(100% - 48px);margin:0 auto;gap:14px}
+ .bulk-feed-page .bulk-feed-card{border-radius:19px}
+ .bulk-feed-page .bulk-feed-card-head{grid-template-columns:40px minmax(0,1fr) auto;gap:8px;padding:14px 13px 8px}
+ .bulk-feed-page .bulk-feed-avatar{width:40px;height:40px;font-size:16px}
+ .bulk-feed-page .bulk-feed-supplier strong{font-size:12px}
+ .bulk-feed-page .bulk-feed-supplier small{font-size:9px;line-height:1.35}
+ .bulk-feed-page .bulk-feed-card-head-actions{gap:5px}
+ .bulk-feed-page .bulk-feed-talk-link{min-height:38px;padding:0 10px;border-radius:11px;font-size:10px}
+ .bulk-feed-page .bulk-feed-owner-menu-trigger{width:30px!important;height:34px!important;min-width:30px!important;min-height:34px!important;font-size:22px!important}
+ .bulk-feed-page .bulk-feed-caption{padding:6px 13px 9px}
+ .bulk-feed-page .bulk-feed-caption h3{font-size:17px}
+ .bulk-feed-page .bulk-feed-caption p{font-size:12px}
+ .bulk-feed-page .bulk-feed-meta{padding:0 13px 12px;gap:6px}
+ .bulk-feed-page .bulk-feed-meta span,.bulk-feed-page .bulk-feed-meta strong{font-size:9px;padding:6px 9px}
+ .bulk-feed-page .bulk-feed-media-peek{padding-left:9px;gap:5px}
+ .bulk-feed-page .bulk-feed-media-peek.single-post{padding-right:9px}
+}
+@media(max-width:390px){
+ .bulk-feed-page .bulk-feed-brand{font-size:12px;gap:5px}
+ .bulk-feed-page .bulk-feed-brand img{width:34px;height:34px}
+ .bulk-feed-page .bulk-feed-header-actions .bulk-feed-create{padding:0 8px;font-size:9px}
+ .bulk-feed-page .bulk-feed-header-actions .account-menu-wrap,.bulk-feed-page .bulk-feed-header-actions .account-menu-trigger{width:36px!important;height:36px!important;min-height:36px!important;flex-basis:36px!important}
+ .bulk-feed-page .bulk-feed-banner,.bulk-feed-page .bulk-feed-section,.bulk-feed-page .bulk-feed-list{width:calc(100% - 32px)}
+ .bulk-feed-page .bulk-feed-card-head{grid-template-columns:36px minmax(0,1fr) auto;gap:6px;padding-left:10px;padding-right:10px}
+ .bulk-feed-page .bulk-feed-avatar{width:36px;height:36px}
+ .bulk-feed-page .bulk-feed-talk-link{padding:0 8px;font-size:9px}
+}
