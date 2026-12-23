@@ -8129,7 +8129,7 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
 
 
 /* Home page: clickable Bulk Orders entry */
-.home-bulk-orders-card{position:relative;display:flex;align-items:center;gap:16px;min-height:112px;margin:0 0 54px;padding:20px 24px;border:1px solid #6d28d9;border-radius:20px;background:radial-gradient(ellipse at 85% 15%,#3b1475 0%,#1b0b3b 42%,#090817 100%);color:#fff;box-shadow:0 10px 28px rgba(91,33,182,.16);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.home-bulk-orders-card{position:relative;display:flex;align-items:center;gap:16px;min-height:112px;margin:0 0 22px;padding:20px 24px;border:1px solid #6d28d9;border-radius:20px;background:radial-gradient(ellipse at 85% 15%,#3b1475 0%,#1b0b3b 42%,#090817 100%);color:#fff;box-shadow:0 10px 28px rgba(91,33,182,.16);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .home-bulk-orders-card:hover{transform:translateY(-2px);border-color:#a855f7;box-shadow:0 14px 34px rgba(109,40,217,.24)}
 .home-bulk-orders-icon{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border:2px solid #e9d5ff;border-radius:15px;color:#fff;font-size:30px}
 .home-bulk-orders-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
@@ -8137,7 +8137,7 @@ body:has(.community-page-main) .site-header .main-nav a svg{width:15px!important
 .home-bulk-orders-copy small{color:#e5d8ff;font-size:12px;line-height:1.45}
 .home-bulk-orders-exclusive{flex:0 0 auto;padding:10px 13px;border:1px solid #a855f7;border-radius:999px;background:#4c1d95;color:#fde047;font-size:11px;font-weight:900;white-space:nowrap}
 .home-bulk-orders-arrow{color:#e9d5ff;font-size:32px;font-weight:700;line-height:1}
-@media(max-width:600px){.home-bulk-orders-card{gap:11px;min-height:96px;margin-bottom:42px;padding:15px 13px;border-radius:17px}.home-bulk-orders-icon{flex-basis:48px;width:48px;height:48px;font-size:25px}.home-bulk-orders-copy strong{font-size:19px}.home-bulk-orders-copy small{font-size:10px}.home-bulk-orders-exclusive{padding:8px 9px;font-size:9px}.home-bulk-orders-arrow{font-size:27px}}
+@media(max-width:600px){.home-bulk-orders-card{gap:11px;min-height:96px;margin-bottom:18px;padding:15px 13px;border-radius:17px}.home-bulk-orders-icon{flex-basis:48px;width:48px;height:48px;font-size:25px}.home-bulk-orders-copy strong{font-size:19px}.home-bulk-orders-copy small{font-size:10px}.home-bulk-orders-exclusive{padding:8px 9px;font-size:9px}.home-bulk-orders-arrow{font-size:27px}}
 
 /* Bulk Orders wholesale page */
 .bulk-market-page{min-height:100vh;background:#f7f8fc;color:#111827;padding:22px max(18px,calc((100vw - 1180px)/2)) 70px}
@@ -9783,7 +9783,7 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 .bulk-feed-card-head{display:flex;align-items:center;gap:12px;padding:18px 20px 10px}
 .bulk-feed-avatar{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;font-weight:950;font-size:20px}
 .bulk-feed-supplier{display:grid;gap:4px;min-width:0}.bulk-feed-supplier strong{font-size:16px}.bulk-feed-supplier small{font-size:11px;color:#7b8494}
-.bulk-feed-verified{color:#762bd2}.bulk-feed-pill{margin-left:auto;white-space:nowrap;border-radius:10px;background:#6422b5;color:#fff;padding:9px 12px;font-size:11px;font-weight:900}
+.bulk-feed-verified{color:#762bd2}.bulk-feed-pill{margin-left:auto;white-space:nowrap;border-radius:10px;background:#6422b5;color:#fff;padding:9px 12px;font-size:11px;font-weight:900}.bulk-feed-talk-link{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .bulk-feed-caption{padding:5px 20px 10px}.bulk-feed-caption h3{margin:0 0 5px;font-size:19px;font-weight:900}.bulk-feed-caption p{white-space:pre-wrap;margin:0;color:#30394a;font-size:14px;line-height:1.55}
 .bulk-feed-meta{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px}.bulk-feed-meta span,.bulk-feed-meta strong{border-radius:999px;padding:6px 10px;background:#f4effb;color:#54228d;font-size:11px;font-weight:800}.bulk-feed-meta strong{background:#f0f7f1;color:#17623a}
 .bulk-feed-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;padding:0 14px;aspect-ratio:1.18;min-height:0}.bulk-feed-images a{display:block;min-width:0;min-height:0;aspect-ratio:auto;background:#f0f1f4;overflow:hidden}.bulk-feed-images img{width:100%;height:100%;display:block;object-fit:cover}.bulk-feed-images.single{grid-template-columns:1fr;grid-template-rows:1fr}.bulk-feed-images.single a{grid-column:1;grid-row:1;aspect-ratio:auto}
@@ -10086,6 +10086,460 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 @media(max-width:700px){.bulk-feed-topbar{min-height:48px;padding:10px 16px}.bulk-feed-section{margin:8px auto 14px}}
 
 
+/* Bulk Orders social navigation */
+.bulk-social-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 4px 0}
+.bulk-social-tabs>a,.bulk-social-tabs>button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:58px;padding:9px 12px;border:1px solid #e1e4eb;border-radius:15px;background:#fff;color:#172033;text-decoration:none;font:800 13px inherit;cursor:pointer;box-shadow:0 2px 8px rgba(23,32,51,.04)}
+.bulk-social-tabs>a span,.bulk-social-tabs>button span{font-size:21px;line-height:1;color:#6424a9}
+.bulk-social-tabs>button.active{border-color:#6424a9;background:linear-gradient(110deg,#6424a9,#42127e);color:#fff;box-shadow:0 5px 14px rgba(100,36,169,.18)}
+.bulk-social-tabs>button.active span{color:#fff}
+@media(max-width:700px){.bulk-social-tabs{gap:6px;margin:13px 0 0}.bulk-social-tabs>a,.bulk-social-tabs>button{min-height:54px;gap:5px;padding:8px 4px;border-radius:13px;font-size:11px}.bulk-social-tabs>a span,.bulk-social-tabs>button span{font-size:19px}}
+
+.bulk-chat-page{min-height:100vh;background:#f4f5f8;color:#172033;padding-bottom:24px}
+.bulk-chat-header{height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;background:#fff;border-bottom:1px solid #e5e8ef}
+.bulk-chat-header a{color:#075fe5;text-decoration:none;font-weight:800;font-size:13px}.bulk-chat-header b{font-size:17px}.bulk-chat-header span{font-size:10px;color:#667085}
+.bulk-chat-shell{max-width:1180px;height:calc(100dvh - 100px);min-height:500px;margin:18px auto;display:grid;grid-template-columns:330px minmax(0,1fr);overflow:hidden;border:1px solid #e0e4eb;border-radius:18px;background:#fff}
+.bulk-chat-sidebar{display:flex;flex-direction:column;min-width:0;border-right:1px solid #e8eaf0;padding:15px}.bulk-chat-sidebar h1{display:flex;justify-content:space-between;font-size:21px;margin:0 0 12px}.bulk-chat-sidebar h1 small{font-size:11px;color:#6424a9}.bulk-chat-sidebar input{height:42px;padding:0 13px;border:1px solid #e0e4eb;border-radius:22px;margin-bottom:10px}
+.bulk-chat-sidebar>button,.bulk-chat-results button{display:grid;gap:4px;text-align:left;padding:12px 9px;border:0;border-bottom:1px solid #eee;background:#fff;color:#172033;cursor:pointer}.bulk-chat-sidebar>button small,.bulk-chat-results small{font-size:11px;color:#737d8f}.bulk-chat-results{max-height:180px;overflow:auto;background:#faf8fd}.bulk-chat-row{width:100%}
+.bulk-chat-thread{display:flex;flex-direction:column;min-width:0;padding:14px}.bulk-chat-thread h2{font-size:16px;margin:0;padding:8px 4px 14px;border-bottom:1px solid #eee}.bulk-chat-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto;padding:16px;background:#fafbfc}.bulk-chat-messages>div{align-self:flex-start;max-width:78%;padding:10px 13px;border-radius:15px 15px 15px 4px;background:#edf0f5;font-size:13px;overflow-wrap:anywhere}.bulk-chat-messages>div.mine{align-self:flex-end;border-radius:15px 15px 4px 15px;background:#075fe5;color:#fff}.bulk-chat-messages small{display:block;text-align:right;font-size:9px;opacity:.7;margin-top:5px}
+.bulk-chat-thread form{display:flex;gap:8px;padding-top:12px}.bulk-chat-thread form input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid #e0e4eb;border-radius:22px}.bulk-chat-thread form button{border:0;border-radius:22px;padding:0 20px;background:#075fe5;color:white;font-weight:800}.bulk-chat-empty{display:grid;place-content:center;flex:1;text-align:center;padding:20px}.bulk-chat-empty p{color:#737d8f;font-size:13px}.bulk-chat-loading,.bulk-chat-error{padding:10px 15px;font-size:12px}.bulk-chat-error{color:#a12a2a}
+@media(max-width:700px){.bulk-chat-header{height:52px;padding:0 12px}.bulk-chat-header b{font-size:14px}.bulk-chat-header span{font-size:9px}.bulk-chat-shell{height:calc(100dvh - 68px);min-height:0;margin:8px;border-radius:14px;grid-template-columns:1fr;grid-template-rows:minmax(170px,36%) minmax(0,1fr)}.bulk-chat-sidebar{border-right:0;border-bottom:1px solid #e8eaf0;padding:10px;overflow:auto}.bulk-chat-sidebar h1{font-size:17px;margin-bottom:8px}.bulk-chat-sidebar input{height:36px}.bulk-chat-sidebar>button,.bulk-chat-results button{padding:7px}.bulk-chat-thread{padding:9px;min-height:0}.bulk-chat-messages{padding:10px}.bulk-chat-messages>div{max-width:88%;font-size:12px}.bulk-chat-thread form{padding-top:8px}.bulk-chat-thread form input{height:40px}.bulk-chat-thread form button{padding:0 14px}}
+
+
+/* Supplier Hub branded header with its own Create Bulk Order action. */
+.bulk-feed-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(20px,calc((100vw - 1480px)/2));background:#fff;color:#111827;border-bottom:1px solid #e8edf4;box-shadow:0 3px 14px rgba(15,23,42,.05)}
+.bulk-feed-brand{display:inline-flex;align-items:center;gap:10px;min-width:0;color:#111827;text-decoration:none;font-size:clamp(15px,2vw,24px);font-weight:900;letter-spacing:-.6px;white-space:nowrap}
+.bulk-feed-brand img{display:block;width:48px;height:48px;object-fit:contain;border-radius:12px}
+.bulk-feed-brand b{color:#075fe5}
+.bulk-feed-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto}
+.bulk-feed-header-action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#075fe5;color:#fff;font:800 14px inherit;white-space:nowrap;cursor:pointer;box-shadow:0 4px 12px #075fe526}
+.bulk-feed-profile-link{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;border:1.5px solid #075fe5;border-radius:14px;background:#fff;color:#075fe5}
+.bulk-feed-profile-link svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bulk-feed-back-row{max-width:1480px;margin:0 auto;padding:14px 20px 0}
+.bulk-feed-back-row .bulk-feed-back{color:#075fe5;font-size:14px}
+.bulk-feed-topbar .bulk-feed-back{display:none}
+@media(max-width:600px){
+ .bulk-feed-topbar{position:sticky;top:0;z-index:40;flex-wrap:nowrap;gap:7px;padding:9px 12px}
+ .bulk-feed-brand{gap:7px;font-size:clamp(12px,3.7vw,16px);letter-spacing:-.4px}
+ .bulk-feed-brand img{width:40px;height:40px;flex:0 0 40px}
+ .bulk-feed-header-actions{gap:6px}
+ .bulk-feed-header-action{min-height:42px;padding:0 10px;border-radius:11px;font-size:clamp(10px,2.8vw,12px)}
+ .bulk-feed-profile-link{width:42px;height:42px;flex-basis:42px;border-radius:11px}
+ .bulk-feed-profile-link svg{width:22px;height:22px}
+ .bulk-feed-back-row{padding:11px 16px 0}
+}
+@media(max-width:370px){
+ .bulk-feed-brand{font-size:11px;gap:5px}
+ .bulk-feed-brand img{width:35px;height:35px;flex-basis:35px}
+ .bulk-feed-header-action{padding:0 8px;font-size:10px}
+ .bulk-feed-profile-link{width:38px;height:38px;flex-basis:38px}
+}
+
+
+/* Supplier Hub header: mirror the Marketplace header row and spacing. */
+.bulk-feed-page .site-header.bulk-feed-topbar{position:relative;top:auto;z-index:40;display:block;min-height:0;padding:0;background:#fff;color:#111827;border-bottom:1px solid #e8edf4;box-shadow:0 3px 14px rgba(15,23,42,.05)}
+.bulk-feed-page .site-header.bulk-feed-topbar .header-inner{box-sizing:border-box;width:100%;max-width:1440px;min-height:0;margin:0 auto;padding:20px 34px 14px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px}
+.bulk-feed-page .site-header.bulk-feed-topbar .brand{display:inline-flex;align-items:center;gap:16px;min-width:0;color:#111827;text-decoration:none;font-size:clamp(16px,2.1vw,30px);font-weight:900;letter-spacing:-1px;white-space:nowrap}
+.bulk-feed-page .site-header.bulk-feed-topbar .brand-mark-image{display:block;width:62px;height:62px;flex:0 0 62px;border-radius:15px;object-fit:contain}
+.bulk-feed-page .site-header.bulk-feed-topbar .brand b{color:#075fe5}
+.bulk-feed-page .site-header.bulk-feed-topbar .header-actions{display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:14px;padding:0;margin:0;white-space:nowrap}
+.bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-header-action{display:inline-flex;align-items:center;justify-content:center;min-height:58px;height:58px;padding:0 25px;border:0;border-radius:17px;background:#075fe5;color:#fff;font:900 19px inherit;white-space:nowrap;box-shadow:none}
+.bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-profile-link{display:grid;place-items:center;width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0;border:1.5px solid #075fe5;border-radius:17px;background:#fff;color:#075fe5;box-shadow:none}
+.bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-profile-link::before{display:none}
+.bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-profile-link svg{display:block;width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner{padding:17px 22px 12px;gap:12px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .brand{gap:10px;font-size:clamp(15px,2.8vw,25px)}
+ .bulk-feed-page .site-header.bulk-feed-topbar .brand-mark-image{width:54px;height:54px;flex-basis:54px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions{gap:8px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-header-action{min-height:48px;height:48px;padding:0 14px;font-size:14px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-profile-link{width:48px;height:48px;min-height:48px;flex-basis:48px;border-radius:14px}
+}
+@media(max-width:640px){
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner{padding:12px 14px 10px;gap:7px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .brand{gap:8px;font-size:clamp(12px,3.8vw,16px);letter-spacing:-.45px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .brand-mark-image{width:40px;height:40px;flex-basis:40px;border-radius:10px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions{flex:0 0 auto;gap:6px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-header-action{min-height:43px;height:43px;padding:0 11px;border-radius:12px;font-size:clamp(10px,2.9vw,12px)}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-profile-link{width:43px;height:43px;min-height:43px;flex-basis:43px;border-radius:12px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-profile-link svg{width:22px;height:22px}
+}
+@media(max-width:380px){
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner{padding-left:10px;padding-right:10px;gap:5px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .brand{gap:5px;font-size:11px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .brand-mark-image{width:36px;height:36px;flex-basis:36px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions{gap:4px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-header-action{padding:0 8px;font-size:10px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-profile-link{width:39px;height:39px;min-height:39px;flex-basis:39px}
+}
+
+
+/* Supplier Hub reuses the Marketplace seller drawer with full-width, aligned mobile layout. */
+.bulk-feed-page .bulk-account-menu-wrap{position:relative;display:inline-flex;flex:0 0 48px;width:48px;height:48px;align-items:center;justify-content:center}
+.bulk-feed-page .bulk-account-menu-wrap .bulk-feed-profile-link{display:grid;place-items:center;width:48px;height:48px;min-height:48px;flex:0 0 48px;padding:0;border:1.5px solid #075ce5;border-radius:14px;background:#fff;color:#075ce5;cursor:pointer}
+.bulk-feed-page .bulk-account-menu-wrap .bulk-feed-profile-link svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bulk-feed-page .mobile-seller-drawer-backdrop{display:block;position:fixed;inset:0;z-index:11990;border:0;padding:0;background:rgba(15,23,42,.34)}
+.bulk-feed-page .mobile-seller-drawer{display:block;position:fixed;z-index:12000;top:0;right:0;bottom:0;width:min(82vw,410px);min-width:0;max-width:410px;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 18px) 16px 30px;box-sizing:border-box;background:#fff;box-shadow:-18px 0 48px rgba(15,23,42,.18);animation:sellerDrawerIn .28s cubic-bezier(.2,.8,.2,1) both}
+.bulk-feed-page .mobile-seller-drawer-profile{position:relative;display:flex;align-items:center;gap:12px;overflow:hidden;min-height:148px;margin:0 0 18px;padding:22px 16px;box-sizing:border-box;border-radius:18px;color:#fff;background:radial-gradient(circle at 12% 0%,#b946e7 0,#5c13a7 40%,#17052f 100%)}
+.bulk-feed-page .mobile-seller-drawer-avatar{flex:0 0 66px;width:66px;height:66px;display:grid;place-items:center;overflow:hidden;border:3px solid #fff;border-radius:50%;background:#111;color:#fff;font-size:24px;font-weight:900}
+.bulk-feed-page .mobile-seller-drawer-avatar img{width:100%;height:100%;object-fit:cover}
+.bulk-feed-page .mobile-seller-drawer-profile-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:6px}
+.bulk-feed-page .mobile-seller-drawer-profile-copy>span{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#e9d5ff}
+.bulk-feed-page .mobile-seller-drawer-profile-copy>strong{max-width:100%;color:#fff;font-size:18px;line-height:1.2;font-weight:900;overflow-wrap:anywhere}
+.bulk-feed-page .bulk-menu-verified-check{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:#1877f2;color:#fff;font-size:13px}
+.bulk-feed-page .mobile-seller-approved{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;padding:5px 8px;border-radius:20px;background:#16b94b;color:#fff;font-size:10px;line-height:1;white-space:nowrap}
+.bulk-feed-page .mobile-seller-location-row{position:absolute;left:16px;right:12px;bottom:12px}
+.bulk-feed-page .mobile-seller-location{display:flex;align-items:center;gap:7px;color:#fff;font-size:13px}
+.bulk-feed-page .mobile-seller-drawer nav{display:flex;flex-direction:column;gap:3px}
+.bulk-feed-page .mobile-seller-drawer nav a,.bulk-feed-page .mobile-seller-drawer nav button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:9px 8px;border:0;border-radius:12px;background:transparent;color:#263244;font:600 15px/1.25 inherit;text-align:left;text-decoration:none;box-sizing:border-box}
+.bulk-feed-page .mobile-seller-drawer nav a span,.bulk-feed-page .mobile-seller-drawer nav button span{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#f2eaff;color:#7626cf;font-size:22px;font-weight:900}
+.bulk-feed-page .mobile-seller-drawer nav a:active,.bulk-feed-page .mobile-seller-drawer nav button:active{background:#f4edff}
+.bulk-feed-page .mobile-seller-drawer-divider{height:1px;margin:12px 0;background:#e6e8ee}
+.bulk-feed-page .mobile-seller-drawer nav button{cursor:pointer}
+.bulk-feed-page .bulk-logout-overlay{position:fixed;inset:0;z-index:13000;display:grid;place-items:center;padding:20px;background:rgba(15,23,42,.55);backdrop-filter:blur(3px)}
+.bulk-feed-page .bulk-logout-overlay section{width:100%;max-width:360px;padding:22px;border-radius:18px;background:#fff;color:#172033;box-shadow:0 24px 70px rgba(0,0,0,.25)}
+.bulk-feed-page .bulk-logout-overlay h2{margin:0 0 8px;font-size:20px}
+.bulk-feed-page .bulk-logout-overlay p{margin:0 0 20px;color:#64748b;font-size:14px;line-height:1.5}
+.bulk-feed-page .bulk-logout-overlay section>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bulk-feed-page .bulk-logout-overlay button{min-height:46px;border:1px solid #dbe3ee;border-radius:11px;background:#fff;color:#334155;font-size:14px;font-weight:800}
+.bulk-feed-page .bulk-logout-overlay button:last-child{border:0;background:#075ce5;color:#fff}
+@media(max-width:600px){.bulk-feed-page .bulk-account-menu-wrap,.bulk-feed-page .bulk-account-menu-wrap .bulk-feed-profile-link{width:43px;height:43px;min-height:43px;flex-basis:43px}.bulk-feed-page .bulk-account-menu-wrap .bulk-feed-profile-link svg{width:22px;height:22px}.bulk-feed-page .mobile-seller-drawer{width:min(84vw,410px);padding-left:14px;padding-right:14px}}
+
+
+/* Final compact single-line Supplier Hub header across phone and desktop. */
+.bulk-feed-page .site-header.bulk-feed-topbar .header-inner{
+ box-sizing:border-box;width:100%;max-width:1440px;min-height:0;margin:0 auto;
+ padding:12px 24px;display:flex;flex-direction:row;flex-wrap:nowrap;
+ align-items:center;justify-content:space-between;gap:12px;
+}
+.bulk-feed-page .site-header.bulk-feed-topbar .brand{
+ display:inline-flex;flex:0 1 auto;flex-direction:row;align-items:center;
+ justify-content:flex-start;gap:10px;min-width:0;white-space:nowrap;
+ font-size:clamp(16px,2vw,28px);line-height:1.1;letter-spacing:-.7px;
+}
+.bulk-feed-page .site-header.bulk-feed-topbar .brand-mark-image{
+ width:50px;height:50px;flex:0 0 50px;object-fit:contain;border-radius:12px;
+}
+.bulk-feed-page .site-header.bulk-feed-topbar .header-actions{
+ display:flex;flex:0 0 auto;flex-direction:row;flex-wrap:nowrap;
+ align-items:center;justify-content:flex-end;gap:10px;
+ width:auto;min-width:0;margin:0;padding:0;white-space:nowrap;
+}
+.bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-header-action{
+ display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;
+ width:auto;min-width:0;height:50px;min-height:50px;padding:0 18px;
+ border:0;border-radius:14px;font-size:15px;line-height:1;white-space:nowrap;
+}
+.bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-profile-link{
+ display:grid;flex:0 0 50px;place-items:center;width:50px;height:50px;min-height:50px;
+ padding:0;border-radius:14px;
+}
+@media(max-width:640px){
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner{
+  padding:10px 12px;gap:7px;min-height:66px;
+ }
+ .bulk-feed-page .site-header.bulk-feed-topbar .brand{
+  flex:0 1 auto;gap:6px;font-size:clamp(11px,3.35vw,14px);
+  letter-spacing:-.45px;line-height:1;min-width:0;
+ }
+ .bulk-feed-page .site-header.bulk-feed-topbar .brand-mark-image{
+  width:38px;height:38px;flex-basis:38px;border-radius:10px;
+ }
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions{
+  flex:0 0 auto;gap:5px;margin:0;width:auto;
+ }
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-header-action{
+  height:42px;min-height:42px;padding:0 9px;border-radius:11px;
+  font-size:clamp(10px,2.85vw,12px);letter-spacing:-.15px;
+ }
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-profile-link{
+  flex:0 0 40px;width:40px;height:40px;min-height:40px;border-radius:11px;
+ }
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-profile-link svg{
+  width:22px;height:22px;
+ }
+}
+@media(max-width:380px){
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner{padding-left:9px;padding-right:9px;gap:5px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .brand{gap:4px;font-size:10.5px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .brand-mark-image{width:34px;height:34px;flex-basis:34px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions{gap:4px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-header-action{padding:0 7px;font-size:10px}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-actions .bulk-feed-profile-link{flex-basis:36px;width:36px;height:36px;min-height:36px}
+}
+
+
+/* HARD OVERRIDE: keep Supplier Hub brand and actions on the same row. */
+.bulk-feed-page .site-header.bulk-feed-topbar .header-inner{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto!important;
+ grid-template-rows:auto!important;
+ align-items:center!important;
+ justify-content:initial!important;
+ column-gap:10px!important;
+ row-gap:0!important;
+ flex-wrap:nowrap!important;
+}
+.bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.brand{
+ grid-column:1!important;grid-row:1!important;
+ justify-self:start!important;align-self:center!important;
+ min-width:0!important;width:auto!important;
+}
+.bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.header-actions{
+ grid-column:2!important;grid-row:1!important;
+ justify-self:end!important;align-self:center!important;
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ width:auto!important;min-width:max-content!important;
+}
+@media(max-width:640px){
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner{
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:1fr!important;
+  padding:10px 10px!important;column-gap:7px!important;
+  min-height:62px!important;
+ }
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.brand{
+  grid-column:1!important;grid-row:1!important;
+  font-size:clamp(10px,3.2vw,14px)!important;
+  gap:5px!important;letter-spacing:-.5px!important;
+ }
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.brand .brand-mark-image{
+  width:36px!important;height:36px!important;flex-basis:36px!important;
+ }
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.header-actions{
+  grid-column:2!important;grid-row:1!important;
+  gap:5px!important;min-width:0!important;
+ }
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.header-actions .bulk-feed-header-action{
+  height:40px!important;min-height:40px!important;
+  padding:0 8px!important;font-size:clamp(9px,2.7vw,12px)!important;
+ }
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.header-actions .bulk-feed-profile-link{
+  width:38px!important;height:38px!important;min-height:38px!important;flex-basis:38px!important;
+ }
+}
+@media(max-width:380px){
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner{padding-left:7px!important;padding-right:7px!important;column-gap:4px!important}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.brand{font-size:9.5px!important;gap:3px!important}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.brand .brand-mark-image{width:32px!important;height:32px!important;flex-basis:32px!important}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.header-actions{gap:3px!important}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.header-actions .bulk-feed-header-action{padding:0 6px!important;font-size:9px!important}
+ .bulk-feed-page .site-header.bulk-feed-topbar .header-inner>.header-actions .bulk-feed-profile-link{width:34px!important;height:34px!important;min-height:34px!important;flex-basis:34px!important}
+}
+
+
+/* Fix Supplier Hub seller-card location overlap: keep location in its own row. */
+.bulk-feed-page .mobile-seller-drawer .mobile-seller-drawer-profile{
+ display:grid!important;
+ grid-template-columns:66px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;
+ align-items:center!important;
+ column-gap:12px!important;
+ row-gap:14px!important;
+ min-height:0!important;
+ height:auto!important;
+ padding:42px 16px 16px!important;
+ overflow:visible!important;
+}
+.bulk-feed-page .mobile-seller-drawer .mobile-seller-drawer-avatar{
+ grid-column:1!important;grid-row:1!important;
+ align-self:center!important;margin:0!important;
+}
+.bulk-feed-page .mobile-seller-drawer .mobile-seller-drawer-profile-copy{
+ grid-column:2!important;grid-row:1!important;
+ position:relative!important;display:flex!important;
+ flex-direction:column!important;align-items:flex-start!important;
+ justify-content:center!important;gap:6px!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;padding:0!important;
+}
+.bulk-feed-page .mobile-seller-drawer .mobile-seller-drawer-profile-copy>strong{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+ gap:5px!important;max-width:100%!important;
+ line-height:1.25!important;overflow-wrap:anywhere!important;
+}
+.bulk-feed-page .mobile-seller-drawer .mobile-seller-location-row{
+ position:static!important;grid-column:1 / -1!important;grid-row:2!important;
+ display:block!important;width:100%!important;min-width:0!important;
+ max-width:100%!important;margin:0!important;padding:0!important;
+}
+.bulk-feed-page .mobile-seller-drawer .mobile-seller-location-row .mobile-seller-location{
+ display:grid!important;grid-template-columns:18px minmax(0,1fr)!important;
+ align-items:start!important;column-gap:8px!important;
+ width:100%!important;min-height:40px!important;height:auto!important;
+ margin:0!important;padding:9px 11px!important;box-sizing:border-box!important;
+ border-radius:12px!important;background:rgba(255,255,255,.12)!important;
+ color:#fff!important;font-size:12px!important;line-height:1.4!important;
+ white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;
+}
+.bulk-feed-page .mobile-seller-drawer .mobile-seller-location-row .mobile-seller-location>span:first-child{
+ display:block!important;width:18px!important;text-align:center!important;
+}
+.bulk-feed-page .mobile-seller-drawer .mobile-seller-location-row .mobile-seller-location>span:last-child{
+ display:block!important;min-width:0!important;max-width:100%!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+}
+.bulk-feed-page .mobile-seller-drawer .mobile-seller-approved{
+ top:10px!important;right:12px!important;z-index:2!important;
+}
+@media(max-width:600px){
+ .bulk-feed-page .mobile-seller-drawer .mobile-seller-drawer-profile{
+  grid-template-columns:58px minmax(0,1fr)!important;
+  column-gap:10px!important;row-gap:12px!important;
+  padding:40px 13px 13px!important;border-radius:17px!important;
+ }
+ .bulk-feed-page .mobile-seller-drawer .mobile-seller-drawer-avatar{
+  width:58px!important;height:58px!important;min-width:58px!important;max-width:58px!important;
+ }
+ .bulk-feed-page .mobile-seller-drawer .mobile-seller-drawer-profile-copy>strong{
+  font-size:14px!important;line-height:1.3!important;
+ }
+ .bulk-feed-page .mobile-seller-drawer .mobile-seller-location-row .mobile-seller-location{
+  min-height:38px!important;font-size:11px!important;padding:8px 10px!important;
+ }
+}
+
+
+/* Supplier Hub search: Marketplace-style voice and camera actions. */
+.bulk-feed-page .bulk-feed-tools.bulk-feed-search-tools{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0}
+.bulk-feed-page .bulk-feed-searchbox{display:flex;align-items:center;gap:7px;width:100%;min-width:0;min-height:58px;padding:6px 7px 6px 15px;box-sizing:border-box;border:1px solid #dfe3ea;border-radius:18px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.bulk-feed-page .bulk-feed-search-symbol{flex:0 0 auto;color:#64748b;font-size:25px;line-height:1}
+.bulk-feed-page .bulk-feed-searchbox>input{flex:1 1 auto;width:100%;min-width:0;height:44px;padding:0 4px;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#182230;font:inherit;font-size:15px}
+.bulk-feed-page .bulk-feed-search-clear{flex:0 0 28px;width:28px;height:28px;border:0;border-radius:50%;background:#eef1f5;color:#475569;font-size:20px;line-height:1}
+.bulk-feed-page .bulk-feed-search-action{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:13px;background:#eaf2ff;color:#075fe5;cursor:pointer}
+.bulk-feed-page .bulk-feed-search-action svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bulk-feed-page .bulk-feed-search-action.is-listening{background:#fee2e2;color:#dc2626;animation:bulkVoicePulse 1.2s ease-in-out infinite}
+.bulk-feed-page .bulk-feed-search-action.bulk-feed-camera-action{background:linear-gradient(135deg,#8b22e8,#5b16b8);color:#fff}
+@keyframes bulkVoicePulse{50%{box-shadow:0 0 0 6px rgba(220,38,38,.14)}}
+.bulk-visual-backdrop{position:fixed;inset:0;z-index:15000;display:grid;place-items:center;padding:18px;background:rgba(12,10,24,.62);backdrop-filter:blur(5px)}
+.bulk-visual-modal{position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;padding:24px;border:1px solid #e8ddf8;border-radius:22px;background:#fff;color:#172033;box-shadow:0 24px 80px rgba(10,5,30,.3)}
+.bulk-visual-modal h2{margin:0 36px 8px 0;font-size:21px;font-weight:900}
+.bulk-visual-modal>p{margin:0 0 16px;color:#64748b;font-size:14px;line-height:1.5}
+.bulk-visual-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:#f1f3f7;color:#334155;font-size:24px}
+.bulk-visual-preview{display:grid;place-items:center;width:100%;height:210px;overflow:hidden;border:1px dashed #cbd5e1;border-radius:16px;background:#f8fafc}
+.bulk-visual-preview>img{width:100%;height:100%;object-fit:contain}
+.bulk-visual-preview>span{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:42px}
+.bulk-visual-preview small{font-size:13px;color:#64748b}
+.bulk-visual-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bulk-visual-actions button{min-height:44px;border:1px solid #d9c8f5;border-radius:12px;background:#f7f1ff;color:#6422a8;font-size:14px;font-weight:800}
+.bulk-visual-status{margin:12px 0!important;color:#475569!important;font-size:13px!important}
+.bulk-visual-submit{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:13px;background:#075fe5;color:#fff;font-size:15px;font-weight:900}
+.bulk-visual-submit:disabled{opacity:.5}
+.bulk-visual-note{display:block;margin-top:10px;color:#64748b;font-size:11px;text-align:center}
+@media(max-width:600px){
+ .bulk-feed-page .bulk-feed-searchbox{min-height:56px;padding:5px 6px 5px 12px;gap:5px;border-radius:16px}
+ .bulk-feed-page .bulk-feed-searchbox>input{font-size:14px}
+ .bulk-feed-page .bulk-feed-search-action{flex-basis:40px;width:40px;height:40px;border-radius:12px}
+ .bulk-feed-page .bulk-feed-search-action svg{width:20px;height:20px}
+ .bulk-visual-modal{padding:20px;border-radius:18px}
+}
+
+
+/* Supplier Hub application gate for sellers who are not yet approved suppliers. */
+.bulk-feed-page .supplier-apply-page{display:grid;gap:22px;margin:24px auto 56px;width:100%;max-width:1040px}
+.bulk-feed-page .supplier-apply-card,.bulk-feed-page .supplier-locked-feed{overflow:hidden;border:1px solid #e8e1f2;border-radius:24px;background:#fff;box-shadow:0 8px 28px rgba(34,18,62,.06)}
+.bulk-feed-page .supplier-apply-card{padding:26px;background:linear-gradient(145deg,#faf6ff 0%,#fff 68%)}
+.bulk-feed-page .supplier-apply-intro{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:22px;margin-bottom:22px}
+.bulk-feed-page .supplier-apply-icon{display:grid;place-items:center;width:112px;height:112px;border-radius:24px;background:#f1e7ff;color:#6720b5;font-size:58px}
+.bulk-feed-page .supplier-verified-chip{display:inline-flex;margin-bottom:8px;padding:6px 11px;border-radius:20px;background:#f0e3ff;color:#6820b4;font-size:11px;font-weight:900;letter-spacing:.5px}
+.bulk-feed-page .supplier-apply-intro h2{margin:0 0 8px;color:#101828;font-size:clamp(24px,4vw,34px);line-height:1.1;font-weight:900}
+.bulk-feed-page .supplier-apply-intro p{margin:0;color:#586174;font-size:15px;line-height:1.55}
+.bulk-feed-page .supplier-application-form{padding-top:4px}
+.bulk-feed-page .supplier-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bulk-feed-page .supplier-form-grid label{display:flex;flex-direction:column;gap:7px;min-width:0;color:#30384a;font-size:13px;font-weight:800}
+.bulk-feed-page .supplier-form-grid input,.bulk-feed-page .supplier-form-grid select,.bulk-feed-page .supplier-form-grid textarea{width:100%;min-width:0;min-height:46px;padding:11px 13px;box-sizing:border-box;border:1px solid #dfe3eb;border-radius:12px;background:#fff;color:#1d2939;font:inherit;font-size:14px;font-weight:500;outline:none}
+.bulk-feed-page .supplier-form-grid textarea{min-height:110px;resize:vertical}
+.bulk-feed-page .supplier-form-grid input:focus,.bulk-feed-page .supplier-form-grid select:focus,.bulk-feed-page .supplier-form-grid textarea:focus{border-color:#7628c9;box-shadow:0 0 0 3px rgba(118,40,201,.1)}
+.bulk-feed-page .supplier-form-full{grid-column:1/-1}
+.bulk-feed-page .supplier-apply-submit{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:20px;padding:12px 18px;border:0;border-radius:14px;background:linear-gradient(100deg,#6d1bb5,#4c0d91);color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+.bulk-feed-page .supplier-apply-submit:disabled{opacity:.6;cursor:wait}
+.bulk-feed-page .supplier-application-message{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#edf5ff;color:#24528b;font-size:13px;line-height:1.45}
+.bulk-feed-page .supplier-application-status{display:flex;align-items:flex-start;gap:13px;padding:17px;border:1px solid #e6d9fa;border-radius:15px;background:#f7f1ff;color:#59239a}
+.bulk-feed-page .supplier-application-status>span{font-size:24px;font-weight:900}
+.bulk-feed-page .supplier-application-status div{display:flex;flex-direction:column;gap:5px}
+.bulk-feed-page .supplier-application-status strong{font-size:16px}
+.bulk-feed-page .supplier-application-status small{color:#5f6472;font-size:13px;line-height:1.5}
+.bulk-feed-page .supplier-application-status a{margin-top:5px;color:#5f1ca8;font-size:13px;font-weight:800;text-decoration:none}
+.bulk-feed-page .supplier-application-warning{border-color:#f3dfb4;background:#fff9eb;color:#8a5700}
+.bulk-feed-page .supplier-apply-benefits{margin:24px -26px 0;padding:22px 26px 4px;border-top:1px solid #eee8f5;background:#fff}
+.bulk-feed-page .supplier-apply-benefits h3{margin:0 0 18px;color:#172033;font-size:20px;font-weight:900}
+.bulk-feed-page .supplier-apply-benefits>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bulk-feed-page .supplier-apply-benefits>div>span{display:flex;flex-direction:column;align-items:center;gap:8px;color:#6a20b7;font-size:29px;text-align:center}
+.bulk-feed-page .supplier-apply-benefits small{color:#344054;font-size:12px;font-weight:700;line-height:1.3}
+.bulk-feed-page .supplier-apply-note{margin:20px 0 0;padding:15px 17px;border-radius:14px;background:#eaf3ff;color:#284c7d;font-size:13px;line-height:1.55}
+.bulk-feed-page .supplier-locked-feed{display:flex;flex-direction:column;align-items:center;padding:26px 22px 30px;text-align:center}
+.bulk-feed-page .supplier-locked-feed>span{color:#6b21a8;font-size:28px}
+.bulk-feed-page .supplier-locked-feed h3{margin:8px 0;color:#172033;font-size:23px;font-weight:900}
+.bulk-feed-page .supplier-locked-feed p{max-width:560px;margin:0;color:#667085;font-size:14px;line-height:1.5}
+.bulk-feed-page .supplier-locked-feed>div{margin:18px 0 10px;color:#d0d5dd;font-size:72px}
+.bulk-feed-page .supplier-locked-feed>small{max-width:520px;color:#667085;font-size:14px;line-height:1.5}
+@media(max-width:600px){
+ .bulk-feed-page .supplier-apply-page{gap:16px;margin:18px auto 36px}
+ .bulk-feed-page .supplier-apply-card{padding:18px 15px;border-radius:19px}
+ .bulk-feed-page .supplier-apply-intro{grid-template-columns:62px minmax(0,1fr);gap:12px;margin-bottom:18px}
+ .bulk-feed-page .supplier-apply-icon{width:62px;height:62px;border-radius:17px;font-size:34px}
+ .bulk-feed-page .supplier-apply-intro h2{font-size:23px}
+ .bulk-feed-page .supplier-apply-intro p{font-size:13px;line-height:1.45}
+ .bulk-feed-page .supplier-form-grid{grid-template-columns:1fr;gap:12px}
+ .bulk-feed-page .supplier-form-full{grid-column:auto}
+ .bulk-feed-page .supplier-form-grid input,.bulk-feed-page .supplier-form-grid select{min-height:44px}
+ .bulk-feed-page .supplier-apply-benefits{margin:20px -15px 0;padding:18px 12px 2px}
+ .bulk-feed-page .supplier-apply-benefits h3{font-size:18px}
+ .bulk-feed-page .supplier-apply-benefits small{font-size:10px}
+ .bulk-feed-page .supplier-apply-note{font-size:12px;padding:13px}
+ .bulk-feed-page .supplier-locked-feed{padding:22px 16px;border-radius:19px}
+ .bulk-feed-page .supplier-locked-feed h3{font-size:20px}
+}
+
+
+.bulk-feed-page .supplier-document-upload{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #e5d8f2;border-radius:14px;background:#fbf8ff;color:#30384a;font-size:13px;font-weight:850}
+.bulk-feed-page .supplier-document-upload small{color:#667085;font-size:12px;font-weight:500;line-height:1.45}
+.bulk-feed-page .supplier-document-upload input[type=file]{width:100%;min-width:0;padding:10px;border:1px dashed #c9b4df;border-radius:10px;background:#fff;color:#344054;font-size:12px}
+.bulk-feed-page .supplier-document-upload .supplier-document-selected{color:#55217e;font-weight:800;overflow-wrap:anywhere}
+.bulk-feed-page .supplier-document-privacy{margin:14px 0 0;color:#667085;font-size:12px;line-height:1.5}
+@media(max-width:600px){.bulk-feed-page .supplier-document-upload{padding:12px;border-radius:12px}.bulk-feed-page .supplier-document-upload input[type=file]{font-size:11px}}
+
+/* Shared responsive safeguards: preserve the same content and components across viewport sizes. */
+html, body { width: 100%; max-width: 100%; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+img, video, canvas, iframe { max-width: 100%; }
+:where(main, section, article, aside, nav, header, footer, form) { min-width: 0; }
+:where(input, select, textarea, button) { max-width: 100%; }
+@media (max-width: 760px) {
+  .home-main { width: 100%; padding-left: 16px; padding-right: 16px; }
+  .header-inner { width: 100%; padding-left: 16px; padding-right: 16px; }
+  .product-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+}
+
+
+/* Supplier Hub desktop-only product header alignment.
+   Keep the mobile card layout unchanged. */
+@media (min-width: 761px) {
+  .bulk-feed-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bulk-feed-supplier {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .bulk-feed-card-head-actions {
+    margin-left: auto;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+  .bulk-feed-card-head-actions .bulk-feed-talk-link {
+    margin-left: 0;
+  }
+  .bulk-feed-owner-actions {
+    flex: 0 0 auto;
+  }
+}
+
+
 /* Sole Talk persistent conversation panel — desktop dock and mobile full-screen. */
 .sole-talk-backdrop{position:fixed;inset:0;z-index:16000;display:flex;align-items:stretch;justify-content:flex-end;padding:18px;background:rgba(15,12,24,.38);backdrop-filter:blur(3px)}
 .sole-talk-panel{display:flex;flex-direction:column;width:min(760px,calc(100vw - 36px));height:min(780px,calc(100dvh - 36px));margin:auto 0;border:1px solid #e8e1f1;border-radius:24px;background:#fff;box-shadow:0 24px 80px rgba(20,10,40,.28);overflow:hidden;color:#172033}
@@ -10097,8 +10551,6 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 .sole-talk-head-actions{display:flex;gap:8px}
 .sole-talk-head-actions button{display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff18;color:#fff;font-size:22px;cursor:pointer}
 .sole-talk-panel-body{display:grid;grid-template-columns:260px minmax(0,1fr);flex:1;min-height:0}
-.sole-talk-panel-body.thread-collapsed{grid-template-columns:minmax(0,1fr)}
-.sole-talk-thread.is-collapsed{display:none}
 .sole-talk-conversations{display:flex;flex-direction:column;min-width:0;overflow:auto;border-right:1px solid #ece8f1;background:#fff;padding:14px 10px}
 .sole-talk-list-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 7px 11px}
 .sole-talk-list-title strong{font-size:14px;font-weight:900}.sole-talk-list-title span{color:#858092;font-size:10px}
@@ -10136,7 +10588,6 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
  .sole-talk-panel-head{min-height:62px;padding:10px 14px}
  .sole-talk-panel-head strong{font-size:16px}
  .sole-talk-panel-body{grid-template-columns:1fr;grid-template-rows:minmax(112px,30%) minmax(0,1fr)}
- .sole-talk-panel-body.thread-collapsed{grid-template-rows:minmax(0,1fr)}
  .sole-talk-conversations{border-right:0;border-bottom:1px solid #ece8f1;padding:8px;overflow:auto}
  .sole-talk-list-title{padding:0 5px 7px}
  .sole-talk-conversations>input{height:36px;margin-bottom:5px}
@@ -10156,99 +10607,8 @@ body:has(.community-page-main) .site-header .main-nav > a > svg {
 }
 
 
-/* Supplier Hub: match the approved compact, aligned mobile reference */
-.bulk-feed-page .bulk-feed-topbar{
-  box-sizing:border-box;width:100%;min-height:82px;display:flex;flex-flow:row nowrap;
-  align-items:center;justify-content:space-between;gap:16px;padding:12px max(20px,calc((100vw - 1100px)/2));
-  background:#fff;border-bottom:1px solid #e9edf4;box-shadow:0 3px 14px rgba(15,23,42,.04)
-}
-.bulk-feed-page .bulk-feed-brand{min-width:0;gap:10px;font-size:20px}
-.bulk-feed-page .bulk-feed-header-actions{display:flex;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:10px}
-.bulk-feed-page .bulk-feed-header-actions .bulk-feed-create{min-height:46px;padding:0 18px;font-size:13px;white-space:nowrap}
-.bulk-feed-page .bulk-feed-header-actions .account-menu-wrap{flex:0 0 43px!important;width:43px!important;height:43px!important}
-.bulk-feed-page .bulk-feed-banner{width:calc(100% - 48px);max-width:1100px;min-height:150px;margin:22px auto 0;padding:27px 32px;border-radius:24px}
-.bulk-feed-page .bulk-feed-section{width:calc(100% - 48px);max-width:1100px;margin:22px auto 18px}
-.bulk-feed-page .bulk-feed-search-row{display:flex;align-items:center;gap:10px;padding:0}
-.bulk-feed-page .bulk-feed-search-box{display:flex;flex:1 1 auto;align-items:center;gap:12px;min-width:0;height:54px;padding:0 16px;border:1px solid #e0e3eb;border-radius:18px;background:#fff;box-shadow:0 7px 22px rgba(22,28,45,.06)}
-.bulk-feed-page .bulk-feed-search-box>span{flex:0 0 auto;color:#687184;font-size:28px;line-height:1}
-.bulk-feed-page .bulk-feed-search-box input{width:100%;height:100%;min-width:0;padding:0;border:0;background:transparent;font-size:14px;outline:0;box-shadow:none}
-.bulk-feed-page .bulk-feed-search-box input:focus{border:0;outline:0;box-shadow:none}
-.bulk-feed-page .bulk-feed-search-actions{display:flex;flex:0 0 auto;align-items:center;gap:8px}
-.bulk-feed-page .bulk-feed-search-actions span{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#f2eafa;color:#6422a7;font-size:22px}
-.bulk-feed-page .bulk-feed-search-actions span:first-child{background:#eaf3ff;color:#075fe5}
-.bulk-feed-page .bulk-feed-tabs{display:flex;align-items:stretch;gap:10px;width:100%;margin:18px 0 0}
-.bulk-feed-page .bulk-feed-tabs button{display:flex;flex:1 1 0;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:58px;padding:0 12px;border:1px solid #e5e7ed;border-radius:19px;background:#fff;color:#202033;font-size:14px;font-weight:850;white-space:nowrap;box-shadow:0 5px 16px rgba(20,24,40,.04)}
-.bulk-feed-page .bulk-feed-tabs button[aria-selected="true"]{border-color:#5d16a3;background:linear-gradient(120deg,#6b1db2,#3f087d);color:#fff;box-shadow:0 7px 18px rgba(88,20,145,.16)}
-.bulk-feed-page .bulk-feed-tabs .bulk-feed-sole-talk-tab{color:#54208d}
-.bulk-feed-page .bulk-feed-tabs .bulk-feed-sole-talk-tab[aria-selected="true"]{color:#fff}
-.bulk-feed-page .bulk-feed-list{width:calc(100% - 48px);max-width:1100px;margin:0 auto;gap:18px}
-.bulk-feed-page .bulk-feed-card{border-radius:22px}
-.bulk-feed-page .bulk-feed-card-head{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;padding:18px 20px 10px}
-.bulk-feed-page .bulk-feed-card-head-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
-.bulk-feed-page .bulk-feed-card-head-actions>.bulk-feed-pill:not(.bulk-feed-talk-link){display:none}
-.bulk-feed-page .bulk-feed-talk-link{min-height:42px;padding:0 16px;border-radius:13px;background:#075fe5;color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
-.bulk-feed-page .bulk-feed-owner-menu-trigger{width:38px;height:38px;border:0;background:transparent;color:#6422a7}
-.bulk-feed-page .bulk-feed-caption{padding:7px 20px 10px}
-.bulk-feed-page .bulk-feed-caption h3{font-size:20px}
-.bulk-feed-page .bulk-feed-caption p{font-size:14px;line-height:1.55}
-.bulk-feed-page .bulk-feed-meta{padding:0 20px 15px}
-.bulk-feed-page .bulk-feed-meta span,.bulk-feed-page .bulk-feed-meta strong{font-size:11px;padding:7px 11px}
-.bulk-feed-page .bulk-feed-media-peek{padding-left:14px;gap:7px}
-.bulk-feed-page .bulk-feed-media-peek.single-post{padding-right:14px}
-@media(max-width:700px){
- .bulk-feed-page .bulk-feed-topbar{flex-flow:row nowrap;justify-content:space-between;gap:8px;min-height:72px;padding:10px 13px}
- .bulk-feed-page .bulk-feed-brand{gap:7px;font-size:14px;letter-spacing:-.35px}
- .bulk-feed-page .bulk-feed-brand img{width:38px;height:38px;border-radius:10px}
- .bulk-feed-page .bulk-feed-header-actions{gap:7px}
- .bulk-feed-page .bulk-feed-header-actions .bulk-feed-create{min-height:42px;padding:0 10px;border-radius:12px;font-size:10px;letter-spacing:-.1px}
- .bulk-feed-page .bulk-feed-header-actions .account-menu-wrap{flex-basis:40px!important;width:40px!important;height:40px!important}
- .bulk-feed-page .bulk-feed-header-actions .account-menu-trigger{width:40px!important;height:40px!important;min-height:40px!important;border-radius:12px!important}
- .bulk-feed-page .bulk-feed-banner{width:calc(100% - 48px);margin:14px auto 0;min-height:122px;padding:21px 18px;border-radius:19px;gap:12px}
- .bulk-feed-page .bulk-feed-banner-icon{font-size:34px}
- .bulk-feed-page .bulk-feed-banner small{font-size:8px;letter-spacing:1.1px}
- .bulk-feed-page .bulk-feed-banner h1{font-size:clamp(24px,6.8vw,31px);letter-spacing:-1px}
- .bulk-feed-page .bulk-feed-banner p{font-size:11px;line-height:1.45}
- .bulk-feed-page .bulk-feed-banner-shoe{font-size:42px}
- .bulk-feed-page .bulk-feed-section{width:calc(100% - 48px);margin:18px auto 14px}
- .bulk-feed-page .bulk-feed-search-row{gap:7px}
- .bulk-feed-page .bulk-feed-search-box{height:50px;gap:8px;padding:0 11px;border-radius:16px}
- .bulk-feed-page .bulk-feed-search-box>span{font-size:24px}
- .bulk-feed-page .bulk-feed-search-box input{font-size:12px}
- .bulk-feed-page .bulk-feed-search-actions{gap:6px}
- .bulk-feed-page .bulk-feed-search-actions span{width:42px;height:42px;border-radius:13px;font-size:19px}
- .bulk-feed-page .bulk-feed-tabs{gap:7px;margin-top:14px}
- .bulk-feed-page .bulk-feed-tabs button{min-height:52px;padding:0 7px;gap:5px;border-radius:16px;font-size:11px}
- .bulk-feed-page .bulk-feed-tabs button span{overflow:hidden;text-overflow:ellipsis}
- .bulk-feed-page .bulk-feed-list{width:calc(100% - 48px);margin:0 auto;gap:14px}
- .bulk-feed-page .bulk-feed-card{border-radius:19px}
- .bulk-feed-page .bulk-feed-card-head{grid-template-columns:40px minmax(0,1fr) auto;gap:8px;padding:14px 13px 8px}
- .bulk-feed-page .bulk-feed-avatar{width:40px;height:40px;font-size:16px}
- .bulk-feed-page .bulk-feed-supplier strong{font-size:12px}
- .bulk-feed-page .bulk-feed-supplier small{font-size:9px;line-height:1.35}
- .bulk-feed-page .bulk-feed-card-head-actions{gap:5px}
- .bulk-feed-page .bulk-feed-talk-link{min-height:38px;padding:0 10px;border-radius:11px;font-size:10px}
- .bulk-feed-page .bulk-feed-owner-menu-trigger{width:30px!important;height:34px!important;min-width:30px!important;min-height:34px!important;font-size:22px!important}
- .bulk-feed-page .bulk-feed-caption{padding:6px 13px 9px}
- .bulk-feed-page .bulk-feed-caption h3{font-size:17px}
- .bulk-feed-page .bulk-feed-caption p{font-size:12px}
- .bulk-feed-page .bulk-feed-meta{padding:0 13px 12px;gap:6px}
- .bulk-feed-page .bulk-feed-meta span,.bulk-feed-page .bulk-feed-meta strong{font-size:9px;padding:6px 9px}
- .bulk-feed-page .bulk-feed-media-peek{padding-left:9px;gap:5px}
- .bulk-feed-page .bulk-feed-media-peek.single-post{padding-right:9px}
-}
-@media(max-width:390px){
- .bulk-feed-page .bulk-feed-brand{font-size:12px;gap:5px}
- .bulk-feed-page .bulk-feed-brand img{width:34px;height:34px}
- .bulk-feed-page .bulk-feed-header-actions .bulk-feed-create{padding:0 8px;font-size:9px}
- .bulk-feed-page .bulk-feed-header-actions .account-menu-wrap,.bulk-feed-page .bulk-feed-header-actions .account-menu-trigger{width:36px!important;height:36px!important;min-height:36px!important;flex-basis:36px!important}
- .bulk-feed-page .bulk-feed-banner,.bulk-feed-page .bulk-feed-section,.bulk-feed-page .bulk-feed-list{width:calc(100% - 32px)}
- .bulk-feed-page .bulk-feed-card-head{grid-template-columns:36px minmax(0,1fr) auto;gap:6px;padding-left:10px;padding-right:10px}
- .bulk-feed-page .bulk-feed-avatar{width:36px;height:36px}
- .bulk-feed-page .bulk-feed-talk-link{padding:0 8px;font-size:9px}
-}
-
-/* Restore the approved Supplier Hub layout from the Dec 22 reference.
-   Scoped to Supplier Hub so Marketplace and seller-stock pages are untouched. */
+/* Restore the clean Supplier Hub feed composition shown in the approved reference.
+   Keep the same section order and card structure on desktop and mobile. */
 .bulk-feed-page .bulk-feed-banner,
 .bulk-feed-page .bulk-feed-section,
 .bulk-feed-page .bulk-feed-list {
