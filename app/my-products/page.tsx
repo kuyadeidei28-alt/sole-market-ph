@@ -1266,7 +1266,6 @@ export default function MyProducts() {
           .my-products-heading strong{font-size:12px!important;padding:7px 9px!important}
         }
 
-      `}
 /* FUTURE SELLER CENTER — isolated to /my-products only */
 .seller-layout{min-height:100vh!important;padding:16px!important;color:#f8fafc!important;background:radial-gradient(ellipse at 12% 0%,rgba(109,40,217,.20),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(37,99,235,.15),transparent 32%),linear-gradient(145deg,#070b18 0%,#0a1022 54%,#080d1b 100%)!important;font-family:Arial,sans-serif!important}
 .seller-main{max-width:1320px!important;padding:0 0 34px!important}
@@ -1340,6 +1339,7 @@ export default function MyProducts() {
 .seller-mobile-bottom-nav a span:first-child{font-size:20px!important;line-height:1!important}.seller-mobile-bottom-nav a[aria-current="page"]{border-color:#a855f7!important;background:linear-gradient(145deg,#7623c4,#45118b)!important;color:#fff!important;box-shadow:0 0 16px rgba(147,51,234,.25)!important}
 }
 @media(min-width:761px){.seller-mobile-bottom-nav{display:none!important}.seller-layout{padding:20px 24px 40px!important}.seller-profile-body{padding-bottom:20px!important}}
+      `}
 </style>
 
       {mobileMenuOpen && (
