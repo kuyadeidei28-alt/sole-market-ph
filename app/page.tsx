@@ -678,14 +678,6 @@ export default function Home() {
         </Link>
 
         <section className="listings-section" id="listings">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">DISCOVER • COMPARE • CONNECT</span>
-              <h2>Find your next pair</h2>
-              <p>Browse fresh On-Hand finds from sellers across the Philippines.</p>
-            </div>
-          </div>
-
           <div className="search-panel marketplace-search-panel">
             <div className="searchrow searchrow-modern marketplace-search-input" style={{ position: "relative", display: "flex", alignItems: "center", width: "100%", minHeight: 52, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 14, background: "#fff", overflow: "hidden" }}>
               <span className="search-icon" aria-hidden="true" style={{ flex: "0 0 auto", marginLeft: 15 }}>⌕</span>
@@ -1120,7 +1112,7 @@ export default function Home() {
         </div>
       )}
 
-<style jsx>{`  .marketplace-page .marketplace-search-input .visual-search-trigger{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 52px!important;width:52px!important;height:52px!important;margin-left:8px!important;border:0!important;border-radius:14px!important;background:linear-gradient(135deg,#8b22e8,#5b16b8)!important;color:#fff!important;cursor:pointer!important;box-shadow:0 5px 14px rgba(91,22,184,.22)!important}
+<style jsx>{`  .marketplace-page .marketplace-search-input .visual-search-trigger{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 52px!important;width:52px!important;height:52px!important;margin-left:8px!important;border:1px solid #d7e0eb!important;border-radius:14px!important;background:#fff!important;color:#1877F2!important;cursor:pointer!important;box-shadow:0 1px 3px rgba(15,23,42,.06)!important}
   .marketplace-page .marketplace-search-input .visual-search-trigger svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .visual-search-backdrop{position:fixed;inset:0;z-index:100000;background:rgba(5,8,20,.76);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
   .visual-search-modal{position:relative;width:min(900px,100%);max-height:92vh;overflow:auto;border:1px solid #b46aff;border-radius:24px;background:#fff;color:#101828;box-shadow:0 24px 90px rgba(0,0,0,.35);padding:24px}
@@ -1507,8 +1499,8 @@ export default function Home() {
   }
   .marketplace-page .marketplace-search-input input::placeholder { color:rgba(55,65,81,.68) !important; opacity:1; }
   .marketplace-page .marketplace-search-input .clear-search { color:#374151 !important; }
-  .marketplace-page .marketplace-search-input .voice-search-trigger { background:#fff !important; color:#1877F2 !important; border:1px solid #d7e0eb !important; border-radius:12px !important; box-shadow:0 1px 3px rgba(15,23,42,.06) !important; }
-  .marketplace-page .marketplace-search-input .visual-search-trigger { background:linear-gradient(135deg,#9227e8,#5d16b5) !important; color:#fff !important; border:0 !important; border-radius:13px !important; box-shadow:0 3px 9px rgba(109,40,217,.22) !important; }
+  .marketplace-page .marketplace-search-input .voice-search-trigger { background:#fff !important; color:#1877F2 !important; border:1px solid #d7e0eb !important; border-radius:12px !important; box-shadow:0 1px 3px rgba(15,23,42,.06) !important; } .marketplace-page .marketplace-search-input .voice-search-trigger.is-listening { background:rgba(239,68,68,.10) !important; color:#ef4444 !important; border-color:#ef4444 !important; animation:communityMicPulse 1s ease-in-out infinite !important; }
+  .marketplace-page .marketplace-search-input .visual-search-trigger { background:#fff !important; color:#1877F2 !important; border:1px solid #d7e0eb !important; border-radius:13px !important; box-shadow:0 1px 3px rgba(15,23,42,.06) !important; }
   .marketplace-page .marketplace-filter-line {
     display:grid !important;
     grid-template-columns:minmax(145px,.38fr) minmax(0,1fr);
