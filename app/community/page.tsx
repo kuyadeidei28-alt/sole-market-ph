@@ -1051,14 +1051,14 @@ export default function CommunityPage() {
 
   useEffect(() => {
     let cancelled = false;
-    const cacheKey = "sole-market-facebook-page-metadata-v3";
+    const cacheKey = "sole-market-facebook-page-metadata-v4";
     let cached: Record<string, { name: string; image: string }> = {};
     try {
       cached = JSON.parse(localStorage.getItem(cacheKey) || "{}");
       if (cached && typeof cached === "object") setResolvedPages(cached);
       else cached = {};
     } catch { cached = {}; }
-    const pending = [...new Set(masterListPages.map((page) => page.url))].filter((url) => !cached[url]);
+    const pending = [...new Set(masterListPages.map((page) => page.url))].filter((url) => !cached[url]?.name || !cached[url]?.image);
     const run = async () => {
       let found = Object.keys(cached).length;
       for (let i = 0; i < pending.length; i += 5) {
