@@ -1195,7 +1195,6 @@ export default function CommunityPage() {
               border: "1px solid #e2e8f0",
               borderRadius: 18,
               overflow: "hidden",
-              scrollSnapAlign: "start",
               boxShadow: "0 4px 18px rgba(15, 23, 42, 0.06)"
             }}>
               <img
@@ -1256,16 +1255,16 @@ export default function CommunityPage() {
         </label>
         <p aria-live="polite" style={{ margin: "7px 2px 10px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
         <div className="community-featured-track" style={{
-          display: "flex",
+          display: "grid",
+          gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
           gap: 10,
-          overflowX: "auto",
+          width: "100%",
           padding: "2px 2px 12px",
-          scrollSnapType: "x mandatory",
-          WebkitOverflowScrolling: "touch"
+          boxSizing: "border-box"
         }}>
           {filteredFeaturedPages.map((page) => (
             <article key={page.url} style={{
-              flex: "0 0 158px",
+              width: "100%",
               minWidth: 0,
               minHeight: 214,
               display: "flex",
