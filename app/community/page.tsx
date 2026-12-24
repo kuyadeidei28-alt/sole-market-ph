@@ -1171,65 +1171,6 @@ export default function CommunityPage() {
         </a>
       </section>
 
-      <section aria-labelledby="community-list-title" style={{ marginBottom: 28 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 12, marginBottom: 14 }}>
-          <div>
-            <p style={{ color: "#32134f", fontSize: 12, fontWeight: 900, letterSpacing: 2, margin: 0 }}>DISCOVER MORE GROUPS</p>
-            <h2 id="community-list-title" style={{ fontSize: 24, fontWeight: 850, color: "#111827", margin: "5px 0 0" }}>Sneaker Communities</h2>
-          </div>
-          <span style={{ color: "#32134f", fontSize: 12, fontWeight: 800, whiteSpace: "nowrap" }}>Swipe to explore →</span>
-        </div>
-        <div className="community-groups-track" style={{
-          display: "flex",
-          gap: 16,
-          overflowX: "auto",
-          padding: "2px 2px 14px",
-          scrollSnapType: "x mandatory",
-          WebkitOverflowScrolling: "touch"
-        }}>
-          {communities.map((community) => (
-            <article key={community.name} style={{
-              flex: "0 0 min(84vw, 420px)",
-              minWidth: 0,
-              background: "#fff",
-              border: "1px solid #e2e8f0",
-              borderRadius: 18,
-              overflow: "hidden",
-              boxShadow: "0 4px 18px rgba(15, 23, 42, 0.06)"
-            }}>
-              <img
-                src={community.image}
-                alt={community.name + " Facebook group cover"}
-                style={{ display: "block", width: "100%", height: 180, objectFit: "cover", background: "#080808" }}
-              />
-              <div style={{ padding: 18 }}>
-                <h3 style={{ color: "#111827", fontSize: 19, lineHeight: 1.25, fontWeight: 850, margin: "0 0 9px" }}>
-                  {community.name}
-                </h3>
-                <p style={{ color: "#64748b", fontSize: 14, margin: "0 0 5px" }}>
-                  <strong style={{ color: "#111827" }}>{community.members}</strong>
-                  <span> · Facebook group</span>
-                </p>
-                <p style={{ color: "#64748b", fontSize: 13, margin: "0 0 16px" }}>{community.note}</p>
-                <a href={community.url} target="_blank" rel="noopener noreferrer" style={{
-                  display: "block",
-                  textAlign: "center",
-                  background: "#1877F2",
-                  color: "#fff",
-                  padding: "12px 16px",
-                  borderRadius: 10,
-                  fontWeight: 800,
-                  textDecoration: "none"
-                }}>
-                  Join Community on Facebook
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-
       <section id="featured-facebook-pages" aria-labelledby="featured-facebook-pages-title" style={{ marginBottom: 28 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 12, marginBottom: 8 }}>
           <div style={{ minWidth: 0 }}>
