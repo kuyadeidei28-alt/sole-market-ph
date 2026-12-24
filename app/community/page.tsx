@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
 
@@ -1055,7 +1055,7 @@ export default function CommunityPage() {
         .toLocaleLowerCase()
         .includes(query)
     );
-  }, [pageSearch]);
+  }, [pageSearch, displayedFeaturedPages]);
 
   return (
     <>
@@ -1183,6 +1183,7 @@ export default function CommunityPage() {
             style={{ width: "100%", height: 46, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 12, padding: "0 15px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
           />
         </label>
+        <p aria-live="polite" style={{ margin: "7px 2px 10px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
         <div className="community-featured-track" style={{
           display: "flex",
           gap: 10,
