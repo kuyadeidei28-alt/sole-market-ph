@@ -24,6 +24,21 @@ const communities = [
 ];
 
 type FeaturedPage = { name: string; category: string; followers: string; image: string; url: string; verified: boolean; location?: string };
+type VoiceSearchResult = { transcript?: string };
+type VoiceSearchEvent = Event & { results?: ArrayLike<ArrayLike<VoiceSearchResult>> };
+type VoiceSearchRecognition = {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((event: VoiceSearchEvent) => void) | null;
+  onerror: (() => void) | null;
+  start: () => void;
+};
+type VoiceSearchConstructor = new () => VoiceSearchRecognition;
+type VoiceSearchWindow = Window & {
+  SpeechRecognition?: VoiceSearchConstructor;
+  webkitSpeechRecognition?: VoiceSearchConstructor;
+};
 
 const featuredPages: FeaturedPage[] = [
   { name: "Hera Kicks", category: "Footwear Store", followers: "1.3K followers", image: "/featured-pages/hera-kicks.svg", url: "https://www.facebook.com/share/1AK92h4uay/", verified: false },
@@ -1193,7 +1208,8 @@ export default function CommunityPage() {
             aria-label="Search by voice"
             title="Search by voice"
             onClick={() => {
-              const SpeechRecognitionApi = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+              const speechWindow = window as VoiceSearchWindow;
+              const SpeechRecognitionApi = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
               if (!SpeechRecognitionApi) {
                 setResolverStatus("Voice search is not supported in this browser. Please type your search.");
                 return;
@@ -1202,7 +1218,7 @@ export default function CommunityPage() {
               recognition.lang = "en-PH";
               recognition.interimResults = false;
               recognition.maxAlternatives = 1;
-              recognition.onresult = (event: any) => {
+              recognition.onresult = (event: VoiceSearchEvent) => {
                 const transcript = event.results?.[0]?.[0]?.transcript;
                 if (transcript) setPageSearch(transcript);
               };
