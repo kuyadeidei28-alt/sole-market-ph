@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 function decodeEntities(value: string) {
   return value
@@ -20,12 +21,12 @@ function decodeEntities(value: string) {
     .replace(/&nbsp;/gi, " ");
 }
 
-function readMeta(html: string, key: string) {
-  const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+function metaValue(html: string, key: string) {
+  const tags = html.match(/<meta\b[^>]*>/gi) || [];
   for (const tag of tags) {
-    const property = tag.match(/(?:property|name)\\s*=\\s*["']([^"']+)["']/i)?.[1];
+    const property = tag.match(/(?:property|name)\s*=\s*["']([^"']+)["']/i)?.[1];
     if (property?.toLowerCase() !== key.toLowerCase()) continue;
-    const content = tag.match(/content\\s*=\\s*["']([^"']*)["']/i)?.[1];
+    const content = tag.match(/content\s*=\s*["']([^"']*)["']/i)?.[1];
     if (content) return decodeEntities(content).trim();
   }
   return "";
@@ -33,46 +34,61 @@ function readMeta(html: string, key: string) {
 
 function cleanTitle(value: string) {
   return decodeEntities(value)
-    .replace(/\\s*[|·-]\\s*Facebook.*$/i, "")
-    .replace(/\\s*\\(.*Facebook.*\\).*$/i, "")
-    .replace(/\\s+/g, " ")
+    .replace(/\s*[|·-]\s*Facebook.*$/i, "")
+    .replace(/\s*\(.*Facebook.*\).*$/i, "")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
-async function fetchPreview(raw: string) {
+function usableImage(value: string) {
+  return /^https:\/\//i.test(value) && !/pixel|static\.xx\.fbcdn|safe_image\.php/i.test(value);
+}
+
+async function inspectPage(raw: string) {
   const original = new URL(raw);
   const hosts = ["www.facebook.com", "m.facebook.com", "mbasic.facebook.com"];
   for (const host of hosts) {
+    const target = new URL(original.toString());
+    target.hostname = host;
     try {
-      const candidate = new URL(original.pathname + original.search, `https://${host}`);
-      const response = await fetch(candidate.toString(), {
+      const response = await fetch(target.toString(), {
         redirect: "follow",
         headers: {
-          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+          "user-agent": host === "mbasic.facebook.com"
+            ? "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36"
+            : "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1",
           "accept": "text/html,application/xhtml+xml",
           "accept-language": "en-US,en;q=0.9",
         },
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(9000),
         cache: "no-store",
       });
       if (!response.ok) continue;
       const html = (await response.text()).slice(0, 1_500_000);
-      const title = cleanTitle(readMeta(html, "og:title") || readMeta(html, "twitter:title"));
-      const image = readMeta(html, "og:image") || readMeta(html, "twitter:image");
-      const canonical = readMeta(html, "og:url") || response.url;
-      const loginPage = /log in to facebook|facebook - log in|facebook login/i.test(title);
-      if (!title || loginPage) continue;
-      return {
-        ok: true,
-        name: title,
-        image: image.startsWith("https://") ? image : "",
-        canonical: canonical.startsWith("https://www.facebook.com/") ? canonical : response.url,
-      };
+      const title = cleanTitle(
+        metaValue(html, "og:title") ||
+        metaValue(html, "twitter:title") ||
+        html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]+>/g, "") || ""
+      );
+      const image = metaValue(html, "og:image") || metaValue(html, "twitter:image") ||
+        metaValue(html, "og:image:url");
+      const canonical = metaValue(html, "og:url") || response.url;
+      const loginPage = /log in to facebook|facebook - log in|facebook login|\blog in\b/i.test(title);
+      const meaningfulTitle = title && !loginPage && !/^facebook$/i.test(title);
+      if (meaningfulTitle || usableImage(image)) {
+        return {
+          url: raw,
+          ok: true,
+          name: meaningfulTitle ? title : "",
+          image: usableImage(image) ? image : "",
+          canonical: canonical.startsWith("https://www.facebook.com/") ? canonical : response.url,
+        };
+      }
     } catch {
-      // Try Facebook's alternate public hosts before reporting unavailable metadata.
+      // Try the next public Facebook host.
     }
   }
-  return { ok: false, reason: "metadata_unavailable" };
+  return { url: raw, ok: false, reason: "public_metadata_unavailable" };
 }
 
 export async function POST(request: NextRequest) {
@@ -86,11 +102,7 @@ export async function POST(request: NextRequest) {
       if (url.hostname !== "facebook.com" && !url.hostname.endsWith(".facebook.com")) {
         return { url: raw, ok: false };
       }
-      try {
-        return { url: raw, ...(await fetchPreview(raw)) };
-      } catch {
-        return { url: raw, ok: false, reason: "fetch_failed" };
-      }
+      return inspectPage(raw);
     }));
     return NextResponse.json({ results });
   } catch {
