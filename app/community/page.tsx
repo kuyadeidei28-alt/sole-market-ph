@@ -1212,7 +1212,7 @@ export default function CommunityPage() {
                 {page.verified && <span title="Facebook verified badge shown on the supplied screenshot" aria-label="Facebook verified" style={{ color: "#1877F2", fontSize: 14, lineHeight: 1, fontWeight: 900 }}>✓</span>}
               </div>
               <p style={{ color: "#64748b", fontSize: 11, margin: "2px 0 4px" }}>{page.category}</p>
-              {"location" in page && page.location && <p style={{ color: "#64748b", fontSize: 10, margin: "0 0 3px" }}>{page.location}</p>}
+              {"location" in page && page.location && <p style={{ color: "#64748b", fontSize: 10, margin: "0 0 3px" }}>{String(page.location)}</p>}
               <p style={{ color: "#475569", fontSize: 11, fontWeight: 750, margin: "0 0 10px" }}>{page.followers}</p>
               <a href={page.url} target="_blank" rel="noopener noreferrer" style={{
                 display: "flex",
