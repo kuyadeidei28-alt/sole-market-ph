@@ -1046,11 +1046,61 @@ const allFeaturedPages: FeaturedPage[] = [...featuredPages, ...masterListPages];
 
 export default function CommunityPage() {
   const [pageSearch, setPageSearch] = useState("");
+  const [resolvedPages, setResolvedPages] = useState<Record<string, { name: string; image: string }>>({});
+  const [resolverStatus, setResolverStatus] = useState("Checking public Facebook Page details…");
+
+  useEffect(() => {
+    let cancelled = false;
+    const cacheKey = "sole-market-facebook-page-metadata-v1";
+    let cached: Record<string, { name: string; image: string }> = {};
+    try {
+      cached = JSON.parse(localStorage.getItem(cacheKey) || "{}");
+      if (cached && typeof cached === "object") setResolvedPages(cached);
+      else cached = {};
+    } catch { cached = {}; }
+    const pending = masterListPages.map((page) => page.url).filter((url) => !cached[url]);
+    const run = async () => {
+      let found = 0;
+      for (let i = 0; i < pending.length; i += 20) {
+        if (cancelled) return;
+        try {
+          const response = await fetch("/api/facebook-page-preview", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ urls: pending.slice(i, i + 20) }),
+          });
+          if (!response.ok) continue;
+          const data = await response.json();
+          const next: Record<string, { name: string; image: string }> = {};
+          for (const item of data.results ?? []) {
+            if (item?.ok && item.name) {
+              next[item.url] = { name: item.name, image: item.image || "" };
+              found += 1;
+            }
+          }
+          if (Object.keys(next).length) {
+            cached = { ...cached, ...next };
+            setResolvedPages(cached);
+            try { localStorage.setItem(cacheKey, JSON.stringify(cached)); } catch {}
+          }
+        } catch {}
+      }
+      if (!cancelled) setResolverStatus(found ? `Found details for ${found} Facebook Pages` : "Some Pages block automatic public details; those need manual review.");
+    };
+    void run();
+    return () => { cancelled = true; };
+  }, []);
+
+  const displayedFeaturedPages = useMemo(() => allFeaturedPages.map((page) => {
+    const resolved = resolvedPages[page.url];
+    return resolved ? { ...page, name: resolved.name, image: resolved.image || page.image } : page;
+  }), [resolvedPages]);
+
   const filteredFeaturedPages = useMemo(() => {
     const query = pageSearch.trim().toLocaleLowerCase();
-    if (!query) return allFeaturedPages;
-    return allFeaturedPages.filter((page) =>
-      [page.name, page.category, (page as typeof page & { location?: string }).location ?? "", page.url]
+    if (!query) return displayedFeaturedPages;
+    return displayedFeaturedPages.filter((page) =>
+      [page.name, page.category, page.location ?? "", page.url]
         .join(" ")
         .toLocaleLowerCase()
         .includes(query)
@@ -1183,6 +1233,7 @@ export default function CommunityPage() {
             style={{ width: "100%", height: 46, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 12, padding: "0 15px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
           />
         </label>
+        <p aria-live="polite" style={{ margin: "7px 2px 10px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
         <p aria-live="polite" style={{ margin: "7px 2px 10px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
         <div className="community-featured-track" style={{
           display: "flex",
