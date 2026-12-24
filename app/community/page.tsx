@@ -32,6 +32,8 @@ type VoiceSearchRecognition = {
   maxAlternatives: number;
   onresult: ((event: VoiceSearchEvent) => void) | null;
   onerror: (() => void) | null;
+  onstart: (() => void) | null;
+  onend: (() => void) | null;
   start: () => void;
 };
 type VoiceSearchConstructor = new () => VoiceSearchRecognition;
@@ -1061,6 +1063,7 @@ const allFeaturedPages: FeaturedPage[] = [...featuredPages, ...masterListPages];
 
 export default function CommunityPage() {
   const [pageSearch, setPageSearch] = useState("");
+  const [isVoiceSearching, setIsVoiceSearching] = useState(false);
   const [resolvedPages, setResolvedPages] = useState<Record<string, Partial<FeaturedPage>>>({});
   const [resolverStatus, setResolverStatus] = useState("Checking public Facebook Page details…");
 
@@ -1214,23 +1217,30 @@ export default function CommunityPage() {
                 setResolverStatus("Voice search is not supported in this browser. Please type your search.");
                 return;
               }
+              if (isVoiceSearching) return;
               const recognition = new SpeechRecognitionApi();
               recognition.lang = "en-PH";
               recognition.interimResults = false;
               recognition.maxAlternatives = 1;
+              recognition.onstart = () => setIsVoiceSearching(true);
+              recognition.onend = () => setIsVoiceSearching(false);
               recognition.onresult = (event: VoiceSearchEvent) => {
                 const transcript = event.results?.[0]?.[0]?.transcript;
                 if (transcript) setPageSearch(transcript);
               };
-              recognition.onerror = () => setResolverStatus("Voice search couldn't start. Please try again or type your search.");
+              recognition.onerror = () => {
+                setIsVoiceSearching(false);
+                setResolverStatus("Voice search couldn't start. Please try again or type your search.");
+              };
               recognition.start();
             }}
-            style={{ position: "absolute", right: 7, top: 7, width: 38, height: 38, display: "grid", placeItems: "center", border: 0, borderLeft: "1px solid #e2e8f0", paddingLeft: 8, background: "transparent", color: "#1877F2", cursor: "pointer" }}
+            style={{ position: "absolute", right: 7, top: 7, width: 38, height: 38, display: "grid", placeItems: "center", border: 0, borderLeft: "1px solid #e2e8f0", paddingLeft: 8, background: isVoiceSearching ? "rgba(239,68,68,.10)" : "transparent", color: isVoiceSearching ? "#ef4444" : "#1877F2", cursor: isVoiceSearching ? "default" : "pointer", borderRadius: 10, animation: isVoiceSearching ? "communityMicPulse 1s ease-in-out infinite" : "none" }}
           >
             <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="9" y="2" width="6" height="12" rx="3" />
               <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" />
             </svg>
+            {isVoiceSearching && <style>{'@keyframes communityMicPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,.35); } 50% { transform: scale(1.12); box-shadow: 0 0 0 7px rgba(239,68,68,0); } }'}</style>}
           </button>
         </div>
         <p aria-live="polite" style={{ margin: "7px 2px 10px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
