@@ -687,18 +687,20 @@ export default function Home() {
           </div>
 
           <div className="search-panel marketplace-search-panel">
-            <div className="searchrow searchrow-modern marketplace-search-input">
-              <span className="search-icon" aria-hidden="true">⌕</span>
+            <div className="searchrow searchrow-modern marketplace-search-input" style={{ position: "relative", display: "flex", alignItems: "center", width: "100%", minHeight: 52, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 14, background: "#fff", overflow: "hidden" }}>
+              <span className="search-icon" aria-hidden="true" style={{ flex: "0 0 auto", marginLeft: 15 }}>⌕</span>
               <input
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder="Search shoes, brands, or sellers..."
                 aria-label="Search shoes, brands, models, or sellers"
+                style={{ flex: "1 1 auto", minWidth: 0, width: "100%", height: 50, boxSizing: "border-box", border: 0, borderRadius: 0, padding: "0 104px 0 12px", background: "transparent", color: "#111827", fontSize: 14, outline: "none" }}
               />
               {query && <button className="clear-search" type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
               <button
                 type="button"
                 className={isVoiceSearching ? "voice-search-trigger is-listening" : "voice-search-trigger"}
+                style={{ position: "absolute", right: 52, top: 7, width: 38, height: 38, display: "grid", placeItems: "center", border: 0, borderLeft: "1px solid #e2e8f0", paddingLeft: 8, background: isVoiceSearching ? "rgba(239,68,68,.10)" : "transparent", color: isVoiceSearching ? "#ef4444" : "#1877F2", cursor: "pointer", borderRadius: 10, animation: isVoiceSearching ? "communityMicPulse 1s ease-in-out infinite" : "none" }}
                 onClick={() => {
                   const browserWindow = window as Window & { SpeechRecognition?: VoiceRecognitionConstructor; webkitSpeechRecognition?: VoiceRecognitionConstructor };
                   const SpeechRecognition = browserWindow.SpeechRecognition || browserWindow.webkitSpeechRecognition;
@@ -736,6 +738,7 @@ export default function Home() {
               <button
                 type="button"
                 className="visual-search-trigger vice-city-camera"
+                style={{ position: "absolute", right: 7, top: 7, width: 38, height: 38, display: "grid", placeItems: "center", border: 0, borderLeft: "1px solid #e2e8f0", paddingLeft: 8, background: "transparent", color: "#1877F2", cursor: "pointer", borderRadius: 10 }}
                 onClick={() => { setShowVisualSearch(true); setVisualSearchStatus(""); }}
                 aria-label="Search by image"
                 title="Search by image"
