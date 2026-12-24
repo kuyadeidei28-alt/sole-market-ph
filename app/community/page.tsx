@@ -23,7 +23,9 @@ const communities = [
   },
 ];
 
-const featuredPages = [
+type FeaturedPage = { name: string; category: string; followers: string; image: string; url: string; verified: boolean; location?: string };
+
+const featuredPages: FeaturedPage[] = [
   { name: "Hera Kicks", category: "Footwear Store", followers: "1.3K followers", image: "/featured-pages/hera-kicks.svg", url: "https://www.facebook.com/share/1AK92h4uay/", verified: false },
   { name: "Hype Classic Ph 2.0", category: "Footwear Store", followers: "9.8K followers", image: "/featured-pages/hype-classic-ph-2.svg", url: "https://www.facebook.com/share/1CWhiyGguQ/", verified: false },
   { name: "Cop Me.", category: "Footwear Store", followers: "30K followers", image: "/featured-pages/cop-me.svg", url: "https://www.facebook.com/COPMEDOPE", verified: true },
@@ -39,7 +41,7 @@ const featuredPages = [
 
 // Imported from the SOLE MARKET PH Facebook Pages Master List.
 // Names, locations, profile photos and follower counts remain pending manual verification.
-const masterListPages = [
+const masterListPages: FeaturedPage[] = [
   {
     "name": "Facebook Page 001",
     "category": "Facebook Page",
@@ -1040,7 +1042,7 @@ const masterListPages = [
     "verified": false
   }
 ];
-const allFeaturedPages = [...featuredPages, ...masterListPages];
+const allFeaturedPages: FeaturedPage[] = [...featuredPages, ...masterListPages];
 
 export default function CommunityPage() {
   const [pageSearch, setPageSearch] = useState("");
