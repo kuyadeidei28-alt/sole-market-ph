@@ -63,7 +63,12 @@ const categories = [
 ];
 
 export default function ApparelPage() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);\n  const [essentialsSearch, setEssentialsSearch] = useState("");\n  const [isVoiceSearching, setIsVoiceSearching] = useState(false);\n  const [voiceStatus, setVoiceStatus] = useState("");\n  const voiceRecognitionRef = useRef<EssentialsVoiceRecognition | null>(null);\n  const filteredCategories = categories.filter((category) => `${category.title} ${category.subtitle}`.toLowerCase().includes(essentialsSearch.trim().toLowerCase()));
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [essentialsSearch, setEssentialsSearch] = useState("");
+  const [isVoiceSearching, setIsVoiceSearching] = useState(false);
+  const [voiceStatus, setVoiceStatus] = useState("");
+  const voiceRecognitionRef = useRef<EssentialsVoiceRecognition | null>(null);
+  const filteredCategories = categories.filter((category) => `${category.title} ${category.subtitle}`.toLowerCase().includes(essentialsSearch.trim().toLowerCase()));
   useEffect(() => {
     let active = true;
     const loadAuth = async () => { if (!supabase) return; const { data } = await supabase.auth.getUser(); if (active) setIsLoggedIn(!!data.user); };
