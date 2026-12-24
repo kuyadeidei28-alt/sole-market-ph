@@ -8,7 +8,7 @@ function decodeEntities(value: string) {
   return value
     .replace(/&#x([0-9a-f]+);?/gi, (_, hex: string) => {
       const code = Number.parseInt(hex, 16);
-      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : "");
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : "";
     })
     .replace(/&#([0-9]+);?/g, (_, dec: string) => {
       const code = Number.parseInt(dec, 10);
