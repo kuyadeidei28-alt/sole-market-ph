@@ -35,6 +35,7 @@ type VoiceSearchRecognition = {
   onstart: (() => void) | null;
   onend: (() => void) | null;
   start: () => void;
+  stop: () => void;
 };
 type VoiceSearchConstructor = new () => VoiceSearchRecognition;
 type VoiceSearchWindow = Window & {
