@@ -1174,10 +1174,6 @@ export default function CommunityPage() {
       <section id="featured-facebook-pages" aria-labelledby="featured-facebook-pages-title" style={{ marginBottom: 28 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 12, marginBottom: 8 }}>
           <div style={{ minWidth: 0 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 25, height: 25, borderRadius: "50%", background: "#1877F2", color: "#fff", fontWeight: 900, fontSize: 17 }}>f</span>
-              <p style={{ color: "#32134f", fontSize: 12, fontWeight: 900, letterSpacing: 2, margin: 0 }}>FEATURED FACEBOOK PAGES</p>
-            </div>
             <h2 id="featured-facebook-pages-title" style={{ fontSize: 21, fontWeight: 850, color: "#111827", margin: "7px 0 0" }}>Follow Sneaker Stores</h2>
           </div>
           <span style={{ color: "#32134f", fontSize: 11, fontWeight: 800, whiteSpace: "nowrap" }}>Swipe to explore →</span>
