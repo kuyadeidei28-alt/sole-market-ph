@@ -1096,10 +1096,10 @@ export default function CommunityPage() {
     return resolved ? { ...page, name: resolved.name, image: resolved.image || page.image } : page;
   }), [resolvedPages]);
 
-  const filteredFeaturedPages = useMemo(() => {
+  const filteredFeaturedPages = useMemo<FeaturedPage[]>(() => {
     const query = pageSearch.trim().toLocaleLowerCase();
-    if (!query) return displayedFeaturedPages;
-    return displayedFeaturedPages.filter((page) =>
+    if (!query) return displayedFeaturedPages as FeaturedPage[];
+    return (displayedFeaturedPages as FeaturedPage[]).filter((page: FeaturedPage) =>
       [page.name, page.category, page.location ?? "", page.url]
         .join(" ")
         .toLocaleLowerCase()
