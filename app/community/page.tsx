@@ -1167,7 +1167,7 @@ export default function CommunityPage() {
         </p>
         <a href={FACEBOOK_GROUP_URL} target="_blank" rel="noopener noreferrer"
           style={{ display: "inline-block", marginTop: 26, background: "#1877F2", color: "#fff", padding: "13px 22px", borderRadius: 10, fontWeight: 800, textDecoration: "none" }}>
-          Join SOLE HYPE COMMUNITY on Facebook
+          Join SOLE HYPE COMMUNITY
         </a>
       </section>
 
@@ -1176,7 +1176,6 @@ export default function CommunityPage() {
           <div style={{ minWidth: 0 }}>
             <h2 id="featured-facebook-pages-title" style={{ fontSize: 21, fontWeight: 850, color: "#111827", margin: "7px 0 0" }}>Follow Sneaker Stores</h2>
           </div>
-          <span style={{ color: "#32134f", fontSize: 11, fontWeight: 800, whiteSpace: "nowrap" }}>Swipe to explore →</span>
         </div>
         <p style={{ color: "#64748b", fontSize: 13, lineHeight: 1.45, margin: "0 0 13px" }}>Follow featured footwear pages for updates, new arrivals, and deals.</p>
         <label htmlFor="featured-pages-search" style={{ display: "block", margin: "0 0 12px" }}>
