@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
             "accept": "text/html,application/xhtml+xml",
             "accept-language": "en-US,en;q=0.9",
           },
-          signal: AbortSignal.timeout(9000),
+          signal: AbortSignal.timeout(15000),
           cache: "no-store",
         });
         if (!response.ok) return { url: raw, ok: false, reason: "facebook_blocked" };
