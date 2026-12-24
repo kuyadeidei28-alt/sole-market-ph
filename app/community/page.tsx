@@ -1051,41 +1051,46 @@ export default function CommunityPage() {
 
   useEffect(() => {
     let cancelled = false;
-    const cacheKey = "sole-market-facebook-page-metadata-v2";
+    const cacheKey = "sole-market-facebook-page-metadata-v3";
     let cached: Record<string, { name: string; image: string }> = {};
     try {
       cached = JSON.parse(localStorage.getItem(cacheKey) || "{}");
       if (cached && typeof cached === "object") setResolvedPages(cached);
       else cached = {};
     } catch { cached = {}; }
-    const pending = masterListPages.map((page) => page.url).filter((url) => !cached[url]);
+    const pending = [...new Set(masterListPages.map((page) => page.url))].filter((url) => !cached[url]);
     const run = async () => {
-      let found = 0;
-      for (let i = 0; i < pending.length; i += 20) {
+      let found = Object.keys(cached).length;
+      for (let i = 0; i < pending.length; i += 5) {
         if (cancelled) return;
         try {
           const response = await fetch("/api/facebook-page-preview", {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ urls: pending.slice(i, i + 20) }),
+            body: JSON.stringify({ urls: pending.slice(i, i + 5) }),
           });
-          if (!response.ok) continue;
-          const data = await response.json();
-          const next: Record<string, { name: string; image: string }> = {};
-          for (const item of data.results ?? []) {
-            if (item?.ok && item.name) {
-              next[item.url] = { name: item.name, image: item.image || "" };
-              found += 1;
+          if (response.ok) {
+            const data = await response.json();
+            const next: Record<string, { name: string; image: string }> = {};
+            for (const item of data.results ?? []) {
+              if (item?.ok && item.name) {
+                next[item.url] = { name: item.name, image: item.image || "" };
+              }
+            }
+            if (Object.keys(next).length) {
+              cached = { ...cached, ...next };
+              found = Object.keys(cached).length;
+              setResolvedPages(cached);
+              try { localStorage.setItem(cacheKey, JSON.stringify(cached)); } catch {}
             }
           }
-          if (Object.keys(next).length) {
-            cached = { ...cached, ...next };
-            setResolvedPages(cached);
-            try { localStorage.setItem(cacheKey, JSON.stringify(cached)); } catch {}
-          }
         } catch {}
+        if (i + 5 < pending.length) await new Promise((resolve) => setTimeout(resolve, 700));
       }
-      if (!cancelled) setResolverStatus(found ? `Found details for ${found} Facebook Pages` : "Some Pages block automatic public details; those need manual review.");
+      if (!cancelled) {
+        const total = new Set(masterListPages.map((page) => page.url)).size;
+        setResolverStatus(`Loaded details for ${found} of ${total} Facebook Pages. Remaining Pages may restrict public previews.`);
+      }
     };
     void run();
     return () => { cancelled = true; };
