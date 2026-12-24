@@ -1046,18 +1046,30 @@ const allFeaturedPages: FeaturedPage[] = [...featuredPages, ...masterListPages];
 
 export default function CommunityPage() {
   const [pageSearch, setPageSearch] = useState("");
-  const [resolvedPages, setResolvedPages] = useState<Record<string, { name: string; image: string }>>({});
+  const [resolvedPages, setResolvedPages] = useState<Record<string, Partial<FeaturedPage>>>({});
   const [resolverStatus, setResolverStatus] = useState("Checking public Facebook Page details…");
 
   useEffect(() => {
     let cancelled = false;
-    const cacheKey = "sole-market-facebook-page-metadata-v5";
-    let cached: Record<string, { name: string; image: string }> = {};
+    const cacheKey = "sole-market-facebook-page-metadata-v6";
+    let cached: Record<string, Partial<FeaturedPage>> = {};
+    // Migrate earlier browser caches instead of hiding the Page details collected earlier.
+    for (const oldKey of [
+      "sole-market-facebook-page-metadata-v3",
+      "sole-market-facebook-page-metadata-v4",
+      "sole-market-facebook-page-metadata-v5",
+    ]) {
+      try {
+        const previous = JSON.parse(localStorage.getItem(oldKey) || "{}");
+        if (previous && typeof previous === "object" && !Array.isArray(previous)) {
+          cached = { ...cached, ...previous };
+        }
+      } catch {}
+    }
     try {
-      cached = JSON.parse(localStorage.getItem(cacheKey) || "{}");
-      if (cached && typeof cached === "object") setResolvedPages(cached);
-      else cached = {};
-    } catch { cached = {}; }
+      localStorage.setItem(cacheKey, JSON.stringify(cached));
+    } catch {}
+    setResolvedPages(cached);
     const pending = [...new Set(masterListPages.map((page) => page.url))].filter((url) => !cached[url]?.name || !cached[url]?.image);
     const run = async () => {
       let found = Object.keys(cached).length;
@@ -1071,10 +1083,14 @@ export default function CommunityPage() {
           });
           if (response.ok) {
             const data = await response.json();
-            const next: Record<string, { name: string; image: string }> = {};
+            const next: Record<string, Partial<FeaturedPage>> = {};
             for (const item of data.results ?? []) {
-              if (item?.ok && item.name) {
-                next[item.url] = { name: item.name, image: item.image || "" };
+              if (item?.ok && (item.name || item.image)) {
+                next[item.url] = {
+                  ...cached[item.url],
+                  ...(item.name ? { name: item.name } : {}),
+                  ...(item.image ? { image: item.image } : {}),
+                };
               }
             }
             if (Object.keys(next).length) {
@@ -1098,7 +1114,7 @@ export default function CommunityPage() {
 
   const displayedFeaturedPages = useMemo(() => allFeaturedPages.map((page) => {
     const resolved = resolvedPages[page.url];
-    return resolved ? { ...page, name: resolved.name, image: resolved.image || page.image } : page;
+    return resolved ? { ...page, ...resolved, name: resolved.name || page.name, image: resolved.image || page.image } : page;
   }), [resolvedPages]);
 
   const filteredFeaturedPages = useMemo<FeaturedPage[]>(() => {
