@@ -31,7 +31,7 @@ type VoiceSearchRecognition = {
   interimResults: boolean;
   maxAlternatives: number;
   onresult: ((event: VoiceSearchEvent) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((event: Event & { error?: string }) => void) | null;
   onstart: (() => void) | null;
   onend: (() => void) | null;
   start: () => void;
