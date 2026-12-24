@@ -1254,64 +1254,83 @@ export default function CommunityPage() {
           />
         </label>
         <p aria-live="polite" style={{ margin: "7px 2px 10px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
-        <div className="community-featured-track" style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-          gap: 10,
-          width: "100%",
-          padding: "2px 2px 12px",
-          boxSizing: "border-box"
-        }}>
-          {filteredFeaturedPages.map((page) => (
-            <article key={page.url} style={{
-              width: "100%",
-              minWidth: 0,
-              minHeight: 214,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              textAlign: "center",
-              background: "#fff",
-              border: "1px solid #e2e8f0",
-              borderRadius: 16,
-              padding: "13px 10px 11px",
-              boxSizing: "border-box",
-              scrollSnapAlign: "start",
-              boxShadow: "0 3px 12px rgba(15,23,42,.045)"
-            }}>
-              <img src={page.image} alt={page.name + " Facebook Page profile"} width={72} height={72} loading="lazy" style={{ width: 72, height: 72, borderRadius: "50%", objectFit: "cover", border: "1px solid #e2e8f0", background: "#fff" }} />
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4, minHeight: 34, marginTop: 8 }}>
-                <h3 style={{ color: "#111827", fontSize: 13, lineHeight: 1.2, fontWeight: 850, margin: 0 }}>{page.name}</h3>
-                {page.verified && <span title="Facebook verified badge shown on the supplied screenshot" aria-label="Facebook verified" style={{ color: "#1877F2", fontSize: 14, lineHeight: 1, fontWeight: 900 }}>✓</span>}
+        {Array.from({ length: Math.ceil(filteredFeaturedPages.length / 10) }, (_, rowIndex) => {
+          const rowPages = filteredFeaturedPages.slice(rowIndex * 10, rowIndex * 10 + 10);
+          const firstPageNumber = rowIndex * 10 + 1;
+          const lastPageNumber = rowIndex * 10 + rowPages.length;
+          return (
+            <div key={rowIndex} style={{ marginBottom: 18 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, margin: "2px 2px 9px" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#1877F2", color: "#fff", borderRadius: 999, padding: "7px 12px", fontSize: 12, fontWeight: 850, whiteSpace: "nowrap" }}>
+                  <span aria-hidden="true">f</span> Pages {firstPageNumber}–{lastPageNumber}
+                </span>
+                <span style={{ color: "#32134f", fontSize: 11, fontWeight: 800, whiteSpace: "nowrap" }}>Swipe left or right →</span>
               </div>
-              <p style={{ color: "#64748b", fontSize: 11, margin: "2px 0 4px" }}>{page.category}</p>
-              {typeof page.location === "string" && page.location.length > 0 && <p style={{ color: "#64748b", fontSize: 10, margin: "0 0 3px" }}>{page.location}</p>}
-              <p style={{ color: "#475569", fontSize: 11, fontWeight: 750, margin: "0 0 10px" }}>{page.followers}</p>
-              <a href={page.url} target="_blank" rel="noopener noreferrer" style={{
+              <div className="community-featured-track" style={{
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 5,
+                gap: 10,
+                overflowX: "auto",
+                overflowY: "hidden",
                 width: "100%",
-                marginTop: "auto",
+                padding: "2px 2px 12px",
                 boxSizing: "border-box",
-                border: "1px solid #1877F2",
-                borderRadius: 9,
-                background: "#1877F2",
-                color: "#fff",
-                padding: "8px 5px",
-                fontSize: 10,
-                lineHeight: 1.2,
-                fontWeight: 850,
-                textDecoration: "none",
-                whiteSpace: "nowrap"
+                scrollSnapType: "x mandatory",
+                WebkitOverflowScrolling: "touch"
               }}>
-                <span aria-hidden="true" style={{ display: "inline-grid", placeItems: "center", width: 15, height: 15, borderRadius: "50%", background: "#1877F2", color: "#fff", fontSize: 11, fontWeight: 900 }}>f</span>
-                Follow on Facebook
-              </a>
-            </article>
-          ))}
-        </div>
+                {rowPages.map((page) => (
+                  <article key={page.url} style={{
+                    flex: "0 0 142px",
+                    width: 142,
+                    minWidth: 142,
+                    minHeight: 214,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    textAlign: "center",
+                    background: "#fff",
+                    border: "1px solid #e2e8f0",
+                    borderRadius: 16,
+                    padding: "13px 10px 11px",
+                    boxSizing: "border-box",
+                    scrollSnapAlign: "start",
+                    boxShadow: "0 3px 12px rgba(15,23,42,.045)"
+                  }}>
+                    <img src={page.image} alt={page.name + " Facebook Page profile"} width={72} height={72} loading="lazy" style={{ width: 72, height: 72, borderRadius: "50%", objectFit: "cover", border: "1px solid #e2e8f0", background: "#fff" }} />
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4, minHeight: 34, marginTop: 8 }}>
+                      <h3 style={{ color: "#111827", fontSize: 13, lineHeight: 1.2, fontWeight: 850, margin: 0 }}>{page.name}</h3>
+                      {page.verified && <span title="Facebook verified badge shown on the supplied screenshot" aria-label="Facebook verified" style={{ color: "#1877F2", fontSize: 14, lineHeight: 1, fontWeight: 900 }}>✓</span>}
+                    </div>
+                    <p style={{ color: "#64748b", fontSize: 11, margin: "2px 0 4px" }}>{page.category}</p>
+                    {typeof page.location === "string" && page.location.length > 0 && <p style={{ color: "#64748b", fontSize: 10, margin: "0 0 3px" }}>{page.location}</p>}
+                    <p style={{ color: "#475569", fontSize: 11, fontWeight: 750, margin: "0 0 10px" }}>{page.followers}</p>
+                    <a href={page.url} target="_blank" rel="noopener noreferrer" style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 5,
+                      width: "100%",
+                      marginTop: "auto",
+                      boxSizing: "border-box",
+                      border: "1px solid #1877F2",
+                      borderRadius: 9,
+                      background: "#1877F2",
+                      color: "#fff",
+                      padding: "8px 5px",
+                      fontSize: 10,
+                      lineHeight: 1.2,
+                      fontWeight: 850,
+                      textDecoration: "none",
+                      whiteSpace: "nowrap"
+                    }}>
+                      <span aria-hidden="true" style={{ display: "inline-grid", placeItems: "center", width: 15, height: 15, borderRadius: "50%", background: "#1877F2", color: "#fff", fontSize: 11, fontWeight: 900 }}>f</span>
+                      Follow on Facebook
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </div>
+          );
+        })}
         {filteredFeaturedPages.length === 0 && (
           <p role="status" style={{ margin: "12px 2px", color: "#64748b", fontSize: 13 }}>No Facebook Pages found. Try another Page name or location.</p>
         )}
