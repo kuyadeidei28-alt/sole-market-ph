@@ -1314,8 +1314,7 @@ export default function CommunityPage() {
                       textDecoration: "none",
                       whiteSpace: "nowrap"
                     }}>
-                      <span aria-hidden="true" style={{ display: "inline-grid", placeItems: "center", width: 15, height: 15, borderRadius: "50%", background: "#1877F2", color: "#fff", fontSize: 11, fontWeight: 900 }}>f</span>
-                      Follow on Facebook
+                      View Store
                     </a>
                   </article>
                 ))}
