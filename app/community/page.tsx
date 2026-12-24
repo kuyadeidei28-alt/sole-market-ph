@@ -1178,17 +1178,45 @@ export default function CommunityPage() {
           </div>
         </div>
         <p style={{ color: "#64748b", fontSize: 13, lineHeight: 1.45, margin: "0 0 13px" }}>Discover trusted sneaker stores in your area. Connect with sellers, explore their collections, and visit stores near you.</p>
-        <label htmlFor="featured-pages-search" style={{ display: "block", margin: "0 0 12px" }}>
-          <span style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>Search Facebook Pages by name or location</span>
+        <div style={{ position: "relative", display: "flex", alignItems: "center", margin: "0 0 12px", width: "100%" }}>
+          <label htmlFor="featured-pages-search" style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>Search stores, pages, or locations</label>
           <input
             id="featured-pages-search"
             type="search"
             value={pageSearch}
             onChange={(event) => setPageSearch(event.target.value)}
-            placeholder="Search Facebook Page or location..."
-            style={{ width: "100%", height: 46, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 12, padding: "0 15px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
+            placeholder="Search stores, pages, or locations..."
+            style={{ width: "100%", height: 52, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 14, padding: "0 62px 0 15px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
           />
-        </label>
+          <button
+            type="button"
+            aria-label="Search by voice"
+            title="Search by voice"
+            onClick={() => {
+              const SpeechRecognitionApi = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+              if (!SpeechRecognitionApi) {
+                setResolverStatus("Voice search is not supported in this browser. Please type your search.");
+                return;
+              }
+              const recognition = new SpeechRecognitionApi();
+              recognition.lang = "en-PH";
+              recognition.interimResults = false;
+              recognition.maxAlternatives = 1;
+              recognition.onresult = (event: any) => {
+                const transcript = event.results?.[0]?.[0]?.transcript;
+                if (transcript) setPageSearch(transcript);
+              };
+              recognition.onerror = () => setResolverStatus("Voice search couldn't start. Please try again or type your search.");
+              recognition.start();
+            }}
+            style={{ position: "absolute", right: 7, top: 7, width: 38, height: 38, display: "grid", placeItems: "center", border: 0, borderLeft: "1px solid #e2e8f0", paddingLeft: 8, background: "transparent", color: "#1877F2", cursor: "pointer" }}
+          >
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="12" rx="3" />
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" />
+            </svg>
+          </button>
+        </div>
         <p aria-live="polite" style={{ margin: "7px 2px 10px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
         {Array.from({ length: Math.ceil(filteredFeaturedPages.length / 10) }, (_, rowIndex) => {
           const rowPages = filteredFeaturedPages.slice(rowIndex * 10, rowIndex * 10 + 10);
