@@ -1051,7 +1051,7 @@ export default function CommunityPage() {
 
   useEffect(() => {
     let cancelled = false;
-    const cacheKey = "sole-market-facebook-page-metadata-v4";
+    const cacheKey = "sole-market-facebook-page-metadata-v5";
     let cached: Record<string, { name: string; image: string }> = {};
     try {
       cached = JSON.parse(localStorage.getItem(cacheKey) || "{}");
