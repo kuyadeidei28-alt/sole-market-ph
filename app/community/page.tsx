@@ -37,16 +37,1018 @@ const featuredPages = [
   { name: "POM KICKS", category: "Footwear Store", followers: "1.1K followers", image: "/featured-pages/pom-kicks.jpg", url: "https://www.facebook.com/share/1E5zi2y23R/", verified: false },
 ];
 
-
-
+// Imported from the SOLE MARKET PH Facebook Pages Master List.
+// Names, locations, profile photos and follower counts remain pending manual verification.
+const masterListPages = [
+  {
+    "name": "Facebook Page 001",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1HruDXTg3f/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 002",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1DeAoXSrq6/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 003",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1ABgWeVhmV/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 004",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1Fc64TT4vc/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 005",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1KK8roxFSs/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 006",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1A4LDeVzQq/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 007",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1FNQBqVFVa/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 008",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1M6WVBiG1G/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 009",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1FU7LHByhM/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 010",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1dYZrdNZvp/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 011",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1A5JBuRTyo/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 012",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1F3vgiYiF2/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 013",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1BseQhu4MS/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 014",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1ChdUt9Lqz/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 015",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AKfSFU7sp/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 016",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1HKGABkbju/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 017",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1EdjDFRENY/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 018",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1QDYUwQxjF/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 019",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1F7Zp5obPP/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 020",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1KyYpubfTn/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 021",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/154YyVZagHk/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 022",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1D35GReruC/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 023",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1DYruZFMKg/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 024",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AQFHa4Rzt/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 025",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1CcM2y8opC/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 026",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1CKbp5bfbi/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 027",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1D5uA64ux6/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 028",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1ZP16V2ghg/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 029",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1QzjiVthMT/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 030",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1LFfbhNMYW/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 031",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1CxTyLw5M6/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 032",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1CyxEiSGpq/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 033",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1EqgPrBmjf/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 034",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1dEMSxSraC/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 035",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/19YEFaBWLw/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 036",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1DrpdNbnzw/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 037",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1DudnM5a3J/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 038",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/18vwu5H1WN/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 039",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/19ofFE92Sy/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 040",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1FXisqTHFX/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 041",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1JsjMx2RxG/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 042",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AQPbM3cYk/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 043",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1ECwNTxSjD/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 044",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1FE4tqwpPu/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 045",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1KFBbKQB3Y/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 046",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1EJ17KZRrj/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 047",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1A1JcbvJji/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 048",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AauPR34RD/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 049",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1FYkhZjPsx/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 050",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1EinYKfnYb/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 051",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AMGvDNRTi/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 052",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1HvLM3Ma98/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 053",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AcipX1g5r/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 054",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1D4yVtWQsi/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 055",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1EknNECZdQ/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 056",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AdUD6YRsC/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 057",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1DE968bR3Z/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 058",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1D2LtpmbWL/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 059",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1FVzewGp8F/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 060",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1BYZLAJQ1i/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 061",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1EMJ1ZTf6N/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 062",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1NFBJWxJ3f/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 063",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1Ph62KA3w1/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 064",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1CuZQ2SJg8/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 065",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1CoxxJL3d7/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 066",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/19gNbDhKnW/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 067",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1CNir3GAWS/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 068",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/196HuBjDGa/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 069",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1G7FiM9BVk/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 070",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1ScRToWmZ3/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 071",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1APzzAn1dE/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 072",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1FZWvyPmxS/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 073",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1RFhNvEPwa/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 074",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1GAyEcSmC3/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 075",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1LeC8Vn9p7/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 076",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1NEJvVJZaP/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 077",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1FEu4sLQc2/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 078",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1bH3a7Q9cM/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 079",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/19CjZmUpkT/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 080",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1E3FQp2MNA/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 081",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AjGESjkiT/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 082",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/19GN58GiFb/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 083",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1BVTtk3yL9/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 084",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1Mmf2xgLoe/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 085",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1KAHX4pEWy/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 086",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1TKXfzYAor/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 087",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1Frd258Pyg/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 088",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/154rXat2YF4/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 089",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1A1LBSLDDg/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 090",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1C4sTn5oF7/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 091",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1DivQsiadn/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 092",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/195f95neb9/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 093",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1MUFGPV33x/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 094",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AVrGRGGPC/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 095",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AN5GtDTBb/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 096",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1APbC2jYk2/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 097",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1EPq4x3pBp/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 098",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AEpYNR8Pc/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 099",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1JHhEBaLa5/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 100",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1A7MEokJxv/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 101",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1LXebb3k1B/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 102",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1FVfrhL4Q7/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 103",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1KeLQxFodK/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 104",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1ENczibE2p/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 105",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1AVrmbjpQP/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 106",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1Evaukqcp3/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 107",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1Cn4FQF3F4/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 108",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/18wPoBw4pG/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 109",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/155EMyAZupW/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 110",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1dWZqJgPi1/",
+    "verified": false
+  },
+  {
+    "name": "Facebook Page 111",
+    "category": "Facebook Page",
+    "followers": "Details pending",
+    "location": "Location pending",
+    "image": "/sole-market-logo.svg",
+    "url": "https://www.facebook.com/share/1Fbj2FTpP2/",
+    "verified": false
+  }
+];
+const allFeaturedPages = [...featuredPages, ...masterListPages];
 
 export default function CommunityPage() {
   const [pageSearch, setPageSearch] = useState("");
   const filteredFeaturedPages = useMemo(() => {
     const query = pageSearch.trim().toLocaleLowerCase();
-    if (!query) return featuredPages;
-    return featuredPages.filter((page) =>
-      [page.name, page.category, (page as typeof page & { location?: string }).location ?? ""]
+    if (!query) return allFeaturedPages;
+    return allFeaturedPages.filter((page) =>
+      [page.name, page.category, (page as typeof page & { location?: string }).location ?? "", page.url]
         .join(" ")
         .toLocaleLowerCase()
         .includes(query)
@@ -188,7 +1190,7 @@ export default function CommunityPage() {
           WebkitOverflowScrolling: "touch"
         }}>
           {filteredFeaturedPages.map((page) => (
-            <article key={page.name} style={{
+            <article key={page.url} style={{
               flex: "0 0 158px",
               minWidth: 0,
               minHeight: 214,
@@ -210,6 +1212,7 @@ export default function CommunityPage() {
                 {page.verified && <span title="Facebook verified badge shown on the supplied screenshot" aria-label="Facebook verified" style={{ color: "#1877F2", fontSize: 14, lineHeight: 1, fontWeight: 900 }}>✓</span>}
               </div>
               <p style={{ color: "#64748b", fontSize: 11, margin: "2px 0 4px" }}>{page.category}</p>
+              {"location" in page && page.location && <p style={{ color: "#64748b", fontSize: 10, margin: "0 0 3px" }}>{page.location}</p>}
               <p style={{ color: "#475569", fontSize: 11, fontWeight: 750, margin: "0 0 10px" }}>{page.followers}</p>
               <a href={page.url} target="_blank" rel="noopener noreferrer" style={{
                 display: "flex",
