@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
 
@@ -1064,6 +1064,7 @@ const allFeaturedPages: FeaturedPage[] = [...featuredPages, ...masterListPages];
 export default function CommunityPage() {
   const [pageSearch, setPageSearch] = useState("");
   const [isVoiceSearching, setIsVoiceSearching] = useState(false);
+  const voiceRecognitionRef = useRef<VoiceSearchRecognition | null>(null);
   const [resolvedPages, setResolvedPages] = useState<Record<string, Partial<FeaturedPage>>>({});
   const [resolverStatus, setResolverStatus] = useState("Checking public Facebook Page details…");
 
@@ -1214,25 +1215,54 @@ export default function CommunityPage() {
               const speechWindow = window as VoiceSearchWindow;
               const SpeechRecognitionApi = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
               if (!SpeechRecognitionApi) {
-                setResolverStatus("Voice search is not supported in this browser. Please type your search.");
+                setResolverStatus("Voice search is unavailable in this browser. Open this page in Chrome and allow microphone access, or type your search.");
                 return;
               }
-              if (isVoiceSearching) return;
-              const recognition = new SpeechRecognitionApi();
-              recognition.lang = "en-PH";
-              recognition.interimResults = false;
-              recognition.maxAlternatives = 1;
-              recognition.onstart = () => setIsVoiceSearching(true);
-              recognition.onend = () => setIsVoiceSearching(false);
-              recognition.onresult = (event: VoiceSearchEvent) => {
-                const transcript = event.results?.[0]?.[0]?.transcript;
-                if (transcript) setPageSearch(transcript);
-              };
-              recognition.onerror = () => {
+              if (isVoiceSearching) {
+                voiceRecognitionRef.current?.stop();
+                return;
+              }
+              try {
+                const recognition = new SpeechRecognitionApi();
+                voiceRecognitionRef.current = recognition;
+                recognition.lang = "en-US";
+                recognition.interimResults = true;
+                recognition.maxAlternatives = 1;
+                recognition.onstart = () => {
+                  setIsVoiceSearching(true);
+                  setResolverStatus("Listening… say a store name or location.");
+                };
+                recognition.onend = () => {
+                  setIsVoiceSearching(false);
+                  voiceRecognitionRef.current = null;
+                };
+                recognition.onresult = (event: VoiceSearchEvent) => {
+                  const results = event.results;
+                  const lastResult = results?.[results.length - 1];
+                  const transcript = lastResult?.[0]?.transcript?.trim();
+                  if (transcript) {
+                    setPageSearch(transcript);
+                    if (lastResult?.[0]) setResolverStatus("Searching for: " + transcript);
+                  }
+                };
+                recognition.onerror = (event: Event & { error?: string }) => {
+                  setIsVoiceSearching(false);
+                  voiceRecognitionRef.current = null;
+                  const message = event.error === "not-allowed" || event.error === "service-not-allowed"
+                    ? "Microphone access is blocked. Allow microphone permission in your browser settings, then try again."
+                    : event.error === "no-speech"
+                      ? "No speech detected. Tap the mic and try speaking again."
+                      : event.error === "network"
+                        ? "Voice service connection failed. Check your internet connection and try again."
+                        : "Voice search couldn't start. Open this page in Chrome, allow microphone access, or type your search.";
+                  setResolverStatus(message);
+                };
+                recognition.start();
+              } catch {
                 setIsVoiceSearching(false);
-                setResolverStatus("Voice search couldn't start. Please try again or type your search.");
-              };
-              recognition.start();
+                voiceRecognitionRef.current = null;
+                setResolverStatus("Couldn't start the microphone. Please allow microphone access and try again.");
+              }
             }}
             style={{ position: "absolute", right: 7, top: 7, width: 38, height: 38, display: "grid", placeItems: "center", border: 0, borderLeft: "1px solid #e2e8f0", paddingLeft: 8, background: isVoiceSearching ? "rgba(239,68,68,.10)" : "transparent", color: isVoiceSearching ? "#ef4444" : "#1877F2", cursor: isVoiceSearching ? "default" : "pointer", borderRadius: 10, animation: isVoiceSearching ? "communityMicPulse 1s ease-in-out infinite" : "none" }}
           >
