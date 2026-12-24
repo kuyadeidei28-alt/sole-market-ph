@@ -3,6 +3,23 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+function decodeEntities(value: string) {
+  return value
+    .replace(/&#x([0-9a-f]+);?/gi, (_, hex: string) => {
+      const code = Number.parseInt(hex, 16);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : "";
+    })
+    .replace(/&#([0-9]+);?/g, (_, dec: string) => {
+      const code = Number.parseInt(dec, 10);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : "";
+    })
+    .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'").replace(/&#39;/gi, "'")
+    .replace(/&rsquo;/gi, "’").replace(/&lsquo;/gi, "‘")
+    .replace(/&rdquo;/gi, "”").replace(/&ldquo;/gi, "“")
+    .replace(/&nbsp;/gi, " ");
+}
+
 function readMeta(html: string, key: string) {
   const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const patterns = [
@@ -11,7 +28,7 @@ function readMeta(html: string, key: string) {
   ];
   for (const pattern of patterns) {
     const match = html.match(pattern);
-    if (match?.[1]) return match[1].replace(/&amp;/g, "&").replace(/&#039;/g, "'").replace(/&quot;/g, '"').trim();
+    if (match?.[1]) return decodeEntities(match[1]).trim();
   }
   return "";
 }
