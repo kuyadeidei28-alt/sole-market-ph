@@ -2,8 +2,26 @@
 
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
+
+type EssentialsVoiceResult = { transcript?: string };
+type EssentialsVoiceEvent = Event & { results?: ArrayLike<ArrayLike<EssentialsVoiceResult>> };
+type EssentialsVoiceRecognition = {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((event: EssentialsVoiceEvent) => void) | null;
+  onerror: ((event: Event & { error?: string }) => void) | null;
+  onstart: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+type EssentialsVoiceWindow = Window & {
+  SpeechRecognition?: new () => EssentialsVoiceRecognition;
+  webkitSpeechRecognition?: new () => EssentialsVoiceRecognition;
+};
 
 const categories = [
   {
@@ -45,7 +63,7 @@ const categories = [
 ];
 
 export default function ApparelPage() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);\n  const [essentialsSearch, setEssentialsSearch] = useState("");\n  const [isVoiceSearching, setIsVoiceSearching] = useState(false);\n  const [voiceStatus, setVoiceStatus] = useState("");\n  const voiceRecognitionRef = useRef<EssentialsVoiceRecognition | null>(null);\n  const filteredCategories = categories.filter((category) => `${category.title} ${category.subtitle}`.toLowerCase().includes(essentialsSearch.trim().toLowerCase()));
   useEffect(() => {
     let active = true;
     const loadAuth = async () => { if (!supabase) return; const { data } = await supabase.auth.getUser(); if (active) setIsLoggedIn(!!data.user); };
@@ -100,8 +118,88 @@ export default function ApparelPage() {
           <p>From training days to everyday fits, discover more essentials from the SOLE MARKET PH community.</p>
         </section>
 
+        <section aria-label="Search essentials categories" style={{ margin: "0 0 22px" }}>
+          <div style={{ position: "relative", display: "flex", alignItems: "center", margin: "0 0 12px", width: "100%" }}>
+            <label htmlFor="essentials-search" style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>Search essentials categories</label>
+            <input
+              id="essentials-search"
+              type="search"
+              value={essentialsSearch}
+              onChange={(event) => setEssentialsSearch(event.target.value)}
+              placeholder="Search stores, pages, or locations..."
+              style={{ width: "100%", height: 52, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 14, padding: "0 62px 0 15px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
+            />
+            <button
+              type="button"
+              aria-label={isVoiceSearching ? "Stop voice search" : "Search by voice"}
+              title={isVoiceSearching ? "Listening — tap to stop" : "Search by voice"}
+              onClick={() => {
+                const speechWindow = window as EssentialsVoiceWindow;
+                const SpeechRecognitionApi = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
+                if (!SpeechRecognitionApi) {
+                  setVoiceStatus("Voice search is unavailable in this browser. Open this page in Chrome and allow microphone access, or type your search.");
+                  return;
+                }
+                if (isVoiceSearching) {
+                  voiceRecognitionRef.current?.stop();
+                  return;
+                }
+                try {
+                  const recognition = new SpeechRecognitionApi();
+                  voiceRecognitionRef.current = recognition;
+                  recognition.lang = "en-US";
+                  recognition.interimResults = true;
+                  recognition.maxAlternatives = 1;
+                  recognition.onstart = () => {
+                    setIsVoiceSearching(true);
+                    setVoiceStatus("Listening… say a category, item, or type of gear.");
+                  };
+                  recognition.onend = () => {
+                    setIsVoiceSearching(false);
+                    voiceRecognitionRef.current = null;
+                  };
+                  recognition.onresult = (event: EssentialsVoiceEvent) => {
+                    const results = event.results;
+                    const lastResult = results?.[results.length - 1];
+                    const transcript = lastResult?.[0]?.transcript?.trim();
+                    if (transcript) {
+                      setEssentialsSearch(transcript);
+                      setVoiceStatus("Searching for: " + transcript);
+                    }
+                  };
+                  recognition.onerror = (event: Event & { error?: string }) => {
+                    setIsVoiceSearching(false);
+                    voiceRecognitionRef.current = null;
+                    setVoiceStatus(event.error === "not-allowed" || event.error === "service-not-allowed"
+                      ? "Microphone access is blocked. Allow microphone permission in your browser settings, then try again."
+                      : event.error === "no-speech"
+                        ? "No speech detected. Tap the mic and try speaking again."
+                        : event.error === "network"
+                          ? "Voice service connection failed. Check your internet connection and try again."
+                          : "Voice search couldn't start. Open this page in Chrome, allow microphone access, or type your search.");
+                  };
+                  recognition.start();
+                } catch {
+                  setIsVoiceSearching(false);
+                  voiceRecognitionRef.current = null;
+                  setVoiceStatus("Couldn't start the microphone. Please allow microphone access and try again.");
+                }
+              }}
+              style={{ position: "absolute", right: 7, top: 7, width: 38, height: 38, display: "grid", placeItems: "center", border: 0, borderLeft: "1px solid #e2e8f0", paddingLeft: 8, background: isVoiceSearching ? "rgba(239,68,68,.10)" : "transparent", color: isVoiceSearching ? "#ef4444" : "#1877F2", cursor: "pointer", borderRadius: 10, animation: isVoiceSearching ? "essentialsMicPulse 1s ease-in-out infinite" : "none" }}
+            >
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="12" rx="3" />
+                <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" />
+              </svg>
+            </button>
+            {isVoiceSearching && <style>{'@keyframes essentialsMicPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,.35); } 50% { transform: scale(1.12); box-shadow: 0 0 0 7px rgba(239,68,68,0); } }'}</style>}
+          </div>
+          <p aria-live="polite" style={{ margin: "7px 2px 10px", color: "#64748b", fontSize: 11 }}>{voiceStatus}</p>
+          <p style={{ margin: "0 2px", color: "#64748b", fontSize: 12 }}>{filteredCategories.length} {filteredCategories.length === 1 ? "Category Found" : "Categories Found"}</p>
+        </section>
+
         <section className="apparel-category-grid" aria-label="Essentials categories">
-          {categories.map((category) => (
+          {filteredCategories.map((category) => (
             <article className="apparel-category-card" key={category.title}>
               <div className="apparel-category-image" style={{ backgroundImage: `url("${category.image}")` }}>
                 <span className="apparel-category-number">{category.tag}</span>
