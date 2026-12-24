@@ -1,3 +1,6 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
 
@@ -38,6 +41,18 @@ const featuredPages = [
 
 
 export default function CommunityPage() {
+  const [pageSearch, setPageSearch] = useState("");
+  const filteredFeaturedPages = useMemo(() => {
+    const query = pageSearch.trim().toLocaleLowerCase();
+    if (!query) return featuredPages;
+    return featuredPages.filter((page) =>
+      [page.name, page.category, (page as typeof page & { location?: string }).location ?? ""]
+        .join(" ")
+        .toLocaleLowerCase()
+        .includes(query)
+    );
+  }, [pageSearch]);
+
   return (
     <>
     <header className="site-header community-site-header">
@@ -153,6 +168,17 @@ export default function CommunityPage() {
           <span style={{ color: "#32134f", fontSize: 11, fontWeight: 800, whiteSpace: "nowrap" }}>Swipe to explore →</span>
         </div>
         <p style={{ color: "#64748b", fontSize: 13, lineHeight: 1.45, margin: "0 0 13px" }}>Follow featured footwear pages for updates, new arrivals, and deals.</p>
+        <label htmlFor="featured-pages-search" style={{ display: "block", margin: "0 0 12px" }}>
+          <span style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>Search Facebook Pages by name or location</span>
+          <input
+            id="featured-pages-search"
+            type="search"
+            value={pageSearch}
+            onChange={(event) => setPageSearch(event.target.value)}
+            placeholder="Search Facebook Page or location..."
+            style={{ width: "100%", height: 46, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 12, padding: "0 15px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
+          />
+        </label>
         <div className="community-featured-track" style={{
           display: "flex",
           gap: 10,
@@ -161,7 +187,7 @@ export default function CommunityPage() {
           scrollSnapType: "x mandatory",
           WebkitOverflowScrolling: "touch"
         }}>
-          {featuredPages.map((page) => (
+          {filteredFeaturedPages.map((page) => (
             <article key={page.name} style={{
               flex: "0 0 158px",
               minWidth: 0,
@@ -210,6 +236,9 @@ export default function CommunityPage() {
             </article>
           ))}
         </div>
+        {filteredFeaturedPages.length === 0 && (
+          <p role="status" style={{ margin: "12px 2px", color: "#64748b", fontSize: 13 }}>No Facebook Pages found. Try another Page name or location.</p>
+        )}
       </section>
 
       <section aria-label="SOLE HYPE Discussions coming soon" className="community-coming-soon-card" style={{
