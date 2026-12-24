@@ -1174,10 +1174,10 @@ export default function CommunityPage() {
       <section id="featured-facebook-pages" aria-labelledby="featured-facebook-pages-title" style={{ marginBottom: 28 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 12, marginBottom: 8 }}>
           <div style={{ minWidth: 0 }}>
-            <h2 id="featured-facebook-pages-title" style={{ fontSize: 21, fontWeight: 850, color: "#111827", margin: "7px 0 0" }}>Follow Sneaker Stores</h2>
+            <h2 id="featured-facebook-pages-title" style={{ fontSize: 21, fontWeight: 850, color: "#111827", margin: "7px 0 0" }}>Discover Sneaker Stores Near You</h2>
           </div>
         </div>
-        <p style={{ color: "#64748b", fontSize: 13, lineHeight: 1.45, margin: "0 0 13px" }}>Follow featured footwear pages for updates, new arrivals, and deals.</p>
+        <p style={{ color: "#64748b", fontSize: 13, lineHeight: 1.45, margin: "0 0 13px" }}>Discover trusted sneaker stores in your area. Connect with sellers, explore their collections, and visit stores near you.</p>
         <label htmlFor="featured-pages-search" style={{ display: "block", margin: "0 0 12px" }}>
           <span style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>Search Facebook Pages by name or location</span>
           <input
