@@ -1256,16 +1256,8 @@ export default function CommunityPage() {
         <p aria-live="polite" style={{ margin: "7px 2px 10px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
         {Array.from({ length: Math.ceil(filteredFeaturedPages.length / 10) }, (_, rowIndex) => {
           const rowPages = filteredFeaturedPages.slice(rowIndex * 10, rowIndex * 10 + 10);
-          const firstPageNumber = rowIndex * 10 + 1;
-          const lastPageNumber = rowIndex * 10 + rowPages.length;
           return (
             <div key={rowIndex} style={{ marginBottom: 18 }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, margin: "2px 2px 9px" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#1877F2", color: "#fff", borderRadius: 999, padding: "7px 12px", fontSize: 12, fontWeight: 850, whiteSpace: "nowrap" }}>
-                  <span aria-hidden="true">f</span> Pages {firstPageNumber}–{lastPageNumber}
-                </span>
-                <span style={{ color: "#32134f", fontSize: 11, fontWeight: 800, whiteSpace: "nowrap" }}>Swipe left or right →</span>
-              </div>
               <div className="community-featured-track" style={{
                 display: "flex",
                 gap: 10,
