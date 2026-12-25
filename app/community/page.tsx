@@ -62,7 +62,7 @@ const featuredPages: FeaturedPage[] = [
 const masterListPages: FeaturedPage[] = [
   {
     "name": "Facebook Page 001",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -71,7 +71,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 002",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -80,7 +80,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 003",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -89,7 +89,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 004",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -98,7 +98,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 005",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -107,7 +107,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 006",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -116,7 +116,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 007",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -125,7 +125,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 008",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -134,7 +134,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 009",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -143,7 +143,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 010",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -152,7 +152,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 011",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -161,7 +161,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 012",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -170,7 +170,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 013",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -179,7 +179,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 014",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -188,7 +188,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 015",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -197,7 +197,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 016",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -206,7 +206,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 017",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -215,7 +215,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 018",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -224,7 +224,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 019",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -233,7 +233,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 020",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -242,7 +242,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 021",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -251,7 +251,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 022",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -260,7 +260,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 023",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -269,7 +269,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 024",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -278,7 +278,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 025",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -287,7 +287,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 026",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -296,7 +296,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 027",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -305,7 +305,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 028",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -314,7 +314,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 029",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -323,7 +323,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 030",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -332,7 +332,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 031",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -341,7 +341,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 032",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -350,7 +350,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 033",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -359,7 +359,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 034",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -368,7 +368,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 035",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -377,7 +377,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 036",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -386,7 +386,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 037",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -395,7 +395,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 038",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -404,7 +404,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 039",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -413,7 +413,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 040",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -422,7 +422,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 041",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -431,7 +431,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 042",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -440,7 +440,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 043",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -449,7 +449,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 044",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -458,7 +458,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 045",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -467,7 +467,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 046",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -476,7 +476,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 047",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -485,7 +485,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 048",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -494,7 +494,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 049",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -503,7 +503,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 050",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -512,7 +512,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 051",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -521,7 +521,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 052",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -530,7 +530,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 053",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -539,7 +539,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 054",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -548,7 +548,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 055",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -557,7 +557,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 056",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -566,7 +566,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 057",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -575,7 +575,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 058",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -584,7 +584,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 059",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -593,7 +593,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 060",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -602,7 +602,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 061",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -611,7 +611,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 062",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -620,7 +620,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 063",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -629,7 +629,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 064",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -638,7 +638,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 065",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -647,7 +647,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 066",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -656,7 +656,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 067",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -665,7 +665,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 068",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -674,7 +674,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 069",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -683,7 +683,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 070",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -692,7 +692,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 071",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -701,7 +701,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 072",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -710,7 +710,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 073",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -719,7 +719,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 074",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -728,7 +728,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 075",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -737,7 +737,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 076",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -746,7 +746,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 077",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -755,7 +755,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 078",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -764,7 +764,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 079",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -773,7 +773,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 080",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -782,7 +782,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 081",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -791,7 +791,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 082",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -800,7 +800,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 083",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -809,7 +809,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 084",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -818,7 +818,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 085",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -827,7 +827,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 086",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -836,7 +836,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 087",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -845,7 +845,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 088",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -854,7 +854,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 089",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -863,7 +863,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 090",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -872,7 +872,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 091",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -881,7 +881,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 092",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -890,7 +890,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 093",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -899,7 +899,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 094",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -908,7 +908,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 095",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -917,7 +917,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 096",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -926,7 +926,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 097",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -935,7 +935,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 098",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -944,7 +944,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 099",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -953,7 +953,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 100",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -962,7 +962,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 101",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -971,7 +971,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 102",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -980,7 +980,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 103",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -989,7 +989,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 104",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -998,7 +998,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 105",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -1007,7 +1007,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 106",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -1016,7 +1016,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 107",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -1025,7 +1025,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 108",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -1034,7 +1034,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 109",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -1043,7 +1043,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 110",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -1052,7 +1052,7 @@ const masterListPages: FeaturedPage[] = [
   },
   {
     "name": "Facebook Page 111",
-    "category": "Facebook Page",
+    "category": "Footwear Store",
     "followers": "Details pending",
     "location": "Location pending",
     "image": "/sole-market-logo.svg",
@@ -1243,8 +1243,8 @@ export default function CommunityPage() {
                 {page.name}
                 {page.verified && <span title="Facebook verified" aria-label="Facebook verified" style={{ color: "#1877F2", fontSize: 13, marginLeft: 3 }}>✓</span>}
               </h3>
-              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 999, padding: "5px 8px", background: "#fff0a8", color: "#111827", fontSize: 10, lineHeight: 1.2, fontWeight: 850, minHeight: 22, maxWidth: "100%", boxSizing: "border-box" }}>{page.category && page.category !== "Facebook Page" ? page.category : "Category pending"}</span>
-              <p style={{ color: "#374151", fontSize: 11, lineHeight: 1.3, margin: "8px 0 3px", minHeight: 15, overflowWrap: "anywhere" }}>{page.location && !/pending/i.test(page.location) ? "⌖ " + page.location : "⌖ Location pending"}</p>
+              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 999, padding: "5px 8px", background: "#fff0a8", color: "#111827", fontSize: 10, lineHeight: 1.2, fontWeight: 850, minHeight: 22, maxWidth: "100%", boxSizing: "border-box" }}>{page.category && page.category !== "Facebook Page" ? page.category : "Footwear Store"}</span>
+              <p style={{ color: "#374151", fontSize: 11, lineHeight: 1.3, margin: "8px 0 3px", minHeight: 15, overflowWrap: "anywhere" }}>{page.location && !/pending/i.test(page.location) ? "⌖ " + page.location : "⌖ No public location"}</p>
               <p style={{ color: "#374151", fontSize: 11, lineHeight: 1.3, margin: "2px 0 10px", minHeight: 15, overflowWrap: "anywhere" }}>{page.phone ? "☎ " + page.phone : "☎ No public number"}</p>
               <a href={page.url} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, width: "100%", marginTop: "auto", boxSizing: "border-box", border: "1px solid #0866e8", borderRadius: 10, background: "#0866e8", color: "#fff", padding: "9px 5px", fontSize: 11, lineHeight: 1.2, fontWeight: 850, textDecoration: "none", whiteSpace: "nowrap" }}>
                 View Store ↗
