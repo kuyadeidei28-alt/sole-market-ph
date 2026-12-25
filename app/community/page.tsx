@@ -1137,10 +1137,28 @@ export default function CommunityPage() {
     return () => { cancelled = true; };
   }, []);
 
-  const displayedFeaturedPages = useMemo(() => allFeaturedPages.map((page) => {
-    const resolved = resolvedPages[page.url];
-    return resolved ? { ...page, ...resolved, name: resolved.name || page.name, image: resolved.image || page.image } : page;
-  }), [resolvedPages]);
+  const displayedFeaturedPages = useMemo(() => {
+    const publicDetailsByName: Record<string, Partial<FeaturedPage>> = {
+      "Kicks 'N Things | Carmona": { location: "Mabuhay, Carmona, Cavite", phone: "0976 486 9640" },
+      "Kicks 'N Things": { location: "Mabuhay, Carmona, Cavite", phone: "0976 486 9640" },
+      "igotshoe.ph | Mandaluyong": { location: "Mandaluyong City" },
+      "igotshoe.ph": { location: "Mandaluyong City" },
+      "Sneaker_emss | Mandaluyong": { location: "F. Martinez Avenue, Mandaluyong City" },
+      "Sneaker_emss": { location: "F. Martinez Avenue, Mandaluyong City" },
+      "Secret Retro’s | Pasay City": { location: "Pasay City" },
+      "Secret Retro's | Pasay City": { location: "Pasay City" },
+      "EA’s Collectives | Marikina City": { location: "Marikina City" },
+      "EA's Collectives | Marikina City": { location: "Marikina City" },
+      "Lucas Shoes and Apparel | Malabon": { location: "Malabon City" },
+      "Solelace | Mandaluyong": { location: "Mandaluyong City" },
+      "Solelace": { location: "Mandaluyong City" },
+    };
+    return allFeaturedPages.map((page) => {
+      const resolved = resolvedPages[page.url];
+      const merged = resolved ? { ...page, ...resolved, name: resolved.name || page.name, image: resolved.image || page.image } : page;
+      return { ...merged, ...(publicDetailsByName[merged.name] ?? {}) };
+    });
+  }, [resolvedPages]);
 
   const filteredFeaturedPages = useMemo<FeaturedPage[]>(() => {
     const query = pageSearch.trim().toLocaleLowerCase();
