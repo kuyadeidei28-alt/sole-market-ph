@@ -1172,6 +1172,10 @@ export default function CommunityPage() {
       "Shooters Grind": { location: "Caniogan, Pasig City, 1606" },
       "Descent Kicks PH | Quezon City": { location: "Quezon City, 1100", phone: "0960 386 6724" },
       "Descent Kicks PH": { location: "Quezon City, 1100", phone: "0960 386 6724" },
+      "Step On | Manila": { location: "2118 Leon Guinto Street, Malate, Manila, 1004", phone: "0949 137 1143" },
+      "Step On": { location: "2118 Leon Guinto Street, Malate, Manila, 1004", phone: "0949 137 1143" },
+      "Deadstock Dreams Co. | Antipolo": { location: "Antipolo City, Rizal, 1870" },
+      "Deadstock Dreams Co.": { location: "Antipolo City, Rizal, 1870" },
     };
     return allFeaturedPages.map((page) => {
       const resolved = resolvedPages[page.url];
