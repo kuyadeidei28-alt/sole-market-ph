@@ -54,7 +54,8 @@ function extractContactDetails(html: string, description: string) {
   );
   const source = [description, ...scripts, visibleText].join(" ").replace(/\s+/g, " ");
   const phoneMatch = source.match(/(?:\+?63|0)\s?9\d{2}[\s().-]?\d{3}[\s.-]?\d{4}\b|(?:\+?63|0)\s?\d{2,3}[\s().-]?\d{3}[\s.-]?\d{4}\b/);
-  const categoryMatch = source.match(/(footwear store|shoe store|sneaker store|clothing store|shopping\s*&amp;?\s*retail|apparel store)/i);
+  // The source has already had HTML entities decoded, so match a literal ampersand.
+  const categoryMatch = source.match(/(footwear store|shoe store|sneaker store|clothing store|shopping\s*&\s*retail|apparel store)/i);
   const addressMatch = source.match(/(?:streetAddress|addressLocality|addressRegion|postalCode|addressCountry)["']?\s*[:=]\s*["']([^"']{2,100})/i);
   const locationMatch = source.match(/(?:located in|based in|address|location)\s*[:：-]?\s*([^|•.]{5,120}(?:Philippines|PH|Metro Manila|Bulacan|Cavite|Laguna|Rizal|Pampanga|Cebu|Davao)?)/i);
   const location = addressMatch?.[1]?.trim() || locationMatch?.[1]?.trim().replace(/[;, ]+$/, "") || "";
@@ -100,19 +101,21 @@ async function inspectPage(raw: string) {
       const canonical = metaValue(html, "og:url") || response.url;
       const loginPage = /log in to facebook|facebook - log in|facebook login|\blog in\b/i.test(title);
       const meaningfulTitle = title && !loginPage && !/^facebook$/i.test(title);
-      if (meaningfulTitle || usableImage(image)) {
+      const details = extractContactDetails(
+        html,
+        metaValue(html, "og:description") ||
+        metaValue(html, "description") ||
+        metaValue(html, "twitter:description")
+      );
+      // Keep useful public About details even when Facebook omits the OG title or image.
+      if (meaningfulTitle || usableImage(image) || details.category || details.location || details.phone) {
         return {
           url: raw,
           ok: true,
           name: meaningfulTitle ? title : "",
           image: usableImage(image) ? image : "",
           canonical: canonical.startsWith("https://www.facebook.com/") ? canonical : response.url,
-          ...extractContactDetails(
-            html,
-            metaValue(html, "og:description") ||
-            metaValue(html, "description") ||
-            metaValue(html, "twitter:description")
-          ),
+          ...details,
         };
       }
     } catch {
