@@ -41,13 +41,13 @@ function cleanTitle(value: string) {
 }
 
 function extractContactDetails(description: string) {
-  const text = decodeEntities(description).replace(/\\s+/g, " ").trim();
-  const phone = text.match(/(?:\\+?63|0)?\\s?9\\d{2}[\\s-]?\\d{3}[\\s-]?\\d{4}\\b/)?.[0]?.replace(/[\\s-]+/g, " ").trim();
-  const categoryMatch = text.match(/(footwear store|shoe store|sneaker store|clothing store|shopping & retail|apparel store)/i);
-  const locationMatch = text.match(/(?:located in|address|location)\\s*[:：-]?\\s*([^|•.]{8,100}(?:Philippines|PH)?)/i);
+  const text = decodeEntities(description).replace(/\s+/g, " ").trim();
+  const phoneMatch = text.match(/(?:\+?63|0)\s?9\d{2}[\s-]?\d{3}[\s-]?\d{4}\b|(?:\+?63|0)\s?\d{2,3}[\s-]?\d{3}[\s-]?\d{4}\b/);
+  const categoryMatch = text.match(/(footwear store|shoe store|sneaker store|clothing store|shopping\s*&\s*retail|apparel store)/i);
+  const locationMatch = text.match(/(?:located in|address|location)\s*[:：-]?\s*([^|•.]{5,120})/i);
   return {
-    phone: phone || "",
-    category: categoryMatch ? categoryMatch[1].replace(/\\b\\w/g, (c) => c.toUpperCase()) : "",
+    phone: phoneMatch?.[0]?.replace(/[\s-]+/g, " ").trim() || "",
+    category: categoryMatch ? categoryMatch[1].replace(/\b\w/g, (c) => c.toUpperCase()) : "",
     location: locationMatch?.[1]?.trim().replace(/[;, ]+$/, "") || "",
   };
 }
@@ -94,6 +94,11 @@ async function inspectPage(raw: string) {
           name: meaningfulTitle ? title : "",
           image: usableImage(image) ? image : "",
           canonical: canonical.startsWith("https://www.facebook.com/") ? canonical : response.url,
+          ...extractContactDetails(
+            metaValue(html, "og:description") ||
+            metaValue(html, "description") ||
+            metaValue(html, "twitter:description")
+          ),
         };
       }
     } catch {
