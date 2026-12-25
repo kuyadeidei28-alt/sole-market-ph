@@ -1072,13 +1072,14 @@ export default function CommunityPage() {
 
   useEffect(() => {
     let cancelled = false;
-    const cacheKey = "sole-market-facebook-page-metadata-v6";
+    const cacheKey = "sole-market-facebook-page-metadata-v7";
     let cached: Record<string, Partial<FeaturedPage>> = {};
     // Migrate earlier browser caches instead of hiding the Page details collected earlier.
     for (const oldKey of [
       "sole-market-facebook-page-metadata-v3",
       "sole-market-facebook-page-metadata-v4",
       "sole-market-facebook-page-metadata-v5",
+      "sole-market-facebook-page-metadata-v6",
     ]) {
       try {
         const previous = JSON.parse(localStorage.getItem(oldKey) || "{}");
@@ -1091,7 +1092,7 @@ export default function CommunityPage() {
       localStorage.setItem(cacheKey, JSON.stringify(cached));
     } catch {}
     setResolvedPages(cached);
-    const pending = [...new Set(masterListPages.map((page) => page.url))].filter((url) => !cached[url]?.name || !cached[url]?.image);
+    const pending = [...new Set(masterListPages.map((page) => page.url))].filter((url) => !cached[url]?.name || !cached[url]?.image || !cached[url]?.category || !cached[url]?.location || !cached[url]?.phone);
     const run = async () => {
       let found = Object.keys(cached).length;
       for (let i = 0; i < pending.length; i += 5) {
@@ -1106,11 +1107,14 @@ export default function CommunityPage() {
             const data = await response.json();
             const next: Record<string, Partial<FeaturedPage>> = {};
             for (const item of data.results ?? []) {
-              if (item?.ok && (item.name || item.image)) {
+              if (item?.ok && (item.name || item.image || item.category || item.location || item.phone)) {
                 next[item.url] = {
                   ...cached[item.url],
                   ...(item.name ? { name: item.name } : {}),
                   ...(item.image ? { image: item.image } : {}),
+                  ...(item.category ? { category: item.category } : {}),
+                  ...(item.location ? { location: item.location } : {}),
+                  ...(item.phone ? { phone: item.phone } : {}),
                 };
               }
             }
