@@ -67,7 +67,7 @@ const masterListPages: FeaturedPage[] = [
     "location": "Mandaluyong City",
     "image": "/sole-market-logo.svg",
     "url": "https://www.facebook.com/share/1HruDXTg3f/",
-    "verified": false, "location": "Mandaluyong City"
+    "verified": false
   },
   {
     "name": "Facebook Page 002",
@@ -76,7 +76,7 @@ const masterListPages: FeaturedPage[] = [
     "location": "F. Martinez Avenue, Mandaluyong City",
     "image": "/sole-market-logo.svg",
     "url": "https://www.facebook.com/share/1DeAoXSrq6/",
-    "verified": false, "location": "F. Martinez Avenue, Mandaluyong City"
+    "verified": false
   },
   {
     "name": "Facebook Page 003",
@@ -85,7 +85,7 @@ const masterListPages: FeaturedPage[] = [
     "location": "Brgy. San Agustin, Dasmariñas, Cavite 4114",
     "image": "/sole-market-logo.svg",
     "url": "https://www.facebook.com/share/1ABgWeVhmV/",
-    "verified": false, "location": "Brgy. San Agustin, Dasmariñas, Cavite 4114"
+    "verified": false
   },
   {
     "name": "Facebook Page 004",
@@ -130,7 +130,7 @@ const masterListPages: FeaturedPage[] = [
     "location": "Mandaluyong City and Siniloan, Laguna",
     "image": "/sole-market-logo.svg",
     "url": "https://www.facebook.com/share/1M6WVBiG1G/",
-    "verified": false, "location": "Mandaluyong City and Siniloan, Laguna"
+    "verified": false
   },
   {
     "name": "Facebook Page 009",
