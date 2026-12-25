@@ -40,15 +40,28 @@ function cleanTitle(value: string) {
     .trim();
 }
 
-function extractContactDetails(description: string) {
-  const text = decodeEntities(description).replace(/\s+/g, " ").trim();
-  const phoneMatch = text.match(/(?:\+?63|0)\s?9\d{2}[\s-]?\d{3}[\s-]?\d{4}\b|(?:\+?63|0)\s?\d{2,3}[\s-]?\d{3}[\s-]?\d{4}\b/);
-  const categoryMatch = text.match(/(footwear store|shoe store|sneaker store|clothing store|shopping\s*&\s*retail|apparel store)/i);
-  const locationMatch = text.match(/(?:located in|address|location)\s*[:：-]?\s*([^|•.]{5,120})/i);
+function extractContactDetails(html: string, description: string) {
+  // Public Page HTML often embeds About details in JSON-LD or serialized page data,
+  // not only in Open Graph descriptions. Inspect the rendered text and structured data.
+  const scripts = [...html.matchAll(/<script[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)]
+    .map((match) => decodeEntities(match[1] || ""));
+  const visibleText = decodeEntities(
+    html
+      .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
+      .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\\s+/g, " ")
+  );
+  const source = [description, ...scripts, visibleText].join(" ").replace(/\\s+/g, " ");
+  const phoneMatch = source.match(/(?:\\+?63|0)\\s?9\\d{2}[\\s().-]?\\d{3}[\\s.-]?\\d{4}\\b|(?:\\+?63|0)\\s?\\d{2,3}[\\s().-]?\\d{3}[\\s.-]?\\d{4}\\b/);
+  const categoryMatch = source.match(/(footwear store|shoe store|sneaker store|clothing store|shopping\\s*&amp;?\\s*retail|apparel store)/i);
+  const addressMatch = source.match(/(?:streetAddress|addressLocality|addressRegion|postalCode|addressCountry)["']?\\s*[:=]\\s*["']([^"']{2,100})/i);
+  const locationMatch = source.match(/(?:located in|based in|address|location)\\s*[:：-]?\\s*([^|•.]{5,120}(?:Philippines|PH|Metro Manila|Bulacan|Cavite|Laguna|Rizal|Pampanga|Cebu|Davao)?)/i);
+  const location = addressMatch?.[1]?.trim() || locationMatch?.[1]?.trim().replace(/[;, ]+$/, "") || "";
   return {
-    phone: phoneMatch?.[0]?.replace(/[\s-]+/g, " ").trim() || "",
-    category: categoryMatch ? categoryMatch[1].replace(/\b\w/g, (c) => c.toUpperCase()) : "",
-    location: locationMatch?.[1]?.trim().replace(/[;, ]+$/, "") || "",
+    phone: phoneMatch?.[0]?.replace(/[\\s().-]+/g, " ").trim() || "",
+    category: categoryMatch ? categoryMatch[1].replace(/\\b\\w/g, (letter) => letter.toUpperCase()).replace(/&amp;/g, "&") : "",
+    location,
   };
 }
 
@@ -95,6 +108,7 @@ async function inspectPage(raw: string) {
           image: usableImage(image) ? image : "",
           canonical: canonical.startsWith("https://www.facebook.com/") ? canonical : response.url,
           ...extractContactDetails(
+            html,
             metaValue(html, "og:description") ||
             metaValue(html, "description") ||
             metaValue(html, "twitter:description")
