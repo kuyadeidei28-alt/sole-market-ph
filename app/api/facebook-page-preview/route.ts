@@ -40,6 +40,18 @@ function cleanTitle(value: string) {
     .trim();
 }
 
+function extractContactDetails(description: string) {
+  const text = decodeEntities(description).replace(/\\s+/g, " ").trim();
+  const phone = text.match(/(?:\\+?63|0)?\\s?9\\d{2}[\\s-]?\\d{3}[\\s-]?\\d{4}\\b/)?.[0]?.replace(/[\\s-]+/g, " ").trim();
+  const categoryMatch = text.match(/(footwear store|shoe store|sneaker store|clothing store|shopping & retail|apparel store)/i);
+  const locationMatch = text.match(/(?:located in|address|location)\\s*[:：-]?\\s*([^|•.]{8,100}(?:Philippines|PH)?)/i);
+  return {
+    phone: phone || "",
+    category: categoryMatch ? categoryMatch[1].replace(/\\b\\w/g, (c) => c.toUpperCase()) : "",
+    location: locationMatch?.[1]?.trim().replace(/[;, ]+$/, "") || "",
+  };
+}
+
 function usableImage(value: string) {
   return /^https:\/\//i.test(value) && !/pixel|static\.xx\.fbcdn|safe_image\.php/i.test(value);
 }
