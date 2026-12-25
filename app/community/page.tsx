@@ -51,9 +51,9 @@ const featuredPages: FeaturedPage[] = [
   { name: "27Kicks", category: "Footwear Store", followers: "117K followers", image: "/featured-pages/27kicks.svg", url: "https://www.facebook.com/share/1JRv8AicXV/", verified: true, location: "543 General Luna Avenue, Guinayang, San Mateo, Rizal", phone: "0949 849 1077" },
   { name: "SOLE EVERYDAY", category: "Footwear Store", followers: "3.2K followers", image: "/featured-pages/sole-everyday.svg", url: "https://www.facebook.com/share/1A3AxuHVmv/", verified: true, location: "Malolos, Bulacan" },
   { name: "YENZEN.s2", category: "Footwear Store", followers: "10K followers", image: "/featured-pages/yenzen.svg", url: "https://www.facebook.com/share/19x1xCzLCh/", verified: false },
-  { name: "Toe to Trust", category: "Shopping & retail", followers: "26K followers", image: "/featured-pages/toe-to-trust.svg", url: "https://www.facebook.com/share/1BDXwirRT2/", verified: false },
-  { name: "Lesus Footwear", category: "Footwear Store", followers: "9.6K followers", image: "/featured-pages/lesus-footwear.svg", url: "https://www.facebook.com/share/1Fj9njpcc6/", verified: false },
-  { name: "SoleJam", category: "Footwear Store", followers: "1.5K followers", image: "/featured-pages/solejam.svg", url: "https://www.facebook.com/share/15574GWXNru/", verified: false },
+  { name: "Toe to Trust", category: "Shopping & retail", followers: "26K followers", image: "/featured-pages/toe-to-trust.svg", url: "https://www.facebook.com/share/1BDXwirRT2/", verified: false, location: "Block 2 Lot 2 Green Fields Residences, Bulihan, Malolos, Bulacan", phone: "0975 239 5097" },
+  { name: "Lesus Footwear", category: "Footwear Store", followers: "9.6K followers", image: "/featured-pages/lesus-footwear.svg", url: "https://www.facebook.com/share/1Fj9njpcc6/", verified: false, location: "772 A. Bonifacio Avenue, Cainta, Rizal", phone: "0908 153 2011" },
+  { name: "SoleJam", category: "Footwear Store", followers: "1.5K followers", image: "/featured-pages/solejam.svg", url: "https://www.facebook.com/share/15574GWXNru/", verified: false, location: "Naic, Cavite" },
   { name: "POM KICKS", category: "Footwear Store", followers: "1.1K followers", image: "/featured-pages/pom-kicks.jpg", url: "https://www.facebook.com/share/1E5zi2y23R/", verified: false },
 ];
 
