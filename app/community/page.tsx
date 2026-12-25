@@ -1185,6 +1185,31 @@ export default function CommunityPage() {
       "Gotcha Kicks": { location: "738 Raxabago St, Tondo, Manila", phone: "0909 875 5005" },
       "Shop n Cop PH | Pasay City": { location: "Gunamela Street, Maricaban, Pasay City, 1300", phone: "0916 307 0371" },
       "Shop n Cop PH": { location: "Gunamela Street, Maricaban, Pasay City, 1300", phone: "0916 307 0371" },
+      "Sole So Blessed | Muntinlupa City": { location: "195 D. Manuel L. Quezon, Buli, Muntinlupa City, 1771", phone: "0917 650 3358" },
+      "Sole So Blessed": { location: "195 D. Manuel L. Quezon, Buli, Muntinlupa City, 1771", phone: "0917 650 3358" },
+      "Life'Kicks MNL": { location: "P18, Villamor Air Base, Pasay City, 1309", phone: "0945 978 6091" },
+      "Life'Kicks MNL |": { location: "P18, Villamor Air Base, Pasay City, 1309", phone: "0945 978 6091" },
+      "Sole Mate PH | Cabuyao": { location: "Blk 29 Lot 128, Mabuhay Phase 5, Mamatid, Cabuyao City, Laguna" },
+      "Sole Mate PH": { location: "Blk 29 Lot 128, Mabuhay Phase 5, Mamatid, Cabuyao City, Laguna" },
+      "Sole Unbox MNL | Las Piñas": { location: "41 Diamond, Balingasa, Quezon City" },
+      "Sole Unbox MNL": { location: "41 Diamond, Balingasa, Quezon City" },
+      "E&G Drip Shop | Quezon City": { location: "8 San Simon, Brgy. Holy Spirit, Quezon City, 1127", phone: "0935 690 7374" },
+      "E&G Drip Shop": { location: "8 San Simon, Brgy. Holy Spirit, Quezon City, 1127", phone: "0935 690 7374" },
+      "CardinalZ | Bacoor": { location: "Blk 4 Lot 19, Petunia Street, Bon Air Homes, Molino III, Bacoor, Cavite, 4102", phone: "0916 598 8143" },
+      "CardinalZ": { location: "Blk 4 Lot 19, Petunia Street, Bon Air Homes, Molino III, Bacoor, Cavite, 4102", phone: "0916 598 8143" },
+      "MORE PAIRS | Imus": { location: "5 Yakal Street, Dimasalang Subdivision, Poblacion IV-C, Imus, Cavite, 4103" },
+      "MORE PAIRS": { location: "5 Yakal Street, Dimasalang Subdivision, Poblacion IV-C, Imus, Cavite, 4103" },
+      "Sole District MNL | Santa Maria": { location: "GP Mall, Santa Clara Bypass, Santa Maria, Bulacan, 3022", phone: "0997 861 2454" },
+      "Sole District MNL": { location: "GP Mall, Santa Clara Bypass, Santa Maria, Bulacan, 3022", phone: "0997 861 2454" },
+      "LNR SOLED STEAL | Las Piñas": { location: "Unit 3, 15 Verdant Road, Verdant Subdivision, Pamplona Tres, Las Piñas, 1740", phone: "0907 283 8597" },
+      "LNR SOLED STEAL": { location: "Unit 3, 15 Verdant Road, Verdant Subdivision, Pamplona Tres, Las Piñas, 1740", phone: "0907 283 8597" },
+      "SHBOX Philippines | Manila": { location: "Unit 3A, 3676 Buenos Aires Street, Sampaloc, Manila, 1008", phone: "0952 458 9836" },
+      "SHBOX Philippines": { location: "Unit 3A, 3676 Buenos Aires Street, Sampaloc, Manila, 1008", phone: "0952 458 9836" },
+      "N2Sole | Manila": { location: "2318 Nickel Street, San Andres Bukid, Manila, 1017", phone: "0907 091 0824" },
+      "N2Sole": { location: "2318 Nickel Street, San Andres Bukid, Manila, 1017", phone: "0907 091 0824" },
+      "Ghost Kicks | Olongapo": { location: "51 E 18th Street, Olongapo City, Zambales, 2200", phone: "0906 435 8295" },
+      "Ghost Kicks": { location: "51 E 18th Street, Olongapo City, Zambales, 2200", phone: "0906 435 8295" },
+      "Sole Nation": { location: "56 Ilang-Ilang, Las Piñas, 1747" },
     };
     return allFeaturedPages.map((page) => {
       const resolved = resolvedPages[page.url];
@@ -1200,7 +1225,20 @@ export default function CommunityPage() {
         (normalizedName.includes("ad sneakers") ? publicDetailsByName["AD Sneakers"] : undefined) ??
         (normalizedName.includes("soleeater.ph") ? publicDetailsByName["SoleEater.PH"] : undefined) ??
         (normalizedName.includes("gotcha kicks") ? publicDetailsByName["Gotcha Kicks"] : undefined) ??
-        (normalizedName.includes("shop n cop ph") ? publicDetailsByName["Shop n Cop PH"] : undefined);
+        (normalizedName.includes("shop n cop ph") ? publicDetailsByName["Shop n Cop PH"] : undefined) ??
+        (normalizedName.includes("sole so blessed") ? publicDetailsByName["Sole So Blessed"] : undefined) ??
+        (normalizedName.includes("life'kicks") || normalizedName.includes("lifekicks") ? publicDetailsByName["Life'Kicks MNL"] : undefined) ??
+        (normalizedName.includes("sole mate ph") ? publicDetailsByName["Sole Mate PH"] : undefined) ??
+        (normalizedName.includes("sole unbox") ? publicDetailsByName["Sole Unbox MNL"] : undefined) ??
+        (normalizedName.includes("e&g drip shop") ? publicDetailsByName["E&G Drip Shop"] : undefined) ??
+        (normalizedName.includes("cardinalz") ? publicDetailsByName["CardinalZ"] : undefined) ??
+        (normalizedName.includes("more pairs") ? publicDetailsByName["MORE PAIRS"] : undefined) ??
+        (normalizedName.includes("sole district") ? publicDetailsByName["Sole District MNL"] : undefined) ??
+        (normalizedName.includes("lnr soled steal") ? publicDetailsByName["LNR SOLED STEAL"] : undefined) ??
+        (normalizedName.includes("shbox philippines") ? publicDetailsByName["SHBOX Philippines"] : undefined) ??
+        (normalizedName.includes("n2sole") ? publicDetailsByName["N2Sole"] : undefined) ??
+        (normalizedName.includes("ghost kicks") ? publicDetailsByName["Ghost Kicks"] : undefined) ??
+        (normalizedName.includes("sole nation") ? publicDetailsByName["Sole Nation"] : undefined);
       return { ...merged, ...(matchedDetails ?? {}) };
     });
   }, [resolvedPages]);
