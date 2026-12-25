@@ -1176,6 +1176,15 @@ export default function CommunityPage() {
       "Step On": { location: "2118 Leon Guinto Street, Malate, Manila, 1004", phone: "0949 137 1143" },
       "Deadstock Dreams Co. | Antipolo": { location: "Antipolo City, Rizal, 1870" },
       "Deadstock Dreams Co.": { location: "Antipolo City, Rizal, 1870" },
+      "Bless the Hustle | Pasay City": { location: "Pasay City", phone: "0928 416 7864" },
+      "Bless the Hustle": { location: "Pasay City", phone: "0928 416 7864" },
+      "AD Sneakers | Malolos": { location: "Unit A, Purok 5 Hagonoy St, Malolos, Bulacan", phone: "0916 250 9992" },
+      "AD Sneakers": { location: "Unit A, Purok 5 Hagonoy St, Malolos, Bulacan", phone: "0916 250 9992" },
+      "SoleEater.PH | Bulacan": { location: "Pandi, Bulacan" },
+      "SoleEater.PH": { location: "Pandi, Bulacan" },
+      "Gotcha Kicks": { location: "738 Raxabago St, Tondo, Manila", phone: "0909 875 5005" },
+      "Shop n Cop PH | Pasay City": { location: "Gunamela Street, Maricaban, Pasay City, 1300", phone: "0916 307 0371" },
+      "Shop n Cop PH": { location: "Gunamela Street, Maricaban, Pasay City, 1300", phone: "0916 307 0371" },
     };
     return allFeaturedPages.map((page) => {
       const resolved = resolvedPages[page.url];
@@ -1186,7 +1195,12 @@ export default function CommunityPage() {
         (normalizedName.includes("step on") ? publicDetailsByName["Step On"] : undefined) ??
         (normalizedName.includes("deadstock dreams") ? publicDetailsByName["Deadstock Dreams Co."] : undefined) ??
         (normalizedName.includes("shooters grind") ? publicDetailsByName["Shooters Grind"] : undefined) ??
-        (normalizedName.includes("descent kicks") ? publicDetailsByName["Descent Kicks PH"] : undefined);
+        (normalizedName.includes("descent kicks") ? publicDetailsByName["Descent Kicks PH"] : undefined) ??
+        (normalizedName.includes("bless the hustle") ? publicDetailsByName["Bless the Hustle"] : undefined) ??
+        (normalizedName.includes("ad sneakers") ? publicDetailsByName["AD Sneakers"] : undefined) ??
+        (normalizedName.includes("soleeater.ph") ? publicDetailsByName["SoleEater.PH"] : undefined) ??
+        (normalizedName.includes("gotcha kicks") ? publicDetailsByName["Gotcha Kicks"] : undefined) ??
+        (normalizedName.includes("shop n cop ph") ? publicDetailsByName["Shop n Cop PH"] : undefined);
       return { ...merged, ...(matchedDetails ?? {}) };
     });
   }, [resolvedPages]);
