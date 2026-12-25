@@ -1152,6 +1152,16 @@ export default function CommunityPage() {
       "Lucas Shoes and Apparel | Malabon": { location: "Malabon City" },
       "Solelace | Mandaluyong": { location: "Mandaluyong City" },
       "Solelace": { location: "Mandaluyong City" },
+      "SoLe Step MNL. | Pasig": { location: "Pasig City" },
+      "SoLe Step MNL.": { location: "Pasig City" },
+      "Shoeboxph": { location: "Unnamed Road, Kawit, Cavite", phone: "0966 893 5354" },
+      "Kicksgenic | Las Piñas": { location: "Las Piñas City" },
+      "Kicksgenic": { location: "Las Piñas City" },
+      "WantWaffles? | Mabalacat": { location: "Mabalacat Public Market, Mabalacat, Pampanga" },
+      "WantWaffles?": { location: "Mabalacat Public Market, Mabalacat, Pampanga" },
+      "Paired Up MNL": { location: "Tomas Morato, Quezon City; Unbox Greenhills, 2F Promenade Mall" },
+      "KickswithMarc2026 | Dasmariñas": { location: "Dasmariñas, Cavite" },
+      "KickswithMarc2026": { location: "Dasmariñas, Cavite" },
     };
     return allFeaturedPages.map((page) => {
       const resolved = resolvedPages[page.url];
