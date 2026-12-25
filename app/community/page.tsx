@@ -44,12 +44,12 @@ type VoiceSearchWindow = Window & {
 };
 
 const featuredPages: FeaturedPage[] = [
-  { name: "Hera Kicks", category: "Footwear Store", followers: "1.3K followers", image: "/featured-pages/hera-kicks.svg", url: "https://www.facebook.com/share/1AK92h4uay/", verified: false },
+  { name: "Hera Kicks", category: "Footwear Store", followers: "1.3K followers", image: "/featured-pages/hera-kicks.svg", url: "https://www.facebook.com/share/1AK92h4uay/", verified: false, location: "Cabanatuan City, Nueva Ecija", phone: "0999 425 7814" },
   { name: "Hype Classic Ph 2.0", category: "Footwear Store", followers: "9.8K followers", image: "/featured-pages/hype-classic-ph-2.svg", url: "https://www.facebook.com/share/1CWhiyGguQ/", verified: false },
-  { name: "Cop Me.", category: "Footwear Store", followers: "30K followers", image: "/featured-pages/cop-me.svg", url: "https://www.facebook.com/COPMEDOPE", verified: true },
-  { name: "Foot Action", category: "Footwear Store", followers: "7.7K followers", image: "/featured-pages/foot-action.svg", url: "https://www.facebook.com/share/19YdPEfFco/", verified: true },
-  { name: "27Kicks", category: "Footwear Store", followers: "117K followers", image: "/featured-pages/27kicks.svg", url: "https://www.facebook.com/share/1JRv8AicXV/", verified: true },
-  { name: "SOLE EVERYDAY", category: "Footwear Store", followers: "3.2K followers", image: "/featured-pages/sole-everyday.svg", url: "https://www.facebook.com/share/1A3AxuHVmv/", verified: true },
+  { name: "Cop Me.", category: "Footwear Store", followers: "30K followers", image: "/featured-pages/cop-me.svg", url: "https://www.facebook.com/COPMEDOPE", verified: true, location: "Santa Ana, San Mateo, Rizal", phone: "0905 175 6209" },
+  { name: "Foot Action", category: "Footwear Store", followers: "7.7K followers", image: "/featured-pages/foot-action.svg", url: "https://www.facebook.com/share/19YdPEfFco/", verified: true, location: "1590 St. Paul Street, Villena Subdivision, San Vicente, Apalit, Pampanga" },
+  { name: "27Kicks", category: "Footwear Store", followers: "117K followers", image: "/featured-pages/27kicks.svg", url: "https://www.facebook.com/share/1JRv8AicXV/", verified: true, location: "543 General Luna Avenue, Guinayang, San Mateo, Rizal", phone: "0949 849 1077" },
+  { name: "SOLE EVERYDAY", category: "Footwear Store", followers: "3.2K followers", image: "/featured-pages/sole-everyday.svg", url: "https://www.facebook.com/share/1A3AxuHVmv/", verified: true, location: "Malolos, Bulacan" },
   { name: "YENZEN.s2", category: "Footwear Store", followers: "10K followers", image: "/featured-pages/yenzen.svg", url: "https://www.facebook.com/share/19x1xCzLCh/", verified: false },
   { name: "Toe to Trust", category: "Shopping & retail", followers: "26K followers", image: "/featured-pages/toe-to-trust.svg", url: "https://www.facebook.com/share/1BDXwirRT2/", verified: false },
   { name: "Lesus Footwear", category: "Footwear Store", followers: "9.6K followers", image: "/featured-pages/lesus-footwear.svg", url: "https://www.facebook.com/share/1Fj9njpcc6/", verified: false },
