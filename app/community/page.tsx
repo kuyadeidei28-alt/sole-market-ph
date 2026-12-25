@@ -1313,9 +1313,8 @@ export default function CommunityPage() {
                       <h3 style={{ color: "#111827", fontSize: 13, lineHeight: 1.2, fontWeight: 850, margin: 0 }}>{page.name}</h3>
                       {page.verified && <span title="Facebook verified badge shown on the supplied screenshot" aria-label="Facebook verified" style={{ color: "#1877F2", fontSize: 14, lineHeight: 1, fontWeight: 900 }}>✓</span>}
                     </div>
-                    <p style={{ color: "#64748b", fontSize: 11, margin: "2px 0 4px" }}>{page.category}</p>
-                    {typeof page.location === "string" && page.location.length > 0 && <p style={{ color: "#64748b", fontSize: 10, margin: "0 0 3px" }}>{page.location}</p>}
-                    <p style={{ color: "#475569", fontSize: 11, fontWeight: 750, margin: "0 0 10px" }}>{page.followers}</p>
+                    {typeof page.location === "string" && page.location.trim().length > 0 && !/pending/i.test(page.location) && <p style={{ color: "#64748b", fontSize: 11, margin: "3px 0 4px" }}>{page.location}</p>}
+                    {typeof page.category === "string" && page.category.trim().length > 0 && !/^facebook page$/i.test(page.category.trim()) && <p style={{ color: "#64748b", fontSize: 11, margin: "2px 0 10px" }}>{page.category}</p>}
                     <a href={page.url} target="_blank" rel="noopener noreferrer" style={{
                       display: "flex",
                       alignItems: "center",
