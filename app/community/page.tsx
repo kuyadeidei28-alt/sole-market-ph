@@ -1180,7 +1180,14 @@ export default function CommunityPage() {
     return allFeaturedPages.map((page) => {
       const resolved = resolvedPages[page.url];
       const merged = resolved ? { ...page, ...resolved, name: resolved.name || page.name, image: resolved.image || page.image } : page;
-      return { ...merged, ...(publicDetailsByName[merged.name] ?? {}) };
+      const normalizedName = (merged.name || "").toLocaleLowerCase();
+      const matchedDetails =
+        publicDetailsByName[merged.name] ??
+        (normalizedName.includes("step on") ? publicDetailsByName["Step On"] : undefined) ??
+        (normalizedName.includes("deadstock dreams") ? publicDetailsByName["Deadstock Dreams Co."] : undefined) ??
+        (normalizedName.includes("shooters grind") ? publicDetailsByName["Shooters Grind"] : undefined) ??
+        (normalizedName.includes("descent kicks") ? publicDetailsByName["Descent Kicks PH"] : undefined);
+      return { ...merged, ...(matchedDetails ?? {}) };
     });
   }, [resolvedPages]);
 
