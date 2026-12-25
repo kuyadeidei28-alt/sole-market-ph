@@ -1162,6 +1162,16 @@ export default function CommunityPage() {
       "Paired Up MNL": { location: "Tomas Morato, Quezon City; Unbox Greenhills, 2F Promenade Mall" },
       "KickswithMarc2026 | Dasmariñas": { location: "Dasmariñas, Cavite" },
       "KickswithMarc2026": { location: "Dasmariñas, Cavite" },
+      "Vans South Market | Taguig": { location: "Taguig City, 1630" },
+      "Vans South Market": { location: "Taguig City, 1630" },
+      "ShoeMark | Manila": { location: "Manila City" },
+      "ShoeMark": { location: "Manila City" },
+      "Altexlit | Manila": { location: "Manila City, 1008" },
+      "Altexlit": { location: "Manila City, 1008" },
+      "Shooters Grind | Pasig": { location: "Caniogan, Pasig City, 1606" },
+      "Shooters Grind": { location: "Caniogan, Pasig City, 1606" },
+      "Descent Kicks PH | Quezon City": { location: "Quezon City, 1100", phone: "0960 386 6724" },
+      "Descent Kicks PH": { location: "Quezon City, 1100", phone: "0960 386 6724" },
     };
     return allFeaturedPages.map((page) => {
       const resolved = resolvedPages[page.url];
