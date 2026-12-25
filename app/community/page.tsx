@@ -23,7 +23,7 @@ const communities = [
   },
 ];
 
-type FeaturedPage = { name: string; category: string; followers: string; image: string; url: string; verified: boolean; location?: string };
+type FeaturedPage = { name: string; category: string; followers: string; image: string; url: string; verified: boolean; location?: string; phone?: string };
 type VoiceSearchResult = { transcript?: string };
 type VoiceSearchEvent = Event & { results?: ArrayLike<ArrayLike<VoiceSearchResult>> };
 type VoiceSearchRecognition = {
@@ -1064,6 +1064,7 @@ const allFeaturedPages: FeaturedPage[] = [...featuredPages, ...masterListPages];
 
 export default function CommunityPage() {
   const [pageSearch, setPageSearch] = useState("");
+  const [pageCategory, setPageCategory] = useState("All");
   const [isVoiceSearching, setIsVoiceSearching] = useState(false);
   const voiceRecognitionRef = useRef<VoiceSearchRecognition | null>(null);
   const [resolvedPages, setResolvedPages] = useState<Record<string, Partial<FeaturedPage>>>({});
@@ -1139,14 +1140,20 @@ export default function CommunityPage() {
 
   const filteredFeaturedPages = useMemo<FeaturedPage[]>(() => {
     const query = pageSearch.trim().toLocaleLowerCase();
-    if (!query) return displayedFeaturedPages as FeaturedPage[];
-    return (displayedFeaturedPages as FeaturedPage[]).filter((page: FeaturedPage) =>
-      [page.name, page.category, page.location ?? "", page.url]
+    return (displayedFeaturedPages as FeaturedPage[]).filter((page: FeaturedPage) => {
+      const searchable = [page.name, page.category, page.location ?? "", page.url, page.phone ?? ""]
         .join(" ")
-        .toLocaleLowerCase()
-        .includes(query)
-    );
-  }, [pageSearch, displayedFeaturedPages]);
+        .toLocaleLowerCase();
+      const matchesQuery = !query || searchable.includes(query);
+      const category = (page.category || "").toLocaleLowerCase();
+      const matchesCategory = pageCategory === "All"
+        || (pageCategory === "Footwear Store" && /footwear|shoe|sneaker/.test(category) && !/apparel/.test(category))
+        || (pageCategory === "Footwear & Apparel" && /footwear.*apparel|apparel.*footwear/.test(category))
+        || (pageCategory === "Apparel" && /apparel|clothing/.test(category) && !/footwear/.test(category))
+        || (pageCategory === "Sneaker Reseller" && /reseller/.test(category));
+      return matchesQuery && matchesCategory;
+    });
+  }, [pageSearch, pageCategory, displayedFeaturedPages]);
 
   return (
     <>
@@ -1192,158 +1199,57 @@ export default function CommunityPage() {
       </section>
 
       <section id="featured-facebook-pages" aria-labelledby="featured-facebook-pages-title" style={{ marginBottom: 28 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 12, marginBottom: 8 }}>
-          <div style={{ minWidth: 0 }}>
-            <h2 id="featured-facebook-pages-title" style={{ fontSize: 21, fontWeight: 850, color: "#111827", margin: "7px 0 0" }}>Discover Sneaker Stores Near You</h2>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 14 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+            <span aria-hidden="true" style={{ width: 46, height: 46, flex: "0 0 46px", borderRadius: "50%", display: "grid", placeItems: "center", background: "#1877F2", color: "#fff", fontSize: 29, fontWeight: 900 }}>f</span>
+            <div style={{ minWidth: 0 }}>
+              <h2 id="featured-facebook-pages-title" style={{ fontSize: 21, fontWeight: 900, color: "#111827", margin: 0, lineHeight: 1.15 }}>Featured Facebook Pages</h2>
+              <p style={{ color: "#64748b", fontSize: 12, lineHeight: 1.35, margin: "4px 0 0" }}>Footwear & related stores in the Philippines</p>
+            </div>
+          </div>
+          <div aria-label={displayedFeaturedPages.length + " Facebook Pages"} style={{ flex: "0 0 auto", border: "1px solid #cbd5e1", borderRadius: 12, padding: "7px 10px", textAlign: "center", color: "#182235", fontWeight: 850, fontSize: 18, lineHeight: 1.05 }}>
+            {displayedFeaturedPages.length}<span style={{ display: "block", fontSize: 10, fontWeight: 650, marginTop: 3 }}>Pages</span>
           </div>
         </div>
-        <p style={{ color: "#64748b", fontSize: 13, lineHeight: 1.45, margin: "0 0 13px" }}>Discover trusted sneaker stores in your area. Connect with sellers, explore their collections, and visit stores near you.</p>
         <div style={{ position: "relative", display: "flex", alignItems: "center", margin: "0 0 12px", width: "100%" }}>
-          <label htmlFor="featured-pages-search" style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>Search stores, pages, or locations</label>
+          <label htmlFor="featured-pages-search" style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>Search Facebook pages, location, or category</label>
           <input
             id="featured-pages-search"
             type="search"
             value={pageSearch}
             onChange={(event) => setPageSearch(event.target.value)}
-            placeholder="Search stores, pages, or locations..."
-            style={{ width: "100%", height: 52, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 14, padding: "0 62px 0 15px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
+            placeholder="Search Facebook page, location, or category..."
+            style={{ width: "100%", height: 52, boxSizing: "border-box", border: "1px solid #b8c4d8", borderRadius: 14, padding: "0 16px 0 48px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
           />
-          <button
-            type="button"
-            aria-label="Search by voice"
-            title="Search by voice"
-            onClick={() => {
-              const speechWindow = window as VoiceSearchWindow;
-              const SpeechRecognitionApi = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
-              if (!SpeechRecognitionApi) {
-                setResolverStatus("Voice search is unavailable in this browser. Open this page in Chrome and allow microphone access, or type your search.");
-                return;
-              }
-              if (isVoiceSearching) {
-                voiceRecognitionRef.current?.stop();
-                return;
-              }
-              try {
-                const recognition = new SpeechRecognitionApi();
-                voiceRecognitionRef.current = recognition;
-                recognition.lang = "en-US";
-                recognition.interimResults = true;
-                recognition.maxAlternatives = 1;
-                recognition.onstart = () => {
-                  setIsVoiceSearching(true);
-                  setResolverStatus("Listening… say a store name or location.");
-                };
-                recognition.onend = () => {
-                  setIsVoiceSearching(false);
-                  voiceRecognitionRef.current = null;
-                };
-                recognition.onresult = (event: VoiceSearchEvent) => {
-                  const results = event.results;
-                  const lastResult = results?.[results.length - 1];
-                  const transcript = lastResult?.[0]?.transcript?.trim();
-                  if (transcript) {
-                    setPageSearch(transcript);
-                    if (lastResult?.[0]) setResolverStatus("Searching for: " + transcript);
-                  }
-                };
-                recognition.onerror = (event: Event & { error?: string }) => {
-                  setIsVoiceSearching(false);
-                  voiceRecognitionRef.current = null;
-                  const message = event.error === "not-allowed" || event.error === "service-not-allowed"
-                    ? "Microphone access is blocked. Allow microphone permission in your browser settings, then try again."
-                    : event.error === "no-speech"
-                      ? "No speech detected. Tap the mic and try speaking again."
-                      : event.error === "network"
-                        ? "Voice service connection failed. Check your internet connection and try again."
-                        : "Voice search couldn't start. Open this page in Chrome, allow microphone access, or type your search.";
-                  setResolverStatus(message);
-                };
-                recognition.start();
-              } catch {
-                setIsVoiceSearching(false);
-                voiceRecognitionRef.current = null;
-                setResolverStatus("Couldn't start the microphone. Please allow microphone access and try again.");
-              }
-            }}
-            style={{ position: "absolute", right: 7, top: 7, width: 38, height: 38, display: "grid", placeItems: "center", border: 0, borderLeft: "1px solid #e2e8f0", paddingLeft: 8, background: isVoiceSearching ? "rgba(239,68,68,.10)" : "transparent", color: isVoiceSearching ? "#ef4444" : "#1877F2", cursor: isVoiceSearching ? "default" : "pointer", borderRadius: 10, animation: isVoiceSearching ? "communityMicPulse 1s ease-in-out infinite" : "none" }}
-          >
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="9" y="2" width="6" height="12" rx="3" />
-              <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" />
-            </svg>
-            {isVoiceSearching && <style>{'@keyframes communityMicPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,.35); } 50% { transform: scale(1.12); box-shadow: 0 0 0 7px rgba(239,68,68,0); } }'}</style>}
-          </button>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style={{ position: "absolute", left: 15, color: "#182235" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>
         </div>
-        <p aria-live="polite" style={{ margin: "7px 2px 10px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
-        {Array.from({ length: Math.ceil(filteredFeaturedPages.length / 10) }, (_, rowIndex) => {
-          const rowPages = filteredFeaturedPages.slice(rowIndex * 10, rowIndex * 10 + 10);
-          return (
-            <div key={rowIndex} style={{ marginBottom: 18 }}>
-              <div className="community-featured-track" style={{
-                display: "flex",
-                gap: 10,
-                overflowX: "auto",
-                overflowY: "hidden",
-                width: "100%",
-                padding: "2px 2px 12px",
-                boxSizing: "border-box",
-                scrollSnapType: "x mandatory",
-                WebkitOverflowScrolling: "touch"
-              }}>
-                {rowPages.map((page) => (
-                  <article key={page.url} style={{
-                    flex: "0 0 142px",
-                    width: 142,
-                    minWidth: 142,
-                    minHeight: 214,
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    textAlign: "center",
-                    background: "#fff",
-                    border: "1px solid #e2e8f0",
-                    borderRadius: 16,
-                    padding: "13px 10px 11px",
-                    boxSizing: "border-box",
-                    scrollSnapAlign: "start",
-                    boxShadow: "0 3px 12px rgba(15,23,42,.045)"
-                  }}>
-                    <img src={page.image} alt={page.name + " Facebook Page profile"} width={72} height={72} loading="lazy" style={{ width: 72, height: 72, borderRadius: "50%", objectFit: "cover", border: "1px solid #e2e8f0", background: "#fff" }} />
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4, minHeight: 34, marginTop: 8 }}>
-                      <h3 style={{ color: "#111827", fontSize: 13, lineHeight: 1.2, fontWeight: 850, margin: 0 }}>{page.name}</h3>
-                      {page.verified && <span title="Facebook verified badge shown on the supplied screenshot" aria-label="Facebook verified" style={{ color: "#1877F2", fontSize: 14, lineHeight: 1, fontWeight: 900 }}>✓</span>}
-                    </div>
-                    {typeof page.location === "string" && page.location.trim().length > 0 && !/pending/i.test(page.location) && <p style={{ color: "#64748b", fontSize: 11, margin: "3px 0 4px" }}>{page.location}</p>}
-                    {typeof page.category === "string" && page.category.trim().length > 0 && !/^facebook page$/i.test(page.category.trim()) && <p style={{ color: "#64748b", fontSize: 11, margin: "2px 0 10px" }}>{page.category}</p>}
-                    <a href={page.url} target="_blank" rel="noopener noreferrer" style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: 5,
-                      width: "100%",
-                      marginTop: "auto",
-                      boxSizing: "border-box",
-                      border: "1px solid #1877F2",
-                      borderRadius: 9,
-                      background: "#1877F2",
-                      color: "#fff",
-                      padding: "8px 5px",
-                      fontSize: 10,
-                      lineHeight: 1.2,
-                      fontWeight: 850,
-                      textDecoration: "none",
-                      whiteSpace: "nowrap"
-                    }}>
-                      View Store
-                    </a>
-                  </article>
-                ))}
-              </div>
-            </div>
-          );
-        })}
+        <div aria-label="Filter Facebook Pages by category" style={{ display: "flex", gap: 8, overflowX: "auto", padding: "2px 0 12px", marginBottom: 4, WebkitOverflowScrolling: "touch" }}>
+          {["All", "Footwear Store", "Footwear & Apparel", "Apparel", "Sneaker Reseller"].map((category) => (
+            <button key={category} type="button" aria-pressed={pageCategory === category} onClick={() => setPageCategory(category)} style={{ flex: "0 0 auto", border: pageCategory === category ? "1px solid #0866e8" : "1px solid #d8e0eb", borderRadius: 999, padding: "10px 15px", background: pageCategory === category ? "#0866e8" : "#fff", color: pageCategory === category ? "#fff" : "#111827", fontSize: 12, fontWeight: 800, whiteSpace: "nowrap", cursor: "pointer" }}>
+              {category}
+            </button>
+          ))}
+        </div>
+        <p aria-live="polite" style={{ margin: "2px 2px 12px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
+        <div className="community-featured-grid">
+          {filteredFeaturedPages.map((page) => (
+            <article key={page.url} style={{ minWidth: 0, minHeight: 236, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", background: "#fff", border: "1px solid #dfe5ee", borderRadius: 17, padding: "13px 9px 10px", boxSizing: "border-box", boxShadow: "0 3px 12px rgba(15,23,42,.045)" }}>
+              <img src={page.image} alt={page.name + " Facebook Page profile"} width={72} height={72} loading="lazy" style={{ width: 72, height: 72, borderRadius: "50%", objectFit: "cover", border: "1px solid #e2e8f0", background: "#fff", flex: "0 0 auto" }} />
+              <h3 style={{ color: "#111827", fontSize: 13, lineHeight: 1.2, fontWeight: 850, margin: "9px 0 8px", minHeight: 32, display: "flex", alignItems: "center", justifyContent: "center", overflowWrap: "anywhere" }}>
+                {page.name}
+                {page.verified && <span title="Facebook verified" aria-label="Facebook verified" style={{ color: "#1877F2", fontSize: 13, marginLeft: 3 }}>✓</span>}
+              </h3>
+              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 999, padding: "5px 8px", background: "#fff0a8", color: "#111827", fontSize: 10, lineHeight: 1.2, fontWeight: 850, minHeight: 22, maxWidth: "100%", boxSizing: "border-box" }}>{page.category && page.category !== "Facebook Page" ? page.category : "Category pending"}</span>
+              <p style={{ color: "#374151", fontSize: 11, lineHeight: 1.3, margin: "8px 0 3px", minHeight: 15, overflowWrap: "anywhere" }}>{page.location && !/pending/i.test(page.location) ? "⌖ " + page.location : "⌖ Location pending"}</p>
+              <p style={{ color: "#374151", fontSize: 11, lineHeight: 1.3, margin: "2px 0 10px", minHeight: 15, overflowWrap: "anywhere" }}>{page.phone ? "☎ " + page.phone : "☎ No public number"}</p>
+              <a href={page.url} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, width: "100%", marginTop: "auto", boxSizing: "border-box", border: "1px solid #0866e8", borderRadius: 10, background: "#0866e8", color: "#fff", padding: "9px 5px", fontSize: 11, lineHeight: 1.2, fontWeight: 850, textDecoration: "none", whiteSpace: "nowrap" }}>
+                View Store ↗
+              </a>
+            </article>
+          ))}
+        </div>
         {filteredFeaturedPages.length === 0 && (
-          <p role="status" style={{ margin: "12px 2px", color: "#64748b", fontSize: 13 }}>No Facebook Pages found. Try another Page name or location.</p>
+          <p role="status" style={{ margin: "12px 2px", color: "#64748b", fontSize: 13 }}>No Facebook Pages found. Try another Page name, location, or category.</p>
         )}
       </section>
 
@@ -1432,6 +1338,18 @@ export default function CommunityPage() {
           min-height: calc(100vh - 76px);
         }
 
+        .community-featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        @media (max-width: 640px) {
+          .community-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+          .community-featured-grid article { min-height: 226px !important; padding: 11px 6px 8px !important; border-radius: 15px !important; }
+          .community-featured-grid article img { width: 62px !important; height: 62px !important; }
+          .community-featured-grid article h3 { font-size: 11px !important; min-height: 34px !important; }
+          .community-featured-grid article p { font-size: 9px !important; }
+          .community-featured-grid article a { font-size: 10px !important; }
+        }
+        @media (min-width: 641px) {
+          .community-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        }
         @media (max-width: 640px) {
           .community-page-main { padding: 18px 10px 40px !important; }
           .community-welcome-section { padding: 18px 14px 22px !important; border: 1px solid #e2e8f0 !important; border-radius: 16px !important; background: #fff !important; }
