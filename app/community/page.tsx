@@ -64,7 +64,7 @@ const masterListPages: FeaturedPage[] = [
     "name": "Facebook Page 001",
     "category": "Footwear Store",
     "followers": "Details pending",
-    "location": "Location pending",
+    "location": "Mandaluyong City",
     "image": "/sole-market-logo.svg",
     "url": "https://www.facebook.com/share/1HruDXTg3f/",
     "verified": false, "location": "Mandaluyong City"
@@ -73,7 +73,7 @@ const masterListPages: FeaturedPage[] = [
     "name": "Facebook Page 002",
     "category": "Footwear Store",
     "followers": "Details pending",
-    "location": "Location pending",
+    "location": "F. Martinez Avenue, Mandaluyong City",
     "image": "/sole-market-logo.svg",
     "url": "https://www.facebook.com/share/1DeAoXSrq6/",
     "verified": false, "location": "F. Martinez Avenue, Mandaluyong City"
@@ -82,7 +82,7 @@ const masterListPages: FeaturedPage[] = [
     "name": "Facebook Page 003",
     "category": "Footwear Store",
     "followers": "Details pending",
-    "location": "Location pending",
+    "location": "Brgy. San Agustin, Dasmariñas, Cavite 4114",
     "image": "/sole-market-logo.svg",
     "url": "https://www.facebook.com/share/1ABgWeVhmV/",
     "verified": false, "location": "Brgy. San Agustin, Dasmariñas, Cavite 4114"
@@ -127,7 +127,7 @@ const masterListPages: FeaturedPage[] = [
     "name": "Facebook Page 008",
     "category": "Footwear Store",
     "followers": "Details pending",
-    "location": "Location pending",
+    "location": "Mandaluyong City and Siniloan, Laguna",
     "image": "/sole-market-logo.svg",
     "url": "https://www.facebook.com/share/1M6WVBiG1G/",
     "verified": false, "location": "Mandaluyong City and Siniloan, Laguna"
