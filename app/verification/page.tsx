@@ -85,7 +85,7 @@ export default function SellerVerificationPage() {
       setMessage("Please enter a valid mobile or landline number."); return;
     }
     if (!facebookUrl.trim()) {
-      setMessage("Please provide your Facebook, Messenger, or Page link."); return;
+      setMessage("Please provide your social profile or messaging link."); return;
     }
     if (!readabilityConfirmed) { setMessage("Please confirm that the uploaded documents are clear, complete, and readable."); return; }
     if (sellerType === "business" && (!businessName.trim() || !registrationType)) {
@@ -216,7 +216,7 @@ export default function SellerVerificationPage() {
                   <span className="verify-guide-icon">▣</span>
                   <div>
                     <h3>Business / Page Seller</h3>
-                    <p>For sellers using a business name or Facebook Page.</p>
+                    <p>For sellers using a business name or business page.</p>
                     <ul>
                       <li>One valid government-issued ID</li>
                       <li>One valid business registration document (DTI, SEC, CDA, or another accepted registration)</li>
@@ -235,12 +235,12 @@ export default function SellerVerificationPage() {
                 <section className="verify-section">
                   <h2><span>♙</span> Seller Information</h2>
                   <div className="verify-fields">
-                    <div className="verify-field"><label htmlFor="seller-type">Seller type <em>*</em></label><select id="seller-type" value={sellerType} onChange={e=>setSellerType(e.target.value as SellerType)}><option value="personal">Personal Seller – personal Facebook / Messenger</option><option value="business">Business / Page Seller – Facebook Business Page</option></select></div>
+                    <div className="verify-field"><label htmlFor="seller-type">Seller type <em>*</em></label><select id="seller-type" value={sellerType} onChange={e=>setSellerType(e.target.value as SellerType)}><option value="personal">Personal Seller – personal social profile / messaging</option><option value="business">Business / Page Seller – business social page</option></select></div>
                     <div className="verify-field"><label htmlFor="legal-name">Full legal name (as shown on ID) <em>*</em></label><input id="legal-name" required minLength={5} value={legalName} onChange={e=>setLegalName(e.target.value)} placeholder="Enter your full legal name" /></div>
                     <div className="verify-field"><label htmlFor="phone">Mobile or landline number <em>*</em></label><input id="phone" required type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Enter mobile or landline number" /></div>
                     <div className="verify-field"><label htmlFor="email">Email address</label><input id="email" readOnly value={email} /></div>
                     <div className="verify-field"><label htmlFor="address">Complete address <em>*</em></label><textarea id="address" required minLength={8} rows={3} value={address} onChange={e=>setAddress(e.target.value)} placeholder="House / street, barangay, city, province, ZIP code" /></div>
-                    <div className="verify-field"><label htmlFor="facebook-url">Messenger / Facebook Page link <em>*</em></label><input id="facebook-url" required type="url" value={facebookUrl} onChange={e=>setFacebookUrl(e.target.value)} placeholder="https://m.me/... or https://facebook.com/..." /><small className="verify-help">This will automatically be saved to your Seller Profile and used on all your product listings.</small></div>
+                    <div className="verify-field"><label htmlFor="facebook-url">Social / Messaging Link <em>*</em></label><input id="facebook-url" required type="url" value={facebookUrl} onChange={e=>setFacebookUrl(e.target.value)} placeholder="Paste your public profile or messaging link" /><small className="verify-help">This will automatically be saved to your Seller Profile and used on all your product listings.</small></div>
                     {sellerType === "business" && <div className="verify-field verify-business-name"><label htmlFor="business-name">Registered business name <em>*</em></label><input id="business-name" required value={businessName} onChange={e=>setBusinessName(e.target.value)} placeholder="Enter registered business name" /></div>}
                     {sellerType === "business" && <div className="verify-field"><label htmlFor="registration-type">Registration type <em>*</em></label><select id="registration-type" value={registrationType} onChange={e=>setRegistrationType(e.target.value)}><option value="DTI">DTI</option><option value="SEC">SEC</option><option value="CDA">CDA</option><option value="OTHER">Other applicable registration</option></select></div>}
                   </div>
