@@ -1,0 +1,173 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase";
+import AccountMenu from "@/app/account-menu";
+
+type Seller = { id: string; display_name: string | null; avatar_url: string | null };
+type Conversation = { id: string; participant_one: string; participant_two: string; updated_at: string };
+type Message = { id: string; conversation_id: string; sender_id: string; recipient_id: string; body: string; created_at: string; read_at: string | null };
+type SharedPost = { title: string; body: string; category: string };
+
+export default function TalkContent() {
+  const params = useSearchParams();
+  const requestedSeller = params.get("to");
+  const sharedPost = useMemo<SharedPost | null>(() => {
+    const raw = params.get("share");
+    if (!raw) return null;
+    try { const value = JSON.parse(raw); return value && typeof value.title === "string" ? value : null; } catch { return null; }
+  }, [params]);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [sellers, setSellers] = useState<Seller[]>([]);
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  const [draft, setDraft] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [shareSent, setShareSent] = useState(false);
+
+  const load = useCallback(async (uid: string) => {
+    if (!supabase) return;
+    const [{ data: people, error: peopleError }, { data: chats, error: chatError }, { data: inbox, error: messageError }] = await Promise.all([
+      supabase.rpc("list_bulk_chat_sellers"),
+      supabase.from("bulk_chat_conversations").select("*").or("participant_one.eq." + uid + ",participant_two.eq." + uid).order("updated_at", { ascending: false }),
+      supabase.from("bulk_chat_messages").select("*").or("sender_id.eq." + uid + ",recipient_id.eq." + uid).order("created_at", { ascending: true }).limit(500)
+    ]);
+    if (peopleError) setError(peopleError.message);
+    if (chatError) setError(chatError.message);
+    if (messageError) setError(messageError.message);
+    setSellers(((people || []) as Seller[]).filter(person => person.id !== uid));
+    setConversations((chats || []) as Conversation[]);
+    setMessages((inbox || []) as Message[]);
+  }, []);
+
+  const openChat = useCallback(async (sellerId: string) => {
+    if (!supabase || !userId || sellerId === userId) return;
+    setBusy(true); setError("");
+    const pair = [userId, sellerId].sort();
+    let { data, error: findError } = await supabase.from("bulk_chat_conversations").select("*").eq("participant_one", pair[0]).eq("participant_two", pair[1]).maybeSingle();
+    if (!data && !findError) {
+      const created = await supabase.from("bulk_chat_conversations").insert({ participant_one: pair[0], participant_two: pair[1] }).select("*").single();
+      data = created.data; findError = created.error;
+    }
+    if (findError) setError(findError.message);
+    if (data) { setActiveId(data.id); await load(userId); }
+    setBusy(false);
+  }, [userId, load]);
+
+  useEffect(() => {
+    let active = true;
+    async function init() {
+      if (!supabase) { setError("Messaging is currently unavailable."); setLoading(false); return; }
+      const { data, error: authError } = await supabase.auth.getUser();
+      if (!active) return;
+      if (authError || !data.user) { window.location.href = "/login?next=/talk"; return; }
+      setUserId(data.user.id);
+      await load(data.user.id);
+      if (active) setLoading(false);
+    }
+    void init();
+    return () => { active = false; };
+  }, [load]);
+
+  useEffect(() => {
+    if (!requestedSeller || !userId || !sellers.some(s => s.id === requestedSeller)) return;
+    void openChat(requestedSeller);
+  }, [requestedSeller, userId, sellers, openChat]);
+
+  useEffect(() => {
+    if (!activeId || !supabase) return;
+    const channel = supabase.channel("talk-" + activeId)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "bulk_chat_messages", filter: "conversation_id=eq." + activeId }, payload => {
+        const next = payload.new as Message;
+        setMessages(current => current.some(item => item.id === next.id) ? current : [...current, next]);
+      }).subscribe();
+    return () => { void supabase?.removeChannel(channel); };
+  }, [activeId]);
+
+  async function sendMessage() {
+    if (!supabase || !userId || !activeId || !draft.trim()) return;
+    const conversation = conversations.find(item => item.id === activeId);
+    if (!conversation) return;
+    const recipientId = conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one;
+    setBusy(true); setError("");
+    const { data, error: sendError } = await supabase.from("bulk_chat_messages").insert({
+      conversation_id: activeId, sender_id: userId, recipient_id: recipientId, body: draft.trim()
+    }).select("*").single();
+    if (sendError) setError(sendError.message);
+    else {
+      setMessages(current => current.some(item => item.id === data.id) ? current : [...current, data as Message]);
+      setDraft("");
+      await supabase.from("bulk_chat_conversations").update({ updated_at: new Date().toISOString() }).eq("id", activeId);
+      await load(userId);
+    }
+    setBusy(false);
+  }
+
+  async function shareDiscussion() {
+    if (!sharedPost || shareSent || !activeId) return;
+    const text = "Shared from SOLE MARKET PH · " + sharedPost.category + "\n" + sharedPost.title + "\n" + sharedPost.body;
+    setDraft(text);
+    setShareSent(true);
+  }
+
+  const filteredSellers = sellers.filter(person => (person.display_name || "Seller").toLowerCase().includes(search.toLowerCase()));
+  const activeConversation = conversations.find(item => item.id === activeId);
+  const activePeerId = activeConversation ? (activeConversation.participant_one === userId ? activeConversation.participant_two : activeConversation.participant_one) : "";
+  const activeSeller = sellers.find(person => person.id === activePeerId);
+  const activeMessages = messages.filter(message => message.conversation_id === activeId);
+
+  return <main style={{ minHeight: "100vh", background: "#f7f9fc", color: "#111827" }}>
+    <header style={{ background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "12px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 9, color: "#111827", textDecoration: "none", fontWeight: 900 }}><img src="/sole-market-logo.svg" alt="" style={{ width: 42, height: 42, borderRadius: 12, background: "#050505" }} /><span>SOLE MARKET <b style={{ color: "#0866e8" }}>PH</b></span></Link>
+        <AccountMenu />
+      </div>
+      <nav style={{ maxWidth: 1100, margin: "0 auto", padding: "0 18px 12px", display: "flex", gap: 8, overflowX: "auto" }}>
+        {[["Marketplace","/"],["Essentials","/apparel"],["Discovery","/stores"],["Community","/community"]].map(([label,href]) => <Link key={href} href={href} style={{ flex: "1 0 auto", textAlign: "center", padding: "11px 13px", border: "1px solid #dce2eb", borderRadius: 12, background: "#fff", color: "#111827", fontWeight: 800, textDecoration: "none", fontSize: 13 }}>{label}</Link>)}
+      </nav>
+    </header>
+    <div style={{ maxWidth: 1050, margin: "0 auto", padding: "22px 14px 40px" }}>
+      <div style={{ textAlign: "center", marginBottom: 18 }}><div style={{ color: "#0866e8", fontSize: 34 }}>☏</div><h1 style={{ margin: 0, fontSize: 32, fontWeight: 950 }}>Talk</h1><p style={{ margin: "5px 0 0", color: "#64748b", fontSize: 14 }}>Chat with our Verified Sellers</p></div>
+      {error && <p role="alert" style={{ padding: 12, borderRadius: 10, background: "#fff1f2", color: "#be123c", fontSize: 13 }}>{error}</p>}
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 14 }}>
+        <section style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 18, padding: 14 }}>
+          <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search verified seller..." aria-label="Search verified sellers" style={{ width: "100%", boxSizing: "border-box", padding: "14px 15px", border: "1px solid #d5dce7", borderRadius: 13, fontSize: 15, outlineColor: "#0866e8" }} />
+          <div style={{ display: "flex", gap: 8, margin: "12px 0", color: "#0866e8", fontSize: 12, fontWeight: 800 }}><span style={{ padding: "8px 12px", borderRadius: 20, background: "#eaf2ff" }}>✓ Verified sellers</span><span style={{ padding: "8px 12px", borderRadius: 20, background: "#f3f6fa", color: "#64748b" }}>{sellers.length} available</span></div>
+          {loading ? <p style={{ color: "#64748b", textAlign: "center", padding: 20 }}>Loading verified sellers...</p> : filteredSellers.length ? <div style={{ display: "grid", gap: 8 }}>{filteredSellers.map(seller => {
+            const chat = conversations.find(item => item.participant_one === seller.id || item.participant_two === seller.id);
+            const last = chat ? messages.filter(message => message.conversation_id === chat.id).slice(-1)[0] : null;
+            return <button key={seller.id} type="button" onClick={() => void openChat(seller.id)} style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: 11, border: "1px solid #e1e6ee", borderRadius: 14, background: "#fff", textAlign: "left", cursor: "pointer" }}>
+              <span style={{ width: 48, height: 48, flex: "0 0 48px", borderRadius: "50%", overflow: "hidden", background: "#eaf2ff", display: "grid", placeItems: "center", color: "#0866e8", fontWeight: 900 }}>{seller.avatar_url ? <img src={seller.avatar_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (seller.display_name || "S").slice(0,1).toUpperCase()}</span>
+              <span style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 15 }}>{seller.display_name || "Verified Seller"} <span aria-label="Verified seller" style={{ display: "inline-grid", placeItems: "center", width: 17, height: 17, borderRadius: "50%", background: "#0866e8", color: "#fff", fontSize: 11 }}>✓</span></strong><small style={{ display: "block", marginTop: 4, color: "#64748b", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{last?.body || "Start a conversation"}</small></span>
+              <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 24 }}>☏</span>
+            </button>;
+          })}</div> : <p style={{ color: "#64748b", textAlign: "center", padding: 20 }}>No verified sellers found.</p>}
+        </section>
+        <section style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 18, overflow: "hidden", minHeight: 440, display: "flex", flexDirection: "column" }}>
+          {activeId && activeSeller ? <>
+            <header style={{ display: "flex", alignItems: "center", gap: 10, padding: 13, borderBottom: "1px solid #e7ebf1" }}>
+              <span style={{ width: 42, height: 42, borderRadius: "50%", overflow: "hidden", background: "#eaf2ff", display: "grid", placeItems: "center", color: "#0866e8", fontWeight: 900 }}>{activeSeller.avatar_url ? <img src={activeSeller.avatar_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (activeSeller.display_name || "S").slice(0,1).toUpperCase()}</span>
+              <div style={{ minWidth: 0, flex: 1 }}><strong>{activeSeller.display_name || "Verified Seller"} <span style={{ color: "#0866e8" }}>✓</span></strong><small style={{ display: "block", color: "#64748b", fontSize: 11 }}>Verified Seller</small></div>
+              <button type="button" onClick={() => setActiveId(null)} style={{ border: 0, background: "#f1f5f9", borderRadius: 20, width: 34, height: 34, fontSize: 19 }}>×</button>
+            </header>
+            <div style={{ flex: 1, padding: 14, display: "flex", flexDirection: "column", gap: 10, overflowY: "auto", background: "#f8fafc" }}>
+              {sharedPost && !shareSent && <div style={{ padding: 12, borderRadius: 12, border: "1px solid #bfdbfe", background: "#eff6ff" }}><small style={{ color: "#0866e8", fontWeight: 800 }}>SHARE FROM SOLE MARKET PH</small><strong style={{ display: "block", marginTop: 5 }}>{sharedPost.title}</strong><p style={{ margin: "4px 0", color: "#475569", fontSize: 12 }}>{sharedPost.body}</p><button type="button" onClick={() => void shareDiscussion()} style={{ border: 0, borderRadius: 9, background: "#0866e8", color: "#fff", padding: "9px 12px", fontWeight: 800 }}>Add to message</button></div>}
+              {activeMessages.map(message => <div key={message.id} style={{ alignSelf: message.sender_id === userId ? "flex-end" : "flex-start", maxWidth: "85%", padding: "10px 12px", borderRadius: 14, background: message.sender_id === userId ? "#0866e8" : "#e8edf4", color: message.sender_id === userId ? "#fff" : "#111827" }}><p style={{ margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere", fontSize: 14 }}>{message.body}</p><small style={{ display: "block", marginTop: 5, opacity: .75, textAlign: "right", fontSize: 10 }}>{new Date(message.created_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</small></div>)}
+            </div>
+            <form onSubmit={event => { event.preventDefault(); void sendMessage(); }} style={{ display: "flex", gap: 8, padding: 10, borderTop: "1px solid #e7ebf1" }}>
+              <input value={draft} onChange={event => setDraft(event.target.value)} placeholder="Type a message..." maxLength={4000} style={{ minWidth: 0, flex: 1, padding: 12, border: "1px solid #d5dce7", borderRadius: 22, fontSize: 14 }} />
+              <button type="submit" disabled={!draft.trim() || busy} style={{ width: 46, border: 0, borderRadius: "50%", background: "#0866e8", color: "#fff", fontSize: 20, opacity: !draft.trim() || busy ? .5 : 1 }}>➤</button>
+            </form>
+          </> : <div style={{ flex: 1, display: "grid", placeItems: "center", padding: 25, textAlign: "center", color: "#64748b" }}><div><div style={{ fontSize: 42, color: "#0866e8" }}>☏</div><strong style={{ display: "block", color: "#111827" }}>Your conversations</strong><p style={{ margin: "6px 0 0", fontSize: 13 }}>Select a verified seller to start chatting.</p></div></div>}
+        </section>
+      </div>
+      {busy && <p role="status" style={{ color: "#64748b", fontSize: 12, textAlign: "center" }}>Connecting...</p>}
+    </div>
+  </main>;
+}
