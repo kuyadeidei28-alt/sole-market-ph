@@ -75,7 +75,7 @@ export default function FeaturedFacebookPagesAdmin() {
     setBusy("");
   }
 
-  if (loading) return <main style={styles.page}>Loading Facebook Page applications...</main>;
+  if (loading) return <main style={styles.page}>Loading store applications...</main>;
   if (!isAdmin) return <main style={styles.page}><section style={styles.panel}><h1>Access Denied</h1><p>This page is for SOLE MARKET PH admins only.</p><Link href="/admin">Back to Admin Dashboard</Link></section></main>;
 
   const applications = rows.filter((row) => row.status === "pending_review");
@@ -85,7 +85,7 @@ export default function FeaturedFacebookPagesAdmin() {
     <div style={styles.wrap}>
       <Link href="/admin" style={styles.back}>← Admin Dashboard</Link>
       <header style={styles.header}>
-        <div><p style={styles.kicker}>SOLE MARKET PH · ADMIN WORKSPACE</p><h1 style={styles.title}>Featured Facebook Pages</h1><p style={styles.muted}>Review owner-authorized Page directory applications.</p></div>
+        <div><p style={styles.kicker}>SOLE MARKET PH · ADMIN WORKSPACE</p><h1 style={styles.title}>Featured Stores</h1><p style={styles.muted}>Review owner-authorized Page directory applications.</p></div>
         <button style={styles.refresh} onClick={() => void load()}>↻ Refresh</button>
       </header>
       {error && <p role="alert" style={styles.error}>{error}</p>}
@@ -93,7 +93,7 @@ export default function FeaturedFacebookPagesAdmin() {
       <section style={styles.panel}>
         <div style={styles.sectionHead}><div><h2 style={styles.heading}>New Applications</h2><p style={styles.muted}>Only submissions with recorded owner authorization can be approved.</p></div><strong style={styles.count}>{applications.length} Pending</strong></div>
         {applications.length === 0 ? <p style={styles.muted}>No new applications waiting for review.</p> : applications.map((row) => <article key={row.id} style={styles.item}>
-          <div style={styles.itemHead}><div><h3 style={styles.name}>{row.page_name}</h3><a href={row.page_url} target="_blank" rel="noopener noreferrer" style={styles.link}>Open Facebook Page ↗</a></div><span style={styles.pending}>PENDING REVIEW</span></div>
+          <div style={styles.itemHead}><div><h3 style={styles.name}>{row.page_name}</h3><a href={row.page_url} target="_blank" rel="noopener noreferrer" style={styles.link}>Open Store Link ↗</a></div><span style={styles.pending}>PENDING REVIEW</span></div>
           <p style={styles.detail}><b>Category:</b> {row.category} · <b>Location:</b> {row.location || "Not provided"}</p>
           <p style={styles.detail}><b>Contact:</b> {row.phone || "Not provided"}</p>
           <p style={styles.detail}><b>Authorized by:</b> {row.signer_full_name || "Missing"} ({row.signer_position || "Position not provided"})</p>
