@@ -1386,13 +1386,6 @@ export default function CommunityPage() {
           />
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style={{ position: "absolute", left: 15, color: "#182235" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>
         </div>
-        <div aria-label="Filter Stores by category" style={{ display: "flex", gap: 8, overflowX: "auto", padding: "2px 0 12px", marginBottom: 4, WebkitOverflowScrolling: "touch" }}>
-          {["All", "Footwear Store", "Footwear & Apparel", "Apparel", "Sneaker Reseller"].map((category) => (
-            <button key={category} type="button" aria-pressed={pageCategory === category} onClick={() => setPageCategory(category)} style={{ flex: "0 0 auto", border: pageCategory === category ? "1px solid #0866e8" : "1px solid #d8e0eb", borderRadius: 999, padding: "10px 15px", background: pageCategory === category ? "#0866e8" : "#fff", color: pageCategory === category ? "#fff" : "#111827", fontSize: 12, fontWeight: 800, whiteSpace: "nowrap", cursor: "pointer" }}>
-              {category}
-            </button>
-          ))}
-        </div>
         <div style={{ margin: "4px 0 14px" }}>
           <button type="button" onClick={() => { setShowPageApplication((open) => !open); setPageApplicationError(""); }} style={{ width: "100%", minHeight: 48, border: 0, borderRadius: 12, background: "#075ce5", color: "#fff", fontWeight: 850, fontSize: 13, cursor: "pointer", padding: "12px 16px" }}>
             + FEATURE YOUR STORE FOR FREE
