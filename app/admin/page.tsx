@@ -123,7 +123,7 @@ export default function AdminDashboard() {
         .in("status", ["pending_review", "pending_authorization"])
         .order("created_at", { ascending: true });
       if (featuredPageError) {
-        setError("Featured Facebook Page queue unavailable: " + featuredPageError.message);
+        setError("Featured Store queue unavailable: " + featuredPageError.message);
       } else {
         setFeaturedFacebookApplications((featuredPageRows || []) as FeaturedFacebookApplication[]);
       }
@@ -562,7 +562,7 @@ export default function AdminDashboard() {
             <Link href="/admin/deletion-requests" style={styles.actionTile}>
               <i aria-hidden="true">⌫</i><span>Deletion Requests</span><strong>{opsCounts.deletionRequests ?? "—"}</strong><small>Privacy requests to process</small>
             </Link>
-            <Link href="/admin/featured-facebook-pages" style={styles.actionTile}><i aria-hidden="true">f</i><span>Featured Facebook Pages</span><strong>Open</strong><small>Review Page authorization applications</small></Link>
+            <Link href="/admin/featured-facebook-pages" style={styles.actionTile}><i aria-hidden="true">f</i><span>Featured Stores</span><strong>Open</strong><small>Review Page authorization applications</small></Link>
             <Link href="/admin/referrals" style={styles.actionTile}>
               <i aria-hidden="true">↗</i><span>Partners & Referrals</span><strong>Open</strong><small>Manage partners, commissions and payouts</small>
             </Link>
@@ -589,12 +589,12 @@ export default function AdminDashboard() {
         {/* FEATURED FACEBOOK PAGE AUTHORIZATION */}
         <section id="featured-facebook-page-approvals" className="dashboard-panel" style={styles.card}>
           <div style={styles.sectionHeader}>
-            <div><h2>Featured Facebook Page Applications</h2><p style={styles.muted}>Review owner authorization before a Page appears in the public directory.</p></div>
+            <div><h2>Featured Store Applications</h2><p style={styles.muted}>Review owner authorization before a Page appears in the public directory.</p></div>
             <span style={styles.pendingBadge}>{featuredFacebookApplications.filter((row) => row.status === "pending_review").length} Pending</span>
           </div>
-          {featuredFacebookApplications.length === 0 ? <p style={styles.muted}>No Facebook Page applications awaiting review.</p> : featuredFacebookApplications.map((application) => <div key={application.id} style={{ ...styles.item, marginBottom: 12 }}>
+          {featuredFacebookApplications.length === 0 ? <p style={styles.muted}>No store applications awaiting review.</p> : featuredFacebookApplications.map((application) => <div key={application.id} style={{ ...styles.item, marginBottom: 12 }}>
             <h3 style={styles.productTitle}>{application.page_name}</h3>
-            <p><strong>Page URL:</strong> <a href={application.page_url} target="_blank" rel="noreferrer">Open Facebook Page</a></p>
+            <p><strong>Page URL:</strong> <a href={application.page_url} target="_blank" rel="noreferrer">Open Store Link</a></p>
             <p><strong>Category:</strong> {application.category}</p>
             <p><strong>Location:</strong> {application.location || "—"}</p>
             <p><strong>Contact:</strong> {application.phone || "—"}</p>
@@ -607,15 +607,15 @@ export default function AdminDashboard() {
                 setFeaturedPageReviewBusy(application.id); setError(""); setMessage("");
                 const { data: auth } = await supabase!.auth.getUser();
                 const { error } = await supabase!.from("featured_facebook_pages").update({ status: "approved", reviewed_by: auth.user?.id, reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", application.id).eq("status", "pending_review");
-                if (error) setError(error.message); else { setFeaturedFacebookApplications((rows) => rows.filter((row) => row.id !== application.id)); setMessage("Facebook Page approved and now eligible for public display."); }
+                if (error) setError(error.message); else { setFeaturedFacebookApplications((rows) => rows.filter((row) => row.id !== application.id)); setMessage("Store approved and now eligible for public display."); }
                 setFeaturedPageReviewBusy("");
               }}>{featuredPageReviewBusy === application.id ? "Processing..." : "Approve Page"}</button>
               <button style={styles.reject} disabled={featuredPageReviewBusy !== ""} onClick={async () => {
-                const reason = window.prompt("Reason for rejecting this Facebook Page application:"); if (reason === null) return;
+                const reason = window.prompt("Reason for rejecting this store application:"); if (reason === null) return;
                 setFeaturedPageReviewBusy(application.id); setError(""); setMessage("");
                 const { data: auth } = await supabase!.auth.getUser();
                 const { error } = await supabase!.from("featured_facebook_pages").update({ status: "rejected", admin_note: reason.trim() || "Does not meet directory requirements.", reviewed_by: auth.user?.id, reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", application.id).eq("status", "pending_review");
-                if (error) setError(error.message); else { setFeaturedFacebookApplications((rows) => rows.filter((row) => row.id !== application.id)); setMessage("Facebook Page application rejected."); }
+                if (error) setError(error.message); else { setFeaturedFacebookApplications((rows) => rows.filter((row) => row.id !== application.id)); setMessage("Store application rejected."); }
                 setFeaturedPageReviewBusy("");
               }}>Reject Page</button>
             </div>}
