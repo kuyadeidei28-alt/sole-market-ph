@@ -1553,20 +1553,20 @@ export default function CommunityPage() {
         <p aria-live="polite" style={{ margin: "2px 2px 12px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
         <div className="community-featured-grid">
           {filteredFeaturedPages.map((page) => (
-            <article key={page.url} style={{ minWidth: 0, minHeight: 236, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", background: "#fff", border: "1px solid #dfe5ee", borderRadius: 17, padding: "13px 9px 10px", boxSizing: "border-box", boxShadow: "0 3px 12px rgba(15,23,42,.045)" }}>
+            <article key={page.url} style={{ minWidth: 0, minHeight: 268, height: "100%", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", background: "#fff", border: "1px solid #dfe5ee", borderRadius: 17, padding: "13px 9px 10px", boxSizing: "border-box", boxShadow: "0 3px 12px rgba(15,23,42,.045)" }}>
               <img src={page.image} alt={page.name + " Facebook Page profile"} width={72} height={72} loading="lazy" style={{ width: 72, height: 72, borderRadius: "50%", objectFit: "cover", border: "1px solid #e2e8f0", background: "#fff", flex: "0 0 auto" }} />
-              <h3 style={{ color: "#111827", fontSize: 13, lineHeight: 1.2, fontWeight: 850, margin: "9px 0 8px", minHeight: 32, display: "flex", alignItems: "center", justifyContent: "center", overflowWrap: "anywhere" }}>
+              <h3 style={{ color: "#111827", fontSize: 13, lineHeight: 1.2, fontWeight: 850, margin: "9px 0 8px", minHeight: 36, display: "flex", alignItems: "center", justifyContent: "center", overflowWrap: "anywhere" }}>
                 {page.name}
                 {page.verified && <span title="Facebook verified" aria-label="Facebook verified" style={{ color: "#1877F2", fontSize: 13, marginLeft: 3 }}>✓</span>}
               </h3>
               <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 999, padding: "5px 8px", background: "#fff0a8", color: "#111827", fontSize: 10, lineHeight: 1.2, fontWeight: 850, minHeight: 22, maxWidth: "100%", boxSizing: "border-box" }}>{page.category && page.category !== "Facebook Page" ? page.category : "Footwear Store"}</span>
               <p style={{ color: "#374151", fontSize: 11, lineHeight: 1.3, margin: "8px 0 3px", minHeight: 15, overflowWrap: "anywhere" }}>{page.location && !/pending/i.test(page.location) ? "⌖ " + page.location : "⌖ No public location"}</p>
               <p style={{ color: "#374151", fontSize: 11, lineHeight: 1.3, margin: "2px 0 10px", minHeight: 15, overflowWrap: "anywhere" }}>{page.phone ? "☎ " + page.phone : "☎ No public number"}</p>
-              <div style={{ width: "100%", display: "grid", gap: 7, marginTop: "auto" }}>
-                <a href={page.url} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, width: "100%", boxSizing: "border-box", border: "1px solid #0866e8", borderRadius: 10, background: "#0866e8", color: "#fff", padding: "9px 5px", fontSize: 11, lineHeight: 1.2, fontWeight: 850, textDecoration: "none", whiteSpace: "nowrap" }}>
+              <div style={{ width: "100%", display: "grid", gridTemplateRows: "40px 40px", gap: 7, marginTop: "auto" }}>
+                <a href={page.url} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, width: "100%", boxSizing: "border-box", border: "1px solid #0866e8", borderRadius: 10, background: "#0866e8", color: "#fff", padding: "9px 5px", minHeight: 40, fontSize: 11, lineHeight: 1.2, fontWeight: 850, textDecoration: "none", whiteSpace: "nowrap" }}>
                   View Store ↗
                 </a>
-                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([page.name, page.location].filter(Boolean).join(", ") || page.name)}`} target="_blank" rel="noopener noreferrer" aria-label={`View ${page.name} on map`} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, width: "100%", boxSizing: "border-box", border: "1px solid #0866e8", borderRadius: 10, background: "#fff", color: "#075ce5", padding: "8px 5px", fontSize: 11, lineHeight: 1.2, fontWeight: 850, textDecoration: "none", whiteSpace: "nowrap" }}>
+                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([page.name, page.location].filter(Boolean).join(", ") || page.name)}`} target="_blank" rel="noopener noreferrer" aria-label={`View ${page.name} on map`} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, width: "100%", boxSizing: "border-box", border: "1px solid #0866e8", borderRadius: 10, background: "#fff", color: "#075ce5", padding: "8px 5px", minHeight: 40, fontSize: 11, lineHeight: 1.2, fontWeight: 850, textDecoration: "none", whiteSpace: "nowrap" }}>
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
                   Map View
                 </a>
@@ -1617,7 +1617,7 @@ export default function CommunityPage() {
         }
         @media (max-width: 640px) {
           .community-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-          .community-featured-grid article { min-height: 226px !important; padding: 11px 6px 8px !important; border-radius: 15px !important; }
+          .community-featured-grid article { min-height: 268px !important; height: 100% !important; padding: 11px 6px 8px !important; border-radius: 15px !important; }
           .community-featured-grid article img { width: 62px !important; height: 62px !important; }
           .community-featured-grid article h3 { font-size: 11px !important; min-height: 34px !important; }
           .community-featured-grid article p { font-size: 9px !important; }
