@@ -1386,7 +1386,7 @@ export default function CommunityPage() {
             style={{ width: "100%", height: 52, boxSizing: "border-box", border: "1px solid #b8c4d8", borderRadius: 14, padding: "0 112px 0 48px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
           />
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style={{ position: "absolute", left: 15, color: "#182235" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>
-          <div style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", display: "grid", gridTemplateColumns: "40px 1px 40px", alignItems: "center", justifyItems: "center", columnGap: 6 }}>
             <button type="button" aria-label="Search stores near me" title="Near me" disabled={locationBusy} onClick={() => {
               if (!navigator.geolocation) { window.alert("Location is not supported by this browser."); return; }
               setLocationBusy(true);
@@ -1405,10 +1405,10 @@ export default function CommunityPage() {
                   window.alert("Nakuha ang location mo, pero hindi ma-convert sa city name. Try searching your city or municipality.");
                 } finally { setLocationBusy(false); }
               }, () => { setLocationBusy(false); window.alert("Please allow location access to find stores near you."); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
-            }} style={{ width: 34, height: 36, display: "grid", placeItems: "center", border: 0, background: "transparent", color: "#ef2929", cursor: "pointer", opacity: locationBusy ? .5 : 1 }}>
+            }} style={{ width: 40, height: 40, display: "grid", placeItems: "center", border: 0, background: "transparent", color: "#ef2929", cursor: "pointer", opacity: locationBusy ? .5 : 1 }}>
               <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 2.2a7.2 7.2 0 0 0-7.2 7.2c0 5.1 7.2 12.4 7.2 12.4s7.2-7.3 7.2-12.4A7.2 7.2 0 0 0 12 2.2Zm0 10.1a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8Z"/></svg>
             </button>
-            <span aria-hidden="true" style={{ height: 26, width: 1, background: "#cbd5e1" }} />
+            <span aria-hidden="true" style={{ height: 28, width: 1, background: "#cbd5e1" }} />
             <button type="button" aria-label={isVoiceSearching ? "Stop voice search" : "Start voice search"} title={isVoiceSearching ? "Stop listening" : "Voice search"} onClick={() => {
               if (isVoiceSearching) { voiceRecognitionRef.current?.stop(); return; }
               const SpeechRecognition = (window as VoiceSearchWindow).SpeechRecognition || (window as VoiceSearchWindow).webkitSpeechRecognition;
