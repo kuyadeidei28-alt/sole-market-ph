@@ -13,6 +13,28 @@ const categories = ["All", "Sneaker Talk", "Legit Check", "Vouching", "Market Up
 
 export default function SoleRoomContent({ embedded = false }: { embedded?: boolean }) {
   const [posts, setPosts] = useState(initialDiscussions);
+  const [postsLoaded, setPostsLoaded] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("sole-room-discussions-v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) setPosts(parsed);
+      }
+    } catch (error) {
+      console.error("Unable to restore saved Sole Room discussions", error);
+    } finally {
+      setPostsLoaded(true);
+    }
+  }, []);
+  useEffect(() => {
+    if (!postsLoaded) return;
+    try {
+      window.localStorage.setItem("sole-room-discussions-v1", JSON.stringify(posts));
+    } catch (error) {
+      console.error("Unable to save Sole Room discussions", error);
+    }
+  }, [posts, postsLoaded]);
   const [category, setCategory] = useState("All");
   const [showComposer, setShowComposer] = useState(false);
   const [title, setTitle] = useState("");
@@ -70,7 +92,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         }
       }
       setPosts((current) => [{ id: Date.now(), author: "You", category: postCategory, title: title.trim(), body: body.trim(), likes: 0, comments: 0, time: "Just now", images: uploadedImages, taggedSeller: selectedSeller?.name }, ...current]);
-      setTitle(""); setBody(""); setImages([]); setSelectedSeller(null); setSellerSearch(""); setShowComposer(false); setPublishMessage("Your discussion was added to this session.");
+      setTitle(""); setBody(""); setImages([]); setSelectedSeller(null); setSellerSearch(""); setShowComposer(false); setPublishMessage("Your discussion has been saved on this device.");
     } catch (error) {
       setPublishMessage(error instanceof Error ? error.message : "Unable to publish this discussion.");
     } finally { setUploading(false); }
@@ -159,7 +181,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
                 <input aria-label="Write a comment" value={commentDrafts[post.id] || ""} onChange={(event) => setCommentDrafts((current) => ({ ...current, [post.id]: event.target.value }))} placeholder="Write a comment..." maxLength={500} style={{ minWidth: 0, flex: 1, padding: "11px 12px", border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", color: "#111827", fontSize: 13 }} />
                 <button type="submit" disabled={!(commentDrafts[post.id] || "").trim()} style={{ flex: "0 0 auto", border: 0, borderRadius: 10, padding: "11px 14px", background: "#0866e8", color: "#fff", fontSize: 13, fontWeight: 800, opacity: (commentDrafts[post.id] || "").trim() ? 1 : .5 }}>Send</button>
               </form>
-              <small style={{ color: "#94a3b8", fontSize: 11 }}>Comments are currently saved in this session only.</small>
+              <small style={{ color: "#94a3b8", fontSize: 11 }}>Comments are saved on this device for now.</small>
             </section>}
           </article>)}
         </div>
