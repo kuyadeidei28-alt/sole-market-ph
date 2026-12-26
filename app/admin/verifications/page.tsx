@@ -133,7 +133,7 @@ export default function AdminVerifications(){
     if(!supabase||!editing||!draft)return;
     const current=editing;const d=draft;
     if(d.legal_name.trim().length<5||d.phone.trim().length<7||d.address.trim().length<8){setMessage("Enter a complete legal name, phone number, and address.");return;}
-    if(d.facebook_url.trim()&&!/^https?:\/\//i.test(d.facebook_url.trim())){setMessage("Facebook or Messenger link must begin with https://");return;}
+    if(d.facebook_url.trim()&&!/^https?:\/\//i.test(d.facebook_url.trim())){setMessage("Social or messaging link must begin with https://");return;}
     if(current.seller_type==="business"&&(!d.business_name.trim()||!d.registration_type)){setMessage("Business name and registration type are required.");return;}
     const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
     for(const file of [idReplacement,businessReplacement].filter(Boolean) as File[])if(!allowed.includes(file.type)||!file.size||file.size>5*1024*1024){setMessage("Replacement documents must be JPG, PNG, WEBP, or PDF and no larger than 5 MB.");return;}
@@ -202,7 +202,7 @@ export default function AdminVerifications(){
       <section className={"sv-details "+(!detailsOpen?"sv-details-collapsed":"")}>
         {!detailsOpen?<div className="sv-detail-placeholder"><span>▤</span><b>Application details are hidden</b><p>Select an applicant above to view their contact information, submitted documents, history, and review actions.</p></div>:!selected?<div className="sv-empty large">Select a seller application to review.</div>:<>
           <div className="sv-detail-top"><button type="button" className="sv-close-details" onClick={()=>setDetailsOpen(false)}>← Back to applications</button><div className="sv-applicant-heading"><span className="sv-detail-avatar">{initials(selected.legal_name||"Seller")}</span><div><small>APPLICATION DETAILS</small><h2>{selected.legal_name}</h2><span className="sv-refline">Ref. No.: SV-{selected.id.slice(0,8).toUpperCase()}</span></div></div><span className={"sv-status "+(selected.status==="verified"?"approved":selected.status)}>{selected.status==="verified"?"Approved":selected.status==="pending"?"Pending Review":selected.status}</span></div>
-          <div className="sv-contact-grid"><div><small>EMAIL</small><b>{selected.email}</b></div><div><small>MOBILE</small><b>{selected.phone}</b></div><div><small>SELLER TYPE</small><b>{selected.seller_type==="personal"?"Personal Seller":"Business / Page Seller"}</b></div><div><small>ADDRESS</small><b>{selected.address}</b></div>{selected.facebook_url&&<div className="wide"><small>FACEBOOK</small><a href={selected.facebook_url} target="_blank" rel="noreferrer">{selected.facebook_url}</a></div>}</div>
+          <div className="sv-contact-grid"><div><small>EMAIL</small><b>{selected.email}</b></div><div><small>MOBILE</small><b>{selected.phone}</b></div><div><small>SELLER TYPE</small><b>{selected.seller_type==="personal"?"Personal Seller":"Business / Store Page Seller"}</b></div><div><small>ADDRESS</small><b>{selected.address}</b></div>{selected.facebook_url&&<div className="wide"><small>SOCIAL / MESSAGING LINK</small><a href={selected.facebook_url} target="_blank" rel="noreferrer">{selected.facebook_url}</a></div>}</div>
           {selected.seller_type==="business"&&<div className="sv-business"><b>{selected.business_name}</b><span>{selected.registration_type} registration</span></div>}
           <div className="sv-subheading">Submitted Requirements</div>
           <div className="sv-docs">
@@ -225,7 +225,7 @@ export default function AdminVerifications(){
             <label>Phone<input style={inputStyle} required value={draft.phone} onChange={e=>setDraft({...draft,phone:e.target.value})}/></label>
             <label>Account email<input style={inputStyle} type="email" readOnly value={draft.email}/></label>
             <label>Address<textarea style={inputStyle} required minLength={8} rows={2} value={draft.address} onChange={e=>setDraft({...draft,address:e.target.value})}/></label>
-            <label>Facebook / Messenger link<input style={inputStyle} value={draft.facebook_url} onChange={e=>setDraft({...draft,facebook_url:e.target.value})}/></label>
+            <label>Social / Messaging Link<input style={inputStyle} value={draft.facebook_url} onChange={e=>setDraft({...draft,facebook_url:e.target.value})}/></label>
             {selected.seller_type==="business"&&<><label>Business name<input style={inputStyle} required value={draft.business_name} onChange={e=>setDraft({...draft,business_name:e.target.value})}/></label><label>Registration type<select style={inputStyle} value={draft.registration_type} onChange={e=>setDraft({...draft,registration_type:e.target.value})}><option>DTI</option><option>SEC</option><option>CDA</option><option>OTHER</option></select></label></>}
             <label>Replace Government ID (optional)<input style={inputStyle} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={e=>setIdReplacement(e.target.files?.[0]||null)}/></label>
             {selected.seller_type==="business"&&<label>Replace Business Registration (optional)<input style={inputStyle} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={e=>setBusinessReplacement(e.target.files?.[0]||null)}/></label>}
