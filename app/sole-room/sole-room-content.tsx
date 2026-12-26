@@ -44,6 +44,24 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             <div><p style={{ margin: 0, color: "#0866e8", fontSize: 11, fontWeight: 900, letterSpacing: 2 }}>SOLE MARKET PH</p><h1 style={{ margin: "3px 0 2px", fontSize: "clamp(25px,5vw,36px)", fontWeight: 950, letterSpacing: "-1px" }}>SOLE ROOM <span style={{ color: "#0866e8" }}>DISCUSSION</span></h1><p style={{ margin: 0, color: "#64748b", fontSize: 13 }}>The discussion hub of SOLE MARKET PH.</p></div>
           </div>
         </section>
+        <section aria-label="Discussion category guide" style={{ marginTop: 14, padding: "18px 16px", borderRadius: 18, background: "linear-gradient(145deg, #101827 0%, #07111f 100%)", color: "#fff", border: "1px solid #243244", boxShadow: "0 10px 28px rgba(15,23,42,.12)" }}>
+          <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10, marginBottom: 14 }}>
+            <div><p style={{ margin: 0, color: "#60a5fa", fontSize: 10, fontWeight: 900, letterSpacing: 2 }}>SO YOU KNOW WHERE TO POST</p><h2 style={{ margin: "5px 0 0", fontSize: 19, lineHeight: 1.2, fontWeight: 900 }}>DISCUSSION CATEGORIES</h2></div>
+            <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: 10, background: "rgba(37,99,235,.18)", color: "#93c5fd", fontSize: 18 }}>☷</span>
+          </div>
+          <div style={{ display: "grid", gap: 0 }}>
+            {[
+              { number: "01", name: "Sneaker Talk", description: "Sneaker discussions, recommendations and upcoming releases." },
+              { number: "02", name: "Legit Check", description: "Ask for authenticity opinions and share legit-check tips." },
+              { number: "03", name: "Vouching", description: "Share buyer or seller feedback, transaction references and vouches." },
+              { number: "04", name: "Market Updates", description: "Discuss sneaker market news, price trends and industry updates." }
+            ].map((item, index) => <div key={item.number} style={{ display: "grid", gridTemplateColumns: "42px minmax(0,1fr) 20px", alignItems: "center", gap: 11, padding: "13px 0", borderBottom: index === 3 ? "none" : "1px solid rgba(148,163,184,.2)" }}>
+              <span style={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: 11, background: "rgba(255,255,255,.1)", color: "#fff", fontSize: 14, fontWeight: 900, fontVariantNumeric: "tabular-nums" }}>{item.number}</span>
+              <div><h3 style={{ margin: 0, color: "#fff", fontSize: 15, fontWeight: 850, lineHeight: 1.25 }}>{item.name}</h3><p style={{ margin: "4px 0 0", color: "#cbd5e1", fontSize: 12, lineHeight: 1.45 }}>{item.description}</p></div>
+              <span aria-hidden="true" style={{ color: "#34d399", fontSize: 17, fontWeight: 900 }}>✓</span>
+            </div>)}
+          </div>
+        </section>
         <button onClick={() => setShowComposer((v) => !v)} style={{ width: "100%", marginTop: 16, border: 0, borderRadius: 13, padding: 16, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>＋ Create a Discussion · Text Only</button>
         {showComposer && <section style={{ marginTop: 12, padding: 16, borderRadius: 16, background: "#fff", border: "1px solid #dce3ed", display: "grid", gap: 10 }}>
           <label style={{ fontSize: 12, fontWeight: 800 }}>Category<select value={postCategory} onChange={(e) => setPostCategory(e.target.value)} style={{ display: "block", width: "100%", marginTop: 6, padding: "14px 42px 14px 14px", border: "1px solid #cbd5e1", borderRadius: 11, background: "#fff", color: "#111827", colorScheme: "light", fontSize: 15, fontWeight: 700, appearance: "auto" }}>{categories.slice(1).map((c) => <option key={c}>{c}</option>)}</select></label>
