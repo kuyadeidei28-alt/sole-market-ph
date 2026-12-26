@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
-import SoleRoomPage from "@/app/sole-room/page";
+import SoleRoomContent from "@/app/sole-room/sole-room-content";
 import { supabase } from "@/lib/supabase";
 
 const FACEBOOK_GROUP_URL = "https://www.facebook.com/share/g/19rvbpYqBp/";
@@ -1373,7 +1373,7 @@ export default function CommunityPage() {
       </section>
 
       <section aria-label="Sole Room Discussion" style={{ marginTop: 22, marginBottom: 8 }}>
-        <SoleRoomPage embedded />
+        <SoleRoomContent embedded />
       </section>
 
             <style>{`
