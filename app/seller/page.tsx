@@ -397,9 +397,9 @@ export default function Seller() {
                       <span aria-hidden="true" style={{color:"#2563EB",fontSize:19}}>ⓘ</span>
                       <span>HOW TO GET YOUR MESSENGER LINK</span>
                     </div>
-                    <strong style={{display:"block",fontSize:16,marginBottom:8}}>Option 1: Facebook Page</strong>
+                    <strong style={{display:"block",fontSize:16,marginBottom:8}}>Option 1: Business / Store Page</strong>
                     <ol style={{margin:"0 0 14px",paddingLeft:24}}>
-                      <li>Open your Facebook Page.</li>
+                      <li>Open your business or store page.</li>
                       <li>Tap the three dots (•••).</li>
                       <li>Find and copy your Page link.</li>
                       <li>Get your Page username.</li>
@@ -409,9 +409,9 @@ export default function Seller() {
                       <strong style={{display:"block",color:"#174EA6",fontSize:15}}>https://m.me/YourPageUsername</strong>
                       <span style={{display:"block",textAlign:"right",marginTop:7,color:"#2563EB",fontSize:11,fontWeight:800}}>Example only</span>
                     </div>
-                    <strong style={{display:"block",fontSize:16,marginBottom:8}}>Option 2: Personal Facebook Account</strong>
+                    <strong style={{display:"block",fontSize:16,marginBottom:8}}>Option 2: Personal Social Account</strong>
                     <ol style={{margin:"0 0 4px",paddingLeft:24}}>
-                      <li>Open your Facebook profile.</li>
+                      <li>Open your personal social profile.</li>
                       <li>Tap the three dots (•••).</li>
                       <li>Select Copy link.</li>
                       <li>Use your profile link if personal profile messaging is supported by your setup.</li>
@@ -514,7 +514,7 @@ export default function Seller() {
                 <span aria-hidden="true" style={{fontSize:18,flex:"0 0 auto"}}>＋</span>
               </summary>
               <p style={{margin:"10px 0 0",fontSize:13,lineHeight:1.6}}>
-                Using a dummy account, providing an incorrect Messenger link, or submitting false/misleading product listings will be automatically detected by our system and will result in a <strong>Permanent Ban</strong> of your account, including your related Personal and Facebook Page accounts.
+                Using a dummy account, providing an incorrect Messenger link, or submitting false/misleading product listings will be automatically detected by our system and will result in a <strong>Permanent Ban</strong> of your account, including your related personal and business page accounts.
               </p>
             </details>
           </div>
