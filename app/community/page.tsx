@@ -1065,6 +1065,11 @@ const allFeaturedPages: FeaturedPage[] = [...featuredPages, ...masterListPages];
 
 export default function CommunityPage() {
   const [pageSearch, setPageSearch] = useState("");
+  const [showPageApplication, setShowPageApplication] = useState(false);
+  const [pageApplication, setPageApplication] = useState({ pageName: "", pageUrl: "", category: "Footwear Store", location: "", phone: "", imageUrl: "", signerName: "", signerPosition: "", signature: "", consent: false });
+  const [pageApplicationBusy, setPageApplicationBusy] = useState(false);
+  const [pageApplicationMessage, setPageApplicationMessage] = useState("");
+  const [pageApplicationError, setPageApplicationError] = useState("");
   const [pageCategory, setPageCategory] = useState("All");
   const [isVoiceSearching, setIsVoiceSearching] = useState(false);
   const voiceRecognitionRef = useRef<VoiceSearchRecognition | null>(null);
@@ -1111,6 +1116,56 @@ export default function CommunityPage() {
     void loadApprovedPages();
     return () => { cancelled = true; };
   }, []);
+
+  async function submitFacebookPageApplication(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPageApplicationError("");
+    setPageApplicationMessage("");
+    if (!supabase) { setPageApplicationError("The application service is temporarily unavailable."); return; }
+    const pageUrl = pageApplication.pageUrl.trim();
+    let parsedUrl: URL;
+    try { parsedUrl = new URL(pageUrl); } catch { setPageApplicationError("Please enter a valid Facebook Page URL."); return; }
+    if (!/(^|\\.)facebook\\.com$/i.test(parsedUrl.hostname)) { setPageApplicationError("Please use a facebook.com Page URL."); return; }
+    if (pageApplication.signature.trim().toLocaleLowerCase() !== pageApplication.signerName.trim().toLocaleLowerCase()) {
+      setPageApplicationError("Your typed signature must match your full name.");
+      return;
+    }
+    setPageApplicationBusy(true);
+    try {
+      const { data: userResult, error: userError } = await supabase.auth.getUser();
+      if (userError || !userResult.user) throw new Error("Please sign in to your SOLE MARKET PH seller account first.");
+      const { data: profile, error: profileError } = await supabase.from("profiles").select("role").eq("id", userResult.user.id).maybeSingle();
+      if (profileError) throw profileError;
+      if (profile?.role !== "seller") throw new Error("Only registered SOLE MARKET PH sellers can submit a Facebook Page.");
+      const { error: insertError } = await supabase.from("featured_facebook_pages").insert({
+        page_name: pageApplication.pageName.trim(),
+        page_url: pageUrl,
+        category: pageApplication.category,
+        location: pageApplication.location.trim() || null,
+        phone: pageApplication.phone.trim() || null,
+        image_url: pageApplication.imageUrl.trim() || null,
+        submitted_by: userResult.user.id,
+        status: "pending_review",
+        signer_full_name: pageApplication.signerName.trim(),
+        signer_position: pageApplication.signerPosition,
+        agreement_version: "facebook-page-authorization-v1",
+        consented_at: new Date().toISOString(),
+        authorization_confirmed: true,
+        is_legacy_listing: false,
+      });
+      if (insertError) {
+        if (insertError.code === "23505") throw new Error("This Facebook Page URL has already been submitted.");
+        throw insertError;
+      }
+      setPageApplicationMessage("Application submitted! It is now waiting for SOLE MARKET PH admin review.");
+      setPageApplication({ pageName: "", pageUrl: "", category: "Footwear Store", location: "", phone: "", imageUrl: "", signerName: "", signerPosition: "", signature: "", consent: false });
+      setShowPageApplication(false);
+    } catch (error) {
+      setPageApplicationError(error instanceof Error ? error.message : "Unable to submit the application right now.");
+    } finally {
+      setPageApplicationBusy(false);
+    }
+  }
 
   const displayedFeaturedPages = useMemo(() => {
     const publicDetailsByName: Record<string, Partial<FeaturedPage>> = {
@@ -1309,6 +1364,59 @@ export default function CommunityPage() {
               {category}
             </button>
           ))}
+        </div>
+        <div style={{ margin: "4px 0 14px" }}>
+          <button type="button" onClick={() => { setShowPageApplication((open) => !open); setPageApplicationError(""); }} style={{ width: "100%", minHeight: 48, border: 0, borderRadius: 12, background: "#075ce5", color: "#fff", fontWeight: 850, fontSize: 13, cursor: "pointer", padding: "12px 16px" }}>
+            + SUBMIT YOUR FACEBOOK PAGE
+          </button>
+          {showPageApplication && (
+            <form onSubmit={submitFacebookPageApplication} style={{ marginTop: 12, padding: 16, border: "1px solid #dbe3ee", borderRadius: 16, background: "#fff", display: "grid", gap: 11 }}>
+              <h3 style={{ margin: 0, color: "#111827", fontSize: 18 }}>Facebook Page Application</h3>
+              <p style={{ margin: 0, color: "#64748b", fontSize: 12, lineHeight: 1.5 }}>For registered SOLE MARKET PH sellers who own or are authorized to represent the Facebook Page.</p>
+              {[
+                ["pageName", "Facebook Page name", "text", true],
+                ["pageUrl", "Facebook Page URL", "url", true],
+                ["location", "Store location", "text", false],
+                ["phone", "Contact number", "tel", false],
+                ["imageUrl", "Page logo/image URL (optional)", "url", false],
+                ["signerName", "Owner / representative full name", "text", true],
+              ].map(([key, label, type, required]) => (
+                <label key={key as string} style={{ display: "grid", gap: 5, color: "#182235", fontSize: 12, fontWeight: 750 }}>
+                  {label as string}
+                  <input type={type as string} required={Boolean(required)} value={pageApplication[key as keyof typeof pageApplication] as string} onChange={(event) => setPageApplication((current) => ({ ...current, [key as string]: event.target.value }))} placeholder={label as string} style={{ width: "100%", minHeight: 42, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 9, padding: "9px 11px", color: "#111827", background: "#fff", fontSize: 13 }} />
+                </label>
+              ))}
+              <label style={{ display: "grid", gap: 5, color: "#182235", fontSize: 12, fontWeight: 750 }}>
+                Page category
+                <select value={pageApplication.category} onChange={(event) => setPageApplication((current) => ({ ...current, category: event.target.value }))} style={{ minHeight: 42, border: "1px solid #cbd5e1", borderRadius: 9, padding: "9px 11px", background: "#fff", color: "#111827" }}>
+                  {["Footwear Store", "Footwear & Apparel", "Apparel", "Sneaker Reseller", "Other"].map((item) => <option key={item}>{item}</option>)}
+                </select>
+              </label>
+              <label style={{ display: "grid", gap: 5, color: "#182235", fontSize: 12, fontWeight: 750 }}>
+                Your position / relationship to the Page
+                <select required value={pageApplication.signerPosition} onChange={(event) => setPageApplication((current) => ({ ...current, signerPosition: event.target.value }))} style={{ minHeight: 42, border: "1px solid #cbd5e1", borderRadius: 9, padding: "9px 11px", background: "#fff", color: "#111827" }}>
+                  <option value="">Select one</option><option value="Owner">Page owner</option><option value="Authorized Representative">Authorized representative</option>
+                </select>
+              </label>
+              <label style={{ display: "grid", gap: 5, color: "#182235", fontSize: 12, fontWeight: 750 }}>
+                Type your full name as electronic signature
+                <input required value={pageApplication.signature} onChange={(event) => setPageApplication((current) => ({ ...current, signature: event.target.value }))} placeholder="Must match your full name above" style={{ minHeight: 42, border: "1px solid #cbd5e1", borderRadius: 9, padding: "9px 11px", color: "#111827", background: "#fff" }} />
+              </label>
+              <div style={{ padding: 12, borderRadius: 10, background: "#f8fafc", border: "1px solid #e2e8f0", color: "#334155", fontSize: 11, lineHeight: 1.55 }}>
+                <strong>Digital Listing Authorization Agreement · Version 1</strong>
+                <p style={{ margin: "6px 0" }}>I confirm that I own this Facebook Page or have authority to represent its owner. I give SOLE MARKET PH permission to display the Page name, URL, category, location and image I provide in its Featured Facebook Pages directory, and to link visitors to the original Page.</p>
+                <p style={{ margin: 0 }}>This permission does not transfer ownership or grant SOLE MARKET PH access to my Facebook account or Page. SOLE MARKET PH will not request passwords or OTPs, or post, message, change settings, manage followers, or control the Page. I may request removal of this listing.</p>
+              </div>
+              <label style={{ display: "flex", alignItems: "flex-start", gap: 9, color: "#182235", fontSize: 12, lineHeight: 1.45 }}>
+                <input type="checkbox" required checked={pageApplication.consent} onChange={(event) => setPageApplication((current) => ({ ...current, consent: event.target.checked }))} style={{ marginTop: 2 }} />
+                I have read and agree to this authorization. I confirm that the information is accurate and that I am the owner or authorized representative.
+              </label>
+              {pageApplicationError && <p role="alert" style={{ margin: 0, color: "#b91c1c", fontSize: 12 }}>{pageApplicationError}</p>}
+              <button type="submit" disabled={pageApplicationBusy || !pageApplication.consent} style={{ minHeight: 44, border: 0, borderRadius: 10, background: pageApplicationBusy ? "#94a3b8" : "#075ce5", color: "#fff", fontWeight: 850, cursor: pageApplicationBusy ? "wait" : "pointer" }}>{pageApplicationBusy ? "Submitting..." : "Submit for Admin Review"}</button>
+            </form>
+          )}
+          {pageApplicationMessage && <p role="status" style={{ color: "#166534", fontSize: 12, margin: "8px 2px" }}>{pageApplicationMessage}</p>}
+          {pageApplicationError && !showPageApplication && <p role="alert" style={{ color: "#b91c1c", fontSize: 12, margin: "8px 2px" }}>{pageApplicationError}</p>}
         </div>
         <p aria-live="polite" style={{ margin: "2px 2px 12px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
         <div className="community-featured-grid">
