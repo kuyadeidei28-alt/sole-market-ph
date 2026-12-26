@@ -1370,29 +1370,24 @@ export default function CommunityPage() {
         </a>
       </section>
 
-      <section aria-label="Find stores near you" style={{ position: "relative", overflow: "hidden", margin: "0 0 28px", padding: "clamp(20px, 4vw, 34px)", borderRadius: 22, border: "1px solid #d8e8ff", background: "linear-gradient(125deg, #ffffff 0%, #eef6ff 58%, #dcecff 100%)", boxShadow: "0 10px 28px rgba(15, 72, 145, .08)" }}>
-        <div style={{ position: "absolute", top: -65, right: -45, width: 190, height: 190, borderRadius: "50%", background: "rgba(37, 99, 235, .08)" }} />
-        <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 18, flexWrap: "wrap" }}>
-          <div style={{ flex: "1 1 290px", minWidth: 0 }}>
-            <p style={{ margin: "0 0 10px", color: "#075ce5", fontSize: 12, fontWeight: 900, letterSpacing: 2 }}>FEATURED STORES · STORE FINDER</p>
-            <h2 style={{ margin: 0, color: "#101827", fontSize: "clamp(25px, 4vw, 38px)", lineHeight: 1.08, fontWeight: 950, letterSpacing: "-1px" }}>Find Sneaker &amp; Apparel Stores <span style={{ color: "#0866e8" }}>Near You</span></h2>
-            <p style={{ maxWidth: 520, margin: "12px 0 0", color: "#475569", fontSize: 14, lineHeight: 1.55 }}>Discover footwear, apparel, and related stores in your area and across the Philippines.</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 18 }}>
-              {[["⌖", "Search by Location"], ["▣", "Browse Stores & Pages"], ["✓", "Verified Listings"], ["✦", "Footwear, Apparel & More"]].map(([symbol, label]) => (
-                <div key={label} style={{ display: "flex", alignItems: "center", gap: 7, padding: "9px 11px", borderRadius: 12, background: "rgba(255,255,255,.82)", border: "1px solid #dbeafe", color: "#1e3a8a", fontSize: 11, fontWeight: 800 }}>
-                  <span aria-hidden="true" style={{ fontSize: 17, color: "#0866e8" }}>{symbol}</span>{label}
-                </div>
-              ))}
+      <section aria-label="Find stores near you" style={{ position: "relative", overflow: "hidden", margin: "0 0 24px", padding: "clamp(16px, 3vw, 28px)", borderRadius: 20, border: "1px solid #d8e8ff", background: "linear-gradient(120deg, #ffffff 0%, #f1f7ff 58%, #e5f1ff 100%)", boxShadow: "0 8px 22px rgba(15, 72, 145, .06)" }}>
+        <div style={{ position: "absolute", top: -90, right: -65, width: 210, height: 210, borderRadius: "50%", background: "rgba(37, 99, 235, .07)" }} />
+        <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 10 }}>
+          <div style={{ flex: "1 1 0", minWidth: 0 }}>
+            <p style={{ margin: "0 0 8px", color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 1.5 }}>FEATURED STORES · STORE FINDER</p>
+            <h2 style={{ margin: 0, color: "#101827", fontSize: "clamp(22px, 3.4vw, 34px)", lineHeight: 1.12, fontWeight: 950, letterSpacing: "-.7px" }}>Find Stores <span style={{ color: "#0866e8" }}>Near You</span></h2>
+            <p style={{ maxWidth: 480, margin: "9px 0 0", color: "#475569", fontSize: 13, lineHeight: 1.45 }}>Discover nearby footwear, apparel, and related stores across the Philippines.</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 12px", marginTop: 13, color: "#1e3a8a", fontSize: 10, fontWeight: 800 }}>
+              <span>⌖ Search by location</span><span>✓ Verified listings</span><span>▣ Stores &amp; pages</span>
             </div>
           </div>
-          <div aria-hidden="true" style={{ flex: "0 1 190px", minWidth: 130, display: "grid", placeItems: "center", padding: 8 }}>
-            <svg viewBox="0 0 180 180" width="100%" style={{ maxWidth: 180, overflow: "visible" }}>
+          <div aria-hidden="true" style={{ flex: "0 0 clamp(88px, 17vw, 150px)", display: "grid", placeItems: "center" }}>
+            <svg viewBox="0 0 180 180" width="100%" style={{ maxWidth: 150, overflow: "visible" }}>
               <ellipse cx="90" cy="145" rx="74" ry="18" fill="none" stroke="#93c5fd" strokeWidth="5" opacity=".75"/>
               <ellipse cx="90" cy="145" rx="53" ry="12" fill="none" stroke="#60a5fa" strokeWidth="4" opacity=".8"/>
               <ellipse cx="90" cy="145" rx="31" ry="7" fill="none" stroke="#2563eb" strokeWidth="3" opacity=".85"/>
               <path d="M90 18C62 18 43 39 43 66c0 35 47 78 47 78s47-43 47-78c0-27-19-48-47-48Z" fill="#ef2929" stroke="#c81e1e" strokeWidth="3"/>
               <circle cx="90" cy="65" r="17" fill="#fff"/>
-              <path d="M90 82v0" stroke="#fff" strokeWidth="2"/>
             </svg>
           </div>
         </div>
