@@ -87,6 +87,20 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     });
     return () => { active = false; };
   }, [sellerPreviewId]);
+  async function openSellerPreview(post: Discussion) {
+    if (post.taggedSellerId) {
+      setSellerPreviewId(post.taggedSellerId);
+      return;
+    }
+    if (!post.taggedSeller || !supabase) return;
+    const { data, error } = await supabase.from("products").select("seller_id").eq("seller_name", post.taggedSeller).eq("status", "approved").limit(1).maybeSingle();
+    if (error || !data?.seller_id) {
+      setSellerPreview(null);
+      setSellerPreviewId("unavailable");
+      return;
+    }
+    setSellerPreviewId(data.seller_id);
+  }
   async function publish() {
     if (!title.trim() || !body.trim()) { setPublishMessage("Please enter a discussion title and message."); return; }
     if (postCategory === "Vouching" && !selectedSeller) { setPublishMessage("Please tag the seller you want to vouch for."); return; }
@@ -186,7 +200,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
               <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span>
             </div>
             <h2 style={{ margin: "12px 0 5px", fontSize: 17, lineHeight: 1.3 }}>{post.title}</h2>
-            <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <button type="button" onClick={() => post.taggedSellerId && setSellerPreviewId(post.taggedSellerId)} disabled={!post.taggedSellerId} style={{ display: "inline-flex", alignItems: "center", margin: "8px 0 0", padding: 0, border: 0, background: "transparent", color: "#1d4ed8", fontWeight: 800, fontSize: 13, cursor: post.taggedSellerId ? "pointer" : "default" }}>@{post.taggedSeller}</button>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <img key={url} src={url} alt={`Discussion attachment ${index + 1}`} style={{ width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} />)}</div> : null}
+            <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <button type="button" onClick={() => openSellerPreview(post)} style={{ display: "inline-flex", alignItems: "center", margin: "8px 0 0", padding: 0, border: 0, background: "transparent", color: "#1d4ed8", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>@{post.taggedSeller}</button>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <img key={url} src={url} alt={`Discussion attachment ${index + 1}`} style={{ width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} />)}</div> : null}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "center", gap: 8, marginTop: 14, borderTop: "1px solid #eef1f5", paddingTop: 11 }}>
               <button type="button" aria-pressed={liked.includes(post.id)} onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 6, border: 0, borderRadius: 9, padding: "9px 5px", background: "transparent", color: liked.includes(post.id) ? "#0866e8" : "#475569", fontSize: 14, lineHeight: 1.25, fontWeight: 750, cursor: "pointer" }}>♡ <span>{post.likes + (liked.includes(post.id) ? 1 : 0)} Like</span></button>
               <button type="button" aria-expanded={openComments === post.id} onClick={() => setOpenComments((current) => current === post.id ? null : post.id)} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 6, border: 0, borderRadius: 9, padding: "9px 5px", background: openComments === post.id ? "#eff6ff" : "transparent", color: openComments === post.id ? "#0866e8" : "#64748b", fontSize: 14, lineHeight: 1.25, fontWeight: 750, cursor: "pointer" }}>◌ <span>{(post.comments || 0) + (commentThreads[post.id]?.length || 0)} Comments</span></button>
