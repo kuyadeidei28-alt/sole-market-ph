@@ -1,0 +1,94 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import AccountMenu from "@/app/account-menu";
+
+type Discussion = { id: number; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string };
+
+const initialDiscussions: Discussion[] = [
+  { id: 1, author: "SoleCollectorPH", category: "Sneaker Talk", title: "Best everyday sneakers for daily use?", body: "Ano ang mare-recommend ninyong comfy at durable na sneakers para sa araw-araw?", likes: 24, comments: 18, time: "2 hours ago" },
+  { id: 2, author: "KicksPH", category: "Legit Check", title: "Legit check tips for pre-loved sneakers", body: "Ano ang unang details na chine-check ninyo bago bumili ng pre-loved pair?", likes: 37, comments: 26, time: "5 hours ago" },
+  { id: 3, author: "MarketWatchPH", category: "Market Updates", title: "What releases are you looking forward to?", body: "Share your thoughts and updates about upcoming sneaker and apparel releases.", likes: 15, comments: 9, time: "8 hours ago" },
+];
+
+const categories = ["All", "Sneaker Talk", "Legit Check", "Shoe Care", "Apparel", "Market Updates", "General"];
+
+export default function SoleRoomContent({ embedded = false }: { embedded?: boolean }) {
+  const [posts, setPosts] = useState(initialDiscussions);
+  const [category, setCategory] = useState("All");
+  const [query, setQuery] = useState("");
+  const [showComposer, setShowComposer] = useState(false);
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const [postCategory, setPostCategory] = useState("Sneaker Talk");
+  const [liked, setLiked] = useState<number[]>([]);
+  const filtered = useMemo(() => posts.filter((post) => (category === "All" || (category === "My Posts" && post.author === "You")) && (post.title + " " + post.body + " " + post.author).toLowerCase().includes(query.toLowerCase())), [posts, category, query]);
+  function publish() {
+    if (!title.trim() || !body.trim()) return;
+    setPosts((current) => [{ id: Date.now(), author: "You", category: postCategory, title: title.trim(), body: body.trim(), likes: 0, comments: 0, time: "Just now" }, ...current]);
+    setTitle(""); setBody(""); setShowComposer(false);
+  }
+  return (
+    <main className="sole-room-page" style={{ minHeight: embedded ? "auto" : "100vh", width: "100%", overflowX: "hidden", background: embedded ? "transparent" : "#f7f9fc", color: "#111827" }}>
+      {!embedded && <header style={{ position: "sticky", top: 0, zIndex: 20, background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
+        <div className="sole-room-topbar" style={{ maxWidth: 1100, margin: "0 auto", padding: "12px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+          <Link href="/" style={{ minWidth: 0, display: "flex", alignItems: "center", gap: 9, color: "#111827", textDecoration: "none", fontWeight: 900, whiteSpace: "nowrap" }}><span style={{ width: 42, height: 42, flex: "0 0 42px", display: "grid", placeItems: "center", borderRadius: 12, background: "#050505", color: "#fff", fontSize: 18 }}>SM</span><span className="sole-room-brand">SOLE MARKET <b style={{ color: "#0866e8" }}>PH</b></span></Link>
+          <div className="sole-room-actions" style={{ display: "flex", flex: "0 0 auto", alignItems: "center", gap: 8 }}><Link href="/seller" style={{ background: "#0866e8", color: "#fff", padding: "11px 13px", borderRadius: 12, fontWeight: 800, textDecoration: "none", fontSize: 12, whiteSpace: "nowrap" }}>+ Post a Product</Link><AccountMenu /></div>
+        </div>
+        <nav className="sole-room-nav" aria-label="Main navigation" style={{ maxWidth: 1100, margin: "0 auto", padding: "0 18px 12px", display: "flex", gap: 8, overflowX: "auto" }}>
+          {[["Marketplace", "/"], ["Essentials", "/apparel"], ["Stores", "/stores"], ["Community", "/community"]].map(([label, href]) => <Link key={href} href={href} style={{ flex: "1 0 auto", textAlign: "center", padding: "11px 13px", border: "1px solid #dce2eb", borderRadius: 12, background: href === "/community" ? "#0866e8" : "#fff", color: href === "/community" ? "#fff" : "#111827", fontWeight: 800, textDecoration: "none", fontSize: 13 }}>{label}</Link>)}
+        </nav>
+      </header>}
+      <div className="sole-room-content" style={{ width: "100%", maxWidth: embedded ? "none" : 900, boxSizing: "border-box", margin: "0 auto", padding: embedded ? "0" : "24px 16px 60px" }}>
+        {!embedded && <Link href="/community" style={{ color: "#0866e8", textDecoration: "none", fontWeight: 800, fontSize: 13 }}>← Back to Community</Link>}
+        <section style={{ marginTop: embedded ? 0 : 18, padding: "22px 20px", borderRadius: 20, background: "#fff", border: "1px solid #e0e6ef", boxShadow: "0 8px 24px rgba(15,23,42,.04)" }}>
+          <div className="sole-room-hero-row" style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div aria-hidden="true" style={{ width: 54, height: 54, flex: "0 0 54px", borderRadius: 16, display: "grid", placeItems: "center", color: "#0866e8", background: "#eaf2ff", fontSize: 28 }}>☏</div>
+            <div><p style={{ margin: 0, color: "#0866e8", fontSize: 11, fontWeight: 900, letterSpacing: 2 }}>SOLE MARKET PH</p><h1 style={{ margin: "3px 0 2px", fontSize: "clamp(25px,5vw,36px)", fontWeight: 950, letterSpacing: "-1px" }}>SOLE ROOM <span style={{ color: "#0866e8" }}>DISCUSSION</span></h1><p style={{ margin: 0, color: "#64748b", fontSize: 13 }}>The discussion hub of SOLE MARKET PH.</p></div>
+          </div>
+        </section>
+        <button onClick={() => setShowComposer((v) => !v)} style={{ width: "100%", marginTop: 16, border: 0, borderRadius: 13, padding: 16, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>＋ Create a Discussion · Text Only</button>
+        {showComposer && <section style={{ marginTop: 12, padding: 16, borderRadius: 16, background: "#fff", border: "1px solid #dce3ed", display: "grid", gap: 10 }}>
+          <label style={{ fontSize: 12, fontWeight: 800 }}>Category<select value={postCategory} onChange={(e) => setPostCategory(e.target.value)} style={{ display: "block", width: "100%", marginTop: 5, padding: 12, border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff" }}>{categories.slice(1).map((c) => <option key={c}>{c}</option>)}</select></label>
+          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
+          <textarea value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} rows={4} placeholder="Write your discussion... (text only)" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
+          <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>Text only. Photo and file attachments are not allowed.</p>
+          <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}><button onClick={() => setShowComposer(false)} style={{ padding: "10px 14px", border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", fontWeight: 700 }}>Cancel</button><button onClick={publish} disabled={!title.trim() || !body.trim()} style={{ padding: "10px 16px", border: 0, borderRadius: 10, background: "#0866e8", color: "#fff", fontWeight: 800, opacity: !title.trim() || !body.trim() ? .5 : 1 }}>Publish</button></div>
+        </section>}
+        <div className="sole-room-tabs" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10, padding: "18px 0 12px" }}>
+          <button onClick={() => setCategory("All")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "All" ? "#eaf2ff" : "#fff", color: category === "All" ? "#075ce5" : "#334155", fontWeight: 800 }}>All Discussions</button>
+          <button onClick={() => setCategory("My Posts")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "My Posts" ? "#eaf2ff" : "#fff", color: category === "My Posts" ? "#075ce5" : "#334155", fontWeight: 800 }}>My Posts</button>
+        </div>
+        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search discussions..." style={{ width: "100%", boxSizing: "border-box", padding: 14, border: "1px solid #cbd5e1", borderRadius: 13, background: "#fff", fontSize: 14 }} />
+        <div style={{ display: "grid", gap: 12, marginTop: 14 }}>{filtered.map((post) => <article key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}><div><b>{post.author}</b><p style={{ margin: "4px 0 0", color: "#64748b", fontSize: 11 }}>{post.time} · {post.category}</p></div><span style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span></div>
+          <h2 style={{ margin: "12px 0 5px", fontSize: 17, lineHeight: 1.3 }}>{post.title}</h2><p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5 }}>{post.body}</p>
+          <div style={{ display: "flex", gap: 18, marginTop: 14, borderTop: "1px solid #eef1f5", paddingTop: 11 }}><button onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ border: 0, background: "transparent", color: liked.includes(post.id) ? "#0866e8" : "#475569", fontWeight: 800 }}>♡ {post.likes + (liked.includes(post.id) ? 1 : 0)} Like</button><span style={{ color: "#64748b", fontSize: 13 }}>◌ {post.comments} Comments</span></div>
+        </article>)}</div>
+        {filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions found.</p>}
+      </div>
+      <style>{`
+        .sole-room-page, .sole-room-page * { box-sizing: border-box; }
+        .sole-room-page button, .sole-room-page input, .sole-room-page textarea, .sole-room-page select { font: inherit; }
+        .sole-room-nav { scrollbar-width: none; }
+        .sole-room-nav::-webkit-scrollbar { display: none; }
+        .sole-room-tabs button { min-width: 0; white-space: normal; line-height: 1.2; }
+        @media (max-width: 600px) {
+          .sole-room-topbar { padding: 10px 12px !important; gap: 7px !important; }
+          .sole-room-brand { font-size: 14px; letter-spacing: -.35px; }
+          .sole-room-actions { gap: 6px !important; }
+          .sole-room-actions > a { padding: 10px 9px !important; font-size: 10px !important; }
+          .sole-room-nav { padding-left: 12px !important; padding-right: 12px !important; gap: 6px !important; }
+          .sole-room-nav a { padding: 10px 9px !important; font-size: 11px !important; }
+          .sole-room-content { padding: 18px 12px 44px !important; }
+          .sole-room-hero-row { gap: 10px !important; }
+          .sole-room-hero-row h1 { font-size: clamp(21px, 6vw, 28px) !important; line-height: 1.08 !important; }
+          .sole-room-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .sole-room-tabs button { padding: 10px 8px !important; font-size: 12px !important; }
+          .sole-room-categories button { padding: 8px 11px !important; font-size: 11px !important; }
+        }
+      `}</style>
+    </main>
+  );
+}
