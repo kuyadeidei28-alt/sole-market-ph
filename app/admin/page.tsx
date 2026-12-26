@@ -547,6 +547,7 @@ export default function AdminDashboard() {
             <Link href="/admin/deletion-requests" style={styles.actionTile}>
               <i aria-hidden="true">⌫</i><span>Deletion Requests</span><strong>{opsCounts.deletionRequests ?? "—"}</strong><small>Privacy requests to process</small>
             </Link>
+            <Link href="/admin/featured-facebook-pages" style={styles.actionTile}><i aria-hidden="true">f</i><span>Featured Facebook Pages</span><strong>Open</strong><small>Review Page authorization applications</small></Link>
             <Link href="/admin/referrals" style={styles.actionTile}>
               <i aria-hidden="true">↗</i><span>Partners & Referrals</span><strong>Open</strong><small>Manage partners, commissions and payouts</small>
             </Link>
