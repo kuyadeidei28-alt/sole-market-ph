@@ -2493,7 +2493,7 @@ export default function Home() {
           {showAbout && (
             <div id="footer-about-content" style={{padding:"12px 0 18px"}}>
               <h2 style={{margin:"0 0 10px",color:"#172033",fontSize:"clamp(22px,3vw,30px)",fontWeight:850,letterSpacing:"-.5px"}}>About SOLE MARKET PH</h2>
-              <p style={{margin:"0 0 16px",color:"#4B5563",fontSize:14,lineHeight:1.75}}>SOLE MARKET PH is a Philippine sneaker marketplace built to make buying and selling shoes easier, safer, and more convenient by connecting buyers with sellers nationwide. Buyers can contact sellers directly through Facebook Messenger to ask questions and discuss their purchases.</p>
+              <p style={{margin:"0 0 16px",color:"#4B5563",fontSize:14,lineHeight:1.75}}>SOLE MARKET PH is a Philippine sneaker marketplace built to make buying and selling shoes easier, safer, and more convenient by connecting buyers with sellers nationwide. Buyers can contact sellers directly through available messaging links to ask questions and discuss their purchases.</p>
               <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:18}}>
                 <div>
                   <h3 style={{margin:"0 0 6px",color:"#172033",fontSize:15,fontWeight:800}}>Our Mission</h3>
