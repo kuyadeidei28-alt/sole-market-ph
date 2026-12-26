@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
+import { supabase } from "@/lib/supabase";
 
 const FACEBOOK_GROUP_URL = "https://www.facebook.com/share/g/19rvbpYqBp/";
 
@@ -1068,72 +1069,46 @@ export default function CommunityPage() {
   const [isVoiceSearching, setIsVoiceSearching] = useState(false);
   const voiceRecognitionRef = useRef<VoiceSearchRecognition | null>(null);
   const [resolvedPages, setResolvedPages] = useState<Record<string, Partial<FeaturedPage>>>({});
-  const [resolverStatus, setResolverStatus] = useState("Checking public Facebook Page details…");
+  const [approvedPageUrls, setApprovedPageUrls] = useState<string[]>([]);
+  const [resolverStatus, setResolverStatus] = useState("Loading authorized Facebook Pages…");
 
   useEffect(() => {
     let cancelled = false;
-    const cacheKey = "sole-market-facebook-page-metadata-v7";
-    let cached: Record<string, Partial<FeaturedPage>> = {};
-    // Migrate earlier browser caches instead of hiding the Page details collected earlier.
-    for (const oldKey of [
-      "sole-market-facebook-page-metadata-v3",
-      "sole-market-facebook-page-metadata-v4",
-      "sole-market-facebook-page-metadata-v5",
-      "sole-market-facebook-page-metadata-v6",
-    ]) {
-      try {
-        const previous = JSON.parse(localStorage.getItem(oldKey) || "{}");
-        if (previous && typeof previous === "object" && !Array.isArray(previous)) {
-          cached = { ...cached, ...previous };
-        }
-      } catch {}
-    }
-    try {
-      localStorage.setItem(cacheKey, JSON.stringify(cached));
-    } catch {}
-    setResolvedPages(cached);
-    const pending = [...new Set(masterListPages.map((page) => page.url))].filter((url) => !cached[url]?.name || !cached[url]?.image || !cached[url]?.category || !cached[url]?.location || !cached[url]?.phone);
-    const run = async () => {
-      let found = Object.keys(cached).length;
-      for (let i = 0; i < pending.length; i += 5) {
-        if (cancelled) return;
-        try {
-          const response = await fetch("/api/facebook-page-preview", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ urls: pending.slice(i, i + 5) }),
-          });
-          if (response.ok) {
-            const data = await response.json();
-            const next: Record<string, Partial<FeaturedPage>> = {};
-            for (const item of data.results ?? []) {
-              if (item?.ok && (item.name || item.image || item.category || item.location || item.phone)) {
-                next[item.url] = {
-                  ...cached[item.url],
-                  ...(item.name ? { name: item.name } : {}),
-                  ...(item.image ? { image: item.image } : {}),
-                  ...(item.category ? { category: item.category } : {}),
-                  ...(item.location ? { location: item.location } : {}),
-                  ...(item.phone ? { phone: item.phone } : {}),
-                };
-              }
-            }
-            if (Object.keys(next).length) {
-              cached = { ...cached, ...next };
-              found = Object.keys(cached).length;
-              setResolvedPages(cached);
-              try { localStorage.setItem(cacheKey, JSON.stringify(cached)); } catch {}
-            }
-          }
-        } catch {}
-        if (i + 5 < pending.length) await new Promise((resolve) => setTimeout(resolve, 700));
+    const loadApprovedPages = async () => {
+      if (!supabase) {
+        setResolverStatus("Facebook Pages directory is temporarily unavailable.");
+        return;
       }
-      if (!cancelled) {
-        const total = new Set(masterListPages.map((page) => page.url)).size;
-        setResolverStatus(`Loaded details for ${found} of ${total} Facebook Pages. Remaining Pages may restrict public previews.`);
+      const { data, error } = await supabase
+        .from("featured_facebook_pages")
+        .select("page_name,page_url,category,followers,location,phone,image_url,status")
+        .eq("status", "approved")
+        .order("page_name", { ascending: true });
+      if (cancelled) return;
+      if (error) {
+        setResolverStatus("Unable to load authorized Facebook Pages right now.");
+        return;
       }
+      const approved = (data ?? []) as Array<{
+        page_name: string; page_url: string; category: string; followers: string | null;
+        location: string | null; phone: string | null; image_url: string | null;
+      }>;
+      const next: Record<string, Partial<FeaturedPage>> = {};
+      for (const item of approved) {
+        next[item.page_url] = {
+          name: item.page_name,
+          category: item.category || "Footwear Store",
+          followers: item.followers || "",
+          location: item.location || undefined,
+          phone: item.phone || undefined,
+          image: item.image_url || "/sole-market-logo.svg",
+        };
+      }
+      setResolvedPages(next);
+      setApprovedPageUrls(approved.map((item) => item.page_url));
+      setResolverStatus(`${approved.length} authorized Facebook Pages available.`);
     };
-    void run();
+    void loadApprovedPages();
     return () => { cancelled = true; };
   }, []);
 
@@ -1211,7 +1186,7 @@ export default function CommunityPage() {
       "Ghost Kicks": { location: "51 E 18th Street, Olongapo City, Zambales, 2200", phone: "0906 435 8295" },
       "Sole Nation": { location: "56 Ilang-Ilang, Las Piñas, 1747" },
     };
-    return allFeaturedPages.map((page) => {
+    return allFeaturedPages.filter((page) => approvedPageUrls.includes(page.url)).map((page) => {
       const resolved = resolvedPages[page.url];
       const merged = resolved ? { ...page, ...resolved, name: resolved.name || page.name, image: resolved.image || page.image } : page;
       const normalizedName = (merged.name || "").toLocaleLowerCase();
@@ -1241,7 +1216,7 @@ export default function CommunityPage() {
         (normalizedName.includes("sole nation") ? publicDetailsByName["Sole Nation"] : undefined);
       return { ...merged, ...(matchedDetails ?? {}) };
     });
-  }, [resolvedPages]);
+  }, [resolvedPages, approvedPageUrls]);
 
   const filteredFeaturedPages = useMemo<FeaturedPage[]>(() => {
     const query = pageSearch.trim().toLocaleLowerCase();
