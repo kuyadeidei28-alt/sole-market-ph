@@ -1394,18 +1394,6 @@ export default function CommunityPage() {
       </section>
 
       <section id="featured-facebook-pages" aria-labelledby="featured-facebook-pages-title" style={{ marginBottom: 28 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 14 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-            
-            <div style={{ minWidth: 0 }}>
-              <h2 id="featured-facebook-pages-title" style={{ fontSize: 21, fontWeight: 900, color: "#111827", margin: 0, lineHeight: 1.15 }}>Featured Stores</h2>
-              <p style={{ color: "#64748b", fontSize: 12, lineHeight: 1.35, margin: "4px 0 0" }}>Footwear & related stores in the Philippines</p>
-            </div>
-          </div>
-          <div aria-label={displayedFeaturedPages.length + " Stores"} style={{ flex: "0 0 auto", border: "1px solid #cbd5e1", borderRadius: 12, padding: "7px 10px", textAlign: "center", color: "#182235", fontWeight: 850, fontSize: 18, lineHeight: 1.05 }}>
-            {displayedFeaturedPages.length}<span style={{ display: "block", fontSize: 10, fontWeight: 650, marginTop: 3 }}>Pages</span>
-          </div>
-        </div>
         <div style={{ position: "relative", display: "flex", alignItems: "center", margin: "0 0 12px", width: "100%" }}>
           <label htmlFor="featured-pages-search" style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>Search Facebook pages, location, or category</label>
           <input
