@@ -23,11 +23,12 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [body, setBody] = useState("");
   const [postCategory, setPostCategory] = useState("Sneaker Talk");
   const [liked, setLiked] = useState<number[]>([]);
+  const [publishMessage, setPublishMessage] = useState("");
   const filtered = useMemo(() => posts.filter((post) => (category === "All" || (category === "My Posts" && post.author === "You")) && (post.title + " " + post.body + " " + post.author).toLowerCase().includes(query.toLowerCase())), [posts, category, query]);
   function publish() {
-    if (!title.trim() || !body.trim()) return;
+    if (!title.trim() || !body.trim()) { setPublishMessage("Please enter a discussion title and message."); return; }
     setPosts((current) => [{ id: Date.now(), author: "You", category: postCategory, title: title.trim(), body: body.trim(), likes: 0, comments: 0, time: "Just now" }, ...current]);
-    setTitle(""); setBody(""); setShowComposer(false);
+    setTitle(""); setBody(""); setShowComposer(false); setPublishMessage("Your discussion was added to this session.");
   }
   return (
     <main className="sole-room-page" style={{ minHeight: embedded ? "auto" : "100vh", width: "100%", overflowX: "hidden", background: embedded ? "transparent" : "#f7f9fc", color: "#111827" }}>
@@ -51,10 +52,10 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         <button onClick={() => setShowComposer((v) => !v)} style={{ width: "100%", marginTop: 16, border: 0, borderRadius: 13, padding: 16, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>＋ Create a Discussion · Text Only</button>
         {showComposer && <section style={{ marginTop: 12, padding: 16, borderRadius: 16, background: "#fff", border: "1px solid #dce3ed", display: "grid", gap: 10 }}>
           <label style={{ fontSize: 12, fontWeight: 800 }}>Category<select value={postCategory} onChange={(e) => setPostCategory(e.target.value)} style={{ display: "block", width: "100%", marginTop: 5, padding: 12, border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff" }}>{categories.slice(1).map((c) => <option key={c}>{c}</option>)}</select></label>
-          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
-          <textarea value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} rows={4} placeholder="Write your discussion... (text only)" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
+          <input required value={title} onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
+          <textarea required value={body} onChange={(e) => { setBody(e.target.value); setPublishMessage(""); }} maxLength={2000} rows={4} placeholder="Write your discussion... (text only)" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
           <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>Text only. Photo and file attachments are not allowed.</p>
-          <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}><button onClick={() => setShowComposer(false)} style={{ padding: "10px 14px", border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", fontWeight: 700 }}>Cancel</button><button onClick={publish} disabled={!title.trim() || !body.trim()} style={{ padding: "10px 16px", border: 0, borderRadius: 10, background: "#0866e8", color: "#fff", fontWeight: 800, opacity: !title.trim() || !body.trim() ? .5 : 1 }}>Publish</button></div>
+          <p role="status" style={{ margin: 0, color: publishMessage.includes("added") ? "#15803d" : "#64748b", fontSize: 12 }}>{publishMessage}</p><div style={{ display: "flex", justifyContent: "flex-end" }}><button type="button" onClick={publish} disabled={!title.trim() || !body.trim()} style={{ minWidth: 150, padding: "12px 20px", border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, fontSize: 15, cursor: !title.trim() || !body.trim() ? "not-allowed" : "pointer", opacity: !title.trim() || !body.trim() ? .55 : 1 }}>Publish</button></div>
         </section>}
         <div className="sole-room-tabs" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10, padding: "18px 0 12px" }}>
           <button onClick={() => setCategory("All")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "All" ? "#eaf2ff" : "#fff", color: category === "All" ? "#075ce5" : "#334155", fontWeight: 800 }}>All Discussions</button>
