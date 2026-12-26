@@ -42,7 +42,7 @@ export default function AboutPage() {
           <div className="mission-copy">
             <span className="section-label">OUR MISSION</span>
             <h2>Making Every Connection Easier</h2>
-            <p>To make buying and selling authentic shoes easier, safer, and more convenient by connecting buyers with trusted sellers across the Philippines. Buyers can contact sellers directly through Facebook Messenger to ask questions and discuss their purchases. We aim to promote transparency, build trust, and create a reliable marketplace for the sneaker community.</p>
+            <p>To make buying and selling authentic shoes easier, safer, and more convenient by connecting buyers with trusted sellers across the Philippines. Buyers can contact sellers directly through available messaging links to ask questions and discuss their purchases. We aim to promote transparency, build trust, and create a reliable marketplace for the sneaker community.</p>
           </div>
           <div className="mission-mark" aria-hidden="true">
             <img src="/sole-market-logo.svg" alt="" />
