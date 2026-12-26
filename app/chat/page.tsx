@@ -7,7 +7,8 @@ export default function ChatPage() {
         <Link className="brand" href="/">SOLE MARKET PH</Link>
         <nav>
           <Link href="/">Marketplace</Link>
-          <Link href="/community">Community</Link>
+<Link href="/stores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 5 4h14l2 6M4 10v10h16V10M3 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg><span>Stores</span></Link>
+                    <Link href="/community">Community</Link>
         </nav>
       </header>
       <main style={{maxWidth:900,margin:"0 auto",padding:"32px 18px 70px"}}>
