@@ -1371,6 +1371,18 @@ export default function CommunityPage() {
         </a>
       </section>
 
+      <section aria-label="Sole Room Discussion" style={{ marginTop: 22, marginBottom: 8, padding: "clamp(17px, 3vw, 24px)", borderRadius: 18, border: "1px solid #dce5f2", background: "linear-gradient(120deg, #fff 0%, #f4f8ff 100%)", boxShadow: "0 8px 22px rgba(15, 45, 90, .05)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div aria-hidden="true" style={{ width: 52, height: 52, flex: "0 0 52px", display: "grid", placeItems: "center", borderRadius: 15, background: "#eaf2ff", color: "#0866e8", fontSize: 27 }}>☏</div>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <p style={{ margin: "0 0 3px", color: "#0866e8", fontSize: 10, fontWeight: 900, letterSpacing: 1.8 }}>SOLE MARKET PH</p>
+            <h2 style={{ margin: 0, color: "#111827", fontSize: "clamp(20px, 4vw, 27px)", fontWeight: 950 }}>SOLE ROOM <span style={{ color: "#0866e8" }}>DISCUSSION</span></h2>
+            <p style={{ margin: "5px 0 0", color: "#64748b", fontSize: 12 }}>Talk sneakers, share tips, and connect with the community.</p>
+          </div>
+        </div>
+        <Link href="/sole-room" style={{ display: "block", marginTop: 16, padding: "13px 16px", borderRadius: 11, background: "#0866e8", color: "#fff", textAlign: "center", textDecoration: "none", fontWeight: 850, fontSize: 13 }}>Enter Sole Room →</Link>
+      </section>
+
       <style>{`
         body:has(.community-page-main) {
           background: #ffffff !important;
