@@ -14,7 +14,7 @@ const initialDiscussions: Discussion[] = [
 
 const categories = ["All", "Sneaker Talk", "Legit Check", "Shoe Care", "Apparel", "Market Updates", "General"];
 
-export default function SoleRoomPage() {
+export default function SoleRoomPage({ embedded = false }: { embedded?: boolean }) {
   const [posts, setPosts] = useState(initialDiscussions);
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
@@ -30,8 +30,8 @@ export default function SoleRoomPage() {
     setTitle(""); setBody(""); setShowComposer(false);
   }
   return (
-    <main className="sole-room-page" style={{ minHeight: "100vh", width: "100%", overflowX: "hidden", background: "#f7f9fc", color: "#111827" }}>
-      <header style={{ position: "sticky", top: 0, zIndex: 20, background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
+    <main className="sole-room-page" style={{ minHeight: embedded ? "auto" : "100vh", width: "100%", overflowX: "hidden", background: embedded ? "transparent" : "#f7f9fc", color: "#111827" }}>
+      {!embedded && <header style={{ position: "sticky", top: 0, zIndex: 20, background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
         <div className="sole-room-topbar" style={{ maxWidth: 1100, margin: "0 auto", padding: "12px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <Link href="/" style={{ minWidth: 0, display: "flex", alignItems: "center", gap: 9, color: "#111827", textDecoration: "none", fontWeight: 900, whiteSpace: "nowrap" }}><span style={{ width: 42, height: 42, flex: "0 0 42px", display: "grid", placeItems: "center", borderRadius: 12, background: "#050505", color: "#fff", fontSize: 18 }}>SM</span><span className="sole-room-brand">SOLE MARKET <b style={{ color: "#0866e8" }}>PH</b></span></Link>
           <div className="sole-room-actions" style={{ display: "flex", flex: "0 0 auto", alignItems: "center", gap: 8 }}><Link href="/seller" style={{ background: "#0866e8", color: "#fff", padding: "11px 13px", borderRadius: 12, fontWeight: 800, textDecoration: "none", fontSize: 12, whiteSpace: "nowrap" }}>+ Post a Product</Link><AccountMenu /></div>
@@ -39,10 +39,10 @@ export default function SoleRoomPage() {
         <nav className="sole-room-nav" aria-label="Main navigation" style={{ maxWidth: 1100, margin: "0 auto", padding: "0 18px 12px", display: "flex", gap: 8, overflowX: "auto" }}>
           {[["Marketplace", "/"], ["Essentials", "/apparel"], ["Stores", "/stores"], ["Community", "/community"]].map(([label, href]) => <Link key={href} href={href} style={{ flex: "1 0 auto", textAlign: "center", padding: "11px 13px", border: "1px solid #dce2eb", borderRadius: 12, background: href === "/community" ? "#0866e8" : "#fff", color: href === "/community" ? "#fff" : "#111827", fontWeight: 800, textDecoration: "none", fontSize: 13 }}>{label}</Link>)}
         </nav>
-      </header>
-      <div className="sole-room-content" style={{ width: "100%", maxWidth: 900, boxSizing: "border-box", margin: "0 auto", padding: "24px 16px 60px" }}>
-        <Link href="/community" style={{ color: "#0866e8", textDecoration: "none", fontWeight: 800, fontSize: 13 }}>← Back to Community</Link>
-        <section style={{ marginTop: 18, padding: "22px 20px", borderRadius: 20, background: "#fff", border: "1px solid #e0e6ef", boxShadow: "0 8px 24px rgba(15,23,42,.04)" }}>
+      </header>}
+      <div className="sole-room-content" style={{ width: "100%", maxWidth: embedded ? "none" : 900, boxSizing: "border-box", margin: "0 auto", padding: embedded ? "0" : "24px 16px 60px" }}>
+        {!embedded && <Link href="/community" style={{ color: "#0866e8", textDecoration: "none", fontWeight: 800, fontSize: 13 }}>← Back to Community</Link>}
+        <section style={{ marginTop: embedded ? 0 : 18, padding: "22px 20px", borderRadius: 20, background: "#fff", border: "1px solid #e0e6ef", boxShadow: "0 8px 24px rgba(15,23,42,.04)" }}>
           <div className="sole-room-hero-row" style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div aria-hidden="true" style={{ width: 54, height: 54, flex: "0 0 54px", borderRadius: 16, display: "grid", placeItems: "center", color: "#0866e8", background: "#eaf2ff", fontSize: 28 }}>☏</div>
             <div><p style={{ margin: 0, color: "#0866e8", fontSize: 11, fontWeight: 900, letterSpacing: 2 }}>SOLE MARKET PH</p><h1 style={{ margin: "3px 0 2px", fontSize: "clamp(25px,5vw,36px)", fontWeight: 950, letterSpacing: "-1px" }}>SOLE ROOM <span style={{ color: "#0866e8" }}>DISCUSSION</span></h1><p style={{ margin: 0, color: "#64748b", fontSize: 13 }}>The discussion hub of SOLE MARKET PH.</p></div>
