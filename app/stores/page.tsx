@@ -1339,7 +1339,7 @@ export default function CommunityPage() {
 <nav className="main-nav" aria-label="Main navigation">
           <Link href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 5 5h14l2 5.5M4 10.5V20h16v-9.5M3 10.5c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg><span>Marketplace</span></Link>
           <Link href="/apparel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 12 2l4 2 4 2-2 5-2-1v10H8V10l-2 1-2-5 4-2Z"/></svg><span>Essentials</span></Link>
-          <Link className="nav-active" href="/stores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 5 4h14l2 6M4 10v10h16V10M3 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg><span>Stores</span></Link>
+          <Link className="nav-active" href="/stores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 6.5L8 16l2.5-6.5L16 8Z"/></svg><span>Discovery</span></Link>
           <Link href="/community"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.4-4 2.7-6 6.5-6s6.1 2 6.5 6M15 14.5c3.5-.2 5.5 1.5 6 4.5"/></svg><span>Community</span></Link>
 
           </nav>
@@ -1351,13 +1351,13 @@ export default function CommunityPage() {
     </header>
 
     <main className="community-page-main" style={{ maxWidth: 980, margin: "0 auto", padding: "32px 20px 64px", boxSizing: "border-box" }}>
-      <section aria-label="Find stores near you" style={{ position: "relative", overflow: "hidden", margin: "0 0 24px", padding: "clamp(16px, 3vw, 28px)", borderRadius: 20, border: "1px solid #d8e8ff", background: "linear-gradient(120deg, #ffffff 0%, #f1f7ff 58%, #e5f1ff 100%)", boxShadow: "0 8px 22px rgba(15, 72, 145, .06)" }}>
+      <section aria-label="Discovery: find stores near you" style={{ position: "relative", overflow: "hidden", margin: "0 0 24px", padding: "clamp(16px, 3vw, 28px)", borderRadius: 20, border: "1px solid #d8e8ff", background: "linear-gradient(120deg, #ffffff 0%, #f1f7ff 58%, #e5f1ff 100%)", boxShadow: "0 8px 22px rgba(15, 72, 145, .06)" }}>
         <div style={{ position: "absolute", top: -90, right: -65, width: 210, height: 210, borderRadius: "50%", background: "rgba(37, 99, 235, .07)" }} />
         <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ flex: "1 1 0", minWidth: 0 }}>
-            <p style={{ margin: "0 0 8px", color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 1.5 }}>FEATURED STORES · STORE FINDER</p>
-            <h2 style={{ margin: 0, color: "#101827", fontSize: "clamp(22px, 3.4vw, 34px)", lineHeight: 1.12, fontWeight: 950, letterSpacing: "-.7px" }}>Find Stores <span style={{ color: "#0866e8" }}>Near You</span></h2>
-            <p style={{ maxWidth: 480, margin: "9px 0 0", color: "#475569", fontSize: 13, lineHeight: 1.45 }}>Discover nearby footwear, apparel, and related stores across the Philippines.</p>
+            <p style={{ margin: "0 0 8px", color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 1.5 }}>SOLE MARKET PH · DISCOVER</p>
+            <h2 style={{ margin: 0, color: "#101827", fontSize: "clamp(22px, 3.4vw, 34px)", lineHeight: 1.12, fontWeight: 950, letterSpacing: "-.7px" }}><span style={{ color: "#101827" }}>DISCOVERY</span></h2>
+            <p style={{ maxWidth: 480, margin: "9px 0 0", color: "#475569", fontSize: 13, lineHeight: 1.45 }}>Find stores, brands, and shops near you.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 12px", marginTop: 13, color: "#1e3a8a", fontSize: 10, fontWeight: 800 }}>
               <span>⌖ Search by location</span><span>✓ Verified listings</span><span>▣ Stores &amp; pages</span>
             </div>
@@ -1376,13 +1376,13 @@ export default function CommunityPage() {
 
       <section id="featured-facebook-pages" aria-labelledby="featured-facebook-pages-title" style={{ marginBottom: 28 }}>
         <div style={{ position: "relative", display: "flex", alignItems: "center", margin: "0 0 12px", width: "100%" }}>
-          <label htmlFor="featured-pages-search" style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>Search Facebook pages, location, or category</label>
+          <label htmlFor="featured-pages-search" style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>Search stores, pages, or locations</label>
           <input
             id="featured-pages-search"
             type="search"
             value={pageSearch}
             onChange={(event) => setPageSearch(event.target.value)}
-            placeholder="Search pages or locations..."
+            placeholder="Search stores, pages, or locations..."
             style={{ width: "100%", height: 52, boxSizing: "border-box", border: "1px solid #b8c4d8", borderRadius: 14, padding: "0 112px 0 48px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
           />
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style={{ position: "absolute", left: 15, color: "#182235" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>
@@ -1575,7 +1575,7 @@ export default function CommunityPage() {
           ))}
         </div>
         {filteredFeaturedPages.length === 0 && (
-          <p role="status" style={{ margin: "12px 2px", color: "#64748b", fontSize: 13 }}>No Stores found. Try another Page name, location, or category.</p>
+          <p role="status" style={{ margin: "12px 2px", color: "#64748b", fontSize: 13 }}>No results found. Try another store, Page, or location.</p>
         )}
       </section>
 
