@@ -52,7 +52,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [commentThreads, setCommentThreads] = useState<Record<number, string[]>>({});
   const [commentDrafts, setCommentDrafts] = useState<Record<number, string>>({});
   const [sellerPreviewId, setSellerPreviewId] = useState<string | null>(null);
-  const [sellerPreview, setSellerPreview] = useState<any>(null);
+  const [sellerPreview, setSellerPreview] = useState<{ seller: { display_name: string; location?: string | null; bio?: string | null }; products?: Array<{ id: string }> } | null>(null);
   const [sellerPreviewLoading, setSellerPreviewLoading] = useState(false);
   const [publishMessage, setPublishMessage] = useState("");
   const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && post.author === "You")), [posts, category]);
