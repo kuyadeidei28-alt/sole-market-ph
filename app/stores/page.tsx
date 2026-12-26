@@ -1074,6 +1074,7 @@ export default function CommunityPage() {
   const [pageCategory, setPageCategory] = useState("All");
   const [isVoiceSearching, setIsVoiceSearching] = useState(false);
   const voiceRecognitionRef = useRef<VoiceSearchRecognition | null>(null);
+  const [locationBusy, setLocationBusy] = useState(false);
   const signatureCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const signatureDrawingRef = useRef(false);
   const [signatureDataUrl, setSignatureDataUrl] = useState("");
@@ -1382,9 +1383,53 @@ export default function CommunityPage() {
             value={pageSearch}
             onChange={(event) => setPageSearch(event.target.value)}
             placeholder="Search pages or locations..."
-            style={{ width: "100%", height: 52, boxSizing: "border-box", border: "1px solid #b8c4d8", borderRadius: 14, padding: "0 16px 0 48px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
+            style={{ width: "100%", height: 52, boxSizing: "border-box", border: "1px solid #b8c4d8", borderRadius: 14, padding: "0 112px 0 48px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
           />
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style={{ position: "absolute", left: 15, color: "#182235" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>
+          <div style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", display: "flex", alignItems: "center", gap: 8 }}>
+            <button type="button" aria-label="Search stores near me" title="Near me" disabled={locationBusy} onClick={() => {
+              if (!navigator.geolocation) { window.alert("Location is not supported by this browser."); return; }
+              setLocationBusy(true);
+              navigator.geolocation.getCurrentPosition(async (position) => {
+                try {
+                  const { latitude, longitude } = position.coords;
+                  const response = await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + latitude + "&lon=" + longitude);
+                  if (!response.ok) throw new Error("Location lookup failed");
+                  const place = await response.json();
+                  const address = place.address || {};
+                  const locality = address.city || address.town || address.municipality || address.village || address.suburb || address.county || "";
+                  const region = address.state || "";
+                  setPageSearch([locality, region].filter(Boolean).join(", ") || "near me");
+                } catch {
+                  setPageSearch("near me");
+                  window.alert("Nakuha ang location mo, pero hindi ma-convert sa city name. Try searching your city or municipality.");
+                } finally { setLocationBusy(false); }
+              }, () => { setLocationBusy(false); window.alert("Please allow location access to find stores near you."); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+            }} style={{ width: 34, height: 36, display: "grid", placeItems: "center", border: 0, background: "transparent", color: "#ef2929", cursor: "pointer", opacity: locationBusy ? .5 : 1 }}>
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 2.2a7.2 7.2 0 0 0-7.2 7.2c0 5.1 7.2 12.4 7.2 12.4s7.2-7.3 7.2-12.4A7.2 7.2 0 0 0 12 2.2Zm0 10.1a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8Z"/></svg>
+            </button>
+            <span aria-hidden="true" style={{ height: 26, width: 1, background: "#cbd5e1" }} />
+            <button type="button" aria-label={isVoiceSearching ? "Stop voice search" : "Start voice search"} title={isVoiceSearching ? "Stop listening" : "Voice search"} onClick={() => {
+              if (isVoiceSearching) { voiceRecognitionRef.current?.stop(); return; }
+              const SpeechRecognition = (window as VoiceSearchWindow).SpeechRecognition || (window as VoiceSearchWindow).webkitSpeechRecognition;
+              if (!SpeechRecognition) { window.alert("Voice search is not supported in this browser. Try Chrome."); return; }
+              const recognition = new SpeechRecognition();
+              voiceRecognitionRef.current = recognition;
+              recognition.lang = "en-PH";
+              recognition.interimResults = false;
+              recognition.maxAlternatives = 1;
+              recognition.onstart = () => setIsVoiceSearching(true);
+              recognition.onresult = (event) => {
+                const transcript = event.results?.[0]?.[0]?.transcript;
+                if (transcript) setPageSearch(transcript);
+              };
+              recognition.onerror = () => setIsVoiceSearching(false);
+              recognition.onend = () => setIsVoiceSearching(false);
+              try { recognition.start(); } catch { setIsVoiceSearching(false); }
+            }} style={{ width: 34, height: 36, display: "grid", placeItems: "center", border: 0, background: "transparent", color: isVoiceSearching ? "#ef2929" : "#0866e8", cursor: "pointer" }}>
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21h-2v-3.07A7 7 0 0 1 5 11a1 1 0 1 1 2 0 5 5 0 0 0 10 0Z"/></svg>
+            </button>
+          </div>
         </div>
         <div style={{ margin: "4px 0 14px" }}>
           <button type="button" onClick={() => { setShowPageApplication((open) => !open); setPageApplicationError(""); }} style={{ width: "100%", minHeight: 48, border: 0, borderRadius: 12, background: "#075ce5", color: "#fff", fontWeight: 850, fontSize: 13, cursor: "pointer", padding: "12px 16px" }}>
@@ -1527,13 +1572,6 @@ export default function CommunityPage() {
           <p role="status" style={{ margin: "12px 2px", color: "#64748b", fontSize: 13 }}>No Stores found. Try another Page name, location, or category.</p>
         )}
       </section>
-
-
-      <div style={{ marginTop: 18 }}>
-        <Link href="/" style={{ display: "inline-block", color: "#075ce5", fontWeight: 700, textDecoration: "none" }}>
-          ← Back to Marketplace
-        </Link>
-      </div>
 
 
       <style>{`
