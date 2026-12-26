@@ -26,6 +26,9 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [postCategory, setPostCategory] = useState("Sneaker Talk");
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
   const [liked, setLiked] = useState<number[]>([]);
+  const [openComments, setOpenComments] = useState<number | null>(null);
+  const [commentThreads, setCommentThreads] = useState<Record<number, string[]>>({});
+  const [commentDrafts, setCommentDrafts] = useState<Record<number, string>>({});
   const [publishMessage, setPublishMessage] = useState("");
   const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && post.author === "You")), [posts, category]);
   useEffect(() => {
@@ -146,10 +149,18 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             </div>
             <h2 style={{ margin: "12px 0 5px", fontSize: 17, lineHeight: 1.3 }}>{post.title}</h2>
             <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <p style={{ margin: "8px 0 0", color: "#1d4ed8", fontWeight: 800, fontSize: 13 }}>@{post.taggedSeller}</p>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <img key={url} src={url} alt={`Discussion attachment ${index + 1}`} style={{ width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} />)}</div> : null}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 18, marginTop: 14, borderTop: "1px solid #eef1f5", paddingTop: 11 }}>
-              <button type="button" onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ border: 0, background: "transparent", color: liked.includes(post.id) ? "#0866e8" : "#475569", fontWeight: 800, cursor: "pointer" }}>♡ {post.likes + (liked.includes(post.id) ? 1 : 0)} Like</button>
-              <span style={{ color: "#64748b", fontSize: 13 }}>◌ {post.comments} Comments</span>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "center", gap: 8, marginTop: 14, borderTop: "1px solid #eef1f5", paddingTop: 11 }}>
+              <button type="button" aria-pressed={liked.includes(post.id)} onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 6, border: 0, borderRadius: 9, padding: "9px 5px", background: "transparent", color: liked.includes(post.id) ? "#0866e8" : "#475569", fontSize: 14, lineHeight: 1.25, fontWeight: 750, cursor: "pointer" }}>♡ <span>{post.likes + (liked.includes(post.id) ? 1 : 0)} Like</span></button>
+              <button type="button" aria-expanded={openComments === post.id} onClick={() => setOpenComments((current) => current === post.id ? null : post.id)} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 6, border: 0, borderRadius: 9, padding: "9px 5px", background: openComments === post.id ? "#eff6ff" : "transparent", color: openComments === post.id ? "#0866e8" : "#64748b", fontSize: 14, lineHeight: 1.25, fontWeight: 750, cursor: "pointer" }}>◌ <span>{(post.comments || 0) + (commentThreads[post.id]?.length || 0)} Comments</span></button>
             </div>
+            {openComments === post.id && <section style={{ marginTop: 8, paddingTop: 12, borderTop: "1px solid #eef1f5", display: "grid", gap: 10 }}>
+              {(commentThreads[post.id] || []).map((comment, index) => <p key={post.id + "-" + index} style={{ margin: 0, padding: "9px 11px", borderRadius: 10, background: "#f3f6fa", color: "#334155", fontSize: 13, lineHeight: 1.4 }}><strong style={{ color: "#111827" }}>You</strong><br />{comment}</p>)}
+              <form onSubmit={(event) => { event.preventDefault(); const value = (commentDrafts[post.id] || "").trim(); if (!value) return; setCommentThreads((current) => ({ ...current, [post.id]: [...(current[post.id] || []), value] })); setCommentDrafts((current) => ({ ...current, [post.id]: "" })); }} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <input aria-label="Write a comment" value={commentDrafts[post.id] || ""} onChange={(event) => setCommentDrafts((current) => ({ ...current, [post.id]: event.target.value }))} placeholder="Write a comment..." maxLength={500} style={{ minWidth: 0, flex: 1, padding: "11px 12px", border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", color: "#111827", fontSize: 13 }} />
+                <button type="submit" disabled={!(commentDrafts[post.id] || "").trim()} style={{ flex: "0 0 auto", border: 0, borderRadius: 10, padding: "11px 14px", background: "#0866e8", color: "#fff", fontSize: 13, fontWeight: 800, opacity: (commentDrafts[post.id] || "").trim() ? 1 : .5 }}>Send</button>
+              </form>
+              <small style={{ color: "#94a3b8", fontSize: 11 }}>Comments are currently saved in this session only.</small>
+            </section>}
           </article>)}
         </div>
         {filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions yet. Be the first to start a discussion!</p>}
