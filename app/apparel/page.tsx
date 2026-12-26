@@ -107,12 +107,10 @@ export default function ApparelPage() {
             <p>Explore sportswear, everyday essentials, bags, and accessories — all in one place.</p>
             <div className="apparel-hero-actions">
               <a className="apparel-primary-link" href="#categories">Explore Categories <span>↓</span></a>
-              <Link className="apparel-secondary-link" href="/">Back to Sneakers</Link>
             </div>
           </div>
           <div className="apparel-hero-image" role="img" aria-label="Athletic clothing and lifestyle fashion" />
           <div className="apparel-coming-soon" aria-label="Essentials coming soon">COMING SOON</div>
-          <div className="apparel-hero-index">SM / 02</div>
         </section>
 
         <section className="apparel-intro" id="categories">
