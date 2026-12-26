@@ -61,6 +61,22 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           <button onClick={() => setCategory("All")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "All" ? "#eaf2ff" : "#fff", color: category === "All" ? "#075ce5" : "#334155", fontWeight: 800 }}>All Discussions</button>
           <button onClick={() => setCategory("My Posts")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "My Posts" ? "#eaf2ff" : "#fff", color: category === "My Posts" ? "#075ce5" : "#334155", fontWeight: 800 }}>My Posts</button>
         </div>
+        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search discussions..." aria-label="Search discussions" style={{ width: "100%", boxSizing: "border-box", padding: 14, border: "1px solid #cbd5e1", borderRadius: 13, background: "#fff", fontSize: 14 }} />
+        <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
+          {filtered.map((post) => <article key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
+              <div><b>{post.author}</b><p style={{ margin: "4px 0 0", color: "#64748b", fontSize: 11 }}>{post.time} · {post.category}</p></div>
+              <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span>
+            </div>
+            <h2 style={{ margin: "12px 0 5px", fontSize: 17, lineHeight: 1.3 }}>{post.title}</h2>
+            <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 18, marginTop: 14, borderTop: "1px solid #eef1f5", paddingTop: 11 }}>
+              <button type="button" onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ border: 0, background: "transparent", color: liked.includes(post.id) ? "#0866e8" : "#475569", fontWeight: 800, cursor: "pointer" }}>♡ {post.likes + (liked.includes(post.id) ? 1 : 0)} Like</button>
+              <span style={{ color: "#64748b", fontSize: 13 }}>◌ {post.comments} Comments</span>
+            </div>
+          </article>)}
+        </div>
+        {filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions found. Be the first to start one.</p>}
       </div>
       <style>{`
         .sole-room-page, .sole-room-page * { box-sizing: border-box; }
