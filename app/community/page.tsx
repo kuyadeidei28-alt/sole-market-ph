@@ -1109,7 +1109,7 @@ export default function CommunityPage() {
           followers: item.followers || "",
           location: item.location || undefined,
           phone: item.phone || undefined,
-          image: item.image_url && !/facebook\\.com\\/share\\//i.test(item.image_url) ? item.image_url : "/sole-market-logo.svg",
+          image: item.image_url && !item.image_url.toLowerCase().includes("facebook.com/share/") ? item.image_url : "/sole-market-logo.svg",
         };
       }
       setResolvedPages(next);
