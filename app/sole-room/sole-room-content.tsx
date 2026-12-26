@@ -36,7 +36,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       .then(({ data }) => {
         if (!active) return;
         const unique = new Map<string, { id: string; name: string }>();
-        (data || []).forEach((row: any) => {
+        (data || []).forEach((row: { seller_id: string | null; seller_name: string | null }) => {
           const name = String(row.seller_name || "").trim();
           if (row.seller_id && name && !unique.has(row.seller_id)) unique.set(row.seller_id, { id: row.seller_id, name });
         });
@@ -128,7 +128,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             {images.length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 7 }}>{images.map((file, index) => <div key={file.name + index} style={{ minWidth: 0 }}><img src={URL.createObjectURL(file)} alt={`Legit Check photo ${index + 1}`} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9, border: "1px solid #dbeafe" }} /><button type="button" onClick={() => setImages((current) => current.filter((_, i) => i !== index))} style={{ width: "100%", marginTop: 4, border: 0, borderRadius: 6, padding: 5, background: "#fee2e2", color: "#991b1b", fontSize: 10, fontWeight: 800 }}>Remove</button></div>)}</div>}
             <small style={{ color: "#64748b", fontSize: 11 }}>You can upload up to 4 photos for Legit Check only. JPG, PNG or WebP.</small>
           </div>}
-          <input required value={title} onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
+          <input required value={title} onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
           <textarea required value={body} onChange={(e) => { setBody(e.target.value); setPublishMessage(""); }} maxLength={2000} rows={4} placeholder={postCategory === "Legit Check" ? "Describe the item and what you want checked..." : postCategory === "Vouching" ? "Share your transaction experience, feedback or vouch..." : "Write your discussion..."} style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
           <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>{postCategory === "Legit Check" ? "Photos are allowed only for Legit Check (maximum 4)." : postCategory === "Vouching" ? "Tag the seller you are referring to. No photo attachments." : "Text only. Photo and file attachments are not allowed."}</p>
           <p role="status" style={{ margin: 0, color: publishMessage.includes("added") ? "#15803d" : "#64748b", fontSize: 12 }}>{publishMessage}</p><div style={{ display: "flex", justifyContent: "flex-end" }}><button type="button" onClick={publish} disabled={!title.trim() || !body.trim() || uploading || (postCategory === "Vouching" && !selectedSeller)} style={{ minWidth: 150, padding: "12px 20px", border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, fontSize: 15, cursor: !title.trim() || !body.trim() ? "not-allowed" : "pointer", opacity: !title.trim() || !body.trim() ? .55 : 1 }}>{uploading ? "Uploading..." : "Publish"}</button></div>
