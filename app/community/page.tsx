@@ -1128,7 +1128,8 @@ export default function CommunityPage() {
     const pageUrl = pageApplication.pageUrl.trim();
     let parsedUrl: URL;
     try { parsedUrl = new URL(pageUrl); } catch { setPageApplicationError("Please enter a valid Facebook Page URL."); return; }
-    if (!/(^|\\.)facebook\\.com$/i.test(parsedUrl.hostname)) { setPageApplicationError("Please use a facebook.com Page URL."); return; }
+    const pageHostname = parsedUrl.hostname.toLowerCase();
+    if (pageHostname !== "facebook.com" && !pageHostname.endsWith(".facebook.com")) { setPageApplicationError("Please use a facebook.com Page URL."); return; }
     if (!signatureDataUrl) {
       setPageApplicationError("Please draw your signature in the signature box.");
       return;
