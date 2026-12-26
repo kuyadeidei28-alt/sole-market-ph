@@ -748,7 +748,7 @@ export default function BulkOrdersPage() {
                   )}
                   <label className="supplier-form-full">Business Address *<input required value={applicationDraft.business_address} onChange={event => setApplicationDraft(v => ({...v,business_address:event.target.value}))} placeholder="Complete business address" /></label>
                   <label className="supplier-form-full">Business Description *<textarea required rows={4} minLength={30} maxLength={1000} value={applicationDraft.description} onChange={event => setApplicationDraft(v => ({...v,description:event.target.value}))} placeholder="Tell us about your products, wholesale supply, and business experience (at least 30 characters)." /></label>
-                  <label>Facebook URL<input type="url" value={applicationDraft.facebook_url} onChange={event => setApplicationDraft(v => ({...v,facebook_url:event.target.value}))} placeholder="https://facebook.com/..." /></label>
+                  <label>Store / Social Link<input type="url" value={applicationDraft.facebook_url} onChange={event => setApplicationDraft(v => ({...v,facebook_url:event.target.value}))} placeholder="https://your-store-or-social-link" /></label>
                   <label>Instagram URL<input type="url" value={applicationDraft.instagram_url} onChange={event => setApplicationDraft(v => ({...v,instagram_url:event.target.value}))} placeholder="https://instagram.com/..." /></label>
                   <label className="supplier-form-full">Other Store / Website URL<input type="url" value={applicationDraft.other_store_url} onChange={event => setApplicationDraft(v => ({...v,other_store_url:event.target.value}))} placeholder="Optional" /></label>
                 </div>
