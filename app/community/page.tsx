@@ -1109,7 +1109,7 @@ export default function CommunityPage() {
           followers: item.followers || "",
           location: item.location || undefined,
           phone: item.phone || undefined,
-          image: item.image_url || "/sole-market-logo.svg",
+          image: item.image_url && !/facebook\\.com\\/share\\//i.test(item.image_url) ? item.image_url : "/sole-market-logo.svg",
         };
       }
       setResolvedPages(next);
@@ -1247,7 +1247,24 @@ export default function CommunityPage() {
       "Ghost Kicks": { location: "51 E 18th Street, Olongapo City, Zambales, 2200", phone: "0906 435 8295" },
       "Sole Nation": { location: "56 Ilang-Ilang, Las Piñas, 1747" },
     };
-    return allFeaturedPages.filter((page) => approvedPageUrls.includes(page.url)).map((page) => {
+    const legacyApprovedPages = allFeaturedPages.filter((page) => approvedPageUrls.includes(page.url));
+    const legacyUrls = new Set(legacyApprovedPages.map((page) => page.url));
+    const newlySubmittedApprovedPages: FeaturedPage[] = approvedPageUrls
+      .filter((url) => !legacyUrls.has(url))
+      .map((url) => {
+        const resolved = resolvedPages[url] ?? {};
+        return {
+          name: resolved.name || "Facebook Page",
+          category: resolved.category || "Footwear Store",
+          followers: resolved.followers || "",
+          image: resolved.image || "/sole-market-logo.svg",
+          url,
+          verified: true,
+          location: resolved.location,
+          phone: resolved.phone,
+        };
+      });
+    return [...legacyApprovedPages, ...newlySubmittedApprovedPages].map((page) => {
       const resolved = resolvedPages[page.url];
       const merged = resolved ? { ...page, ...resolved, name: resolved.name || page.name, image: resolved.image || page.image } : page;
       const normalizedName = (merged.name || "").toLocaleLowerCase();
