@@ -58,7 +58,7 @@ const featuredPages: FeaturedPage[] = [
   { name: "POM KICKS", category: "Footwear Store", followers: "1.1K followers", image: "/featured-pages/pom-kicks.jpg", url: "https://www.facebook.com/share/1E5zi2y23R/", verified: false },
 ];
 
-// Imported from the SOLE MARKET PH Facebook Pages Master List.
+// Imported from the SOLE MARKET PH Stores Master List.
 // Names, locations, profile photos and follower counts remain pending manual verification.
 const masterListPages: FeaturedPage[] = [
   {
@@ -1079,7 +1079,7 @@ export default function CommunityPage() {
   const [signatureDataUrl, setSignatureDataUrl] = useState("");
   const [resolvedPages, setResolvedPages] = useState<Record<string, Partial<FeaturedPage>>>({});
   const [approvedPageUrls, setApprovedPageUrls] = useState<string[]>([]);
-  const [resolverStatus, setResolverStatus] = useState("Loading authorized Facebook Pages…");
+  const [resolverStatus, setResolverStatus] = useState("Loading authorized Stores…");
 
   useEffect(() => {
     let cancelled = false;
@@ -1095,7 +1095,7 @@ export default function CommunityPage() {
         .order("page_name", { ascending: true });
       if (cancelled) return;
       if (error) {
-        setResolverStatus("Unable to load authorized Facebook Pages right now.");
+        setResolverStatus("Unable to load authorized Stores right now.");
         return;
       }
       const approved = (data ?? []) as Array<{
@@ -1375,11 +1375,11 @@ export default function CommunityPage() {
           <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
             <span aria-hidden="true" style={{ width: 46, height: 46, flex: "0 0 46px", borderRadius: "50%", display: "grid", placeItems: "center", background: "#1877F2", color: "#fff", fontSize: 29, fontWeight: 900 }}>f</span>
             <div style={{ minWidth: 0 }}>
-              <h2 id="featured-facebook-pages-title" style={{ fontSize: 21, fontWeight: 900, color: "#111827", margin: 0, lineHeight: 1.15 }}>Featured Facebook Pages</h2>
+              <h2 id="featured-facebook-pages-title" style={{ fontSize: 21, fontWeight: 900, color: "#111827", margin: 0, lineHeight: 1.15 }}>Featured Stores</h2>
               <p style={{ color: "#64748b", fontSize: 12, lineHeight: 1.35, margin: "4px 0 0" }}>Footwear & related stores in the Philippines</p>
             </div>
           </div>
-          <div aria-label={displayedFeaturedPages.length + " Facebook Pages"} style={{ flex: "0 0 auto", border: "1px solid #cbd5e1", borderRadius: 12, padding: "7px 10px", textAlign: "center", color: "#182235", fontWeight: 850, fontSize: 18, lineHeight: 1.05 }}>
+          <div aria-label={displayedFeaturedPages.length + " Stores"} style={{ flex: "0 0 auto", border: "1px solid #cbd5e1", borderRadius: 12, padding: "7px 10px", textAlign: "center", color: "#182235", fontWeight: 850, fontSize: 18, lineHeight: 1.05 }}>
             {displayedFeaturedPages.length}<span style={{ display: "block", fontSize: 10, fontWeight: 650, marginTop: 3 }}>Pages</span>
           </div>
         </div>
@@ -1395,7 +1395,7 @@ export default function CommunityPage() {
           />
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style={{ position: "absolute", left: 15, color: "#182235" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>
         </div>
-        <div aria-label="Filter Facebook Pages by category" style={{ display: "flex", gap: 8, overflowX: "auto", padding: "2px 0 12px", marginBottom: 4, WebkitOverflowScrolling: "touch" }}>
+        <div aria-label="Filter Stores by category" style={{ display: "flex", gap: 8, overflowX: "auto", padding: "2px 0 12px", marginBottom: 4, WebkitOverflowScrolling: "touch" }}>
           {["All", "Footwear Store", "Footwear & Apparel", "Apparel", "Sneaker Reseller"].map((category) => (
             <button key={category} type="button" aria-pressed={pageCategory === category} onClick={() => setPageCategory(category)} style={{ flex: "0 0 auto", border: pageCategory === category ? "1px solid #0866e8" : "1px solid #d8e0eb", borderRadius: 999, padding: "10px 15px", background: pageCategory === category ? "#0866e8" : "#fff", color: pageCategory === category ? "#fff" : "#111827", fontSize: 12, fontWeight: 800, whiteSpace: "nowrap", cursor: "pointer" }}>
               {category}
@@ -1416,7 +1416,7 @@ export default function CommunityPage() {
                     <p style={{ margin: "3px 0 0", color: "#64748b", fontSize: 12, lineHeight: 1.45 }}>Submit your store details for directory review.</p>
                   </div>
                 </div>
-                <p style={{ margin: "8px 0 0", color: "#64748b", fontSize: 12, lineHeight: 1.55 }}>For registered SOLE MARKET PH sellers who own or are authorized to represent the Facebook Page.</p>
+                <p style={{ margin: "8px 0 0", color: "#64748b", fontSize: 12, lineHeight: 1.55 }}>For registered SOLE MARKET PH sellers who own or are authorized to represent the store.</p>
               </div>
               <div className="featured-page-form-top">
                 <label style={{ display: "grid", alignContent: "start", gap: 6, color: "#182235", fontSize: 12, fontWeight: 800 }}>
@@ -1428,7 +1428,7 @@ export default function CommunityPage() {
                   <span style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 46, boxSizing: "border-box", border: "1px dashed #9bb8e8", borderRadius: 11, padding: "8px 11px", background: "#f8fbff" }}>
                     <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 30, height: 30, flex: "0 0 auto", borderRadius: 9, background: "#e5efff", color: "#075ce5", fontSize: 18 }}>↑</span>
                     <span style={{ minWidth: 0, color: "#075ce5", fontSize: 13, fontWeight: 800, overflowWrap: "anywhere" }}>{pageImageFile ? pageImageFile.name : "Choose Page photo"}</span>
-                    <input aria-label="Upload your Facebook Page profile picture" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setPageImageFile(event.target.files?.[0] || null)} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
+                    <input aria-label="Upload your store profile photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setPageImageFile(event.target.files?.[0] || null)} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
                   </span>
                   <span style={{ color: "#64748b", fontSize: 11, fontWeight: 500, lineHeight: 1.45 }}>JPG, PNG, or WEBP · maximum 5 MB. Used as your store profile photo after admin approval.</span>
                 </label>
@@ -1540,7 +1540,7 @@ export default function CommunityPage() {
           ))}
         </div>
         {filteredFeaturedPages.length === 0 && (
-          <p role="status" style={{ margin: "12px 2px", color: "#64748b", fontSize: 13 }}>No Facebook Pages found. Try another Page name, location, or category.</p>
+          <p role="status" style={{ margin: "12px 2px", color: "#64748b", fontSize: 13 }}>No Stores found. Try another Page name, location, or category.</p>
         )}
       </section>
 
@@ -1579,12 +1579,12 @@ export default function CommunityPage() {
           .community-hero { margin-top: 4px !important; padding: 34px 16px 30px !important; }
           .community-hero h1 { line-height: 1.08 !important; overflow-wrap: anywhere; }
           .community-hero p { letter-spacing: 2px !important; }
-          #featured-facebook-pages > div[aria-label="Filter Facebook Pages by category"] {
+          #featured-facebook-pages > div[aria-label="Filter Stores by category"] {
             scrollbar-width: none;
             -ms-overflow-style: none;
             padding-bottom: 8px !important;
           }
-          #featured-facebook-pages > div[aria-label="Filter Facebook Pages by category"]::-webkit-scrollbar { display: none; }
+          #featured-facebook-pages > div[aria-label="Filter Stores by category"]::-webkit-scrollbar { display: none; }
           #featured-pages-search { font-size: 13px !important; padding-left: 44px !important; padding-right: 10px !important; }
         }
         @media (max-width: 640px) {
