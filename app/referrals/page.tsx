@@ -137,7 +137,7 @@ export default function ReferralsPage() {
           <h2>Apply as a Referral Partner</h2>
           <p className="muted">Open to SOLE MARKET PH sellers who want to promote the marketplace. Admin approval is required before your referral link is activated.</p>
           <label className="referral-field">Full Name<input required minLength={2} maxLength={120} value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Your full name"/></label>
-          <label className="referral-field">Facebook / TikTok / Social Media Link<input required type="url" minLength={8} maxLength={500} value={socialUrl} onChange={e=>setSocialUrl(e.target.value)} placeholder="https://facebook.com/yourprofile"/></label>
+          <label className="referral-field">Social Media Link<input required type="url" minLength={8} maxLength={500} value={socialUrl} onChange={e=>setSocialUrl(e.target.value)} placeholder="https://your-social-profile-link"/></label>
           <label className="referral-field">How will you promote SOLE MARKET PH?<textarea required minLength={10} maxLength={2000} rows={4} value={promotionPlan} onChange={e=>setPromotionPlan(e.target.value)} placeholder="Tell us how you plan to invite sellers and promote the marketplace."/></label>
           <label className="referral-field">GCash Number for Payouts<input required minLength={8} maxLength={32} value={gcashNumber} onChange={e=>setGcashNumber(e.target.value)} placeholder="09XXXXXXXXX"/></label>
           <div className="referral-terms-card">
@@ -182,7 +182,7 @@ export default function ReferralsPage() {
               </label>
               <label className="referral-field">Activity date<input type="date" value={reportDate} max={new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Manila"})} onChange={e=>setReportDate(e.target.value)} required/></label>
               <label className="referral-field">What did you do to promote SOLE MARKET PH?<textarea rows={3} minLength={3} maxLength={2000} required value={activitySummary} onChange={e=>setActivitySummary(e.target.value)} placeholder="Posts shared, people contacted, seller inquiries, or other promotional work."/></label>
-              {reportType==="weekly_video" && <label className="referral-field">Published video link<input type="url" required value={proofUrl} onChange={e=>setProofUrl(e.target.value)} placeholder="https://tiktok.com/... or https://facebook.com/..."/></label>}
+              {reportType==="weekly_video" && <label className="referral-field">Published video link<input type="url" required value={proofUrl} onChange={e=>setProofUrl(e.target.value)} placeholder="Paste your published social media video link"/></label>}
               <button type="submit" disabled={submittingReport}>{submittingReport?"Submitting…":"Submit Activity Report"}</button>
             </form>
             <h3>Recent submissions</h3>
