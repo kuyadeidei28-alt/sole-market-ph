@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
+import SoleRoomPage from "@/app/sole-room/page";
 import { supabase } from "@/lib/supabase";
 
 const FACEBOOK_GROUP_URL = "https://www.facebook.com/share/g/19rvbpYqBp/";
@@ -1371,34 +1372,11 @@ export default function CommunityPage() {
         </a>
       </section>
 
-      <section aria-label="Sole Room Discussion" style={{ marginTop: 22, marginBottom: 8, padding: "clamp(16px, 3vw, 22px)", borderRadius: 18, border: "1px solid #dce5f2", background: "#fff", boxShadow: "0 8px 22px rgba(15, 45, 90, .05)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
-          <div aria-hidden="true" style={{ width: 46, height: 46, flex: "0 0 46px", display: "grid", placeItems: "center", borderRadius: 14, background: "#eaf2ff", color: "#0866e8", fontSize: 24 }}>☏</div>
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <p style={{ margin: "0 0 3px", color: "#0866e8", fontSize: 10, fontWeight: 900, letterSpacing: 1.8 }}>SOLE MARKET PH</p>
-            <h2 style={{ margin: 0, color: "#111827", fontSize: "clamp(20px, 4vw, 27px)", fontWeight: 950 }}>SOLE ROOM <span style={{ color: "#0866e8" }}>DISCUSSION</span></h2>
-            <p style={{ margin: "5px 0 0", color: "#64748b", fontSize: 12 }}>Talk sneakers, share tips, and connect with the community.</p>
-          </div>
-        </div>
-        <Link href="/sole-room" style={{ display: "block", marginBottom: 13, padding: "12px 15px", borderRadius: 11, background: "#0866e8", color: "#fff", textAlign: "center", textDecoration: "none", fontWeight: 850, fontSize: 13 }}>＋ Create a Discussion · Text Only</Link>
-        <div style={{ display: "grid", gap: 10 }}>
-          <article style={{ padding: 14, border: "1px solid #e3e8f0", borderRadius: 13, background: "#fbfcff" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><strong style={{ color: "#172033", fontSize: 13 }}>SoleCollectorPH</strong><span style={{ color: "#0866e8", fontSize: 11, fontWeight: 800 }}>Sneaker Talk</span></div>
-            <h3 style={{ margin: "8px 0 5px", color: "#172033", fontSize: 15 }}>Best everyday sneakers for daily use?</h3>
-            <p style={{ margin: 0, color: "#64748b", fontSize: 13, lineHeight: 1.5 }}>Ano ang mare-recommend ninyong comfy at durable na sneakers para sa araw-araw?</p>
-            <p style={{ margin: "10px 0 0", color: "#64748b", fontSize: 11 }}>♡ 24 Likes　 ·　 18 Comments</p>
-          </article>
-          <article style={{ padding: 14, border: "1px solid #e3e8f0", borderRadius: 13, background: "#fbfcff" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><strong style={{ color: "#172033", fontSize: 13 }}>KicksPH</strong><span style={{ color: "#0866e8", fontSize: 11, fontWeight: 800 }}>Legit Check</span></div>
-            <h3 style={{ margin: "8px 0 5px", color: "#172033", fontSize: 15 }}>Legit check tips for pre-loved sneakers</h3>
-            <p style={{ margin: 0, color: "#64748b", fontSize: 13, lineHeight: 1.5 }}>Ano ang unang details na chine-check ninyo bago bumili ng pre-loved pair?</p>
-            <p style={{ margin: "10px 0 0", color: "#64748b", fontSize: 11 }}>♡ 37 Likes　 ·　 26 Comments</p>
-          </article>
-        </div>
-        <Link href="/sole-room" style={{ display: "block", marginTop: 13, color: "#0866e8", textAlign: "center", textDecoration: "none", fontWeight: 850, fontSize: 13 }}>View All Discussions →</Link>
+      <section aria-label="Sole Room Discussion" style={{ marginTop: 22, marginBottom: 8 }}>
+        <SoleRoomPage embedded />
       </section>
 
-      <style>{`
+            <style>{`
         body:has(.community-page-main) {
           background: #ffffff !important;
           background-image: none !important;
