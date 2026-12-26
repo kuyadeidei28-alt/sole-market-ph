@@ -1068,6 +1068,7 @@ export default function CommunityPage() {
   const [showPageApplication, setShowPageApplication] = useState(false);
   const [pageApplication, setPageApplication] = useState({ pageName: "", pageUrl: "", category: "Footwear Store", location: "", phone: "", imageUrl: "", signerName: "", signerPosition: "", consent: false });
   const [pageApplicationBusy, setPageApplicationBusy] = useState(false);
+  const [pageImageFile, setPageImageFile] = useState<File | null>(null);
   const [pageApplicationMessage, setPageApplicationMessage] = useState("");
   const [pageApplicationError, setPageApplicationError] = useState("");
   const [pageCategory, setPageCategory] = useState("All");
@@ -1141,13 +1142,24 @@ export default function CommunityPage() {
       const { data: profile, error: profileError } = await supabase.from("profiles").select("role").eq("id", userResult.user.id).maybeSingle();
       if (profileError) throw profileError;
       if (profile?.role !== "seller") throw new Error("Only registered SOLE MARKET PH sellers can submit a Facebook Page.");
+      let uploadedImagePath: string | null = null;
+      let uploadedImageUrl: string | null = null;
+      if (pageImageFile) {
+        if (!["image/jpeg", "image/png", "image/webp"].includes(pageImageFile.type)) throw new Error("Please upload a JPG, PNG, or WEBP image.");
+        if (pageImageFile.size > 5 * 1024 * 1024) throw new Error("Profile picture must be 5 MB or smaller.");
+        const extension = pageImageFile.type === "image/png" ? "png" : pageImageFile.type === "image/webp" ? "webp" : "jpg";
+        uploadedImagePath = `${userResult.user.id}/featured-page-${crypto.randomUUID()}.${extension}`;
+        const { error: uploadError } = await supabase.storage.from("product-images").upload(uploadedImagePath, pageImageFile, { upsert: false, contentType: pageImageFile.type });
+        if (uploadError) throw uploadError;
+        uploadedImageUrl = supabase.storage.from("product-images").getPublicUrl(uploadedImagePath).data.publicUrl;
+      }
       const { error: insertError } = await supabase.from("featured_facebook_pages").insert({
         page_name: pageApplication.pageName.trim(),
         page_url: pageUrl,
         category: pageApplication.category,
         location: pageApplication.location.trim() || null,
         phone: pageApplication.phone.trim() || null,
-        image_url: pageApplication.imageUrl.trim() || null,
+        image_url: uploadedImageUrl,
         submitted_by: userResult.user.id,
         status: "pending_review",
         signer_full_name: pageApplication.signerName.trim(),
@@ -1159,12 +1171,14 @@ export default function CommunityPage() {
         is_legacy_listing: false,
       });
       if (insertError) {
+        if (uploadedImagePath) await supabase.storage.from("product-images").remove([uploadedImagePath]);
         if (insertError.code === "23505") throw new Error("This Facebook Page URL has already been submitted.");
         throw insertError;
       }
       setPageApplicationMessage("Application submitted! It is now waiting for SOLE MARKET PH admin review.");
       setPageApplication({ pageName: "", pageUrl: "", category: "Footwear Store", location: "", phone: "", imageUrl: "", signerName: "", signerPosition: "", consent: false });
       setSignatureDataUrl("");
+      setPageImageFile(null);
       setShowPageApplication(false);
     } catch (error) {
       setPageApplicationError(error instanceof Error ? error.message : "Unable to submit the application right now.");
@@ -1401,7 +1415,6 @@ export default function CommunityPage() {
                 ["pageUrl", "Facebook Page URL", "url", true],
                 ["location", "Store location", "text", false],
                 ["phone", "Contact number", "tel", false],
-                ["imageUrl", "Page logo/image URL (optional)", "url", false],
                 ["signerName", "Owner / representative full name", "text", true],
               ].map(([key, label, type, required]) => (
                 <label key={key as string} style={{ display: "grid", gap: 5, color: "#182235", fontSize: 12, fontWeight: 750 }}>
@@ -1409,6 +1422,12 @@ export default function CommunityPage() {
                   <input type={type as string} required={Boolean(required)} value={pageApplication[key as keyof typeof pageApplication] as string} onChange={(event) => setPageApplication((current) => ({ ...current, [key as string]: event.target.value }))} placeholder={label as string} style={{ width: "100%", minHeight: 42, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 9, padding: "9px 11px", color: "#111827", background: "#fff", fontSize: 13 }} />
                 </label>
               ))}
+              <label style={{ display: "grid", gap: 6, color: "#182235", fontSize: 12, fontWeight: 750 }}>
+                Upload your Facebook Page profile picture (optional)
+                <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setPageImageFile(event.target.files?.[0] || null)} style={{ width: "100%", minHeight: 42, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 9, padding: 9, color: "#111827", background: "#fff", fontSize: 12 }} />
+                <span style={{ color: "#64748b", fontSize: 11, fontWeight: 500 }}>JPG, PNG, or WEBP · maximum 5 MB. Your uploaded image will be used as the store profile picture after admin approval.</span>
+                {pageImageFile && <span style={{ color: "#166534", fontSize: 11 }}>Selected: {pageImageFile.name}</span>}
+              </label>
               <label style={{ display: "grid", gap: 5, color: "#182235", fontSize: 12, fontWeight: 750 }}>
                 Page category
                 <select value={pageApplication.category} onChange={(event) => setPageApplication((current) => ({ ...current, category: event.target.value }))} style={{ minHeight: 42, border: "1px solid #cbd5e1", borderRadius: 9, padding: "9px 11px", background: "#fff", color: "#111827" }}>
