@@ -30,20 +30,20 @@ export default function SoleRoomPage() {
     setTitle(""); setBody(""); setShowComposer(false);
   }
   return (
-    <main style={{ minHeight: "100vh", background: "#f7f9fc", color: "#111827" }}>
+    <main className="sole-room-page" style={{ minHeight: "100vh", width: "100%", overflowX: "hidden", background: "#f7f9fc", color: "#111827" }}>
       <header style={{ position: "sticky", top: 0, zIndex: 20, background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "12px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, color: "#111827", textDecoration: "none", fontWeight: 900 }}><span style={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: 12, background: "#050505", color: "#fff", fontSize: 18 }}>SM</span><span>SOLE MARKET <b style={{ color: "#0866e8" }}>PH</b></span></Link>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}><Link href="/seller" style={{ background: "#0866e8", color: "#fff", padding: "12px 15px", borderRadius: 12, fontWeight: 800, textDecoration: "none", fontSize: 13 }}>+ Post a Product</Link><AccountMenu /></div>
+        <div className="sole-room-topbar" style={{ maxWidth: 1100, margin: "0 auto", padding: "12px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+          <Link href="/" style={{ minWidth: 0, display: "flex", alignItems: "center", gap: 9, color: "#111827", textDecoration: "none", fontWeight: 900, whiteSpace: "nowrap" }}><span style={{ width: 42, height: 42, flex: "0 0 42px", display: "grid", placeItems: "center", borderRadius: 12, background: "#050505", color: "#fff", fontSize: 18 }}>SM</span><span className="sole-room-brand">SOLE MARKET <b style={{ color: "#0866e8" }}>PH</b></span></Link>
+          <div className="sole-room-actions" style={{ display: "flex", flex: "0 0 auto", alignItems: "center", gap: 8 }}><Link href="/seller" style={{ background: "#0866e8", color: "#fff", padding: "11px 13px", borderRadius: 12, fontWeight: 800, textDecoration: "none", fontSize: 12, whiteSpace: "nowrap" }}>+ Post a Product</Link><AccountMenu /></div>
         </div>
-        <nav aria-label="Main navigation" style={{ maxWidth: 1100, margin: "0 auto", padding: "0 18px 12px", display: "flex", gap: 8, overflowX: "auto" }}>
-          {[["Marketplace", "/"], ["Essentials", "/apparel"], ["Stores", "/stores"], ["Community", "/community"]].map(([label, href]) => <Link key={href} href={href} style={{ flex: "0 0 auto", padding: "11px 15px", border: "1px solid #dce2eb", borderRadius: 12, background: href === "/community" ? "#0866e8" : "#fff", color: href === "/community" ? "#fff" : "#111827", fontWeight: 800, textDecoration: "none", fontSize: 13 }}>{label}</Link>)}
+        <nav className="sole-room-nav" aria-label="Main navigation" style={{ maxWidth: 1100, margin: "0 auto", padding: "0 18px 12px", display: "flex", gap: 8, overflowX: "auto" }}>
+          {[["Marketplace", "/"], ["Essentials", "/apparel"], ["Stores", "/stores"], ["Community", "/community"]].map(([label, href]) => <Link key={href} href={href} style={{ flex: "1 0 auto", textAlign: "center", padding: "11px 13px", border: "1px solid #dce2eb", borderRadius: 12, background: href === "/community" ? "#0866e8" : "#fff", color: href === "/community" ? "#fff" : "#111827", fontWeight: 800, textDecoration: "none", fontSize: 13 }}>{label}</Link>)}
         </nav>
       </header>
-      <div style={{ maxWidth: 900, margin: "0 auto", padding: "24px 16px 60px" }}>
+      <div className="sole-room-content" style={{ width: "100%", maxWidth: 900, boxSizing: "border-box", margin: "0 auto", padding: "24px 16px 60px" }}>
         <Link href="/community" style={{ color: "#0866e8", textDecoration: "none", fontWeight: 800, fontSize: 13 }}>← Back to Community</Link>
         <section style={{ marginTop: 18, padding: "22px 20px", borderRadius: 20, background: "#fff", border: "1px solid #e0e6ef", boxShadow: "0 8px 24px rgba(15,23,42,.04)" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div className="sole-room-hero-row" style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div aria-hidden="true" style={{ width: 54, height: 54, flex: "0 0 54px", borderRadius: 16, display: "grid", placeItems: "center", color: "#0866e8", background: "#eaf2ff", fontSize: 28 }}>☏</div>
             <div><p style={{ margin: 0, color: "#0866e8", fontSize: 11, fontWeight: 900, letterSpacing: 2 }}>SOLE MARKET PH</p><h1 style={{ margin: "3px 0 2px", fontSize: "clamp(25px,5vw,36px)", fontWeight: 950, letterSpacing: "-1px" }}>SOLE ROOM <span style={{ color: "#0866e8" }}>DISCUSSION</span></h1><p style={{ margin: 0, color: "#64748b", fontSize: 13 }}>The discussion hub of SOLE MARKET PH.</p></div>
           </div>
@@ -56,8 +56,8 @@ export default function SoleRoomPage() {
           <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>Text only. Photo and file attachments are not allowed.</p>
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}><button onClick={() => setShowComposer(false)} style={{ padding: "10px 14px", border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", fontWeight: 700 }}>Cancel</button><button onClick={publish} disabled={!title.trim() || !body.trim()} style={{ padding: "10px 16px", border: 0, borderRadius: 10, background: "#0866e8", color: "#fff", fontWeight: 800, opacity: !title.trim() || !body.trim() ? .5 : 1 }}>Publish</button></div>
         </section>}
-        <div style={{ display: "flex", gap: 8, overflowX: "auto", padding: "18px 0 12px" }}>{["All Discussions", "Trending", "My Posts", "Saved"].map((v, i) => <button key={v} style={{ flex: "0 0 auto", padding: "11px 14px", border: "1px solid #dce3ed", borderRadius: 999, background: i === 0 ? "#eaf2ff" : "#fff", color: i === 0 ? "#075ce5" : "#334155", fontWeight: 800 }}>{v}</button>)}</div>
-        <div style={{ display: "flex", gap: 7, overflowX: "auto", paddingBottom: 12 }}>{categories.map((c) => <button key={c} onClick={() => setCategory(c)} style={{ flex: "0 0 auto", border: category === c ? "1px solid #0866e8" : "1px solid #d5dce6", borderRadius: 999, padding: "9px 13px", background: category === c ? "#0866e8" : "#fff", color: category === c ? "#fff" : "#172033", fontWeight: 800, fontSize: 12 }}>{c}</button>)}</div>
+        <div className="sole-room-tabs" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 8, padding: "18px 0 12px" }}>{["All Discussions", "Trending", "My Posts", "Saved"].map((v, i) => <button key={v} style={{ flex: "0 0 auto", padding: "11px 14px", border: "1px solid #dce3ed", borderRadius: 999, background: i === 0 ? "#eaf2ff" : "#fff", color: i === 0 ? "#075ce5" : "#334155", fontWeight: 800 }}>{v}</button>)}</div>
+        <div className="sole-room-categories" style={{ display: "flex", flexWrap: "wrap", gap: 7, paddingBottom: 12 }}>{categories.map((c) => <button key={c} onClick={() => setCategory(c)} style={{ flex: "0 0 auto", border: category === c ? "1px solid #0866e8" : "1px solid #d5dce6", borderRadius: 999, padding: "9px 13px", background: category === c ? "#0866e8" : "#fff", color: category === c ? "#fff" : "#172033", fontWeight: 800, fontSize: 12 }}>{c}</button>)}</div>
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search discussions..." style={{ width: "100%", boxSizing: "border-box", padding: 14, border: "1px solid #cbd5e1", borderRadius: 13, background: "#fff", fontSize: 14 }} />
         <div style={{ display: "grid", gap: 12, marginTop: 14 }}>{filtered.map((post) => <article key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}><div><b>{post.author}</b><p style={{ margin: "4px 0 0", color: "#64748b", fontSize: 11 }}>{post.time} · {post.category}</p></div><span style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span></div>
@@ -66,6 +66,27 @@ export default function SoleRoomPage() {
         </article>)}</div>
         {filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions found.</p>}
       </div>
+      <style>{`
+        .sole-room-page, .sole-room-page * { box-sizing: border-box; }
+        .sole-room-page button, .sole-room-page input, .sole-room-page textarea, .sole-room-page select { font: inherit; }
+        .sole-room-nav { scrollbar-width: none; }
+        .sole-room-nav::-webkit-scrollbar { display: none; }
+        .sole-room-tabs button { min-width: 0; white-space: normal; line-height: 1.2; }
+        @media (max-width: 600px) {
+          .sole-room-topbar { padding: 10px 12px !important; gap: 7px !important; }
+          .sole-room-brand { font-size: 14px; letter-spacing: -.35px; }
+          .sole-room-actions { gap: 6px !important; }
+          .sole-room-actions > a { padding: 10px 9px !important; font-size: 10px !important; }
+          .sole-room-nav { padding-left: 12px !important; padding-right: 12px !important; gap: 6px !important; }
+          .sole-room-nav a { padding: 10px 9px !important; font-size: 11px !important; }
+          .sole-room-content { padding: 18px 12px 44px !important; }
+          .sole-room-hero-row { gap: 10px !important; }
+          .sole-room-hero-row h1 { font-size: clamp(21px, 6vw, 28px) !important; line-height: 1.08 !important; }
+          .sole-room-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .sole-room-tabs button { padding: 10px 8px !important; font-size: 12px !important; }
+          .sole-room-categories button { padding: 8px 11px !important; font-size: 11px !important; }
+        }
+      `}</style>
     </main>
   );
 }
