@@ -1066,13 +1066,16 @@ const allFeaturedPages: FeaturedPage[] = [...featuredPages, ...masterListPages];
 export default function CommunityPage() {
   const [pageSearch, setPageSearch] = useState("");
   const [showPageApplication, setShowPageApplication] = useState(false);
-  const [pageApplication, setPageApplication] = useState({ pageName: "", pageUrl: "", category: "Footwear Store", location: "", phone: "", imageUrl: "", signerName: "", signerPosition: "", signature: "", consent: false });
+  const [pageApplication, setPageApplication] = useState({ pageName: "", pageUrl: "", category: "Footwear Store", location: "", phone: "", imageUrl: "", signerName: "", signerPosition: "", consent: false });
   const [pageApplicationBusy, setPageApplicationBusy] = useState(false);
   const [pageApplicationMessage, setPageApplicationMessage] = useState("");
   const [pageApplicationError, setPageApplicationError] = useState("");
   const [pageCategory, setPageCategory] = useState("All");
   const [isVoiceSearching, setIsVoiceSearching] = useState(false);
   const voiceRecognitionRef = useRef<VoiceSearchRecognition | null>(null);
+  const signatureCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const signatureDrawingRef = useRef(false);
+  const [signatureDataUrl, setSignatureDataUrl] = useState("");
   const [resolvedPages, setResolvedPages] = useState<Record<string, Partial<FeaturedPage>>>({});
   const [approvedPageUrls, setApprovedPageUrls] = useState<string[]>([]);
   const [resolverStatus, setResolverStatus] = useState("Loading authorized Facebook Pages…");
@@ -1126,8 +1129,8 @@ export default function CommunityPage() {
     let parsedUrl: URL;
     try { parsedUrl = new URL(pageUrl); } catch { setPageApplicationError("Please enter a valid Facebook Page URL."); return; }
     if (!/(^|\\.)facebook\\.com$/i.test(parsedUrl.hostname)) { setPageApplicationError("Please use a facebook.com Page URL."); return; }
-    if (pageApplication.signature.trim().toLocaleLowerCase() !== pageApplication.signerName.trim().toLocaleLowerCase()) {
-      setPageApplicationError("Your typed signature must match your full name.");
+    if (!signatureDataUrl) {
+      setPageApplicationError("Please draw your signature in the signature box.");
       return;
     }
     setPageApplicationBusy(true);
@@ -1148,6 +1151,7 @@ export default function CommunityPage() {
         status: "pending_review",
         signer_full_name: pageApplication.signerName.trim(),
         signer_position: pageApplication.signerPosition,
+        signature_data_url: signatureDataUrl,
         agreement_version: "facebook-page-authorization-v1",
         consented_at: new Date().toISOString(),
         authorization_confirmed: true,
@@ -1158,7 +1162,8 @@ export default function CommunityPage() {
         throw insertError;
       }
       setPageApplicationMessage("Application submitted! It is now waiting for SOLE MARKET PH admin review.");
-      setPageApplication({ pageName: "", pageUrl: "", category: "Footwear Store", location: "", phone: "", imageUrl: "", signerName: "", signerPosition: "", signature: "", consent: false });
+      setPageApplication({ pageName: "", pageUrl: "", category: "Footwear Store", location: "", phone: "", imageUrl: "", signerName: "", signerPosition: "", consent: false });
+      setSignatureDataUrl("");
       setShowPageApplication(false);
     } catch (error) {
       setPageApplicationError(error instanceof Error ? error.message : "Unable to submit the application right now.");
@@ -1398,10 +1403,55 @@ export default function CommunityPage() {
                   <option value="">Select one</option><option value="Owner">Page owner</option><option value="Authorized Representative">Authorized representative</option>
                 </select>
               </label>
-              <label style={{ display: "grid", gap: 5, color: "#182235", fontSize: 12, fontWeight: 750 }}>
-                Type your full name as electronic signature
-                <input required value={pageApplication.signature} onChange={(event) => setPageApplication((current) => ({ ...current, signature: event.target.value }))} placeholder="Must match your full name above" style={{ minHeight: 42, border: "1px solid #cbd5e1", borderRadius: 9, padding: "9px 11px", color: "#111827", background: "#fff" }} />
-              </label>
+              <div style={{ display: "grid", gap: 7 }}>
+                <label htmlFor="featured-page-drawn-signature" style={{ color: "#182235", fontSize: 12, fontWeight: 750 }}>Draw your electronic signature</label>
+                <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>Use your finger or mouse to sign inside the box. Your signature will be saved with this authorization submission.</p>
+                <canvas
+                  id="featured-page-drawn-signature"
+                  ref={signatureCanvasRef}
+                  width={900}
+                  height={240}
+                  aria-label="Draw electronic signature here"
+                  onPointerDown={(event) => {
+                    const canvas = signatureCanvasRef.current;
+                    if (!canvas) return;
+                    const rect = canvas.getBoundingClientRect();
+                    const ctx = canvas.getContext("2d");
+                    if (!ctx) return;
+                    signatureDrawingRef.current = true;
+                    canvas.setPointerCapture(event.pointerId);
+                    ctx.strokeStyle = "#111827";
+                    ctx.lineWidth = 5;
+                    ctx.lineCap = "round";
+                    ctx.lineJoin = "round";
+                    ctx.beginPath();
+                    ctx.moveTo((event.clientX - rect.left) * canvas.width / rect.width, (event.clientY - rect.top) * canvas.height / rect.height);
+                  }}
+                  onPointerMove={(event) => {
+                    const canvas = signatureCanvasRef.current;
+                    if (!canvas || !signatureDrawingRef.current) return;
+                    const rect = canvas.getBoundingClientRect();
+                    const ctx = canvas.getContext("2d");
+                    if (!ctx) return;
+                    ctx.lineTo((event.clientX - rect.left) * canvas.width / rect.width, (event.clientY - rect.top) * canvas.height / rect.height);
+                    ctx.stroke();
+                  }}
+                  onPointerUp={() => {
+                    const canvas = signatureCanvasRef.current;
+                    signatureDrawingRef.current = false;
+                    if (canvas) setSignatureDataUrl(canvas.toDataURL("image/png"));
+                  }}
+                  onPointerCancel={() => { signatureDrawingRef.current = false; }}
+                  style={{ display: "block", width: "100%", height: 120, border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", touchAction: "none" }}
+                />
+                <button type="button" onClick={() => {
+                  const canvas = signatureCanvasRef.current;
+                  const ctx = canvas?.getContext("2d");
+                  if (canvas && ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+                  setSignatureDataUrl("");
+                }} style={{ justifySelf: "start", border: "1px solid #cbd5e1", borderRadius: 8, padding: "7px 12px", background: "#fff", color: "#334155", fontSize: 11, fontWeight: 750 }}>Clear signature</button>
+                <span role="status" style={{ color: signatureDataUrl ? "#166534" : "#64748b", fontSize: 11 }}>{signatureDataUrl ? "Signature captured." : "No signature drawn yet."}</span>
+              </div>
               <div style={{ padding: 12, borderRadius: 10, background: "#f8fafc", border: "1px solid #e2e8f0", color: "#334155", fontSize: 11, lineHeight: 1.55 }}>
                 <strong>Digital Listing Authorization Agreement · Version 1</strong>
                 <p style={{ margin: "6px 0" }}>I confirm that I own this Facebook Page or have authority to represent its owner. I give SOLE MARKET PH permission to display the Page name, URL, category, location and image I provide in its Featured Facebook Pages directory, and to link visitors to the original Page.</p>
