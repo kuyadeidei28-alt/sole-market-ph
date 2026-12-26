@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
 
-type Discussion = { id: number; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string };
+type Discussion = { id: number; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string; images?: string[]; taggedSeller?: string };
 
 const initialDiscussions: Discussion[] = [];
 
@@ -16,15 +17,60 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [showComposer, setShowComposer] = useState(false);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+  const [images, setImages] = useState<File[]>([]);
+  const [sellerSearch, setSellerSearch] = useState("");
+  const [selectedSeller, setSelectedSeller] = useState<{ id: string; name: string } | null>(null);
+  const [sellerOptions, setSellerOptions] = useState<Array<{ id: string; name: string }>>([]);
+  const [sellerLoading, setSellerLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [postCategory, setPostCategory] = useState("Sneaker Talk");
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
   const [liked, setLiked] = useState<number[]>([]);
   const [publishMessage, setPublishMessage] = useState("");
   const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && post.author === "You")), [posts, category]);
-  function publish() {
+  useEffect(() => {
+    if (!showComposer || postCategory !== "Vouching" || !supabase) return;
+    let active = true;
+    setSellerLoading(true);
+    supabase.from("products").select("seller_id,seller_name").eq("status", "approved").not("seller_name", "is", null).limit(300)
+      .then(({ data }) => {
+        if (!active) return;
+        const unique = new Map<string, { id: string; name: string }>();
+        (data || []).forEach((row: any) => {
+          const name = String(row.seller_name || "").trim();
+          if (row.seller_id && name && !unique.has(row.seller_id)) unique.set(row.seller_id, { id: row.seller_id, name });
+        });
+        setSellerOptions(Array.from(unique.values()).sort((a, b) => a.name.localeCompare(b.name)));
+        setSellerLoading(false);
+      });
+    return () => { active = false; };
+  }, [showComposer, postCategory]);
+  const matchingSellers = useMemo(() => sellerOptions.filter((seller) => seller.name.toLowerCase().includes(sellerSearch.toLowerCase())).slice(0, 8), [sellerOptions, sellerSearch]);
+  async function publish() {
     if (!title.trim() || !body.trim()) { setPublishMessage("Please enter a discussion title and message."); return; }
-    setPosts((current) => [{ id: Date.now(), author: "You", category: postCategory, title: title.trim(), body: body.trim(), likes: 0, comments: 0, time: "Just now" }, ...current]);
-    setTitle(""); setBody(""); setShowComposer(false); setPublishMessage("Your discussion was added to this session.");
+    if (postCategory === "Vouching" && !selectedSeller) { setPublishMessage("Please tag the seller you want to vouch for."); return; }
+    if (postCategory !== "Legit Check" && images.length) { setPublishMessage("Photo uploads are only available for Legit Check."); return; }
+    setUploading(true); setPublishMessage("");
+    try {
+      const uploadedImages: string[] = [];
+      if (images.length) {
+        if (!supabase) throw new Error("Supabase is not configured.");
+        const { data: authData, error: authError } = await supabase.auth.getUser();
+        if (authError || !authData.user) throw new Error("Please sign in before uploading Legit Check photos.");
+        for (const file of images) {
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+          const filePath = `${authData.user.id}/sole-room/${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
+          const { error } = await supabase.storage.from("product-images").upload(filePath, file, { upsert: false, contentType: file.type });
+          if (error) throw error;
+          const { data } = supabase.storage.from("product-images").getPublicUrl(filePath);
+          uploadedImages.push(data.publicUrl);
+        }
+      }
+      setPosts((current) => [{ id: Date.now(), author: "You", category: postCategory, title: title.trim(), body: body.trim(), likes: 0, comments: 0, time: "Just now", images: uploadedImages, taggedSeller: selectedSeller?.name }, ...current]);
+      setTitle(""); setBody(""); setImages([]); setSelectedSeller(null); setSellerSearch(""); setShowComposer(false); setPublishMessage("Your discussion was added to this session.");
+    } catch (error) {
+      setPublishMessage(error instanceof Error ? error.message : "Unable to publish this discussion.");
+    } finally { setUploading(false); }
   }
   return (
     <main className="sole-room-page" style={{ minHeight: embedded ? "auto" : "100vh", width: "100%", overflowX: "hidden", background: embedded ? "transparent" : "#f7f9fc", color: "#111827" }}>
@@ -64,10 +110,28 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
               </button>)}
             </div>}
           </div>
-          <input required value={title} onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
-          <textarea required value={body} onChange={(e) => { setBody(e.target.value); setPublishMessage(""); }} maxLength={2000} rows={4} placeholder="Write your discussion... (text only)" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
-          <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>Text only. Photo and file attachments are not allowed.</p>
-          <p role="status" style={{ margin: 0, color: publishMessage.includes("added") ? "#15803d" : "#64748b", fontSize: 12 }}>{publishMessage}</p><div style={{ display: "flex", justifyContent: "flex-end" }}><button type="button" onClick={publish} disabled={!title.trim() || !body.trim()} style={{ minWidth: 150, padding: "12px 20px", border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, fontSize: 15, cursor: !title.trim() || !body.trim() ? "not-allowed" : "pointer", opacity: !title.trim() || !body.trim() ? .55 : 1 }}>Publish</button></div>
+          {postCategory === "Vouching" && <div style={{ display: "grid", gap: 7 }}>
+            <label htmlFor="sole-room-seller" style={{ fontSize: 12, fontWeight: 800, color: "#334155" }}>Tag a Seller <span style={{ color: "#dc2626" }}>*</span></label>
+            <div style={{ position: "relative" }}>
+              <span aria-hidden="true" style={{ position: "absolute", left: 13, top: 12, color: "#0866e8", fontSize: 18, fontWeight: 900 }}>@</span>
+              <input id="sole-room-seller" value={sellerSearch} onChange={(e) => { setSellerSearch(e.target.value); setSelectedSeller(null); }} placeholder="Search and tag a seller..." style={{ width: "100%", padding: "13px 14px 13px 38px", border: "1px solid #93c5fd", borderRadius: 11, fontSize: 14 }} />
+            </div>
+            {selectedSeller && <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "10px 12px", background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 10 }}><b style={{ color: "#1d4ed8", fontSize: 13 }}>@{selectedSeller.name}</b><button type="button" onClick={() => { setSelectedSeller(null); setSellerSearch(""); }} style={{ border: 0, background: "transparent", color: "#64748b", fontWeight: 800 }}>Change</button></div>}
+            {!selectedSeller && <div style={{ border: "1px solid #e2e8f0", borderRadius: 11, overflow: "hidden", background: "#fff" }}>
+              {sellerLoading ? <p style={{ margin: 0, padding: 12, color: "#64748b", fontSize: 12 }}>Loading sellers...</p> : matchingSellers.length ? matchingSellers.map((seller) => <button key={seller.id} type="button" onClick={() => { setSelectedSeller(seller); setSellerSearch(seller.name); }} style={{ width: "100%", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center", border: 0, borderBottom: "1px solid #eef2f7", background: "#fff", color: "#111827", textAlign: "left", fontWeight: 750 }}>{seller.name}<span style={{ color: "#0866e8", fontSize: 11 }}>Select</span></button>) : <p style={{ margin: 0, padding: 12, color: "#64748b", fontSize: 12 }}>{sellerOptions.length ? "No matching seller found." : "No sellers with approved listings are available yet."}</p>}
+            </div>}
+            <small style={{ color: "#64748b", fontSize: 11 }}>Select a seller from approved SOLE MARKET PH listings.</small>
+          </div>}
+          {postCategory === "Legit Check" && <div style={{ display: "grid", gap: 8 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}><label htmlFor="sole-room-photos" style={{ fontSize: 12, fontWeight: 850 }}>Upload Photos (Max 4)</label><span style={{ color: "#64748b", fontSize: 12, fontWeight: 800 }}>{images.length} / 4</span></div>
+            <input id="sole-room-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(e) => { const selected = Array.from(e.target.files || []).slice(0, 4); setImages(selected); setPublishMessage(""); }} style={{ width: "100%", padding: 11, border: "1px dashed #93c5fd", borderRadius: 11, background: "#f8fbff", fontSize: 12 }} />
+            {images.length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 7 }}>{images.map((file, index) => <div key={file.name + index} style={{ minWidth: 0 }}><img src={URL.createObjectURL(file)} alt={`Legit Check photo ${index + 1}`} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9, border: "1px solid #dbeafe" }} /><button type="button" onClick={() => setImages((current) => current.filter((_, i) => i !== index))} style={{ width: "100%", marginTop: 4, border: 0, borderRadius: 6, padding: 5, background: "#fee2e2", color: "#991b1b", fontSize: 10, fontWeight: 800 }}>Remove</button></div>)}</div>}
+            <small style={{ color: "#64748b", fontSize: 11 }}>You can upload up to 4 photos for Legit Check only. JPG, PNG or WebP.</small>
+          </div>}
+          <input required value={title} onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
+          <textarea required value={body} onChange={(e) => { setBody(e.target.value); setPublishMessage(""); }} maxLength={2000} rows={4} placeholder={postCategory === "Legit Check" ? "Describe the item and what you want checked..." : postCategory === "Vouching" ? "Share your transaction experience, feedback or vouch..." : "Write your discussion..."} style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
+          <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>{postCategory === "Legit Check" ? "Photos are allowed only for Legit Check (maximum 4)." : postCategory === "Vouching" ? "Tag the seller you are referring to. No photo attachments." : "Text only. Photo and file attachments are not allowed."}</p>
+          <p role="status" style={{ margin: 0, color: publishMessage.includes("added") ? "#15803d" : "#64748b", fontSize: 12 }}>{publishMessage}</p><div style={{ display: "flex", justifyContent: "flex-end" }}><button type="button" onClick={publish} disabled={!title.trim() || !body.trim() || uploading || (postCategory === "Vouching" && !selectedSeller)} style={{ minWidth: 150, padding: "12px 20px", border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, fontSize: 15, cursor: !title.trim() || !body.trim() ? "not-allowed" : "pointer", opacity: !title.trim() || !body.trim() ? .55 : 1 }}>{uploading ? "Uploading..." : "Publish"}</button></div>
         </section>}
         <div className="sole-room-tabs" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10, padding: "18px 0 12px" }}>
           <button onClick={() => setCategory("All")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "All" ? "#eaf2ff" : "#fff", color: category === "All" ? "#075ce5" : "#334155", fontWeight: 800 }}>All Discussions</button>
@@ -81,7 +145,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
               <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span>
             </div>
             <h2 style={{ margin: "12px 0 5px", fontSize: 17, lineHeight: 1.3 }}>{post.title}</h2>
-            <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>
+            <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <p style={{ margin: "8px 0 0", color: "#1d4ed8", fontWeight: 800, fontSize: 13 }}>@{post.taggedSeller}</p>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <img key={url} src={url} alt={`Discussion attachment ${index + 1}`} style={{ width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} />)}</div> : null}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 18, marginTop: 14, borderTop: "1px solid #eef1f5", paddingTop: 11 }}>
               <button type="button" onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ border: 0, background: "transparent", color: liked.includes(post.id) ? "#0866e8" : "#475569", fontWeight: 800, cursor: "pointer" }}>♡ {post.likes + (liked.includes(post.id) ? 1 : 0)} Like</button>
               <span style={{ color: "#64748b", fontSize: 13 }}>◌ {post.comments} Comments</span>
