@@ -1167,48 +1167,6 @@ export default function CommunityPage() {
     }
   }
 
-  async function submitFacebookPageApplication(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setPageApplicationError("");
-    setPageApplicationMessage("");
-    if (!supabase) { setPageApplicationError("Connection unavailable. Please try again."); return; }
-    if (!pageAgreementAccepted) { setPageApplicationError("Please accept the authorization agreement."); return; }
-    setPageApplicationBusy(true);
-    try {
-      const { data: authData, error: authError } = await supabase.auth.getUser();
-      if (authError || !authData.user) throw new Error("Please log in to your SOLE MARKET PH seller account first.");
-      const { data: profile, error: profileError } = await supabase.from("profiles").select("role").eq("id", authData.user.id).maybeSingle();
-      if (profileError) throw profileError;
-      if (profile?.role !== "seller") throw new Error("Only registered SOLE MARKET PH seller accounts can submit a Featured Page.");
-      const normalizedUrl = pageApplication.pageUrl.trim();
-      if (!/^https?:\/\/(www\.)?facebook\.com\//i.test(normalizedUrl)) throw new Error("Please enter a valid Facebook Page URL.");
-      const { error } = await supabase.from("featured_facebook_pages").insert({
-        page_name: pageApplication.pageName.trim(),
-        page_url: normalizedUrl,
-        category: pageApplication.category,
-        location: pageApplication.location.trim() || null,
-        phone: pageApplication.phone.trim() || null,
-        image_url: pageApplication.imageUrl.trim() || null,
-        submitted_by: authData.user.id,
-        status: "pending_review",
-        signer_full_name: pageApplication.signerName.trim(),
-        signer_position: pageApplication.signerPosition,
-        agreement_version: "SM-FB-PAGE-AUTH-1.0",
-        consented_at: new Date().toISOString(),
-        authorization_confirmed: true,
-        is_legacy_listing: false,
-      });
-      if (error) throw error;
-      setPageApplicationMessage("Application submitted. It is now pending admin review; it will appear publicly only after approval.");
-      setPageApplication({ pageName: "", pageUrl: "", category: "Footwear Store", location: "", phone: "", imageUrl: "", signerName: "", signerPosition: "Owner" });
-      setPageAgreementAccepted(false);
-    } catch (error) {
-      setPageApplicationError(error instanceof Error ? error.message : "Unable to submit application.");
-    } finally {
-      setPageApplicationBusy(false);
-    }
-  }
-
   const displayedFeaturedPages = useMemo(() => {
     const publicDetailsByName: Record<string, Partial<FeaturedPage>> = {
       "Kicks 'N Things | Carmona": { location: "Mabuhay, Carmona, Cavite", phone: "0976 486 9640" },
