@@ -1187,7 +1187,7 @@ export default function CommunityPage() {
       if (profileError) throw profileError;
       if (profile?.role !== "seller") throw new Error("Only registered SOLE MARKET PH seller accounts can submit a Featured Page.");
       const normalizedUrl = pageApplication.pageUrl.trim();
-      if (!/^https?:\\/\\/(www\\.)?facebook\\.com\\//i.test(normalizedUrl)) throw new Error("Please enter a valid Facebook Page URL.");
+      if (!/^https?:\/\/(www\.)?facebook\.com\//i.test(normalizedUrl)) throw new Error("Please enter a valid Facebook Page URL.");
       const { error } = await supabase.from("featured_facebook_pages").insert({
         page_name: pageApplication.pageName.trim(),
         page_url: normalizedUrl,
