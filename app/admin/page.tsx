@@ -67,6 +67,10 @@ export default function AdminDashboard() {
   const [products, setProducts] = useState<Product[]>([]);
   type BulkSupplierApplication = { id:string; applicant_id:string; contact_person:string; mobile_number:string; email:string; business_type:string; registration_type:string; business_address:string; description:string; facebook_url:string|null; instagram_url:string|null; other_store_url:string|null; status:string; created_at:string };
   const [bulkSupplierApplications, setBulkSupplierApplications] = useState<BulkSupplierApplication[]>([]);
+  type FeaturedFacebookApplication = { id: string; page_name: string; page_url: string; category: string; location: string | null; phone: string | null; image_url: string | null; signer_full_name: string | null; signer_position: string | null; agreement_version: string | null; consented_at: string | null; status: string; created_at: string; };
+  const [featuredFacebookApplications, setFeaturedFacebookApplications] = useState<FeaturedFacebookApplication[]>([]);
+  const [featuredPageReviewBusy, setFeaturedPageReviewBusy] = useState("");
+
   const [supplierReviewBusy, setSupplierReviewBusy] = useState("");
 
   const [overview, setOverview] = useState({ members: 0, sellers: 0, listings: 0, verifiedSellers: 0 });
@@ -113,6 +117,17 @@ export default function AdminDashboard() {
 
       setAdminCheckMessage("");
       setIsAdmin(true);
+      const { data: featuredPageRows, error: featuredPageError } = await client
+        .from("featured_facebook_pages")
+        .select("id,page_name,page_url,category,location,phone,image_url,signer_full_name,signer_position,agreement_version,consented_at,status,created_at")
+        .in("status", ["pending_review", "pending_authorization"])
+        .order("created_at", { ascending: true });
+      if (featuredPageError) {
+        setError("Featured Facebook Page queue unavailable: " + featuredPageError.message);
+      } else {
+        setFeaturedFacebookApplications((featuredPageRows || []) as FeaturedFacebookApplication[]);
+      }
+
       // Load supplier applications after the first dashboard render.
       void (async () => { try { const { data, error } = await client.from("bulk_supplier_applications").select("*").order("created_at", { ascending: false }); if (!error) setBulkSupplierApplications((data || []) as BulkSupplierApplication[]); } catch { /* keep dashboard available if this secondary request fails */ } })();
 
@@ -569,6 +584,42 @@ export default function AdminDashboard() {
           <div style={styles.stat}><p>Active Subscriptions</p><h2>{active.length}</h2></div>
           <div style={styles.stat}><p>Total Payments</p><h2>{payments.length}</h2></div>
           <div style={styles.stat}><p>Pending Products</p><h2>{products.length}</h2></div>
+        </section>
+
+        {/* FEATURED FACEBOOK PAGE AUTHORIZATION */}
+        <section id="featured-facebook-page-approvals" className="dashboard-panel" style={styles.card}>
+          <div style={styles.sectionHeader}>
+            <div><h2>Featured Facebook Page Applications</h2><p style={styles.muted}>Review owner authorization before a Page appears in the public directory.</p></div>
+            <span style={styles.pendingBadge}>{featuredFacebookApplications.filter((row) => row.status === "pending_review").length} Pending</span>
+          </div>
+          {featuredFacebookApplications.length === 0 ? <p style={styles.muted}>No Facebook Page applications awaiting review.</p> : featuredFacebookApplications.map((application) => <div key={application.id} style={{ ...styles.item, marginBottom: 12 }}>
+            <h3 style={styles.productTitle}>{application.page_name}</h3>
+            <p><strong>Page URL:</strong> <a href={application.page_url} target="_blank" rel="noreferrer">Open Facebook Page</a></p>
+            <p><strong>Category:</strong> {application.category}</p>
+            <p><strong>Location:</strong> {application.location || "—"}</p>
+            <p><strong>Contact:</strong> {application.phone || "—"}</p>
+            <p><strong>Signed by:</strong> {application.signer_full_name || "Not provided"} ({application.signer_position || "—"})</p>
+            <p><strong>Agreement:</strong> {application.agreement_version || "—"}</p>
+            <p><strong>Consent date:</strong> {application.consented_at ? new Date(application.consented_at).toLocaleString("en-PH") : "Legacy listing — owner authorization still required"}</p>
+            <p><strong>Status:</strong> {application.status.replaceAll("_", " ").toUpperCase()}</p>
+            {application.status === "pending_review" && <div style={styles.actions}>
+              <button style={styles.approve} disabled={featuredPageReviewBusy !== ""} onClick={async () => {
+                setFeaturedPageReviewBusy(application.id); setError(""); setMessage("");
+                const { data: auth } = await supabase!.auth.getUser();
+                const { error } = await supabase!.from("featured_facebook_pages").update({ status: "approved", reviewed_by: auth.user?.id, reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", application.id).eq("status", "pending_review");
+                if (error) setError(error.message); else { setFeaturedFacebookApplications((rows) => rows.filter((row) => row.id !== application.id)); setMessage("Facebook Page approved and now eligible for public display."); }
+                setFeaturedPageReviewBusy("");
+              }}>{featuredPageReviewBusy === application.id ? "Processing..." : "Approve Page"}</button>
+              <button style={styles.reject} disabled={featuredPageReviewBusy !== ""} onClick={async () => {
+                const reason = window.prompt("Reason for rejecting this Facebook Page application:"); if (reason === null) return;
+                setFeaturedPageReviewBusy(application.id); setError(""); setMessage("");
+                const { data: auth } = await supabase!.auth.getUser();
+                const { error } = await supabase!.from("featured_facebook_pages").update({ status: "rejected", admin_note: reason.trim() || "Does not meet directory requirements.", reviewed_by: auth.user?.id, reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", application.id).eq("status", "pending_review");
+                if (error) setError(error.message); else { setFeaturedFacebookApplications((rows) => rows.filter((row) => row.id !== application.id)); setMessage("Facebook Page application rejected."); }
+                setFeaturedPageReviewBusy("");
+              }}>Reject Page</button>
+            </div>}
+          </div>)}
         </section>
 
         {/* PRODUCT APPROVAL */}
