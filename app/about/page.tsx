@@ -13,7 +13,7 @@ export default function AboutPage() {
           </Link>
           <nav className="main-nav" aria-label="Main navigation">
             <Link href="/">Marketplace</Link>
-<Link href="/stores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 5 4h14l2 6M4 10v10h16V10M3 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg><span>Stores</span></Link>
+<Link href="/stores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 6.5L8 16l2.5-6.5L16 8Z"/></svg><span>Discovery</span></Link>
                         <Link href="/community">Community</Link>
             <Link className="nav-active" href="/about">About Us</Link>
           </nav>
