@@ -1323,7 +1323,7 @@ export default function CommunityPage() {
             type="search"
             value={pageSearch}
             onChange={(event) => setPageSearch(event.target.value)}
-            placeholder="Search Facebook page, location, or category..."
+            placeholder="Search Facebook pages or locations..."
             style={{ width: "100%", height: 52, boxSizing: "border-box", border: "1px solid #b8c4d8", borderRadius: 14, padding: "0 16px 0 48px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
           />
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style={{ position: "absolute", left: 15, color: "#182235" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>
@@ -1444,6 +1444,21 @@ export default function CommunityPage() {
         }
 
         .community-featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        #featured-facebook-pages { scroll-margin-top: 92px; min-width: 0; }
+        #featured-pages-search { min-width: 0; max-width: 100%; }
+        #featured-pages-search::placeholder { color: #7b8492; opacity: 1; }
+        @media (max-width: 640px) {
+          .community-hero { margin-top: 4px !important; padding: 34px 16px 30px !important; }
+          .community-hero h1 { line-height: 1.08 !important; overflow-wrap: anywhere; }
+          .community-hero p { letter-spacing: 2px !important; }
+          #featured-facebook-pages > div[aria-label="Filter Facebook Pages by category"] {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-bottom: 8px !important;
+          }
+          #featured-facebook-pages > div[aria-label="Filter Facebook Pages by category"]::-webkit-scrollbar { display: none; }
+          #featured-pages-search { font-size: 13px !important; padding-left: 44px !important; padding-right: 10px !important; }
+        }
         @media (max-width: 640px) {
           .community-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
           .community-featured-grid article { min-height: 226px !important; padding: 11px 6px 8px !important; border-radius: 15px !important; }
