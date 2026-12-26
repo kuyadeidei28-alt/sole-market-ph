@@ -1076,6 +1076,12 @@ export default function CommunityPage() {
   const [resolvedPages, setResolvedPages] = useState<Record<string, Partial<FeaturedPage>>>({});
   const [approvedPageUrls, setApprovedPageUrls] = useState<string[]>([]);
   const [resolverStatus, setResolverStatus] = useState("Loading authorized Facebook Pages…");
+  const [showPageApplication, setShowPageApplication] = useState(false);
+  const [pageApplication, setPageApplication] = useState({ pageName: "", pageUrl: "", category: "Footwear Store", location: "", phone: "", imageUrl: "", signerName: "", signerPosition: "Owner" });
+  const [pageAgreementAccepted, setPageAgreementAccepted] = useState(false);
+  const [pageApplicationBusy, setPageApplicationBusy] = useState(false);
+  const [pageApplicationMessage, setPageApplicationMessage] = useState("");
+  const [pageApplicationError, setPageApplicationError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -1162,6 +1168,48 @@ export default function CommunityPage() {
       setShowPageApplication(false);
     } catch (error) {
       setPageApplicationError(error instanceof Error ? error.message : "Unable to submit the application right now.");
+    } finally {
+      setPageApplicationBusy(false);
+    }
+  }
+
+  async function submitFacebookPageApplication(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPageApplicationError("");
+    setPageApplicationMessage("");
+    if (!supabase) { setPageApplicationError("Connection unavailable. Please try again."); return; }
+    if (!pageAgreementAccepted) { setPageApplicationError("Please accept the authorization agreement."); return; }
+    setPageApplicationBusy(true);
+    try {
+      const { data: authData, error: authError } = await supabase.auth.getUser();
+      if (authError || !authData.user) throw new Error("Please log in to your SOLE MARKET PH seller account first.");
+      const { data: profile, error: profileError } = await supabase.from("profiles").select("role").eq("id", authData.user.id).maybeSingle();
+      if (profileError) throw profileError;
+      if (profile?.role !== "seller") throw new Error("Only registered SOLE MARKET PH seller accounts can submit a Featured Page.");
+      const normalizedUrl = pageApplication.pageUrl.trim();
+      if (!/^https?:\\/\\/(www\\.)?facebook\\.com\\//i.test(normalizedUrl)) throw new Error("Please enter a valid Facebook Page URL.");
+      const { error } = await supabase.from("featured_facebook_pages").insert({
+        page_name: pageApplication.pageName.trim(),
+        page_url: normalizedUrl,
+        category: pageApplication.category,
+        location: pageApplication.location.trim() || null,
+        phone: pageApplication.phone.trim() || null,
+        image_url: pageApplication.imageUrl.trim() || null,
+        submitted_by: authData.user.id,
+        status: "pending_review",
+        signer_full_name: pageApplication.signerName.trim(),
+        signer_position: pageApplication.signerPosition,
+        agreement_version: "SM-FB-PAGE-AUTH-1.0",
+        consented_at: new Date().toISOString(),
+        authorization_confirmed: true,
+        is_legacy_listing: false,
+      });
+      if (error) throw error;
+      setPageApplicationMessage("Application submitted. It is now pending admin review; it will appear publicly only after approval.");
+      setPageApplication({ pageName: "", pageUrl: "", category: "Footwear Store", location: "", phone: "", imageUrl: "", signerName: "", signerPosition: "Owner" });
+      setPageAgreementAccepted(false);
+    } catch (error) {
+      setPageApplicationError(error instanceof Error ? error.message : "Unable to submit application.");
     } finally {
       setPageApplicationBusy(false);
     }
@@ -1417,6 +1465,48 @@ export default function CommunityPage() {
           )}
           {pageApplicationMessage && <p role="status" style={{ color: "#166534", fontSize: 12, margin: "8px 2px" }}>{pageApplicationMessage}</p>}
           {pageApplicationError && !showPageApplication && <p role="alert" style={{ color: "#b91c1c", fontSize: 12, margin: "8px 2px" }}>{pageApplicationError}</p>}
+        </div>
+        <div style={{ margin: "8px 0 14px" }}>
+          <button type="button" onClick={() => { setShowPageApplication((open) => !open); setPageApplicationMessage(""); setPageApplicationError(""); }} style={{ width: "100%", minHeight: 48, border: 0, borderRadius: 12, background: "#075ce5", color: "#fff", fontSize: 14, fontWeight: 850, cursor: "pointer" }}>
+            {showPageApplication ? "Close Application Form" : "+ SUBMIT YOUR FACEBOOK PAGE"}
+          </button>
+          {showPageApplication && <form onSubmit={submitFacebookPageApplication} style={{ marginTop: 12, padding: 16, border: "1px solid #dbe3ee", borderRadius: 16, background: "#fff", display: "grid", gap: 11 }}>
+            <h3 style={{ margin: 0, color: "#111827", fontSize: 19 }}>Featured Facebook Page Application</h3>
+            <p style={{ margin: 0, color: "#64748b", fontSize: 13 }}>For registered SOLE MARKET PH sellers. Complete the details and authorize us to display your Page information in the directory.</p>
+            {[
+              ["pageName", "Facebook Page name", "text", true],
+              ["pageUrl", "Facebook Page URL", "url", true],
+              ["location", "Store location", "text", false],
+              ["phone", "Contact number", "tel", false],
+              ["imageUrl", "Page profile picture URL (optional)", "url", false],
+              ["signerName", "Your complete legal name", "text", true],
+            ].map(([key,label,type,required]) => <label key={String(key)} style={{ display: "grid", gap: 5, color: "#263244", fontSize: 13, fontWeight: 700 }}>
+              {String(label)}
+              <input required={Boolean(required)} type={String(type)} value={pageApplication[key as keyof typeof pageApplication]} onChange={(event) => setPageApplication((current) => ({ ...current, [key]: event.target.value }))} style={{ width: "100%", boxSizing: "border-box", minHeight: 43, padding: "9px 11px", border: "1px solid #cbd5e1", borderRadius: 9, color: "#111827", background: "#fff" }} />
+            </label>)}
+            <label style={{ display: "grid", gap: 5, color: "#263244", fontSize: 13, fontWeight: 700 }}>Page category
+              <select value={pageApplication.category} onChange={(event) => setPageApplication((current) => ({ ...current, category: event.target.value }))} style={{ minHeight: 43, border: "1px solid #cbd5e1", borderRadius: 9, padding: 8, background: "#fff", color: "#111827" }}>
+                {["Footwear Store", "Footwear & Apparel", "Apparel", "Sneaker Reseller"].map((item) => <option key={item}>{item}</option>)}
+              </select>
+            </label>
+            <label style={{ display: "grid", gap: 5, color: "#263244", fontSize: 13, fontWeight: 700 }}>Your relationship to the Page
+              <select value={pageApplication.signerPosition} onChange={(event) => setPageApplication((current) => ({ ...current, signerPosition: event.target.value }))} style={{ minHeight: 43, border: "1px solid #cbd5e1", borderRadius: 9, padding: 8, background: "#fff", color: "#111827" }}>
+                <option>Owner</option><option>Authorized Representative</option>
+              </select>
+            </label>
+            <div style={{ padding: 12, borderRadius: 10, background: "#f8fafc", color: "#334155", fontSize: 12, lineHeight: 1.55 }}>
+              <strong>Digital Listing Authorization Agreement — Version 1.0</strong>
+              <p style={{ margin: "6px 0" }}>I confirm that I own this Facebook Page or am authorized by its owner to submit it. I give SOLE MARKET PH permission to display the Page name, URL, category, location, contact details, and image I provide in its Featured Facebook Pages directory, and to link visitors to the original Page. This permission is non-exclusive and does not transfer ownership or intellectual-property rights.</p>
+              <p style={{ margin: "6px 0 0" }}>I understand SOLE MARKET PH will not access, log in to, post on, message from, change settings of, or control my Facebook Page. No password, OTP, or Facebook login is requested. I may request removal of the listing.</p>
+            </div>
+            <label style={{ display: "flex", gap: 9, alignItems: "flex-start", color: "#263244", fontSize: 12, lineHeight: 1.5 }}>
+              <input type="checkbox" checked={pageAgreementAccepted} onChange={(event) => setPageAgreementAccepted(event.target.checked)} style={{ marginTop: 3 }} />
+              I have read and agree to this authorization. I confirm that the information is accurate and that I have authority to grant this permission.
+            </label>
+            {pageApplicationError && <p role="alert" style={{ margin: 0, color: "#b91c1c", fontSize: 13 }}>{pageApplicationError}</p>}
+            {pageApplicationMessage && <p role="status" style={{ margin: 0, color: "#047857", fontSize: 13 }}>{pageApplicationMessage}</p>}
+            <button type="submit" disabled={pageApplicationBusy || !pageAgreementAccepted} style={{ minHeight: 45, border: 0, borderRadius: 10, background: pageApplicationBusy || !pageAgreementAccepted ? "#94a3b8" : "#075ce5", color: "#fff", fontWeight: 800, cursor: pageApplicationBusy || !pageAgreementAccepted ? "not-allowed" : "pointer" }}>{pageApplicationBusy ? "Submitting..." : "Submit for Admin Review"}</button>
+          </form>}
         </div>
         <p aria-live="polite" style={{ margin: "2px 2px 12px", color: "#64748b", fontSize: 11 }}>{resolverStatus}</p>
         <div className="community-featured-grid">
