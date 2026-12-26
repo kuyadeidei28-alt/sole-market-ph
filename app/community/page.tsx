@@ -1085,7 +1085,7 @@ export default function CommunityPage() {
     let cancelled = false;
     const loadApprovedPages = async () => {
       if (!supabase) {
-        setResolverStatus("Facebook Pages directory is temporarily unavailable.");
+        setResolverStatus("Pages directory is temporarily unavailable.");
         return;
       }
       const { data, error } = await supabase
@@ -1115,7 +1115,7 @@ export default function CommunityPage() {
       }
       setResolvedPages(next);
       setApprovedPageUrls(approved.map((item) => item.page_url));
-      setResolverStatus(`${approved.length} authorized Facebook Pages available.`);
+      setResolverStatus(`${approved.length} authorized Pages available.`);
     };
     void loadApprovedPages();
     return () => { cancelled = true; };
@@ -1128,7 +1128,7 @@ export default function CommunityPage() {
     if (!supabase) { setPageApplicationError("The application service is temporarily unavailable."); return; }
     const pageUrl = pageApplication.pageUrl.trim();
     let parsedUrl: URL;
-    try { parsedUrl = new URL(pageUrl); } catch { setPageApplicationError("Please enter a valid Facebook Page URL."); return; }
+    try { parsedUrl = new URL(pageUrl); } catch { setPageApplicationError("Please enter a valid Page URL."); return; }
     const pageHostname = parsedUrl.hostname.toLowerCase();
     if (pageHostname !== "facebook.com" && !pageHostname.endsWith(".facebook.com")) { setPageApplicationError("Please use a facebook.com Page URL."); return; }
     if (!signatureDataUrl) {
@@ -1172,7 +1172,7 @@ export default function CommunityPage() {
       });
       if (insertError) {
         if (uploadedImagePath) await supabase.storage.from("product-images").remove([uploadedImagePath]);
-        if (insertError.code === "23505") throw new Error("This Facebook Page URL has already been submitted.");
+        if (insertError.code === "23505") throw new Error("This Page URL has already been submitted.");
         throw insertError;
       }
       setPageApplicationMessage("Application submitted! It is now waiting for SOLE MARKET PH admin review.");
@@ -1390,7 +1390,7 @@ export default function CommunityPage() {
             type="search"
             value={pageSearch}
             onChange={(event) => setPageSearch(event.target.value)}
-            placeholder="Search Facebook pages or locations..."
+            placeholder="Search pages or locations..."
             style={{ width: "100%", height: 52, boxSizing: "border-box", border: "1px solid #b8c4d8", borderRadius: 14, padding: "0 16px 0 48px", background: "#fff", color: "#111827", fontSize: 14, outlineOffset: 2 }}
           />
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style={{ position: "absolute", left: 15, color: "#182235" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>
@@ -1412,7 +1412,7 @@ export default function CommunityPage() {
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 7 }}>
                   <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 38, height: 38, borderRadius: 12, background: "#eaf2ff", color: "#075ce5", fontSize: 20, fontWeight: 900 }}>f</span>
                   <div>
-                    <h3 style={{ margin: 0, color: "#101b35", fontSize: 19, fontWeight: 850, letterSpacing: "-.35px" }}>Facebook Page Application</h3>
+                    <h3 style={{ margin: 0, color: "#101b35", fontSize: 19, fontWeight: 850, letterSpacing: "-.35px" }}>Page Application</h3>
                     <p style={{ margin: "3px 0 0", color: "#64748b", fontSize: 12, lineHeight: 1.45 }}>Submit your store details for directory review.</p>
                   </div>
                 </div>
@@ -1420,8 +1420,8 @@ export default function CommunityPage() {
               </div>
               <div className="featured-page-form-top">
                 <label style={{ display: "grid", alignContent: "start", gap: 6, color: "#182235", fontSize: 12, fontWeight: 800 }}>
-                  Facebook Page name <span style={{ color: "#e11d48", display: "inline" }}>*</span>
-                  <input type="text" required value={pageApplication.pageName} onChange={(event) => setPageApplication((current) => ({ ...current, pageName: event.target.value }))} placeholder="Enter Facebook Page name" style={{ width: "100%", minHeight: 46, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 11, padding: "10px 13px", color: "#111827", background: "#fff", fontSize: 14 }} />
+                  Page name <span style={{ color: "#e11d48", display: "inline" }}>*</span>
+                  <input type="text" required value={pageApplication.pageName} onChange={(event) => setPageApplication((current) => ({ ...current, pageName: event.target.value }))} placeholder="Enter Page name" style={{ width: "100%", minHeight: 46, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 11, padding: "10px 13px", color: "#111827", background: "#fff", fontSize: 14 }} />
                 </label>
                 <label style={{ display: "grid", alignContent: "start", gap: 6, color: "#182235", fontSize: 12, fontWeight: 800 }}>
                   Upload your Page photo <span style={{ color: "#64748b", fontWeight: 600 }}>(optional)</span>
@@ -1434,7 +1434,7 @@ export default function CommunityPage() {
                 </label>
               </div>
               {[
-                ["pageUrl", "Facebook Page URL", "url", true],
+                ["pageUrl", "Page URL", "url", true],
                 ["location", "Store location", "text", false],
                 ["phone", "Contact number", "tel", false],
                 ["signerName", "Owner / representative full name", "text", true],
@@ -1507,7 +1507,7 @@ export default function CommunityPage() {
               </div>
               <div style={{ padding: 12, borderRadius: 10, background: "#f8fafc", border: "1px solid #e2e8f0", color: "#334155", fontSize: 11, lineHeight: 1.55 }}>
                 <strong>Digital Listing Authorization Agreement · Version 1</strong>
-                <p style={{ margin: "6px 0" }}>I confirm that I own this Facebook Page or have authority to represent its owner. I give SOLE MARKET PH permission to display the Page name, URL, category, location and image I provide in its Featured Facebook Pages directory, and to link visitors to the original Page.</p>
+                <p style={{ margin: "6px 0" }}>I confirm that I own this Facebook Page or have authority to represent its owner. I give SOLE MARKET PH permission to display the Page name, URL, category, location and image I provide in its Featured Pages directory, and to link visitors to the original Page.</p>
                 <p style={{ margin: 0 }}>This permission does not transfer ownership or grant SOLE MARKET PH access to my Facebook account or Page. SOLE MARKET PH will not request passwords or OTPs, or post, message, change settings, manage followers, or control the Page. I may request removal of this listing.</p>
               </div>
               <label style={{ display: "flex", alignItems: "flex-start", gap: 9, color: "#182235", fontSize: 12, lineHeight: 1.45 }}>
