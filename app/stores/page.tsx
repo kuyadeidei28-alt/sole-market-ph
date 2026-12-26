@@ -1562,9 +1562,15 @@ export default function CommunityPage() {
               <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 999, padding: "5px 8px", background: "#fff0a8", color: "#111827", fontSize: 10, lineHeight: 1.2, fontWeight: 850, minHeight: 22, maxWidth: "100%", boxSizing: "border-box" }}>{page.category && page.category !== "Facebook Page" ? page.category : "Footwear Store"}</span>
               <p style={{ color: "#374151", fontSize: 11, lineHeight: 1.3, margin: "8px 0 3px", minHeight: 15, overflowWrap: "anywhere" }}>{page.location && !/pending/i.test(page.location) ? "⌖ " + page.location : "⌖ No public location"}</p>
               <p style={{ color: "#374151", fontSize: 11, lineHeight: 1.3, margin: "2px 0 10px", minHeight: 15, overflowWrap: "anywhere" }}>{page.phone ? "☎ " + page.phone : "☎ No public number"}</p>
-              <a href={page.url} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, width: "100%", marginTop: "auto", boxSizing: "border-box", border: "1px solid #0866e8", borderRadius: 10, background: "#0866e8", color: "#fff", padding: "9px 5px", fontSize: 11, lineHeight: 1.2, fontWeight: 850, textDecoration: "none", whiteSpace: "nowrap" }}>
-                View Store ↗
-              </a>
+              <div style={{ width: "100%", display: "grid", gap: 7, marginTop: "auto" }}>
+                <a href={page.url} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, width: "100%", boxSizing: "border-box", border: "1px solid #0866e8", borderRadius: 10, background: "#0866e8", color: "#fff", padding: "9px 5px", fontSize: 11, lineHeight: 1.2, fontWeight: 850, textDecoration: "none", whiteSpace: "nowrap" }}>
+                  View Store ↗
+                </a>
+                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([page.name, page.location].filter(Boolean).join(", ") || page.name)}`} target="_blank" rel="noopener noreferrer" aria-label={`View ${page.name} on map`} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, width: "100%", boxSizing: "border-box", border: "1px solid #0866e8", borderRadius: 10, background: "#fff", color: "#075ce5", padding: "8px 5px", fontSize: 11, lineHeight: 1.2, fontWeight: 850, textDecoration: "none", whiteSpace: "nowrap" }}>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
+                  Map View
+                </a>
+              </div>
             </article>
           ))}
         </div>
