@@ -1407,27 +1407,43 @@ export default function CommunityPage() {
             + SUBMIT YOUR FACEBOOK PAGE
           </button>
           {showPageApplication && (
-            <form onSubmit={submitFacebookPageApplication} style={{ marginTop: 12, padding: 16, border: "1px solid #dbe3ee", borderRadius: 16, background: "#fff", display: "grid", gap: 11 }}>
-              <h3 style={{ margin: 0, color: "#111827", fontSize: 18 }}>Facebook Page Application</h3>
-              <p style={{ margin: 0, color: "#64748b", fontSize: 12, lineHeight: 1.5 }}>For registered SOLE MARKET PH sellers who own or are authorized to represent the Facebook Page.</p>
+            <form onSubmit={submitFacebookPageApplication} className="featured-page-application-form" style={{ marginTop: 14, padding: 20, border: "1px solid #dbe5f2", borderRadius: 20, background: "linear-gradient(180deg, #ffffff 0%, #fbfdff 100%)", display: "grid", gap: 15, boxShadow: "0 12px 30px rgba(15, 43, 90, .07)" }}>
+              <div style={{ padding: "4px 0 13px", borderBottom: "1px solid #e8edf5" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 7 }}>
+                  <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 38, height: 38, borderRadius: 12, background: "#eaf2ff", color: "#075ce5", fontSize: 20, fontWeight: 900 }}>f</span>
+                  <div>
+                    <h3 style={{ margin: 0, color: "#101b35", fontSize: 19, fontWeight: 850, letterSpacing: "-.35px" }}>Facebook Page Application</h3>
+                    <p style={{ margin: "3px 0 0", color: "#64748b", fontSize: 12, lineHeight: 1.45 }}>Submit your store details for directory review.</p>
+                  </div>
+                </div>
+                <p style={{ margin: "8px 0 0", color: "#64748b", fontSize: 12, lineHeight: 1.55 }}>For registered SOLE MARKET PH sellers who own or are authorized to represent the Facebook Page.</p>
+              </div>
+              <div className="featured-page-form-top">
+                <label style={{ display: "grid", alignContent: "start", gap: 6, color: "#182235", fontSize: 12, fontWeight: 800 }}>
+                  Facebook Page name <span style={{ color: "#e11d48", display: "inline" }}>*</span>
+                  <input type="text" required value={pageApplication.pageName} onChange={(event) => setPageApplication((current) => ({ ...current, pageName: event.target.value }))} placeholder="Enter Facebook Page name" style={{ width: "100%", minHeight: 46, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 11, padding: "10px 13px", color: "#111827", background: "#fff", fontSize: 14 }} />
+                </label>
+                <label style={{ display: "grid", alignContent: "start", gap: 6, color: "#182235", fontSize: 12, fontWeight: 800 }}>
+                  Upload your Page photo <span style={{ color: "#64748b", fontWeight: 600 }}>(optional)</span>
+                  <span style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 46, boxSizing: "border-box", border: "1px dashed #9bb8e8", borderRadius: 11, padding: "8px 11px", background: "#f8fbff" }}>
+                    <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 30, height: 30, flex: "0 0 auto", borderRadius: 9, background: "#e5efff", color: "#075ce5", fontSize: 18 }}>↑</span>
+                    <span style={{ minWidth: 0, color: "#075ce5", fontSize: 13, fontWeight: 800, overflowWrap: "anywhere" }}>{pageImageFile ? pageImageFile.name : "Choose Page photo"}</span>
+                    <input aria-label="Upload your Facebook Page profile picture" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setPageImageFile(event.target.files?.[0] || null)} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
+                  </span>
+                  <span style={{ color: "#64748b", fontSize: 11, fontWeight: 500, lineHeight: 1.45 }}>JPG, PNG, or WEBP · maximum 5 MB. Used as your store profile photo after admin approval.</span>
+                </label>
+              </div>
               {[
-                ["pageName", "Facebook Page name", "text", true],
                 ["pageUrl", "Facebook Page URL", "url", true],
                 ["location", "Store location", "text", false],
                 ["phone", "Contact number", "tel", false],
                 ["signerName", "Owner / representative full name", "text", true],
               ].map(([key, label, type, required]) => (
-                <label key={key as string} style={{ display: "grid", gap: 5, color: "#182235", fontSize: 12, fontWeight: 750 }}>
-                  {label as string}
-                  <input type={type as string} required={Boolean(required)} value={pageApplication[key as keyof typeof pageApplication] as string} onChange={(event) => setPageApplication((current) => ({ ...current, [key as string]: event.target.value }))} placeholder={label as string} style={{ width: "100%", minHeight: 42, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 9, padding: "9px 11px", color: "#111827", background: "#fff", fontSize: 13 }} />
+                <label key={key as string} style={{ display: "grid", gap: 6, color: "#182235", fontSize: 12, fontWeight: 800 }}>
+                  {label as string}{Boolean(required) && <span style={{ color: "#e11d48" }}>*</span>}
+                  <input type={type as string} required={Boolean(required)} value={pageApplication[key as keyof typeof pageApplication] as string} onChange={(event) => setPageApplication((current) => ({ ...current, [key as string]: event.target.value }))} placeholder={label as string} style={{ width: "100%", minHeight: 46, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 11, padding: "10px 13px", color: "#111827", background: "#fff", fontSize: 14 }} />
                 </label>
               ))}
-              <label style={{ display: "grid", gap: 6, color: "#182235", fontSize: 12, fontWeight: 750 }}>
-                Upload your Facebook Page profile picture (optional)
-                <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setPageImageFile(event.target.files?.[0] || null)} style={{ width: "100%", minHeight: 42, boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 9, padding: 9, color: "#111827", background: "#fff", fontSize: 12 }} />
-                <span style={{ color: "#64748b", fontSize: 11, fontWeight: 500 }}>JPG, PNG, or WEBP · maximum 5 MB. Your uploaded image will be used as the store profile picture after admin approval.</span>
-                {pageImageFile && <span style={{ color: "#166534", fontSize: 11 }}>Selected: {pageImageFile.name}</span>}
-              </label>
               <label style={{ display: "grid", gap: 5, color: "#182235", fontSize: 12, fontWeight: 750 }}>
                 Page category
                 <select value={pageApplication.category} onChange={(event) => setPageApplication((current) => ({ ...current, category: event.target.value }))} style={{ minHeight: 42, border: "1px solid #cbd5e1", borderRadius: 9, padding: "9px 11px", background: "#fff", color: "#111827" }}>
@@ -1548,6 +1564,13 @@ export default function CommunityPage() {
           min-height: calc(100vh - 76px);
         }
 
+        .featured-page-form-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 14px; align-items: start; }
+        .featured-page-application-form input:not([type="checkbox"]):not([type="file"]), .featured-page-application-form select { transition: border-color .18s ease, box-shadow .18s ease; }
+        .featured-page-application-form input:focus, .featured-page-application-form select:focus { outline: none; border-color: #2673e8 !important; box-shadow: 0 0 0 3px rgba(38,115,232,.12); }
+        @media (max-width: 640px) {
+          .featured-page-application-form { padding: 15px !important; border-radius: 17px !important; gap: 13px !important; }
+          .featured-page-form-top { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+        }
         .community-featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
         #featured-facebook-pages { scroll-margin-top: 92px; min-width: 0; }
         #featured-pages-search { min-width: 0; max-width: 100%; }
