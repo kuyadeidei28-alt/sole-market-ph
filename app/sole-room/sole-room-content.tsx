@@ -8,7 +8,7 @@ type Discussion = { id: number; author: string; category: string; title: string;
 
 const initialDiscussions: Discussion[] = [];
 
-const categories = ["All", "Sneaker Talk", "Legit Check", "Shoe Care", "Apparel", "Market Updates", "General"];
+const categories = ["All", "Sneaker Talk", "Legit Check", "Vouching", "Market Updates"];
 
 export default function SoleRoomContent({ embedded = false }: { embedded?: boolean }) {
   const [posts, setPosts] = useState(initialDiscussions);
@@ -46,7 +46,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </section>
         <button onClick={() => setShowComposer((v) => !v)} style={{ width: "100%", marginTop: 16, border: 0, borderRadius: 13, padding: 16, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>＋ Create a Discussion · Text Only</button>
         {showComposer && <section style={{ marginTop: 12, padding: 16, borderRadius: 16, background: "#fff", border: "1px solid #dce3ed", display: "grid", gap: 10 }}>
-          <label style={{ fontSize: 12, fontWeight: 800 }}>Category<select value={postCategory} onChange={(e) => setPostCategory(e.target.value)} style={{ display: "block", width: "100%", marginTop: 5, padding: 12, border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff" }}>{categories.slice(1).map((c) => <option key={c}>{c}</option>)}</select></label>
+          <label style={{ fontSize: 12, fontWeight: 800 }}>Category<select value={postCategory} onChange={(e) => setPostCategory(e.target.value)} style={{ display: "block", width: "100%", marginTop: 6, padding: "14px 42px 14px 14px", border: "1px solid #cbd5e1", borderRadius: 11, background: "#fff", color: "#111827", colorScheme: "light", fontSize: 15, fontWeight: 700, appearance: "auto" }}>{categories.slice(1).map((c) => <option key={c}>{c}</option>)}</select></label>
           <input required value={title} onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
           <textarea required value={body} onChange={(e) => { setBody(e.target.value); setPublishMessage(""); }} maxLength={2000} rows={4} placeholder="Write your discussion... (text only)" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
           <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>Text only. Photo and file attachments are not allowed.</p>
