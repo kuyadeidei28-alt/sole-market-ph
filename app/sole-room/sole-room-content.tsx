@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
 
-type Discussion = { id: number; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string; images?: string[]; taggedSeller?: string };
+type Discussion = { id: number; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string; images?: string[]; taggedSeller?: string; taggedSellerId?: string };
 
 const initialDiscussions: Discussion[] = [];
 
@@ -51,6 +51,9 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [openComments, setOpenComments] = useState<number | null>(null);
   const [commentThreads, setCommentThreads] = useState<Record<number, string[]>>({});
   const [commentDrafts, setCommentDrafts] = useState<Record<number, string>>({});
+  const [sellerPreviewId, setSellerPreviewId] = useState<string | null>(null);
+  const [sellerPreview, setSellerPreview] = useState<any>(null);
+  const [sellerPreviewLoading, setSellerPreviewLoading] = useState(false);
   const [publishMessage, setPublishMessage] = useState("");
   const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && post.author === "You")), [posts, category]);
   useEffect(() => {
@@ -71,6 +74,19 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     return () => { active = false; };
   }, [showComposer, postCategory]);
   const matchingSellers = useMemo(() => sellerOptions.filter((seller) => seller.name.toLowerCase().includes(sellerSearch.toLowerCase())).slice(0, 8), [sellerOptions, sellerSearch]);
+  useEffect(() => {
+    if (!sellerPreviewId || !supabase) return;
+    let active = true;
+    setSellerPreviewLoading(true);
+    setSellerPreview(null);
+    supabase.rpc("get_public_marketplace_seller_stock", { p_seller_id: sellerPreviewId }).then(({ data, error }) => {
+      if (!active) return;
+      if (error) console.warn("Seller preview unavailable", error);
+      setSellerPreview(data || null);
+      setSellerPreviewLoading(false);
+    });
+    return () => { active = false; };
+  }, [sellerPreviewId]);
   async function publish() {
     if (!title.trim() || !body.trim()) { setPublishMessage("Please enter a discussion title and message."); return; }
     if (postCategory === "Vouching" && !selectedSeller) { setPublishMessage("Please tag the seller you want to vouch for."); return; }
@@ -91,7 +107,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           uploadedImages.push(data.publicUrl);
         }
       }
-      setPosts((current) => [{ id: Date.now(), author: "You", category: postCategory, title: title.trim(), body: body.trim(), likes: 0, comments: 0, time: "Just now", images: uploadedImages, taggedSeller: selectedSeller?.name }, ...current]);
+      setPosts((current) => [{ id: Date.now(), author: "You", category: postCategory, title: title.trim(), body: body.trim(), likes: 0, comments: 0, time: "Just now", images: uploadedImages, taggedSeller: selectedSeller?.name, taggedSellerId: selectedSeller?.id }, ...current]);
       setTitle(""); setBody(""); setImages([]); setSelectedSeller(null); setSellerSearch(""); setShowComposer(false); setPublishMessage("Your discussion has been saved on this device.");
     } catch (error) {
       setPublishMessage(error instanceof Error ? error.message : "Unable to publish this discussion.");
@@ -170,7 +186,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
               <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span>
             </div>
             <h2 style={{ margin: "12px 0 5px", fontSize: 17, lineHeight: 1.3 }}>{post.title}</h2>
-            <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <p style={{ margin: "8px 0 0", color: "#1d4ed8", fontWeight: 800, fontSize: 13 }}>@{post.taggedSeller}</p>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <img key={url} src={url} alt={`Discussion attachment ${index + 1}`} style={{ width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} />)}</div> : null}
+            <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <button type="button" onClick={() => post.taggedSellerId && setSellerPreviewId(post.taggedSellerId)} disabled={!post.taggedSellerId} style={{ display: "inline-flex", alignItems: "center", margin: "8px 0 0", padding: 0, border: 0, background: "transparent", color: "#1d4ed8", fontWeight: 800, fontSize: 13, cursor: post.taggedSellerId ? "pointer" : "default" }}>@{post.taggedSeller}</button>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <img key={url} src={url} alt={`Discussion attachment ${index + 1}`} style={{ width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} />)}</div> : null}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "center", gap: 8, marginTop: 14, borderTop: "1px solid #eef1f5", paddingTop: 11 }}>
               <button type="button" aria-pressed={liked.includes(post.id)} onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 6, border: 0, borderRadius: 9, padding: "9px 5px", background: "transparent", color: liked.includes(post.id) ? "#0866e8" : "#475569", fontSize: 14, lineHeight: 1.25, fontWeight: 750, cursor: "pointer" }}>♡ <span>{post.likes + (liked.includes(post.id) ? 1 : 0)} Like</span></button>
               <button type="button" aria-expanded={openComments === post.id} onClick={() => setOpenComments((current) => current === post.id ? null : post.id)} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 6, border: 0, borderRadius: 9, padding: "9px 5px", background: openComments === post.id ? "#eff6ff" : "transparent", color: openComments === post.id ? "#0866e8" : "#64748b", fontSize: 14, lineHeight: 1.25, fontWeight: 750, cursor: "pointer" }}>◌ <span>{(post.comments || 0) + (commentThreads[post.id]?.length || 0)} Comments</span></button>
@@ -187,6 +203,20 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </div>
         {filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions yet. Be the first to start a discussion!</p>}
       </div>
+      {sellerPreviewId && <div role="presentation" onClick={() => setSellerPreviewId(null)} style={{ position: "fixed", inset: 0, zIndex: 1000, display: "grid", placeItems: "center", padding: 16, background: "rgba(15,23,42,.62)", backdropFilter: "blur(3px)" }}>
+        <section role="dialog" aria-modal="true" aria-label="Seller preview" onClick={(event) => event.stopPropagation()} style={{ position: "relative", width: "min(100%, 440px)", maxHeight: "min(88vh, 760px)", overflowY: "auto", borderRadius: 22, background: "#fff", color: "#111827", boxShadow: "0 24px 70px rgba(0,0,0,.28)" }}>
+          <button type="button" aria-label="Close seller preview" onClick={() => setSellerPreviewId(null)} style={{ position: "absolute", top: 12, right: 12, zIndex: 2, width: 38, height: 38, border: "1px solid #e2e8f0", borderRadius: 999, background: "#fff", color: "#334155", fontSize: 22, cursor: "pointer" }}>×</button>
+          <div style={{ minHeight: 132, padding: "26px 20px 20px", display: "grid", placeItems: "center", textAlign: "center", color: "#fff", background: "radial-gradient(circle at 78% 15%,rgba(37,99,235,.35),transparent 32%),linear-gradient(135deg,#05070c,#101d32 65%,#07101e)" }}>
+            <div style={{ color: "#93c5fd", fontSize: 10, fontWeight: 900, letterSpacing: 2 }}>SOLE MARKET PH · SELLER PREVIEW</div><div style={{ marginTop: 10, width: 64, height: 64, display: "grid", placeItems: "center", borderRadius: 20, border: "2px solid rgba(147,197,253,.55)", background: "#050505", color: "#fff", fontSize: 22, fontWeight: 950 }}>SM</div><div style={{ marginTop: 8, fontSize: 12, color: "#cbd5e1" }}>Seller information and available stock</div>
+          </div><div style={{ padding: "0 20px 20px" }}>
+            {sellerPreviewLoading ? <div style={{ padding: 34, textAlign: "center", color: "#64748b", fontSize: 13 }}>Loading seller details...</div> : sellerPreview?.seller ? <>
+              <h2 style={{ margin: "14px 0 4px", textAlign: "center", fontSize: 22, fontWeight: 900 }}>{sellerPreview.seller.display_name}</h2>
+              <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 7, flexWrap: "wrap" }}><span style={{ padding: "5px 10px", borderRadius: 999, background: "#eff6ff", color: "#1d4ed8", fontSize: 11, fontWeight: 850 }}>✓ Verified Seller</span>{sellerPreview.seller.location && <span style={{ color: "#64748b", fontSize: 11 }}>⌖ {sellerPreview.seller.location}</span>}</div>
+              {sellerPreview.seller.bio && <p style={{ margin: "12px 0", textAlign: "center", color: "#475569", fontSize: 13, lineHeight: 1.5 }}>{sellerPreview.seller.bio}</p>}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 18 }}><div style={{ padding: 12, border: "1px solid #e2e8f0", borderRadius: 12, textAlign: "center" }}><strong style={{ display: "block", fontSize: 20 }}>{sellerPreview.products?.length || 0}</strong><span style={{ color: "#64748b", fontSize: 11 }}>Available listings</span></div><div style={{ padding: 12, border: "1px solid #e2e8f0", borderRadius: 12, textAlign: "center" }}><strong style={{ display: "block", fontSize: 20 }}>✓</strong><span style={{ color: "#64748b", fontSize: 11 }}>Verified status</span></div></div>
+              <Link href={"/seller-stock/" + sellerPreviewId} onClick={() => setSellerPreviewId(null)} style={{ display: "flex", justifyContent: "center", alignItems: "center", marginTop: 16, padding: 13, borderRadius: 12, background: "#0866e8", color: "#fff", textDecoration: "none", fontWeight: 850, fontSize: 14 }}>View Stock ↗</Link>
+            </> : <div style={{ padding: "24px 8px 10px", textAlign: "center" }}><h2 style={{ margin: 0, fontSize: 18, fontWeight: 900 }}>Seller stock unavailable</h2><p style={{ margin: "8px 0 16px", color: "#64748b", fontSize: 13, lineHeight: 1.5 }}>This seller’s public stock preview is not currently available. Their tag is still visible in the discussion.</p><button type="button" onClick={() => setSellerPreviewId(null)} style={{ padding: "11px 18px", border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", color: "#334155", fontWeight: 800 }}>Close</button></div>}
+          </div></section></div>}
       <style>{`
         .sole-room-page, .sole-room-page * { box-sizing: border-box; }
         .sole-room-page button, .sole-room-page input, .sole-room-page textarea, .sole-room-page select { font: inherit; }
