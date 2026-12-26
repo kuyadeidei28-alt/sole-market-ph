@@ -40,7 +40,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           {[["Marketplace", "/"], ["Essentials", "/apparel"], ["Discovery", "/stores"], ["Community", "/community"]].map(([label, href]) => <Link key={href} href={href} style={{ flex: "1 0 auto", textAlign: "center", padding: "11px 13px", border: "1px solid #dce2eb", borderRadius: 12, background: href === "/community" ? "#0866e8" : "#fff", color: href === "/community" ? "#fff" : "#111827", fontWeight: 800, textDecoration: "none", fontSize: 13 }}>{label}</Link>)}
         </nav>
       </header>}
-      <div className="sole-room-content" style={{ width: "100%", maxWidth: embedded ? "none" : 900, boxSizing: "border-box", margin: "0 auto", padding: embedded ? "0" : "24px 16px 60px" }}>
+      <div className={`sole-room-content${embedded ? " sole-room-embedded" : ""}`} style={{ width: "100%", maxWidth: embedded ? "none" : 900, boxSizing: "border-box", margin: "0 auto", padding: embedded ? "0" : "24px 16px 60px" }}>
         {!embedded && <Link href="/community" style={{ color: "#0866e8", textDecoration: "none", fontWeight: 800, fontSize: 13 }}>← Back to Community</Link>}
         <section style={{ marginTop: embedded ? 0 : 18, padding: "22px 20px", borderRadius: 20, background: "#fff", border: "1px solid #e0e6ef", boxShadow: "0 8px 24px rgba(15,23,42,.04)" }}>
           <div className="sole-room-hero-row" style={{ display: "flex", alignItems: "center", gap: 14 }}>
@@ -72,6 +72,10 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         .sole-room-page, .sole-room-page * { box-sizing: border-box; }
         .sole-room-page button, .sole-room-page input, .sole-room-page textarea, .sole-room-page select { font: inherit; }
         .sole-room-nav { scrollbar-width: none; }
+        .sole-room-embedded { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+        .sole-room-embedded > section:first-of-type { width: 100% !important; max-width: none !important; margin: 0 !important; }
+        .sole-room-embedded > button { width: 100% !important; margin-top: 12px !important; }
+        .sole-room-embedded > section:not(:first-of-type), .sole-room-embedded > article { width: 100% !important; max-width: none !important; }
         .sole-room-nav::-webkit-scrollbar { display: none; }
         .sole-room-tabs button { min-width: 0; white-space: normal; line-height: 1.2; }
         @media (max-width: 600px) {
@@ -82,6 +86,9 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           .sole-room-nav { padding-left: 12px !important; padding-right: 12px !important; gap: 6px !important; }
           .sole-room-nav a { padding: 10px 9px !important; font-size: 11px !important; }
           .sole-room-content { padding: 18px 12px 44px !important; }
+          .sole-room-embedded { padding: 0 !important; }
+          .sole-room-embedded > section:first-of-type { padding: 18px 14px !important; border-radius: 16px !important; }
+          .sole-room-embedded > button { margin-top: 12px !important; }
           .sole-room-hero-row { gap: 10px !important; }
           .sole-room-hero-row h1 { font-size: clamp(21px, 6vw, 28px) !important; line-height: 1.08 !important; }
           .sole-room-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
