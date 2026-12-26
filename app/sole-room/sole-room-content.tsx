@@ -6,25 +6,20 @@ import AccountMenu from "@/app/account-menu";
 
 type Discussion = { id: number; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string };
 
-const initialDiscussions: Discussion[] = [
-  { id: 1, author: "SoleCollectorPH", category: "Sneaker Talk", title: "Best everyday sneakers for daily use?", body: "Ano ang mare-recommend ninyong comfy at durable na sneakers para sa araw-araw?", likes: 24, comments: 18, time: "2 hours ago" },
-  { id: 2, author: "KicksPH", category: "Legit Check", title: "Legit check tips for pre-loved sneakers", body: "Ano ang unang details na chine-check ninyo bago bumili ng pre-loved pair?", likes: 37, comments: 26, time: "5 hours ago" },
-  { id: 3, author: "MarketWatchPH", category: "Market Updates", title: "What releases are you looking forward to?", body: "Share your thoughts and updates about upcoming sneaker and apparel releases.", likes: 15, comments: 9, time: "8 hours ago" },
-];
+const initialDiscussions: Discussion[] = [];
 
 const categories = ["All", "Sneaker Talk", "Legit Check", "Shoe Care", "Apparel", "Market Updates", "General"];
 
 export default function SoleRoomContent({ embedded = false }: { embedded?: boolean }) {
   const [posts, setPosts] = useState(initialDiscussions);
   const [category, setCategory] = useState("All");
-  const [query, setQuery] = useState("");
   const [showComposer, setShowComposer] = useState(false);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [postCategory, setPostCategory] = useState("Sneaker Talk");
   const [liked, setLiked] = useState<number[]>([]);
   const [publishMessage, setPublishMessage] = useState("");
-  const filtered = useMemo(() => posts.filter((post) => (category === "All" || (category === "My Posts" && post.author === "You")) && (post.title + " " + post.body + " " + post.author).toLowerCase().includes(query.toLowerCase())), [posts, category, query]);
+  const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && post.author === "You")), [posts, category]);
   function publish() {
     if (!title.trim() || !body.trim()) { setPublishMessage("Please enter a discussion title and message."); return; }
     setPosts((current) => [{ id: Date.now(), author: "You", category: postCategory, title: title.trim(), body: body.trim(), likes: 0, comments: 0, time: "Just now" }, ...current]);
@@ -61,7 +56,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           <button onClick={() => setCategory("All")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "All" ? "#eaf2ff" : "#fff", color: category === "All" ? "#075ce5" : "#334155", fontWeight: 800 }}>All Discussions</button>
           <button onClick={() => setCategory("My Posts")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "My Posts" ? "#eaf2ff" : "#fff", color: category === "My Posts" ? "#075ce5" : "#334155", fontWeight: 800 }}>My Posts</button>
         </div>
-        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search discussions..." aria-label="Search discussions" style={{ width: "100%", boxSizing: "border-box", padding: 14, border: "1px solid #cbd5e1", borderRadius: 13, background: "#fff", fontSize: 14 }} />
+        
         <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
           {filtered.map((post) => <article key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
@@ -76,7 +71,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             </div>
           </article>)}
         </div>
-        {filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions found. Be the first to start one.</p>}
+        {filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions yet. Be the first to start a discussion!</p>}
       </div>
       <style>{`
         .sole-room-page, .sole-room-page * { box-sizing: border-box; }
