@@ -1404,7 +1404,7 @@ export default function CommunityPage() {
         </div>
         <div style={{ margin: "4px 0 14px" }}>
           <button type="button" onClick={() => { setShowPageApplication((open) => !open); setPageApplicationError(""); }} style={{ width: "100%", minHeight: 48, border: 0, borderRadius: 12, background: "#075ce5", color: "#fff", fontWeight: 850, fontSize: 13, cursor: "pointer", padding: "12px 16px" }}>
-            + SUBMIT YOUR FACEBOOK PAGE
+            + FEATURE YOUR STORE FOR FREE
           </button>
           {showPageApplication && (
             <form onSubmit={submitFacebookPageApplication} className="featured-page-application-form" style={{ marginTop: 14, padding: 20, border: "1px solid #dbe5f2", borderRadius: 20, background: "linear-gradient(180deg, #ffffff 0%, #fbfdff 100%)", display: "grid", gap: 15, boxShadow: "0 12px 30px rgba(15, 43, 90, .07)" }}>
