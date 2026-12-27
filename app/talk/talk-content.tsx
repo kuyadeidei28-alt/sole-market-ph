@@ -32,6 +32,8 @@ export default function TalkContent() {
   const [error, setError] = useState("");
   const [shareSent, setShareSent] = useState(false);
   const [videoCallOpen, setVideoCallOpen] = useState(false);
+  const [onlineSellerIds, setOnlineSellerIds] = useState<string[]>([]);
+  const [sellerFilter, setSellerFilter] = useState<"all" | "verified" | "online">("all");
 
   const load = useCallback(async (uid: string) => {
     if (!supabase) return;
@@ -83,6 +85,22 @@ export default function TalkContent() {
   }, [requestedSeller, userId, sellers, openChat]);
 
   useEffect(() => {
+    if (!userId || !supabase) return;
+    const channel = supabase.channel("sole-talk-presence", { config: { presence: { key: userId } } });
+    const syncOnline = () => setOnlineSellerIds(Object.keys(channel.presenceState()));
+    channel.on("presence", { event: "sync" }, syncOnline)
+      .on("presence", { event: "join" }, syncOnline)
+      .on("presence", { event: "leave" }, syncOnline)
+      .subscribe(async status => {
+        if (status === "SUBSCRIBED") {
+          await channel.track({ user_id: userId, online_at: new Date().toISOString() });
+          syncOnline();
+        }
+      });
+    return () => { void supabase?.removeChannel(channel); };
+  }, [userId]);
+
+  useEffect(() => {
     if (!activeId || !supabase) return;
     const channel = supabase.channel("talk-" + activeId)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "bulk_chat_messages", filter: "conversation_id=eq." + activeId }, payload => {
@@ -118,7 +136,8 @@ export default function TalkContent() {
     setShareSent(true);
   }
 
-  const filteredSellers = sellers.filter(person => (person.display_name || "Seller").toLowerCase().includes(search.toLowerCase()));
+  const onlineSellers = sellers.filter(person => onlineSellerIds.includes(person.id));
+  const filteredSellers = sellers.filter(person => (person.display_name || "Seller").toLowerCase().includes(search.toLowerCase()) && (sellerFilter !== "online" || onlineSellerIds.includes(person.id)));
   const activeConversation = conversations.find(item => item.id === activeId);
   const activePeerId = activeConversation ? (activeConversation.participant_one === userId ? activeConversation.participant_two : activeConversation.participant_one) : "";
   const activeSeller = sellers.find(person => person.id === activePeerId);
@@ -136,19 +155,20 @@ export default function TalkContent() {
       </nav>
     </header>
     <div style={{ maxWidth: 1050, margin: "0 auto", padding: "22px 14px 40px" }}>
-      <div style={{ textAlign: "center", marginBottom: 18 }}><div style={{ color: "#0866e8", fontSize: 34 }}>☏</div><h1 style={{ margin: 0, fontSize: 32, fontWeight: 950 }}>Talk</h1><p style={{ margin: "5px 0 0", color: "#64748b", fontSize: 14 }}>Chat with our Verified Sellers</p></div>
+      <section style={{ position:"relative", overflow:"hidden", textAlign:"center", marginBottom:16, padding:"25px 16px 20px", borderRadius:20, background:"radial-gradient(circle at 85% 10%,rgba(0,119,255,.35),transparent 30%),linear-gradient(125deg,#050b18,#0b1c35 58%,#020611)", color:"#fff" }}><div style={{fontSize:30}}>☏</div><h1 style={{margin:"5px 0",fontSize:"clamp(30px,7vw,44px)",fontWeight:950}}>SOLE <span style={{color:"#1685ff"}}>TALK</span></h1><p style={{margin:0,color:"#dbeafe",fontSize:14}}>Chat, negotiate, and deal safely with verified sellers.</p><div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",gap:6,marginTop:15}}>{["🛡 Verified Sellers","🟢 Online Now","⚡ Fast Response","🔒 Secure Chat"].map(label=><span key={label} style={{padding:"7px 10px",borderRadius:999,background:"rgba(255,255,255,.1)",fontSize:10,fontWeight:800}}>{label}</span>)}</div></section>
       {error && <p role="alert" style={{ padding: 12, borderRadius: 10, background: "#fff1f2", color: "#be123c", fontSize: 13 }}>{error}</p>}
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 14 }}>
         <section style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 18, padding: 14 }}>
           <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search verified seller..." aria-label="Search verified sellers" style={{ width: "100%", boxSizing: "border-box", padding: "14px 15px", border: "1px solid #d5dce7", borderRadius: 13, fontSize: 15, outlineColor: "#0866e8" }} />
-          <div style={{ display: "flex", gap: 8, margin: "12px 0", color: "#0866e8", fontSize: 12, fontWeight: 800 }}><span style={{ padding: "8px 12px", borderRadius: 20, background: "#eaf2ff" }}>✓ Verified sellers</span><span style={{ padding: "8px 12px", borderRadius: 20, background: "#f3f6fa", color: "#64748b" }}>{sellers.length} available</span></div>
-          {loading ? <p style={{ color: "#64748b", textAlign: "center", padding: 20 }}>Loading verified sellers...</p> : filteredSellers.length ? <div style={{ display: "grid", gap: 8 }}>{filteredSellers.map(seller => {
+          <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:7,margin:"12px 0"}}>{([{id:"all",label:"All",count:sellers.length},{id:"verified",label:"✓ Verified",count:sellers.length},{id:"online",label:"🟢 Online",count:onlineSellers.length}] as const).map(item=><button key={item.id} type="button" onClick={()=>setSellerFilter(item.id)} style={{minWidth:0,padding:"9px 5px",border:"1px solid "+(sellerFilter===item.id?"#0866e8":"#dce3ed"),borderRadius:999,background:sellerFilter===item.id?"#0866e8":"#fff",color:sellerFilter===item.id?"#fff":"#334155",fontSize:11,fontWeight:850}}>{item.label} ({item.count})</button>)}</div>
+          {!loading && <section style={{margin:"0 0 15px",padding:"14px",border:"1px solid #dce3ed",borderRadius:18,background:"#fff"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:10}}><div><strong style={{fontSize:18}}>🟢 Online Sellers</strong><small style={{display:"block",marginTop:3,color:"#64748b"}}>{onlineSellers.length} online now</small></div><button type="button" onClick={()=>setSellerFilter("online")} style={{border:0,background:"transparent",color:"#0866e8",fontWeight:850}}>View All ›</button></div>{onlineSellers.length?<div style={{display:"flex",gap:12,overflowX:"auto",paddingBottom:4}}>{onlineSellers.map(seller=><button key={seller.id} type="button" onClick={()=>void openChat(seller.id)} style={{width:82,flex:"0 0 82px",border:0,background:"transparent",padding:0,textAlign:"center"}}><span style={{display:"grid",placeItems:"center",width:60,height:60,margin:"0 auto 6px",borderRadius:"50%",overflow:"hidden",border:"2px solid #16a34a",background:"#eaf2ff",color:"#0866e8",fontSize:21,fontWeight:900}}>{seller.avatar_url?<img src={seller.avatar_url} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:(seller.display_name||"S").slice(0,1).toUpperCase()}</span><b style={{display:"block",fontSize:11,color:"#1f2937",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{seller.display_name||"Verified Seller"}</b><small style={{color:"#16a34a",fontSize:10,fontWeight:800}}>● Online</small></button>)}</div>:<p style={{margin:0,color:"#64748b",fontSize:12}}>No other sellers are online right now. Online status appears while sellers are actively using Sole Talk.</p>}</section>}
+      {loading ? <p style={{ color: "#64748b", textAlign: "center", padding: 20 }}>Loading verified sellers...</p> : filteredSellers.length ? <div style={{ display: "grid", gap: 8 }}>{filteredSellers.map(seller => {
             const chat = conversations.find(item => item.participant_one === seller.id || item.participant_two === seller.id);
             const last = chat ? messages.filter(message => message.conversation_id === chat.id).slice(-1)[0] : null;
             return <button key={seller.id} type="button" onClick={() => void openChat(seller.id)} style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: 11, border: "1px solid #e1e6ee", borderRadius: 14, background: "#fff", textAlign: "left", cursor: "pointer" }}>
               <span style={{ width: 48, height: 48, flex: "0 0 48px", borderRadius: "50%", overflow: "hidden", background: "#eaf2ff", display: "grid", placeItems: "center", color: "#0866e8", fontWeight: 900 }}>{seller.avatar_url ? <img src={seller.avatar_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (seller.display_name || "S").slice(0,1).toUpperCase()}</span>
               <span style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 15 }}>{seller.display_name || "Verified Seller"} <span aria-label="Verified seller" style={{ display: "inline-grid", placeItems: "center", width: 17, height: 17, borderRadius: "50%", background: "#0866e8", color: "#fff", fontSize: 11 }}>✓</span></strong><small style={{ display: "block", marginTop: 4, color: "#64748b", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{last?.body || "Start a conversation"}</small></span>
-              <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 24 }}>☏</span>
+              <span style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:5,flex:"0 0 auto"}}><small style={{color:onlineSellerIds.includes(seller.id)?"#16a34a":"#94a3b8",fontWeight:850,fontSize:10}}>{onlineSellerIds.includes(seller.id)?"● Online":"○ Offline"}</small><span aria-hidden="true" style={{color:"#0866e8",fontSize:22}}>☏</span></span>
             </button>;
           })}</div> : <p style={{ color: "#64748b", textAlign: "center", padding: 20 }}>No verified sellers found.</p>}
         </section>
