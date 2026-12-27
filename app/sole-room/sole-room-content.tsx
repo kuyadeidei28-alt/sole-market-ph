@@ -63,6 +63,12 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [miniChatError, setMiniChatError] = useState("");
   const [miniChatMinimized, setMiniChatMinimized] = useState(false);
   const [publishMessage, setPublishMessage] = useState("");
+  const [postMenuOpen, setPostMenuOpen] = useState<number | null>(null);
+  const [editingPost, setEditingPost] = useState<Discussion | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editBody, setEditBody] = useState("");
+  const [editMessage, setEditMessage] = useState("");
+  const [editBusy, setEditBusy] = useState(false);
   const [sharePost, setSharePost] = useState<Discussion | null>(null);
   const [shareSearch, setShareSearch] = useState("");
   const [shareSellers, setShareSellers] = useState<Array<{ id: string; name: string }>>([]);
@@ -72,6 +78,35 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [sharedLoading, setSharedLoading] = useState(false);
   const [selectedShared, setSelectedShared] = useState<Discussion | null>(null);
   const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && post.author === "You")), [posts, category]);
+
+  function beginEditPost(post: Discussion) {
+    setEditingPost(post);
+    setEditTitle(post.title);
+    setEditBody(post.body);
+    setEditMessage("");
+    setPostMenuOpen(null);
+  }
+
+  function saveEditedPost() {
+    if (!editingPost || !editTitle.trim() || !editBody.trim() || editBusy) return;
+    setEditBusy(true);
+    setPosts(current => current.map(post => post.id === editingPost.id && post.author === "You"
+      ? { ...post, title: editTitle.trim(), body: editBody.trim(), time: "Edited just now" }
+      : post));
+    setEditingPost(null);
+    setEditBusy(false);
+    setEditMessage("Changes saved.");
+  }
+
+  function deleteOwnPost(post: Discussion) {
+    setPostMenuOpen(null);
+    if (post.author !== "You") return;
+    if (!window.confirm("Delete this discussion? This cannot be undone.")) return;
+    setPosts(current => current.filter(item => item.id !== post.id));
+    setLiked(current => current.filter(id => id !== post.id));
+    setCommentThreads(current => { const next = { ...current }; delete next[post.id]; return next; });
+    setOpenComments(current => current === post.id ? null : current);
+  }
 
   useEffect(() => {
     if (category !== "Shared with Me" || !supabase) return;
@@ -451,7 +486,13 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           {filtered.map((post) => <article id={"sole-room-post-" + post.id} key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
               <div><b>{post.author}</b><p style={{ margin: "4px 0 0", color: "#64748b", fontSize: 11 }}>{post.time} · {post.category}</p></div>
-              <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span>
+              {post.author === "You" ? <div style={{ position: "relative" }}>
+                <button type="button" aria-label="Post options" aria-expanded={postMenuOpen === post.id} onClick={() => setPostMenuOpen(current => current === post.id ? null : post.id)} style={{ width: 36, height: 36, border: "1px solid #e2e8f0", borderRadius: "50%", background: "#f8fafc", color: "#334155", fontSize: 21, fontWeight: 900, cursor: "pointer" }}>···</button>
+                {postMenuOpen === post.id && <div style={{ position: "absolute", right: 0, top: 40, zIndex: 20, width: 156, padding: 6, border: "1px solid #e2e8f0", borderRadius: 13, background: "#fff", boxShadow: "0 10px 30px rgba(15,23,42,.16)" }}>
+                  <button type="button" onClick={() => beginEditPost(post)} style={{ display: "block", width: "100%", padding: "10px 11px", border: 0, borderRadius: 8, background: "#eff6ff", color: "#075ce5", textAlign: "left", fontWeight: 800, cursor: "pointer" }}>✎ Edit Post</button>
+                  <button type="button" onClick={() => deleteOwnPost(post)} style={{ display: "block", width: "100%", marginTop: 4, padding: "10px 11px", border: 0, borderRadius: 8, background: "#fff1f2", color: "#dc2626", textAlign: "left", fontWeight: 800, cursor: "pointer" }}>⌫ Delete Post</button>
+                </div>}
+              </div> : <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span>}
             </div>
             <h2 style={{ margin: "12px 0 5px", fontSize: 17, lineHeight: 1.3 }}>{post.title}</h2>
             <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <button type="button" onClick={() => openSellerPreview(post)} style={{ display: "inline-flex", alignItems: "center", margin: "8px 0 0", padding: 0, border: 0, background: "transparent", color: "#1d4ed8", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>@{post.taggedSeller}</button>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <img key={url} src={url} alt={`Discussion attachment ${index + 1}`} style={{ width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} />)}</div> : null}
@@ -473,6 +514,18 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </div> }
         {category !== "Shared with Me" && filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions yet. Be the first to start a discussion!</p>}
       </div>
+      {editingPost && <div role="presentation" onClick={() => setEditingPost(null)} style={{ position: "fixed", inset: 0, zIndex: 1400, display: "grid", placeItems: "center", padding: 14, background: "rgba(15,23,42,.58)", backdropFilter: "blur(3px)" }}>
+        <section role="dialog" aria-modal="true" aria-label="Edit Discussion" onClick={event => event.stopPropagation()} style={{ width: "min(100%, 520px)", maxHeight: "88vh", overflowY: "auto", padding: 20, borderRadius: 20, background: "#fff", boxShadow: "0 24px 70px rgba(15,23,42,.25)" }}>
+          <header style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}><h2 style={{ flex: 1, margin: 0, fontSize: 21, fontWeight: 900, color: "#111827" }}>Edit Discussion</h2><button type="button" onClick={() => setEditingPost(null)} aria-label="Close" style={{ border: 0, background: "transparent", color: "#64748b", fontSize: 26, cursor: "pointer" }}>×</button></header>
+          <label style={{ display: "block", marginBottom: 7, color: "#334155", fontSize: 13, fontWeight: 800 }}>Discussion Title *</label>
+          <input value={editTitle} onChange={event => setEditTitle(event.target.value)} maxLength={100} style={{ width: "100%", boxSizing: "border-box", padding: "13px 14px", border: "1px solid #cbd5e1", borderRadius: 11, color: "#111827", background: "#fff" }} />
+          <label style={{ display: "block", margin: "16px 0 7px", color: "#334155", fontSize: 13, fontWeight: 800 }}>Details *</label>
+          <textarea value={editBody} onChange={event => setEditBody(event.target.value)} rows={5} maxLength={4000} style={{ width: "100%", boxSizing: "border-box", resize: "vertical", padding: "13px 14px", border: "1px solid #cbd5e1", borderRadius: 11, color: "#111827", background: "#fff", font: "inherit" }} />
+          {editingPost.images?.length ? <div style={{ marginTop: 14 }}><p style={{ margin: "0 0 8px", color: "#334155", fontSize: 13, fontWeight: 800 }}>Attached photos (kept as posted)</p><div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 7 }}>{editingPost.images.map((url,index) => <img key={url + index} src={url} alt={"Attached photo " + (index + 1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9, border: "1px solid #e2e8f0" }} />)}</div></div> : null}
+          <p role="status" style={{ margin: "12px 0 0", color: "#64748b", fontSize: 12 }}>Photos and seller tag are preserved.</p>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.35fr", gap: 9, marginTop: 18 }}><button type="button" onClick={() => setEditingPost(null)} style={{ padding: 13, border: "1px solid #dbe2ea", borderRadius: 11, background: "#f8fafc", color: "#334155", fontWeight: 850 }}>Cancel</button><button type="button" disabled={!editTitle.trim() || !editBody.trim() || editBusy} onClick={saveEditedPost} style={{ padding: 13, border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, opacity: !editTitle.trim() || !editBody.trim() ? .55 : 1 }}>✓ Save Changes</button></div>
+        </section>
+      </div>}
       {sharePost && <div role="presentation" onClick={() => setSharePost(null)} style={{ position: "fixed", inset: 0, zIndex: 1300, display: "grid", placeItems: "center", padding: 14, background: "rgba(15,23,42,.55)" }}>
         <section role="dialog" aria-modal="true" aria-label="Share Discussion" onClick={event => event.stopPropagation()} style={{ width: "min(100%, 480px)", maxHeight: "82vh", display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: 22, background: "#fff", boxShadow: "0 24px 70px rgba(15,23,42,.25)" }}>
           <header style={{ display: "flex", alignItems: "center", gap: 10, padding: "17px 18px", borderBottom: "1px solid #e5e7eb" }}>
