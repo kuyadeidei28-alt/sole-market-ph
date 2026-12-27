@@ -121,6 +121,7 @@ export default function TalkContent() {
   const activePeerId = activeConversation ? (activeConversation.participant_one === userId ? activeConversation.participant_two : activeConversation.participant_one) : "";
   const activeSeller = sellers.find(person => person.id === activePeerId);
   const activeMessages = messages.filter(message => message.conversation_id === activeId);
+  const callUrl = activeId ? "https://meet.jit.si/SoleMarketPH-" + activeId.replace(/-/g, "") : "";
 
   return <main style={{ minHeight: "100vh", background: "#f7f9fc", color: "#111827" }}>
     <header style={{ background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
@@ -154,6 +155,7 @@ export default function TalkContent() {
             <header style={{ display: "flex", alignItems: "center", gap: 10, padding: 13, borderBottom: "1px solid #e7ebf1" }}>
               <span style={{ width: 42, height: 42, borderRadius: "50%", overflow: "hidden", background: "#eaf2ff", display: "grid", placeItems: "center", color: "#0866e8", fontWeight: 900 }}>{activeSeller.avatar_url ? <img src={activeSeller.avatar_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (activeSeller.display_name || "S").slice(0,1).toUpperCase()}</span>
               <div style={{ minWidth: 0, flex: 1 }}><strong>{activeSeller.display_name || "Verified Seller"} <span style={{ color: "#0866e8" }}>✓</span></strong><small style={{ display: "block", color: "#64748b", fontSize: 11 }}>Verified Seller</small></div>
+              <a href={callUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "9px 12px", borderRadius: 10, background: "#0866e8", color: "#fff", textDecoration: "none", fontSize: 12, fontWeight: 850, whiteSpace: "nowrap" }}>▣ Video Call</a>
               <button type="button" onClick={() => setActiveId(null)} style={{ border: 0, background: "#f1f5f9", borderRadius: 20, width: 34, height: 34, fontSize: 19 }}>×</button>
             </header>
             <div style={{ flex: 1, padding: 14, display: "flex", flexDirection: "column", gap: 10, overflowY: "auto", background: "#f8fafc" }}>
