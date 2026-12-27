@@ -177,7 +177,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     // Use the canonical TALK directory so every verified seller appears,
     // even when they have no approved product listing yet.
     supabase.rpc("list_bulk_chat_sellers")
-      .then(({ data, error }) => {
+      .then(async ({ data, error }) => {
         if (!active) return;
         if (error) {
           console.error("Unable to load verified sellers for Sole Room", error);
