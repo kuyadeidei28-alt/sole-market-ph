@@ -75,6 +75,18 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       const uid = auth.user?.id;
       if (authError || !uid) { window.location.href = "/login?next=/community"; return; }
 
+      if (post.taggedSellerId === uid) {
+        const { data: profile } = await supabase.from("profiles").select("display_name").eq("id", uid).maybeSingle();
+        const selfName = profile?.display_name || auth.user?.user_metadata?.full_name || auth.user?.email || "Myself";
+        const { data: history, error: historyError } = await supabase.from("self_chat_messages").select("*").eq("owner_id", uid).order("created_at", { ascending: true }).limit(500);
+        if (historyError) throw new Error(historyError.message);
+        setMiniChatUserId(uid);
+        setMiniChatMessages((history || []).map((item: { id: string; owner_id: string; body: string; created_at: string }) => ({ id: item.id, conversation_id: "self", sender_id: uid, recipient_id: uid, body: item.body, created_at: item.created_at })));
+        setMiniChatIsSelf(true);
+        setMiniChat({ sellerId: uid, sellerName: String(selfName) + " (You)", conversationId: "self" });
+        return;
+      }
+
       const { data: people, error: peopleError } = await supabase.rpc("list_bulk_chat_sellers");
       if (peopleError) throw new Error("Hindi ma-load ang verified seller directory. Pakisubukan ulit.");
 
@@ -124,14 +136,14 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   }
 
   useEffect(() => {
-    if (!miniChat || !supabase) return;
+    if (!miniChat || !supabase || miniChatIsSelf) return;
     const channel = supabase.channel("sole-room-mini-" + miniChat.conversationId)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "bulk_chat_messages", filter: "conversation_id=eq." + miniChat.conversationId }, payload => {
         const next = payload.new as { id: string; conversation_id: string; sender_id: string; recipient_id: string; body: string; created_at: string };
         setMiniChatMessages(current => current.some(item => item.id === next.id) ? current : [...current, next]);
       }).subscribe();
     return () => { void supabase?.removeChannel(channel); };
-  }, [miniChat?.conversationId]);
+  }, [miniChat?.conversationId, miniChatIsSelf]);
 
   async function sendMiniChatMessage(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -338,7 +350,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         <section role="dialog" aria-modal="true" aria-label={"Chat with " + miniChat.sellerName} onClick={event => event.stopPropagation()} style={{ width: "min(100%, 680px)", height: miniChatMinimized ? "auto" : "min(76vh, 650px)", display: "flex", flexDirection: "column", overflow: "hidden", border: "1px solid #d8b4fe", borderRadius: 24, background: "#fff", boxShadow: "0 24px 80px rgba(15,23,42,.28)" }}>
           <header style={{ display: "flex", alignItems: "center", gap: 12, padding: "13px 16px", background: "linear-gradient(110deg,#f3e8ff,#eef2ff)", borderBottom: "1px solid #e9d5ff" }}>
             <span style={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: "50%", background: "#7e22ce", color: "#fff", fontWeight: 900 }}>{miniChat.sellerName.slice(0,1).toUpperCase()}</span>
-            <div style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "block", color: "#111827", fontSize: 16 }}>{miniChat.sellerName}</strong><small style={{ color: "#7e22ce", fontWeight: 700 }}>SOLE MARKET PH · Private chat</small></div>
+            <div style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "block", color: "#111827", fontSize: 16 }}>{miniChat.sellerName}</strong><small style={{ color: "#7e22ce", fontWeight: 700 }}>{miniChatIsSelf ? "SOLE MARKET PH · Personal notes" : "SOLE MARKET PH · Private chat"}</small></div>
             <button type="button" aria-label={miniChatMinimized ? "Expand chat" : "Minimize chat"} onClick={() => setMiniChatMinimized(value => !value)} style={{ width: 36, height: 36, border: 0, borderRadius: 18, background: "transparent", color: "#334155", fontSize: 23 }}>{miniChatMinimized ? "□" : "—"}</button>
             <button type="button" aria-label="Close chat" onClick={() => { setMiniChat(null); setMiniChatMinimized(false); }} style={{ width: 36, height: 36, border: 0, borderRadius: 18, background: "transparent", color: "#334155", fontSize: 25 }}>×</button>
           </header>
