@@ -98,6 +98,29 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     setShareBusy(false);
   }
 
+  async function openSharedDiscussion(item: { original_post_id: string; post_snapshot: Discussion }) {
+    if (supabase) {
+      const { data, error } = await supabase.from("sole_room_discussions").select("id,author,category,title,body,images,tagged_seller,tagged_seller_id").eq("id", item.original_post_id).maybeSingle();
+      if (!error && data) {
+        setSelectedShared({
+          id: Number(data.id),
+          author: data.author,
+          category: data.category,
+          title: data.title,
+          body: data.body,
+          likes: 0,
+          comments: 0,
+          time: "Original discussion",
+          images: data.images || [],
+          taggedSeller: data.tagged_seller || undefined,
+          taggedSellerId: data.tagged_seller_id || undefined
+        });
+        return;
+      }
+    }
+    setSelectedShared(item.post_snapshot);
+  }
+
   async function sendDiscussionShare(recipientId: string) {
     if (!supabase || !sharePost || shareBusy) return;
     setShareBusy(true);
@@ -110,6 +133,22 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     }
     if (recipientId === auth.user.id) {
       setShareNotice("Hindi puwedeng i-share sa sarili mong account.");
+      setShareBusy(false);
+      return;
+    }
+    const { error: originalError } = await supabase.from("sole_room_discussions").upsert({
+      id: String(sharePost.id),
+      owner_id: auth.user.id,
+      author: sharePost.author,
+      category: sharePost.category,
+      title: sharePost.title,
+      body: sharePost.body,
+      images: sharePost.images || [],
+      tagged_seller: sharePost.taggedSeller || null,
+      tagged_seller_id: sharePost.taggedSellerId || null
+    }, { onConflict: "id" });
+    if (originalError) {
+      setShareNotice("Hindi ma-save ang original discussion. Pakisubukan ulit.");
       setShareBusy(false);
       return;
     }
@@ -391,7 +430,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             <h2 style={{ margin: "4px 0", fontSize: 17 }}>{item.post_snapshot.title}</h2>
             <p style={{ margin: "4px 0", color: "#64748b", fontSize: 12 }}>{item.post_snapshot.category}</p>
             <p style={{ margin: "10px 0", color: "#475569", fontSize: 14, whiteSpace: "pre-wrap" }}>{item.post_snapshot.body}</p>
-            <button type="button" onClick={() => setSelectedShared(item.post_snapshot)} style={{ width: "100%", padding: 12, border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850 }}>View Discussion ↗</button>
+            <button type="button" onClick={() => { void openSharedDiscussion(item); }} style={{ width: "100%", padding: 12, border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850 }}>View Discussion ↗</button>
           </article>)}
         </div> : <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
           {filtered.map((post) => <article key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
