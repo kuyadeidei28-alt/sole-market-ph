@@ -142,7 +142,7 @@ export default function TalkContent() {
   const activePeerId = activeConversation ? (activeConversation.participant_one === userId ? activeConversation.participant_two : activeConversation.participant_one) : "";
   const activeSeller = sellers.find(person => person.id === activePeerId);
   const activeMessages = messages.filter(message => message.conversation_id === activeId);
-  const callUrl = activeId ? "https://meet.jit.si/SoleMarketPH-" + activeId.replace(/-/g, "") : "";
+
 
   return <main style={{ minHeight: "100vh", background: "#f7f9fc", color: "#111827" }}>
     <header style={{ background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
@@ -193,6 +193,6 @@ export default function TalkContent() {
       </div>
       {busy && <p role="status" style={{ color: "#64748b", fontSize: 12, textAlign: "center" }}>Connecting...</p>}
     </div>
-    {videoCallOpen && activeId && <JitsiCallModal roomName={"SoleMarketPH-" + activeId.replace(/-/g, "")} displayName={activeSeller?.display_name || undefined} onClose={() => setVideoCallOpen(false)} />}
+    {activeId && userId && activePeerId && <WebRTCCallModal conversationId={activeId} userId={userId} peerId={activePeerId} peerName={activeSeller?.display_name || undefined} scope="bulk" open={videoCallOpen} onClose={() => setVideoCallOpen(false)} />}
   </main>;
 }
