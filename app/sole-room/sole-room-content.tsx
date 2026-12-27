@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
@@ -115,6 +115,16 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [sharedItems, setSharedItems] = useState<Array<{ id: string; sender_id: string; original_post_id: string; post_snapshot: Discussion; created_at: string }>>([]);
   const [sharedLoading, setSharedLoading] = useState(false);
   const [selectedShared, setSelectedShared] = useState<Discussion | null>(null);
+  const [photoViewer, setPhotoViewer] = useState<{ images: string[]; index: number; title: string } | null>(null);
+  const photoTouchStartX = useRef<number | null>(null);
+  useEffect(() => {
+    if (!photoViewer) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setPhotoViewer(null); };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", handleKeyDown); };
+  }, [photoViewer]);
   const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && post.author === "You")), [posts, category]);
 
   function beginEditPost(post: Discussion) {
@@ -571,7 +581,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
               </div> : <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span>}
             </div>
             <h2 style={{ margin: "12px 0 5px", fontSize: 17, lineHeight: 1.3 }}>{post.title}</h2>
-            <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <button type="button" onClick={() => openSellerPreview(post)} style={{ display: "inline-flex", alignItems: "center", margin: "8px 0 0", padding: 0, border: 0, background: "transparent", color: "#1d4ed8", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>@{post.taggedSeller}</button>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <img key={url} src={url} alt={`Discussion attachment ${index + 1}`} style={{ width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} />)}</div> : null}
+            <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <button type="button" onClick={() => openSellerPreview(post)} style={{ display: "inline-flex", alignItems: "center", margin: "8px 0 0", padding: 0, border: 0, background: "transparent", color: "#1d4ed8", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>@{post.taggedSeller}</button>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <button key={url + index} type="button" onClick={() => setPhotoViewer({ images: post.images || [], index, title: post.title || "Discussion photo" })} aria-label={`View discussion photo ${index + 1} full screen`} style={{ display: "block", minWidth: 0, padding: 0, border: 0, borderRadius: 10, background: "transparent", cursor: "zoom-in", overflow: "hidden" }}><img src={url} alt={`Discussion attachment ${index + 1}`} loading="lazy" style={{ display: "block", width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} /></button>)}</div> : null}
             <div className="sole-room-post-actions" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0,1fr))", alignItems: "center", gap: 4, marginTop: 14, borderTop: "1px solid #eef1f5", paddingTop: 11 }}>
               <button type="button" aria-label="Like" aria-pressed={liked.includes(post.id)} onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#ef3340", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 25, lineHeight: 1 }}>♡</span><span style={{ color: "#334155" }}>{post.likes + (liked.includes(post.id) ? 1 : 0)}</span></button>
               <button type="button" aria-label="Comments" aria-expanded={openComments === post.id} onClick={() => setOpenComments((current) => current === post.id ? null : post.id)} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#1677ee", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 24, lineHeight: 1 }}>◯</span><span style={{ color: "#334155" }}>{(post.comments || 0) + (commentThreads[post.id]?.length || 0)}</span></button>
@@ -590,6 +600,17 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </div> }
         {category !== "Shared with Me" && filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions yet. Be the first to start a discussion!</p>}
       </div>
+      {photoViewer && <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setPhotoViewer(null); }} style={{ position: "fixed", inset: 0, zIndex: 2000, display: "flex", flexDirection: "column", background: "rgba(0,0,0,.96)", color: "#fff", padding: "max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom))" }}>
+        <header style={{ flex: "0 0 auto", display: "grid", gridTemplateColumns: "44px 1fr 44px", alignItems: "center", gap: 8, minHeight: 48 }}>
+          <button type="button" onClick={() => setPhotoViewer(null)} aria-label="Close photo viewer" style={{ width: 42, height: 42, border: 0, borderRadius: "50%", background: "rgba(255,255,255,.12)", color: "#fff", fontSize: 28, cursor: "pointer" }}>×</button>
+          <strong style={{ textAlign: "center", fontSize: 14, fontWeight: 800 }}>{photoViewer.index + 1} / {photoViewer.images.length}</strong>
+          <span />
+        </header>
+        <div onTouchStart={event => { photoTouchStartX.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={event => { if (photoTouchStartX.current === null || photoViewer.images.length < 2) return; const delta = (event.changedTouches[0]?.clientX ?? photoTouchStartX.current) - photoTouchStartX.current; if (Math.abs(delta) > 45) setPhotoViewer(current => current ? { ...current, index: Math.max(0, Math.min(current.images.length - 1, current.index + (delta < 0 ? 1 : -1))) } : null); photoTouchStartX.current = null; }} style={{ flex: "1 1 auto", minHeight: 0, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", touchAction: "pan-y" }}>
+          <img src={photoViewer.images[photoViewer.index]} alt={photoViewer.title + " photo " + (photoViewer.index + 1)} style={{ display: "block", maxWidth: "100%", maxHeight: "100%", width: "auto", height: "auto", objectFit: "contain", borderRadius: 8, userSelect: "none" }} draggable={false} />
+        </div>
+        {photoViewer.images.length > 1 && <div style={{ flex: "0 0 auto", display: "flex", justifyContent: "center", gap: 8, overflowX: "auto", padding: "12px 2px 2px" }}>{photoViewer.images.map((url, index) => <button key={url + index} type="button" onClick={() => setPhotoViewer(current => current ? { ...current, index } : null)} aria-label={"Show photo " + (index + 1)} style={{ flex: "0 0 54px", width: 54, height: 54, padding: 2, border: index === photoViewer.index ? "2px solid #60a5fa" : "1px solid rgba(255,255,255,.35)", borderRadius: 8, background: "transparent", opacity: index === photoViewer.index ? 1 : .65 }}><img src={url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 5 }} /></button>)}</div>}
+      </div>}
       {editingPost && <div role="presentation" onClick={() => setEditingPost(null)} style={{ position: "fixed", inset: 0, zIndex: 1400, display: "grid", placeItems: "center", padding: 14, background: "rgba(15,23,42,.58)", backdropFilter: "blur(3px)" }}>
         <section role="dialog" aria-modal="true" aria-label="Edit Discussion" onClick={event => event.stopPropagation()} style={{ width: "min(100%, 520px)", maxHeight: "88vh", overflowY: "auto", padding: 20, borderRadius: 20, background: "#fff", boxShadow: "0 24px 70px rgba(15,23,42,.25)" }}>
           <header style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}><h2 style={{ flex: 1, margin: 0, fontSize: 21, fontWeight: 900, color: "#111827" }}>Edit Discussion</h2><button type="button" onClick={() => setEditingPost(null)} aria-label="Close" style={{ border: 0, background: "transparent", color: "#64748b", fontSize: 26, cursor: "pointer" }}>×</button></header>
