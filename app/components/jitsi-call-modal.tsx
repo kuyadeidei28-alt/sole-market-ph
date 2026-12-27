@@ -13,7 +13,9 @@ declare global {
 
 export default function JitsiCallModal({ roomName, displayName, onClose }: { roomName: string; displayName?: string; onClose: () => void }) {
   const mountRef = useRef<HTMLDivElement>(null);
-  const apiRef = useRef<{ dispose: () => void } | null>(null);
+  const apiRef = useRef<{ dispose: () => void; addEventListener?: (event: string, handler: () => void) => void } | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [status, setStatus] = useState("Connecting to video call…");
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function JitsiCallModal({ roomName, displayName, onClose }: { roo
         interfaceConfigOverwrite: { MOBILE_APP_PROMO: false, SHOW_JITSI_WATERMARK: false }
       });
       apiRef.current.addEventListener?.("videoConferenceJoined", () => setStatus("You're in the call"));
-      apiRef.current.addEventListener?.("readyToClose", onClose);
+      apiRef.current.addEventListener?.("readyToClose", () => onCloseRef.current());
     };
 
     if (window.JitsiMeetExternalAPI) start();
@@ -53,7 +55,7 @@ export default function JitsiCallModal({ roomName, displayName, onClose }: { roo
       apiRef.current?.dispose();
       apiRef.current = null;
     };
-  }, [roomName, displayName, onClose]);
+  }, [roomName, displayName]);
 
   return <div role="dialog" aria-modal="true" aria-label="SOLE MARKET PH video call" style={{ position: "fixed", inset: 0, zIndex: 10000, background: "rgba(3,7,18,.92)", display: "flex", flexDirection: "column", padding: "max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom))" }}>
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, color: "#fff", padding: "8px 6px 12px" }}>
