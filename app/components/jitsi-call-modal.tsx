@@ -29,7 +29,7 @@ export default function JitsiCallModal({ roomName, displayName, onClose }: { roo
         width: "100%",
         height: "100%",
         userInfo: { displayName: displayName || "SOLE MARKET PH Member" },
-        configOverwrite: { prejoinPageEnabled: false, enableWelcomePage: false, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false },
+        configOverwrite: { prejoinConfig: { enabled: false }, welcomePage: { disabled: true }, disableDeepLinking: true, startWithAudioMuted: false, startWithVideoMuted: false },
         interfaceConfigOverwrite: { MOBILE_APP_PROMO: false, SHOW_JITSI_WATERMARK: false, SHOW_BRAND_WATERMARK: false, SHOW_POWERED_BY: false }
       });
       apiRef.current.addEventListener?.("videoConferenceJoined", () => setStatus("You're in the call"));
