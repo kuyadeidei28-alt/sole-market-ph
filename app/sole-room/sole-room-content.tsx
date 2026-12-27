@@ -470,6 +470,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           <button onClick={() => setCategory("All")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "All" ? "#eaf2ff" : "#fff", color: category === "All" ? "#075ce5" : "#334155", fontWeight: 800 }}>All Discussions</button>
           <button onClick={() => setCategory("My Posts")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "My Posts" ? "#eaf2ff" : "#fff", color: category === "My Posts" ? "#075ce5" : "#334155", fontWeight: 800 }}>My Posts</button>
           <button onClick={() => setCategory("Shared with Me")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "Shared with Me" ? "#eaf2ff" : "#fff", color: category === "Shared with Me" ? "#075ce5" : "#334155", fontWeight: 800 }}>Shared with Me</button>
+          <Link href="/talk" aria-label="Open Sole Talk" style={{ minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: "13px 10px", border: "1px solid #c7d9fb", borderRadius: 999, background: "#0866e8", color: "#fff", fontWeight: 850, textDecoration: "none", textAlign: "center" }}>☏ Sole Talk</Link>
         </div>
         
         {category === "Shared with Me" ? <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
