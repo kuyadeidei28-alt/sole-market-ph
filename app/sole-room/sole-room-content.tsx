@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
+import WebRTCCallModal from "@/app/components/webrtc-call-modal";
 
 type Discussion = { id: number; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string; images?: string[]; taggedSeller?: string; taggedSellerId?: string };
 
@@ -55,7 +56,8 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [sellerPreviewId, setSellerPreviewId] = useState<string | null>(null);
   const [sellerPreview, setSellerPreview] = useState<{ seller: { display_name: string; avatar_url?: string | null; location?: string | null; bio?: string | null }; products?: Array<{ id: string }> } | null>(null);
   const [sellerPreviewLoading, setSellerPreviewLoading] = useState(false);
-  const [miniChat, setMiniChat] = useState<{ sellerId: string; sellerName: string; conversationId: string } | null>(null);
+  const [miniChat, setMiniChat] = useState<{ sellerId: string; sellerName: string; sellerLocation: string | null; conversationId: string } | null>(null);
+  const [miniChatVideoCallOpen, setMiniChatVideoCallOpen] = useState(false);
   const [miniChatIsSelf, setMiniChatIsSelf] = useState(false);
   const [miniChatMessages, setMiniChatMessages] = useState<Array<{ id: string; conversation_id: string; sender_id: string; recipient_id: string; body: string; created_at: string }>>([]);
   const [miniChatUserId, setMiniChatUserId] = useState<string | null>(null);
@@ -228,21 +230,21 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       if (authError || !uid) { window.location.href = "/login?next=/community"; return; }
 
       if (post.taggedSellerId === uid) {
-        const { data: profile } = await supabase.from("profiles").select("display_name").eq("id", uid).maybeSingle();
+        const { data: profile } = await supabase.from("profiles").select("display_name,location").eq("id", uid).maybeSingle();
         const selfName = profile?.display_name || auth.user?.user_metadata?.full_name || auth.user?.email || "Myself";
         const { data: history, error: historyError } = await supabase.from("self_chat_messages").select("*").eq("owner_id", uid).order("created_at", { ascending: true }).limit(500);
         if (historyError) throw new Error(historyError.message);
         setMiniChatUserId(uid);
         setMiniChatMessages((history || []).map((item: { id: string; owner_id: string; body: string; created_at: string }) => ({ id: item.id, conversation_id: "self", sender_id: uid, recipient_id: uid, body: item.body, created_at: item.created_at })));
         setMiniChatIsSelf(true);
-        setMiniChat({ sellerId: uid, sellerName: String(selfName) + " (You)", conversationId: "self" });
+        setMiniChat({ sellerId: uid, sellerName: String(selfName) + " (You)", sellerLocation: profile?.location || null, conversationId: "self" });
         return;
       }
 
       const { data: people, error: peopleError } = await supabase.rpc("list_bulk_chat_sellers");
       if (peopleError) throw new Error("Hindi ma-load ang verified seller directory. Pakisubukan ulit.");
 
-      const availableSellers = (people || []) as Array<{ id: string; display_name: string | null }>;
+      const availableSellers = (people || []) as Array<{ id: string; display_name: string | null; location?: string | null }>;
       let seller = availableSellers.find(item => !!post.taggedSellerId && item.id === post.taggedSellerId)
         || availableSellers.find(item => !!taggedName && (item.display_name || "").trim().replace(/^@/, "").toLowerCase() === taggedName.toLowerCase());
 
@@ -279,7 +281,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       if (historyError) throw new Error(historyError.message);
       setMiniChatUserId(uid);
       setMiniChatMessages((history || []) as Array<{ id: string; conversation_id: string; sender_id: string; recipient_id: string; body: string; created_at: string }>);
-      setMiniChat({ sellerId: seller.id, sellerName: seller.display_name || taggedName || "Verified Seller", conversationId: conversation.id });
+      setMiniChat({ sellerId: seller.id, sellerName: seller.display_name || taggedName || "Verified Seller", sellerLocation: seller.location || null, conversationId: conversation.id });
     } catch (error) {
       setMiniChatError(error instanceof Error ? error.message : "Hindi mabuksan ang chat. Pakisubukan ulit.");
     } finally {
@@ -575,11 +577,13 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </section>
       </div>}
       {miniChatError && !miniChat && <div role="alert" style={{ position: "fixed", left: 16, right: 16, bottom: 18, zIndex: 1200, maxWidth: 520, margin: "0 auto", padding: "12px 15px", border: "1px solid #fecaca", borderRadius: 12, background: "#fff1f2", color: "#9f1239", boxShadow: "0 8px 30px rgba(15,23,42,.16)", fontSize: 13 }}>{miniChatError}<button type="button" onClick={() => setMiniChatError("")} style={{ float: "right", border: 0, background: "transparent", color: "inherit", fontWeight: 900 }}>×</button></div>}
-      {miniChat && <div role="presentation" onClick={() => { setMiniChat(null); setMiniChatMinimized(false); }} style={{ position: "fixed", inset: 0, zIndex: 1100, display: "grid", placeItems: "center", padding: 12, background: "rgba(15,23,42,.48)", backdropFilter: "blur(2px)" }}>
+      {miniChat && !miniChatIsSelf && miniChatUserId && <WebRTCCallModal conversationId={miniChat.conversationId} userId={miniChatUserId} peerId={miniChat.sellerId} peerName={miniChat.sellerName} scope="bulk" open={miniChatVideoCallOpen} onClose={() => setMiniChatVideoCallOpen(false)} />}
+      {miniChat && <div role="presentation" onClick={() => { setMiniChat(null); setMiniChatMinimized(false); setMiniChatVideoCallOpen(false); }} style={{ position: "fixed", inset: 0, zIndex: 1100, display: "grid", placeItems: "center", padding: 12, background: "rgba(15,23,42,.48)", backdropFilter: "blur(2px)" }}>
         <section role="dialog" aria-modal="true" aria-label={"Chat with " + miniChat.sellerName} onClick={event => event.stopPropagation()} style={{ width: "min(100%, 680px)", height: miniChatMinimized ? "auto" : "min(76vh, 650px)", display: "flex", flexDirection: "column", overflow: "hidden", border: "1px solid #d8b4fe", borderRadius: 24, background: "#fff", boxShadow: "0 24px 80px rgba(15,23,42,.28)" }}>
           <header style={{ display: "flex", alignItems: "center", gap: 12, padding: "13px 16px", background: "linear-gradient(110deg,#f3e8ff,#eef2ff)", borderBottom: "1px solid #e9d5ff" }}>
             <span style={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: "50%", background: "#7e22ce", color: "#fff", fontWeight: 900 }}>{miniChat.sellerName.slice(0,1).toUpperCase()}</span>
-            <div style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "block", color: "#111827", fontSize: 16 }}>{miniChat.sellerName}</strong><small style={{ color: "#7e22ce", fontWeight: 700 }}>{miniChatIsSelf ? "SOLE MARKET PH · Personal notes" : "SOLE MARKET PH · Private chat"}</small></div>
+            <div style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "block", color: "#111827", fontSize: 16 }}>{miniChat.sellerName}</strong>{!miniChatIsSelf && <small style={{ display:"block",marginTop:3,color:"#64748b",fontWeight:650,fontSize:12 }}>⌖ {miniChat.sellerLocation || "Location not added"}</small>}</div>
+            {!miniChatIsSelf && <button type="button" aria-label="Start video call" title="Video call" onClick={() => setMiniChatVideoCallOpen(true)} style={{ width:42,height:42,flex:"0 0 42px",display:"grid",placeItems:"center",border:0,borderRadius:14,background:"#7e22ce",color:"#fff",fontSize:20,cursor:"pointer" }}>▣</button>}
             <button type="button" aria-label={miniChatMinimized ? "Expand chat" : "Minimize chat"} onClick={() => setMiniChatMinimized(value => !value)} style={{ width: 36, height: 36, border: 0, borderRadius: 18, background: "transparent", color: "#334155", fontSize: 23 }}>{miniChatMinimized ? "□" : "—"}</button>
             <button type="button" aria-label="Close chat" onClick={() => { setMiniChat(null); setMiniChatMinimized(false); }} style={{ width: 36, height: 36, border: 0, borderRadius: 18, background: "transparent", color: "#334155", fontSize: 25 }}>×</button>
           </header>
