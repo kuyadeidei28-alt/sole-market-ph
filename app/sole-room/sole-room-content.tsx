@@ -131,11 +131,6 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       window.location.href = "/login?next=/community";
       return;
     }
-    if (recipientId === auth.user.id) {
-      setShareNotice("Hindi puwedeng i-share sa sarili mong account.");
-      setShareBusy(false);
-      return;
-    }
     const { error: originalError } = await supabase.from("sole_room_discussions").upsert({
       id: String(sharePost.id),
       owner_id: auth.user.id,
