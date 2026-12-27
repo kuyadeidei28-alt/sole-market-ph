@@ -174,9 +174,10 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     if (!showComposer || postCategory !== "Legit Check & Vouching" || !supabase) return;
     let active = true;
     setSellerLoading(true);
+    const client = supabase;
     // Use the canonical TALK directory so every verified seller appears,
     // even when they have no approved product listing yet.
-    supabase.rpc("list_bulk_chat_sellers")
+    client.rpc("list_bulk_chat_sellers")
       .then(async ({ data, error }) => {
         if (!active) return;
         if (error) {
@@ -188,9 +189,9 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             const name = String(row.display_name || "").trim();
             if (row.id && name && !unique.has(row.id)) unique.set(row.id, { id: row.id, name });
           });
-          const { data: auth } = await supabase.auth.getUser();
+          const { data: auth } = await client.auth.getUser();
           if (auth.user?.id && !unique.has(auth.user.id)) {
-            const { data: ownProfile } = await supabase.from("profiles").select("display_name").eq("id", auth.user.id).maybeSingle();
+            const { data: ownProfile } = await client.from("profiles").select("display_name").eq("id", auth.user.id).maybeSingle();
             const ownName = ownProfile?.display_name || auth.user.user_metadata?.full_name || auth.user.email || "Myself";
             unique.set(auth.user.id, { id: auth.user.id, name: String(ownName) + " (You)" });
           }
