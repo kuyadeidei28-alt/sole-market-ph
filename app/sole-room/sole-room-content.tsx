@@ -604,32 +604,38 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       <style>{`
         .sole-room-page, .sole-room-page * { box-sizing: border-box; }
         @media (max-width: 640px) {
-          .sole-room-page .site-header .header-inner { display: flex !important; flex-wrap: wrap !important; }
+          .sole-room-page { margin: 0 !important; padding: 0 !important; }
+          .sole-room-page .site-header { margin: 0 !important; padding: 0 !important; }
+          .sole-room-page .site-header .header-inner { display: flex !important; flex-wrap: wrap !important; padding: 12px 16px !important; gap: 12px !important; }
           .sole-room-page .site-header .main-nav {
             order: 3 !important;
-            display: grid !important;
-            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-            width: 100% !important;
-            gap: 6px !important;
-            justify-content: stretch !important;
-            overflow: visible !important;
-            white-space: normal !important;
-            padding: 8px 0 2px !important;
-          }
-          .sole-room-page .site-header .main-nav a {
-            min-width: 0 !important;
             display: flex !important;
+            flex-wrap: nowrap !important;
+            justify-content: flex-start !important;
+            width: 100% !important;
+            gap: 19px !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            white-space: nowrap !important;
+            padding: 8px 0 2px !important;
+            scrollbar-width: none !important;
+          }
+          .sole-room-page .site-header .main-nav::-webkit-scrollbar { display: none !important; }
+          .sole-room-page .site-header .main-nav a {
+            flex: 0 0 auto !important;
+            min-width: max-content !important;
+            display: inline-flex !important;
+            flex-direction: row !important;
             align-items: center !important;
             justify-content: center !important;
-            gap: 4px !important;
-            padding: 10px 3px !important;
-            font-size: 10px !important;
-            line-height: 1.15 !important;
-            text-align: center !important;
-            white-space: normal !important;
+            gap: 7px !important;
+            padding: 10px 14px !important;
+            font-size: 11px !important;
+            line-height: 1.2 !important;
+            white-space: nowrap !important;
           }
-          .sole-room-page .site-header .main-nav a svg { width: 15px !important; height: 15px !important; flex: 0 0 15px !important; }
-          .sole-room-page .site-header .main-nav a span { min-width: 0 !important; overflow-wrap: anywhere !important; }
+          .sole-room-page .site-header .main-nav a svg { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; }
+          .sole-room-page .site-header .main-nav a span { min-width: max-content !important; overflow-wrap: normal !important; }
           .sole-room-page .sole-room-content { padding: 18px 12px 44px !important; }
         }
         .sole-room-page button, .sole-room-page input, .sole-room-page textarea, .sole-room-page select { font: inherit; }
