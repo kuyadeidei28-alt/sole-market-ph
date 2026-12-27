@@ -427,10 +427,15 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </div>
       </header>}
       <div className={`sole-room-content${embedded ? " sole-room-embedded" : ""}`} style={{ width: "100%", maxWidth: embedded ? "none" : 900, boxSizing: "border-box", margin: "0 auto", padding: embedded ? "0" : "24px 16px 60px" }}>
-        <section style={{ marginTop: 0, padding: "22px 20px", borderRadius: 20, background: "#fff", border: "1px solid #e0e6ef", boxShadow: "0 8px 24px rgba(15,23,42,.04)" }}>
-          <div className="sole-room-hero-row" style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div aria-hidden="true" style={{ width: 54, height: 54, flex: "0 0 54px", borderRadius: 16, display: "grid", placeItems: "center", color: "#0866e8", background: "#eaf2ff", fontSize: 28 }}>☏</div>
-            <div><h1 style={{ margin: "3px 0 2px", fontSize: "clamp(25px,5vw,36px)", fontWeight: 950, letterSpacing: "-1px" }}>SOLE ROOM <span style={{ color: "#0866e8" }}>DISCUSSION</span></h1><p style={{ margin: 0, color: "#64748b", fontSize: 13 }}>The discussion hub of SOLE MARKET PH.</p></div>
+        <section aria-label="Sole Room Discussion" style={{ position: "relative", overflow: "hidden", margin: "0 0 24px", padding: "clamp(16px, 3vw, 28px)", borderRadius: 20, border: "1px solid #d8e8ff", background: "linear-gradient(120deg, #ffffff 0%, #f1f7ff 58%, #e5f1ff 100%)", boxShadow: "0 8px 22px rgba(15, 72, 145, .06)" }}>
+          <div style={{ position: "absolute", top: -90, right: -65, width: 210, height: 210, borderRadius: "50%", background: "rgba(37, 99, 235, .07)" }} />
+          <div className="sole-room-hero-row" style={{ position: "relative", display: "flex", alignItems: "center", gap: 14 }}>
+            <div aria-hidden="true" style={{ width: 54, height: 54, flex: "0 0 54px", borderRadius: 16, display: "grid", placeItems: "center", color: "#075ce5", background: "#eaf2ff", fontSize: 28 }}>☏</div>
+            <div style={{ flex: "1 1 0", minWidth: 0 }}>
+              <p style={{ margin: "0 0 8px", color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 1.5 }}>SOLE MARKET PH · COMMUNITY</p>
+              <h1 style={{ margin: 0, color: "#101827", fontSize: "clamp(22px, 3.4vw, 34px)", lineHeight: 1.12, fontWeight: 950, letterSpacing: "-.7px" }}>SOLE ROOM DISCUSSION</h1>
+              <p style={{ maxWidth: 480, margin: "9px 0 0", color: "#475569", fontSize: 13, lineHeight: 1.45 }}>The discussion hub of SOLE MARKET PH.</p>
+            </div>
           </div>
         </section>
         <button onClick={() => setShowComposer((v) => !v)} style={{ width: "100%", marginTop: 16, border: 0, borderRadius: 13, padding: 16, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>＋ Create a Discussion</button>
