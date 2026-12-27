@@ -69,7 +69,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     if (!supabase) { setMiniChatError("Hindi available ang chat connection sa ngayon."); return; }
     const taggedName = (post.taggedSeller || "").replace(/^@/, "").trim();
     if (!post.taggedSellerId && !taggedName) { setMiniChatError("Walang seller na naka-tag sa discussion na ito."); return; }
-    setMiniChatBusy(true); setMiniChatError(""); setMiniChatMinimized(false);
+    setMiniChatBusy(true); setMiniChatError(""); setMiniChatMinimized(false); setMiniChatIsSelf(false);
     try {
       const { data: auth, error: authError } = await supabase.auth.getUser();
       const uid = auth.user?.id;
