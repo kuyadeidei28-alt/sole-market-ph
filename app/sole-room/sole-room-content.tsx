@@ -613,7 +613,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             flex-wrap: nowrap !important;
             justify-content: flex-start !important;
             width: 100% !important;
-            gap: 19px !important;
+            gap: 14px !important;
             overflow-x: auto !important;
             overflow-y: hidden !important;
             white-space: nowrap !important;
@@ -631,6 +631,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             gap: 7px !important;
             padding: 10px 14px !important;
             font-size: 11px !important;
+            font-weight: 700 !important;
             line-height: 1.2 !important;
             white-space: nowrap !important;
           }
