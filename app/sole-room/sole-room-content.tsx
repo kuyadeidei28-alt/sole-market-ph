@@ -427,14 +427,14 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </div>
       </header>}
       <div className={`sole-room-content${embedded ? " sole-room-embedded" : ""}`} style={{ width: "100%", maxWidth: embedded ? "none" : 900, boxSizing: "border-box", margin: "0 auto", padding: embedded ? "0" : "24px 16px 60px" }}>
-        <section aria-label="Sole Room Discussion" style={{ position: "relative", overflow: "hidden", margin: "0 0 24px", padding: "clamp(16px, 3vw, 28px)", borderRadius: 20, border: "1px solid #d8e8ff", background: "linear-gradient(120deg, #ffffff 0%, #f1f7ff 58%, #e5f1ff 100%)", boxShadow: "0 8px 22px rgba(15, 72, 145, .06)" }}>
+        <section aria-label="Sole Room Discussion" style={{ position: "relative", overflow: "hidden", margin: "0 0 24px", padding: "clamp(14px, 2.5vw, 22px)", borderRadius: 20, border: "1px solid #d8e8ff", background: "linear-gradient(120deg, #ffffff 0%, #f1f7ff 58%, #e5f1ff 100%)", boxShadow: "0 8px 22px rgba(15, 72, 145, .06)" }}>
           <div style={{ position: "absolute", top: -90, right: -65, width: 210, height: 210, borderRadius: "50%", background: "rgba(37, 99, 235, .07)" }} />
           <div className="sole-room-hero-row" style={{ position: "relative", display: "flex", alignItems: "center", gap: 14 }}>
-            <div aria-hidden="true" style={{ width: 54, height: 54, flex: "0 0 54px", borderRadius: 16, display: "grid", placeItems: "center", color: "#075ce5", background: "#eaf2ff", fontSize: 28 }}>☏</div>
+            <div aria-hidden="true" style={{ width: 44, height: 44, flex: "0 0 44px", borderRadius: 16, display: "grid", placeItems: "center", color: "#075ce5", background: "#eaf2ff", fontSize: 23 }}>☏</div>
             <div style={{ flex: "1 1 0", minWidth: 0 }}>
               <p style={{ margin: "0 0 8px", color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 1.5 }}>SOLE MARKET PH · COMMUNITY</p>
-              <h1 style={{ margin: 0, color: "#101827", fontSize: "clamp(22px, 3.4vw, 34px)", lineHeight: 1.12, fontWeight: 950, letterSpacing: "-.7px" }}>SOLE ROOM DISCUSSION</h1>
-              <p style={{ maxWidth: 480, margin: "9px 0 0", color: "#475569", fontSize: 13, lineHeight: 1.45 }}>The discussion hub of SOLE MARKET PH.</p>
+              <h1 style={{ margin: 0, color: "#101827", fontSize: "clamp(20px, 3.1vw, 30px)", lineHeight: 1.12, fontWeight: 950, letterSpacing: "-.7px" }}>SOLE ROOM DISCUSSION</h1>
+              <p style={{ maxWidth: 480, margin: "9px 0 0", color: "#475569", fontSize: 12, lineHeight: 1.4 }}>The discussion hub of SOLE MARKET PH.</p>
             </div>
           </div>
         </section>
@@ -633,16 +633,17 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             flex-direction: row !important;
             align-items: center !important;
             justify-content: center !important;
-            gap: 7px !important;
-            padding: 10px 14px !important;
-            font-size: 11px !important;
+            gap: 6px !important;
+            padding: 9px 11px !important;
+            font-size: 14px !important;
             font-weight: 700 !important;
             line-height: 1.2 !important;
             white-space: nowrap !important;
           }
           .sole-room-page .site-header .main-nav a svg { width: 20px !important; height: 20px !important; flex: 0 0 20px !important; }
           .sole-room-page .site-header .main-nav a span { min-width: max-content !important; overflow-wrap: normal !important; }
-          .sole-room-page .sole-room-content { padding: 18px 12px 44px !important; }
+          .sole-room-page .sole-room-content { padding: 14px 12px 44px !important; }
+          .sole-room-page .sole-room-hero-row { gap: 10px !important; }
         }
         .sole-room-page button, .sole-room-page input, .sole-room-page textarea, .sole-room-page select { font: inherit; }
         .sole-room-nav { scrollbar-width: none; }
