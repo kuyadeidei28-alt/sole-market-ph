@@ -427,16 +427,14 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </div>
       </header>}
       <div className={`sole-room-content${embedded ? " sole-room-embedded" : ""}`} style={{ width: "100%", maxWidth: embedded ? "none" : 900, boxSizing: "border-box", margin: "0 auto", padding: embedded ? "0" : "24px 16px 60px" }}>
-        <section aria-label="Sole Room Discussion" style={{ position: "relative", overflow: "hidden", margin: "0 0 24px", padding: "clamp(14px, 2.5vw, 22px)", borderRadius: 20, border: "1px solid #d8e8ff", background: "linear-gradient(120deg, #ffffff 0%, #f1f7ff 58%, #e5f1ff 100%)", boxShadow: "0 8px 22px rgba(15, 72, 145, .06)" }}>
-          <div style={{ position: "absolute", top: -90, right: -65, width: 210, height: 210, borderRadius: "50%", background: "rgba(37, 99, 235, .07)" }} />
-          <div className="sole-room-hero-row" style={{ position: "relative", display: "flex", alignItems: "center", gap: 14 }}>
-            <div aria-hidden="true" style={{ width: 44, height: 44, flex: "0 0 44px", borderRadius: 16, display: "grid", placeItems: "center", color: "#075ce5", background: "#eaf2ff", fontSize: 23 }}>☏</div>
-            <div style={{ flex: "1 1 0", minWidth: 0 }}>
-              <p style={{ margin: "0 0 8px", color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 1.5 }}>SOLE MARKET PH · COMMUNITY</p>
-              <h1 style={{ margin: 0, color: "#101827", fontSize: "clamp(20px, 3.1vw, 30px)", lineHeight: 1.12, fontWeight: 950, letterSpacing: "-.7px" }}>SOLE ROOM DISCUSSION</h1>
-              <p style={{ maxWidth: 480, margin: "9px 0 0", color: "#475569", fontSize: 12, lineHeight: 1.4 }}>The discussion hub of SOLE MARKET PH.</p>
-            </div>
+        <section aria-label="Sole Room Discussion" className="smp-section-hero">
+          <div className="smp-section-hero-orb" />
+          <div className="smp-section-hero-copy">
+            <p className="smp-section-eyebrow">SOLE MARKET PH · COMMUNITY</p>
+            <h1 className="smp-section-title">SOLE ROOM DISCUSSION</h1>
+            <p className="smp-section-description">The discussion hub of SOLE MARKET PH.</p>
           </div>
+          <div className="smp-section-icon" aria-hidden="true">☏</div>
         </section>
         <button onClick={() => setShowComposer((v) => !v)} style={{ width: "100%", marginTop: 16, border: 0, borderRadius: 13, padding: 16, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>＋ Create a Discussion</button>
         {showComposer && <section style={{ marginTop: 12, padding: 16, borderRadius: 16, background: "#fff", border: "1px solid #dce3ed", display: "grid", gap: 10 }}>
@@ -608,6 +606,14 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           </div></section></div>}
       <style>{`
         .sole-room-page, .sole-room-page * { box-sizing: border-box; }
+        .smp-section-hero { position:relative; display:flex; align-items:center; gap:18px; overflow:hidden; margin:0 0 24px; padding:clamp(16px,3vw,28px); border:1px solid #d8e8ff; border-radius:20px; background:linear-gradient(120deg,#fff 0%,#f1f7ff 58%,#e5f1ff 100%); box-shadow:0 8px 22px rgba(15,72,145,.06); }
+        .smp-section-hero-orb { position:absolute; top:-90px; right:-65px; width:210px; height:210px; border-radius:50%; background:rgba(37,99,235,.07); pointer-events:none; }
+        .smp-section-hero-copy { position:relative; flex:1 1 0; min-width:0; }
+        .smp-section-eyebrow { margin:0 0 8px; color:#075ce5; font-size:10px; font-weight:900; letter-spacing:1.5px; }
+        .smp-section-title { margin:0; color:#101827; font-size:clamp(22px,3.4vw,34px); line-height:1.12; font-weight:950; letter-spacing:-.7px; }
+        .smp-section-description { max-width:480px; margin:9px 0 0; color:#475569; font-size:13px; line-height:1.45; }
+        .smp-section-icon { position:relative; flex:0 0 88px; width:88px; height:88px; display:grid; place-items:center; border-radius:22px; background:#eaf2ff; color:#075ce5; font-size:42px; }
+        @media(max-width:640px) { .smp-section-hero { gap:12px; padding:18px 16px; } .smp-section-icon { flex-basis:64px; width:64px; height:64px; border-radius:18px; font-size:32px; } .smp-section-title { font-size:clamp(22px,5.8vw,30px); } .smp-section-description { font-size:13px; } }
         @media (max-width: 640px) {
           .sole-room-page { margin: 0 !important; padding: 0 !important; }
           .sole-room-page .site-header { margin: 0 !important; padding: 0 !important; }
