@@ -77,12 +77,18 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     if (category !== "Shared with Me" || !supabase) return;
     let active = true;
     setSharedLoading(true);
-    supabase.from("sole_room_discussion_shares").select("id,sender_id,original_post_id,post_snapshot,created_at").order("created_at", { ascending: false }).limit(100).then(({ data, error }) => {
+    void (async () => {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) {
+        if (active) { setSharedItems([]); setSharedLoading(false); }
+        return;
+      }
+      const { data, error } = await supabase.from("sole_room_discussion_shares").select("id,sender_id,original_post_id,post_snapshot,created_at").eq("recipient_id", auth.user.id).order("created_at", { ascending: false }).limit(100);
       if (!active) return;
       if (error) setShareNotice("Hindi ma-load ang shared discussions. Pakisubukan ulit.");
       else setSharedItems((data || []) as typeof sharedItems);
       setSharedLoading(false);
-    });
+    })();
     return () => { active = false; };
   }, [category]);
 
@@ -107,10 +113,11 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   }
 
   async function openSharedDiscussion(item: { original_post_id: string; post_snapshot: Discussion }) {
+    let original = item.post_snapshot;
     if (supabase) {
       const { data, error } = await supabase.from("sole_room_discussions").select("id,author,category,title,body,images,tagged_seller,tagged_seller_id").eq("id", item.original_post_id).maybeSingle();
       if (!error && data) {
-        setSelectedShared({
+        original = {
           id: Number(data.id),
           author: data.author,
           category: data.category,
@@ -122,11 +129,16 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           images: data.images || [],
           taggedSeller: data.tagged_seller || undefined,
           taggedSellerId: data.tagged_seller_id || undefined
-        });
-        return;
+        };
       }
     }
-    setSelectedShared(item.post_snapshot);
+    setPosts(current => [original, ...current.filter(post => String(post.id) !== String(original.id))]);
+    setSelectedShared(null);
+    setCategory("All");
+    window.setTimeout(() => {
+      const target = document.getElementById("sole-room-post-" + original.id);
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 180);
   }
 
   async function sendDiscussionShare(recipientId: string) {
@@ -436,7 +448,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             <button type="button" onClick={() => { void openSharedDiscussion(item); }} style={{ width: "100%", padding: 12, border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850 }}>View Discussion ↗</button>
           </article>)}
         </div> : <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
-          {filtered.map((post) => <article key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
+          {filtered.map((post) => <article id={"sole-room-post-" + post.id} key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
               <div><b>{post.author}</b><p style={{ margin: "4px 0 0", color: "#64748b", fontSize: 11 }}>{post.time} · {post.category}</p></div>
               <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span>
