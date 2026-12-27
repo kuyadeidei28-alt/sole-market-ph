@@ -9,7 +9,7 @@ type Discussion = { id: number; author: string; category: string; title: string;
 
 const initialDiscussions: Discussion[] = [];
 
-const categories = ["All", "Sneaker Talk", "Legit Check", "Vouching", "Market Updates"];
+const categories = ["All", "Sneaker Talk", "Legit Check & Vouching", "Market Updates"];
 
 export default function SoleRoomContent({ embedded = false }: { embedded?: boolean }) {
   const [posts, setPosts] = useState(initialDiscussions);
@@ -194,8 +194,8 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   }
   async function publish() {
     if (!title.trim() || !body.trim()) { setPublishMessage("Please enter a discussion title and message."); return; }
-    if (postCategory === "Vouching" && !selectedSeller) { setPublishMessage("Please tag the seller you want to vouch for."); return; }
-    if (postCategory !== "Legit Check" && images.length) { setPublishMessage("Photo uploads are only available for Legit Check."); return; }
+    
+    if (postCategory !== "Legit Check & Vouching" && images.length) { setPublishMessage("Photo uploads are only available for Legit Check & Vouching."); return; }
     setUploading(true); setPublishMessage("");
     try {
       const uploadedImages: string[] = [];
@@ -247,8 +247,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             {categoryMenuOpen && <div style={{ border: "1px solid #dbe3ee", borderRadius: 14, background: "#fff", overflow: "hidden", boxShadow: "0 12px 30px rgba(15,23,42,.10)" }}>
               {[
                 { name: "Sneaker Talk", description: "Sneaker discussions, recommendations and upcoming releases." },
-                { name: "Legit Check", description: "Ask for authenticity opinions and share legit-check tips." },
-                { name: "Vouching", description: "Share buyer or seller feedback, transaction references and vouches." },
+                { name: "Legit Check & Vouching", description: "Ask for authenticity checks, upload shoe photos, tag sellers, and share transaction feedback or vouches." },
                 { name: "Market Updates", description: "Discuss sneaker market news, price trends and industry updates." }
               ].map((item, index) => <button key={item.name} type="button" onClick={() => { setPostCategory(item.name); setCategoryMenuOpen(false); }} style={{ width: "100%", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: 10, padding: "13px 14px", border: 0, borderBottom: index === 3 ? 0 : "1px solid #edf1f6", background: postCategory === item.name ? "#eff6ff" : "#fff", color: "#111827", textAlign: "left", cursor: "pointer" }}>
                 <span><strong style={{ display: "block", fontSize: 14 }}>{item.name}</strong><small style={{ display: "block", marginTop: 4, color: "#64748b", fontSize: 11, lineHeight: 1.4, fontWeight: 500 }}>{item.description}</small></span>
@@ -256,8 +255,8 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
               </button>)}
             </div>}
           </div>
-          {postCategory === "Vouching" && <div style={{ display: "grid", gap: 7 }}>
-            <label htmlFor="sole-room-seller" style={{ fontSize: 12, fontWeight: 800, color: "#334155" }}>Tag a Seller <span style={{ color: "#dc2626" }}>*</span></label>
+          {postCategory === "Legit Check & Vouching" && <div style={{ display: "grid", gap: 7 }}>
+            <label htmlFor="sole-room-seller" style={{ fontSize: 12, fontWeight: 800, color: "#334155" }}>Tag a Seller <span style={{ color: "#64748b", fontWeight: 500 }}>(optional)</span></label>
             <div style={{ position: "relative" }}>
               <span aria-hidden="true" style={{ position: "absolute", left: 13, top: 12, color: "#0866e8", fontSize: 18, fontWeight: 900 }}>@</span>
               <input id="sole-room-seller" value={sellerSearch} onChange={(e) => { setSellerSearch(e.target.value); setSelectedSeller(null); }} placeholder="Search and tag a seller..." style={{ width: "100%", padding: "13px 14px 13px 38px", border: "1px solid #93c5fd", borderRadius: 11, fontSize: 14 }} />
@@ -268,16 +267,16 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             </div>}
             <small style={{ color: "#64748b", fontSize: 11 }}>Select a seller from approved SOLE MARKET PH listings.</small>
           </div>}
-          {postCategory === "Legit Check" && <div style={{ display: "grid", gap: 8 }}>
+          {postCategory === "Legit Check & Vouching" && <div style={{ display: "grid", gap: 8 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}><label htmlFor="sole-room-photos" style={{ fontSize: 12, fontWeight: 850 }}>Upload Photos (Max 4)</label><span style={{ color: "#64748b", fontSize: 12, fontWeight: 800 }}>{images.length} / 4</span></div>
             <input id="sole-room-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(e) => { const selected = Array.from(e.target.files || []).slice(0, 4); setImages(selected); setPublishMessage(""); }} style={{ width: "100%", padding: 11, border: "1px dashed #93c5fd", borderRadius: 11, background: "#f8fbff", fontSize: 12 }} />
             {images.length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 7 }}>{images.map((file, index) => <div key={file.name + index} style={{ minWidth: 0 }}><img src={URL.createObjectURL(file)} alt={`Legit Check photo ${index + 1}`} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9, border: "1px solid #dbeafe" }} /><button type="button" onClick={() => setImages((current) => current.filter((_, i) => i !== index))} style={{ width: "100%", marginTop: 4, border: 0, borderRadius: 6, padding: 5, background: "#fee2e2", color: "#991b1b", fontSize: 10, fontWeight: 800 }}>Remove</button></div>)}</div>}
             <small style={{ color: "#64748b", fontSize: 11 }}>You can upload up to 4 photos for Legit Check only. JPG, PNG or WebP.</small>
           </div>}
           <input required value={title} onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
-          <textarea required value={body} onChange={(e) => { setBody(e.target.value); setPublishMessage(""); }} maxLength={2000} rows={4} placeholder={postCategory === "Legit Check" ? "Describe the item and what you want checked..." : postCategory === "Vouching" ? "Share your transaction experience, feedback or vouch..." : "Write your discussion..."} style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
-          <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>{postCategory === "Legit Check" ? "Photos are allowed only for Legit Check (maximum 4)." : postCategory === "Vouching" ? "Tag the seller you are referring to. No photo attachments." : "Text only. Photo and file attachments are not allowed."}</p>
-          <p role="status" style={{ margin: 0, color: publishMessage.includes("added") ? "#15803d" : "#64748b", fontSize: 12 }}>{publishMessage}</p><div style={{ display: "flex", justifyContent: "flex-end" }}><button type="button" onClick={publish} disabled={!title.trim() || !body.trim() || uploading || (postCategory === "Vouching" && !selectedSeller)} style={{ minWidth: 150, padding: "12px 20px", border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, fontSize: 15, cursor: !title.trim() || !body.trim() ? "not-allowed" : "pointer", opacity: !title.trim() || !body.trim() ? .55 : 1 }}>{uploading ? "Uploading..." : "Publish"}</button></div>
+          <textarea required value={body} onChange={(e) => { setBody(e.target.value); setPublishMessage(""); }} maxLength={2000} rows={4} placeholder={postCategory === "Legit Check & Vouching" ? "Describe the item, ask for a legit check, or share your transaction experience and vouch..." : "Write your discussion..."} style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
+          <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>{postCategory === "Legit Check & Vouching" ? "You can upload up to 4 photos and optionally tag a seller for a legit check or vouch." : "Text only. Photo and file attachments are not allowed."}</p>
+          <p role="status" style={{ margin: 0, color: publishMessage.includes("added") ? "#15803d" : "#64748b", fontSize: 12 }}>{publishMessage}</p><div style={{ display: "flex", justifyContent: "flex-end" }}><button type="button" onClick={publish} disabled={!title.trim() || !body.trim() || uploading || false} style={{ minWidth: 150, padding: "12px 20px", border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, fontSize: 15, cursor: !title.trim() || !body.trim() ? "not-allowed" : "pointer", opacity: !title.trim() || !body.trim() ? .55 : 1 }}>{uploading ? "Uploading..." : "Publish"}</button></div>
         </section>}
         <div className="sole-room-tabs" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10, padding: "18px 0 12px" }}>
           <button onClick={() => setCategory("All")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "All" ? "#eaf2ff" : "#fff", color: category === "All" ? "#075ce5" : "#334155", fontWeight: 800 }}>All Discussions</button>
