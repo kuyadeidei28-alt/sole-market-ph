@@ -1351,13 +1351,13 @@ export default function CommunityPage() {
     </header>
 
     <main className="community-page-main" style={{ maxWidth: 980, margin: "0 auto", padding: "32px 20px 64px", boxSizing: "border-box" }}>
-      <section aria-label="Discovery: find stores near you" style={{ position: "relative", overflow: "hidden", margin: "0 0 24px", padding: "clamp(16px, 3vw, 28px)", borderRadius: 20, border: "1px solid #d8e8ff", background: "linear-gradient(120deg, #ffffff 0%, #f1f7ff 58%, #e5f1ff 100%)", boxShadow: "0 8px 22px rgba(15, 72, 145, .06)" }}>
-        <div style={{ position: "absolute", top: -90, right: -65, width: 210, height: 210, borderRadius: "50%", background: "rgba(37, 99, 235, .07)" }} />
-        <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 10 }}>
+      <section aria-label="Discovery: find stores near you" className="smp-section-hero">
+        <div className="smp-section-hero-orb" />
+        <div className="smp-section-hero-copy">
           <div style={{ flex: "1 1 0", minWidth: 0 }}>
-            <p style={{ margin: "0 0 8px", color: "#075ce5", fontSize: 10, fontWeight: 900, letterSpacing: 1.5 }}>SOLE MARKET PH · DISCOVER</p>
-            <h2 style={{ margin: 0, color: "#101827", fontSize: "clamp(22px, 3.4vw, 34px)", lineHeight: 1.12, fontWeight: 950, letterSpacing: "-.7px" }}><span style={{ color: "#101827" }}>DISCOVERY</span></h2>
-            <p style={{ maxWidth: 480, margin: "9px 0 0", color: "#475569", fontSize: 13, lineHeight: 1.45 }}>Find stores, brands, and shops near you.</p>
+            <p className="smp-section-eyebrow">SOLE MARKET PH · DISCOVER</p>
+            <h2 className="smp-section-title">DISCOVERY</h2>
+            <p className="smp-section-description">Find stores, brands, and shops near you.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 12px", marginTop: 13, color: "#1e3a8a", fontSize: 10, fontWeight: 800 }}>
               <span>⌖ Search by location</span><span>✓ Verified listings</span><span>▣ Stores &amp; pages</span>
             </div>
