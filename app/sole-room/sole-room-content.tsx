@@ -148,18 +148,25 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     setMiniChatBusy(false);
   }
   useEffect(() => {
-    if (!showComposer || postCategory !== "Vouching" || !supabase) return;
+    if (!showComposer || postCategory !== "Legit Check & Vouching" || !supabase) return;
     let active = true;
     setSellerLoading(true);
-    supabase.from("products").select("seller_id,seller_name").eq("status", "approved").not("seller_name", "is", null).limit(300)
-      .then(({ data }) => {
+    // Use the canonical TALK directory so every verified seller appears,
+    // even when they have no approved product listing yet.
+    supabase.rpc("list_bulk_chat_sellers")
+      .then(({ data, error }) => {
         if (!active) return;
-        const unique = new Map<string, { id: string; name: string }>();
-        (data || []).forEach((row: { seller_id: string | null; seller_name: string | null }) => {
-          const name = String(row.seller_name || "").trim();
-          if (row.seller_id && name && !unique.has(row.seller_id)) unique.set(row.seller_id, { id: row.seller_id, name });
-        });
-        setSellerOptions(Array.from(unique.values()).sort((a, b) => a.name.localeCompare(b.name)));
+        if (error) {
+          console.error("Unable to load verified sellers for Sole Room", error);
+          setSellerOptions([]);
+        } else {
+          const unique = new Map<string, { id: string; name: string }>();
+          (data || []).forEach((row: { id: string; display_name: string | null }) => {
+            const name = String(row.display_name || "").trim();
+            if (row.id && name && !unique.has(row.id)) unique.set(row.id, { id: row.id, name });
+          });
+          setSellerOptions(Array.from(unique.values()).sort((a, b) => a.name.localeCompare(b.name)));
+        }
         setSellerLoading(false);
       });
     return () => { active = false; };
