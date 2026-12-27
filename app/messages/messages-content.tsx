@@ -94,7 +94,7 @@ export default function MessagesContent() {
   }
 
   const activeConversation = conversations.find(item => item.conversation_id === activeId);
-  const callUrl = activeId ? "https://meet.jit.si/SoleMarketPH-" + activeId.replace(/-/g, "") : "";
+
 
   return <main style={{ minHeight: "100vh", background: "#f5f7fb", color: "#111827" }}>
     <header style={{ background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
