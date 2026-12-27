@@ -427,16 +427,17 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </div>
       </header>}
       <div className={`sole-room-content${embedded ? " sole-room-embedded" : ""}`} style={{ width: "100%", maxWidth: embedded ? "none" : 900, boxSizing: "border-box", margin: "0 auto", padding: embedded ? "0" : "24px 16px 60px" }}>
-        <section aria-label="Sole Room Discussion" className="smp-section-hero">
+        <section aria-label="Sole Hype Community" className="smp-section-hero">
           <div className="smp-section-hero-orb" />
+          <div className="smp-section-icon" aria-hidden="true">♧</div>
           <div className="smp-section-hero-copy">
             <p className="smp-section-eyebrow">SOLE MARKET PH · COMMUNITY</p>
-            <h1 className="smp-section-title">SOLE ROOM DISCUSSION</h1>
-            <p className="smp-section-description">The discussion hub of SOLE MARKET PH.</p>
+            <h1 className="smp-section-title">SOLE HYPE COMMUNITY</h1>
+            <p className="smp-section-description">The community for sneaker buyers, sellers, collectors, and shoe enthusiasts.</p>
           </div>
-          <div className="smp-section-icon" aria-hidden="true">☏</div>
         </section>
-        <button onClick={() => setShowComposer((v) => !v)} style={{ width: "100%", marginTop: 16, border: 0, borderRadius: 13, padding: 16, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>＋ Create a Discussion</button>
+        <Link href="https://www.facebook.com/share/g/19rvbpYqBp/" target="_blank" rel="noopener noreferrer" style={{ display: "flex", width: "100%", minHeight: 58, alignItems: "center", justifyContent: "center", boxSizing: "border-box", margin: "0 0 16px", padding: "16px 20px", borderRadius: 13, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, textAlign: "center", textDecoration: "none" }}>Join SOLE HYPE COMMUNITY</Link>
+        <button onClick={() => setShowComposer((v) => !v)} style={{ width: "100%", marginTop: 0, border: 0, borderRadius: 13, padding: 16, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>＋ Create a Discussion</button>
         {showComposer && <section style={{ marginTop: 12, padding: 16, borderRadius: 16, background: "#fff", border: "1px solid #dce3ed", display: "grid", gap: 10 }}>
           <div style={{ display: "grid", gap: 7 }}>
             <span style={{ fontSize: 12, fontWeight: 800, color: "#334155" }}>Category</span>
