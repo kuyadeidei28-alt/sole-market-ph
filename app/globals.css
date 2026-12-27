@@ -265,6 +265,16 @@ html[data-theme="dark"] .theme-switch { background:#F4F7FC; color:#111827; borde
 @media(max-width:640px) { .theme-switch { right:12px; bottom:12px; min-height:42px; padding:0 13px; font-size:12px; } }
 
 
+/* Shared section heading system: Discovery and Sole Room */
+.smp-section-hero { position:relative; display:flex; align-items:center; gap:18px; overflow:hidden; margin:0 0 24px; padding:clamp(16px,3vw,28px); border:1px solid #d8e8ff; border-radius:20px; background:linear-gradient(120deg,#fff 0%,#f1f7ff 58%,#e5f1ff 100%); box-shadow:0 8px 22px rgba(15,72,145,.06); }
+.smp-section-hero-orb { position:absolute; top:-90px; right:-65px; width:210px; height:210px; border-radius:50%; background:rgba(37,99,235,.07); pointer-events:none; }
+.smp-section-hero-copy { position:relative; flex:1 1 0; min-width:0; }
+.smp-section-eyebrow { margin:0 0 8px; color:#075ce5; font-size:10px; font-weight:900; letter-spacing:1.5px; }
+.smp-section-title { margin:0; color:#101827; font-size:clamp(22px,3.4vw,34px); line-height:1.12; font-weight:950; letter-spacing:-.7px; }
+.smp-section-description { max-width:480px; margin:9px 0 0; color:#475569; font-size:13px; line-height:1.45; }
+.smp-section-icon { position:relative; flex:0 0 88px; width:88px; height:88px; display:grid; place-items:center; border-radius:22px; background:#eaf2ff; color:#075ce5; font-size:42px; }
+.smp-section-map-icon { flex-basis:clamp(88px,17vw,150px); width:auto; height:auto; background:transparent; border-radius:0; }
+@media(max-width:640px) { .smp-section-hero { gap:12px; padding:18px 16px; } .smp-section-icon:not(.smp-section-map-icon) { flex-basis:64px; width:64px; height:64px; border-radius:18px; font-size:32px; } .smp-section-title { font-size:clamp(22px,5.8vw,30px); } .smp-section-description { font-size:13px; } }
 /* Homepage rotating hero background */
 .hero-slideshow { isolation:isolate; background:#050914 !important; }
 .hero-slideshow .hero-slides { position:absolute; inset:0; z-index:0; }
