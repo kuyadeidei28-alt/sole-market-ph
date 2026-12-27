@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import AccountMenu from "@/app/account-menu";
-import JitsiCallModal from "@/app/components/jitsi-call-modal";
+import WebRTCCallModal from "@/app/components/webrtc-call-modal";
 
 type Seller = { id: string; display_name: string | null; avatar_url: string | null };
 type Conversation = { id: string; participant_one: string; participant_two: string; updated_at: string };
