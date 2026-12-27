@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
-import SoleRoomContent from "@/app/sole-room/sole-room-content";
 import { supabase } from "@/lib/supabase";
 
 const FACEBOOK_GROUP_URL = "https://www.facebook.com/share/g/19rvbpYqBp/";
@@ -1340,7 +1339,7 @@ export default function CommunityPage() {
           <Link href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 5 5h14l2 5.5M4 10.5V20h16v-9.5M3 10.5c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg><span>Marketplace</span></Link>
           <Link href="/apparel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 12 2l4 2 4 2-2 5-2-1v10H8V10l-2 1-2-5 4-2Z"/></svg><span>Essentials</span></Link>
           <Link href="/stores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 6.5L8 16l2.5-6.5L16 8Z"/></svg><span>Discovery</span></Link>
-          <Link className="nav-active" href="/community" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.4-4 2.7-6 6.5-6s6.1 2 6.5 6M15 14.5c3.5-.2 5.5 1.5 6 4.5"/></svg><span>Community</span></Link>
+          <Link href="/sole-room"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 13h5"/></svg><span>Sole Room</span></Link>
 
           </nav>
         <div className="header-actions">
@@ -1371,12 +1370,7 @@ export default function CommunityPage() {
           Join SOLE HYPE COMMUNITY
         </a>
       </section>
-
-      <section aria-label="Sole Room Discussion" style={{ marginTop: 22, marginBottom: 8 }}>
-        <SoleRoomContent embedded />
-      </section>
-
-            <style>{`
+<style>{`
         body:has(.community-page-main) {
           background: #ffffff !important;
           background-image: none !important;
