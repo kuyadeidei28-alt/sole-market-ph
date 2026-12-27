@@ -414,11 +414,11 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           <div className="sole-room-actions" style={{ display: "flex", flex: "0 0 auto", alignItems: "center", gap: 8 }}><Link href="/seller" style={{ background: "#0866e8", color: "#fff", padding: "11px 13px", borderRadius: 12, fontWeight: 800, textDecoration: "none", fontSize: 12, whiteSpace: "nowrap" }}>+ Post a Product</Link><AccountMenu /></div>
         </div>
         <nav className="sole-room-nav" aria-label="Main navigation" style={{ maxWidth: 1100, margin: "0 auto", padding: "0 18px 12px", display: "flex", gap: 8, overflowX: "auto" }}>
-          {[["Marketplace", "/"], ["Essentials", "/apparel"], ["Discovery", "/stores"], ["Community", "/community"]].map(([label, href]) => <Link key={href} href={href} style={{ flex: "1 0 auto", textAlign: "center", padding: "11px 13px", border: "1px solid #dce2eb", borderRadius: 12, background: href === "/community" ? "#0866e8" : "#fff", color: href === "/community" ? "#fff" : "#111827", fontWeight: 800, textDecoration: "none", fontSize: 13 }}>{label}</Link>)}
+          {[["Marketplace", "/"], ["Essentials", "/apparel"], ["Discovery", "/stores"], ["Community", "/community"]].map(([label, href]) => <Link key={href} href={href} style={{ flex: "1 0 auto", textAlign: "center", padding: "11px 13px", border: "1px solid #dce2eb", borderRadius: 12, background: href === "/sole-room" ? "#0866e8" : "#fff", color: href === "/sole-room" ? "#fff" : "#111827", fontWeight: 800, textDecoration: "none", fontSize: 13 }}>{label}</Link>)}
         </nav>
       </header>}
       <div className={`sole-room-content${embedded ? " sole-room-embedded" : ""}`} style={{ width: "100%", maxWidth: embedded ? "none" : 900, boxSizing: "border-box", margin: "0 auto", padding: embedded ? "0" : "24px 16px 60px" }}>
-        {!embedded && <Link href="/community" style={{ color: "#0866e8", textDecoration: "none", fontWeight: 800, fontSize: 13 }}>← Back to Community</Link>}
+        {!embedded && <Link href="/" style={{ color: "#0866e8", textDecoration: "none", fontWeight: 800, fontSize: 13 }}>← Back to Marketplace</Link>}
         <section style={{ marginTop: embedded ? 0 : 18, padding: "22px 20px", borderRadius: 20, background: "#fff", border: "1px solid #e0e6ef", boxShadow: "0 8px 24px rgba(15,23,42,.04)" }}>
           <div className="sole-room-hero-row" style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div aria-hidden="true" style={{ width: 54, height: 54, flex: "0 0 54px", borderRadius: 16, display: "grid", placeItems: "center", color: "#0866e8", background: "#eaf2ff", fontSize: 28 }}>☏</div>
