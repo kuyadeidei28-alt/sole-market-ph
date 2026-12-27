@@ -404,7 +404,18 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     });
     return () => { active = false; };
   }, [sellerPreviewId]);
-  async function openAuthorSellerPreview(authorName: string) {\n    if (!supabase || !authorName.trim()) return;\n    const { data, error } = await supabase.from("profiles").select("id").ilike("display_name", authorName.trim()).limit(1).maybeSingle();\n    if (error || !data?.id) {\n      setSellerPreview(null);\n      setSellerPreviewId("unavailable");\n      return;\n    }\n    setSellerPreviewId(data.id);\n  }\n\n  async function openSellerPreview(post: Discussion) {
+  async function openAuthorSellerPreview(authorName: string) {
+    if (!supabase || !authorName.trim()) return;
+    const { data, error } = await supabase.from("profiles").select("id").ilike("display_name", authorName.trim()).limit(1).maybeSingle();
+    if (error || !data?.id) {
+      setSellerPreview(null);
+      setSellerPreviewId("unavailable");
+      return;
+    }
+    setSellerPreviewId(data.id);
+  }
+
+  async function openSellerPreview(post: Discussion) {
     if (post.taggedSellerId) {
       setSellerPreviewId(post.taggedSellerId);
       return;
