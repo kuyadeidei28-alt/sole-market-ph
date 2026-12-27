@@ -94,7 +94,15 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     setShareBusy(true);
     const { data, error } = await supabase.rpc("list_bulk_chat_sellers");
     if (error) setShareNotice("Hindi ma-load ang verified sellers. Pakisubukan ulit.");
-    else setShareSellers((data || []).map((row: { id: string; display_name: string | null }) => ({ id: row.id, name: String(row.display_name || "").trim() })).filter((row: { id: string; name: string }) => row.id && row.name));
+    else {
+      const sellers = (data || []).map((row: { id: string; display_name: string | null }) => ({ id: row.id, name: String(row.display_name || "").trim() })).filter((row: { id: string; name: string }) => row.id && row.name);
+      const { data: auth } = await supabase.auth.getUser();
+      if (auth.user && !sellers.some((seller: { id: string }) => seller.id === auth.user?.id)) {
+        const { data: profile } = await supabase.from("profiles").select("display_name").eq("id", auth.user.id).maybeSingle();
+        sellers.unshift({ id: auth.user.id, name: String(profile?.display_name || auth.user.user_metadata?.full_name || auth.user.email || "My account") + " (You)" });
+      }
+      setShareSellers(sellers);
+    }
     setShareBusy(false);
   }
 
