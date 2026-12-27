@@ -151,8 +151,10 @@ button:not(.clear-search), .top .btn { background:var(--blue); color:white; bord
   .header-actions { margin-left:auto; gap:8px; }
   .login-link { display:none; }
   .header-actions .btn { padding:10px 11px; font-size:11px; }
-  .main-nav { justify-content:flex-start; gap:19px; overflow-x:auto; white-space:nowrap; }
-  .main-nav a { font-size:11px; }
+  .main-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch; justify-content:stretch; gap:6px; width:100%; overflow:visible; white-space:normal; padding:8px 0 2px; }
+  .main-nav a { min-width:0; display:flex; align-items:center; justify-content:center; gap:5px; padding:10px 4px; font-size:10px; line-height:1.15; text-align:center; white-space:normal; }
+  .main-nav a svg { width:16px; height:16px; flex:0 0 16px; }
+  .main-nav a span { min-width:0; overflow-wrap:anywhere; }
   .home-main { padding:18px 15px 48px; }
   .hero-modern { min-height:360px; padding:30px 23px; border-radius:18px; }
   .hero-modern h1 { font-size:43px; letter-spacing:-2px; }
