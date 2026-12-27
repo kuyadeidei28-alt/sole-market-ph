@@ -63,7 +63,69 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [miniChatError, setMiniChatError] = useState("");
   const [miniChatMinimized, setMiniChatMinimized] = useState(false);
   const [publishMessage, setPublishMessage] = useState("");
+  const [sharePost, setSharePost] = useState<Discussion | null>(null);
+  const [shareSearch, setShareSearch] = useState("");
+  const [shareSellers, setShareSellers] = useState<Array<{ id: string; name: string }>>([]);
+  const [shareBusy, setShareBusy] = useState(false);
+  const [shareNotice, setShareNotice] = useState("");
+  const [sharedItems, setSharedItems] = useState<Array<{ id: string; sender_id: string; original_post_id: string; post_snapshot: Discussion; created_at: string }>>([]);
+  const [sharedLoading, setSharedLoading] = useState(false);
+  const [selectedShared, setSelectedShared] = useState<Discussion | null>(null);
   const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && post.author === "You")), [posts, category]);
+
+  useEffect(() => {
+    if (category !== "Shared with Me" || !supabase) return;
+    let active = true;
+    setSharedLoading(true);
+    supabase.from("sole_room_discussion_shares").select("id,sender_id,original_post_id,post_snapshot,created_at").order("created_at", { ascending: false }).limit(100).then(({ data, error }) => {
+      if (!active) return;
+      if (error) setShareNotice("Hindi ma-load ang shared discussions. Pakisubukan ulit.");
+      else setSharedItems((data || []) as typeof sharedItems);
+      setSharedLoading(false);
+    });
+    return () => { active = false; };
+  }, [category]);
+
+  async function openShareDialog(post: Discussion) {
+    if (!supabase) { setShareNotice("Hindi available ang sharing sa ngayon."); return; }
+    setSharePost(post);
+    setShareSearch("");
+    setShareNotice("");
+    setShareBusy(true);
+    const { data, error } = await supabase.rpc("list_bulk_chat_sellers");
+    if (error) setShareNotice("Hindi ma-load ang verified sellers. Pakisubukan ulit.");
+    else setShareSellers((data || []).map((row: { id: string; display_name: string | null }) => ({ id: row.id, name: String(row.display_name || "").trim() })).filter((row: { id: string; name: string }) => row.id && row.name));
+    setShareBusy(false);
+  }
+
+  async function sendDiscussionShare(recipientId: string) {
+    if (!supabase || !sharePost || shareBusy) return;
+    setShareBusy(true);
+    setShareNotice("");
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) {
+      setShareBusy(false);
+      window.location.href = "/login?next=/community";
+      return;
+    }
+    if (recipientId === auth.user.id) {
+      setShareNotice("Hindi puwedeng i-share sa sarili mong account.");
+      setShareBusy(false);
+      return;
+    }
+    const { error } = await supabase.from("sole_room_discussion_shares").insert({
+      sender_id: auth.user.id,
+      recipient_id: recipientId,
+      original_post_id: String(sharePost.id),
+      post_snapshot: sharePost
+    });
+    if (error) setShareNotice("Hindi naipadala ang discussion. Pakisubukan ulit.");
+    else {
+      setShareNotice("Discussion shared successfully.");
+      setSharePost(null);
+    }
+    setShareBusy(false);
+  }
 
   async function openMiniChat(post: Discussion) {
     if (!supabase) { setMiniChatError("Hindi available ang chat connection sa ngayon."); return; }
@@ -318,9 +380,20 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         <div className="sole-room-tabs" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10, padding: "18px 0 12px" }}>
           <button onClick={() => setCategory("All")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "All" ? "#eaf2ff" : "#fff", color: category === "All" ? "#075ce5" : "#334155", fontWeight: 800 }}>All Discussions</button>
           <button onClick={() => setCategory("My Posts")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "My Posts" ? "#eaf2ff" : "#fff", color: category === "My Posts" ? "#075ce5" : "#334155", fontWeight: 800 }}>My Posts</button>
+          <button onClick={() => setCategory("Shared with Me")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "Shared with Me" ? "#eaf2ff" : "#fff", color: category === "Shared with Me" ? "#075ce5" : "#334155", fontWeight: 800 }}>Shared with Me</button>
         </div>
         
-        <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
+        {category === "Shared with Me" ? <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
+          {sharedLoading && <p style={{ padding: 20, textAlign: "center", color: "#64748b" }}>Loading shared discussions...</p>}
+          {!sharedLoading && sharedItems.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No shared discussions yet.</p>}
+          {sharedItems.map(item => <article key={item.id} style={{ background: "#fff", border: "1px solid #cfe0ff", borderRadius: 16, padding: 16 }}>
+            <p style={{ margin: "0 0 8px", color: "#2563eb", fontSize: 12, fontWeight: 850 }}>↗ Shared discussion · {new Date(item.created_at).toLocaleString()}</p>
+            <h2 style={{ margin: "4px 0", fontSize: 17 }}>{item.post_snapshot.title}</h2>
+            <p style={{ margin: "4px 0", color: "#64748b", fontSize: 12 }}>{item.post_snapshot.category}</p>
+            <p style={{ margin: "10px 0", color: "#475569", fontSize: 14, whiteSpace: "pre-wrap" }}>{item.post_snapshot.body}</p>
+            <button type="button" onClick={() => setSelectedShared(item.post_snapshot)} style={{ width: "100%", padding: 12, border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850 }}>View Discussion ↗</button>
+          </article>)}
+        </div> : <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
           {filtered.map((post) => <article key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
               <div><b>{post.author}</b><p style={{ margin: "4px 0 0", color: "#64748b", fontSize: 11 }}>{post.time} · {post.category}</p></div>
@@ -331,7 +404,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             <div className="sole-room-post-actions" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0,1fr))", alignItems: "center", gap: 4, marginTop: 14, borderTop: "1px solid #eef1f5", paddingTop: 11 }}>
               <button type="button" aria-label="Like" aria-pressed={liked.includes(post.id)} onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#ef3340", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 25, lineHeight: 1 }}>♡</span><span style={{ color: "#334155" }}>{post.likes + (liked.includes(post.id) ? 1 : 0)}</span></button>
               <button type="button" aria-label="Comments" aria-expanded={openComments === post.id} onClick={() => setOpenComments((current) => current === post.id ? null : post.id)} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#1677ee", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 24, lineHeight: 1 }}>◯</span><span style={{ color: "#334155" }}>{(post.comments || 0) + (commentThreads[post.id]?.length || 0)}</span></button>
-              <button type="button" aria-label="Share" onClick={() => { const share = encodeURIComponent(JSON.stringify({ title: post.title, body: post.body, category: post.category })); window.location.href = "/talk?share=" + share; }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 4, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#16a34a", fontSize: 23, lineHeight: 1, fontWeight: 850, cursor: "pointer" }}>↗</button>
+              <button type="button" aria-label="Share" onClick={() => { void openShareDialog(post); }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 4, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#16a34a", fontSize: 23, lineHeight: 1, fontWeight: 850, cursor: "pointer" }}>↗</button>
               <button type="button" aria-label="Talk" onClick={() => { void openMiniChat(post); }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", border: 0, borderRadius: 12, padding: "9px 3px", background: "#f3e8ff", color: "#7e22ce", fontSize: 23, lineHeight: 1, fontWeight: 850, cursor: "pointer" }}><svg width="25" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
             </div>
             {openComments === post.id && <section style={{ marginTop: 8, paddingTop: 12, borderTop: "1px solid #eef1f5", display: "grid", gap: 10 }}>
@@ -343,9 +416,37 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
               <small style={{ color: "#94a3b8", fontSize: 11 }}>Comments are saved on this device for now.</small>
             </section>}
           </article>)}
-        </div>
-        {filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions yet. Be the first to start a discussion!</p>}
+        </div> }
+        {category !== "Shared with Me" && filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions yet. Be the first to start a discussion!</p>}
       </div>
+      {sharePost && <div role="presentation" onClick={() => setSharePost(null)} style={{ position: "fixed", inset: 0, zIndex: 1300, display: "grid", placeItems: "center", padding: 14, background: "rgba(15,23,42,.55)" }}>
+        <section role="dialog" aria-modal="true" aria-label="Share Discussion" onClick={event => event.stopPropagation()} style={{ width: "min(100%, 480px)", maxHeight: "82vh", display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: 22, background: "#fff", boxShadow: "0 24px 70px rgba(15,23,42,.25)" }}>
+          <header style={{ display: "flex", alignItems: "center", gap: 10, padding: "17px 18px", borderBottom: "1px solid #e5e7eb" }}>
+            <div style={{ flex: 1 }}><h2 style={{ margin: 0, fontSize: 20, fontWeight: 900 }}>Share Discussion</h2><p style={{ margin: "4px 0 0", color: "#64748b", fontSize: 13 }}>Send this post to a verified seller.</p></div>
+            <button type="button" onClick={() => setSharePost(null)} aria-label="Close" style={{ border: 0, background: "transparent", fontSize: 25, color: "#64748b" }}>×</button>
+          </header>
+          <div style={{ padding: 14 }}><input value={shareSearch} onChange={event => setShareSearch(event.target.value)} placeholder="Search verified seller..." aria-label="Search verified seller" style={{ width: "100%", padding: "13px 14px", border: "1.5px solid #8b5cf6", borderRadius: 13, color: "#111827" }} /></div>
+          <div style={{ overflowY: "auto", padding: 12 }}>
+            {shareBusy && <p style={{ textAlign: "center", color: "#64748b", fontSize: 13 }}>Loading verified sellers...</p>}
+            {!shareBusy && shareSellers.filter(seller => seller.name.toLowerCase().includes(shareSearch.toLowerCase())).map(seller => <div key={seller.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "11px 8px", borderBottom: "1px solid #eef1f5" }}>
+              <div style={{ width: 40, height: 40, display: "grid", placeItems: "center", borderRadius: "50%", background: "#eaf2ff", color: "#075ce5", fontWeight: 900 }}>{seller.name.slice(0,1).toUpperCase()}</div>
+              <div style={{ flex: 1, minWidth: 0 }}><strong style={{ display: "block", fontSize: 14 }}>{seller.name}</strong><small style={{ color: "#2563eb", fontSize: 11, fontWeight: 750 }}>✓ Verified Seller</small></div>
+              <button type="button" disabled={shareBusy} onClick={() => { void sendDiscussionShare(seller.id); }} style={{ padding: "9px 13px", border: "1px solid #0866e8", borderRadius: 10, background: "#fff", color: "#0866e8", fontWeight: 850 }}>Send</button>
+            </div>)}
+            {!shareBusy && shareSellers.filter(seller => seller.name.toLowerCase().includes(shareSearch.toLowerCase())).length === 0 && <p style={{ padding: 18, textAlign: "center", color: "#64748b", fontSize: 13 }}>No verified sellers found.</p>}
+          </div>
+          {shareNotice && <p role="status" style={{ margin: 0, padding: 12, color: "#2563eb", fontSize: 13 }}>{shareNotice}</p>}
+        </section>
+      </div>}
+      {selectedShared && <div role="presentation" onClick={() => setSelectedShared(null)} style={{ position: "fixed", inset: 0, zIndex: 1250, display: "grid", placeItems: "center", padding: 14, background: "rgba(15,23,42,.55)" }}>
+        <section role="dialog" aria-modal="true" aria-label="Shared discussion" onClick={event => event.stopPropagation()} style={{ width: "min(100%, 520px)", maxHeight: "85vh", overflowY: "auto", padding: 20, borderRadius: 20, background: "#fff" }}>
+          <button type="button" onClick={() => setSelectedShared(null)} style={{ float: "right", border: 0, background: "transparent", fontSize: 24 }}>×</button>
+          <p style={{ color: "#2563eb", fontWeight: 850, fontSize: 12 }}>SHARED DISCUSSION</p><h2>{selectedShared.title}</h2><p style={{ color: "#64748b", fontSize: 12 }}>{selectedShared.category}</p>
+          <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.55 }}>{selectedShared.body}</p>
+          {selectedShared.taggedSeller && <p style={{ color: "#1d4ed8", fontWeight: 800 }}>@{selectedShared.taggedSeller}</p>}
+          {selectedShared.images?.map((url,index) => <img key={url} src={url} alt={"Shared discussion image " + (index + 1)} style={{ width: "100%", maxHeight: 300, objectFit: "contain", marginTop: 8, borderRadius: 12 }} />)}
+        </section>
+      </div>}
       {miniChatError && !miniChat && <div role="alert" style={{ position: "fixed", left: 16, right: 16, bottom: 18, zIndex: 1200, maxWidth: 520, margin: "0 auto", padding: "12px 15px", border: "1px solid #fecaca", borderRadius: 12, background: "#fff1f2", color: "#9f1239", boxShadow: "0 8px 30px rgba(15,23,42,.16)", fontSize: 13 }}>{miniChatError}<button type="button" onClick={() => setMiniChatError("")} style={{ float: "right", border: 0, background: "transparent", color: "inherit", fontWeight: 900 }}>×</button></div>}
       {miniChat && <div role="presentation" onClick={() => { setMiniChat(null); setMiniChatMinimized(false); }} style={{ position: "fixed", inset: 0, zIndex: 1100, display: "grid", placeItems: "center", padding: 12, background: "rgba(15,23,42,.48)", backdropFilter: "blur(2px)" }}>
         <section role="dialog" aria-modal="true" aria-label={"Chat with " + miniChat.sellerName} onClick={event => event.stopPropagation()} style={{ width: "min(100%, 680px)", height: miniChatMinimized ? "auto" : "min(76vh, 650px)", display: "flex", flexDirection: "column", overflow: "hidden", border: "1px solid #d8b4fe", borderRadius: 24, background: "#fff", boxShadow: "0 24px 80px rgba(15,23,42,.28)" }}>
