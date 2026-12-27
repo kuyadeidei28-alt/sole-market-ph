@@ -17,7 +17,8 @@ export default function WebRTCCallModal({ conversationId, userId, peerId, peerNa
   const remoteVideo = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const pcRef = useRef<RTCPeerConnection | null>(null);
-  const channelRef = useRef<any>(null);
+  const channelRef = useRef<ReturnType<NonNullable<typeof supabase>["channel"]> | null>(null);
+  const incomingOfferRef = useRef<RTCSessionDescriptionInit | undefined>(undefined);
   const pendingIce = useRef<RTCIceCandidateInit[]>([]);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -71,7 +72,7 @@ export default function WebRTCCallModal({ conversationId, userId, peerId, peerNa
   const acceptCall = useCallback(async () => {
     try {
       const stream = await getMedia(); const pc = makePeer(stream);
-      const offer = (channelRef.current as any)?.__incomingOffer as RTCSessionDescriptionInit | undefined;
+      const offer = incomingOfferRef.current;
       if (!offer) throw new Error("The caller ended the call. Ask them to call again.");
       await pc.setRemoteDescription(offer);
       for (const candidate of pendingIce.current) await pc.addIceCandidate(candidate);
@@ -94,7 +95,7 @@ export default function WebRTCCallModal({ conversationId, userId, peerId, peerNa
     channel.on("broadcast", { event: "call-signal" }, async ({ payload }: { payload: Signal }) => {
       if (!payload || payload.to !== userId || payload.from !== peerId) return;
       if (payload.kind === "offer") {
-        (channel as any).__incomingOffer = payload.description;
+        incomingOfferRef.current = payload.description;
         setIncoming(true); setStatus("Incoming video call");
       } else if (payload.kind === "answer" && payload.description && pcRef.current) {
         await pcRef.current.setRemoteDescription(payload.description);
