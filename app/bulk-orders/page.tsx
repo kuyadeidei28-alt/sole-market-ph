@@ -8,7 +8,7 @@ type VoiceRecognitionResultEvent = { results: ArrayLike<ArrayLike<{ transcript: 
 type VoiceRecognitionLike = { lang: string; interimResults: boolean; maxAlternatives: number; onstart: (() => void) | null; onresult: ((event: VoiceRecognitionResultEvent) => void) | null; onerror: (() => void) | null; onend: (() => void) | null; start: () => void; stop: () => void };
 type VoiceRecognitionConstructor = new () => VoiceRecognitionLike;
 import { supabase } from "@/lib/supabase";
-import JitsiCallModal from "@/app/components/jitsi-call-modal";
+import WebRTCCallModal from "@/app/components/webrtc-call-modal";
 
 type BulkPost = {
   id: string;
@@ -1031,7 +1031,7 @@ export default function BulkOrdersPage() {
           <button className="bulk-compose-publish" disabled={publishing} onClick={() => void publishPost()}>{publishing ? "Uploading & Publishing…" : "Publish Bulk Order"}</button>
         </section>
       </div>}
-    {videoCallOpen && activeChatId && <JitsiCallModal roomName={"SoleMarketPH-" + String(activeChatId).replace(/-/g, "")} displayName={chatSellers.find(person => person.id !== userId)?.display_name || undefined} onClose={() => setVideoCallOpen(false)} />}
+    {chatOpen && activeChatId && userId && (() => { const activeCallChat = chatConversations.find(item => item.id === activeChatId); const callPeerId = activeCallChat ? (activeCallChat.participant_one === userId ? activeCallChat.participant_two : activeCallChat.participant_one) : ""; return callPeerId ? <WebRTCCallModal conversationId={activeChatId} userId={userId} peerId={callPeerId} peerName={chatSellers.find(person => person.id === callPeerId)?.display_name || undefined} scope="bulk" open={videoCallOpen} onClose={() => setVideoCallOpen(false)} /> : null; })()}
     </main>
   );
 }
