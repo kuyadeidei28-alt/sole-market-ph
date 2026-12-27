@@ -55,6 +55,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [sellerPreview, setSellerPreview] = useState<{ seller: { display_name: string; avatar_url?: string | null; location?: string | null; bio?: string | null }; products?: Array<{ id: string }> } | null>(null);
   const [sellerPreviewLoading, setSellerPreviewLoading] = useState(false);
   const [miniChat, setMiniChat] = useState<{ sellerId: string; sellerName: string; conversationId: string } | null>(null);
+  const [miniChatIsSelf, setMiniChatIsSelf] = useState(false);
   const [miniChatMessages, setMiniChatMessages] = useState<Array<{ id: string; conversation_id: string; sender_id: string; recipient_id: string; body: string; created_at: string }>>([]);
   const [miniChatUserId, setMiniChatUserId] = useState<string | null>(null);
   const [miniChatDraft, setMiniChatDraft] = useState("");
@@ -136,6 +137,16 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     event.preventDefault();
     if (!supabase || !miniChat || !miniChatUserId || !miniChatDraft.trim() || miniChatBusy) return;
     setMiniChatBusy(true); setMiniChatError("");
+    if (miniChatIsSelf) {
+      const { data, error } = await supabase.from("self_chat_messages").insert({ owner_id: miniChatUserId, body: miniChatDraft.trim() }).select("*").single();
+      if (error) setMiniChatError(error.message);
+      else {
+        setMiniChatMessages(current => [...current, { id: data.id, conversation_id: "self", sender_id: miniChatUserId, recipient_id: miniChatUserId, body: data.body, created_at: data.created_at }]);
+        setMiniChatDraft("");
+      }
+      setMiniChatBusy(false);
+      return;
+    }
     const { data, error } = await supabase.from("bulk_chat_messages").insert({
       conversation_id: miniChat.conversationId, sender_id: miniChatUserId, recipient_id: miniChat.sellerId, body: miniChatDraft.trim()
     }).select("*").single();
@@ -165,6 +176,12 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             const name = String(row.display_name || "").trim();
             if (row.id && name && !unique.has(row.id)) unique.set(row.id, { id: row.id, name });
           });
+          const { data: auth } = await supabase.auth.getUser();
+          if (auth.user?.id && !unique.has(auth.user.id)) {
+            const { data: ownProfile } = await supabase.from("profiles").select("display_name").eq("id", auth.user.id).maybeSingle();
+            const ownName = ownProfile?.display_name || auth.user.user_metadata?.full_name || auth.user.email || "Myself";
+            unique.set(auth.user.id, { id: auth.user.id, name: String(ownName) + " (You)" });
+          }
           setSellerOptions(Array.from(unique.values()).sort((a, b) => a.name.localeCompare(b.name)));
         }
         setSellerLoading(false);
