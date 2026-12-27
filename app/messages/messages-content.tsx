@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import AccountMenu from "@/app/account-menu";
-import JitsiCallModal from "@/app/components/jitsi-call-modal";
+import WebRTCCallModal from "@/app/components/webrtc-call-modal";
 
 type Conversation = { conversation_id: string; peer_id: string; display_name: string; avatar_url: string | null; last_message: string | null; updated_at: string };
 type Message = { id: string; conversation_id: string; sender_id: string; body: string; created_at: string };
@@ -133,7 +133,7 @@ export default function MessagesContent() {
         </section>
       </div>
       <p style={{ marginTop: 12, color: "#64748b", fontSize: 11 }}>Video calls are built into SOLE MARKET PH. Allow camera and microphone access when prompted.</p>
-      {videoCallOpen && activeId && <JitsiCallModal roomName={"SoleMarketPH-" + activeId.replace(/-/g, "")} displayName={activeConversation?.display_name} onClose={() => setVideoCallOpen(false)} /> }
+      {activeId && userId && activeConversation && <WebRTCCallModal conversationId={activeId} userId={userId} peerId={activeConversation.peer_id} peerName={activeConversation.display_name} scope="direct" open={videoCallOpen} onClose={() => setVideoCallOpen(false)} /> }
     </div>
     <style>{".smp-market-messages-layout{grid-template-columns:minmax(0,300px) minmax(0,1fr)}@media(max-width:680px){.smp-market-messages-layout{grid-template-columns:1fr!important}.smp-market-messages-layout>aside{max-height:230px;overflow:auto}.smp-market-messages-layout>section{min-height:55vh!important}}"}</style>
   </main>;
