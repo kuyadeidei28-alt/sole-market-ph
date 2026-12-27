@@ -54,8 +54,66 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [sellerPreviewId, setSellerPreviewId] = useState<string | null>(null);
   const [sellerPreview, setSellerPreview] = useState<{ seller: { display_name: string; avatar_url?: string | null; location?: string | null; bio?: string | null }; products?: Array<{ id: string }> } | null>(null);
   const [sellerPreviewLoading, setSellerPreviewLoading] = useState(false);
+  const [miniChat, setMiniChat] = useState<{ sellerId: string; sellerName: string; conversationId: string } | null>(null);
+  const [miniChatMessages, setMiniChatMessages] = useState<Array<{ id: string; conversation_id: string; sender_id: string; recipient_id: string; body: string; created_at: string }>>([]);
+  const [miniChatUserId, setMiniChatUserId] = useState<string | null>(null);
+  const [miniChatDraft, setMiniChatDraft] = useState("");
+  const [miniChatBusy, setMiniChatBusy] = useState(false);
+  const [miniChatError, setMiniChatError] = useState("");
+  const [miniChatMinimized, setMiniChatMinimized] = useState(false);
   const [publishMessage, setPublishMessage] = useState("");
   const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && post.author === "You")), [posts, category]);
+
+  async function openMiniChat(post: Discussion) {
+    if (!post.taggedSellerId || !supabase) { setMiniChatError("Hindi makita ang seller account para sa post na ito."); return; }
+    setMiniChatBusy(true); setMiniChatError(""); setMiniChatMinimized(false);
+    const { data: auth } = await supabase.auth.getUser();
+    const uid = auth.user?.id;
+    if (!uid) { window.location.href = "/login?next=/community"; return; }
+    if (uid === post.taggedSellerId) { setMiniChatError("Sarili mong account ito."); setMiniChatBusy(false); return; }
+    const { data: people, error: peopleError } = await supabase.rpc("list_bulk_chat_sellers");
+    const seller = ((people || []) as Array<{ id: string; display_name: string | null }>).find(item => item.id === post.taggedSellerId);
+    if (peopleError || !seller) { setMiniChatError(peopleError?.message || "Hindi available ang seller chat."); setMiniChatBusy(false); return; }
+    const pair = [uid, post.taggedSellerId].sort();
+    let { data: conversation, error: conversationError } = await supabase.from("bulk_chat_conversations").select("*").eq("participant_one", pair[0]).eq("participant_two", pair[1]).maybeSingle();
+    if (!conversation && !conversationError) {
+      const created = await supabase.from("bulk_chat_conversations").insert({ participant_one: pair[0], participant_two: pair[1] }).select("*").single();
+      conversation = created.data; conversationError = created.error;
+    }
+    if (conversationError || !conversation) { setMiniChatError(conversationError?.message || "Hindi mabuksan ang conversation."); setMiniChatBusy(false); return; }
+    const { data: history, error: historyError } = await supabase.from("bulk_chat_messages").select("*").eq("conversation_id", conversation.id).order("created_at", { ascending: true }).limit(500);
+    if (historyError) setMiniChatError(historyError.message);
+    setMiniChatUserId(uid);
+    setMiniChatMessages((history || []) as Array<{ id: string; conversation_id: string; sender_id: string; recipient_id: string; body: string; created_at: string }>);
+    setMiniChat({ sellerId: seller.id, sellerName: seller.display_name || post.taggedSeller || "Verified Seller", conversationId: conversation.id });
+    setMiniChatBusy(false);
+  }
+
+  useEffect(() => {
+    if (!miniChat || !supabase) return;
+    const channel = supabase.channel("sole-room-mini-" + miniChat.conversationId)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "bulk_chat_messages", filter: "conversation_id=eq." + miniChat.conversationId }, payload => {
+        const next = payload.new as { id: string; conversation_id: string; sender_id: string; recipient_id: string; body: string; created_at: string };
+        setMiniChatMessages(current => current.some(item => item.id === next.id) ? current : [...current, next]);
+      }).subscribe();
+    return () => { void supabase?.removeChannel(channel); };
+  }, [miniChat?.conversationId]);
+
+  async function sendMiniChatMessage(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase || !miniChat || !miniChatUserId || !miniChatDraft.trim() || miniChatBusy) return;
+    setMiniChatBusy(true); setMiniChatError("");
+    const { data, error } = await supabase.from("bulk_chat_messages").insert({
+      conversation_id: miniChat.conversationId, sender_id: miniChatUserId, recipient_id: miniChat.sellerId, body: miniChatDraft.trim()
+    }).select("*").single();
+    if (error) setMiniChatError(error.message);
+    else {
+      setMiniChatMessages(current => current.some(item => item.id === data.id) ? current : [...current, data as typeof current[number]]);
+      setMiniChatDraft("");
+      await supabase.from("bulk_chat_conversations").update({ updated_at: new Date().toISOString() }).eq("id", miniChat.conversationId);
+    }
+    setMiniChatBusy(false);
+  }
   useEffect(() => {
     if (!showComposer || postCategory !== "Vouching" || !supabase) return;
     let active = true;
@@ -205,7 +263,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
               <button type="button" aria-label="Like" aria-pressed={liked.includes(post.id)} onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#ef3340", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 25, lineHeight: 1 }}>♡</span><span style={{ color: "#334155" }}>{post.likes + (liked.includes(post.id) ? 1 : 0)}</span></button>
               <button type="button" aria-label="Comments" aria-expanded={openComments === post.id} onClick={() => setOpenComments((current) => current === post.id ? null : post.id)} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#1677ee", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 24, lineHeight: 1 }}>◯</span><span style={{ color: "#334155" }}>{(post.comments || 0) + (commentThreads[post.id]?.length || 0)}</span></button>
               <button type="button" aria-label="Share" onClick={() => { const share = encodeURIComponent(JSON.stringify({ title: post.title, body: post.body, category: post.category })); window.location.href = "/talk?share=" + share; }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 4, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#16a34a", fontSize: 23, lineHeight: 1, fontWeight: 850, cursor: "pointer" }}>↗</button>
-              <button type="button" aria-label="Talk" onClick={() => { const share = encodeURIComponent(JSON.stringify({ title: post.title, body: post.body, category: post.category })); const to = post.taggedSellerId ? "&to=" + encodeURIComponent(post.taggedSellerId) : ""; window.location.href = "/talk?share=" + share + to; }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", border: 0, borderRadius: 12, padding: "9px 3px", background: "#f3e8ff", color: "#7e22ce", fontSize: 23, lineHeight: 1, fontWeight: 850, cursor: "pointer" }}><svg width="25" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
+              <button type="button" aria-label="Talk" onClick={() => { void openMiniChat(post); }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", border: 0, borderRadius: 12, padding: "9px 3px", background: "#f3e8ff", color: "#7e22ce", fontSize: 23, lineHeight: 1, fontWeight: 850, cursor: "pointer" }}><svg width="25" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
             </div>
             {openComments === post.id && <section style={{ marginTop: 8, paddingTop: 12, borderTop: "1px solid #eef1f5", display: "grid", gap: 10 }}>
               {(commentThreads[post.id] || []).map((comment, index) => <p key={post.id + "-" + index} style={{ margin: 0, padding: "9px 11px", borderRadius: 10, background: "#f3f6fa", color: "#334155", fontSize: 13, lineHeight: 1.4 }}><strong style={{ color: "#111827" }}>You</strong><br />{comment}</p>)}
@@ -219,6 +277,29 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </div>
         {filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions yet. Be the first to start a discussion!</p>}
       </div>
+      {miniChat && <div role="presentation" onClick={() => { setMiniChat(null); setMiniChatMinimized(false); }} style={{ position: "fixed", inset: 0, zIndex: 1100, display: "grid", placeItems: "center", padding: 12, background: "rgba(15,23,42,.48)", backdropFilter: "blur(2px)" }}>
+        <section role="dialog" aria-modal="true" aria-label={"Chat with " + miniChat.sellerName} onClick={event => event.stopPropagation()} style={{ width: "min(100%, 680px)", height: miniChatMinimized ? "auto" : "min(76vh, 650px)", display: "flex", flexDirection: "column", overflow: "hidden", border: "1px solid #d8b4fe", borderRadius: 24, background: "#fff", boxShadow: "0 24px 80px rgba(15,23,42,.28)" }}>
+          <header style={{ display: "flex", alignItems: "center", gap: 12, padding: "13px 16px", background: "linear-gradient(110deg,#f3e8ff,#eef2ff)", borderBottom: "1px solid #e9d5ff" }}>
+            <span style={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: "50%", background: "#7e22ce", color: "#fff", fontWeight: 900 }}>{miniChat.sellerName.slice(0,1).toUpperCase()}</span>
+            <div style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "block", color: "#111827", fontSize: 16 }}>{miniChat.sellerName}</strong><small style={{ color: "#7e22ce", fontWeight: 700 }}>SOLE MARKET PH · Private chat</small></div>
+            <button type="button" aria-label={miniChatMinimized ? "Expand chat" : "Minimize chat"} onClick={() => setMiniChatMinimized(value => !value)} style={{ width: 36, height: 36, border: 0, borderRadius: 18, background: "transparent", color: "#334155", fontSize: 23 }}>{miniChatMinimized ? "□" : "—"}</button>
+            <button type="button" aria-label="Close chat" onClick={() => { setMiniChat(null); setMiniChatMinimized(false); }} style={{ width: 36, height: 36, border: 0, borderRadius: 18, background: "transparent", color: "#334155", fontSize: 25 }}>×</button>
+          </header>
+          {!miniChatMinimized && <>
+            <div style={{ flex: 1, minHeight: 0, overflowY: "auto", display: "flex", flexDirection: "column", gap: 10, padding: 16, background: "#fbfaff" }}>
+              {miniChatMessages.length === 0 && <p style={{ margin: "auto", color: "#64748b", fontSize: 13, textAlign: "center" }}>Start a private conversation with {miniChat.sellerName}.</p>}
+              {miniChatMessages.map(message => <div key={message.id} style={{ alignSelf: message.sender_id === miniChatUserId ? "flex-end" : "flex-start", maxWidth: "82%", padding: "10px 13px", borderRadius: 16, background: message.sender_id === miniChatUserId ? "#9333ea" : "#eef0f4", color: message.sender_id === miniChatUserId ? "#fff" : "#111827", overflowWrap: "anywhere" }}>
+                <p style={{ margin: 0, whiteSpace: "pre-wrap", fontSize: 14, lineHeight: 1.4 }}>{message.body}</p><small style={{ display: "block", marginTop: 5, textAlign: "right", opacity: .72, fontSize: 10 }}>{new Date(message.created_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</small>
+              </div>)}
+            </div>
+            {miniChatError && <p role="alert" style={{ margin: 0, padding: "5px 12px", color: "#be123c", fontSize: 12 }}>{miniChatError}</p>}
+            <form onSubmit={sendMiniChatMessage} style={{ display: "flex", gap: 8, padding: 12, borderTop: "1px solid #e9d5ff", background: "#fff" }}>
+              <input value={miniChatDraft} onChange={event => setMiniChatDraft(event.target.value)} maxLength={4000} placeholder="Type a message..." aria-label="Type a message" style={{ minWidth: 0, flex: 1, padding: "12px 15px", border: "1px solid #ddd6fe", borderRadius: 24, outlineColor: "#9333ea", fontSize: 14 }} />
+              <button type="submit" disabled={!miniChatDraft.trim() || miniChatBusy} aria-label="Send message" style={{ width: 46, flex: "0 0 46px", border: 0, borderRadius: "50%", background: "#9333ea", color: "#fff", fontSize: 21, opacity: !miniChatDraft.trim() || miniChatBusy ? .5 : 1 }}>➤</button>
+            </form>
+          </>}
+        </section>
+      </div>}
       {sellerPreviewId && <div role="presentation" onClick={() => setSellerPreviewId(null)} style={{ position: "fixed", inset: 0, zIndex: 1000, display: "grid", placeItems: "center", padding: 16, background: "rgba(15,23,42,.62)", backdropFilter: "blur(3px)" }}>
         <section role="dialog" aria-modal="true" aria-label="Seller preview" onClick={(event) => event.stopPropagation()} style={{ position: "relative", width: "min(100%, 440px)", maxHeight: "min(88vh, 760px)", overflowY: "auto", borderRadius: 22, background: "#fff", color: "#111827", boxShadow: "0 24px 70px rgba(0,0,0,.28)" }}>
           <button type="button" aria-label="Close seller preview" onClick={() => setSellerPreviewId(null)} style={{ position: "absolute", top: 12, right: 12, zIndex: 2, width: 38, height: 38, border: "1px solid #e2e8f0", borderRadius: 999, background: "#fff", color: "#334155", fontSize: 22, cursor: "pointer" }}>×</button>
