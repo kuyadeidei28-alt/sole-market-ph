@@ -15,6 +15,7 @@ type SharedPost = { title: string; body: string; category: string };
 export default function TalkContent() {
   const params = useSearchParams();
   const requestedSeller = params.get("to");
+  const embedded = params.get("embed") === "1";
   const sharedPost = useMemo<SharedPost | null>(() => {
     const raw = params.get("share");
     if (!raw) return null;
@@ -144,8 +145,8 @@ export default function TalkContent() {
   const activeMessages = messages.filter(message => message.conversation_id === activeId);
 
 
-  return <main style={{ minHeight: "100vh", background: "#f7f9fc", color: "#111827" }}>
-    <header style={{ background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
+  return <main style={{ minHeight: embedded ? "100%" : "100vh", background: "#f7f9fc", color: "#111827" }}>
+    {!embedded && <header style={{ background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "12px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 9, color: "#111827", textDecoration: "none", fontWeight: 900 }}><img src="/sole-market-logo.svg" alt="" style={{ width: 42, height: 42, borderRadius: 12, background: "#050505" }} /><span>SOLE MARKET <b style={{ color: "#0866e8" }}>PH</b></span></Link>
         <AccountMenu />
@@ -153,8 +154,8 @@ export default function TalkContent() {
       <nav style={{ maxWidth: 1100, margin: "0 auto", padding: "0 18px 12px", display: "flex", gap: 8, overflowX: "auto" }}>
         {[["Marketplace","/"],["Essentials","/apparel"],["Discovery","/stores"],["Community","/community"]].map(([label,href]) => <Link key={href} href={href} style={{ flex: "1 0 auto", textAlign: "center", padding: "11px 13px", border: "1px solid #dce2eb", borderRadius: 12, background: "#fff", color: "#111827", fontWeight: 800, textDecoration: "none", fontSize: 13 }}>{label}</Link>)}
       </nav>
-    </header>
-    <div style={{ maxWidth: 1050, margin: "0 auto", padding: "22px 14px 40px" }}>
+    </header>}
+    <div style={{ maxWidth: 1050, margin: "0 auto", padding: embedded ? "18px 14px 28px" : "22px 14px 40px" }}>
       <section style={{ position:"relative", overflow:"hidden", textAlign:"center", marginBottom:16, padding:"25px 16px 20px", borderRadius:20, background:"radial-gradient(circle at 85% 10%,rgba(0,119,255,.35),transparent 30%),linear-gradient(125deg,#050b18,#0b1c35 58%,#020611)", color:"#fff" }}><div style={{fontSize:30}}>☏</div><h1 style={{margin:"5px 0",fontSize:"clamp(30px,7vw,44px)",fontWeight:950}}>SOLE <span style={{color:"#1685ff"}}>TALK</span></h1><p style={{margin:0,color:"#dbeafe",fontSize:14}}>Chat, negotiate, and deal safely with verified sellers.</p><div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",gap:6,marginTop:15}}>{["🛡 Verified Sellers","🟢 Online Now","⚡ Fast Response","🔒 Secure Chat"].map(label=><span key={label} style={{padding:"7px 10px",borderRadius:999,background:"rgba(255,255,255,.1)",fontSize:10,fontWeight:800}}>{label}</span>)}</div></section>
       {error && <p role="alert" style={{ padding: 12, borderRadius: 10, background: "#fff1f2", color: "#be123c", fontSize: 13 }}>{error}</p>}
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 14 }}>
