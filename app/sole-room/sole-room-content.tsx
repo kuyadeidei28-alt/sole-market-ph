@@ -36,6 +36,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     }
   }, [posts, postsLoaded]);
   const [category, setCategory] = useState("All");
+  const [soleTalkOpen, setSoleTalkOpen] = useState(false);
   const [showComposer, setShowComposer] = useState(false);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
@@ -482,9 +483,15 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           <button onClick={() => setCategory("All")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "All" ? "#eaf2ff" : "#fff", color: category === "All" ? "#075ce5" : "#334155", fontWeight: 800 }}>All Discussions</button>
           <button onClick={() => setCategory("My Posts")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "My Posts" ? "#eaf2ff" : "#fff", color: category === "My Posts" ? "#075ce5" : "#334155", fontWeight: 800 }}>My Posts</button>
           <button onClick={() => setCategory("Shared with Me")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "Shared with Me" ? "#eaf2ff" : "#fff", color: category === "Shared with Me" ? "#075ce5" : "#334155", fontWeight: 800 }}>Shared with Me</button>
-          <Link href="/talk" aria-label="Open Sole Talk" style={{ minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: "13px 10px", border: "1px solid #c7d9fb", borderRadius: 999, background: "#0866e8", color: "#fff", fontWeight: 850, textDecoration: "none", textAlign: "center" }}>☏ Sole Talk</Link>
+          <button type="button" onClick={() => setSoleTalkOpen(true)} aria-label="Open Sole Talk popup" style={{ minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: "13px 10px", border: "1px solid #c7d9fb", borderRadius: 999, background: "#0866e8", color: "#fff", fontWeight: 850, textAlign: "center", cursor: "pointer" }}>☏ Sole Talk</button>
         </div>
         
+        {soleTalkOpen && <div role="dialog" aria-modal="true" aria-label="Sole Talk" onMouseDown={(event) => { if (event.target === event.currentTarget) setSoleTalkOpen(false); }} style={{ position: "fixed", inset: 0, zIndex: 10000, display: "flex", alignItems: "center", justifyContent: "center", padding: "3vh 3vw", background: "rgba(7, 14, 28, .68)", backdropFilter: "blur(5px)" }}>
+          <section style={{ position: "relative", width: "min(1180px, 96vw)", height: "94vh", maxHeight: 980, overflow: "hidden", borderRadius: 26, background: "#f7f9fc", boxShadow: "0 28px 90px rgba(0,0,0,.35)", border: "1px solid rgba(255,255,255,.7)" }}>
+            <button type="button" onClick={() => setSoleTalkOpen(false)} aria-label="Close Sole Talk" style={{ position: "absolute", zIndex: 2, top: 12, right: 12, width: 42, height: 42, border: "1px solid #dce3ed", borderRadius: "50%", background: "#fff", color: "#111827", fontSize: 28, lineHeight: 1, cursor: "pointer", boxShadow: "0 3px 12px rgba(15,23,42,.12)" }}>×</button>
+            <iframe title="Sole Talk seller chat" src="/talk?embed=1" style={{ display: "block", width: "100%", height: "100%", border: 0, background: "#f7f9fc" }} />
+          </section>
+        </div>}
         {category === "Shared with Me" ? <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
           {sharedLoading && <p style={{ padding: 20, textAlign: "center", color: "#64748b" }}>Loading shared discussions...</p>}
           {!sharedLoading && sharedItems.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No shared discussions yet.</p>}
