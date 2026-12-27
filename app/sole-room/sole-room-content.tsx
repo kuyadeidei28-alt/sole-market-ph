@@ -617,37 +617,6 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         @media (max-width: 640px) {
           .sole-room-page { margin: 0 !important; padding: 0 !important; }
           .sole-room-page .site-header { margin: 0 !important; padding: 0 !important; }
-          .sole-room-page .site-header .header-inner { display: flex !important; flex-wrap: wrap !important; padding: 12px 14px 10px !important; gap: 10px !important; }
-          .sole-room-page .site-header .main-nav {
-            order: 3 !important;
-            display: flex !important;
-            flex-wrap: nowrap !important;
-            justify-content: flex-start !important;
-            width: 100% !important;
-            gap: 7px !important;
-            overflow-x: auto !important;
-            overflow-y: hidden !important;
-            white-space: nowrap !important;
-            padding: 8px 0 2px !important;
-            scrollbar-width: none !important;
-          }
-          .sole-room-page .site-header .main-nav::-webkit-scrollbar { display: none !important; }
-          .sole-room-page .site-header .main-nav a {
-            flex: 0 0 auto !important;
-            min-width: max-content !important;
-            display: inline-flex !important;
-            flex-direction: row !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 6px !important;
-            padding: 9px 11px !important;
-            font-size: 14px !important;
-            font-weight: 700 !important;
-            line-height: 1.2 !important;
-            white-space: nowrap !important;
-          }
-          .sole-room-page .site-header .main-nav a svg { width: 20px !important; height: 20px !important; flex: 0 0 20px !important; }
-          .sole-room-page .site-header .main-nav a span { min-width: max-content !important; overflow-wrap: normal !important; }
           .sole-room-page .sole-room-content { padding: 14px 12px 44px !important; }
           .sole-room-page .sole-room-hero-row { gap: 10px !important; }
         }
