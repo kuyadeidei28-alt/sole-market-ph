@@ -603,6 +603,35 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           </div></section></div>}
       <style>{`
         .sole-room-page, .sole-room-page * { box-sizing: border-box; }
+        @media (max-width: 640px) {
+          .sole-room-page .site-header .header-inner { display: flex !important; flex-wrap: wrap !important; }
+          .sole-room-page .site-header .main-nav {
+            order: 3 !important;
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            width: 100% !important;
+            gap: 6px !important;
+            justify-content: stretch !important;
+            overflow: visible !important;
+            white-space: normal !important;
+            padding: 8px 0 2px !important;
+          }
+          .sole-room-page .site-header .main-nav a {
+            min-width: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 4px !important;
+            padding: 10px 3px !important;
+            font-size: 10px !important;
+            line-height: 1.15 !important;
+            text-align: center !important;
+            white-space: normal !important;
+          }
+          .sole-room-page .site-header .main-nav a svg { width: 15px !important; height: 15px !important; flex: 0 0 15px !important; }
+          .sole-room-page .site-header .main-nav a span { min-width: 0 !important; overflow-wrap: anywhere !important; }
+          .sole-room-page .sole-room-content { padding: 18px 12px 44px !important; }
+        }
         .sole-room-page button, .sole-room-page input, .sole-room-page textarea, .sole-room-page select { font: inherit; }
         .sole-room-nav { scrollbar-width: none; }
         .sole-room-embedded { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
