@@ -6,7 +6,25 @@ import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
 import WebRTCCallModal from "@/app/components/webrtc-call-modal";
 
-type Discussion = { id: number; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string; images?: string[]; taggedSeller?: string; taggedSellerId?: string };
+type Discussion = { id: number; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string; createdAt?: string; images?: string[]; taggedSeller?: string; taggedSellerId?: string };
+
+function formatRelativePostTime(createdAt: string | undefined, fallbackId: number, now: number) {
+  const parsed = createdAt ? new Date(createdAt).getTime() : Number(fallbackId);
+  if (!Number.isFinite(parsed) || parsed <= 0) return "Recently";
+  const minutes = Math.max(0, Math.floor((now - parsed) / 60000));
+  if (minutes < 1) return "Just now";
+  if (minutes < 60) return `${minutes} min${minutes === 1 ? "" : "s"} ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} hr${hours === 1 ? "" : "s"} ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days} day${days === 1 ? "" : "s"} ago`;
+  const weeks = Math.floor(days / 7);
+  if (weeks < 5) return `${weeks} week${weeks === 1 ? "" : "s"} ago`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months} month${months === 1 ? "" : "s"} ago`;
+  const years = Math.floor(days / 365);
+  return `${years} year${years === 1 ? "" : "s"} ago`;
+}
 
 const initialDiscussions: Discussion[] = [];
 
@@ -15,6 +33,23 @@ const categories = ["All", "Sneaker Talk", "Legit Check & Vouching", "Market Upd
 export default function SoleRoomContent({ embedded = false }: { embedded?: boolean }) {
   const [posts, setPosts] = useState(initialDiscussions);
   const [postsLoaded, setPostsLoaded] = useState(false);
+  const [authorProfile, setAuthorProfile] = useState<{ displayName: string; avatarUrl: string | null }>({ displayName: "", avatarUrl: null });
+  const [clockNow, setClockNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setClockNow(Date.now()), 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    void (async () => {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) return;
+      const { data } = await supabase.from("profiles").select("display_name,avatar_url").eq("id", auth.user.id).maybeSingle();
+      if (active && data) setAuthorProfile({ displayName: String(data.display_name || auth.user.email?.split("@")[0] || "SOLE MARKET PH Member"), avatarUrl: data.avatar_url || null });
+    })();
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("sole-room-discussions-v1");
@@ -94,7 +129,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     if (!editingPost || !editTitle.trim() || !editBody.trim() || editBusy) return;
     setEditBusy(true);
     setPosts(current => current.map(post => post.id === editingPost.id && post.author === "You"
-      ? { ...post, title: editTitle.trim(), body: editBody.trim(), time: "Edited just now" }
+      ? { ...post, title: editTitle.trim(), body: editBody.trim(), time: "Edited", createdAt: post.createdAt }
       : post));
     setEditingPost(null);
     setEditBusy(false);
@@ -403,7 +438,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           uploadedImages.push(data.publicUrl);
         }
       }
-      setPosts((current) => [{ id: Date.now(), author: "You", category: postCategory, title: title.trim(), body: body.trim(), likes: 0, comments: 0, time: "Just now", images: uploadedImages, taggedSeller: selectedSeller?.name, taggedSellerId: selectedSeller?.id }, ...current]);
+      setPosts((current) => [{ id: Date.now(), author: "You", category: postCategory, title: title.trim(), body: body.trim(), likes: 0, comments: 0, time: "Just now", createdAt: new Date().toISOString(), images: uploadedImages, taggedSeller: selectedSeller?.name, taggedSellerId: selectedSeller?.id }, ...current]);
       setTitle(""); setBody(""); setImages([]); setSelectedSeller(null); setSellerSearch(""); setShowComposer(false); setPublishMessage("Your discussion has been saved on this device.");
     } catch (error) {
       setPublishMessage(error instanceof Error ? error.message : "Unable to publish this discussion.");
@@ -506,8 +541,15 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           </article>)}
         </div> : <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
           {filtered.map((post) => <article id={"sole-room-post-" + post.id} key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
-              <div><b>{post.author}</b><p style={{ margin: "4px 0 0", color: "#64748b", fontSize: 11 }}>{post.time} · {post.category}</p></div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
+                <div style={{ width: 42, height: 42, flex: "0 0 42px", overflow: "hidden", display: "grid", placeItems: "center", borderRadius: "50%", background: "#eaf2ff", color: "#0866e8", fontSize: 17, fontWeight: 850 }}>{post.author === "You" && authorProfile.avatarUrl ? <img src={authorProfile.avatarUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (post.author === "You" ? (authorProfile.displayName || "Y").slice(0,1) : post.author.slice(0,1)).toUpperCase()}</div>
+                <div style={{ minWidth: 0 }}><b style={{ display: "block", color: "#111827", fontSize: 14, lineHeight: 1.25 }}>{post.author === "You" ? (authorProfile.displayName || "You") : post.author}</b>
+                  <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, marginTop: 5 }}><span style={{ color: "#64748b", fontSize: 11, fontWeight: 650 }}>{formatRelativePostTime(post.createdAt, post.id, clockNow)}</span>
+                    {post.category === "Legit Check & Vouching" ? <><span aria-label="Legit Check" style={{ padding: "3px 7px", borderRadius: 999, background: "#f3e8ff", color: "#7e22ce", fontSize: 9, fontWeight: 900, letterSpacing: ".02em" }}>⌕ LEGIT CHECK</span><span aria-label="Vouching" style={{ padding: "3px 7px", borderRadius: 999, background: "#fef3c7", color: "#92400e", fontSize: 9, fontWeight: 900, letterSpacing: ".02em" }}>✓ VOUCHING</span></> : <span style={{ padding: "3px 7px", borderRadius: 999, background: post.category === "Market Updates" ? "#dcfce7" : "#eaf2ff", color: post.category === "Market Updates" ? "#166534" : "#075ce5", fontSize: 9, fontWeight: 850 }}>{post.category.toUpperCase()}</span>}
+                  </div>
+                </div>
+              </div>
               {post.author === "You" ? <div style={{ position: "relative" }}>
                 <button type="button" aria-label="Post options" aria-expanded={postMenuOpen === post.id} onClick={() => setPostMenuOpen(current => current === post.id ? null : post.id)} style={{ width: 36, height: 36, border: "1px solid #e2e8f0", borderRadius: "50%", background: "#f8fafc", color: "#334155", fontSize: 21, fontWeight: 900, cursor: "pointer" }}>···</button>
                 {postMenuOpen === post.id && <div style={{ position: "absolute", right: 0, top: 40, zIndex: 20, width: 156, padding: 6, border: "1px solid #e2e8f0", borderRadius: 13, background: "#fff", boxShadow: "0 10px 30px rgba(15,23,42,.16)" }}>
