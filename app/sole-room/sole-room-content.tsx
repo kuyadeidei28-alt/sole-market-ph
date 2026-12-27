@@ -65,16 +65,19 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && post.author === "You")), [posts, category]);
 
   async function openMiniChat(post: Discussion) {
-    if (!post.taggedSellerId || !supabase) { setMiniChatError("Hindi makita ang seller account para sa post na ito."); return; }
+    if (!supabase) { setMiniChatError("Hindi available ang chat connection sa ngayon."); return; }
+    if (!post.taggedSellerId && !post.taggedSeller) { setMiniChatError("Walang seller na naka-tag sa discussion na ito."); return; }
     setMiniChatBusy(true); setMiniChatError(""); setMiniChatMinimized(false);
     const { data: auth } = await supabase.auth.getUser();
     const uid = auth.user?.id;
     if (!uid) { window.location.href = "/login?next=/community"; return; }
-    if (uid === post.taggedSellerId) { setMiniChatError("Sarili mong account ito."); setMiniChatBusy(false); return; }
     const { data: people, error: peopleError } = await supabase.rpc("list_bulk_chat_sellers");
-    const seller = ((people || []) as Array<{ id: string; display_name: string | null }>).find(item => item.id === post.taggedSellerId);
-    if (peopleError || !seller) { setMiniChatError(peopleError?.message || "Hindi available ang seller chat."); setMiniChatBusy(false); return; }
-    const pair = [uid, post.taggedSellerId].sort();
+    const availableSellers = (people || []) as Array<{ id: string; display_name: string | null }>;
+    const seller = availableSellers.find(item => item.id === post.taggedSellerId)
+      || availableSellers.find(item => (item.display_name || "").trim().toLowerCase() === (post.taggedSeller || "").replace(/^@/, "").trim().toLowerCase());
+    if (peopleError || !seller) { setMiniChatError(peopleError?.message || "Hindi mahanap ang tagged seller sa verified seller directory."); setMiniChatBusy(false); return; }
+    if (uid === seller.id) { setMiniChatError("Sarili mong account ito."); setMiniChatBusy(false); return; }
+    const pair = [uid, seller.id].sort();
     let { data: conversation, error: conversationError } = await supabase.from("bulk_chat_conversations").select("*").eq("participant_one", pair[0]).eq("participant_two", pair[1]).maybeSingle();
     if (!conversation && !conversationError) {
       const created = await supabase.from("bulk_chat_conversations").insert({ participant_one: pair[0], participant_two: pair[1] }).select("*").single();
@@ -277,6 +280,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </div>
         {filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions yet. Be the first to start a discussion!</p>}
       </div>
+      {miniChatError && !miniChat && <div role="alert" style={{ position: "fixed", left: 16, right: 16, bottom: 18, zIndex: 1200, maxWidth: 520, margin: "0 auto", padding: "12px 15px", border: "1px solid #fecaca", borderRadius: 12, background: "#fff1f2", color: "#9f1239", boxShadow: "0 8px 30px rgba(15,23,42,.16)", fontSize: 13 }}>{miniChatError}<button type="button" onClick={() => setMiniChatError("")} style={{ float: "right", border: 0, background: "transparent", color: "inherit", fontWeight: 900 }}>×</button></div>}
       {miniChat && <div role="presentation" onClick={() => { setMiniChat(null); setMiniChatMinimized(false); }} style={{ position: "fixed", inset: 0, zIndex: 1100, display: "grid", placeItems: "center", padding: 12, background: "rgba(15,23,42,.48)", backdropFilter: "blur(2px)" }}>
         <section role="dialog" aria-modal="true" aria-label={"Chat with " + miniChat.sellerName} onClick={event => event.stopPropagation()} style={{ width: "min(100%, 680px)", height: miniChatMinimized ? "auto" : "min(76vh, 650px)", display: "flex", flexDirection: "column", overflow: "hidden", border: "1px solid #d8b4fe", borderRadius: 24, background: "#fff", boxShadow: "0 24px 80px rgba(15,23,42,.28)" }}>
           <header style={{ display: "flex", alignItems: "center", gap: 12, padding: "13px 16px", background: "linear-gradient(110deg,#f3e8ff,#eef2ff)", borderBottom: "1px solid #e9d5ff" }}>
