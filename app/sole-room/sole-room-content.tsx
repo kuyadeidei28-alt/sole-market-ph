@@ -404,7 +404,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     });
     return () => { active = false; };
   }, [sellerPreviewId]);
-  async function openSellerPreview(post: Discussion) {
+  async function openAuthorSellerPreview(authorName: string) {\n    if (!supabase || !authorName.trim()) return;\n    const { data, error } = await supabase.from("profiles").select("id").ilike("display_name", authorName.trim()).limit(1).maybeSingle();\n    if (error || !data?.id) {\n      setSellerPreview(null);\n      setSellerPreviewId("unavailable");\n      return;\n    }\n    setSellerPreviewId(data.id);\n  }\n\n  async function openSellerPreview(post: Discussion) {
     if (post.taggedSellerId) {
       setSellerPreviewId(post.taggedSellerId);
       return;
@@ -544,7 +544,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
                 <div style={{ width: 42, height: 42, flex: "0 0 42px", overflow: "hidden", display: "grid", placeItems: "center", borderRadius: "50%", background: "#eaf2ff", color: "#0866e8", fontSize: 17, fontWeight: 850 }}>{post.author === "You" && authorProfile.avatarUrl ? <img src={authorProfile.avatarUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (post.author === "You" ? (authorProfile.displayName || "Y").slice(0,1) : post.author.slice(0,1)).toUpperCase()}</div>
-                <div style={{ minWidth: 0 }}><b style={{ display: "block", color: "#111827", fontSize: 14, lineHeight: 1.25 }}>{post.author === "You" ? (authorProfile.displayName || "You") : post.author}</b>
+                <div style={{ minWidth: 0 }}><button type="button" onClick={() => { const authorName = post.author === "You" ? authorProfile.displayName : post.author; if (authorName) void openAuthorSellerPreview(authorName); }} style={{ display: "block", padding: 0, border: 0, background: "transparent", color: "#111827", fontSize: 14, lineHeight: 1.25, fontWeight: 800, textAlign: "left", cursor: "pointer" }}>{post.author === "You" ? (authorProfile.displayName || "You") : post.author}</button>
                   <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, marginTop: 5 }}><span style={{ color: "#64748b", fontSize: 11, fontWeight: 650 }}>{formatRelativePostTime(post.createdAt, post.id, clockNow)}</span>
                     {post.category === "Legit Check & Vouching" ? <><span aria-label="Legit Check" style={{ padding: "3px 7px", borderRadius: 999, background: "#f3e8ff", color: "#7e22ce", fontSize: 9, fontWeight: 900, letterSpacing: ".02em" }}>⌕ LEGIT CHECK</span><span aria-label="Vouching" style={{ padding: "3px 7px", borderRadius: 999, background: "#fef3c7", color: "#92400e", fontSize: 9, fontWeight: 900, letterSpacing: ".02em" }}>✓ VOUCHING</span></> : <span style={{ padding: "3px 7px", borderRadius: 999, background: post.category === "Market Updates" ? "#dcfce7" : "#eaf2ff", color: post.category === "Market Updates" ? "#166534" : "#075ce5", fontSize: 9, fontWeight: 850 }}>{post.category.toUpperCase()}</span>}
                   </div>
