@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import AccountMenu from "@/app/account-menu";
+import JitsiCallModal from "@/app/components/jitsi-call-modal";
 
 type Conversation = { conversation_id: string; peer_id: string; display_name: string; avatar_url: string | null; last_message: string | null; updated_at: string };
 type Message = { id: string; conversation_id: string; sender_id: string; body: string; created_at: string };
@@ -19,6 +20,7 @@ export default function MessagesContent() {
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [videoCallOpen, setVideoCallOpen] = useState(false);
 
   const loadConversations = useCallback(async () => {
     if (!supabase) return;
@@ -118,7 +120,7 @@ export default function MessagesContent() {
           {activeConversation ? <>
             <header style={{ padding: 13, borderBottom: "1px solid #e5eaf1", display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ flex: 1 }}><b>{activeConversation.display_name}</b><small style={{ display: "block", color: "#64748b" }}>Buyer / Seller private chat</small></div>
-              <a href={callUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", background: "#0866e8", color: "#fff", borderRadius: 10, padding: "10px 13px", fontWeight: 850, fontSize: 13 }}>▣ Video Call</a>
+              <button type="button" onClick={() => setVideoCallOpen(true)} style={{ border: 0, cursor: "pointer", background: "#0866e8", color: "#fff", borderRadius: 10, padding: "10px 13px", fontWeight: 850, fontSize: 13 }}>▣ Video Call</button>
             </header>
             <div style={{ flex: 1, padding: 14, display: "flex", flexDirection: "column", gap: 9, background: "#f8fafc", overflowY: "auto" }}>
               {messages.filter(item => item.conversation_id === activeId).map(message => <div key={message.id} style={{ alignSelf: message.sender_id === userId ? "flex-end" : "flex-start", maxWidth: "85%", padding: "10px 12px", borderRadius: 14, background: message.sender_id === userId ? "#0866e8" : "#e8edf4", color: message.sender_id === userId ? "#fff" : "#111827" }}><p style={{ margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{message.body}</p><small style={{ display: "block", textAlign: "right", opacity: .7, marginTop: 4 }}>{new Date(message.created_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</small></div>)}
@@ -130,7 +132,8 @@ export default function MessagesContent() {
           </> : <div style={{ display: "grid", placeItems: "center", flex: 1, color: "#64748b", padding: 24, textAlign: "center" }}>{busy ? "Opening conversation..." : "Select a conversation to start messaging."}</div>}
         </section>
       </div>
-      <p style={{ marginTop: 12, color: "#64748b", fontSize: 11 }}>Video calls open in Jitsi Meet. Share the call link only with the person in this conversation.</p>
+      <p style={{ marginTop: 12, color: "#64748b", fontSize: 11 }}>Video calls are built into SOLE MARKET PH. Allow camera and microphone access when prompted.</p>
+      {videoCallOpen && activeId && <JitsiCallModal roomName={"SoleMarketPH-" + activeId.replace(/-/g, "")} displayName={activeConversation?.display_name} onClose={() => setVideoCallOpen(false)} /> }
     </div>
     <style>{".smp-market-messages-layout{grid-template-columns:minmax(0,300px) minmax(0,1fr)}@media(max-width:680px){.smp-market-messages-layout{grid-template-columns:1fr!important}.smp-market-messages-layout>aside{max-height:230px;overflow:auto}.smp-market-messages-layout>section{min-height:55vh!important}}"}</style>
   </main>;

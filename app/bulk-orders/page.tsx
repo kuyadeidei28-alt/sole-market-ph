@@ -8,6 +8,7 @@ type VoiceRecognitionResultEvent = { results: ArrayLike<ArrayLike<{ transcript: 
 type VoiceRecognitionLike = { lang: string; interimResults: boolean; maxAlternatives: number; onstart: (() => void) | null; onresult: ((event: VoiceRecognitionResultEvent) => void) | null; onerror: (() => void) | null; onend: (() => void) | null; start: () => void; stop: () => void };
 type VoiceRecognitionConstructor = new () => VoiceRecognitionLike;
 import { supabase } from "@/lib/supabase";
+import JitsiCallModal from "@/app/components/jitsi-call-modal";
 
 type BulkPost = {
   id: string;
@@ -86,6 +87,7 @@ export default function BulkOrdersPage() {
   const [activeChatId, setActiveChatId] = useState<string|null>(null);
   const [chatDraft, setChatDraft] = useState("");
   const [chatBusy, setChatBusy] = useState(false);
+  const [videoCallOpen, setVideoCallOpen] = useState(false);
   const [chatSearch, setChatSearch] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -819,7 +821,7 @@ export default function BulkOrdersPage() {
               {chatConversations.length===0 && <p className="sole-talk-empty-list">Your conversations will appear here.</p>}
             </aside>
             <section className="sole-talk-thread">
-              {activeChatId ? (() => { const conversation = chatConversations.find(item => item.id === activeChatId); const peerId = conversation ? (conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one) : ""; const peer = chatSellers.find(person => person.id === peerId); const messages = chatMessages.filter(message => message.conversation_id === activeChatId); return <><div className="sole-talk-thread-head"><span className="sole-talk-avatar">{peer?.avatar_url ? <img src={peer.avatar_url} alt="" /> : (peer?.display_name || "S").slice(0,1).toUpperCase()}</span><div style={{flex:1,minWidth:0}}><strong>{peer?.display_name || "Seller"}</strong><small>SOLE MARKET PH member</small></div><a href={"https://meet.jit.si/SoleMarketPH-"+String(activeChatId).replace(/-/g,"")} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:5,padding:"8px 10px",borderRadius:9,background:"#0866e8",color:"#fff",textDecoration:"none",fontSize:11,fontWeight:850,whiteSpace:"nowrap"}}>▣ Video Call</a></div><div className="sole-talk-thread-messages">{messages.map(message => <div key={message.id} className={message.sender_id===userId?"mine":""}><p>{message.body}</p><small>{new Date(message.created_at).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}</small></div>)}</div><form className="sole-talk-compose" onSubmit={event => {event.preventDefault();void sendPopupMessage();}}><input value={chatDraft} onChange={event => setChatDraft(event.target.value)} placeholder="Type a message…" maxLength={4000} /><button type="submit" disabled={!chatDraft.trim()||chatBusy} aria-label="Send message">➤</button></form></>; })() : <div className="sole-talk-thread-empty"><span>▣</span><strong>Your conversations</strong><p>Select a chat to continue, or open Sole Talk from a supplier’s post.</p></div>}
+              {activeChatId ? (() => { const conversation = chatConversations.find(item => item.id === activeChatId); const peerId = conversation ? (conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one) : ""; const peer = chatSellers.find(person => person.id === peerId); const messages = chatMessages.filter(message => message.conversation_id === activeChatId); return <><div className="sole-talk-thread-head"><span className="sole-talk-avatar">{peer?.avatar_url ? <img src={peer.avatar_url} alt="" /> : (peer?.display_name || "S").slice(0,1).toUpperCase()}</span><div style={{flex:1,minWidth:0}}><strong>{peer?.display_name || "Seller"}</strong><small>SOLE MARKET PH member</small></div><button type="button" onClick={() => setVideoCallOpen(true)} style={{display:"inline-flex",alignItems:"center",gap:5,padding:"8px 10px",border:0,borderRadius:9,background:"#0866e8",color:"#fff",fontSize:11,fontWeight:850,whiteSpace:"nowrap",cursor:"pointer"}}>▣ Video Call</button></div><div className="sole-talk-thread-messages">{messages.map(message => <div key={message.id} className={message.sender_id===userId?"mine":""}><p>{message.body}</p><small>{new Date(message.created_at).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}</small></div>)}</div><form className="sole-talk-compose" onSubmit={event => {event.preventDefault();void sendPopupMessage();}}><input value={chatDraft} onChange={event => setChatDraft(event.target.value)} placeholder="Type a message…" maxLength={4000} /><button type="submit" disabled={!chatDraft.trim()||chatBusy} aria-label="Send message">➤</button></form></>; })() : <div className="sole-talk-thread-empty"><span>▣</span><strong>Your conversations</strong><p>Select a chat to continue, or open Sole Talk from a supplier’s post.</p></div>}
             </section>
           </div>
           {chatBusy && <div className="sole-talk-loading">Updating messages…</div>}
@@ -1029,6 +1031,7 @@ export default function BulkOrdersPage() {
           <button className="bulk-compose-publish" disabled={publishing} onClick={() => void publishPost()}>{publishing ? "Uploading & Publishing…" : "Publish Bulk Order"}</button>
         </section>
       </div>}
+    {videoCallOpen && activeChatId && <JitsiCallModal roomName={"SoleMarketPH-" + String(activeChatId).replace(/-/g, "")} displayName={chatSellers.find(person => person.id !== userId)?.display_name || undefined} onClose={() => setVideoCallOpen(false)} />}
     </main>
   );
 }
