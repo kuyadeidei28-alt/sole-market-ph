@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 import AccountMenu from "@/app/account-menu";
 import WebRTCCallModal from "@/app/components/webrtc-call-modal";
 
-type Seller = { id: string; display_name: string | null; avatar_url: string | null };
+type Seller = { id: string; display_name: string | null; avatar_url: string | null; location: string | null };
 type Conversation = { id: string; participant_one: string; participant_two: string; updated_at: string };
 type Message = { id: string; conversation_id: string; sender_id: string; recipient_id: string; body: string; created_at: string; read_at: string | null };
 type SharedPost = { title: string; body: string; category: string };
@@ -34,19 +34,22 @@ export default function TalkContent() {
   const [shareSent, setShareSent] = useState(false);
   const [videoCallOpen, setVideoCallOpen] = useState(false);
   const [onlineSellerIds, setOnlineSellerIds] = useState<string[]>([]);
-  const [sellerFilter, setSellerFilter] = useState<"all" | "verified" | "online">("all");
+  const [sellerFilter, setSellerFilter] = useState<"verified" | "nearby">("verified");
+  const [myLocation, setMyLocation] = useState<string | null>(null);
 
   const load = useCallback(async (uid: string) => {
     if (!supabase) return;
-    const [{ data: people, error: peopleError }, { data: chats, error: chatError }, { data: inbox, error: messageError }] = await Promise.all([
+    const [{ data: people, error: peopleError }, { data: chats, error: chatError }, { data: inbox, error: messageError }, { data: profile }] = await Promise.all([
       supabase.rpc("list_bulk_chat_sellers"),
       supabase.from("bulk_chat_conversations").select("*").or("participant_one.eq." + uid + ",participant_two.eq." + uid).order("updated_at", { ascending: false }),
-      supabase.from("bulk_chat_messages").select("*").or("sender_id.eq." + uid + ",recipient_id.eq." + uid).order("created_at", { ascending: true }).limit(500)
+      supabase.from("bulk_chat_messages").select("*").or("sender_id.eq." + uid + ",recipient_id.eq." + uid).order("created_at", { ascending: true }).limit(500),
+      supabase.from("profiles").select("location").eq("id", uid).maybeSingle()
     ]);
     if (peopleError) setError(peopleError.message);
     if (chatError) setError(chatError.message);
     if (messageError) setError(messageError.message);
     setSellers(((people || []) as Seller[]).filter(person => person.id !== uid));
+    setMyLocation(typeof profile?.location === "string" ? profile.location : null);
     setConversations((chats || []) as Conversation[]);
     setMessages((inbox || []) as Message[]);
   }, []);
@@ -138,7 +141,13 @@ export default function TalkContent() {
   }
 
   const onlineSellers = sellers.filter(person => onlineSellerIds.includes(person.id));
-  const filteredSellers = sellers.filter(person => (person.display_name || "Seller").toLowerCase().includes(search.toLowerCase()) && (sellerFilter !== "online" || onlineSellerIds.includes(person.id)));
+  const locationKey = (value: string | null | undefined) => (value || "").split(",")[0].trim().toLocaleLowerCase();
+  const myLocationKey = locationKey(myLocation);
+  const filteredSellers = sellers.filter(person => {
+    const matchesSearch = [person.display_name || "Seller", person.location || ""].join(" ").toLocaleLowerCase().includes(search.toLocaleLowerCase());
+    const matchesNearby = sellerFilter !== "nearby" || (!!myLocationKey && locationKey(person.location) === myLocationKey);
+    return matchesSearch && matchesNearby;
+  });
   const activeConversation = conversations.find(item => item.id === activeId);
   const activePeerId = activeConversation ? (activeConversation.participant_one === userId ? activeConversation.participant_two : activeConversation.participant_one) : "";
   const activeSeller = sellers.find(person => person.id === activePeerId);
@@ -161,15 +170,15 @@ export default function TalkContent() {
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 14 }}>
         <section style={{ width: "100%", minWidth: 0, boxSizing: "border-box", overflow: "hidden", background: "#fff", border: "1px solid #dce3ed", borderRadius: 18, padding: 14 }}>
           <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search verified seller..." aria-label="Search verified sellers" style={{ width: "100%", boxSizing: "border-box", padding: "14px 15px", border: "1px solid #d5dce7", borderRadius: 13, fontSize: 15, outlineColor: "#0866e8" }} />
-          <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:7,margin:"12px 0"}}>{([{id:"all",label:"All",count:sellers.length},{id:"verified",label:"✓ Verified",count:sellers.length},{id:"online",label:"🟢 Online",count:onlineSellers.length}] as const).map(item=><button key={item.id} type="button" onClick={()=>setSellerFilter(item.id)} style={{minWidth:0,padding:"9px 5px",border:"1px solid "+(sellerFilter===item.id?"#0866e8":"#dce3ed"),borderRadius:999,background:sellerFilter===item.id?"#0866e8":"#fff",color:sellerFilter===item.id?"#fff":"#334155",fontSize:11,fontWeight:850}}>{item.label} ({item.count})</button>)}</div>
+          <div style={{display:"grid",gridTemplateColumns:"1.15fr .85fr",gap:8,margin:"12px 0"}}><button type="button" onClick={()=>setSellerFilter("verified")} style={{minWidth:0,padding:"12px 8px",border:"1px solid "+(sellerFilter==="verified"?"#0866e8":"#dce3ed"),borderRadius:999,background:sellerFilter==="verified"?"#0866e8":"#fff",color:sellerFilter==="verified"?"#fff":"#334155",fontSize:13,fontWeight:850}}>✓ Verified Sellers ({sellers.length})</button><button type="button" onClick={()=>setSellerFilter("nearby")} style={{minWidth:0,padding:"12px 8px",border:"1px solid "+(sellerFilter==="nearby"?"#0866e8":"#dce3ed"),borderRadius:999,background:sellerFilter==="nearby"?"#0866e8":"#fff",color:sellerFilter==="nearby"?"#fff":"#334155",fontSize:13,fontWeight:850}}>📍 Near Me</button></div><p style={{margin:"-2px 2px 12px",fontSize:11,color:"#64748b"}}>{sellerFilter==="nearby"?(myLocationKey?("Showing verified sellers in "+myLocation+"."):"Add your city or municipality to your profile to use Near Me."):"Online status updates automatically when a seller is active."}</p>
 
       {loading ? <p style={{ color: "#64748b", textAlign: "center", padding: 20 }}>Loading verified sellers...</p> : filteredSellers.length ? <div style={{ display: "grid", gap: 8 }}>{filteredSellers.map(seller => {
             const chat = conversations.find(item => item.participant_one === seller.id || item.participant_two === seller.id);
             const last = chat ? messages.filter(message => message.conversation_id === chat.id).slice(-1)[0] : null;
-            return <button key={seller.id} type="button" onClick={() => void openChat(seller.id)} style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: 11, border: "1px solid #e1e6ee", borderRadius: 14, background: "#fff", textAlign: "left", cursor: "pointer" }}>
-              <span style={{ width: 48, height: 48, flex: "0 0 48px", borderRadius: "50%", overflow: "hidden", background: "#eaf2ff", display: "grid", placeItems: "center", color: "#0866e8", fontWeight: 900 }}>{seller.avatar_url ? <img src={seller.avatar_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (seller.display_name || "S").slice(0,1).toUpperCase()}</span>
-              <span style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 15 }}>{seller.display_name || "Verified Seller"} <span aria-label="Verified seller" style={{ display: "inline-grid", placeItems: "center", width: 17, height: 17, borderRadius: "50%", background: "#0866e8", color: "#fff", fontSize: 11 }}>✓</span></strong><small style={{ display: "block", marginTop: 4, color: "#64748b", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{last?.body || "Start a conversation"}</small></span>
-              <span style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:5,flex:"0 0 auto"}}><small style={{color:onlineSellerIds.includes(seller.id)?"#16a34a":"#94a3b8",fontWeight:850,fontSize:10}}>{onlineSellerIds.includes(seller.id)?"● Online":"○ Offline"}</small><span aria-hidden="true" style={{color:"#0866e8",fontSize:22}}>☏</span></span>
+            return <button key={seller.id} type="button" onClick={() => void openChat(seller.id)} style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: 12, border: "1px solid #e1e6ee", borderRadius: 14, background: "#fff", textAlign: "left", cursor: "pointer" }}>
+              <span style={{ position: "relative", width: 52, height: 52, flex: "0 0 52px", borderRadius: "50%", overflow: "hidden", background: "#eaf2ff", display: "grid", placeItems: "center", color: "#0866e8", fontWeight: 900 }}>{seller.avatar_url ? <img src={seller.avatar_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (seller.display_name || "S").slice(0,1).toUpperCase()}<span aria-label={onlineSellerIds.includes(seller.id)?"Online":"Offline"} style={{ position:"absolute",right:1,bottom:1,width:12,height:12,borderRadius:"50%",border:"2px solid white",background:onlineSellerIds.includes(seller.id)?"#16a34a":"#cbd5e1" }} /></span>
+              <span style={{ minWidth: 0, flex: 1 }}><strong style={{ display: "flex", alignItems: "center", flexWrap:"wrap", gap: 6, fontSize: 15 }}>{seller.display_name || "Verified Seller"} <span aria-label="Verified seller" style={{ display: "inline-grid", placeItems: "center", width: 17, height: 17, borderRadius: "50%", background: "#0866e8", color: "#fff", fontSize: 11 }}>✓</span></strong><small style={{ display: "block", marginTop: 4, color: "#64748b", fontSize:12 }}>{seller.location || "Location not added"}</small><small style={{ display:"block",marginTop:3,color:onlineSellerIds.includes(seller.id)?"#16a34a":"#94a3b8",fontWeight:800,fontSize:11 }}>{onlineSellerIds.includes(seller.id)?"● Online now":"○ Offline"}</small></span>
+              <span aria-hidden="true" style={{color:"#0866e8",fontSize:22,flex:"0 0 auto"}}>☏</span>
             </button>;
           })}</div> : <p style={{ color: "#64748b", textAlign: "center", padding: 20 }}>No verified sellers found.</p>}
         </section>
