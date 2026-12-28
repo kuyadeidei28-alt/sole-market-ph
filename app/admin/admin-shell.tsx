@@ -10,6 +10,7 @@ const desktopGroups = [
   { label: "OVERVIEW", items: [
     { href: "/admin", label: "Dashboard", icon: "⌂" },
     { href: "/admin/analytics", label: "Marketplace Analytics", icon: "▥" },
+    { href: "/admin/ai", label: "SOLE AI Assistant", icon: "✧" },
   ]},
   { label: "MARKETPLACE", items: [
     { href: "/admin#pending-products", label: "Product Reviews", icon: "▣" },
@@ -34,6 +35,7 @@ const mobileItems = [
   { href: "/admin/verifications", label: "Seller Verifications", short: "Verify", icon: "✓" },
   { href: "/admin#pending-products", label: "Product Reviews", short: "Listings", icon: "▣" },
   { href: "/admin/reports", label: "Reports & Activity", short: "Reports", icon: "⚑" },
+  { href: "/admin/ai", label: "SOLE AI Assistant", short: "SOLE AI", icon: "✧" },
   { href: "/admin/roles", label: "More admin tools", short: "More", icon: "•••" },
 ];
 
