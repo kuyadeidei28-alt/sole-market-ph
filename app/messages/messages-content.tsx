@@ -13,6 +13,7 @@ type Message = { id: string; conversation_id: string; sender_id: string; body: s
 export default function MessagesContent() {
   const params = useSearchParams();
   const requestedSeller = params.get("to");
+  const embedded = params.get("embed") === "1";
   const [userId, setUserId] = useState<string | null>(null);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -96,19 +97,19 @@ export default function MessagesContent() {
   const activeConversation = conversations.find(item => item.conversation_id === activeId);
 
 
-  return <main style={{ minHeight: "100vh", background: "#f5f7fb", color: "#111827" }}>
-    <header style={{ background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
+  return <main style={{ minHeight: "100%", height: "100%", overflow: "hidden", background: embedded ? "#fff" : "#f5f7fb", color: "#111827" }}>
+    <header style={{ display: embedded ? "none" : "block", background: "#fff", borderBottom: "1px solid #e5e7eb" }}>
       <div style={{ maxWidth: 1050, margin: "0 auto", padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 9, color: "#111827", textDecoration: "none", fontWeight: 900 }}><img src="/sole-market-logo.svg" alt="" style={{ width: 40, height: 40, background: "#050505", borderRadius: 10 }} /> SOLE MARKET <span style={{ color: "#0866e8" }}>PH</span></Link>
         <AccountMenu />
       </div>
     </header>
-    <div style={{ maxWidth: 1050, margin: "0 auto", padding: "22px 14px 40px" }}>
-      <h1 style={{ margin: "0 0 5px", fontSize: 28, fontWeight: 950 }}>Marketplace Messages</h1>
-      <p style={{ margin: "0 0 18px", color: "#64748b", fontSize: 13 }}>Private buyer-to-seller conversations inside SOLE MARKET PH.</p>
+    <div style={{ maxWidth: embedded ? "none" : 1050, margin: "0 auto", padding: embedded ? 0 : "22px 14px 40px", height: embedded ? "100%" : "auto", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+      <h1 style={{ display: embedded ? "none" : "block", margin: "0 0 5px", fontSize: 28, fontWeight: 950 }}>Marketplace Messages</h1>
+      <p style={{ display: embedded ? "none" : "block", margin: "0 0 18px", color: "#64748b", fontSize: 13 }}>Private buyer-to-seller conversations inside SOLE MARKET PH.</p>
       {error && <p role="alert" style={{ background: "#fff1f2", color: "#be123c", borderRadius: 10, padding: 12, fontSize: 13 }}>{error}</p>}
-      <div className="smp-market-messages-layout" style={{ display: "grid", gridTemplateColumns: "minmax(0, 300px) minmax(0, 1fr)", gap: 12 }}>
-        <aside style={{ background: "#fff", border: "1px solid #e1e7ef", borderRadius: 16, padding: 12 }}>
+      <div className="smp-market-messages-layout" style={{ display: "grid", gridTemplateColumns: embedded ? "minmax(0,1fr)" : "minmax(0, 300px) minmax(0, 1fr)", gap: embedded ? 0 : 12, flex: embedded ? "1 1 auto" : "initial", minHeight: 0 }}>
+        <aside style={{ display: embedded ? "none" : "block", background: "#fff", border: "1px solid #e1e7ef", borderRadius: 16, padding: 12 }}>
           <strong>Conversations</strong>
           {conversations.map(item => <button key={item.conversation_id} type="button" onClick={() => void openConversation(item.conversation_id)} style={{ width: "100%", display: "flex", gap: 10, alignItems: "center", padding: 10, marginTop: 8, border: activeId === item.conversation_id ? "1px solid #0866e8" : "1px solid #e5eaf1", borderRadius: 12, background: activeId === item.conversation_id ? "#eff6ff" : "#fff", textAlign: "left", cursor: "pointer" }}>
             <span style={{ width: 38, height: 38, borderRadius: "50%", overflow: "hidden", background: "#eaf2ff", display: "grid", placeItems: "center", flex: "0 0 38px", color: "#0866e8", fontWeight: 900 }}>{item.avatar_url ? <img src={item.avatar_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : item.display_name.slice(0,1).toUpperCase()}</span>
@@ -116,7 +117,7 @@ export default function MessagesContent() {
           </button>)}
           {!conversations.length && <p style={{ color: "#64748b", fontSize: 13 }}>No conversations yet. Open a product and tap Chat Seller.</p>}
         </aside>
-        <section style={{ background: "#fff", border: "1px solid #e1e7ef", borderRadius: 16, overflow: "hidden", minHeight: 480, display: "flex", flexDirection: "column" }}>
+        <section style={{ background: "#fff", border: embedded ? 0 : "1px solid #e1e7ef", borderRadius: embedded ? 0 : 16, overflow: "hidden", minHeight: embedded ? 0 : 480, height: embedded ? "100%" : "auto", display: "flex", flexDirection: "column" }}>
           {activeConversation ? <>
             <header style={{ padding: 13, borderBottom: "1px solid #e5eaf1", display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ flex: 1 }}><b>{activeConversation.display_name}</b><small style={{ display: "block", color: "#64748b" }}>Buyer / Seller private chat</small></div>
@@ -132,7 +133,7 @@ export default function MessagesContent() {
           </> : <div style={{ display: "grid", placeItems: "center", flex: 1, color: "#64748b", padding: 24, textAlign: "center" }}>{busy ? "Opening conversation..." : "Select a conversation to start messaging."}</div>}
         </section>
       </div>
-      <p style={{ marginTop: 12, color: "#64748b", fontSize: 11 }}>Video calls are built into SOLE MARKET PH. Allow camera and microphone access when prompted.</p>
+      <p style={{ display: embedded ? "none" : "block", marginTop: 12, color: "#64748b", fontSize: 11 }}>Video calls are built into SOLE MARKET PH. Allow camera and microphone access when prompted.</p>
       {activeId && userId && activeConversation && <WebRTCCallModal conversationId={activeId} userId={userId} peerId={activeConversation.peer_id} peerName={activeConversation.display_name} scope="direct" open={videoCallOpen} onClose={() => setVideoCallOpen(false)} /> }
     </div>
     <style>{".smp-market-messages-layout{grid-template-columns:minmax(0,300px) minmax(0,1fr)}@media(max-width:680px){.smp-market-messages-layout{grid-template-columns:1fr!important}.smp-market-messages-layout>aside{max-height:230px;overflow:auto}.smp-market-messages-layout>section{min-height:55vh!important}}"}</style>
