@@ -947,19 +947,18 @@ export default function Home() {
                         )}
                         <div className="smp-v2-contact-actions">
                           <button type="button" className="smp-v2-message-button" onClick={() => setMarketplaceChatSellerId(p.seller_id)} title="Open private SOLE MARKET PH chat">▣ Chat Seller</button>
-                          {p.messenger_url ? (
-                            <a className="smp-v2-message-button" href={p.messenger_url} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/><path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/></svg>Message Seller ↗</a>
-                          ) : (
-                            <span className="smp-v2-message-button smp-v2-disabled" aria-disabled="true">Message Seller</span>
-                          )}
                           <details className="smp-v2-contact-menu">
-                            <summary className="smp-v2-contact-menu-trigger" aria-label="Open seller contact options" title="Contact options">⌄</summary>
+                            <summary className="smp-v2-contact-menu-trigger" aria-label="Contact seller through another channel" title="Choose a contact channel" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,minHeight:46,padding:"8px 12px",borderRadius:11,background:"#075ce5",color:"#fff",fontSize:12,fontWeight:900,lineHeight:1.15,textAlign:"center",cursor:"pointer",listStyle:"none",whiteSpace:"normal"}}>
+                              <span aria-hidden="true">↗</span> Contact Seller <span aria-hidden="true">⌄</span>
+                            </summary>
                             <div className="smp-v2-contact-menu-panel">
-                              <strong>Other ways to contact seller</strong>
-                              {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Cellphone <small>{p.seller_contact_phone}</small></a>}
-                              {p.seller_contact_email && <a href={`mailto:${p.seller_contact_email}`}>✉ Email <small>{p.seller_contact_email}</small></a>}
-                              {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
+                              <strong>Choose how to contact seller</strong>
+                              {p.messenger_url && <a href={p.messenger_url} target="_blank" rel="noopener noreferrer">◉ Messenger ↗</a>}
                               {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ Instagram ↗</a>}
+                              {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Contact Number <small>{p.seller_contact_phone}</small></a>}
+                              {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
+                              {p.seller_contact_email && <a href={`mailto:${p.seller_contact_email}`}>✉ Email <small>{p.seller_contact_email}</small></a>}
+                              {!p.messenger_url && !p.seller_contact_instagram_url && !p.seller_contact_phone && !p.seller_contact_viber_url && !p.seller_contact_email && <span className="smp-v2-disabled" aria-disabled="true">No additional contact details available.</span>}
                             </div>
                           </details>
                         </div>
