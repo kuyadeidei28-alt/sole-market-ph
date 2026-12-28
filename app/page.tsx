@@ -981,12 +981,12 @@ export default function Home() {
 
       {marketplaceChatSellerId && (
         <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setMarketplaceChatSellerId(null); }} style={{ position: "fixed", inset: 0, zIndex: 12000, display: "flex", alignItems: "center", justifyContent: "center", padding: 12, background: "rgba(7,14,28,.58)", backdropFilter: "blur(4px)" }}>
-          <section role="dialog" aria-modal="true" aria-label="Chat Seller" style={{ width: "min(100%, 520px)", height: "min( min(760px, calc(100dvh - 24px)), 760px)", minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: 18, background: "#fff", boxShadow: "0 24px 70px rgba(0,0,0,.28)" }}>
+          <section role="dialog" aria-modal="true" aria-label="Chat Seller" style={{ width: "min(100%, 520px)", height: "min(760px, calc(100dvh - 24px))", minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: 18, background: "#fff", boxShadow: "0 24px 70px rgba(0,0,0,.28)" }}>
             <header style={{ flex: "0 0 54px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "0 15px", borderBottom: "1px solid #e5eaf1", background: "#fff" }}>
               <strong style={{ color: "#172033", fontSize: 16 }}>Chat Seller</strong>
               <button type="button" onClick={() => setMarketplaceChatSellerId(null)} aria-label="Close chat" style={{ width: 36, height: 36, border: 0, borderRadius: "50%", background: "#f1f5f9", color: "#334155", fontSize: 24, lineHeight: 1, cursor: "pointer" }}>×</button>
             </header>
-            <iframe key={marketplaceChatSellerId} title="Private buyer and seller conversation" src={`/messages?to=${encodeURIComponent(marketplaceChatSellerId)}&embed=1`} style={{ display: "block", flex: "1 1 auto", width: "100%", minHeight: 0, border: 0, background: "#fff" }} />
+            <iframe key={marketplaceChatSellerId} title="Private buyer and seller conversation" allow="camera; microphone; autoplay; fullscreen" src={`/messages?to=${encodeURIComponent(marketplaceChatSellerId)}&embed=1`} style={{ display: "block", flex: "1 1 auto", width: "100%", minHeight: 0, border: 0, background: "#fff" }} />
           </section>
         </div>
       )}
