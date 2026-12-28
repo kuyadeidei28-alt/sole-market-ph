@@ -79,7 +79,8 @@ export default function SoleAiAdminPage() {
     setMessages(nextMessages);
     setSending(true);
     try {
-      const { data: sessionData } = await supabase!.auth.getSession();
+      if (!supabase) throw new Error("Supabase connection is unavailable.");
+      const { data: sessionData } = await supabase.auth.getSession();
       const token = sessionData.session?.access_token;
       if (!token) { router.replace("/login"); return; }
       const response = await fetch("/api/admin/ai", {
