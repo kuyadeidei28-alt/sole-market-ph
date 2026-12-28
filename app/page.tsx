@@ -948,8 +948,8 @@ export default function Home() {
                         <div className="smp-v2-contact-actions">
                           <button type="button" className="smp-v2-message-button" onClick={() => setMarketplaceChatSellerId(p.seller_id)} title="Open private SOLE MARKET PH chat">▣ Chat Seller</button>
                           <details className="smp-v2-contact-menu">
-                            <summary className="smp-v2-contact-menu-trigger" aria-label="Contact seller through another channel" title="Choose a contact channel" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,minHeight:46,padding:"8px 12px",borderRadius:11,background:"#075ce5",color:"#fff",fontSize:12,fontWeight:900,lineHeight:1.15,textAlign:"center",cursor:"pointer",listStyle:"none",whiteSpace:"normal"}}>
-                              <span aria-hidden="true">↗</span> Contact Seller <span aria-hidden="true">⌄</span>
+                            <summary className="smp-v2-contact-menu-trigger" aria-label="More seller contact options" title="Choose another contact channel" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,minHeight:46,padding:"8px 12px",borderRadius:11,background:"#075ce5",color:"#fff",fontSize:12,fontWeight:900,lineHeight:1.15,textAlign:"center",cursor:"pointer",listStyle:"none",whiteSpace:"normal"}}>
+                              <span aria-hidden="true">⌄</span>
                             </summary>
                             <div className="smp-v2-contact-menu-panel">
                               <strong>Choose how to contact seller</strong>
