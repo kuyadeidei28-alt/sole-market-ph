@@ -976,8 +976,12 @@ export default function Home() {
 
       {marketplaceChatSellerId && (
         <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setMarketplaceChatSellerId(null); }} style={{ position: "fixed", inset: 0, zIndex: 12000, display: "flex", alignItems: "center", justifyContent: "center", padding: 12, background: "rgba(15,10,28,.42)", backdropFilter: "blur(3px)" }}>
-          <section role="dialog" aria-modal="true" aria-label="Private buyer and seller chat" style={{ width: "min(94vw, 650px)", height: "min(56dvh, 860px)", minHeight: 390, display: "flex", flexDirection: "column", overflow: "hidden", border: "1px solid #e8d5ff", borderRadius: 28, background: "#fff", boxShadow: "0 22px 64px rgba(34,12,65,.28)" }}>
-            <iframe key={marketplaceChatSellerId} title="Private buyer and seller conversation" allow="camera; microphone; autoplay; fullscreen" src={`/messages?to=${encodeURIComponent(marketplaceChatSellerId)}&embed=1`} style={{ display: "block", flex: "1 1 auto", width: "100%", height: "100%", minHeight: 0, border: 0, background: "#fff" }} />
+          <section role="dialog" aria-modal="true" aria-label="Private buyer and seller chat" style={{ position: "relative", width: "min(94vw, 650px)", height: "min(82dvh, 860px)", minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", border: "1px solid #e8d5ff", borderRadius: 24, background: "#fff", boxShadow: "0 22px 64px rgba(34,12,65,.28)" }}>
+            <div style={{ flex: "0 0 42px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "0 12px 0 16px", background: "#fff", borderBottom: "1px solid #eee7f5" }}>
+              <strong style={{ color: "#34204a", fontSize: 13 }}>SOLE MARKET PH · Private Chat</strong>
+              <button type="button" aria-label="Close chat" title="Close chat" onClick={() => setMarketplaceChatSellerId(null)} style={{ width: 32, height: 32, display: "grid", placeItems: "center", border: 0, borderRadius: 16, background: "#f3e8ff", color: "#6b21a8", fontSize: 24, lineHeight: 1, fontWeight: 800, cursor: "pointer" }}>×</button>
+            </div>
+            <iframe key={marketplaceChatSellerId} title="Private buyer and seller conversation" allow="camera; microphone; autoplay; fullscreen" src={`/messages?to=${encodeURIComponent(marketplaceChatSellerId)}&embed=1`} style={{ display: "block", flex: "1 1 0", width: "100%", height: "100%", minHeight: 0, border: 0, background: "#fff" }} />
           </section>
         </div>
       )}
