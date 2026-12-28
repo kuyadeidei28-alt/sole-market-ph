@@ -3560,6 +3560,13 @@ export default function Home() {
   .marketplace-page .smp-v2-contact-menu-panel{position:absolute!important;right:0!important;bottom:calc(100% + 8px)!important;z-index:100!important;width:220px!important;max-width:85vw!important;}
   @media(max-width:640px){.marketplace-page .smp-v2-actions{gap:8px!important}.marketplace-page .smp-v2-actions>.smp-v2-stock-button{min-height:48px!important}.marketplace-page .smp-v2-actions>.smp-v2-chat-action,.marketplace-page .smp-v2-actions>.smp-v2-contact-actions,.marketplace-page .smp-v2-contact-menu-trigger{min-height:76px!important}.marketplace-page .smp-v2-actions>.smp-v2-chat-action,.marketplace-page .smp-v2-contact-menu-trigger{font-size:14px!important}.marketplace-page .smp-v2-actions>.smp-v2-chat-action small,.marketplace-page .smp-v2-contact-menu-trigger small{font-size:10px!important}}
 
+  /* Final action layout override: full-width stock, two equal contact cards below. */
+  .smp-v2-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto!important;grid-auto-flow:row!important;align-items:stretch!important;gap:9px!important;width:100%!important;}
+  .smp-v2-actions>a.smp-v2-stock-button,.smp-v2-actions>a.smp-v2-stock-button.smp-v2-message-button,.smp-v2-actions>a[aria-disabled="true"].smp-v2-stock-button{grid-column:1 / 3!important;grid-row:1!important;width:100%!important;min-width:0!important;}
+  .smp-v2-actions>button.smp-v2-chat-action{grid-column:1!important;grid-row:2!important;width:100%!important;min-width:0!important;}
+  .smp-v2-actions>details.smp-v2-contact-actions{grid-column:2!important;grid-row:2!important;display:block!important;position:relative!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;}
+  .smp-v2-actions>details.smp-v2-contact-actions>summary.smp-v2-contact-menu-trigger{width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;}
+  @media(max-width:640px){.smp-v2-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.smp-v2-actions>button.smp-v2-chat-action,.smp-v2-actions>details.smp-v2-contact-actions,.smp-v2-actions>details.smp-v2-contact-actions>summary.smp-v2-contact-menu-trigger{min-height:76px!important}.smp-v2-actions>details.smp-v2-contact-actions>summary.smp-v2-contact-menu-trigger{padding:10px 5px!important}}
   /* Location pill temporarily removed from all marketplace product cards. */
   .marketplace-page .smp-v2-seller-location{display:none!important}
       `}
