@@ -44,9 +44,6 @@ export default function SoleAiAdminPage() {
     const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
     if (aal?.currentLevel !== "aal2") { router.replace("/admin/security"); return; }
 
-    const { data, error: responseError } = await supabase.functions.invoke("__not_used__");
-    void data;
-    void responseError;
     const { data: currentSession } = await supabase.auth.getSession();
     const token = currentSession.session?.access_token;
     if (!token) { router.replace("/login"); return; }
