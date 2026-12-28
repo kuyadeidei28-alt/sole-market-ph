@@ -139,6 +139,7 @@ export default function Home() {
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [showTransactionReminder, setShowTransactionReminder] = useState(false);
+  const [marketplaceChatSellerId, setMarketplaceChatSellerId] = useState<string | null>(null);
   const heroImages = [
     "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=85",
     "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=85",
@@ -945,7 +946,7 @@ export default function Home() {
                           ><span aria-hidden="true" style={{fontSize:"17px",lineHeight:1,color:"#fff"}}>◇</span>View Seller&apos;s Stock</a>
                         )}
                         <div className="smp-v2-contact-actions">
-                          <Link className="smp-v2-message-button" href={`/messages?to=${p.seller_id}`} title="Start a private SOLE MARKET PH chat">▣ Chat Seller</Link>
+                          <button type="button" className="smp-v2-message-button" onClick={() => setMarketplaceChatSellerId(p.seller_id)} title="Open private SOLE MARKET PH chat">▣ Chat Seller</button>
                           {p.messenger_url ? (
                             <a className="smp-v2-message-button" href={p.messenger_url} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2.5C8.1 2.5 2 8.2 2 15.5c0 4 1.8 7.4 4.8 9.7v4.3l4.4-2.4c1.5.4 3.1.7 4.8.7 7.9 0 14-5.7 14-13S23.9 2.5 16 2.5Z"/><path fill="#075CE5" d="m8.2 19.2 6.2-6.6 3.7 3 5.7-3-6.2 6.6-3.7-3z"/></svg>Message Seller ↗</a>
                           ) : (
@@ -977,6 +978,18 @@ export default function Home() {
           </div>
         </section>
       </main>
+
+      {marketplaceChatSellerId && (
+        <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setMarketplaceChatSellerId(null); }} style={{ position: "fixed", inset: 0, zIndex: 12000, display: "flex", alignItems: "center", justifyContent: "center", padding: 12, background: "rgba(7,14,28,.58)", backdropFilter: "blur(4px)" }}>
+          <section role="dialog" aria-modal="true" aria-label="Chat Seller" style={{ width: "min(100%, 520px)", height: "min( min(760px, calc(100dvh - 24px)), 760px)", minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: 18, background: "#fff", boxShadow: "0 24px 70px rgba(0,0,0,.28)" }}>
+            <header style={{ flex: "0 0 54px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "0 15px", borderBottom: "1px solid #e5eaf1", background: "#fff" }}>
+              <strong style={{ color: "#172033", fontSize: 16 }}>Chat Seller</strong>
+              <button type="button" onClick={() => setMarketplaceChatSellerId(null)} aria-label="Close chat" style={{ width: 36, height: 36, border: 0, borderRadius: "50%", background: "#f1f5f9", color: "#334155", fontSize: 24, lineHeight: 1, cursor: "pointer" }}>×</button>
+            </header>
+            <iframe key={marketplaceChatSellerId} title="Private buyer and seller conversation" src={`/messages?to=${encodeURIComponent(marketplaceChatSellerId)}&embed=1`} style={{ display: "block", flex: "1 1 auto", width: "100%", minHeight: 0, border: 0, background: "#fff" }} />
+          </section>
+        </div>
+      )}
 
       {showTransactionReminder && (
         <div className="smp-transaction-reminder-backdrop" role="presentation" onClick={() => setShowTransactionReminder(false)}>
