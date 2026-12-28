@@ -945,23 +945,19 @@ export default function Home() {
                             style={{display:"flex",position:"static",flexDirection:"row",alignItems:"center",justifyContent:"center",gap:"7px",width:"100%",height:"auto",minWidth:0,minHeight:"46px",margin:0,padding:"8px 9px",boxSizing:"border-box",border:"1px solid #075ce5",borderRadius:"11px",background:"#075ce5",color:"#fff",fontFamily:"inherit",fontSize:"12px",fontWeight:900,lineHeight:1.15,textAlign:"center",textDecoration:"none",whiteSpace:"normal",boxShadow:"none",transform:"none",opacity:1,filter:"none",cursor:"not-allowed"}}
                           ><span aria-hidden="true" style={{fontSize:"17px",lineHeight:1,color:"#fff"}}>◇</span>View Seller&apos;s Stock</a>
                         )}
-                        <div className="smp-v2-contact-actions">
-                          <button type="button" className="smp-v2-message-button" onClick={() => setMarketplaceChatSellerId(p.seller_id)} title="Open private SOLE MARKET PH chat">▣ Chat Seller</button>
-                          <details className="smp-v2-contact-menu">
-                            <summary className="smp-v2-contact-menu-trigger" aria-label="More seller contact options" title="Choose another contact channel" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,minHeight:46,padding:"8px 12px",borderRadius:11,background:"#075ce5",color:"#fff",fontSize:12,fontWeight:900,lineHeight:1.15,textAlign:"center",cursor:"pointer",listStyle:"none",whiteSpace:"normal"}}>
-                              <span aria-hidden="true">⌄</span>
-                            </summary>
-                            <div className="smp-v2-contact-menu-panel">
-                              <strong>Choose how to contact seller</strong>
-                              {p.messenger_url && <a href={p.messenger_url} target="_blank" rel="noopener noreferrer">◉ Messenger ↗</a>}
-                              {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ Instagram ↗</a>}
-                              {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Contact Number <small>{p.seller_contact_phone}</small></a>}
-                              {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
-                              {p.seller_contact_email && <a href={`mailto:${p.seller_contact_email}`}>✉ Email <small>{p.seller_contact_email}</small></a>}
-                              {!p.messenger_url && !p.seller_contact_instagram_url && !p.seller_contact_phone && !p.seller_contact_viber_url && !p.seller_contact_email && <span className="smp-v2-disabled" aria-disabled="true">No additional contact details available.</span>}
-                            </div>
-                          </details>
-                        </div>
+                        <button type="button" className="smp-v2-message-button smp-v2-chat-action" onClick={() => setMarketplaceChatSellerId(p.seller_id)} title="Open private SOLE MARKET PH chat"><span aria-hidden="true">▢</span> Chat Seller <small>Website chat</small></button>
+                        <details className="smp-v2-contact-actions">
+                          <summary className="smp-v2-contact-menu-trigger" aria-label="Contact seller through other channels" title="Choose a contact channel"><span aria-hidden="true">♧</span> Contact Seller <small>Other channels</small></summary>
+                          <div className="smp-v2-contact-menu-panel">
+                            <strong>Choose how to contact seller</strong>
+                            {p.messenger_url && <a href={p.messenger_url} target="_blank" rel="noopener noreferrer">◉ Messenger ↗</a>}
+                            {p.seller_contact_instagram_url && <a href={p.seller_contact_instagram_url} target="_blank" rel="noopener noreferrer">◎ Instagram ↗</a>}
+                            {p.seller_contact_phone && <a href={`tel:${p.seller_contact_phone.replace(/[^+0-9]/g, "")}`}>☎ Contact Number <small>{p.seller_contact_phone}</small></a>}
+                            {p.seller_contact_viber_url && <a href={p.seller_contact_viber_url} target="_blank" rel="noopener noreferrer">◉ Viber ↗</a>}
+                            {p.seller_contact_email && <a href={`mailto:${p.seller_contact_email}`}>✉ Email <small>{p.seller_contact_email}</small></a>}
+                            {!p.messenger_url && !p.seller_contact_instagram_url && !p.seller_contact_phone && !p.seller_contact_viber_url && !p.seller_contact_email && <span className="smp-v2-disabled" aria-disabled="true">No additional contact details available.</span>}
+                          </div>
+                        </details>
                       </div>
                       <div className="smp-v2-footer-notices">
                         <button type="button" className="smp-v2-report-button" onClick={()=>void reportProduct(p)}>Report Listing</button>
@@ -3551,6 +3547,18 @@ export default function Home() {
       margin-top:2px!important;
     }
   }
+
+
+  /* Marketplace action layout: full-width stock button above two equal seller actions. */
+  .marketplace-page .smp-v2-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:9px!important;align-items:stretch!important;width:100%!important;}
+  .marketplace-page .smp-v2-actions>.smp-v2-stock-button{grid-column:1 / -1!important;grid-row:1!important;width:100%!important;min-height:52px!important;border-radius:13px!important;}
+  .marketplace-page .smp-v2-actions>.smp-v2-chat-action{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;min-width:0!important;min-height:92px!important;padding:12px 8px!important;border-radius:13px!important;font-size:16px!important;}
+  .marketplace-page .smp-v2-actions>.smp-v2-chat-action small,.marketplace-page .smp-v2-contact-menu-trigger small{display:block!important;font-size:12px!important;font-weight:600!important;opacity:.9!important;}
+  .marketplace-page .smp-v2-actions>.smp-v2-contact-actions{grid-column:2!important;grid-row:2!important;position:relative!important;display:block!important;width:100%!important;min-width:0!important;min-height:92px!important;height:auto!important;border-radius:13px!important;}
+  .marketplace-page .smp-v2-contact-menu-trigger{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;height:100%!important;min-height:92px!important;padding:12px 8px!important;border:1px solid #075ce5!important;border-radius:13px!important;background:#075ce5!important;color:#fff!important;font-size:16px!important;font-weight:900!important;line-height:1.2!important;text-align:center!important;white-space:normal!important;list-style:none!important;cursor:pointer!important;}
+  .marketplace-page .smp-v2-contact-menu-trigger::-webkit-details-marker{display:none!important;}
+  .marketplace-page .smp-v2-contact-menu-panel{position:absolute!important;right:0!important;bottom:calc(100% + 8px)!important;z-index:100!important;width:220px!important;max-width:85vw!important;}
+  @media(max-width:640px){.marketplace-page .smp-v2-actions{gap:8px!important}.marketplace-page .smp-v2-actions>.smp-v2-stock-button{min-height:48px!important}.marketplace-page .smp-v2-actions>.smp-v2-chat-action,.marketplace-page .smp-v2-actions>.smp-v2-contact-actions,.marketplace-page .smp-v2-contact-menu-trigger{min-height:76px!important}.marketplace-page .smp-v2-actions>.smp-v2-chat-action,.marketplace-page .smp-v2-contact-menu-trigger{font-size:14px!important}.marketplace-page .smp-v2-actions>.smp-v2-chat-action small,.marketplace-page .smp-v2-contact-menu-trigger small{font-size:10px!important}}
 
   /* Location pill temporarily removed from all marketplace product cards. */
   .marketplace-page .smp-v2-seller-location{display:none!important}
