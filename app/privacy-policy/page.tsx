@@ -17,7 +17,12 @@ const sections = [
         <li><b>Marketplace content:</b> product titles, brands, categories, sizes, prices, descriptions, photographs, seller details, listing status, and other information you submit when creating or managing a listing.</li>
         <li><b>Seller verification information:</b> seller type, legal name, phone number, email, address, social media page URL, business name, registration type, verification status, and documents you submit, which may include a government-issued ID or business registration document.</li>
         <li><b>Subscription and payment-review information:</b> selected plan, amount, payment method or channel, transaction/reference details, proof-of-payment files, dates, and review or subscription status. We do not ask you to send passwords, PINs, or one-time banking codes.</li>
-        <li><b>Referral information:</b> referral codes and links, referral relationships, referred-user or seller records, commission calculations, and payout records when the referral program is used.</li>
+        <li><b>Referral information:</b> referral partner application details (including name, social page link, promotion plan, and payout account or e-wallet number), referral codes and links, referral relationships, referred-user or seller records, commission calculations, activity reports, promotional video links, and payout records when the referral program is used.</li>
+        <li><b>Discovery and listing authorization:</b> store or page name, linked page URL, picture, category, location, contact details, submitter identity, authorization status, signer's name and role, electronic signature, consent timestamp, and agreement version, where provided.</li>
+        <li><b>Supplier Hub:</b> application and eligibility information, business and contact details, supporting identity or registration documents, review status, and bulk offers, photos, prices, and comments.</li>
+        <li><b>Sole Room:</b> discussions, photos, comments, reactions, seller mentions, vouches, shares, original post references, and related account and time information.</li>
+        <li><b>Sole Talk and video calls:</b> messages, sender and recipient identifiers, conversation records, timestamps, read status, and connection and signaling information; optional microphone and camera access is used for live calls.</li>
+        <li><b>Optional search and location features:</b> a photo selected or captured for image search, search text or recognized speech, and location coordinates when you choose to enable the relevant feature.</li>
         <li><b>Safety, moderation, and support information:</b> reports, complaints, listing-review outcomes, support messages, administrative notes, and information needed to investigate suspicious or abusive activity.</li>
         <li><b>Technical and usage information:</b> device and browser details, diagnostic and security logs, page paths, search terms, product interactions, and timestamps to the extent made available by the website, hosting, analytics, or other service providers.</li>
         <li><b>Session analytics:</b> the platform may use a random browser-session identifier and event information to understand visits and improve marketplace features. Where analytics are configured as described by the platform, these events are not linked to your name, email address, IP address, or account ID.</li>
@@ -35,8 +40,11 @@ const sections = [
         <li>create, authenticate, maintain, and secure user accounts;</li>
         <li>display marketplace listings and seller profiles, and help buyers discover and contact sellers;</li>
         <li>review seller verification submissions and manage seller access to posting features;</li>
+        <li>review store listing authorizations and supplier applications, publish approved directory entries and eligible supplier offers, and maintain authorization evidence;</li>
+        <li>provide community discussions, reactions, sharing, seller mentions, private messaging, and live calling features;</li>
+        <li>provide optional image matching, voice search, location-based discovery, and relevant search results;</li>
         <li>administer subscriptions, review payment evidence, maintain transaction records, and manage renewals or membership status;</li>
-        <li>operate referral links, calculate commissions, and document payouts;</li>
+        <li>operate referral links, calculate commissions, review required partner activity, and document payouts;</li>
         <li>review listings, respond to reports and support requests, and enforce our Terms of Use and Community Guidelines;</li>
         <li>detect, investigate, and help prevent fraud, scams, impersonation, security incidents, and prohibited activity;</li>
         <li>operate optional notifications, troubleshoot errors, maintain the platform, and improve its features and user experience;</li>
@@ -56,7 +64,7 @@ const sections = [
         <li><b>Legal obligation:</b> when processing is necessary to comply with applicable laws, regulations, recordkeeping, or lawful government requests.</li>
         <li><b>Legitimate interests:</b> when reasonably necessary for platform security, fraud prevention, moderation, service improvement, and protection of users, provided those interests are not overridden by your rights and interests.</li>
       </ul>
-      <p>The applicable basis depends on the specific processing activity. Where we rely on consent, you may withdraw it subject to legal and operational limits. Withdrawal does not affect processing lawfully carried out before withdrawal.</p>
+      <p>The applicable basis depends on the specific processing activity. Where we rely on consent, you may withdraw it subject to legal and operational limits. Withdrawal does not affect processing lawfully carried out before withdrawal. Where sensitive personal information is involved, such as government-issued identification, we process it only under a basis specifically permitted by applicable law. Browser permissions can be managed independently of any consent required by law.</p>
     </>
   },
   {
@@ -72,8 +80,8 @@ const sections = [
     id: "public-and-private",
     title: "Public and Private Information",
     body: <>
-      <p><b>Information that may be public:</b> approved product listings, listing photographs and descriptions, prices, sizes, seller or store display names, general location, and contact links or profile details that you choose to publish may be visible to marketplace visitors.</p>
-      <p><b>Information intended to remain private:</b> login credentials, account identifiers not displayed publicly, government IDs, business registration documents, private contact and address details, payment evidence, referral payout details, support conversations, and internal verification or moderation notes are not intended for public display.</p>
+      <p><b>Information that may be public:</b> approved product listings, listing photographs and descriptions, prices, sizes, seller or store display names, general location, and contact links or profile details that you choose to publish may be visible to marketplace visitors. Approved Discovery listings, published supplier offers, and community posts, comments, reactions, and seller mentions may also be visible to their intended audience. A shared stock link may be viewed without signing in.</p>
+      <p><b>Information intended to remain private:</b> login credentials, account identifiers not displayed publicly, government IDs, business registration documents, private contact and address details, payment evidence, referral payout details, support conversations, private Sole Talk messages, nonpublic supplier applications, signed authorization evidence, and internal verification or moderation notes are not intended for public display. Messages and shared discussions are made available to their intended recipients; limited authorized access or legally required disclosure may apply.</p>
       <p>Do not include confidential or sensitive personal information in a public listing. A public third-party messaging or social media link may allow visitors to contact you through that third-party service, which then handles information under its own policies.</p>
     </>
   },
@@ -91,6 +99,41 @@ const sections = [
     </>
   },
   {
+    id: "discovery-and-supplier-hub",
+    title: "Discovery and Supplier Hub",
+    body: <>
+      <p>Discovery displays store information submitted or authorized by the store owner or an authorized representative. We use the supplied store name, link, image, category, location and contact information to operate the directory. Owner or representative identity, electronic signature, authorization timestamp, agreement version, and associated records are used to confirm permission, review submissions, resolve disputes and document authorization. Authorization evidence is not intended for public display.</p>
+      <p>Only authorized entries are eligible for public display. An owner or authorized representative may request correction, withdrawal of authorization, or removal through Support; relevant evidence may be retained where lawful and necessary. Publicly accessible information is not by itself permission to publish another store's listing.</p>
+      <p>For Supplier Hub, we use application information and supporting documents to assess eligibility and prevent fraud. Approved suppliers may publish offers, photos, prices, availability, contact information and comments for the relevant audience. Supporting identity and business documents are subject to the verification and access safeguards described in this Policy.</p>
+    </>
+  },
+  {
+    id: "sole-room",
+    title: "Sole Room, Legit Checks, and Vouching",
+    body: <>
+      <p>When you post or interact in Sole Room, your display information, discussions, images, comments, reactions, seller tags, and timestamps may be associated with your account and visible to the relevant community audience. When you share a discussion, the recipient may receive the shared content or a preview and a reference to its original post. We use these records to deliver community features, review reports and address abuse.</p>
+      <p>Do not post private identification documents, confidential conversations or personal information about other people without the required permission and lawful basis. Vouches and legit-check comments are user-generated opinions, not independent authentication by SOLE MARKET PH. Other users may save or share material you publish; removing the original post may not remove copies already shared or records lawfully retained.</p>
+    </>
+  },
+  {
+    id: "sole-talk-and-calls",
+    title: "Sole Talk, Messaging, and Video Calls",
+    body: <>
+      <p>Sole Talk processes messages, conversation participants, timestamps, and read status to deliver conversations, shared discussions and related features. Messages are intended for the participants rather than public display. Authorized access may be necessary for service operation, security, abuse investigation, lawful requests or dispute handling as permitted by law.</p>
+      <p>When you start or accept a live call, your browser may ask permission to use your microphone or camera. Your audio and video are transmitted to the other participant during the call; real-time signaling and network connectivity information may be processed by the platform and connectivity providers to establish the connection. The current call feature does not include built-in recording. We cannot prevent a participant from using their own capture tools; recording or sharing must comply with applicable law and the necessary permissions.</p>
+      <p>You can decline calls and manage microphone or camera permissions in your browser or device settings. Disabling these permissions may prevent the corresponding call feature from working.</p>
+    </>
+  },
+  {
+    id: "optional-search-location",
+    title: "Image Search, Voice Search, and Location",
+    body: <>
+      <p>When you use optional image search, the image you select or capture and relevant candidate listing photos may be sent to a third-party image analysis service to suggest visually similar listings. Do not submit an image containing sensitive personal information or another person's private content without lawful permission. Suggested results may be inaccurate and are not a guarantee of authenticity, price, or availability.</p>
+      <p>Voice search uses browser speech recognition where supported; audio may be processed by the browser's speech service, and recognized text is used for search. If you choose a location-based feature, your device may provide coordinates, which may be sent to a geocoding service to identify an area and help present relevant listings or stores.</p>
+      <p>These features are optional. You can search manually, decline permissions, or revoke them through your browser settings. External providers may process information under their own privacy practices; their processing and retention may differ from the Platform's.</p>
+    </>
+  },
+  {
     id: "subscriptions-and-payments",
     title: "Subscription and Payment Information",
     body: <>
@@ -103,8 +146,8 @@ const sections = [
     id: "referrals",
     title: "Referral Information",
     body: <>
-      <p>If you participate in the referral program, we may process referral codes and links, the relationship between the referring and referred accounts, qualifying subscription records, commission amounts, payout status, and payout references.</p>
-      <p>This information is used to attribute referrals, calculate eligible commissions, prevent abuse, review disputes, and document payouts. Referral information is not intended to be shown publicly except for information you deliberately share through your referral link or code.</p>
+      <p>If you participate in the referral program, we may process referral codes and links, the relationship between the referring and referred accounts, qualifying subscription records, commission amounts, partner application details, social page links, promotion plans, activity reports, promotional video links, payout account or e-wallet numbers, payout status, and payout references.</p>
+      <p>This information is used to attribute referrals, calculate eligible commissions, review partner activity and eligibility, prevent abuse, review disputes, and document payouts. Referral information is not intended to be shown publicly except for information you deliberately share through your referral link or code.</p>
     </>
   },
   {
@@ -116,6 +159,8 @@ const sections = [
         <li><b>Platform service providers:</b> providers used for database, authentication, file storage, hosting, deployment, security, or technical operations. The platform may use third-party providers for database, authentication, file storage, website hosting, deployment, security, and technical delivery.</li>
         <li><b>Authorized platform personnel:</b> administrators or reviewers who need access to manage seller verification, payment reviews, referrals, support, moderation, or security.</li>
         <li><b>Third-party services you choose to use:</b> for example, third-party messaging or social media services when you follow an external link or contact a seller through those services.</li>
+        <li><b>Optional feature providers:</b> image analysis, browser speech recognition, geocoding, and real-time connectivity and signaling providers, as needed when you choose those features.</li>
+        <li><b>Other users:</b> as needed to display information you choose to publish or to deliver messages, calls, discussion shares, and other interactions to their intended recipients.</li>
         <li><b>Authorities and other parties:</b> when disclosure is required by law or lawful process, or is reasonably necessary to protect users, enforce platform rules, investigate fraud, or address security or safety concerns.</li>
       </ul>
       <p>Service providers may process information in countries outside the Philippines. Where this occurs, we will take reasonable steps, consistent with applicable law and our arrangements with providers, to protect the information. Third-party providers may also process information independently under their own terms and privacy policies.</p>
@@ -140,6 +185,7 @@ const sections = [
       <ul>
         <li>provide and secure accounts and marketplace features;</li>
         <li>complete seller verification and manage active subscriptions;</li>
+        <li>maintain store listing authorization evidence, supplier verification records, community content and messaging records as needed to operate the relevant feature and address lawful claims or reports;</li>
         <li>maintain payment, referral, accounting, and transaction records;</li>
         <li>resolve reports, disputes, and support requests;</li>
         <li>prevent fraud, investigate security incidents, and enforce platform rules; and</li>
@@ -225,7 +271,7 @@ export default function PrivacyPolicyPage() {
           <p className="privacy-intro">How SOLE MARKET PH collects, uses, protects, stores, and manages your personal information.</p>
           <div className="privacy-effective">
             <span className="privacy-effective-icon">▦</span>
-            <span><small>LAST UPDATED</small><strong>December 16, 2026</strong></span>
+            <span><small>LAST UPDATED</small><strong>January 1, 2027</strong></span>
           </div>
           <div className="privacy-hero-glow" aria-hidden="true" />
         </header>
@@ -234,7 +280,7 @@ export default function PrivacyPolicyPage() {
           <aside className="privacy-aside">
             <div className="privacy-aside-card">
               <span className="privacy-aside-kicker">IN THIS POLICY</span>
-              <strong>17 sections</strong>
+              <strong>{sections.length} sections</strong>
               <p>How we handle information across the SOLE MARKET PH marketplace.</p>
               <div className="privacy-aside-rule" />
               <nav aria-label="Privacy Policy sections" className="privacy-section-nav">
@@ -253,7 +299,7 @@ export default function PrivacyPolicyPage() {
               <div className="privacy-section-body">
                 <h2>Overview</h2>
                 <div className="privacy-prose">
-                  <p>This Privacy Policy explains how SOLE MARKET PH (the “Platform,” “we,” “us,” or “our”) handles personal information when you visit or use our website, create an account, browse or publish listings, contact sellers, apply for seller verification, use subscriptions or referrals, or contact Support.</p>
+                  <p>This Privacy Policy explains how SOLE MARKET PH (the “Platform,” “we,” “us,” or “our”) handles personal information when you visit or use our website, create an account, browse or publish listings, contact sellers, apply for verification, use Discovery, Supplier Hub, Sole Room, Sole Talk, optional search or location features, subscriptions or referrals, or contact Support.</p>
                   <p>We aim to handle personal information in accordance with the Philippine Data Privacy Act of 2012 (Republic Act No. 10173), its Implementing Rules and Regulations, and applicable issuances of the National Privacy Commission.</p>
                 </div>
               </div>
