@@ -17,7 +17,7 @@ const sections = [
         <li><b>Marketplace content:</b> product titles, brands, categories, sizes, prices, descriptions, photographs, seller details, listing status, and other information you submit when creating or managing a listing.</li>
         <li><b>Seller verification information:</b> seller type, legal name, phone number, email, address, social media page URL, business name, registration type, verification status, and documents you submit, which may include a government-issued ID or business registration document.</li>
         <li><b>Subscription and payment-review information:</b> selected plan, amount, payment method or channel, transaction/reference details, proof-of-payment files, dates, and review or subscription status. We do not ask you to send passwords, PINs, or one-time banking codes.</li>
-        <li><b>Referral information:</b> referral codes and links, referral relationships, referred-user or seller records, commission calculations, activity reports, promotional video links, and payout records when the referral program is used.</li>
+        <li><b>Referral information:</b> referral partner application details (including name, social page link, promotion plan, and payout account or e-wallet number), referral codes and links, referral relationships, referred-user or seller records, commission calculations, activity reports, promotional video links, and payout records when the referral program is used.</li>
         <li><b>Discovery and listing authorization:</b> store or page name, linked page URL, picture, category, location, contact details, submitter identity, authorization status, signer's name and role, electronic signature, consent timestamp, and agreement version, where provided.</li>
         <li><b>Supplier Hub:</b> application and eligibility information, business and contact details, supporting identity or registration documents, review status, and bulk offers, photos, prices, and comments.</li>
         <li><b>Sole Room:</b> discussions, photos, comments, reactions, seller mentions, vouches, shares, original post references, and related account and time information.</li>
@@ -146,7 +146,7 @@ const sections = [
     id: "referrals",
     title: "Referral Information",
     body: <>
-      <p>If you participate in the referral program, we may process referral codes and links, the relationship between the referring and referred accounts, qualifying subscription records, commission amounts, partner activity reports, promotional video links, payout status, and payout references.</p>
+      <p>If you participate in the referral program, we may process referral codes and links, the relationship between the referring and referred accounts, qualifying subscription records, commission amounts, partner application details, social page links, promotion plans, activity reports, promotional video links, payout account or e-wallet numbers, payout status, and payout references.</p>
       <p>This information is used to attribute referrals, calculate eligible commissions, review partner activity and eligibility, prevent abuse, review disputes, and document payouts. Referral information is not intended to be shown publicly except for information you deliberately share through your referral link or code.</p>
     </>
   },
