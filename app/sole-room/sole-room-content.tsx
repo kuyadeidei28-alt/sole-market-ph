@@ -105,7 +105,6 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [category, setCategory] = useState("All");
   const [soleTalkOpen, setSoleTalkOpen] = useState(false);
   const [showComposer, setShowComposer] = useState(false);
-  const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [images, setImages] = useState<File[]>([]);
   const [sellerSearch, setSellerSearch] = useState("");
@@ -139,7 +138,6 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [publishMessage, setPublishMessage] = useState("");
   const [postMenuOpen, setPostMenuOpen] = useState<number | null>(null);
   const [editingPost, setEditingPost] = useState<Discussion | null>(null);
-  const [editTitle, setEditTitle] = useState("");
   const [editBody, setEditBody] = useState("");
   const [editMessage, setEditMessage] = useState("");
   const [editBusy, setEditBusy] = useState(false);
@@ -188,17 +186,16 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
 
   function beginEditPost(post: Discussion) {
     setEditingPost(post);
-    setEditTitle(post.title);
     setEditBody(post.body);
     setEditMessage("");
     setPostMenuOpen(null);
   }
 
   async function saveEditedPost() {
-    if (!supabase || !editingPost || !isMine(editingPost) || !editTitle.trim() || !editBody.trim() || editBusy) return;
+    if (!supabase || !editingPost || !isMine(editingPost) || !editBody.trim() || editBusy) return;
     setEditBusy(true); setEditMessage("");
     try {
-      const { data, error } = await supabase.from("sole_room_discussions").update({ title: editTitle.trim(), body: editBody.trim() }).eq("id", String(editingPost.id)).eq("owner_id", viewerId).select(discussionFields).single();
+      const { data, error } = await supabase.from("sole_room_discussions").update({ body: editBody.trim() }).eq("id", String(editingPost.id)).eq("owner_id", viewerId).select(discussionFields).single();
       if (error || !data) throw new Error("Unable to save changes. Please try again.");
       ++loadSequence.current;
       setPosts(current => current.map(post => post.id === editingPost.id ? fromRow(data) : post));
@@ -480,7 +477,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   }
   async function publish() {
     if (uploading) return;
-    if (!title.trim() || !body.trim()) { setPublishMessage("Please enter a discussion title and message."); return; }
+    if (!body.trim()) { setPublishMessage("Please write your discussion."); return; }
     
     if (postCategory !== "Legit Check & Vouching" && images.length) { setPublishMessage("Photo uploads are only available for Legit Check & Vouching."); return; }
     setUploading(true); setPublishMessage("");
@@ -503,7 +500,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       }
       const { data, error } = await supabase.from("sole_room_discussions").insert({
         id: String(newDiscussionId()), owner_id: authData.user.id, author, category: postCategory,
-        title: title.trim(), body: body.trim(), images: uploadedImages,
+        title: "", body: body.trim(), images: uploadedImages,
         tagged_seller: postCategory === "Legit Check & Vouching" ? selectedSeller?.name || null : null,
         tagged_seller_id: postCategory === "Legit Check & Vouching" ? selectedSeller?.id || null : null
       }).select(discussionFields).single();
@@ -512,7 +509,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       setViewerId(authData.user.id);
       setPosts(current => [fromRow(data), ...current.filter(post => post.id !== Number(data.id))]);
       setCategory("All");
-      setTitle(""); setBody(""); setImages([]); setSelectedSeller(null); setSellerSearch(""); setMemberPage(0); setShowComposer(false); setPublishMessage("Your discussion is now live.");
+      setBody(""); setImages([]); setSelectedSeller(null); setSellerSearch(""); setMemberPage(0); setShowComposer(false); setPublishMessage("Your discussion is now live.");
       void loadDiscussions();
     } catch (error) {
       setPublishMessage(error instanceof Error ? error.message : "Unable to publish this discussion.");
@@ -598,11 +595,10 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             {images.length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 7 }}>{images.map((file, index) => <div key={file.name + index} style={{ minWidth: 0 }}><img src={URL.createObjectURL(file)} alt={`Legit Check photo ${index + 1}`} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9, border: "1px solid #dbeafe" }} /><button type="button" onClick={() => setImages((current) => current.filter((_, i) => i !== index))} style={{ width: "100%", marginTop: 4, border: 0, borderRadius: 6, padding: 5, background: "#fee2e2", color: "#991b1b", fontSize: 10, fontWeight: 800 }}>Remove</button></div>)}</div>}
             <small style={{ color: "#64748b", fontSize: 11 }}>You can upload up to 4 photos for Legit Check only. JPG, PNG or WebP.</small>
           </div>}
-          <input required value={title} onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
           <textarea required value={body} onChange={(e) => { setBody(e.target.value); setPublishMessage(""); }} maxLength={2000} rows={4} placeholder={postCategory === "Legit Check & Vouching" ? "Describe the item, ask for a legit check, or share your transaction experience and vouch..." : "Write your discussion..."} style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
           <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>{postCategory === "Legit Check & Vouching" ? "You can upload up to 4 photos and optionally tag a member for a legit check or vouch." : "Text only. Photo and file attachments are not allowed."}</p>
           {!viewerId && postsLoaded && <p style={{ margin: 0, fontSize: 13 }}><Link href="/login?next=/sole-room">Sign in</Link> to publish your discussion.</p>}
-          <p role="status" style={{ margin: 0, color: publishMessage.includes("added") ? "#15803d" : "#64748b", fontSize: 12 }}>{publishMessage}</p><div style={{ display: "flex", justifyContent: "flex-end" }}><button type="button" onClick={publish} disabled={!title.trim() || !body.trim() || uploading || false} style={{ minWidth: 150, padding: "12px 20px", border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, fontSize: 15, cursor: !title.trim() || !body.trim() ? "not-allowed" : "pointer", opacity: !title.trim() || !body.trim() ? .55 : 1 }}>{uploading ? "Uploading..." : "Publish"}</button></div>
+          <p role="status" style={{ margin: 0, color: publishMessage.includes("added") ? "#15803d" : "#64748b", fontSize: 12 }}>{publishMessage}</p><div style={{ display: "flex", justifyContent: "flex-end" }}><button type="button" onClick={publish} disabled={!body.trim() || uploading} style={{ minWidth: 150, padding: "12px 20px", border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, fontSize: 15, cursor: !body.trim() ? "not-allowed" : "pointer", opacity: !body.trim() ? .55 : 1 }}>{uploading ? "Uploading..." : "Publish"}</button></div>
         </section>}
 
         
@@ -618,7 +614,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           {!sharedLoading && sharedItems.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No shared discussions yet.</p>}
           {sharedItems.map(item => <article key={item.id} style={{ background: "#fff", border: "1px solid #cfe0ff", borderRadius: 16, padding: 16 }}>
             <p style={{ margin: "0 0 8px", color: "#2563eb", fontSize: 12, fontWeight: 850 }}>↗ Shared discussion · {new Date(item.created_at).toLocaleString()}</p>
-            <h2 style={{ margin: "4px 0", fontSize: 17 }}>{item.post_snapshot.title}</h2>
+            {!!item.post_snapshot.title?.trim() && <h2 style={{ margin: "4px 0", fontSize: 17 }}>{item.post_snapshot.title}</h2>}
             <p style={{ margin: "4px 0", color: "#64748b", fontSize: 12 }}>{item.post_snapshot.category}</p>
             <p style={{ margin: "10px 0", color: "#475569", fontSize: 14, whiteSpace: "pre-wrap" }}>{item.post_snapshot.body}</p>
             <button type="button" onClick={() => { void openSharedDiscussion(item); }} style={{ width: "100%", padding: 12, border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850 }}>View Discussion ↗</button>
@@ -642,8 +638,8 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
                 </div>}
               </div> : <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span>}
             </div>
-            <h2 style={{ margin: "12px 0 5px", fontSize: 17, lineHeight: 1.3 }}>{post.title}</h2>
-            <p style={{ margin: 0, color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <button type="button" onClick={() => openSellerPreview(post)} style={{ display: "inline-flex", alignItems: "center", margin: "8px 0 0", padding: 0, border: 0, background: "transparent", color: "#1d4ed8", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>@{post.taggedSeller}</button>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <button key={url + index} type="button" onClick={() => setPhotoViewer({ images: post.images || [], index, title: post.title || "Discussion photo" })} aria-label={`View discussion photo ${index + 1} full screen`} style={{ display: "block", minWidth: 0, padding: 0, border: 0, borderRadius: 10, background: "transparent", cursor: "zoom-in", overflow: "hidden" }}><img src={url} alt={`Discussion attachment ${index + 1}`} loading="lazy" style={{ display: "block", width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} /></button>)}</div> : null}
+            {!!post.title?.trim() && <h2 style={{ margin: "12px 0 5px", fontSize: 17, lineHeight: 1.3 }}>{post.title}</h2>}
+            <p style={{ margin: post.title?.trim() ? 0 : "12px 0 0", color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <button type="button" onClick={() => openSellerPreview(post)} style={{ display: "inline-flex", alignItems: "center", margin: "8px 0 0", padding: 0, border: 0, background: "transparent", color: "#1d4ed8", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>@{post.taggedSeller}</button>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <button key={url + index} type="button" onClick={() => setPhotoViewer({ images: post.images || [], index, title: post.title || "Discussion photo" })} aria-label={`View discussion photo ${index + 1} full screen`} style={{ display: "block", minWidth: 0, padding: 0, border: 0, borderRadius: 10, background: "transparent", cursor: "zoom-in", overflow: "hidden" }}><img src={url} alt={`Discussion attachment ${index + 1}`} loading="lazy" style={{ display: "block", width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} /></button>)}</div> : null}
             <div className="sole-room-post-actions" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0,1fr))", alignItems: "center", gap: 4, marginTop: 14, borderTop: "1px solid #eef1f5", paddingTop: 11 }}>
               <button type="button" aria-label="Like" aria-pressed={liked.includes(post.id)} onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#ef3340", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 25, lineHeight: 1 }}>♡</span><span style={{ color: "#334155" }}>{post.likes + (liked.includes(post.id) ? 1 : 0)}</span></button>
               <button type="button" aria-label="Comments" aria-expanded={openComments === post.id} onClick={() => setOpenComments((current) => current === post.id ? null : post.id)} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#1677ee", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 24, lineHeight: 1 }}>◯</span><span style={{ color: "#334155" }}>{(post.comments || 0) + (commentThreads[post.id]?.length || 0)}</span></button>
@@ -665,7 +661,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         {category !== "Shared with Me" && postsLoaded && !feedError && filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>{category === "My Posts" ? "You have not published a discussion yet." : "No discussions yet. Be the first to start a discussion!"}</p>}
         {category === "My Posts" && unpublishedLegacy.length > 0 && <section style={{ marginTop: 16, display: "grid", gap: 10 }}>
           <h3 style={{ fontSize: 15, margin: 0 }}>Saved on this device (not published)</h3>
-          {unpublishedLegacy.map(post => <article key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 12, padding: 14 }}><strong>{post.title}</strong><p style={{ whiteSpace: "pre-wrap", color: "#475569" }}>{post.body}</p><button type="button" disabled={!viewerId || legacyBusy} onClick={() => void recoverLegacy(post)} style={{ border: 0, borderRadius: 9, padding: "10px 14px", background: "#0866e8", color: "#fff", fontWeight: 800, opacity: !viewerId || legacyBusy ? .5 : 1 }}>Publish saved discussion</button></article>)}
+          {unpublishedLegacy.map(post => <article key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 12, padding: 14 }}>{!!post.title?.trim() && <strong>{post.title}</strong>}<p style={{ whiteSpace: "pre-wrap", color: "#475569" }}>{post.body}</p><button type="button" disabled={!viewerId || legacyBusy} onClick={() => void recoverLegacy(post)} style={{ border: 0, borderRadius: 9, padding: "10px 14px", background: "#0866e8", color: "#fff", fontWeight: 800, opacity: !viewerId || legacyBusy ? .5 : 1 }}>Publish saved discussion</button></article>)}
           {legacyNotice && <p role="status">{legacyNotice}</p>}
         </section>}
       </div>
@@ -683,13 +679,11 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       {editingPost && <div role="presentation" onClick={() => setEditingPost(null)} style={{ position: "fixed", inset: 0, zIndex: 1400, display: "grid", placeItems: "center", padding: 14, background: "rgba(15,23,42,.58)", backdropFilter: "blur(3px)" }}>
         <section role="dialog" aria-modal="true" aria-label="Edit Discussion" onClick={event => event.stopPropagation()} style={{ width: "min(100%, 520px)", maxHeight: "88vh", overflowY: "auto", padding: 20, borderRadius: 20, background: "#fff", boxShadow: "0 24px 70px rgba(15,23,42,.25)" }}>
           <header style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}><h2 style={{ flex: 1, margin: 0, fontSize: 21, fontWeight: 900, color: "#111827" }}>Edit Discussion</h2><button type="button" onClick={() => setEditingPost(null)} aria-label="Close" style={{ border: 0, background: "transparent", color: "#64748b", fontSize: 26, cursor: "pointer" }}>×</button></header>
-          <label style={{ display: "block", marginBottom: 7, color: "#334155", fontSize: 13, fontWeight: 800 }}>Discussion Title *</label>
-          <input value={editTitle} onChange={event => setEditTitle(event.target.value)} maxLength={100} style={{ width: "100%", boxSizing: "border-box", padding: "13px 14px", border: "1px solid #cbd5e1", borderRadius: 11, color: "#111827", background: "#fff" }} />
           <label style={{ display: "block", margin: "16px 0 7px", color: "#334155", fontSize: 13, fontWeight: 800 }}>Details *</label>
           <textarea value={editBody} onChange={event => setEditBody(event.target.value)} rows={5} maxLength={4000} style={{ width: "100%", boxSizing: "border-box", resize: "vertical", padding: "13px 14px", border: "1px solid #cbd5e1", borderRadius: 11, color: "#111827", background: "#fff", font: "inherit" }} />
           {editingPost.images?.length ? <div style={{ marginTop: 14 }}><p style={{ margin: "0 0 8px", color: "#334155", fontSize: 13, fontWeight: 800 }}>Attached photos (kept as posted)</p><div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 7 }}>{editingPost.images.map((url,index) => <img key={url + index} src={url} alt={"Attached photo " + (index + 1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9, border: "1px solid #e2e8f0" }} />)}</div></div> : null}
           <p role="status" style={{ margin: "12px 0 0", color: "#64748b", fontSize: 12 }}>{editMessage || "Photos and seller tag are preserved."}</p>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.35fr", gap: 9, marginTop: 18 }}><button type="button" onClick={() => setEditingPost(null)} style={{ padding: 13, border: "1px solid #dbe2ea", borderRadius: 11, background: "#f8fafc", color: "#334155", fontWeight: 850 }}>Cancel</button><button type="button" disabled={!editTitle.trim() || !editBody.trim() || editBusy} onClick={saveEditedPost} style={{ padding: 13, border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, opacity: !editTitle.trim() || !editBody.trim() ? .55 : 1 }}>✓ Save Changes</button></div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.35fr", gap: 9, marginTop: 18 }}><button type="button" onClick={() => setEditingPost(null)} style={{ padding: 13, border: "1px solid #dbe2ea", borderRadius: 11, background: "#f8fafc", color: "#334155", fontWeight: 850 }}>Cancel</button><button type="button" disabled={!editBody.trim() || editBusy} onClick={saveEditedPost} style={{ padding: 13, border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, opacity: !editBody.trim() ? .55 : 1 }}>✓ Save Changes</button></div>
         </section>
       </div>}
       {sharePost && <div role="presentation" onClick={() => setSharePost(null)} style={{ position: "fixed", inset: 0, zIndex: 1300, display: "grid", placeItems: "center", padding: 14, background: "rgba(15,23,42,.55)" }}>
@@ -714,7 +708,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       {selectedShared && <div role="presentation" onClick={() => setSelectedShared(null)} style={{ position: "fixed", inset: 0, zIndex: 1250, display: "grid", placeItems: "center", padding: 14, background: "rgba(15,23,42,.55)" }}>
         <section role="dialog" aria-modal="true" aria-label="Shared discussion" onClick={event => event.stopPropagation()} style={{ width: "min(100%, 520px)", maxHeight: "85vh", overflowY: "auto", padding: 20, borderRadius: 20, background: "#fff" }}>
           <button type="button" onClick={() => setSelectedShared(null)} style={{ float: "right", border: 0, background: "transparent", fontSize: 24 }}>×</button>
-          <p style={{ color: "#2563eb", fontWeight: 850, fontSize: 12 }}>SHARED DISCUSSION</p><h2>{selectedShared.title}</h2><p style={{ color: "#64748b", fontSize: 12 }}>{selectedShared.category}</p>
+          <p style={{ color: "#2563eb", fontWeight: 850, fontSize: 12 }}>SHARED DISCUSSION</p>{!!selectedShared.title?.trim() && <h2>{selectedShared.title}</h2>}<p style={{ color: "#64748b", fontSize: 12 }}>{selectedShared.category}</p>
           <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.55 }}>{selectedShared.body}</p>
           {selectedShared.taggedSeller && <p style={{ color: "#1d4ed8", fontWeight: 800 }}>@{selectedShared.taggedSeller}</p>}
           {selectedShared.images?.map((url,index) => <img key={url} src={url} alt={"Shared discussion image " + (index + 1)} style={{ width: "100%", maxHeight: 300, objectFit: "contain", marginTop: 8, borderRadius: 12 }} />)}
