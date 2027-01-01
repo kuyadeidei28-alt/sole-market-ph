@@ -112,6 +112,11 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [selectedSeller, setSelectedSeller] = useState<{ id: string; name: string } | null>(null);
   const [sellerOptions, setSellerOptions] = useState<Array<{ id: string; name: string }>>([]);
   const [sellerLoading, setSellerLoading] = useState(false);
+  const [memberPage, setMemberPage] = useState(0);
+  const [memberHasMore, setMemberHasMore] = useState(false);
+  const [memberError, setMemberError] = useState("");
+  const [memberRetry, setMemberRetry] = useState(0);
+  const [tagPreviewName, setTagPreviewName] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [postCategory, setPostCategory] = useState("Sneaker Talk");
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
@@ -329,7 +334,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
 
       const availableSellers = (people || []) as Array<{ id: string; display_name: string | null; location?: string | null }>;
       let seller = availableSellers.find(item => !!post.taggedSellerId && item.id === post.taggedSellerId)
-        || availableSellers.find(item => !!taggedName && (item.display_name || "").trim().replace(/^@/, "").toLowerCase() === taggedName.toLowerCase());
+        || (!post.taggedSellerId ? availableSellers.find(item => !!taggedName && (item.display_name || "").trim().replace(/^@/, "").toLowerCase() === taggedName.toLowerCase()) : undefined);
 
       // Legacy discussions may have only a seller name, or an outdated seller ID.
       // Resolve the tag against approved marketplace listings, then match that owner
@@ -348,7 +353,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       }
 
       if (!seller) {
-        throw new Error("Hindi mahanap ang tagged seller bilang verified seller. Paki-check kung tama ang seller tag at verified na ang account.");
+        throw new Error("This member is not available in Sole Talk. Only verified sellers can receive Sole Talk chats.");
       }
       if (uid === seller.id) throw new Error("Sarili mong account ito.");
 
@@ -408,37 +413,31 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     setMiniChatBusy(false);
   }
   useEffect(() => {
-    if (!showComposer || postCategory !== "Legit Check & Vouching" || !supabase) return;
+    if (!showComposer || postCategory !== "Legit Check & Vouching" || selectedSeller) return;
+    if (!supabase || !viewerId) {
+      setSellerOptions([]); setMemberHasMore(false); setSellerLoading(false);
+      setMemberError(viewerId ? "Member directory unavailable." : "");
+      return;
+    }
     let active = true;
-    setSellerLoading(true);
     const client = supabase;
-    // Use the canonical TALK directory so every verified seller appears,
-    // even when they have no approved product listing yet.
-    client.rpc("list_bulk_chat_sellers")
-      .then(async ({ data, error }) => {
+    setSellerLoading(true); setMemberError("");
+    if (memberPage === 0) { setSellerOptions([]); setMemberHasMore(false); }
+    const timer = window.setTimeout(async () => {
+      try {
+        const { data, error } = await client.rpc("list_sole_room_tag_members", { p_search: sellerSearch, p_offset: memberPage * 50 });
         if (!active) return;
-        if (error) {
-          console.error("Unable to load verified sellers for Sole Room", error);
-          setSellerOptions([]);
-        } else {
-          const unique = new Map<string, { id: string; name: string }>();
-          (data || []).forEach((row: { id: string; display_name: string | null }) => {
-            const name = String(row.display_name || "").trim();
-            if (row.id && name && !unique.has(row.id)) unique.set(row.id, { id: row.id, name });
-          });
-          const { data: auth } = await client.auth.getUser();
-          if (auth.user?.id && !unique.has(auth.user.id)) {
-            const { data: ownProfile } = await client.from("profiles").select("display_name").eq("id", auth.user.id).maybeSingle();
-            const ownName = ownProfile?.display_name || auth.user.user_metadata?.full_name || auth.user.email || "Myself";
-            unique.set(auth.user.id, { id: auth.user.id, name: String(ownName) + " (You)" });
-          }
-          setSellerOptions(Array.from(unique.values()).sort((a, b) => a.name.localeCompare(b.name)));
-        }
-        setSellerLoading(false);
-      });
-    return () => { active = false; };
-  }, [showComposer, postCategory]);
-  const matchingSellers = useMemo(() => sellerOptions.filter((seller) => seller.name.toLowerCase().includes(sellerSearch.toLowerCase())).slice(0, 8), [sellerOptions, sellerSearch]);
+        if (error) throw error;
+        const rows = (data || []) as Array<{ id: string; display_name: string }>;
+        const options = rows.slice(0, 50).map(row => ({ id: row.id, name: row.display_name }));
+        setSellerOptions(current => memberPage === 0 ? options : [...current, ...options.filter(row => !current.some(existing => existing.id === row.id))]);
+        setMemberHasMore(rows.length > 50);
+      } catch {
+        if (active) setMemberError("Unable to load members. Please try again.");
+      } finally { if (active) setSellerLoading(false); }
+    }, 180);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [showComposer, postCategory, selectedSeller, viewerId, sellerSearch, memberPage, memberRetry]);
   useEffect(() => {
     if (!sellerPreviewId || !supabase) return;
     let active = true;
@@ -453,6 +452,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     return () => { active = false; };
   }, [sellerPreviewId]);
   async function openAuthorSellerPreview(authorName: string) {
+    setTagPreviewName(null);
     if (!supabase || !authorName.trim()) return;
     const { data, error } = await supabase.from("profiles").select("id").ilike("display_name", authorName.trim()).limit(1).maybeSingle();
     if (error || !data?.id) {
@@ -464,6 +464,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   }
 
   async function openSellerPreview(post: Discussion) {
+    setTagPreviewName(post.taggedSeller || "SOLE MARKET PH Member");
     if (post.taggedSellerId) {
       setSellerPreviewId(post.taggedSellerId);
       return;
@@ -511,7 +512,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       setViewerId(authData.user.id);
       setPosts(current => [fromRow(data), ...current.filter(post => post.id !== Number(data.id))]);
       setCategory("All");
-      setTitle(""); setBody(""); setImages([]); setSelectedSeller(null); setSellerSearch(""); setShowComposer(false); setPublishMessage("Your discussion is now live.");
+      setTitle(""); setBody(""); setImages([]); setSelectedSeller(null); setSellerSearch(""); setMemberPage(0); setShowComposer(false); setPublishMessage("Your discussion is now live.");
       void loadDiscussions();
     } catch (error) {
       setPublishMessage(error instanceof Error ? error.message : "Unable to publish this discussion.");
@@ -565,7 +566,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             {categoryMenuOpen && <div style={{ border: "1px solid #dbe3ee", borderRadius: 14, background: "#fff", overflow: "hidden", boxShadow: "0 12px 30px rgba(15,23,42,.10)" }}>
               {[
                 { name: "Sneaker Talk", description: "Sneaker discussions, recommendations and upcoming releases." },
-                { name: "Legit Check & Vouching", description: "Ask for authenticity checks, upload shoe photos, tag sellers, and share transaction feedback or vouches." },
+                { name: "Legit Check & Vouching", description: "Ask for authenticity checks, upload shoe photos, tag members, and share transaction feedback or vouches." },
                 { name: "Market Updates", description: "Discuss sneaker market news, price trends and industry updates." }
               ].map((item, index) => <button key={item.name} type="button" onClick={() => { setPostCategory(item.name); setCategoryMenuOpen(false); }} style={{ width: "100%", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: 10, padding: "13px 14px", border: 0, borderBottom: index === 3 ? 0 : "1px solid #edf1f6", background: postCategory === item.name ? "#eff6ff" : "#fff", color: "#111827", textAlign: "left", cursor: "pointer" }}>
                 <span><strong style={{ display: "block", fontSize: 14 }}>{item.name}</strong><small style={{ display: "block", marginTop: 4, color: "#64748b", fontSize: 11, lineHeight: 1.4, fontWeight: 500 }}>{item.description}</small></span>
@@ -574,16 +575,22 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             </div>}
           </div>
           {postCategory === "Legit Check & Vouching" && <div style={{ display: "grid", gap: 7 }}>
-            <label htmlFor="sole-room-seller" style={{ fontSize: 12, fontWeight: 800, color: "#334155" }}>Tag a Seller <span style={{ color: "#64748b", fontWeight: 500 }}>(optional)</span></label>
+            <label htmlFor="sole-room-seller" style={{ fontSize: 12, fontWeight: 800, color: "#334155" }}>Tag a Member <span style={{ color: "#64748b", fontWeight: 500 }}>(optional)</span></label>
             <div style={{ position: "relative" }}>
               <span aria-hidden="true" style={{ position: "absolute", left: 13, top: 12, color: "#0866e8", fontSize: 18, fontWeight: 900 }}>@</span>
-              <input id="sole-room-seller" value={sellerSearch} onChange={(e) => { setSellerSearch(e.target.value); setSelectedSeller(null); }} placeholder="Search and tag a seller..." style={{ width: "100%", padding: "13px 14px 13px 38px", border: "1px solid #93c5fd", borderRadius: 11, fontSize: 14 }} />
+              <input id="sole-room-seller" value={sellerSearch} onChange={(e) => { setSellerSearch(e.target.value); setSelectedSeller(null); setMemberPage(0); setSellerOptions([]); setMemberHasMore(false); }} placeholder="Search and tag a member..." style={{ width: "100%", padding: "13px 14px 13px 38px", border: "1px solid #93c5fd", borderRadius: 11, fontSize: 14 }} />
             </div>
-            {selectedSeller && <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "10px 12px", background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 10 }}><b style={{ color: "#1d4ed8", fontSize: 13 }}>@{selectedSeller.name}</b><button type="button" onClick={() => { setSelectedSeller(null); setSellerSearch(""); }} style={{ border: 0, background: "transparent", color: "#64748b", fontWeight: 800 }}>Change</button></div>}
-            {!selectedSeller && <div style={{ border: "1px solid #e2e8f0", borderRadius: 11, overflow: "hidden", background: "#fff" }}>
-              {sellerLoading ? <p style={{ margin: 0, padding: 12, color: "#64748b", fontSize: 12 }}>Loading sellers...</p> : matchingSellers.length ? matchingSellers.map((seller) => <button key={seller.id} type="button" onClick={() => { setSelectedSeller(seller); setSellerSearch(seller.name); }} style={{ width: "100%", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center", border: 0, borderBottom: "1px solid #eef2f7", background: "#fff", color: "#111827", textAlign: "left", fontWeight: 750 }}>{seller.name}<span style={{ color: "#0866e8", fontSize: 11 }}>Select</span></button>) : <p style={{ margin: 0, padding: 12, color: "#64748b", fontSize: 12 }}>{sellerOptions.length ? "No matching seller found." : "No sellers with approved listings are available yet."}</p>}
+            {selectedSeller && <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "10px 12px", background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 10 }}><b style={{ color: "#1d4ed8", fontSize: 13 }}>@{selectedSeller.name}</b><button type="button" onClick={() => { setSelectedSeller(null); setSellerSearch(""); setMemberPage(0); }} style={{ border: 0, background: "transparent", color: "#64748b", fontWeight: 800 }}>Change</button></div>}
+            {!selectedSeller && <div style={{ border: "1px solid #e2e8f0", borderRadius: 11, maxHeight: 252, overflowY: "auto", background: "#fff" }}>
+              {!viewerId ? <p style={{ margin: 0, padding: 12, color: "#64748b", fontSize: 12 }}>Sign in to tag a member.</p> : <>
+                {sellerOptions.map(member => <button key={member.id} type="button" onClick={() => { setSelectedSeller(member); setSellerSearch(member.name); }} style={{ width: "100%", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, border: 0, borderBottom: "1px solid #eef2f7", background: "#fff", color: "#111827", textAlign: "left", fontWeight: 750 }}><span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{member.name}{member.id === viewerId ? " (You)" : ""}</span><span style={{ flexShrink: 0, color: "#0866e8", fontSize: 11 }}>Select</span></button>)}
+                {sellerLoading && <p style={{ margin: 0, padding: 12, color: "#64748b", fontSize: 12 }}>Loading members...</p>}
+                {!!memberError && <p role="status" style={{ margin: 0, padding: 12, color: "#b91c1c", fontSize: 12 }}>{memberError} <button type="button" onClick={() => setMemberRetry(v => v + 1)} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button></p>}
+                {!sellerLoading && !memberError && sellerOptions.length === 0 && <p style={{ margin: 0, padding: 12, color: "#64748b", fontSize: 12 }}>{sellerSearch.trim() ? "No matching member found." : "No members available yet."}</p>}
+                {memberHasMore && !sellerLoading && !memberError && <button type="button" onClick={() => setMemberPage(page => page + 1)} style={{ width: "100%", padding: 12, border: 0, background: "#f8fbff", color: "#0866e8", fontWeight: 800 }}>Load more members</button>}
+              </>}
             </div>}
-            <small style={{ color: "#64748b", fontSize: 11 }}>Select a seller from approved SOLE MARKET PH listings.</small>
+            <small style={{ color: "#64748b", fontSize: 11 }}>Select any registered SOLE MARKET PH member.</small>
           </div>}
           {postCategory === "Legit Check & Vouching" && <div style={{ display: "grid", gap: 8 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}><label htmlFor="sole-room-photos" style={{ fontSize: 12, fontWeight: 850 }}>Upload Photos (Max 4)</label><span style={{ color: "#64748b", fontSize: 12, fontWeight: 800 }}>{images.length} / 4</span></div>
@@ -593,7 +600,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           </div>}
           <input required value={title} onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
           <textarea required value={body} onChange={(e) => { setBody(e.target.value); setPublishMessage(""); }} maxLength={2000} rows={4} placeholder={postCategory === "Legit Check & Vouching" ? "Describe the item, ask for a legit check, or share your transaction experience and vouch..." : "Write your discussion..."} style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
-          <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>{postCategory === "Legit Check & Vouching" ? "You can upload up to 4 photos and optionally tag a seller for a legit check or vouch." : "Text only. Photo and file attachments are not allowed."}</p>
+          <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>{postCategory === "Legit Check & Vouching" ? "You can upload up to 4 photos and optionally tag a member for a legit check or vouch." : "Text only. Photo and file attachments are not allowed."}</p>
           {!viewerId && postsLoaded && <p style={{ margin: 0, fontSize: 13 }}><Link href="/login?next=/sole-room">Sign in</Link> to publish your discussion.</p>}
           <p role="status" style={{ margin: 0, color: publishMessage.includes("added") ? "#15803d" : "#64748b", fontSize: 12 }}>{publishMessage}</p><div style={{ display: "flex", justifyContent: "flex-end" }}><button type="button" onClick={publish} disabled={!title.trim() || !body.trim() || uploading || false} style={{ minWidth: 150, padding: "12px 20px", border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, fontSize: 15, cursor: !title.trim() || !body.trim() ? "not-allowed" : "pointer", opacity: !title.trim() || !body.trim() ? .55 : 1 }}>{uploading ? "Uploading..." : "Publish"}</button></div>
         </section>}
@@ -740,18 +747,18 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </section>
       </div>}
       {sellerPreviewId && <div role="presentation" onClick={() => setSellerPreviewId(null)} style={{ position: "fixed", inset: 0, zIndex: 1000, display: "grid", placeItems: "center", padding: 16, background: "rgba(15,23,42,.62)", backdropFilter: "blur(3px)" }}>
-        <section role="dialog" aria-modal="true" aria-label="Seller preview" onClick={(event) => event.stopPropagation()} style={{ position: "relative", width: "min(100%, 440px)", maxHeight: "min(88vh, 760px)", overflowY: "auto", borderRadius: 22, background: "#fff", color: "#111827", boxShadow: "0 24px 70px rgba(0,0,0,.28)" }}>
+        <section role="dialog" aria-modal="true" aria-label={sellerPreview?.seller ? "Seller preview" : "Member preview"} onClick={(event) => event.stopPropagation()} style={{ position: "relative", width: "min(100%, 440px)", maxHeight: "min(88vh, 760px)", overflowY: "auto", borderRadius: 22, background: "#fff", color: "#111827", boxShadow: "0 24px 70px rgba(0,0,0,.28)" }}>
           <button type="button" aria-label="Close seller preview" onClick={() => setSellerPreviewId(null)} style={{ position: "absolute", top: 12, right: 12, zIndex: 2, width: 38, height: 38, border: "1px solid #e2e8f0", borderRadius: 999, background: "#fff", color: "#334155", fontSize: 22, cursor: "pointer" }}>×</button>
           <div style={{ minHeight: 132, padding: "26px 20px 20px", display: "grid", placeItems: "center", textAlign: "center", color: "#fff", background: "radial-gradient(circle at 78% 15%,rgba(37,99,235,.35),transparent 32%),linear-gradient(135deg,#05070c,#101d32 65%,#07101e)" }}>
-            <div style={{ color: "#93c5fd", fontSize: 10, fontWeight: 900, letterSpacing: 2 }}>SOLE MARKET PH · SELLER PREVIEW</div><div style={{ marginTop: 10, width: 76, height: 76, display: "grid", placeItems: "center", overflow: "hidden", borderRadius: "50%", border: "2px solid rgba(147,197,253,.7)", background: "#050505", color: "#fff", fontSize: 25, fontWeight: 950, boxShadow: "0 5px 18px rgba(0,0,0,.28)" }}>{sellerPreview?.seller?.avatar_url ? <img src={sellerPreview.seller.avatar_url} alt={`${sellerPreview.seller.display_name} profile`} onError={(event) => { event.currentTarget.style.display = "none"; }} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (sellerPreview?.seller?.display_name || "S").trim().slice(0,1).toUpperCase()}</div><div style={{ marginTop: 8, fontSize: 12, color: "#cbd5e1" }}>Seller information and available stock</div>
+            <div style={{ color: "#93c5fd", fontSize: 10, fontWeight: 900, letterSpacing: 2 }}>SOLE MARKET PH · {sellerPreview?.seller ? "SELLER PREVIEW" : tagPreviewName ? "MEMBER PREVIEW" : "SELLER PREVIEW"}</div><div style={{ marginTop: 10, width: 76, height: 76, display: "grid", placeItems: "center", overflow: "hidden", borderRadius: "50%", border: "2px solid rgba(147,197,253,.7)", background: "#050505", color: "#fff", fontSize: 25, fontWeight: 950, boxShadow: "0 5px 18px rgba(0,0,0,.28)" }}>{sellerPreview?.seller?.avatar_url ? <img src={sellerPreview.seller.avatar_url} alt={`${sellerPreview.seller.display_name} profile`} onError={(event) => { event.currentTarget.style.display = "none"; }} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (sellerPreview?.seller?.display_name || tagPreviewName || "S").trim().slice(0,1).toUpperCase()}</div><div style={{ marginTop: 8, fontSize: 12, color: "#cbd5e1" }}>{sellerPreview?.seller ? "Seller information and available stock" : tagPreviewName ? "Community member" : "Seller information and available stock"}</div>
           </div><div style={{ padding: "0 20px 20px" }}>
-            {sellerPreviewLoading ? <div style={{ padding: 34, textAlign: "center", color: "#64748b", fontSize: 13 }}>Loading seller details...</div> : sellerPreview?.seller ? <>
+            {sellerPreviewLoading ? <div style={{ padding: 34, textAlign: "center", color: "#64748b", fontSize: 13 }}>Loading details...</div> : sellerPreview?.seller ? <>
               <h2 style={{ margin: "14px 0 4px", textAlign: "center", fontSize: 22, fontWeight: 900 }}>{sellerPreview.seller.display_name}</h2>
               <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 7, flexWrap: "wrap" }}><span style={{ padding: "5px 10px", borderRadius: 999, background: "#eff6ff", color: "#1d4ed8", fontSize: 11, fontWeight: 850 }}>✓ Verified Seller</span>{sellerPreview.seller.location && <span style={{ color: "#64748b", fontSize: 11 }}>⌖ {sellerPreview.seller.location}</span>}</div>
               {sellerPreview.seller.bio && <p style={{ margin: "12px 0", textAlign: "center", color: "#475569", fontSize: 13, lineHeight: 1.5 }}>{sellerPreview.seller.bio}</p>}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 18 }}><div style={{ padding: 12, border: "1px solid #e2e8f0", borderRadius: 12, textAlign: "center" }}><strong style={{ display: "block", fontSize: 20 }}>{sellerPreview.products?.length || 0}</strong><span style={{ color: "#64748b", fontSize: 11 }}>Available listings</span></div><div style={{ padding: 12, border: "1px solid #e2e8f0", borderRadius: 12, textAlign: "center" }}><strong style={{ display: "block", fontSize: 20 }}>✓</strong><span style={{ color: "#64748b", fontSize: 11 }}>Verified status</span></div></div>
               <Link href={"/seller-stock/" + sellerPreviewId} onClick={() => setSellerPreviewId(null)} style={{ display: "flex", justifyContent: "center", alignItems: "center", marginTop: 16, padding: 13, borderRadius: 12, background: "#0866e8", color: "#fff", textDecoration: "none", fontWeight: 850, fontSize: 14 }}>View Stock ↗</Link>
-            </> : <div style={{ padding: "24px 8px 10px", textAlign: "center" }}><h2 style={{ margin: 0, fontSize: 18, fontWeight: 900 }}>Seller stock unavailable</h2><p style={{ margin: "8px 0 16px", color: "#64748b", fontSize: 13, lineHeight: 1.5 }}>This seller’s public stock preview is not currently available. Their tag is still visible in the discussion.</p><button type="button" onClick={() => setSellerPreviewId(null)} style={{ padding: "11px 18px", border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", color: "#334155", fontWeight: 800 }}>Close</button></div>}
+            </> : <div style={{ padding: "24px 8px 10px", textAlign: "center" }}><h2 style={{ margin: 0, fontSize: 18, fontWeight: 900 }}>{tagPreviewName || "Seller stock unavailable"}</h2><p style={{ margin: "8px 0 16px", color: "#64748b", fontSize: 13, lineHeight: 1.5 }}>{tagPreviewName ? "No public seller stock is available for this member." : "This seller’s public stock preview is not currently available. Their tag is still visible in the discussion."}</p><button type="button" onClick={() => setSellerPreviewId(null)} style={{ padding: "11px 18px", border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", color: "#334155", fontWeight: 800 }}>Close</button></div>}
           </div></section></div>}
       <style>{`
         .sole-room-page, .sole-room-page * { box-sizing: border-box; }
