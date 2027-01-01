@@ -73,7 +73,7 @@ export default function AboutPage() {
           <article className="value-item">
             <div className="value-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 3 10 26h12l-2 19 18-26H26l1-16Z"/></svg></div>
             <h3>Simple &amp; Direct</h3>
-            <p>Contact sellers easily via Messenger.</p>
+            <p>Connect directly with sellers through multiple contact options.</p>
           </article>
         </section>
 
