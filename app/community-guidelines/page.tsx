@@ -8,12 +8,12 @@ export const metadata = {
 const rules = [
   {
     title: "Be Honest",
-    text: "Use accurate listing titles, photographs, descriptions, sizes, condition, prices, and availability. Do not misrepresent an item or seller identity.",
+    text: "Use accurate listing titles, photographs, descriptions, sizes, condition, prices, and availability. Do not misrepresent an item or seller identity. Marketplace listings must be on-hand; never present pre-orders or unavailable stock as on-hand.",
     icon: "handshake"
   },
   {
     title: "No Counterfeit or Illegal Listings",
-    text: "Do not list counterfeit or replica goods as authentic, stolen property, prohibited items, or anything unlawful. Do not misuse brand names, logos, or another person’s photos.",
+    text: "Do not offer counterfeit, stolen, prohibited, or unlawful goods through Marketplace, Essentials, or Supplier Hub. Do not misuse brand names, logos, or another person’s photos.",
     icon: "ban"
   },
   {
@@ -52,6 +52,36 @@ const rules = [
     icon: "badge"
   },
   {
+    title: "Authorized Store Listings",
+    text: "Discovery entries require explicit authorization from the store owner or an authorized representative and approval before public display. Do not impersonate a store, forge a signature or submit unauthorized photos or information. Owners and authorized representatives may request corrections or removal through Support.",
+    icon: "badge"
+  },
+  {
+    title: "Accurate Supplier Hub Offers",
+    text: "Only eligible verified sellers may apply to become suppliers. Disclose stock or availability, bulk quantities, prices, terms, and relevant conditions honestly. Do not misrepresent supplier verification, submit false documents, or use misleading or fraudulent offers.",
+    icon: "handshake"
+  },
+  {
+    title: "Honest Legit Checks and Vouches",
+    text: "Keep Sole Room discussions truthful and respectful. Share genuine experiences and relevant evidence; do not create fake vouches, manipulate reactions, impersonate sellers or knowingly make false accusations. A legit check or vouch is a community opinion, not official authentication or a guarantee.",
+    icon: "users"
+  },
+  {
+    title: "Responsible Messaging and Video Calls",
+    text: "Use Sole Talk respectfully. No spam, harassment, fraudulent requests, unwanted calls or threats. Do not record, capture, publish or share private messages or video calls without the necessary permissions and lawful authorization. Report misuse through available reporting or Support channels.",
+    icon: "shield"
+  },
+  {
+    title: "Protect Privacy When Posting or Searching",
+    text: "Do not upload IDs, payment proofs, credentials, or someone else's private material in public posts, discussion shares, search images, or other inappropriate locations. Use image search only with authorized images, and independently verify suggested results. Location, camera and microphone permissions are optional.",
+    icon: "lock"
+  },
+  {
+    title: "Responsible Referrals",
+    text: "Use genuine referrals and accurate promotions. Do not create fake accounts, manipulate subscription payments, spam users, or misrepresent program benefits. Follow the applicable referral agreement and partner activity requirements.",
+    icon: "flag"
+  },
+  {
     title: "Moderation",
     text: "SOLE MARKET PH may review reports and listings and may remove content, limit features, or suspend accounts when necessary to protect the community or comply with law.",
     icon: "scale"
@@ -84,6 +114,7 @@ export default function CommunityGuidelinesPage() {
             <div className="guidelines-eyebrow"><span /> SAFETY FIRST</div>
             <h1>Community<br className="mobile-break" /> Guidelines</h1>
             <p>Help keep SOLE MARKET PH a safer place for sneaker buyers, sellers, and collectors.</p>
+            <p><small>Last updated: January 1, 2027</small></p>
           </div>
           <div className="guidelines-hero-art" aria-hidden="true">
             <svg viewBox="0 0 160 180"><path d="M80 8 142 31v48c0 42-25 73-62 94C43 152 18 121 18 79V31L80 8Z" fill="url(#shieldGradient)" stroke="#8bbcff" strokeWidth="3"/><path d="m49 89 21 21 43-48" fill="none" stroke="#fff" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round"/><defs><linearGradient id="shieldGradient" x1="20" y1="10" x2="140" y2="170"><stop stopColor="#69adff"/><stop offset="1" stopColor="#075ce5"/></linearGradient></defs></svg>
