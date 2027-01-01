@@ -12,7 +12,7 @@ const sections = [
     body: <>
       <p>Depending on how you use SOLE MARKET PH, we may collect the following categories of information:</p>
       <ul>
-        <li><b>Account and authentication information:</b> email address, account identifiers, and authentication-related information needed to create, sign in to, and secure an account. Passwords are handled through the authentication service and are not displayed to marketplace users.</li>
+        <li><b>Account and authentication information:</b> email address, account identifiers, and authentication-related information needed to create, sign in to, and secure an account. Passwords are handled through the authentication service and are not displayed to marketplace users. When creating an account, we also record the applicable policy versions, agreement to the Terms of Use and Community Guidelines, acknowledgment of this Privacy Policy, and the server-recorded timestamp of that action.</li>
         <li><b>Profile information:</b> display name, seller or store name, general location, biography, phone or other contact details, and third-party messaging or social media links that you provide.</li>
         <li><b>Marketplace content:</b> product titles, brands, categories, sizes, prices, descriptions, photographs, seller details, listing status, and other information you submit when creating or managing a listing.</li>
         <li><b>Seller verification information:</b> seller type, legal name, phone number, email, address, social media page URL, business name, registration type, verification status, and documents you submit, which may include a government-issued ID or business registration document.</li>
@@ -37,7 +37,7 @@ const sections = [
     body: <>
       <p>We use information for legitimate marketplace and operational purposes, including to:</p>
       <ul>
-        <li>create, authenticate, maintain, and secure user accounts;</li>
+        <li>create, authenticate, maintain, and secure user accounts, and document policy agreements and acknowledgments;</li>
         <li>display marketplace listings and seller profiles, and help buyers discover and contact sellers;</li>
         <li>review seller verification submissions and manage seller access to posting features;</li>
         <li>review store listing authorizations and supplier applications, publish approved directory entries and eligible supplier offers, and maintain authorization evidence;</li>
