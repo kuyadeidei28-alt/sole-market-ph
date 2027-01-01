@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
 import WebRTCCallModal from "@/app/components/webrtc-call-modal";
 
-type Discussion = { id: number; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string; createdAt?: string; images?: string[]; taggedSeller?: string; taggedSellerId?: string };
+type Discussion = { id: number; ownerId?: string; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string; createdAt?: string; images?: string[]; taggedSeller?: string; taggedSellerId?: string };
 
 function formatRelativePostTime(createdAt: string | undefined, fallbackId: number, now: number) {
   const parsed = createdAt ? new Date(createdAt).getTime() : Number(fallbackId);
@@ -27,50 +27,81 @@ function formatRelativePostTime(createdAt: string | undefined, fallbackId: numbe
 }
 
 const initialDiscussions: Discussion[] = [];
+const discussionFields = "id,owner_id,author,category,title,body,images,tagged_seller,tagged_seller_id,created_at";
+type DiscussionRow = { id: string; owner_id: string; author: string; category: string; title: string; body: string; images: string[]; tagged_seller: string | null; tagged_seller_id: string | null; created_at: string };
+function fromRow(row: DiscussionRow): Discussion {
+  return { id: Number(row.id), ownerId: row.owner_id, author: row.author === "You" ? "SOLE MARKET PH Member" : row.author, category: row.category, title: row.title, body: row.body, likes: 0, comments: 0, time: "Just now", createdAt: row.created_at, images: row.images || [], taggedSeller: row.tagged_seller || undefined, taggedSellerId: row.tagged_seller_id || undefined };
+}
+function newDiscussionId() {
+  const random = crypto.getRandomValues(new Uint32Array(2));
+  return (random[0] & 0x1fffff) * 4294967296 + random[1];
+}
 
 const categories = ["All", "Sneaker Talk", "Legit Check & Vouching", "Market Updates"];
 
 export default function SoleRoomContent({ embedded = false }: { embedded?: boolean }) {
   const [posts, setPosts] = useState(initialDiscussions);
   const [postsLoaded, setPostsLoaded] = useState(false);
+  const [feedError, setFeedError] = useState("");
+  const [viewerId, setViewerId] = useState<string | null>(null);
+  const [legacyPosts, setLegacyPosts] = useState<Discussion[]>([]);
+  const [legacyBusy, setLegacyBusy] = useState(false);
+  const [legacyNotice, setLegacyNotice] = useState("");
+  const loadSequence = useRef(0);
   const [authorProfile, setAuthorProfile] = useState<{ displayName: string; avatarUrl: string | null }>({ displayName: "", avatarUrl: null });
   const [clockNow, setClockNow] = useState(() => Date.now());
   useEffect(() => {
     const timer = window.setInterval(() => setClockNow(Date.now()), 30000);
     return () => window.clearInterval(timer);
   }, []);
-  useEffect(() => {
-    if (!supabase) return;
-    let active = true;
-    void (async () => {
-      const { data: auth } = await supabase.auth.getUser();
-      if (!auth.user) return;
-      const { data } = await supabase.from("profiles").select("display_name,avatar_url").eq("id", auth.user.id).maybeSingle();
-      if (active && data) setAuthorProfile({ displayName: String(data.display_name || auth.user.email?.split("@")[0] || "SOLE MARKET PH Member"), avatarUrl: data.avatar_url || null });
-    })();
-    return () => { active = false; };
+  const loadDiscussions = useCallback(async () => {
+    const request = ++loadSequence.current;
+    if (!supabase) { setFeedError("Discussion service unavailable. Please try again."); setPostsLoaded(true); return; }
+    try {
+      const { data: auth, error: authError } = await supabase.auth.getUser();
+      if (request !== loadSequence.current) return;
+      if (!auth.user) {
+        setViewerId(null); setPosts([]);
+        setFeedError(authError && authError.name !== "AuthSessionMissingError" ? "Could not check your session. Please try again." : "Sign in to view and create discussions.");
+        return;
+      }
+      setViewerId(auth.user.id);
+      const { data: profile } = await supabase.from("profiles").select("display_name,avatar_url").eq("id", auth.user.id).maybeSingle();
+      const { data, error } = await supabase.from("sole_room_discussions").select(discussionFields).order("created_at", { ascending: false });
+      if (request !== loadSequence.current) return;
+      if (error) throw error;
+      setAuthorProfile({ displayName: String(profile?.display_name || auth.user.email?.split("@")[0] || "SOLE MARKET PH Member"), avatarUrl: profile?.avatar_url || null });
+      setPosts((data || []).map(fromRow));
+      setFeedError("");
+    } catch {
+      if (request === loadSequence.current) setFeedError("Unable to load discussions. Please try again.");
+    } finally {
+      if (request === loadSequence.current) setPostsLoaded(true);
+    }
   }, []);
+  useEffect(() => {
+    void loadDiscussions();
+    const refresh = () => { if (document.visibilityState === "visible") void loadDiscussions(); };
+    window.addEventListener("focus", refresh);
+    const timer = window.setInterval(refresh, 30000);
+    return () => { ++loadSequence.current; window.removeEventListener("focus", refresh); window.clearInterval(timer); };
+  }, [loadDiscussions]);
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("sole-room-discussions-v1");
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) setPosts(parsed);
+        if (Array.isArray(parsed)) setLegacyPosts(parsed.filter((post: Discussion) => post.author === "You"));
       }
-    } catch (error) {
-      console.error("Unable to restore saved Sole Room discussions", error);
-    } finally {
-      setPostsLoaded(true);
-    }
+    } catch (error) { console.error("Unable to restore saved Sole Room discussions", error); }
   }, []);
-  useEffect(() => {
-    if (!postsLoaded) return;
+  function removeLegacyPost(id: number) {
+    setLegacyPosts(current => current.filter(post => post.id !== id));
     try {
-      window.localStorage.setItem("sole-room-discussions-v1", JSON.stringify(posts));
-    } catch (error) {
-      console.error("Unable to save Sole Room discussions", error);
-    }
-  }, [posts, postsLoaded]);
+      const saved = JSON.parse(window.localStorage.getItem("sole-room-discussions-v1") || "[]");
+      if (Array.isArray(saved)) window.localStorage.setItem("sole-room-discussions-v1", JSON.stringify(saved.filter((post: Discussion) => post.id !== id)));
+    } catch (error) { console.error("Unable to update saved Sole Room discussions", error); }
+  }
   const [category, setCategory] = useState("All");
   const [soleTalkOpen, setSoleTalkOpen] = useState(false);
   const [showComposer, setShowComposer] = useState(false);
@@ -114,6 +145,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [shareNotice, setShareNotice] = useState("");
   const [sharedItems, setSharedItems] = useState<Array<{ id: string; sender_id: string; original_post_id: string; post_snapshot: Discussion; created_at: string }>>([]);
   const [sharedLoading, setSharedLoading] = useState(false);
+  const [sharedNotice, setSharedNotice] = useState("");
   const [selectedShared, setSelectedShared] = useState<Discussion | null>(null);
   const [photoViewer, setPhotoViewer] = useState<{ images: string[]; index: number; title: string } | null>(null);
   const photoTouchStartX = useRef<number | null>(null);
@@ -125,7 +157,29 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     window.addEventListener("keydown", handleKeyDown);
     return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", handleKeyDown); };
   }, [photoViewer]);
-  const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && post.author === "You")), [posts, category]);
+  const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && !!viewerId && post.ownerId === viewerId)), [posts, category, viewerId]);
+  const unpublishedLegacy = legacyPosts.filter(post => !posts.some(remote => remote.id === post.id));
+  const isMine = (post: Discussion) => !!viewerId && post.ownerId === viewerId;
+  async function recoverLegacy(post: Discussion) {
+    if (!supabase || legacyBusy) return;
+    if (!window.confirm("Publish this discussion saved on this device to the community under your signed-in account?")) return;
+    setLegacyBusy(true); setLegacyNotice("");
+    try {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) throw new Error("Please sign in before publishing.");
+      const { data: profile } = await supabase.from("profiles").select("display_name").eq("id", auth.user.id).maybeSingle();
+      const author = String(profile?.display_name || auth.user.email?.split("@")[0] || "SOLE MARKET PH Member");
+      const { data, error } = await supabase.from("sole_room_discussions").insert({ id: String(post.id), owner_id: auth.user.id, author, category: post.category, title: post.title, body: post.body, images: post.images || [], tagged_seller: post.taggedSeller || null, tagged_seller_id: post.taggedSellerId || null }).select(discussionFields).single();
+      if (error || !data) throw new Error("Unable to publish this saved discussion. It is still saved on this device.");
+      ++loadSequence.current;
+      setViewerId(auth.user.id);
+      setPosts(current => [fromRow(data), ...current.filter(item => item.id !== post.id)]);
+      removeLegacyPost(post.id);
+      setLegacyNotice("Discussion published.");
+      void loadDiscussions();
+    } catch (error) { setLegacyNotice(error instanceof Error ? error.message : "Unable to publish this saved discussion."); }
+    finally { setLegacyBusy(false); }
+  }
 
   function beginEditPost(post: Discussion) {
     setEditingPost(post);
@@ -135,25 +189,33 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     setPostMenuOpen(null);
   }
 
-  function saveEditedPost() {
-    if (!editingPost || !editTitle.trim() || !editBody.trim() || editBusy) return;
-    setEditBusy(true);
-    setPosts(current => current.map(post => post.id === editingPost.id && post.author === "You"
-      ? { ...post, title: editTitle.trim(), body: editBody.trim(), time: "Edited", createdAt: post.createdAt }
-      : post));
-    setEditingPost(null);
-    setEditBusy(false);
-    setEditMessage("Changes saved.");
+  async function saveEditedPost() {
+    if (!supabase || !editingPost || !isMine(editingPost) || !editTitle.trim() || !editBody.trim() || editBusy) return;
+    setEditBusy(true); setEditMessage("");
+    try {
+      const { data, error } = await supabase.from("sole_room_discussions").update({ title: editTitle.trim(), body: editBody.trim() }).eq("id", String(editingPost.id)).eq("owner_id", viewerId).select(discussionFields).single();
+      if (error || !data) throw new Error("Unable to save changes. Please try again.");
+      ++loadSequence.current;
+      setPosts(current => current.map(post => post.id === editingPost.id ? fromRow(data) : post));
+      setEditingPost(null);
+      void loadDiscussions();
+    } catch (error) { setEditMessage(error instanceof Error ? error.message : "Unable to save changes."); }
+    finally { setEditBusy(false); }
   }
 
-  function deleteOwnPost(post: Discussion) {
+  async function deleteOwnPost(post: Discussion) {
     setPostMenuOpen(null);
-    if (post.author !== "You") return;
+    if (!supabase || !isMine(post)) return;
     if (!window.confirm("Delete this discussion? This cannot be undone.")) return;
+    const { data, error } = await supabase.from("sole_room_discussions").delete().eq("id", String(post.id)).eq("owner_id", viewerId).select("id").single();
+    if (error || !data) { setFeedError("Unable to delete this discussion. Please try again."); return; }
+    ++loadSequence.current;
     setPosts(current => current.filter(item => item.id !== post.id));
+    removeLegacyPost(post.id);
     setLiked(current => current.filter(id => id !== post.id));
     setCommentThreads(current => { const next = { ...current }; delete next[post.id]; return next; });
     setOpenComments(current => current === post.id ? null : current);
+    void loadDiscussions();
   }
 
   useEffect(() => {
@@ -196,25 +258,11 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   }
 
   async function openSharedDiscussion(item: { original_post_id: string; post_snapshot: Discussion }) {
-    let original = item.post_snapshot;
-    if (supabase) {
-      const { data, error } = await supabase.from("sole_room_discussions").select("id,author,category,title,body,images,tagged_seller,tagged_seller_id").eq("id", item.original_post_id).maybeSingle();
-      if (!error && data) {
-        original = {
-          id: Number(data.id),
-          author: data.author,
-          category: data.category,
-          title: data.title,
-          body: data.body,
-          likes: 0,
-          comments: 0,
-          time: "Original discussion",
-          images: data.images || [],
-          taggedSeller: data.tagged_seller || undefined,
-          taggedSellerId: data.tagged_seller_id || undefined
-        };
-      }
-    }
+    setSharedNotice("");
+    if (!supabase) { setSharedNotice("Discussion service unavailable."); return; }
+    const { data, error } = await supabase.from("sole_room_discussions").select(discussionFields).eq("id", item.original_post_id).maybeSingle();
+    if (error || !data) { setSharedNotice(error ? "Unable to load this discussion. Please try again." : "The original discussion is no longer available."); return; }
+    const original = fromRow(data);
     setPosts(current => [original, ...current.filter(post => String(post.id) !== String(original.id))]);
     setSelectedShared(null);
     setCategory("All");
@@ -234,19 +282,9 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       window.location.href = "/login?next=/community";
       return;
     }
-    const { error: originalError } = await supabase.from("sole_room_discussions").upsert({
-      id: String(sharePost.id),
-      owner_id: auth.user.id,
-      author: sharePost.author,
-      category: sharePost.category,
-      title: sharePost.title,
-      body: sharePost.body,
-      images: sharePost.images || [],
-      tagged_seller: sharePost.taggedSeller || null,
-      tagged_seller_id: sharePost.taggedSellerId || null
-    }, { onConflict: "id" });
-    if (originalError) {
-      setShareNotice("Hindi ma-save ang original discussion. Pakisubukan ulit.");
+    const { data: original, error: originalError } = await supabase.from("sole_room_discussions").select(discussionFields).eq("id", String(sharePost.id)).maybeSingle();
+    if (originalError || !original) {
+      setShareNotice("Hindi mahanap ang original discussion. Pakisubukan ulit.");
       setShareBusy(false);
       return;
     }
@@ -254,7 +292,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       sender_id: auth.user.id,
       recipient_id: recipientId,
       original_post_id: String(sharePost.id),
-      post_snapshot: sharePost
+      post_snapshot: fromRow(original)
     });
     if (error) setShareNotice("Hindi naipadala ang discussion. Pakisubukan ulit.");
     else {
@@ -440,16 +478,19 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     setSellerPreviewId(data.seller_id);
   }
   async function publish() {
+    if (uploading) return;
     if (!title.trim() || !body.trim()) { setPublishMessage("Please enter a discussion title and message."); return; }
     
     if (postCategory !== "Legit Check & Vouching" && images.length) { setPublishMessage("Photo uploads are only available for Legit Check & Vouching."); return; }
     setUploading(true); setPublishMessage("");
     try {
+      if (!supabase) throw new Error("Discussion service unavailable. Please try again.");
+      const { data: authData, error: authError } = await supabase.auth.getUser();
+      if (authError || !authData.user) throw new Error("Please sign in before publishing a discussion.");
+      const { data: profile } = await supabase.from("profiles").select("display_name").eq("id", authData.user.id).maybeSingle();
+      const author = String(profile?.display_name || authData.user.email?.split("@")[0] || "SOLE MARKET PH Member");
       const uploadedImages: string[] = [];
       if (images.length) {
-        if (!supabase) throw new Error("Supabase is not configured.");
-        const { data: authData, error: authError } = await supabase.auth.getUser();
-        if (authError || !authData.user) throw new Error("Please sign in before uploading Legit Check photos.");
         for (const file of images) {
           const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
           const filePath = `${authData.user.id}/sole-room/${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
@@ -459,8 +500,19 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           uploadedImages.push(data.publicUrl);
         }
       }
-      setPosts((current) => [{ id: Date.now(), author: "You", category: postCategory, title: title.trim(), body: body.trim(), likes: 0, comments: 0, time: "Just now", createdAt: new Date().toISOString(), images: uploadedImages, taggedSeller: selectedSeller?.name, taggedSellerId: selectedSeller?.id }, ...current]);
-      setTitle(""); setBody(""); setImages([]); setSelectedSeller(null); setSellerSearch(""); setShowComposer(false); setPublishMessage("Your discussion has been saved on this device.");
+      const { data, error } = await supabase.from("sole_room_discussions").insert({
+        id: String(newDiscussionId()), owner_id: authData.user.id, author, category: postCategory,
+        title: title.trim(), body: body.trim(), images: uploadedImages,
+        tagged_seller: postCategory === "Legit Check & Vouching" ? selectedSeller?.name || null : null,
+        tagged_seller_id: postCategory === "Legit Check & Vouching" ? selectedSeller?.id || null : null
+      }).select(discussionFields).single();
+      if (error || !data) throw new Error("Unable to publish discussion. Your draft is still here; please try again.");
+      ++loadSequence.current;
+      setViewerId(authData.user.id);
+      setPosts(current => [fromRow(data), ...current.filter(post => post.id !== Number(data.id))]);
+      setCategory("All");
+      setTitle(""); setBody(""); setImages([]); setSelectedSeller(null); setSellerSearch(""); setShowComposer(false); setPublishMessage("Your discussion is now live.");
+      void loadDiscussions();
     } catch (error) {
       setPublishMessage(error instanceof Error ? error.message : "Unable to publish this discussion.");
     } finally { setUploading(false); }
@@ -503,6 +555,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           <button type="button" onClick={() => setSoleTalkOpen(true)} aria-label="Open Sole Talk popup" style={{ minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: "13px 10px", border: "1px solid #c7d9fb", borderRadius: 999, background: "#0866e8", color: "#fff", fontWeight: 850, textAlign: "center", cursor: "pointer" }}>☏ Sole Talk</button>
         </div>
         <button onClick={() => setShowComposer((v) => !v)} style={{ width: "100%", marginTop: 0, border: 0, borderRadius: 13, padding: 16, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>＋ Create a Discussion</button>
+        {!showComposer && publishMessage === "Your discussion is now live." && <p role="status" style={{ color: "#15803d", fontSize: 13, textAlign: "center" }}>{publishMessage}</p>}
         {showComposer && <section style={{ marginTop: 12, padding: 16, borderRadius: 16, background: "#fff", border: "1px solid #dce3ed", display: "grid", gap: 10 }}>
           <div style={{ display: "grid", gap: 7 }}>
             <span style={{ fontSize: 12, fontWeight: 800, color: "#334155" }}>Category</span>
@@ -541,6 +594,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           <input required value={title} onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
           <textarea required value={body} onChange={(e) => { setBody(e.target.value); setPublishMessage(""); }} maxLength={2000} rows={4} placeholder={postCategory === "Legit Check & Vouching" ? "Describe the item, ask for a legit check, or share your transaction experience and vouch..." : "Write your discussion..."} style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
           <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>{postCategory === "Legit Check & Vouching" ? "You can upload up to 4 photos and optionally tag a seller for a legit check or vouch." : "Text only. Photo and file attachments are not allowed."}</p>
+          {!viewerId && postsLoaded && <p style={{ margin: 0, fontSize: 13 }}><Link href="/login?next=/community">Sign in</Link> to publish your discussion.</p>}
           <p role="status" style={{ margin: 0, color: publishMessage.includes("added") ? "#15803d" : "#64748b", fontSize: 12 }}>{publishMessage}</p><div style={{ display: "flex", justifyContent: "flex-end" }}><button type="button" onClick={publish} disabled={!title.trim() || !body.trim() || uploading || false} style={{ minWidth: 150, padding: "12px 20px", border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, fontSize: 15, cursor: !title.trim() || !body.trim() ? "not-allowed" : "pointer", opacity: !title.trim() || !body.trim() ? .55 : 1 }}>{uploading ? "Uploading..." : "Publish"}</button></div>
         </section>}
 
@@ -552,6 +606,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           </section>
         </div>}
         {category === "Shared with Me" ? <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
+          {sharedNotice && <p role="status" style={{ color: "#b91c1c", fontSize: 13 }}>{sharedNotice}</p>}
           {sharedLoading && <p style={{ padding: 20, textAlign: "center", color: "#64748b" }}>Loading shared discussions...</p>}
           {!sharedLoading && sharedItems.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No shared discussions yet.</p>}
           {sharedItems.map(item => <article key={item.id} style={{ background: "#fff", border: "1px solid #cfe0ff", borderRadius: 16, padding: 16 }}>
@@ -565,14 +620,14 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           {filtered.map((post) => <article id={"sole-room-post-" + post.id} key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
-                <div style={{ width: 42, height: 42, flex: "0 0 42px", overflow: "hidden", display: "grid", placeItems: "center", borderRadius: "50%", background: "#eaf2ff", color: "#0866e8", fontSize: 17, fontWeight: 850 }}>{post.author === "You" && authorProfile.avatarUrl ? <img src={authorProfile.avatarUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (post.author === "You" ? (authorProfile.displayName || "Y").slice(0,1) : post.author.slice(0,1)).toUpperCase()}</div>
-                <div style={{ minWidth: 0 }}><button type="button" onClick={() => { const authorName = post.author === "You" ? authorProfile.displayName : post.author; if (authorName) void openAuthorSellerPreview(authorName); }} style={{ display: "block", padding: 0, border: 0, background: "transparent", color: "#111827", fontSize: 14, lineHeight: 1.25, fontWeight: 800, textAlign: "left", cursor: "pointer" }}>{post.author === "You" ? (authorProfile.displayName || "You") : post.author}</button>
+                <div style={{ width: 42, height: 42, flex: "0 0 42px", overflow: "hidden", display: "grid", placeItems: "center", borderRadius: "50%", background: "#eaf2ff", color: "#0866e8", fontSize: 17, fontWeight: 850 }}>{isMine(post) && authorProfile.avatarUrl ? <img src={authorProfile.avatarUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (isMine(post) ? (authorProfile.displayName || "Y").slice(0,1) : post.author.slice(0,1)).toUpperCase()}</div>
+                <div style={{ minWidth: 0 }}><button type="button" onClick={() => { const authorName = isMine(post) ? authorProfile.displayName : post.author; if (authorName) void openAuthorSellerPreview(authorName); }} style={{ display: "block", padding: 0, border: 0, background: "transparent", color: "#111827", fontSize: 14, lineHeight: 1.25, fontWeight: 800, textAlign: "left", cursor: "pointer" }}>{isMine(post) ? (authorProfile.displayName || "You") : post.author}</button>
                   <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, marginTop: 5 }}><span style={{ color: "#64748b", fontSize: 11, fontWeight: 650 }}>{formatRelativePostTime(post.createdAt, post.id, clockNow)}</span>
                     {post.category === "Legit Check & Vouching" ? <><span aria-label="Legit Check" style={{ padding: "3px 7px", borderRadius: 999, background: "#f3e8ff", color: "#7e22ce", fontSize: 9, fontWeight: 900, letterSpacing: ".02em" }}>⌕ LEGIT CHECK</span><span aria-label="Vouching" style={{ padding: "3px 7px", borderRadius: 999, background: "#fef3c7", color: "#92400e", fontSize: 9, fontWeight: 900, letterSpacing: ".02em" }}>✓ VOUCHING</span></> : <span style={{ padding: "3px 7px", borderRadius: 999, background: post.category === "Market Updates" ? "#dcfce7" : "#eaf2ff", color: post.category === "Market Updates" ? "#166534" : "#075ce5", fontSize: 9, fontWeight: 850 }}>{post.category.toUpperCase()}</span>}
                   </div>
                 </div>
               </div>
-              {post.author === "You" ? <div style={{ position: "relative" }}>
+              {isMine(post) ? <div style={{ position: "relative" }}>
                 <button type="button" aria-label="Post options" aria-expanded={postMenuOpen === post.id} onClick={() => setPostMenuOpen(current => current === post.id ? null : post.id)} style={{ width: 36, height: 36, border: "1px solid #e2e8f0", borderRadius: "50%", background: "#f8fafc", color: "#334155", fontSize: 21, fontWeight: 900, cursor: "pointer" }}>···</button>
                 {postMenuOpen === post.id && <div style={{ position: "absolute", right: 0, top: 40, zIndex: 20, width: 156, padding: 6, border: "1px solid #e2e8f0", borderRadius: 13, background: "#fff", boxShadow: "0 10px 30px rgba(15,23,42,.16)" }}>
                   <button type="button" onClick={() => beginEditPost(post)} style={{ display: "block", width: "100%", padding: "10px 11px", border: 0, borderRadius: 8, background: "#eff6ff", color: "#075ce5", textAlign: "left", fontWeight: 800, cursor: "pointer" }}>✎ Edit Post</button>
@@ -598,7 +653,14 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             </section>}
           </article>)}
         </div> }
-        {category !== "Shared with Me" && filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>No discussions yet. Be the first to start a discussion!</p>}
+        {category !== "Shared with Me" && !postsLoaded && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>Loading discussions...</p>}
+        {category !== "Shared with Me" && feedError && <div role="status" style={{ padding: 20, textAlign: "center", color: "#64748b" }}>{feedError} <button type="button" onClick={() => void loadDiscussions()} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button>{!viewerId && <Link href="/login?next=/community" style={{ color: "#0866e8", fontWeight: 800 }}> Sign in</Link>}</div>}
+        {category !== "Shared with Me" && postsLoaded && !feedError && filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>{category === "My Posts" ? "You have not published a discussion yet." : "No discussions yet. Be the first to start a discussion!"}</p>}
+        {category === "My Posts" && unpublishedLegacy.length > 0 && <section style={{ marginTop: 16, display: "grid", gap: 10 }}>
+          <h3 style={{ fontSize: 15, margin: 0 }}>Saved on this device (not published)</h3>
+          {unpublishedLegacy.map(post => <article key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 12, padding: 14 }}><strong>{post.title}</strong><p style={{ whiteSpace: "pre-wrap", color: "#475569" }}>{post.body}</p><button type="button" disabled={!viewerId || legacyBusy} onClick={() => void recoverLegacy(post)} style={{ border: 0, borderRadius: 9, padding: "10px 14px", background: "#0866e8", color: "#fff", fontWeight: 800, opacity: !viewerId || legacyBusy ? .5 : 1 }}>Publish saved discussion</button></article>)}
+          {legacyNotice && <p role="status">{legacyNotice}</p>}
+        </section>}
       </div>
       {photoViewer && <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setPhotoViewer(null); }} style={{ position: "fixed", inset: 0, zIndex: 2000, display: "flex", flexDirection: "column", background: "rgba(0,0,0,.96)", color: "#fff", padding: "max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom))" }}>
         <header style={{ flex: "0 0 auto", display: "grid", gridTemplateColumns: "44px 1fr 44px", alignItems: "center", gap: 8, minHeight: 48 }}>
@@ -619,7 +681,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           <label style={{ display: "block", margin: "16px 0 7px", color: "#334155", fontSize: 13, fontWeight: 800 }}>Details *</label>
           <textarea value={editBody} onChange={event => setEditBody(event.target.value)} rows={5} maxLength={4000} style={{ width: "100%", boxSizing: "border-box", resize: "vertical", padding: "13px 14px", border: "1px solid #cbd5e1", borderRadius: 11, color: "#111827", background: "#fff", font: "inherit" }} />
           {editingPost.images?.length ? <div style={{ marginTop: 14 }}><p style={{ margin: "0 0 8px", color: "#334155", fontSize: 13, fontWeight: 800 }}>Attached photos (kept as posted)</p><div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 7 }}>{editingPost.images.map((url,index) => <img key={url + index} src={url} alt={"Attached photo " + (index + 1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9, border: "1px solid #e2e8f0" }} />)}</div></div> : null}
-          <p role="status" style={{ margin: "12px 0 0", color: "#64748b", fontSize: 12 }}>Photos and seller tag are preserved.</p>
+          <p role="status" style={{ margin: "12px 0 0", color: "#64748b", fontSize: 12 }}>{editMessage || "Photos and seller tag are preserved."}</p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1.35fr", gap: 9, marginTop: 18 }}><button type="button" onClick={() => setEditingPost(null)} style={{ padding: 13, border: "1px solid #dbe2ea", borderRadius: 11, background: "#f8fafc", color: "#334155", fontWeight: 850 }}>Cancel</button><button type="button" disabled={!editTitle.trim() || !editBody.trim() || editBusy} onClick={saveEditedPost} style={{ padding: 13, border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, opacity: !editTitle.trim() || !editBody.trim() ? .55 : 1 }}>✓ Save Changes</button></div>
         </section>
       </div>}
