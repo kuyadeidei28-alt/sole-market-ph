@@ -250,11 +250,11 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", handleKeyDown); };
   }, [photoViewer]);
   const filtered = useMemo(() => {
-    const visible = posts.filter(post => category === "All" || (category === "My Posts" && !!viewerId && post.ownerId === viewerId));
-    if (category !== "All" || !Object.keys(repostSummaries).length) return visible;
+    const visible = posts.filter(post => category === "All" || (category === "My Posts" && !!viewerId && post.ownerId === viewerId) || (category === "ReHype" && !!viewerId && repostReady && repostSummaries[String(post.id)]?.reposted));
+    if ((category !== "All" && category !== "ReHype") || !Object.keys(repostSummaries).length) return visible;
     const activity = (post: Discussion) => Math.max(Date.parse(post.createdAt || "") || 0, Date.parse(repostSummaries[String(post.id)]?.latest_at || "") || 0);
     return visible.sort((a, b) => activity(b) - activity(a));
-  }, [posts, category, viewerId, repostSummaries]);
+  }, [posts, category, viewerId, repostSummaries, repostReady]);
   async function toggleRepost(post: Discussion) {
     if (!supabase || !viewerId || !repostReady || repostLock.current) return;
     repostLock.current = true; setRepostBusy(post.id); setRepostError("");
@@ -839,12 +839,21 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           </div>
           <Link href="https://www.facebook.com/share/g/19rvbpYqBp/" target="_blank" rel="noopener noreferrer" style={{ position: "relative", display: "flex", flex: "1 0 100%", width: "100%", minHeight: 56, alignItems: "center", justifyContent: "center", boxSizing: "border-box", margin: "4px 0 0", padding: "15px 18px", borderRadius: 13, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, textAlign: "center", textDecoration: "none" }}>Join SOLE HYPE COMMUNITY</Link>
         </section>
-        <div className="sole-room-tabs" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10, padding: "18px 0 12px" }}>
-          <button onClick={() => setCategory("All")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "All" ? "#eaf2ff" : "#fff", color: category === "All" ? "#075ce5" : "#334155", fontWeight: 800 }}>All Discussions</button>
-          <button onClick={openMyPosts} aria-label={unreadCount > 0 ? "My Posts, " + unreadCount + " unread comments" : "My Posts"} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "My Posts" ? "#eaf2ff" : "#fff", color: category === "My Posts" ? "#075ce5" : "#334155", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>My Posts{unreadCount > 0 && <span style={{ minWidth: 22, height: 22, padding: "0 5px", borderRadius: 999, background: "#e11327", color: "#fff", fontSize: 11, fontWeight: 900, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{unreadCount > 99 ? "99+" : unreadCount}</span>}</button>
-          <button onClick={() => setCategory("Shared with Me")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "Shared with Me" ? "#eaf2ff" : "#fff", color: category === "Shared with Me" ? "#075ce5" : "#334155", fontWeight: 800 }}>Shared with Me</button>
-          <button type="button" onClick={() => setSoleTalkOpen(true)} aria-label="Open Sole Talk popup" style={{ minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: "13px 10px", border: "1px solid #c7d9fb", borderRadius: 999, background: "#0866e8", color: "#fff", fontWeight: 850, textAlign: "center", cursor: "pointer" }}>☏ Sole Talk</button>
-        </div>
+        <nav aria-label="Community feed filters" className="sole-room-tabs" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 4, margin: "18px 0 12px", padding: 6, border: "1px solid #e2e8f0", borderRadius: 16, background: "#fff" }}>
+          {[
+            { id: "All", label: "Feed", icon: <><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><path d="M14 6h7M14 9h7M14 16h7M14 19h7"/></> },
+            { id: "My Posts", label: "Drops", icon: <><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></> },
+            { id: "Shared with Me", label: "Shared", icon: <><path d="M4 4h16l2 10v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-5L4 4Z"/><path d="M2 14h6l2 3h4l2-3h6"/></> },
+            { id: "ReHype", label: "ReHype", icon: <path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-3v4a3 3 0 0 1-3 3H3"/> }
+          ].map(tab => {
+            const selected = category === tab.id;
+            const gold = tab.id === "ReHype";
+            return <button key={tab.id} type="button" aria-pressed={selected} aria-label={tab.id === "My Posts" && unreadCount > 0 ? "Drops, " + unreadCount + " unread comments" : tab.label} onClick={() => tab.id === "My Posts" ? openMyPosts() : setCategory(tab.id)} style={{ position: "relative", minWidth: 0, minHeight: 62, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 5, padding: "8px 3px", border: 0, borderRadius: 11, background: selected ? (gold ? "#fef3c7" : "#eaf2ff") : "transparent", color: gold ? "#a77b00" : selected ? "#075ce5" : "#334155", fontSize: 12, fontWeight: 800, cursor: "pointer" }}>
+              <span style={{ display: "inline-flex", position: "relative" }}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{tab.icon}</svg>{tab.id === "My Posts" && unreadCount > 0 && <span style={{ position: "absolute", top: -6, right: -11, minWidth: 17, height: 17, padding: "0 3px", borderRadius: 999, background: "#e11327", color: "#fff", border: "1px solid #fff", fontSize: 9, fontWeight: 900, display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{unreadCount > 99 ? "99+" : unreadCount}</span>}</span>
+              <span>{tab.label}</span>
+            </button>;
+          })}
+        </nav>
         <button onClick={() => setShowComposer((v) => !v)} style={{ width: "100%", marginTop: 0, border: 0, borderRadius: 13, padding: 16, background: "#0866e8", color: "#fff", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>＋ Create a Discussion</button>
         {!showComposer && publishMessage === "Your discussion is now live." && <p role="status" style={{ color: "#15803d", fontSize: 13, textAlign: "center" }}>{publishMessage}</p>}
         {showComposer && <section style={{ marginTop: 12, padding: 16, borderRadius: 16, background: "#fff", border: "1px solid #dce3ed", display: "grid", gap: 10 }}>
@@ -914,7 +923,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           </article>)}
         </div> : <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
           {filtered.map((post) => <article id={"sole-room-post-" + post.id} key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
-            {category === "All" && repostSummaries[String(post.id)] && <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10, color: "#946600", fontSize: 12, fontWeight: 750 }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-3v4a3 3 0 0 1-3 3H3"/></svg><span>Reposted by {repostSummaries[String(post.id)].latest_member_id === viewerId ? "You" : discussionAuthors[repostSummaries[String(post.id)].latest_member_id]?.displayName || "SOLE MARKET PH Member"}</span></div>}
+            {(category === "All" || category === "ReHype") && repostSummaries[String(post.id)] && <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10, color: "#946600", fontSize: 12, fontWeight: 750 }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-3v4a3 3 0 0 1-3 3H3"/></svg><span>Reposted by {category === "ReHype" || repostSummaries[String(post.id)].latest_member_id === viewerId ? "You" : discussionAuthors[repostSummaries[String(post.id)].latest_member_id]?.displayName || "SOLE MARKET PH Member"}</span></div>}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
                 <div style={{ position: "relative", width: 42, height: 42, flex: "0 0 42px", overflow: "hidden", display: "grid", placeItems: "center", borderRadius: "50%", background: "#eaf2ff", color: "#0866e8", fontSize: 17, fontWeight: 850 }}>{getPostAuthor(post).name.slice(0,1).toUpperCase()}{getPostAuthor(post).avatarUrl && <img src={getPostAuthor(post).avatarUrl!} alt="" onError={event => { event.currentTarget.style.display = "none"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}</div>
@@ -976,7 +985,8 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         {category !== "Shared with Me" && !postsLoaded && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>Loading discussions...</p>}
         {category !== "Shared with Me" && repostError && viewerId && <p role="status" style={{ textAlign: "center", color: "#b45309", fontSize: 12 }}>{repostError} <button type="button" onClick={() => void loadDiscussions()} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button></p>}
         {category !== "Shared with Me" && feedError && <div role="status" style={{ padding: 20, textAlign: "center", color: "#64748b" }}>{feedError} <button type="button" onClick={() => void loadDiscussions()} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button>{!viewerId && <Link href="/login?next=/sole-room" style={{ color: "#0866e8", fontWeight: 800 }}> Sign in</Link>}</div>}
-        {category !== "Shared with Me" && postsLoaded && !feedError && filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>{category === "My Posts" ? "You have not published a discussion yet." : "No discussions yet. Be the first to start a discussion!"}</p>}
+        {category === "ReHype" && postsLoaded && !feedError && !repostReady && !repostError && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>Loading reposts...</p>}
+        {category !== "Shared with Me" && postsLoaded && !feedError && (category !== "ReHype" || repostReady) && filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>{category === "My Posts" ? "You have not published a discussion yet." : category === "ReHype" ? "No reposts yet. ReHype a discussion to see it here." : "No discussions yet. Be the first to start a discussion!"}</p>}
         {category === "My Posts" && unpublishedLegacy.length > 0 && <section style={{ marginTop: 16, display: "grid", gap: 10 }}>
           <h3 style={{ fontSize: 15, margin: 0 }}>Saved on this device (not published)</h3>
           {unpublishedLegacy.map(post => <article key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 12, padding: 14 }}>{!!post.title?.trim() && <strong>{post.title}</strong>}<p style={{ whiteSpace: "pre-wrap", color: "#475569" }}>{post.body}</p><button type="button" disabled={!viewerId || legacyBusy} onClick={() => void recoverLegacy(post)} style={{ border: 0, borderRadius: 9, padding: "10px 14px", background: "#0866e8", color: "#fff", fontWeight: 800, opacity: !viewerId || legacyBusy ? .5 : 1 }}>Publish saved discussion</button></article>)}
@@ -1111,8 +1121,8 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           .sole-room-embedded > button { margin-top: 12px !important; }
           .sole-room-hero-row { gap: 10px !important; }
           .sole-room-hero-row h1 { font-size: clamp(21px, 6vw, 28px) !important; line-height: 1.08 !important; }
-          .sole-room-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-          .sole-room-tabs button { padding: 10px 8px !important; font-size: 12px !important; }
+          .sole-room-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+          .sole-room-tabs button { padding: 8px 2px !important; font-size: 12px !important; }
           .sole-room-categories button { padding: 8px 11px !important; font-size: 11px !important; }
         }
       `}</style>
