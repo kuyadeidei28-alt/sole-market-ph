@@ -12,10 +12,25 @@ const signupDraft = {
   password: "",
   confirmPassword: "",
   acceptedTerms: false,
+  acknowledgedPrivacy: false,
   inviteCode: "",
 };
 
 const RESEND_COOLDOWN_SECONDS = 60;
+
+// Immutable document identifiers: publication date plus source blob SHA.
+// When a policy changes, publish its new version and update the acceptance recorder.
+const POLICY_VERSIONS = {
+  terms: "2027-01-01@308fb57976aff91eacab16a68490647db2b10209",
+  privacy: "2027-01-01@a400b335a0245fbe280e17b8673914c4e02ad2a4",
+  guidelines: "2027-01-01@0dac6633a133eb441603fb4048ee486f82328025",
+} as const;
+
+const POLICY_TITLES = {
+  "/terms-of-service": "Terms of Use",
+  "/privacy-policy": "Privacy Policy",
+  "/community-guidelines": "Community Guidelines",
+} as const;
 
 function isEmailRateLimited(error: { code?: string; message: string }) {
   return error.code === "over_email_send_rate_limit" ||
@@ -36,6 +51,7 @@ export default function Login() {
   const [password, setPassword] = useState(signupDraft.password);
   const [confirmPassword, setConfirmPassword] = useState(signupDraft.confirmPassword);
   const [acceptedTerms, setAcceptedTerms] = useState(signupDraft.acceptedTerms);
+  const [acknowledgedPrivacy, setAcknowledgedPrivacy] = useState(signupDraft.acknowledgedPrivacy);
   const [inviteCode, setInviteCode] = useState(signupDraft.inviteCode);
   const [isOwnerInvitation, setIsOwnerInvitation] = useState(false);
   const [message, setMessage] = useState("");
@@ -46,7 +62,7 @@ export default function Login() {
   const resendInFlight = useRef(false);
   const [isCreateAccount, setIsCreateAccount] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [policyUrl, setPolicyUrl] = useState<"/terms-of-service" | "/privacy-policy" | null>(null);
+  const [policyUrl, setPolicyUrl] = useState<keyof typeof POLICY_TITLES | null>(null);
   function startResendCooldown() {
     setResendAvailableAt(Date.now() + RESEND_COOLDOWN_SECONDS * 1000);
     setResendSeconds(RESEND_COOLDOWN_SECONDS);
@@ -220,8 +236,8 @@ export default function Login() {
       setMessage("Your passwords do not match. Please check and try again.");
       return;
     }
-    if (!acceptedTerms) {
-      setMessage("Please agree to the Terms of Service and Privacy Policy to continue.");
+    if (!acceptedTerms || !acknowledgedPrivacy) {
+      setMessage("Please agree to the Terms of Use and Community Guidelines, and acknowledge the Privacy Policy to continue.");
       return;
     }
 
@@ -233,9 +249,16 @@ export default function Login() {
       password,
       options: {
         emailRedirectTo: `${window.location.origin}/login?verified=1`,
-        data: inviteCode.trim()
-          ? { referral_code: inviteCode.trim().toUpperCase() }
-          : {},
+        data: {
+          ...(inviteCode.trim() ? { referral_code: inviteCode.trim().toUpperCase() } : {}),
+          sole_market_legal_acceptance: {
+            terms_version: POLICY_VERSIONS.terms,
+            privacy_version: POLICY_VERSIONS.privacy,
+            guidelines_version: POLICY_VERSIONS.guidelines,
+            terms_and_guidelines_accepted: acceptedTerms,
+            privacy_acknowledged: acknowledgedPrivacy,
+          },
+        },
       },
     });
 
@@ -248,6 +271,10 @@ export default function Login() {
     }
 
     try { window.localStorage.removeItem("sole_market_referral_invite"); } catch {}
+    signupDraft.acceptedTerms = false;
+    signupDraft.acknowledgedPrivacy = false;
+    setAcceptedTerms(false);
+    setAcknowledgedPrivacy(false);
 
     if (data.session) {
       await supabase.auth.signOut();
@@ -397,12 +424,17 @@ export default function Login() {
                       <div className="seller-auth-terms">
                         <input id="acceptTerms" type="checkbox" checked={acceptedTerms}
                           onChange={(e) => { signupDraft.acceptedTerms = e.target.checked; setAcceptedTerms(e.target.checked); }} required />
-                        <label htmlFor="acceptTerms">I agree to the Terms and Conditions of Sole Market PH.</label>
+                        <label htmlFor="acceptTerms">I agree to the Terms of Use and Community Guidelines of Sole Market PH.</label>
+                      </div>
+                      <div className="seller-auth-terms">
+                        <input id="acknowledgePrivacy" type="checkbox" checked={acknowledgedPrivacy}
+                          onChange={(e) => { signupDraft.acknowledgedPrivacy = e.target.checked; setAcknowledgedPrivacy(e.target.checked); }} required />
+                        <label htmlFor="acknowledgePrivacy">I acknowledge that I have read the Privacy Policy.</label>
                       </div>
                       <div className="seller-auth-policy-links" aria-label="Legal policies">
                         <button type="button" className="seller-auth-policy-link" onClick={() => setPolicyUrl("/terms-of-service")}>
                           <span className="seller-auth-policy-icon" aria-hidden="true">▤</span>
-                          <span>Terms of Service</span>
+                          <span>Terms of Use</span>
                           <span className="seller-auth-policy-arrow" aria-hidden="true">›</span>
                         </button>
                         <button type="button" className="seller-auth-policy-link" onClick={() => setPolicyUrl("/privacy-policy")}>
@@ -410,12 +442,17 @@ export default function Login() {
                           <span>Privacy Policy</span>
                           <span className="seller-auth-policy-arrow" aria-hidden="true">›</span>
                         </button>
+                        <button type="button" className="seller-auth-policy-link" onClick={() => setPolicyUrl("/community-guidelines")}>
+                          <span className="seller-auth-policy-icon" aria-hidden="true">▤</span>
+                          <span>Community Guidelines</span>
+                          <span className="seller-auth-policy-arrow" aria-hidden="true">›</span>
+                        </button>
                       </div>
                       <p className="seller-auth-email-note">After registration, check your inbox (and spam folder) and verify your email to activate your seller account.</p>
                     </>
                   )}
 
-                  <button type="submit" className="seller-auth-primary" disabled={busy || (isCreateAccount && resendSeconds > 0)}>
+                  <button type="submit" className="seller-auth-primary" disabled={busy || (isCreateAccount && (resendSeconds > 0 || !acceptedTerms || !acknowledgedPrivacy))}>
                     {busy ? "Please wait..." : isCreateAccount && resendSeconds > 0 ? `Try again in ${resendSeconds}s` : isCreateAccount ? "Create Account" : "Log In"}
                     <span aria-hidden="true">→</span>
                   </button>
@@ -435,17 +472,17 @@ export default function Login() {
       </main>
 
       {policyUrl && (
-        <div role="dialog" aria-modal="true" aria-label={policyUrl === "/terms-of-service" ? "Terms of Service" : "Privacy Policy"}
+        <div role="dialog" aria-modal="true" aria-label={POLICY_TITLES[policyUrl]}
           style={{ position: "fixed", inset: 0, zIndex: 10000, background: "rgba(8, 15, 30, 0.78)", display: "flex", flexDirection: "column", padding: "max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom))" }}>
           <div style={{ width: "100%", maxWidth: 980, margin: "0 auto", display: "flex", flexDirection: "column", flex: 1, minHeight: 0, background: "#fff", borderRadius: 14, overflow: "hidden" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderBottom: "1px solid #e5e7eb", color: "#111827" }}>
-              <strong>{policyUrl === "/terms-of-service" ? "Terms of Service" : "Privacy Policy"}</strong>
+              <strong>{POLICY_TITLES[policyUrl]}</strong>
               <button type="button" onClick={() => setPolicyUrl(null)} aria-label="Close policy and return to Create Account"
                 style={{ border: 0, borderRadius: 8, padding: "9px 14px", background: "#111827", color: "#fff", fontWeight: 600 }}>
                 Close ✕
               </button>
             </div>
-            <iframe title={policyUrl === "/terms-of-service" ? "Terms of Service" : "Privacy Policy"} src={policyUrl}
+            <iframe title={POLICY_TITLES[policyUrl]} src={policyUrl}
               style={{ width: "100%", flex: 1, minHeight: 0, border: 0, background: "#fff" }} />
           </div>
         </div>
