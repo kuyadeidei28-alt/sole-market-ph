@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
@@ -29,9 +30,39 @@ function formatRelativePostTime(createdAt: string | undefined, fallbackId: numbe
 const initialDiscussions: Discussion[] = [];
 const discussionFields = "id,owner_id,author,category,title,body,images,tagged_seller,tagged_seller_id,created_at";
 type DiscussionMemberProfile = { displayName: string | null; avatarUrl: string | null };
-type RoomComment = { id: string; post_id: string; author_id: string; body: string; created_at: string };
+type CommentMention = { id: string; name: string; start: number; end: number };
+type MentionOption = { id: string; display_name: string };
+type MentionQuery = { postId: number; start: number; end: number; text: string };
+type RoomComment = { id: string; post_id: string; author_id: string; body: string; created_at: string; mentions?: CommentMention[] };
+function shiftDraftMentions(previous: string, next: string, mentions: CommentMention[]) {
+  let start = 0;
+  while (start < previous.length && start < next.length && previous[start] === next[start]) start++;
+  let oldEnd = previous.length, newEnd = next.length;
+  while (oldEnd > start && newEnd > start && previous[oldEnd - 1] === next[newEnd - 1]) { oldEnd--; newEnd--; }
+  const delta = newEnd - oldEnd;
+  return mentions.flatMap(mention => {
+    if (oldEnd <= mention.start) return [{ ...mention, start: mention.start + delta, end: mention.end + delta }];
+    if (start >= mention.end) return [mention];
+    return [];
+  }).filter(mention => next.slice(mention.start, mention.end) === "@" + mention.name);
+}
+function findMentionQuery(postId: number, value: string, cursor: number, selected: CommentMention[]): MentionQuery | null {
+  if (cursor <= 0) return null;
+  const start = value.lastIndexOf("@", cursor - 1);
+  if (start < 0 || (start > 0 && !/[\s(\[]/.test(value[start - 1])) || selected.some(mention => start >= mention.start && start < mention.end)) return null;
+  const text = value.slice(start + 1, cursor);
+  if (text.length > 80 || /[@\n\r]/.test(text) || selected.length >= 10) return null;
+  return { postId, start, end: cursor, text };
+}
+function serializedCommentMentions(raw: string, mentions: CommentMention[]) {
+  const body = raw.trim();
+  const leading = raw.length - raw.trimStart().length;
+  return mentions.filter(mention => mention.start >= leading && raw.slice(mention.start, mention.end) === "@" + mention.name && mention.end - leading <= body.length)
+    .sort((a, b) => a.start - b.start)
+    .map(mention => ({ ...mention, start: Array.from(body.slice(0, mention.start - leading)).length, end: Array.from(body.slice(0, mention.end - leading)).length }));
+}
 type CommentSummary = { post_id: string; comment_count: number; unread_count: number; latest_unread_at: string | null };
-const commentFields = "id,post_id,author_id,body,created_at";
+const commentFields = "id,post_id,author_id,body,created_at,mentions";
 async function getDiscussionAuthorProfiles(ownerIds: string[]) {
   const profiles: Record<string, DiscussionMemberProfile> = {};
   if (!ownerIds.length) return profiles;
@@ -143,6 +174,15 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [openComments, setOpenComments] = useState<number | null>(null);
   const [commentThreads, setCommentThreads] = useState<Record<number, RoomComment[]>>({});
   const [commentDrafts, setCommentDrafts] = useState<Record<number, string>>({});
+  const [commentMentionDrafts, setCommentMentionDrafts] = useState<Record<number, CommentMention[]>>({});
+  const [commentMentionQuery, setCommentMentionQuery] = useState<MentionQuery | null>(null);
+  const [commentMentionResults, setCommentMentionResults] = useState<MentionOption[]>([]);
+  const [commentMentionLoading, setCommentMentionLoading] = useState(false);
+  const [commentMentionError, setCommentMentionError] = useState("");
+  const [commentMentionPage, setCommentMentionPage] = useState(0);
+  const [commentMentionMore, setCommentMentionMore] = useState(false);
+  const [commentMentionRetry, setCommentMentionRetry] = useState(0);
+  const commentInputRef = useRef<HTMLInputElement | null>(null);
   const [commentSummaries, setCommentSummaries] = useState<Record<number, CommentSummary>>({});
   const [commentSummaryError, setCommentSummaryError] = useState("");
   const [commentLoading, setCommentLoading] = useState(false);
@@ -221,7 +261,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     setCommentSummaries({});
     setCommentThreads({});
     setCommentHighlights({});
-    setCommentDrafts({});
+    setCommentDrafts({}); setCommentMentionDrafts({}); setCommentMentionQuery(null);
   }, [viewerId]);
   useEffect(() => {
     void refreshCommentSummary();
@@ -278,6 +318,68 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     return () => { ++commentSequence.current; activeCommentRef.current = null; window.removeEventListener("focus", refresh); window.clearInterval(timer); };
   }, [activeCommentId, activeCommentOwner, activeCommentLimit, loadCommentThread]);
 
+  function updateCommentMentionQuery(next: MentionQuery | null) {
+    if (!next || commentMentionQuery?.postId !== next.postId || commentMentionQuery?.start !== next.start || commentMentionQuery?.text !== next.text) {
+      setCommentMentionPage(0); setCommentMentionResults([]); setCommentMentionMore(false);
+    }
+    setCommentMentionQuery(next);
+  }
+  function changeCommentDraft(postId: number, value: string, cursor: number) {
+    const nextMentions = shiftDraftMentions(commentDrafts[postId] || "", value, commentMentionDrafts[postId] || []);
+    setCommentDrafts(current => ({ ...current, [postId]: value }));
+    setCommentMentionDrafts(current => ({ ...current, [postId]: nextMentions }));
+    updateCommentMentionQuery(findMentionQuery(postId, value, cursor, nextMentions));
+  }
+  useEffect(() => {
+    if (!supabase || !viewerId || !commentMentionQuery || commentMentionQuery.postId !== activeCommentId) {
+      setCommentMentionLoading(false); setCommentMentionError(""); return;
+    }
+    const client = supabase;
+    let active = true;
+    setCommentMentionLoading(true); setCommentMentionError("");
+    const timer = window.setTimeout(async () => {
+      try {
+        const { data, error } = await client.rpc("list_sole_room_tag_members", { p_search: commentMentionQuery.text, p_offset: commentMentionPage * 50 });
+        if (!active) return;
+        if (error) throw error;
+        const members = (data || []) as MentionOption[];
+        setCommentMentionResults(current => commentMentionPage === 0 ? members.slice(0, 50) : [...current, ...members.slice(0, 50).filter(member => !current.some(existing => existing.id === member.id))]);
+        setCommentMentionMore(members.length > 50);
+      } catch { if (active) setCommentMentionError("Unable to load members."); }
+      finally { if (active) setCommentMentionLoading(false); }
+    }, 180);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [viewerId, activeCommentId, commentMentionQuery?.postId, commentMentionQuery?.start, commentMentionQuery?.text, commentMentionPage, commentMentionRetry]);
+  function selectCommentMember(postId: number, member: MentionOption) {
+    if (!commentMentionQuery || commentMentionQuery.postId !== postId) return;
+    const raw = commentDrafts[postId] || "";
+    const { start, end } = commentMentionQuery;
+    const tag = "@" + member.display_name;
+    const after = raw.slice(end);
+    const suffix = after.length && /^\s/.test(after) ? "" : " ";
+    const value = raw.slice(0, start) + tag + suffix + after;
+    if (value.length > 500) { setCommentMentionError("The comment is too long. Shorten it before tagging."); return; }
+    const nextMentions = shiftDraftMentions(raw, value, commentMentionDrafts[postId] || []);
+    nextMentions.push({ id: member.id, name: member.display_name, start, end: start + tag.length });
+    setCommentDrafts(current => ({ ...current, [postId]: value }));
+    setCommentMentionDrafts(current => ({ ...current, [postId]: nextMentions.sort((a, b) => a.start - b.start) }));
+    setCommentMentionQuery(null); setCommentMentionResults([]); setCommentMentionPage(0);
+    const cursor = start + tag.length + suffix.length;
+    window.requestAnimationFrame(() => { commentInputRef.current?.focus(); commentInputRef.current?.setSelectionRange(cursor, cursor); });
+  }
+  function renderCommentBody(comment: RoomComment) {
+    const chars = Array.from(comment.body);
+    const parts: ReactNode[] = [];
+    let cursor = 0;
+    for (const mention of (Array.isArray(comment.mentions) ? [...comment.mentions] : []).sort((a, b) => a.start - b.start)) {
+      if (!Number.isInteger(mention.start) || !Number.isInteger(mention.end) || mention.start < cursor || mention.end <= mention.start || mention.end > chars.length || chars.slice(mention.start, mention.end).join("") !== "@" + mention.name) continue;
+      parts.push(chars.slice(cursor, mention.start).join(""));
+      parts.push(<button key={mention.id + ":" + mention.start} type="button" onClick={() => { setTagPreviewName(mention.name); setSellerPreviewId(mention.id); }} style={{ display: "inline", padding: 0, border: 0, background: "transparent", color: "#0866e8", fontWeight: 850, fontSize: "inherit", cursor: "pointer", overflowWrap: "anywhere" }}>{"@" + mention.name}</button>);
+      cursor = mention.end;
+    }
+    parts.push(chars.slice(cursor).join(""));
+    return parts;
+  }
   function showDiscussionComments(postId: number, scroll = false) {
     if (openComments !== postId) setCommentHighlights(current => ({ ...current, [postId]: [] }));
     setOpenComments(postId);
@@ -290,17 +392,21 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     if (newest) showDiscussionComments(newest.id, true);
   }
   async function sendDiscussionComment(post: Discussion) {
-    const value = (commentDrafts[post.id] || "").trim();
+    const raw = commentDrafts[post.id] || "";
+    const value = raw.trim();
     if (!supabase || !viewerId || !value || sendCommentLock.current) return;
+    const mentions = serializedCommentMentions(raw, commentMentionDrafts[post.id] || []);
     sendCommentLock.current = true; setCommentBusy(post.id);
     setCommentErrors(current => ({ ...current, [post.id]: "" }));
     try {
-      const { error } = await supabase.from("sole_room_comments").insert({ post_id: String(post.id), body: value });
+      const { error } = await supabase.from("sole_room_comments").insert({ post_id: String(post.id), body: value, mentions });
       if (error) throw error;
       setCommentDrafts(current => ({ ...current, [post.id]: current[post.id]?.trim() === value ? "" : current[post.id] }));
+      setCommentMentionDrafts(current => ({ ...current, [post.id]: [] }));
+      setCommentMentionQuery(null);
       void refreshCommentSummary();
       if (activeCommentRef.current === post.id) await loadCommentThread(post.id, post.ownerId, commentLimits[post.id] || 50);
-    } catch { setCommentErrors(current => ({ ...current, [post.id]: "Unable to send comment. Your message is still here; please try again." })); }
+    } catch { setCommentErrors(current => ({ ...current, [post.id]: "Unable to send comment. Your message is still here; please check any member tags and try again." })); }
     finally { sendCommentLock.current = false; setCommentBusy(null); }
   }
   const unpublishedLegacy = legacyPosts.filter(post => !posts.some(remote => remote.id === post.id));
@@ -807,13 +913,21 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
                 const isNew = commentHighlights[post.id]?.includes(comment.id);
                 return <article key={comment.id} style={{ margin: 0, padding: "10px 11px", borderRadius: 10, background: isNew ? "#eaf2ff" : "#f3f6fa", border: isNew ? "1px solid #bfdbfe" : "1px solid transparent", color: "#334155", fontSize: 13, lineHeight: 1.4, display: "flex", alignItems: "flex-start", gap: 9 }}>
                   <div style={{ position: "relative", flex: "0 0 32px", height: 32, borderRadius: "50%", overflow: "hidden", display: "grid", placeItems: "center", background: "#dbeafe", color: "#0866e8", fontWeight: 850 }}>{name.slice(0,1).toUpperCase()}{avatar && <img src={avatar} alt="" onError={event => { event.currentTarget.style.display = "none"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}</div>
-                  <div style={{ minWidth: 0, flex: 1 }}><div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}><button type="button" onClick={() => { setTagPreviewName(name); setSellerPreviewId(comment.author_id); }} style={{ padding: 0, border: 0, background: "transparent", color: "#111827", fontWeight: 850, textAlign: "left" }}>{name}</button><span style={{ color: "#64748b", fontSize: 11 }}>{formatRelativePostTime(comment.created_at, 0, clockNow)}</span>{isNew && <span style={{ color: "#075ce5", fontSize: 10, fontWeight: 850 }}>New</span>}</div><p style={{ margin: "4px 0 0", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{comment.body}</p></div>
+                  <div style={{ minWidth: 0, flex: 1 }}><div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}><button type="button" onClick={() => { setTagPreviewName(name); setSellerPreviewId(comment.author_id); }} style={{ padding: 0, border: 0, background: "transparent", color: "#111827", fontWeight: 850, textAlign: "left" }}>{name}</button><span style={{ color: "#64748b", fontSize: 11 }}>{formatRelativePostTime(comment.created_at, 0, clockNow)}</span>{isNew && <span style={{ color: "#075ce5", fontSize: 10, fontWeight: 850 }}>New</span>}</div><p style={{ margin: "4px 0 0", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{renderCommentBody(comment)}</p></div>
                 </article>;
               })}
               {(commentSummaries[post.id]?.comment_count || 0) > (commentThreads[post.id]?.length || 0) && (commentLimits[post.id] || 50) < 1000 && <button type="button" disabled={commentLoading} onClick={() => setCommentLimits(current => ({ ...current, [post.id]: Math.min(1000, (current[post.id] || 50) + 50) }))} style={{ padding: 9, border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Load older comments</button>}
               {commentErrors[post.id] && <p role="status" style={{ margin: 0, color: "#b91c1c", fontSize: 12 }}>{commentErrors[post.id]} <button type="button" onClick={() => void loadCommentThread(post.id, post.ownerId, commentLimits[post.id] || 50, true)} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button></p>}
+              {commentMentionQuery?.postId === post.id && viewerId && <div style={{ border: "1px solid #dbeafe", borderRadius: 11, background: "#fff", maxHeight: 230, overflowY: "auto" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "9px 12px", color: "#64748b", fontSize: 11, fontWeight: 800, borderBottom: "1px solid #edf1f6" }}>Tag a member<button type="button" aria-label="Close member suggestions" onClick={() => setCommentMentionQuery(null)} style={{ padding: "0 4px", border: 0, background: "transparent", fontSize: 16, color: "#64748b" }}>×</button></div>
+                {commentMentionResults.map(member => <button key={member.id} type="button" onMouseDown={event => event.preventDefault()} onClick={() => selectCommentMember(post.id, member)} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, width: "100%", padding: "10px 12px", border: 0, borderBottom: "1px solid #edf1f6", background: "#fff", color: "#111827", textAlign: "left", fontWeight: 750, fontSize: 13 }}><span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{member.display_name}{member.id === viewerId ? " (You)" : ""}</span><span style={{ color: "#0866e8", fontSize: 11 }}>Select</span></button>)}
+                {commentMentionLoading && <p style={{ padding: 10, margin: 0, fontSize: 12, color: "#64748b" }}>Loading members...</p>}
+                {commentMentionError && <p role="status" style={{ padding: 10, margin: 0, fontSize: 12, color: "#b91c1c" }}>{commentMentionError} <button type="button" onClick={() => setCommentMentionRetry(value => value + 1)} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button></p>}
+                {!commentMentionLoading && !commentMentionError && !commentMentionResults.length && <p style={{ padding: 10, margin: 0, fontSize: 12, color: "#64748b" }}>No matching members.</p>}
+                {commentMentionMore && !commentMentionLoading && !commentMentionError && <button type="button" onClick={() => setCommentMentionPage(page => page + 1)} style={{ width: "100%", padding: 10, border: 0, background: "#f8fbff", fontWeight: 800, color: "#0866e8" }}>Load more members</button>}
+              </div>}
               <form onSubmit={(event) => { event.preventDefault(); void sendDiscussionComment(post); }} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <input aria-label="Write a comment" value={commentDrafts[post.id] || ""} onChange={(event) => setCommentDrafts((current) => ({ ...current, [post.id]: event.target.value }))} placeholder="Write a comment..." maxLength={500} style={{ minWidth: 0, flex: 1, padding: "11px 12px", border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", color: "#111827", fontSize: 13 }} />
+                <input ref={commentInputRef} aria-label="Write a comment" value={commentDrafts[post.id] || ""} disabled={commentBusy === post.id} onChange={event => changeCommentDraft(post.id, event.target.value, event.target.selectionStart ?? event.target.value.length)} onClick={event => updateCommentMentionQuery(findMentionQuery(post.id, event.currentTarget.value, event.currentTarget.selectionStart ?? event.currentTarget.value.length, commentMentionDrafts[post.id] || []))} onKeyUp={event => { if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) updateCommentMentionQuery(findMentionQuery(post.id, event.currentTarget.value, event.currentTarget.selectionStart ?? event.currentTarget.value.length, commentMentionDrafts[post.id] || [])); }} onKeyDown={event => { if (event.key === "Escape") { setCommentMentionQuery(null); event.preventDefault(); } }} placeholder="Write a comment..." maxLength={500} style={{ minWidth: 0, flex: 1, padding: "11px 12px", border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", color: "#111827", fontSize: 13 }} />
                 <button type="submit" disabled={!viewerId || !(commentDrafts[post.id] || "").trim() || commentBusy !== null} style={{ flex: "0 0 auto", border: 0, borderRadius: 10, padding: "11px 14px", background: "#0866e8", color: "#fff", fontSize: 13, fontWeight: 800, opacity: viewerId && (commentDrafts[post.id] || "").trim() && commentBusy === null ? 1 : .5 }}>{commentBusy === post.id ? "Sending..." : "Send"}</button>
               </form>
             </section>}
