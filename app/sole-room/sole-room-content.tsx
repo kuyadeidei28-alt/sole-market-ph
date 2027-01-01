@@ -7,6 +7,7 @@ import Link from "next/link";
 import AccountMenu from "@/app/account-menu";
 import WebRTCCallModal from "@/app/components/webrtc-call-modal";
 
+type RepostSummary = { post_id: string; repost_count: number; reposted: boolean; latest_member_id: string; latest_at: string };
 type Discussion = { id: number; ownerId?: string; author: string; category: string; title: string; body: string; likes: number; comments: number; time: string; createdAt?: string; images?: string[]; taggedSeller?: string; taggedSellerId?: string };
 
 function formatRelativePostTime(createdAt: string | undefined, fallbackId: number, now: number) {
@@ -87,6 +88,11 @@ const categories = ["All", "Sneaker Talk", "Legit Check & Vouching", "Market Upd
 
 export default function SoleRoomContent({ embedded = false }: { embedded?: boolean }) {
   const [posts, setPosts] = useState(initialDiscussions);
+  const [repostSummaries, setRepostSummaries] = useState<Record<string, RepostSummary>>({});
+  const [repostReady, setRepostReady] = useState(false);
+  const [repostError, setRepostError] = useState("");
+  const [repostBusy, setRepostBusy] = useState<number | null>(null);
+  const repostLock = useRef(false);
   const [postsLoaded, setPostsLoaded] = useState(false);
   const [feedError, setFeedError] = useState("");
   const [viewerId, setViewerId] = useState<string | null>(null);
@@ -108,7 +114,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (request !== loadSequence.current) return;
       if (!auth.user) {
-        setViewerId(null); setPosts([]); setDiscussionAuthors({});
+        setViewerId(null); setPosts([]); setDiscussionAuthors({}); setRepostSummaries({}); setRepostReady(false); setRepostError("");
         setFeedError(authError && authError.name !== "AuthSessionMissingError" ? "Could not check your session. Please try again." : "Sign in to view and create discussions.");
         return;
       }
@@ -118,11 +124,23 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       if (request !== loadSequence.current) return;
       if (error) throw error;
       const rows = (data || []) as DiscussionRow[];
-      const authorProfiles = await getDiscussionAuthorProfiles(rows.map(row => row.owner_id));
+      let repostRows: RepostSummary[] = [];
+      let repostLoadError = "";
+      if (rows.length) {
+        try {
+          const { data: summaries, error: summaryError } = await supabase.rpc("get_sole_room_repost_summary", { p_post_ids: rows.map(row => row.id) });
+          if (summaryError) throw summaryError;
+          repostRows = (summaries || []) as RepostSummary[];
+        } catch { repostLoadError = "Unable to load reposts. Please retry."; }
+      }
+      const authorProfiles = await getDiscussionAuthorProfiles([...rows.map(row => row.owner_id), ...repostRows.map(row => row.latest_member_id)]);
       if (request !== loadSequence.current) return;
       setAuthorProfile({ displayName: String(profile?.display_name || "SOLE MARKET PH Member"), avatarUrl: profile?.avatar_url || null });
       setDiscussionAuthors(current => ({ ...current, ...authorProfiles }));
       setPosts(rows.map(fromRow));
+      if (!repostLoadError) setRepostSummaries(Object.fromEntries(repostRows.map(row => [row.post_id, row])));
+      setRepostReady(!repostLoadError);
+      setRepostError(repostLoadError);
       setFeedError("");
     } catch {
       if (request === loadSequence.current) setFeedError("Unable to load discussions. Please try again.");
@@ -231,7 +249,26 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     window.addEventListener("keydown", handleKeyDown);
     return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", handleKeyDown); };
   }, [photoViewer]);
-  const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && !!viewerId && post.ownerId === viewerId)), [posts, category, viewerId]);
+  const filtered = useMemo(() => {
+    const visible = posts.filter(post => category === "All" || (category === "My Posts" && !!viewerId && post.ownerId === viewerId));
+    if (category !== "All" || !Object.keys(repostSummaries).length) return visible;
+    const activity = (post: Discussion) => Math.max(Date.parse(post.createdAt || "") || 0, Date.parse(repostSummaries[String(post.id)]?.latest_at || "") || 0);
+    return visible.sort((a, b) => activity(b) - activity(a));
+  }, [posts, category, viewerId, repostSummaries]);
+  async function toggleRepost(post: Discussion) {
+    if (!supabase || !viewerId || !repostReady || repostLock.current) return;
+    repostLock.current = true; setRepostBusy(post.id); setRepostError("");
+    try {
+      const id = String(post.id);
+      const existing = repostSummaries[id]?.reposted;
+      const { error } = existing
+        ? await supabase.from("sole_room_reposts").delete().eq("post_id", id).eq("member_id", viewerId)
+        : await supabase.from("sole_room_reposts").insert({ post_id: id });
+      if (error && error.code !== "23505") throw error;
+      await loadDiscussions();
+    } catch { setRepostError("Unable to update repost. Please retry."); }
+    finally { repostLock.current = false; setRepostBusy(null); }
+  }
   const postIdsKey = posts.map(post => String(post.id)).join("|");
   const unreadCount = Object.values(commentSummaries).reduce((total, summary) => total + Number(summary.unread_count || 0), 0);
   const activeCommentPost = filtered.find(post => post.id === openComments);
@@ -877,6 +914,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           </article>)}
         </div> : <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
           {filtered.map((post) => <article id={"sole-room-post-" + post.id} key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
+            {category === "All" && repostSummaries[String(post.id)] && <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10, color: "#946600", fontSize: 12, fontWeight: 750 }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-3v4a3 3 0 0 1-3 3H3"/></svg><span>Reposted by {repostSummaries[String(post.id)].latest_member_id === viewerId ? "You" : discussionAuthors[repostSummaries[String(post.id)].latest_member_id]?.displayName || "SOLE MARKET PH Member"}</span></div>}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
                 <div style={{ position: "relative", width: 42, height: 42, flex: "0 0 42px", overflow: "hidden", display: "grid", placeItems: "center", borderRadius: "50%", background: "#eaf2ff", color: "#0866e8", fontSize: 17, fontWeight: 850 }}>{getPostAuthor(post).name.slice(0,1).toUpperCase()}{getPostAuthor(post).avatarUrl && <img src={getPostAuthor(post).avatarUrl!} alt="" onError={event => { event.currentTarget.style.display = "none"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}</div>
@@ -886,11 +924,12 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
                   </div>
                 </div>
               </div>
-              {isMine(post) ? <div style={{ position: "relative" }}>
+              {(isMine(post) || post.taggedSellerId || post.taggedSeller) ? <div style={{ position: "relative" }}>
                 <button type="button" aria-label="Post options" aria-expanded={postMenuOpen === post.id} onClick={() => setPostMenuOpen(current => current === post.id ? null : post.id)} style={{ width: 36, height: 36, border: "1px solid #e2e8f0", borderRadius: "50%", background: "#f8fafc", color: "#334155", fontSize: 21, fontWeight: 900, cursor: "pointer" }}>···</button>
                 {postMenuOpen === post.id && <div style={{ position: "absolute", right: 0, top: 40, zIndex: 20, width: 156, padding: 6, border: "1px solid #e2e8f0", borderRadius: 13, background: "#fff", boxShadow: "0 10px 30px rgba(15,23,42,.16)" }}>
-                  <button type="button" onClick={() => beginEditPost(post)} style={{ display: "block", width: "100%", padding: "10px 11px", border: 0, borderRadius: 8, background: "#eff6ff", color: "#075ce5", textAlign: "left", fontWeight: 800, cursor: "pointer" }}>✎ Edit Post</button>
-                  <button type="button" onClick={() => deleteOwnPost(post)} style={{ display: "block", width: "100%", marginTop: 4, padding: "10px 11px", border: 0, borderRadius: 8, background: "#fff1f2", color: "#dc2626", textAlign: "left", fontWeight: 800, cursor: "pointer" }}>⌫ Delete Post</button>
+                  {isMine(post) && <><button type="button" onClick={() => beginEditPost(post)} style={{ display: "block", width: "100%", padding: "10px 11px", border: 0, borderRadius: 8, background: "#eff6ff", color: "#075ce5", textAlign: "left", fontWeight: 800, cursor: "pointer" }}>✎ Edit Post</button>
+                  <button type="button" onClick={() => deleteOwnPost(post)} style={{ display: "block", width: "100%", marginTop: 4, padding: "10px 11px", border: 0, borderRadius: 8, background: "#fff1f2", color: "#dc2626", textAlign: "left", fontWeight: 800, cursor: "pointer" }}>⌫ Delete Post</button></>}
+                  {(post.taggedSellerId || post.taggedSeller) && <button type="button" onClick={() => { setPostMenuOpen(null); void openMiniChat(post); }} style={{ display: "block", width: "100%", marginTop: 4, padding: "10px 11px", border: 0, borderRadius: 8, background: "#f3e8ff", color: "#7e22ce", textAlign: "left", fontWeight: 800, cursor: "pointer" }}>Sole Talk</button>}
                 </div>}
               </div> : <span aria-hidden="true" style={{ color: "#0866e8", fontSize: 12, fontWeight: 900 }}>●</span>}
             </div>
@@ -901,7 +940,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
               <button type="button" aria-label="Like" aria-pressed={liked.includes(post.id)} onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#ef3340", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 25, lineHeight: 1 }}>♡</span><span style={{ color: "#334155" }}>{post.likes + (liked.includes(post.id) ? 1 : 0)}</span></button>
               <button type="button" aria-label="Comments" aria-expanded={openComments === post.id} onClick={() => { if (openComments === post.id) setOpenComments(null); else showDiscussionComments(post.id); }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#1677ee", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 24, lineHeight: 1 }}>◯</span><span style={{ color: "#334155" }}>{commentSummaries[post.id]?.comment_count ?? commentThreads[post.id]?.length ?? 0}</span></button>
               <button type="button" aria-label="Share" onClick={() => { void openShareDialog(post); }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 4, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#16a34a", fontSize: 23, lineHeight: 1, fontWeight: 850, cursor: "pointer" }}>↗</button>
-              <button type="button" aria-label="Talk" onClick={() => { void openMiniChat(post); }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", border: 0, borderRadius: 12, padding: "9px 3px", background: "#f3e8ff", color: "#7e22ce", fontSize: 23, lineHeight: 1, fontWeight: 850, cursor: "pointer" }}><svg width="25" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
+              <button type="button" aria-label={repostSummaries[String(post.id)]?.reposted ? "Undo repost" : "Repost"} title={repostSummaries[String(post.id)]?.reposted ? "Undo repost" : "Repost"} aria-pressed={!!repostSummaries[String(post.id)]?.reposted} disabled={!viewerId || !repostReady || repostBusy !== null} onClick={() => void toggleRepost(post)} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 4, border: 0, padding: "9px 3px", background: "transparent", color: repostSummaries[String(post.id)]?.reposted ? "#986b00" : "#d4a000", opacity: !repostReady || repostBusy === post.id ? .55 : 1, fontSize: 14, fontWeight: 800, cursor: "pointer" }}><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={repostSummaries[String(post.id)]?.reposted ? 2.8 : 2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-3v4a3 3 0 0 1-3 3H3"/></svg>{Number(repostSummaries[String(post.id)]?.repost_count || 0) > 0 && <span style={{ color: "#946600" }}>{repostSummaries[String(post.id)].repost_count}</span>}</button>
             </div>
             {openComments === post.id && <section id={"sole-room-comments-" + post.id} aria-label="Discussion comments" style={{ marginTop: 8, paddingTop: 12, borderTop: "1px solid #eef1f5", display: "grid", gap: 10, scrollMarginTop: 100 }}>
               {commentLoading && !(commentThreads[post.id]?.length) && <small style={{ color: "#64748b" }}>Loading comments...</small>}
@@ -935,6 +974,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </div> }
         {category !== "Shared with Me" && commentSummaryError && <p role="status" style={{ textAlign: "center", color: "#64748b", fontSize: 12 }}>{commentSummaryError} <button type="button" onClick={() => void refreshCommentSummary()} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button></p>}
         {category !== "Shared with Me" && !postsLoaded && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>Loading discussions...</p>}
+        {category !== "Shared with Me" && repostError && viewerId && <p role="status" style={{ textAlign: "center", color: "#b45309", fontSize: 12 }}>{repostError} <button type="button" onClick={() => void loadDiscussions()} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button></p>}
         {category !== "Shared with Me" && feedError && <div role="status" style={{ padding: 20, textAlign: "center", color: "#64748b" }}>{feedError} <button type="button" onClick={() => void loadDiscussions()} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button>{!viewerId && <Link href="/login?next=/sole-room" style={{ color: "#0866e8", fontWeight: 800 }}> Sign in</Link>}</div>}
         {category !== "Shared with Me" && postsLoaded && !feedError && filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>{category === "My Posts" ? "You have not published a discussion yet." : "No discussions yet. Be the first to start a discussion!"}</p>}
         {category === "My Posts" && unpublishedLegacy.length > 0 && <section style={{ marginTop: 16, display: "grid", gap: 10 }}>
