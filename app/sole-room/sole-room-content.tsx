@@ -251,7 +251,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   }, [photoViewer]);
   const filtered = useMemo(() => {
     const visible = posts.filter(post => category === "All" || (category === "My Posts" && !!viewerId && post.ownerId === viewerId) || (category === "ReHype" && !!viewerId && repostReady && repostSummaries[String(post.id)]?.reposted));
-    if ((category !== "All" && category !== "ReHype") || !Object.keys(repostSummaries).length) return visible;
+    if (category !== "ReHype" || !Object.keys(repostSummaries).length) return visible;
     const activity = (post: Discussion) => Math.max(Date.parse(post.createdAt || "") || 0, Date.parse(repostSummaries[String(post.id)]?.latest_at || "") || 0);
     return visible.sort((a, b) => activity(b) - activity(a));
   }, [posts, category, viewerId, repostSummaries, repostReady]);
@@ -923,7 +923,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           </article>)}
         </div> : <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
           {filtered.map((post) => <article id={"sole-room-post-" + post.id} key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
-            {(category === "All" || category === "ReHype") && repostSummaries[String(post.id)] && <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10, color: "#946600", fontSize: 12, fontWeight: 750 }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-3v4a3 3 0 0 1-3 3H3"/></svg><span>Reposted by {category === "ReHype" || repostSummaries[String(post.id)].latest_member_id === viewerId ? "You" : discussionAuthors[repostSummaries[String(post.id)].latest_member_id]?.displayName || "SOLE MARKET PH Member"}</span></div>}
+            {category === "ReHype" && repostSummaries[String(post.id)]?.reposted && <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10, color: "#946600", fontSize: 12, fontWeight: 750 }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-3v4a3 3 0 0 1-3 3H3"/></svg><span>Reposted by You</span></div>}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
                 <div style={{ position: "relative", width: 42, height: 42, flex: "0 0 42px", overflow: "hidden", display: "grid", placeItems: "center", borderRadius: "50%", background: "#eaf2ff", color: "#0866e8", fontSize: 17, fontWeight: 850 }}>{getPostAuthor(post).name.slice(0,1).toUpperCase()}{getPostAuthor(post).avatarUrl && <img src={getPostAuthor(post).avatarUrl!} alt="" onError={event => { event.currentTarget.style.display = "none"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}</div>
