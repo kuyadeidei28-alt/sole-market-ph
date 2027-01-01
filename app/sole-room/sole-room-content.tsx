@@ -279,7 +279,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     const { data: auth } = await supabase.auth.getUser();
     if (!auth.user) {
       setShareBusy(false);
-      window.location.href = "/login?next=/community";
+      window.location.href = "/login?next=/sole-room";
       return;
     }
     const { data: original, error: originalError } = await supabase.from("sole_room_discussions").select(discussionFields).eq("id", String(sharePost.id)).maybeSingle();
@@ -310,7 +310,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     try {
       const { data: auth, error: authError } = await supabase.auth.getUser();
       const uid = auth.user?.id;
-      if (authError || !uid) { window.location.href = "/login?next=/community"; return; }
+      if (authError || !uid) { window.location.href = "/login?next=/sole-room"; return; }
 
       if (post.taggedSellerId === uid) {
         const { data: profile } = await supabase.from("profiles").select("display_name,location").eq("id", uid).maybeSingle();
@@ -594,7 +594,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           <input required value={title} onChange={(e) => { setTitle(e.target.value); setPublishMessage(""); }} maxLength={120} placeholder="Discussion title" style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14 }} />
           <textarea required value={body} onChange={(e) => { setBody(e.target.value); setPublishMessage(""); }} maxLength={2000} rows={4} placeholder={postCategory === "Legit Check & Vouching" ? "Describe the item, ask for a legit check, or share your transaction experience and vouch..." : "Write your discussion..."} style={{ padding: 13, border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 14, resize: "vertical" }} />
           <p style={{ margin: 0, color: "#64748b", fontSize: 11 }}>{postCategory === "Legit Check & Vouching" ? "You can upload up to 4 photos and optionally tag a seller for a legit check or vouch." : "Text only. Photo and file attachments are not allowed."}</p>
-          {!viewerId && postsLoaded && <p style={{ margin: 0, fontSize: 13 }}><Link href="/login?next=/community">Sign in</Link> to publish your discussion.</p>}
+          {!viewerId && postsLoaded && <p style={{ margin: 0, fontSize: 13 }}><Link href="/login?next=/sole-room">Sign in</Link> to publish your discussion.</p>}
           <p role="status" style={{ margin: 0, color: publishMessage.includes("added") ? "#15803d" : "#64748b", fontSize: 12 }}>{publishMessage}</p><div style={{ display: "flex", justifyContent: "flex-end" }}><button type="button" onClick={publish} disabled={!title.trim() || !body.trim() || uploading || false} style={{ minWidth: 150, padding: "12px 20px", border: 0, borderRadius: 11, background: "#0866e8", color: "#fff", fontWeight: 850, fontSize: 15, cursor: !title.trim() || !body.trim() ? "not-allowed" : "pointer", opacity: !title.trim() || !body.trim() ? .55 : 1 }}>{uploading ? "Uploading..." : "Publish"}</button></div>
         </section>}
 
@@ -654,7 +654,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           </article>)}
         </div> }
         {category !== "Shared with Me" && !postsLoaded && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>Loading discussions...</p>}
-        {category !== "Shared with Me" && feedError && <div role="status" style={{ padding: 20, textAlign: "center", color: "#64748b" }}>{feedError} <button type="button" onClick={() => void loadDiscussions()} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button>{!viewerId && <Link href="/login?next=/community" style={{ color: "#0866e8", fontWeight: 800 }}> Sign in</Link>}</div>}
+        {category !== "Shared with Me" && feedError && <div role="status" style={{ padding: 20, textAlign: "center", color: "#64748b" }}>{feedError} <button type="button" onClick={() => void loadDiscussions()} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button>{!viewerId && <Link href="/login?next=/sole-room" style={{ color: "#0866e8", fontWeight: 800 }}> Sign in</Link>}</div>}
         {category !== "Shared with Me" && postsLoaded && !feedError && filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>{category === "My Posts" ? "You have not published a discussion yet." : "No discussions yet. Be the first to start a discussion!"}</p>}
         {category === "My Posts" && unpublishedLegacy.length > 0 && <section style={{ marginTop: 16, display: "grid", gap: 10 }}>
           <h3 style={{ fontSize: 15, margin: 0 }}>Saved on this device (not published)</h3>
