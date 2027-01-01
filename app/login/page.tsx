@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
@@ -15,6 +15,20 @@ const signupDraft = {
   inviteCode: "",
 };
 
+const RESEND_COOLDOWN_SECONDS = 60;
+
+function isEmailRateLimited(error: { code?: string; message: string }) {
+  return error.code === "over_email_send_rate_limit" ||
+    /email rate limit exceeded|too many emails|security purposes.*seconds/i.test(error.message);
+}
+
+function authEmailError(error: { code?: string; message: string }) {
+  if (isEmailRateLimited(error)) {
+    return "Email sending is temporarily limited. Please check your inbox and spam folder for an earlier confirmation link. If you have not received one, try again later.";
+  }
+  return error.message;
+}
+
 export default function Login() {
   const router = useRouter();
 
@@ -27,9 +41,41 @@ export default function Login() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [verificationPending, setVerificationPending] = useState(false);
+  const [resendAvailableAt, setResendAvailableAt] = useState(0);
+  const [resendSeconds, setResendSeconds] = useState(0);
+  const resendInFlight = useRef(false);
   const [isCreateAccount, setIsCreateAccount] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [policyUrl, setPolicyUrl] = useState<"/terms-of-service" | "/privacy-policy" | null>(null);
+  function startResendCooldown() {
+    setResendAvailableAt(Date.now() + RESEND_COOLDOWN_SECONDS * 1000);
+    setResendSeconds(RESEND_COOLDOWN_SECONDS);
+  }
+
+  useEffect(() => {
+    if (!resendAvailableAt) return;
+    const update = () => {
+      const remaining = Math.max(0, Math.ceil((resendAvailableAt - Date.now()) / 1000));
+      setResendSeconds(remaining);
+      if (!remaining) setResendAvailableAt(0);
+    };
+    update();
+    const interval = window.setInterval(update, 1000);
+    return () => window.clearInterval(interval);
+  }, [resendAvailableAt]);
+
+  function openVerification(pendingEmail: string) {
+    setEmail(pendingEmail);
+    setVerificationPending(true);
+    setIsCreateAccount(false);
+    setShowPassword(false);
+    setPassword("");
+    setConfirmPassword("");
+    signupDraft.password = "";
+    signupDraft.confirmPassword = "";
+    setMessage("Your email is not verified yet. Check your inbox and spam folder, or request a new confirmation email below.");
+  }
+
   function changeAccountMode(createAccount: boolean) {
     setIsCreateAccount(createAccount);
     setMessage("");
@@ -57,17 +103,7 @@ export default function Login() {
       const pendingEmail = currentUser.email || "";
       await supabase.auth.signOut();
       if (pendingEmail) {
-        setEmail(pendingEmail);
-        const { error: resendError } = await supabase.auth.resend({
-          type: "signup",
-          email: pendingEmail,
-        });
-        setVerificationPending(!resendError);
-        setMessage(
-          resendError
-            ? "Your email is not verified. Please request a new verification code."
-            : "Your email is not verified. We sent a confirmation link. Open the email and tap the link before logging in."
-        );
+        openVerification(pendingEmail);
       }
       return;
     }
@@ -140,18 +176,9 @@ export default function Login() {
     if (error) {
       // Existing accounts that have not confirmed their email get the same
       // one-time signup confirmation flow as newly registered accounts.
-      if (/email not confirmed|email_not_confirmed/i.test(error.message)) {
-        const { error: resendError } = await supabase.auth.resend({
-          type: "signup",
-          email: email.trim(),
-        });
+      if (error.code === "email_not_confirmed" || /email not confirmed|email_not_confirmed/i.test(error.message)) {
         setBusy(false);
-        if (resendError) {
-          setMessage(resendError.message);
-          return;
-        }
-        setVerificationPending(true);
-        setMessage("We sent a confirmation link to your email. Open it to verify your account, then log in.");
+        openVerification(email.trim());
         return;
       }
 
@@ -163,17 +190,8 @@ export default function Login() {
     const signedInUser = data.user;
     if (signedInUser && !signedInUser.email_confirmed_at) {
       await supabase.auth.signOut();
-      const { error: resendError } = await supabase.auth.resend({
-        type: "signup",
-        email: email.trim(),
-      });
       setBusy(false);
-      if (resendError) {
-        setMessage("Your email is not verified. Please request a new confirmation email.");
-        return;
-      }
-      setVerificationPending(true);
-      setMessage("Your email is not verified. We sent a confirmation link. Open it before logging in.");
+      openVerification(email.trim());
       return;
     }
 
@@ -224,7 +242,8 @@ export default function Login() {
     setBusy(false);
 
     if (error) {
-      setMessage(error.message);
+      if (isEmailRateLimited(error)) startResendCooldown();
+      setMessage(authEmailError(error));
       return;
     }
 
@@ -236,23 +255,32 @@ export default function Login() {
       return;
     }
 
-    setVerificationPending(true);
+    openVerification(email.trim());
+    startResendCooldown();
     setMessage("Check your email and tap the confirmation link to verify your account. After confirming, return here and log in.");
   }
 
   async function resendVerificationCode() {
-    if (!supabase) return;
+    if (!supabase || !email.trim() || busy || resendInFlight.current || Date.now() < resendAvailableAt) return;
 
+    resendInFlight.current = true;
     setBusy(true);
     setMessage("");
+    startResendCooldown();
 
-    const { error } = await supabase.auth.resend({
-      type: "signup",
-      email: email.trim(),
-    });
-
-    setBusy(false);
-    setMessage(error ? error.message : "A new confirmation email has been sent. Open the link inside to verify your account.");
+    try {
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: email.trim(),
+        options: { emailRedirectTo: `${window.location.origin}/login?verified=1` },
+      });
+      setMessage(error ? authEmailError(error) : "A confirmation email was requested. Check your inbox and spam folder for the link.");
+    } catch {
+      setMessage("We could not request a confirmation email. Please try again later.");
+    } finally {
+      resendInFlight.current = false;
+      setBusy(false);
+    }
   }
 
   const passwordStrength = password.length === 0 ? 0 : [password.length >= 8, /[A-Z]/.test(password) && /[a-z]/.test(password), /\d/.test(password), /[^A-Za-z0-9]/.test(password)].filter(Boolean).length;
@@ -278,7 +306,7 @@ export default function Login() {
               <h1>{verificationPending ? "Verify your email" : "Seller Account"}</h1>
               <p>
                 {verificationPending
-                  ? "Open the confirmation link sent to your email. After confirming, return here to log in."
+                  ? "Confirm your email address before logging in."
                   : "Create an account or log in to submit shoe listings and manage your store."}
               </p>
             </div>
@@ -288,14 +316,13 @@ export default function Login() {
             {verificationPending ? (
               <div className="seller-auth-verification">
                 <p className="notice" role="status">
-                  Check your inbox (and spam folder) for the Sole Market PH confirmation email.
-                  Tap the confirmation link to activate your account.
+                  Check the inbox and spam folder for <strong>{email}</strong>. If you have not received the confirmation email, you can request a new one below.
                 </p>
-                <button type="button" className="seller-auth-primary" disabled={busy} onClick={resendVerificationCode}>
-                  {busy ? "Sending..." : "Resend confirmation email"}
+                <button type="button" className="seller-auth-primary" disabled={busy || resendSeconds > 0} onClick={resendVerificationCode}>
+                  {busy ? "Sending..." : resendSeconds > 0 ? `Resend available in ${resendSeconds}s` : "Resend confirmation email"}
                 </button>
                 <button type="button" className="seller-auth-secondary" disabled={busy}
-                  onClick={() => { setVerificationPending(false); setMessage(""); }}>
+                  onClick={() => { setVerificationPending(false); changeAccountMode(false); }}>
                   Back to login
                 </button>
               </div>
@@ -388,8 +415,8 @@ export default function Login() {
                     </>
                   )}
 
-                  <button type="submit" className="seller-auth-primary" disabled={busy}>
-                    {busy ? "Please wait..." : isCreateAccount ? "Create Account" : "Log In"}
+                  <button type="submit" className="seller-auth-primary" disabled={busy || (isCreateAccount && resendSeconds > 0)}>
+                    {busy ? "Please wait..." : isCreateAccount && resendSeconds > 0 ? `Try again in ${resendSeconds}s` : isCreateAccount ? "Create Account" : "Log In"}
                     <span aria-hidden="true">→</span>
                   </button>
                 </form>
