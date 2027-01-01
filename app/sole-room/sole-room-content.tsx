@@ -28,6 +28,18 @@ function formatRelativePostTime(createdAt: string | undefined, fallbackId: numbe
 
 const initialDiscussions: Discussion[] = [];
 const discussionFields = "id,owner_id,author,category,title,body,images,tagged_seller,tagged_seller_id,created_at";
+type DiscussionMemberProfile = { displayName: string | null; avatarUrl: string | null };
+async function getDiscussionAuthorProfiles(ownerIds: string[]) {
+  const profiles: Record<string, DiscussionMemberProfile> = {};
+  if (!ownerIds.length) return profiles;
+  if (!supabase) throw new Error("Discussion service unavailable.");
+  const { data, error } = await supabase.rpc("get_sole_room_author_profiles", { p_owner_ids: Array.from(new Set(ownerIds)) });
+  if (error) throw error;
+  for (const row of (data || []) as Array<{ id: string; display_name: string | null; avatar_url: string | null }>) {
+    profiles[row.id] = { displayName: row.display_name, avatarUrl: row.avatar_url };
+  }
+  return profiles;
+}
 type DiscussionRow = { id: string; owner_id: string; author: string; category: string; title: string; body: string; images: string[]; tagged_seller: string | null; tagged_seller_id: string | null; created_at: string };
 function fromRow(row: DiscussionRow): Discussion {
   return { id: Number(row.id), ownerId: row.owner_id, author: row.author === "You" ? "SOLE MARKET PH Member" : row.author, category: row.category, title: row.title, body: row.body, likes: 0, comments: 0, time: "Just now", createdAt: row.created_at, images: row.images || [], taggedSeller: row.tagged_seller || undefined, taggedSellerId: row.tagged_seller_id || undefined };
@@ -49,6 +61,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [legacyNotice, setLegacyNotice] = useState("");
   const loadSequence = useRef(0);
   const [authorProfile, setAuthorProfile] = useState<{ displayName: string; avatarUrl: string | null }>({ displayName: "", avatarUrl: null });
+  const [discussionAuthors, setDiscussionAuthors] = useState<Record<string, DiscussionMemberProfile>>({});
   const [clockNow, setClockNow] = useState(() => Date.now());
   useEffect(() => {
     const timer = window.setInterval(() => setClockNow(Date.now()), 30000);
@@ -61,7 +74,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (request !== loadSequence.current) return;
       if (!auth.user) {
-        setViewerId(null); setPosts([]);
+        setViewerId(null); setPosts([]); setDiscussionAuthors({});
         setFeedError(authError && authError.name !== "AuthSessionMissingError" ? "Could not check your session. Please try again." : "Sign in to view and create discussions.");
         return;
       }
@@ -70,8 +83,12 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       const { data, error } = await supabase.from("sole_room_discussions").select(discussionFields).order("created_at", { ascending: false });
       if (request !== loadSequence.current) return;
       if (error) throw error;
-      setAuthorProfile({ displayName: String(profile?.display_name || auth.user.email?.split("@")[0] || "SOLE MARKET PH Member"), avatarUrl: profile?.avatar_url || null });
-      setPosts((data || []).map(fromRow));
+      const rows = (data || []) as DiscussionRow[];
+      const authorProfiles = await getDiscussionAuthorProfiles(rows.map(row => row.owner_id));
+      if (request !== loadSequence.current) return;
+      setAuthorProfile({ displayName: String(profile?.display_name || "SOLE MARKET PH Member"), avatarUrl: profile?.avatar_url || null });
+      setDiscussionAuthors(authorProfiles);
+      setPosts(rows.map(fromRow));
       setFeedError("");
     } catch {
       if (request === loadSequence.current) setFeedError("Unable to load discussions. Please try again.");
@@ -163,6 +180,13 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && !!viewerId && post.ownerId === viewerId)), [posts, category, viewerId]);
   const unpublishedLegacy = legacyPosts.filter(post => !posts.some(remote => remote.id === post.id));
   const isMine = (post: Discussion) => !!viewerId && post.ownerId === viewerId;
+  function getPostAuthor(post: Discussion) {
+    const profile = post.ownerId ? discussionAuthors[post.ownerId] : undefined;
+    return {
+      name: profile?.displayName || (isMine(post) ? authorProfile.displayName : "") || post.author || "SOLE MARKET PH Member",
+      avatarUrl: profile?.avatarUrl || (isMine(post) ? authorProfile.avatarUrl : null)
+    };
+  }
   async function recoverLegacy(post: Discussion) {
     if (!supabase || legacyBusy) return;
     if (!window.confirm("Publish this discussion saved on this device to the community under your signed-in account?")) return;
@@ -265,6 +289,12 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     const { data, error } = await supabase.from("sole_room_discussions").select(discussionFields).eq("id", item.original_post_id).maybeSingle();
     if (error || !data) { setSharedNotice(error ? "Unable to load this discussion. Please try again." : "The original discussion is no longer available."); return; }
     const original = fromRow(data);
+    if (original.ownerId && !discussionAuthors[original.ownerId]) {
+      try {
+        const profiles = await getDiscussionAuthorProfiles([original.ownerId]);
+        setDiscussionAuthors(current => ({ ...current, ...profiles }));
+      } catch { setSharedNotice("Unable to load the discussion author. Please try again."); return; }
+    }
     setPosts(current => [original, ...current.filter(post => String(post.id) !== String(original.id))]);
     setSelectedShared(null);
     setCategory("All");
@@ -448,16 +478,10 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     });
     return () => { active = false; };
   }, [sellerPreviewId]);
-  async function openAuthorSellerPreview(authorName: string) {
-    setTagPreviewName(null);
-    if (!supabase || !authorName.trim()) return;
-    const { data, error } = await supabase.from("profiles").select("id").ilike("display_name", authorName.trim()).limit(1).maybeSingle();
-    if (error || !data?.id) {
-      setSellerPreview(null);
-      setSellerPreviewId("unavailable");
-      return;
-    }
-    setSellerPreviewId(data.id);
+  function openAuthorSellerPreview(post: Discussion) {
+    const author = getPostAuthor(post);
+    setTagPreviewName(author.name);
+    setSellerPreviewId(post.ownerId || "unavailable");
   }
 
   async function openSellerPreview(post: Discussion) {
@@ -623,8 +647,8 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
           {filtered.map((post) => <article id={"sole-room-post-" + post.id} key={post.id} style={{ background: "#fff", border: "1px solid #dce3ed", borderRadius: 16, padding: 16, boxShadow: "0 3px 12px rgba(15,23,42,.035)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
-                <div style={{ width: 42, height: 42, flex: "0 0 42px", overflow: "hidden", display: "grid", placeItems: "center", borderRadius: "50%", background: "#eaf2ff", color: "#0866e8", fontSize: 17, fontWeight: 850 }}>{isMine(post) && authorProfile.avatarUrl ? <img src={authorProfile.avatarUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (isMine(post) ? (authorProfile.displayName || "Y").slice(0,1) : post.author.slice(0,1)).toUpperCase()}</div>
-                <div style={{ minWidth: 0 }}><button type="button" onClick={() => { const authorName = isMine(post) ? authorProfile.displayName : post.author; if (authorName) void openAuthorSellerPreview(authorName); }} style={{ display: "block", padding: 0, border: 0, background: "transparent", color: "#111827", fontSize: 14, lineHeight: 1.25, fontWeight: 800, textAlign: "left", cursor: "pointer" }}>{isMine(post) ? (authorProfile.displayName || "You") : post.author}</button>
+                <div style={{ position: "relative", width: 42, height: 42, flex: "0 0 42px", overflow: "hidden", display: "grid", placeItems: "center", borderRadius: "50%", background: "#eaf2ff", color: "#0866e8", fontSize: 17, fontWeight: 850 }}>{getPostAuthor(post).name.slice(0,1).toUpperCase()}{getPostAuthor(post).avatarUrl && <img src={getPostAuthor(post).avatarUrl!} alt="" onError={event => { event.currentTarget.style.display = "none"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}</div>
+                <div style={{ minWidth: 0 }}><button type="button" onClick={() => openAuthorSellerPreview(post)} style={{ display: "block", padding: 0, border: 0, background: "transparent", color: "#111827", fontSize: 14, lineHeight: 1.25, fontWeight: 800, textAlign: "left", cursor: "pointer" }}>{getPostAuthor(post).name}</button>
                   <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, marginTop: 5 }}><span style={{ color: "#64748b", fontSize: 11, fontWeight: 650 }}>{formatRelativePostTime(post.createdAt, post.id, clockNow)}</span>
                     {post.category === "Legit Check & Vouching" ? <><span aria-label="Legit Check" style={{ padding: "3px 7px", borderRadius: 999, background: "#f3e8ff", color: "#7e22ce", fontSize: 9, fontWeight: 900, letterSpacing: ".02em" }}>⌕ LEGIT CHECK</span><span aria-label="Vouching" style={{ padding: "3px 7px", borderRadius: 999, background: "#fef3c7", color: "#92400e", fontSize: 9, fontWeight: 900, letterSpacing: ".02em" }}>✓ VOUCHING</span></> : <span style={{ padding: "3px 7px", borderRadius: 999, background: post.category === "Market Updates" ? "#dcfce7" : "#eaf2ff", color: post.category === "Market Updates" ? "#166534" : "#075ce5", fontSize: 9, fontWeight: 850 }}>{post.category.toUpperCase()}</span>}
                   </div>
