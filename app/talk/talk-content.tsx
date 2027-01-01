@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 import AccountMenu from "@/app/account-menu";
 import WebRTCCallModal from "@/app/components/webrtc-call-modal";
 
-type Seller = { id: string; display_name: string | null; avatar_url: string | null; location: string | null };
+type Seller = { id: string; display_name: string | null; avatar_url: string | null; location: string | null; verified: boolean };
 type Conversation = { id: string; participant_one: string; participant_two: string; updated_at: string };
 type Message = { id: string; conversation_id: string; sender_id: string; recipient_id: string; body: string; created_at: string; read_at: string | null };
 type SharedPost = { title: string; body: string; category: string };
@@ -23,6 +23,7 @@ export default function TalkContent() {
   }, [params]);
   const [userId, setUserId] = useState<string | null>(null);
   const [sellers, setSellers] = useState<Seller[]>([]);
+  const [chatPeople, setChatPeople] = useState<Seller[]>([]);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [messages, setMessages] = useState<Message[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -40,7 +41,7 @@ export default function TalkContent() {
   const load = useCallback(async (uid: string) => {
     if (!supabase) return;
     const [{ data: people, error: peopleError }, { data: chats, error: chatError }, { data: inbox, error: messageError }, { data: profile }] = await Promise.all([
-      supabase.rpc("list_bulk_chat_sellers"),
+      supabase.rpc("list_sole_talk_people"),
       supabase.from("bulk_chat_conversations").select("*").or("participant_one.eq." + uid + ",participant_two.eq." + uid).order("updated_at", { ascending: false }),
       supabase.from("bulk_chat_messages").select("*").or("sender_id.eq." + uid + ",recipient_id.eq." + uid).order("created_at", { ascending: true }).limit(500),
       supabase.from("profiles").select("location").eq("id", uid).maybeSingle()
@@ -48,7 +49,11 @@ export default function TalkContent() {
     if (peopleError) setError(peopleError.message);
     if (chatError) setError(chatError.message);
     if (messageError) setError(messageError.message);
-    setSellers(((people || []) as Seller[]).filter(person => person.id !== uid));
+    if (!peopleError) {
+      const members = ((people || []) as Seller[]).filter(person => person.id !== uid);
+      setChatPeople(members);
+      setSellers(members.filter(person => person.verified));
+    }
     setMyLocation(typeof profile?.location === "string" ? profile.location : null);
     setConversations((chats || []) as Conversation[]);
     setMessages((inbox || []) as Message[]);
@@ -57,14 +62,9 @@ export default function TalkContent() {
   const openChat = useCallback(async (sellerId: string) => {
     if (!supabase || !userId || sellerId === userId) return;
     setBusy(true); setError("");
-    const pair = [userId, sellerId].sort();
-    let { data, error: findError } = await supabase.from("bulk_chat_conversations").select("*").eq("participant_one", pair[0]).eq("participant_two", pair[1]).maybeSingle();
-    if (!data && !findError) {
-      const created = await supabase.from("bulk_chat_conversations").insert({ participant_one: pair[0], participant_two: pair[1] }).select("*").single();
-      data = created.data; findError = created.error;
-    }
-    if (findError) setError(findError.message);
-    if (data) { setActiveId(data.id); await load(userId); }
+    const { data: conversationId, error: startError } = await supabase.rpc("start_sole_talk_conversation", { p_seller_id: sellerId });
+    if (startError) setError(startError.message);
+    if (conversationId) { setActiveId(conversationId); await load(userId); }
     setBusy(false);
   }, [userId, load]);
 
@@ -83,10 +83,18 @@ export default function TalkContent() {
     return () => { active = false; };
   }, [load]);
 
+  const requestedSellerAvailable = !!requestedSeller && sellers.some(s => s.id === requestedSeller);
   useEffect(() => {
-    if (!requestedSeller || !userId || !sellers.some(s => s.id === requestedSeller)) return;
+    if (!requestedSeller || !userId || !requestedSellerAvailable) return;
     void openChat(requestedSeller);
-  }, [requestedSeller, userId, sellers, openChat]);
+  }, [requestedSeller, userId, requestedSellerAvailable, openChat]);
+  useEffect(() => {
+    if (!userId) return;
+    const refresh = () => { if (document.visibilityState === "visible") void load(userId); };
+    const timer = window.setInterval(refresh, 20000);
+    window.addEventListener("focus", refresh);
+    return () => { window.clearInterval(timer); window.removeEventListener("focus", refresh); };
+  }, [userId, load]);
 
   useEffect(() => {
     if (!userId || !supabase) return;
@@ -149,7 +157,7 @@ export default function TalkContent() {
   });
   const activeConversation = conversations.find(item => item.id === activeId);
   const activePeerId = activeConversation ? (activeConversation.participant_one === userId ? activeConversation.participant_two : activeConversation.participant_one) : "";
-  const activeSeller = sellers.find(person => person.id === activePeerId);
+  const activeSeller = chatPeople.find(person => person.id === activePeerId);
   const activeMessages = messages.filter(message => message.conversation_id === activeId);
 
 
@@ -167,6 +175,15 @@ export default function TalkContent() {
       <section style={{ position:"relative", overflow:"hidden", textAlign:"center", marginBottom:16, padding:"25px 16px 20px", borderRadius:20, background:"radial-gradient(circle at 85% 10%,rgba(0,119,255,.35),transparent 30%),linear-gradient(125deg,#050b18,#0b1c35 58%,#020611)", color:"#fff" }}><div style={{fontSize:30}}>☏</div><h1 style={{margin:"5px 0",fontSize:"clamp(30px,7vw,44px)",fontWeight:950}}>SOLE <span style={{color:"#1685ff"}}>TALK</span></h1><p style={{margin:0,color:"#dbeafe",fontSize:14}}>Chat, negotiate, and deal safely with verified sellers.</p><div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",gap:6,marginTop:15}}>{["🛡 Verified Sellers","🟢 Online Now","⚡ Fast Response","🔒 Secure Chat"].map(label=><span key={label} style={{padding:"7px 10px",borderRadius:999,background:"rgba(255,255,255,.1)",fontSize:10,fontWeight:800}}>{label}</span>)}</div></section>
       {error && <p role="alert" style={{ padding: 12, borderRadius: 10, background: "#fff1f2", color: "#be123c", fontSize: 13 }}>{error}</p>}
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 14 }}>
+        {conversations.length > 0 && <section aria-label="Your conversations" style={{ display: "grid", gap: 8, background: "#fff", border: "1px solid #dce3ed", borderRadius: 18, padding: 14 }}>
+          <strong style={{ fontSize: 14, color: "#111827" }}>Your conversations</strong>
+          {conversations.map(conversation => {
+            const peerId = conversation.participant_one === userId ? conversation.participant_two : conversation.participant_one;
+            const peer = chatPeople.find(person => person.id === peerId);
+            if (!peer) return null;
+            return <button key={conversation.id} type="button" onClick={() => setActiveId(conversation.id)} style={{ display: "flex", alignItems: "center", gap: 10, textAlign: "left", padding: 10, border: "1px solid #e2e8f0", borderRadius: 12, background: activeId === conversation.id ? "#eaf2ff" : "#fff", color: "#111827", cursor: "pointer" }}><span style={{ width: 36, height: 36, borderRadius: "50%", display: "grid", placeItems: "center", background: "#eaf2ff", color: "#0866e8", overflow: "hidden", fontWeight: 850 }}>{peer.avatar_url ? <img src={peer.avatar_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (peer.display_name || "M").slice(0,1).toUpperCase()}</span><strong style={{ flex: 1, overflowWrap: "anywhere" }}>{peer.display_name || "Member"}{peer.verified && <span aria-label="Verified seller" style={{ color: "#0866e8" }}> ✓</span>}</strong><span style={{ color: "#0866e8", fontSize: 18 }}>☏</span></button>;
+          })}
+        </section>}
         <section style={{ width: "100%", minWidth: 0, boxSizing: "border-box", overflow: "hidden", background: "#fff", border: "1px solid #dce3ed", borderRadius: 18, padding: 14 }}>
           <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search verified seller..." aria-label="Search verified sellers" style={{ width: "100%", boxSizing: "border-box", padding: "14px 15px", border: "1px solid #d5dce7", borderRadius: 13, fontSize: 15, outlineColor: "#0866e8" }} />
           <div style={{display:"grid",gridTemplateColumns:"1.15fr .85fr",gap:8,margin:"12px 0"}}><button type="button" onClick={()=>setSellerFilter("verified")} style={{minWidth:0,padding:"12px 8px",border:"1px solid "+(sellerFilter==="verified"?"#0866e8":"#dce3ed"),borderRadius:999,background:sellerFilter==="verified"?"#0866e8":"#fff",color:sellerFilter==="verified"?"#fff":"#334155",fontSize:13,fontWeight:850}}>✓ Verified Sellers ({sellers.length})</button><button type="button" onClick={()=>setSellerFilter("nearby")} style={{minWidth:0,padding:"12px 8px",border:"1px solid "+(sellerFilter==="nearby"?"#0866e8":"#dce3ed"),borderRadius:999,background:sellerFilter==="nearby"?"#0866e8":"#fff",color:sellerFilter==="nearby"?"#fff":"#334155",fontSize:13,fontWeight:850}}>📍 Near Me</button></div><p style={{margin:"-2px 2px 12px",fontSize:11,color:"#64748b"}}>{sellerFilter==="nearby"?(myLocationKey?("Showing verified sellers in "+myLocation+"."):"Add your city or municipality to your profile to use Near Me."):"Online status updates automatically when a seller is active."}</p>
@@ -183,7 +200,7 @@ export default function TalkContent() {
           {activeId && activeSeller ? <>
             <header style={{ display: "flex", alignItems: "center", gap: 10, padding: 13, borderBottom: "1px solid #e7ebf1" }}>
               <span style={{ width: 42, height: 42, borderRadius: "50%", overflow: "hidden", background: "#eaf2ff", display: "grid", placeItems: "center", color: "#0866e8", fontWeight: 900 }}>{activeSeller.avatar_url ? <img src={activeSeller.avatar_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (activeSeller.display_name || "S").slice(0,1).toUpperCase()}</span>
-              <div style={{ minWidth: 0, flex: 1 }}><strong>{activeSeller.display_name || "Verified Seller"} <span style={{ color: "#0866e8" }}>✓</span></strong><small style={{ display: "block", color: "#64748b", fontSize: 11 }}>{activeSeller.location || "Location not added"}</small></div>
+              <div style={{ minWidth: 0, flex: 1 }}><strong>{activeSeller.display_name || "Member"} {activeSeller.verified && <span aria-label="Verified seller" style={{ color: "#0866e8" }}>✓</span>}</strong><small style={{ display: "block", color: "#64748b", fontSize: 11 }}>{activeSeller.verified ? activeSeller.location || "Location not added" : "Community member"}</small></div>
               <button type="button" onClick={() => setVideoCallOpen(true)} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "9px 12px", border: 0, borderRadius: 10, background: "#0866e8", color: "#fff", fontSize: 12, fontWeight: 850, whiteSpace: "nowrap", cursor: "pointer" }}>▣ Video Call</button>
               <button type="button" onClick={() => setActiveId(null)} style={{ border: 0, background: "#f1f5f9", borderRadius: 20, width: 34, height: 34, fontSize: 19 }}>×</button>
             </header>

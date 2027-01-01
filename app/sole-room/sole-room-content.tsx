@@ -625,10 +625,10 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         return;
       }
 
-      const { data: people, error: peopleError } = await supabase.rpc("list_bulk_chat_sellers");
+      const { data: people, error: peopleError } = await supabase.rpc("list_sole_talk_people");
       if (peopleError) throw new Error("Hindi ma-load ang verified seller directory. Pakisubukan ulit.");
 
-      const availableSellers = (people || []) as Array<{ id: string; display_name: string | null; location?: string | null }>;
+      const availableSellers = ((people || []) as Array<{ id: string; display_name: string | null; location?: string | null; verified: boolean }>).filter(item => item.verified);
       let seller = availableSellers.find(item => !!post.taggedSellerId && item.id === post.taggedSellerId)
         || (!post.taggedSellerId ? availableSellers.find(item => !!taggedName && (item.display_name || "").trim().replace(/^@/, "").toLowerCase() === taggedName.toLowerCase()) : undefined);
 
@@ -653,19 +653,14 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       }
       if (uid === seller.id) throw new Error("Sarili mong account ito.");
 
-      const pair = [uid, seller.id].sort();
-      let { data: conversation, error: conversationError } = await supabase.from("bulk_chat_conversations").select("*").eq("participant_one", pair[0]).eq("participant_two", pair[1]).maybeSingle();
-      if (!conversation && !conversationError) {
-        const created = await supabase.from("bulk_chat_conversations").insert({ participant_one: pair[0], participant_two: pair[1] }).select("*").single();
-        conversation = created.data; conversationError = created.error;
-      }
-      if (conversationError || !conversation) throw new Error(conversationError?.message || "Hindi mabuksan ang conversation.");
+      const { data: conversationId, error: conversationError } = await supabase.rpc("start_sole_talk_conversation", { p_seller_id: seller.id });
+      if (conversationError || !conversationId) throw new Error(conversationError?.message || "Hindi mabuksan ang conversation.");
 
-      const { data: history, error: historyError } = await supabase.from("bulk_chat_messages").select("*").eq("conversation_id", conversation.id).order("created_at", { ascending: true }).limit(500);
+      const { data: history, error: historyError } = await supabase.from("bulk_chat_messages").select("*").eq("conversation_id", conversationId).order("created_at", { ascending: true }).limit(500);
       if (historyError) throw new Error(historyError.message);
       setMiniChatUserId(uid);
       setMiniChatMessages((history || []) as Array<{ id: string; conversation_id: string; sender_id: string; recipient_id: string; body: string; created_at: string }>);
-      setMiniChat({ sellerId: seller.id, sellerName: seller.display_name || taggedName || "Verified Seller", sellerLocation: seller.location || null, conversationId: conversation.id });
+      setMiniChat({ sellerId: seller.id, sellerName: seller.display_name || taggedName || "Verified Seller", sellerLocation: seller.location || null, conversationId: conversationId });
     } catch (error) {
       setMiniChatError(error instanceof Error ? error.message : "Hindi mabuksan ang chat. Pakisubukan ulit.");
     } finally {
