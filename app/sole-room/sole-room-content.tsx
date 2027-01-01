@@ -29,6 +29,9 @@ function formatRelativePostTime(createdAt: string | undefined, fallbackId: numbe
 const initialDiscussions: Discussion[] = [];
 const discussionFields = "id,owner_id,author,category,title,body,images,tagged_seller,tagged_seller_id,created_at";
 type DiscussionMemberProfile = { displayName: string | null; avatarUrl: string | null };
+type RoomComment = { id: string; post_id: string; author_id: string; body: string; created_at: string };
+type CommentSummary = { post_id: string; comment_count: number; unread_count: number; latest_unread_at: string | null };
+const commentFields = "id,post_id,author_id,body,created_at";
 async function getDiscussionAuthorProfiles(ownerIds: string[]) {
   const profiles: Record<string, DiscussionMemberProfile> = {};
   if (!ownerIds.length) return profiles;
@@ -87,7 +90,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
       const authorProfiles = await getDiscussionAuthorProfiles(rows.map(row => row.owner_id));
       if (request !== loadSequence.current) return;
       setAuthorProfile({ displayName: String(profile?.display_name || "SOLE MARKET PH Member"), avatarUrl: profile?.avatar_url || null });
-      setDiscussionAuthors(authorProfiles);
+      setDiscussionAuthors(current => ({ ...current, ...authorProfiles }));
       setPosts(rows.map(fromRow));
       setFeedError("");
     } catch {
@@ -138,8 +141,19 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
   const [liked, setLiked] = useState<number[]>([]);
   const [openComments, setOpenComments] = useState<number | null>(null);
-  const [commentThreads, setCommentThreads] = useState<Record<number, string[]>>({});
+  const [commentThreads, setCommentThreads] = useState<Record<number, RoomComment[]>>({});
   const [commentDrafts, setCommentDrafts] = useState<Record<number, string>>({});
+  const [commentSummaries, setCommentSummaries] = useState<Record<number, CommentSummary>>({});
+  const [commentSummaryError, setCommentSummaryError] = useState("");
+  const [commentLoading, setCommentLoading] = useState(false);
+  const [commentBusy, setCommentBusy] = useState<number | null>(null);
+  const [commentErrors, setCommentErrors] = useState<Record<number, string>>({});
+  const [commentHighlights, setCommentHighlights] = useState<Record<number, string[]>>({});
+  const [commentLimits, setCommentLimits] = useState<Record<number, number>>({});
+  const summarySequence = useRef(0);
+  const commentSequence = useRef(0);
+  const activeCommentRef = useRef<number | null>(null);
+  const sendCommentLock = useRef(false);
   const [sellerPreviewId, setSellerPreviewId] = useState<string | null>(null);
   const [sellerPreview, setSellerPreview] = useState<{ seller: { display_name: string; avatar_url?: string | null; location?: string | null; bio?: string | null }; products?: Array<{ id: string }> } | null>(null);
   const [sellerPreviewLoading, setSellerPreviewLoading] = useState(false);
@@ -178,6 +192,117 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", handleKeyDown); };
   }, [photoViewer]);
   const filtered = useMemo(() => posts.filter((post) => category === "All" || (category === "My Posts" && !!viewerId && post.ownerId === viewerId)), [posts, category, viewerId]);
+  const postIdsKey = posts.map(post => String(post.id)).join("|");
+  const unreadCount = Object.values(commentSummaries).reduce((total, summary) => total + Number(summary.unread_count || 0), 0);
+  const activeCommentPost = filtered.find(post => post.id === openComments);
+  const activeCommentId = activeCommentPost?.id ?? null;
+  const activeCommentOwner = activeCommentPost?.ownerId;
+  const activeCommentLimit = activeCommentId === null ? 50 : (commentLimits[activeCommentId] || 50);
+
+  const refreshCommentSummary = useCallback(async () => {
+    const request = ++summarySequence.current;
+    if (!supabase || !viewerId || !postIdsKey) {
+      setCommentSummaries({}); setCommentSummaryError(""); return;
+    }
+    try {
+      const { data, error } = await supabase.rpc("get_sole_room_comment_summary", { p_post_ids: postIdsKey.split("|") });
+      if (request !== summarySequence.current) return;
+      if (error) throw error;
+      const summaries: Record<number, CommentSummary> = {};
+      for (const row of (data || []) as CommentSummary[]) summaries[Number(row.post_id)] = { ...row, comment_count: Number(row.comment_count), unread_count: Number(row.unread_count) };
+      setCommentSummaries(summaries);
+      setCommentSummaryError("");
+    } catch {
+      if (request === summarySequence.current) setCommentSummaryError("Unable to refresh comment notifications.");
+    }
+  }, [postIdsKey, viewerId]);
+
+  useEffect(() => {
+    setCommentSummaries({});
+    setCommentThreads({});
+    setCommentHighlights({});
+    setCommentDrafts({});
+  }, [viewerId]);
+  useEffect(() => {
+    void refreshCommentSummary();
+    const refresh = () => { if (document.visibilityState === "visible") void refreshCommentSummary(); };
+    window.addEventListener("focus", refresh);
+    const timer = window.setInterval(refresh, 10000);
+    return () => { ++summarySequence.current; window.removeEventListener("focus", refresh); window.clearInterval(timer); };
+  }, [refreshCommentSummary]);
+
+  const loadCommentThread = useCallback(async (postId: number, ownerId: string | undefined, limit: number, initial = false) => {
+    if (!supabase || !viewerId || activeCommentRef.current !== postId) return;
+    const request = ++commentSequence.current;
+    const client = supabase;
+    if (initial) setCommentLoading(true);
+    try {
+      const { data, error } = await client.from("sole_room_comments").select(commentFields).eq("post_id", String(postId)).order("created_at", { ascending: false }).order("id", { ascending: false }).limit(limit);
+      if (request !== commentSequence.current || activeCommentRef.current !== postId) return;
+      if (error) throw error;
+      const rows = (data || []) as RoomComment[];
+      const profiles = await getDiscussionAuthorProfiles(rows.map(row => row.author_id));
+      if (request !== commentSequence.current || activeCommentRef.current !== postId) return;
+      setDiscussionAuthors(current => ({ ...current, ...profiles }));
+      setCommentThreads(current => ({ ...current, [postId]: rows }));
+      setCommentErrors(current => ({ ...current, [postId]: "" }));
+      if (ownerId === viewerId && document.visibilityState === "visible") {
+        const incomingIds = rows.filter(row => row.author_id !== viewerId).map(row => row.id);
+        const unreadIds: string[] = [];
+        for (let offset = 0; offset < incomingIds.length; offset += 50) {
+          const batch = incomingIds.slice(offset, offset + 50);
+          const { data: receipts, error: readError } = await client.from("sole_room_comment_reads").select("comment_id").in("comment_id", batch);
+          if (request !== commentSequence.current || activeCommentRef.current !== postId || document.visibilityState !== "visible") return;
+          if (readError) throw readError;
+          const read = new Set((receipts || []).map((row: { comment_id: string }) => row.comment_id));
+          unreadIds.push(...batch.filter(id => !read.has(id)));
+        }
+        if (unreadIds.length && activeCommentRef.current === postId && document.visibilityState === "visible") {
+          const { error: receiptError } = await client.from("sole_room_comment_reads").upsert(unreadIds.map(comment_id => ({ comment_id })), { onConflict: "comment_id", ignoreDuplicates: true });
+          if (receiptError) throw receiptError;
+          if (request === commentSequence.current && activeCommentRef.current === postId) setCommentHighlights(current => ({ ...current, [postId]: Array.from(new Set([...(current[postId] || []), ...unreadIds])) }));
+          void refreshCommentSummary();
+        }
+      }
+    } catch { if (request === commentSequence.current) setCommentErrors(current => ({ ...current, [postId]: "Unable to load comments or update their read status. Please retry." })); }
+    finally { if (request === commentSequence.current) setCommentLoading(false); }
+  }, [viewerId, refreshCommentSummary]);
+
+  useEffect(() => {
+    activeCommentRef.current = activeCommentId;
+    if (activeCommentId === null) { setCommentLoading(false); return; }
+    void loadCommentThread(activeCommentId, activeCommentOwner, activeCommentLimit, true);
+    const refresh = () => { if (document.visibilityState === "visible") void loadCommentThread(activeCommentId, activeCommentOwner, activeCommentLimit); };
+    window.addEventListener("focus", refresh);
+    const timer = window.setInterval(refresh, 10000);
+    return () => { ++commentSequence.current; activeCommentRef.current = null; window.removeEventListener("focus", refresh); window.clearInterval(timer); };
+  }, [activeCommentId, activeCommentOwner, activeCommentLimit, loadCommentThread]);
+
+  function showDiscussionComments(postId: number, scroll = false) {
+    if (openComments !== postId) setCommentHighlights(current => ({ ...current, [postId]: [] }));
+    setOpenComments(postId);
+    if (scroll) window.setTimeout(() => document.getElementById("sole-room-comments-" + postId)?.scrollIntoView({ behavior: "smooth", block: "start" }), 160);
+  }
+  function openMyPosts() {
+    setCategory("My Posts");
+    const newest = posts.filter(post => post.ownerId === viewerId && Number(commentSummaries[post.id]?.unread_count || 0) > 0)
+      .sort((a, b) => String(commentSummaries[b.id]?.latest_unread_at || "").localeCompare(String(commentSummaries[a.id]?.latest_unread_at || "")))[0];
+    if (newest) showDiscussionComments(newest.id, true);
+  }
+  async function sendDiscussionComment(post: Discussion) {
+    const value = (commentDrafts[post.id] || "").trim();
+    if (!supabase || !viewerId || !value || sendCommentLock.current) return;
+    sendCommentLock.current = true; setCommentBusy(post.id);
+    setCommentErrors(current => ({ ...current, [post.id]: "" }));
+    try {
+      const { error } = await supabase.from("sole_room_comments").insert({ post_id: String(post.id), body: value });
+      if (error) throw error;
+      setCommentDrafts(current => ({ ...current, [post.id]: current[post.id]?.trim() === value ? "" : current[post.id] }));
+      void refreshCommentSummary();
+      if (activeCommentRef.current === post.id) await loadCommentThread(post.id, post.ownerId, commentLimits[post.id] || 50);
+    } catch { setCommentErrors(current => ({ ...current, [post.id]: "Unable to send comment. Your message is still here; please try again." })); }
+    finally { sendCommentLock.current = false; setCommentBusy(null); }
+  }
   const unpublishedLegacy = legacyPosts.filter(post => !posts.some(remote => remote.id === post.id));
   const isMine = (post: Discussion) => !!viewerId && post.ownerId === viewerId;
   function getPostAuthor(post: Discussion) {
@@ -240,6 +365,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
     removeLegacyPost(post.id);
     setLiked(current => current.filter(id => id !== post.id));
     setCommentThreads(current => { const next = { ...current }; delete next[post.id]; return next; });
+    setCommentSummaries(current => { const next = { ...current }; delete next[post.id]; return next; });
     setOpenComments(current => current === post.id ? null : current);
     void loadDiscussions();
   }
@@ -572,7 +698,7 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
         </section>
         <div className="sole-room-tabs" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10, padding: "18px 0 12px" }}>
           <button onClick={() => setCategory("All")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "All" ? "#eaf2ff" : "#fff", color: category === "All" ? "#075ce5" : "#334155", fontWeight: 800 }}>All Discussions</button>
-          <button onClick={() => setCategory("My Posts")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "My Posts" ? "#eaf2ff" : "#fff", color: category === "My Posts" ? "#075ce5" : "#334155", fontWeight: 800 }}>My Posts</button>
+          <button onClick={openMyPosts} aria-label={unreadCount > 0 ? "My Posts, " + unreadCount + " unread comments" : "My Posts"} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "My Posts" ? "#eaf2ff" : "#fff", color: category === "My Posts" ? "#075ce5" : "#334155", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>My Posts{unreadCount > 0 && <span style={{ minWidth: 22, height: 22, padding: "0 5px", borderRadius: 999, background: "#e11327", color: "#fff", fontSize: 11, fontWeight: 900, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{unreadCount > 99 ? "99+" : unreadCount}</span>}</button>
           <button onClick={() => setCategory("Shared with Me")} style={{ minWidth: 0, padding: "13px 10px", border: "1px solid #dce3ed", borderRadius: 999, background: category === "Shared with Me" ? "#eaf2ff" : "#fff", color: category === "Shared with Me" ? "#075ce5" : "#334155", fontWeight: 800 }}>Shared with Me</button>
           <button type="button" onClick={() => setSoleTalkOpen(true)} aria-label="Open Sole Talk popup" style={{ minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: "13px 10px", border: "1px solid #c7d9fb", borderRadius: 999, background: "#0866e8", color: "#fff", fontWeight: 850, textAlign: "center", cursor: "pointer" }}>☏ Sole Talk</button>
         </div>
@@ -664,22 +790,36 @@ export default function SoleRoomContent({ embedded = false }: { embedded?: boole
             </div>
             {!!post.title?.trim() && <h2 style={{ margin: "12px 0 5px", fontSize: 17, lineHeight: 1.3 }}>{post.title}</h2>}
             <p style={{ margin: post.title?.trim() ? 0 : "12px 0 0", color: "#475569", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{post.body}</p>{post.taggedSeller && <button type="button" onClick={() => openSellerPreview(post)} style={{ display: "inline-flex", alignItems: "center", margin: "8px 0 0", padding: 0, border: 0, background: "transparent", color: "#1d4ed8", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>@{post.taggedSeller}</button>}{post.images?.length ? <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(post.images.length, 2)}, minmax(0,1fr))`, gap: 7, marginTop: 12 }}>{post.images.map((url, index) => <button key={url + index} type="button" onClick={() => setPhotoViewer({ images: post.images || [], index, title: post.title || "Discussion photo" })} aria-label={`View discussion photo ${index + 1} full screen`} style={{ display: "block", minWidth: 0, padding: 0, border: 0, borderRadius: 10, background: "transparent", cursor: "zoom-in", overflow: "hidden" }}><img src={url} alt={`Discussion attachment ${index + 1}`} loading="lazy" style={{ display: "block", width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0" }} /></button>)}</div> : null}
+            {isMine(post) && Number(commentSummaries[post.id]?.unread_count || 0) > 0 && <button type="button" onClick={() => showDiscussionComments(post.id, true)} style={{ display: "block", width: "fit-content", marginTop: 10, padding: "5px 9px", border: 0, borderRadius: 999, color: "#075ce5", background: "#dbeafe", fontSize: 12, fontWeight: 850, cursor: "pointer" }}>{commentSummaries[post.id].unread_count} new comment{commentSummaries[post.id].unread_count === 1 ? "" : "s"}</button>}
             <div className="sole-room-post-actions" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0,1fr))", alignItems: "center", gap: 4, marginTop: 14, borderTop: "1px solid #eef1f5", paddingTop: 11 }}>
               <button type="button" aria-label="Like" aria-pressed={liked.includes(post.id)} onClick={() => setLiked((current) => current.includes(post.id) ? current.filter((id) => id !== post.id) : [...current, post.id])} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#ef3340", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 25, lineHeight: 1 }}>♡</span><span style={{ color: "#334155" }}>{post.likes + (liked.includes(post.id) ? 1 : 0)}</span></button>
-              <button type="button" aria-label="Comments" aria-expanded={openComments === post.id} onClick={() => setOpenComments((current) => current === post.id ? null : post.id)} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#1677ee", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 24, lineHeight: 1 }}>◯</span><span style={{ color: "#334155" }}>{(post.comments || 0) + (commentThreads[post.id]?.length || 0)}</span></button>
+              <button type="button" aria-label="Comments" aria-expanded={openComments === post.id} onClick={() => { if (openComments === post.id) setOpenComments(null); else showDiscussionComments(post.id); }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 5, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#1677ee", fontSize: 14, lineHeight: 1.2, fontWeight: 800, cursor: "pointer" }}><span style={{ fontSize: 24, lineHeight: 1 }}>◯</span><span style={{ color: "#334155" }}>{commentSummaries[post.id]?.comment_count ?? commentThreads[post.id]?.length ?? 0}</span></button>
               <button type="button" aria-label="Share" onClick={() => { void openShareDialog(post); }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 4, border: 0, borderRadius: 9, padding: "9px 3px", background: "transparent", color: "#16a34a", fontSize: 23, lineHeight: 1, fontWeight: 850, cursor: "pointer" }}>↗</button>
               <button type="button" aria-label="Talk" onClick={() => { void openMiniChat(post); }} style={{ minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center", border: 0, borderRadius: 12, padding: "9px 3px", background: "#f3e8ff", color: "#7e22ce", fontSize: 23, lineHeight: 1, fontWeight: 850, cursor: "pointer" }}><svg width="25" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
             </div>
-            {openComments === post.id && <section style={{ marginTop: 8, paddingTop: 12, borderTop: "1px solid #eef1f5", display: "grid", gap: 10 }}>
-              {(commentThreads[post.id] || []).map((comment, index) => <p key={post.id + "-" + index} style={{ margin: 0, padding: "9px 11px", borderRadius: 10, background: "#f3f6fa", color: "#334155", fontSize: 13, lineHeight: 1.4 }}><strong style={{ color: "#111827" }}>You</strong><br />{comment}</p>)}
-              <form onSubmit={(event) => { event.preventDefault(); const value = (commentDrafts[post.id] || "").trim(); if (!value) return; setCommentThreads((current) => ({ ...current, [post.id]: [...(current[post.id] || []), value] })); setCommentDrafts((current) => ({ ...current, [post.id]: "" })); }} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            {openComments === post.id && <section id={"sole-room-comments-" + post.id} aria-label="Discussion comments" style={{ marginTop: 8, paddingTop: 12, borderTop: "1px solid #eef1f5", display: "grid", gap: 10, scrollMarginTop: 100 }}>
+              {commentLoading && !(commentThreads[post.id]?.length) && <small style={{ color: "#64748b" }}>Loading comments...</small>}
+              {!commentLoading && !commentErrors[post.id] && (commentThreads[post.id]?.length || 0) === 0 && <small style={{ color: "#64748b" }}>No comments yet.</small>}
+              {(commentThreads[post.id] || []).map(comment => {
+                const profile = discussionAuthors[comment.author_id];
+                const name = profile?.displayName || (comment.author_id === viewerId ? authorProfile.displayName : "") || "SOLE MARKET PH Member";
+                const avatar = profile?.avatarUrl || (comment.author_id === viewerId ? authorProfile.avatarUrl : null);
+                const isNew = commentHighlights[post.id]?.includes(comment.id);
+                return <article key={comment.id} style={{ margin: 0, padding: "10px 11px", borderRadius: 10, background: isNew ? "#eaf2ff" : "#f3f6fa", border: isNew ? "1px solid #bfdbfe" : "1px solid transparent", color: "#334155", fontSize: 13, lineHeight: 1.4, display: "flex", alignItems: "flex-start", gap: 9 }}>
+                  <div style={{ position: "relative", flex: "0 0 32px", height: 32, borderRadius: "50%", overflow: "hidden", display: "grid", placeItems: "center", background: "#dbeafe", color: "#0866e8", fontWeight: 850 }}>{name.slice(0,1).toUpperCase()}{avatar && <img src={avatar} alt="" onError={event => { event.currentTarget.style.display = "none"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}</div>
+                  <div style={{ minWidth: 0, flex: 1 }}><div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}><button type="button" onClick={() => { setTagPreviewName(name); setSellerPreviewId(comment.author_id); }} style={{ padding: 0, border: 0, background: "transparent", color: "#111827", fontWeight: 850, textAlign: "left" }}>{name}</button><span style={{ color: "#64748b", fontSize: 11 }}>{formatRelativePostTime(comment.created_at, 0, clockNow)}</span>{isNew && <span style={{ color: "#075ce5", fontSize: 10, fontWeight: 850 }}>New</span>}</div><p style={{ margin: "4px 0 0", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{comment.body}</p></div>
+                </article>;
+              })}
+              {(commentSummaries[post.id]?.comment_count || 0) > (commentThreads[post.id]?.length || 0) && (commentLimits[post.id] || 50) < 1000 && <button type="button" disabled={commentLoading} onClick={() => setCommentLimits(current => ({ ...current, [post.id]: Math.min(1000, (current[post.id] || 50) + 50) }))} style={{ padding: 9, border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Load older comments</button>}
+              {commentErrors[post.id] && <p role="status" style={{ margin: 0, color: "#b91c1c", fontSize: 12 }}>{commentErrors[post.id]} <button type="button" onClick={() => void loadCommentThread(post.id, post.ownerId, commentLimits[post.id] || 50, true)} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button></p>}
+              <form onSubmit={(event) => { event.preventDefault(); void sendDiscussionComment(post); }} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <input aria-label="Write a comment" value={commentDrafts[post.id] || ""} onChange={(event) => setCommentDrafts((current) => ({ ...current, [post.id]: event.target.value }))} placeholder="Write a comment..." maxLength={500} style={{ minWidth: 0, flex: 1, padding: "11px 12px", border: "1px solid #cbd5e1", borderRadius: 10, background: "#fff", color: "#111827", fontSize: 13 }} />
-                <button type="submit" disabled={!(commentDrafts[post.id] || "").trim()} style={{ flex: "0 0 auto", border: 0, borderRadius: 10, padding: "11px 14px", background: "#0866e8", color: "#fff", fontSize: 13, fontWeight: 800, opacity: (commentDrafts[post.id] || "").trim() ? 1 : .5 }}>Send</button>
+                <button type="submit" disabled={!viewerId || !(commentDrafts[post.id] || "").trim() || commentBusy !== null} style={{ flex: "0 0 auto", border: 0, borderRadius: 10, padding: "11px 14px", background: "#0866e8", color: "#fff", fontSize: 13, fontWeight: 800, opacity: viewerId && (commentDrafts[post.id] || "").trim() && commentBusy === null ? 1 : .5 }}>{commentBusy === post.id ? "Sending..." : "Send"}</button>
               </form>
-              <small style={{ color: "#94a3b8", fontSize: 11 }}>Comments are saved on this device for now.</small>
             </section>}
           </article>)}
         </div> }
+        {category !== "Shared with Me" && commentSummaryError && <p role="status" style={{ textAlign: "center", color: "#64748b", fontSize: 12 }}>{commentSummaryError} <button type="button" onClick={() => void refreshCommentSummary()} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button></p>}
         {category !== "Shared with Me" && !postsLoaded && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>Loading discussions...</p>}
         {category !== "Shared with Me" && feedError && <div role="status" style={{ padding: 20, textAlign: "center", color: "#64748b" }}>{feedError} <button type="button" onClick={() => void loadDiscussions()} style={{ border: 0, background: "transparent", color: "#0866e8", fontWeight: 800 }}>Retry</button>{!viewerId && <Link href="/login?next=/sole-room" style={{ color: "#0866e8", fontWeight: 800 }}> Sign in</Link>}</div>}
         {category !== "Shared with Me" && postsLoaded && !feedError && filtered.length === 0 && <p style={{ padding: 24, textAlign: "center", color: "#64748b" }}>{category === "My Posts" ? "You have not published a discussion yet." : "No discussions yet. Be the first to start a discussion!"}</p>}
