@@ -8,6 +8,7 @@ type VoiceRecognitionResultEvent = { results: ArrayLike<ArrayLike<{ transcript: 
 type VoiceRecognitionLike = { lang: string; interimResults: boolean; maxAlternatives: number; onstart: (() => void) | null; onresult: ((event: VoiceRecognitionResultEvent) => void) | null; onerror: (() => void) | null; onend: (() => void) | null; start: () => void; stop: () => void };
 type VoiceRecognitionConstructor = new () => VoiceRecognitionLike;
 import { supabase } from "@/lib/supabase";
+import { SoleTalkMenuButton } from "@/app/components/sole-talk-menu";
 import WebRTCCallModal from "@/app/components/webrtc-call-modal";
 
 type BulkPost = {
@@ -684,6 +685,7 @@ export default function BulkOrdersPage() {
                     {sellerMenuProfile.verificationStatus === "verified" && <b className="mobile-seller-approved">✓ VERIFIED SELLER</b>}
                   </section>
                   {userId ? <nav>
+                    <SoleTalkMenuButton onOpen={() => setShowAccountMenu(false)} />
                     <Link href="/dashboard" onClick={() => setShowAccountMenu(false)}><span>▦</span> Seller Dashboard</Link>
                     <Link href="/my-products" onClick={() => setShowAccountMenu(false)}><span>▤</span> My Products</Link>
                     <Link href="/settings" onClick={() => setShowAccountMenu(false)}><span>◎</span> Seller Profile</Link>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { SoleTalkMenuButton } from "@/app/components/sole-talk-menu";
 
 const items = [
   ["/dashboard", "▦", "Seller Dashboard"],
@@ -87,6 +88,7 @@ export default function AccountMenu() {
               {verificationStatus === "verified" && <b className="mobile-seller-approved" style={{position:"absolute",top:10,right:10,zIndex:2,padding:"3px 7px",fontSize:8,lineHeight:1.1,whiteSpace:"nowrap"}}>✓ VERIFIED SELLER</b>}
             </section>}
             {loggedIn ? <nav>
+              <SoleTalkMenuButton onOpen={close} />
               {menuLinks}
               <div className="mobile-seller-drawer-divider" />
               <Link href="/account-settings" onClick={close}><span>⚙</span> Account Settings</Link>
@@ -94,6 +96,7 @@ export default function AccountMenu() {
             </nav> : <nav>{menuLinks}</nav>}
           </aside>
           <div className="account-menu-panel" role="menu" style={{ position: "absolute", right: 0, top: "calc(100% + 8px)", zIndex: 1100, display: "flex", flexDirection: "column", gap: 2, width: 230, maxWidth: "calc(100vw - 28px)", padding: 7, border: "1px solid #dbe3ef", borderRadius: 13, background: "#fff", boxShadow: "0 12px 30px rgba(15,23,42,.18)" }}>
+            {loggedIn && <SoleTalkMenuButton onOpen={close} />}
             {menuLinks}
             {loggedIn && <><Link href="/account-settings" role="menuitem" onClick={close}>Account Settings</Link><button type="button" role="menuitem" onClick={() => { close(); setShowLogoutConfirm(true); }}>Log Out</button></>}
           </div>
