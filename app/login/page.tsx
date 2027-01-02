@@ -79,6 +79,7 @@ export default function Login() {
   const [acknowledgedPrivacy, setAcknowledgedPrivacy] = useState(signupDraft.acknowledgedPrivacy);
   // Invitation attribution is captured from the link, never from a form input.
   const invitationCode = useRef<string | null>(null);
+  const [displayedInvitationCode, setDisplayedInvitationCode] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [verificationPending, setVerificationPending] = useState(false);
@@ -169,6 +170,7 @@ export default function Login() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (invitationCode.current === null) invitationCode.current = captureInvitationCode();
+    setDisplayedInvitationCode(invitationCode.current);
     if (params.get("mode") === "signup") setIsCreateAccount(true);
 
     void routeSignedInUser();
@@ -248,6 +250,7 @@ export default function Login() {
 
     const referralCode = invitationCode.current ?? captureInvitationCode();
     invitationCode.current = referralCode;
+    setDisplayedInvitationCode(referralCode);
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
@@ -412,6 +415,12 @@ export default function Login() {
                           <small>Password strength: <strong>{passwordStrengthLabel}</strong>. Use 8+ characters with uppercase, lowercase, a number, and a symbol.</small>
                         </div>
                       )}
+                      <div className="field">
+                        <label htmlFor="referralCode">Referral Code</label>
+                        <input id="referralCode" type="text" autoComplete="off"
+                          placeholder="No referral code"
+                          value={displayedInvitationCode} readOnly aria-readonly="true" />
+                      </div>
                       <div className="seller-auth-terms">
                         <input id="acceptTerms" type="checkbox" checked={acceptedTerms}
                           onChange={(e) => { signupDraft.acceptedTerms = e.target.checked; setAcceptedTerms(e.target.checked); }} required />
