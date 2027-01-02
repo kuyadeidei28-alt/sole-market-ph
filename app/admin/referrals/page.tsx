@@ -8,8 +8,6 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { AccountSearch, LinkCopy, MemberRecords, PartnerPayoutHistory, PartnerCommissionHistory, RepresentativeCard, Stats, peso, type Account, type Partner } from "@/app/referrals/referral-team";
 
-type ActivityReport = { id:string; partner_id:string; partner_name:string; report_type:"daily"|"weekly_video"; report_date:string; activity_summary:string; proof_url:string|null; status:string; admin_note:string|null; submitted_at:string; };
-
 type Application = {
   id: string; user_id: string; full_name: string; email: string | null;
   social_url: string; promotion_plan: string; gcash_number: string;
@@ -23,7 +21,6 @@ export default function AdminReferralsPage() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [partners, setPartners] = useState<Partner[]>([]);
   const [applications, setApplications] = useState<Application[]>([]);
-  const [activityReports, setActivityReports] = useState<ActivityReport[]>([]);
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -64,10 +61,9 @@ export default function AdminReferralsPage() {
 
     setIsAdmin(true);
 
-    const [{ data, error: partnersError }, { data: applicationRows, error: applicationsError }, { data: reportRows, error: reportsError }] = await Promise.all([
+    const [{ data, error: partnersError }, { data: applicationRows, error: applicationsError }] = await Promise.all([
       client.rpc("referral_team_admin_dashboard"),
       client.rpc("admin_list_referral_partner_applications"),
-      client.rpc("admin_list_referral_activity_reports"),
     ]);
 
     if (partnersError) setError(partnersError.message);
@@ -77,8 +73,6 @@ export default function AdminReferralsPage() {
     }
     if (applicationsError) setError((current) => current || applicationsError.message);
     else setApplications((applicationRows || []) as Application[]);
-    if (reportsError) setError((current) => current || reportsError.message);
-    else setActivityReports((reportRows || []) as ActivityReport[]);
 
     setLoading(false);
   }, [router]);
@@ -157,19 +151,6 @@ export default function AdminReferralsPage() {
       await loadData();
     }
 
-    setBusy("");
-  }
-
-  async function reviewActivity(report: ActivityReport, decision: "reviewed" | "needs_followup" | "warning" | "suspend" | "reactivate") {
-    const client = supabase;
-    if (!client) return;
-    const labels: Record<string,string> = {reviewed:"mark this report reviewed",needs_followup:"request a follow-up",warning:"issue a partner warning with a 7-day grace period",suspend:"temporarily suspend this partner",reactivate:"reactivate this partner"};
-    if (!window.confirm("Are you sure you want to "+labels[decision]+" for "+report.partner_name+"?")) return;
-    const note = decision==="warning" || decision==="suspend" || decision==="needs_followup" ? window.prompt("Optional note for the partner:") : null;
-    setBusy(report.id); setError(""); setMessage("");
-    const {error:rpcError}=await client.rpc("admin_review_referral_activity_report",{p_report_id:report.id,p_decision:decision,p_admin_note:note});
-    if(rpcError) setError(rpcError.message);
-    else { setMessage("Partner activity action saved."); await loadData(); }
     setBusy("");
   }
 
@@ -363,27 +344,6 @@ export default function AdminReferralsPage() {
               <div style={styles.rateRow}>
                 <button style={styles.button} disabled={busy !== ""} onClick={() => void reviewApplication(application, "approved")}>{busy === application.id ? "Processing..." : "Approve · 10% Commission"}</button>
                 <button style={styles.secondaryButton} disabled={busy !== ""} onClick={() => void reviewApplication(application, "rejected")}>Reject</button>
-              </div>
-            </article>
-          ))}
-        </section>
-
-        <section style={styles.card}>
-          <h2 className="referral-section-title">Partner Activity Reports</h2>
-          <p style={styles.muted}>Missed reports do not automatically suspend a partner. Admin may mark reports reviewed, request follow-up, issue a warning with a 7-day grace period, or suspend only after review. Previously earned commissions remain preserved.</p>
-          {activityReports.length===0 ? <p style={styles.muted}>No activity reports submitted yet.</p> : activityReports.map(report=>(
-            <article key={report.id} style={styles.partner}>
-              <h3 className="referral-partner-name">{report.partner_name} · {report.report_type==="daily"?"Daily report":"Weekly promotional video"}</h3>
-              <p className="referral-partner-email">{report.report_date} · Submitted {new Date(report.submitted_at).toLocaleString("en-PH")} · Status: {report.status}</p>
-              <p>{report.activity_summary}</p>
-              {report.proof_url && <p><a href={report.proof_url} target="_blank" rel="noreferrer">Open promotional video proof</a></p>}
-              {report.admin_note && <p><strong>Admin note:</strong> {report.admin_note}</p>}
-              <div style={styles.rateRow}>
-                <button style={styles.button} disabled={busy!==""} onClick={()=>void reviewActivity(report,"reviewed")}>Mark Reviewed</button>
-                <button style={styles.secondaryButton} disabled={busy!==""} onClick={()=>void reviewActivity(report,"needs_followup")}>Request Follow-up</button>
-                <button style={styles.secondaryButton} disabled={busy!==""} onClick={()=>void reviewActivity(report,"warning")}>Warning · 7 Days</button>
-                <button style={styles.secondaryButton} disabled={busy!==""} onClick={()=>void reviewActivity(report,"suspend")}>Suspend Partner</button>
-                <button style={styles.secondaryButton} disabled={busy!==""} onClick={()=>void reviewActivity(report,"reactivate")}>Reactivate</button>
               </div>
             </article>
           ))}
