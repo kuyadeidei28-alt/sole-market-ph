@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { SoleTalkMenuButton } from "@/app/components/sole-talk-menu";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 import { fetchPHCityMunicipalities, normalizeLocationName } from "@/lib/philippine-locations";
 import { convertBrandSize, formatBrandDisplaySize, getBrandSizeSource, type ShoeSizeDisplay } from "@/lib/shoe-size-charts";
@@ -580,6 +581,7 @@ export default function Home() {
                     </section>
                     {isLoggedIn ? (
                       <nav>
+                        <SoleTalkMenuButton onOpen={() => setShowAccountMenu(false)} />
                         <Link href="/dashboard" onClick={() => setShowAccountMenu(false)}><span>▦</span> Seller Dashboard</Link>
                         <Link href="/my-products" onClick={() => setShowAccountMenu(false)}><span>▤</span> My Products</Link>
                         <Link href="/settings" onClick={() => setShowAccountMenu(false)}><span>◎</span> Seller Profile</Link>

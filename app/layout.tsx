@@ -3,6 +3,7 @@ import "./globals.css";
 import "./post-product-typography.css";
 import ThemeProvider from "./theme-provider";
 import IOSInstallPrompt from "./ios-install-prompt";
+import { SoleTalkPopupHost } from "./components/sole-talk-menu";
 
 export const metadata: Metadata = {
   title: "SOLE MARKET PH",
@@ -24,5 +25,5 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><ThemeProvider>{children}</ThemeProvider><IOSInstallPrompt /></body></html>;
+  return <html lang="en"><body><ThemeProvider>{children}<SoleTalkPopupHost /></ThemeProvider><IOSInstallPrompt /></body></html>;
 }
