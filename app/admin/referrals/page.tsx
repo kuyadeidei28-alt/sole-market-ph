@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { AccountSearch, LinkCopy, MemberRecords, PartnerPayoutHistory, PartnerCommissionHistory, RepresentativeCard, Stats, peso, type Account, type Partner } from "@/app/referrals/referral-team";
 
 type ActivityReport = { id:string; partner_id:string; partner_name:string; report_type:"daily"|"weekly_video"; report_date:string; activity_summary:string; proof_url:string|null; status:string; admin_note:string|null; submitted_at:string; };
 
@@ -13,18 +14,6 @@ type Application = {
   id: string; user_id: string; full_name: string; email: string | null;
   social_url: string; promotion_plan: string; gcash_number: string;
   status: "pending" | "approved" | "rejected"; submitted_at: string;
-};
-
-type Partner = {
-  user_id: string;
-  display_name: string | null;
-  email: string | null;
-  referral_code: string | null;
-  commission_rate: number;
-  direct_referrals: number;
-  approved_commission: number;
-  paid_net_commission: number;
-  referral_rate_reviewed_at: string | null;
 };
 
 export default function AdminReferralsPage() {
@@ -39,12 +28,10 @@ export default function AdminReferralsPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  const [rates, setRates] = useState<Record<string, string>>({});
   const [periodStart, setPeriodStart] = useState("");
   const [periodEnd, setPeriodEnd] = useState("");
   const [references, setReferences] = useState<Record<string, string>>({});
   const [ownerInviteUrl, setOwnerInviteUrl] = useState("");
-  const [platformFeeRate, setPlatformFeeRate] = useState("5");
 
   const loadData = useCallback(async () => {
     const client = supabase;
@@ -77,17 +64,8 @@ export default function AdminReferralsPage() {
 
     setIsAdmin(true);
 
-    const { data: settings, error: settingsError } = await client
-      .from("subscription_settings")
-      .select("platform_fee_rate")
-      .eq("id", 1)
-      .single();
-
-    if (settingsError) setError(settingsError.message);
-    else setPlatformFeeRate(String(settings.platform_fee_rate ?? 5));
-
     const [{ data, error: partnersError }, { data: applicationRows, error: applicationsError }, { data: reportRows, error: reportsError }] = await Promise.all([
-      client.rpc("admin_list_referral_partners"),
+      client.rpc("referral_team_admin_dashboard"),
       client.rpc("admin_list_referral_partner_applications"),
       client.rpc("admin_list_referral_activity_reports"),
     ]);
@@ -96,9 +74,6 @@ export default function AdminReferralsPage() {
     else {
       const rows = (data || []) as Partner[];
       setPartners(rows);
-      const initialRates: Record<string, string> = {};
-      rows.forEach((partner) => { initialRates[partner.user_id] = String(partner.commission_rate); });
-      setRates(initialRates);
     }
     if (applicationsError) setError((current) => current || applicationsError.message);
     else setApplications((applicationRows || []) as Application[]);
@@ -153,12 +128,12 @@ export default function AdminReferralsPage() {
     setBusy("");
   }
 
-  async function issuePartnerInvite(partner: Partner) {
+  async function issuePartnerInvite(partner: Account) {
     const client = supabase;
     if (!client) return;
 
-    const partnerName = partner.display_name || partner.email || "this seller";
-    if (!window.confirm(`Enable referral privileges and create an invitation link for ${partnerName}?`)) {
+    const partnerName = partner.display_name || partner.email || "this member";
+    if (!window.confirm(`Activate ${partnerName} as an official partner with a fixed 10% recurring commission?`)) {
       return;
     }
 
@@ -202,7 +177,7 @@ export default function AdminReferralsPage() {
     const client = supabase;
     if (!client) return;
     const label = decision === "approved" ? "approve" : "reject";
-    if (!window.confirm(`Are you sure you want to ${label} ${application.full_name}'s referral partner application?${decision === "approved" ? "\\n\\nThey will receive a personal referral code and a 5% commission rate." : ""}`)) return;
+    if (!window.confirm(`Are you sure you want to ${label} ${application.full_name}'s referral partner application?${decision === "approved" ? "\\n\\nThey will receive an official referral code and a 10% commission rate." : ""}`)) return;
     setBusy(application.id); setError(""); setMessage("");
     const { error: rpcError } = await client.rpc("admin_review_referral_partner_application", { p_application_id: application.id, p_decision: decision });
     if (rpcError) setError(rpcError.message);
@@ -210,63 +185,13 @@ export default function AdminReferralsPage() {
     setBusy("");
   }
 
-  async function updateRate(partner: Partner) {
-    const client = supabase;
-    if (!client) return;
-
-    const rate = Number(rates[partner.user_id]);
-
-    if (!Number.isFinite(rate) || rate < 0 || rate > 5) {
-      setError("Commission rate must be between 0% and 5%.");
-      return;
-    }
-
-    if (
-      !window.confirm(
-        `Set ${partner.display_name || partner.email}'s commission rate to ${rate}%?`
-      )
-    ) return;
-
-    setBusy(partner.user_id);
-    setError("");
-    setMessage("");
-
-    const { error: rpcError } = await client.rpc(
-      "admin_set_referral_rate",
-      {
-        p_referrer_id: partner.user_id,
-        p_rate: rate,
-      }
-    );
-
-    if (rpcError) {
-      setError(rpcError.message);
-    } else {
-      setMessage("Referral commission rate updated successfully.");
-      await loadData();
-    }
-
-    setBusy("");
-  }
-
-  async function savePlatformFee() {
-    const client = supabase;
-    if (!client) return;
-    const rate = Number(platformFeeRate);
-    if (!Number.isFinite(rate) || rate < 0 || rate > 150) {
-      setError("Platform fee must be between 0% and 100%.");
-      return;
-    }
-    if (!window.confirm(`Set the platform service fee to ${rate}% for future payouts?`)) return;
-    setBusy("platform-fee");
-    setError("");
-    setMessage("");
-    const { error: updateError } = await client
-      .from("subscription_settings")
-      .update({ platform_fee_rate: rate })
-      .eq("id", 1);
-    if (updateError) setError(updateError.message);
-    else setMessage("Platform service fee updated. This applies to future payouts only.");
+  async function setPartnerStatus(partner: Partner) {
+    if(!supabase) return;
+    const next=partner.status==="suspended"?"active":"suspended";
+    if(!window.confirm(next==="suspended"?"Suspend this partner? New signups and accrual stop until reactivation. Existing earnings remain.":"Reactivate this partner and their links?"))return;
+    setBusy(partner.user_id);setError("");setMessage("");
+    const {error}=await supabase.rpc("referral_team_set_status",{p_partner_id:partner.user_id,p_status:next});
+    if(error)setError(error.message);else{setMessage("Partner status updated.");await loadData();}
     setBusy("");
   }
 
@@ -291,14 +216,15 @@ export default function AdminReferralsPage() {
       return;
     }
 
-    if (Number(partner.approved_commission) < 100) {
+    const eligible = Math.round(partner.commissions.filter(c=>!c.paid&&c.day>=periodStart&&c.day<=periodEnd).reduce((sum,c)=>sum+Number(c.amount),0)*100)/100;
+    if (eligible < 100) {
       setError("Minimum payout is ₱100 in approved unpaid commissions.");
       return;
     }
 
     if (
       !window.confirm(
-        `Process payout for ${partner.display_name || partner.email}?\n\nThe system will calculate the current ${platformFeeRate}% platform fee from eligible commissions in the selected period.`
+        `Record ${peso(eligible)} payout for ${partner.display_name || partner.email}?\n\nConfirm you have already paid the full eligible commission (no platform fee) for the selected period. This records the payout; it does not transfer funds.`
       )
     ) return;
 
@@ -307,12 +233,13 @@ export default function AdminReferralsPage() {
     setMessage("");
 
     const { error: rpcError } = await client.rpc(
-      "admin_mark_referral_period_paid",
+      "referral_team_mark_owner_paid",
       {
         p_referrer_id: partner.user_id,
         p_period_start: periodStart,
         p_period_end: periodEnd,
         p_gcash_reference: reference,
+        p_expected_amount: eligible,
       }
     );
 
@@ -353,7 +280,7 @@ export default function AdminReferralsPage() {
   const totalPartners = partners.length;
 
   const totalReferrals = partners.reduce(
-    (sum, p) => sum + Number(p.direct_referrals || 0),
+    (sum, p) => sum + Number(p.total_referrals || 0),
     0
   );
 
@@ -374,7 +301,7 @@ export default function AdminReferralsPage() {
           <div>
             <h1 style={styles.title}>SOLE MARKET PH</h1>
             <p style={styles.muted}>
-              Admin Referral Management
+              Partners & Referrals
             </p>
           </div>
 
@@ -405,7 +332,7 @@ export default function AdminReferralsPage() {
           </div>
 
           <div className="referral-stat-card" style={styles.stat}>
-            <p className="referral-stat-label">DIRECT REFERRALS</p><h2 className="referral-stat-value">{totalReferrals}</h2>
+            <p className="referral-stat-label">TOTAL REFERRALS</p><h2 className="referral-stat-value">{totalReferrals}</h2>
           </div>
 
           <div className="referral-stat-card" style={styles.stat}>
@@ -418,18 +345,14 @@ export default function AdminReferralsPage() {
         </section>
 
         <section style={styles.card}>
-          <h2 className="referral-section-title">Referral Program Rules</h2>
-          <p>Commission rate: <strong>5% recurring on each verified subscription payment and renewal while partner status is active</strong></p>
-          <p>Renewals: <strong>Eligible for recurring 5% commission while active</strong></p>
-          <p>Referral type: <strong>Direct referrals only</strong></p>
-          <p>Minimum payout: <strong>₱100 approved unpaid commission</strong></p>
-          <p>Platform service fee: <strong>{platformFeeRate}% of referral commissions at payout</strong></p>
-          <p>Registration: <strong>Apply first; admin approval required</strong></p>
-          <p style={styles.muted}>Rate changes apply prospectively. Existing commission records and completed payouts remain unchanged.</p>
+          <h2 className="referral-section-title">Select an Official Referral Partner</h2>
+          <p style={styles.muted}>Search a confirmed existing account using the exact registered email. The partner receives one invitation link, a fixed 10% recurring commission on approved monthly subscriptions, and up to two permanent representative slots.</p>
+          <AccountSearch onSelect={account=>void issuePartnerInvite(account)} actionLabel="Activate official partner" busy={busy!==""}/>
+          <p style={styles.muted}>SOLE MARKET PH pays official partners only. Each partner pays their representatives from their own 10%. Existing earnings and past payments are preserved. Minimum owner payout remains ₱100.</p>
         </section>
 
         <section style={styles.card}>
-          <h2 className="referral-section-title">Partner Applications</h2>
+          <h2 className="referral-section-title">Existing Partner Applications</h2>
           {applications.filter((a) => a.status === "pending").length === 0 ? <p style={styles.muted}>No pending partner applications.</p> : applications.filter((a) => a.status === "pending").map((application) => (
             <article key={application.id} style={styles.partner}>
               <h3 className="referral-partner-name">{application.full_name}</h3>
@@ -438,7 +361,7 @@ export default function AdminReferralsPage() {
               <p><strong>Promotion plan:</strong> {application.promotion_plan}</p>
               <p><strong>GCash payout number:</strong> {application.gcash_number}</p>
               <div style={styles.rateRow}>
-                <button style={styles.button} disabled={busy !== ""} onClick={() => void reviewApplication(application, "approved")}>{busy === application.id ? "Processing..." : "Approve · 5% Commission"}</button>
+                <button style={styles.button} disabled={busy !== ""} onClick={() => void reviewApplication(application, "approved")}>{busy === application.id ? "Processing..." : "Approve · 10% Commission"}</button>
                 <button style={styles.secondaryButton} disabled={busy !== ""} onClick={() => void reviewApplication(application, "rejected")}>Reject</button>
               </div>
             </article>
@@ -464,18 +387,6 @@ export default function AdminReferralsPage() {
               </div>
             </article>
           ))}
-        </section>
-
-        <section style={styles.card}>
-          <h2 className="referral-section-title">Platform Service Fee</h2>
-          <p style={styles.muted}>Set the deduction applied to referral commissions when admin records a payout. Adjust this rate when platform operating or tax costs change, based on your accounting advice.</p>
-          <div style={styles.rateRow}>
-            <label className="referral-field">Platform Fee (%)
-              <input type="number" min="0" max="100" step="0.01" value={platformFeeRate} onChange={(e) => setPlatformFeeRate(e.target.value)} style={styles.input} />
-            </label>
-            <button style={styles.button} disabled={busy !== ""} onClick={() => void savePlatformFee()}>{busy === "platform-fee" ? "Saving..." : "Save Platform Fee"}</button>
-          </div>
-          <p style={styles.muted}>Changes apply only to future payouts. Previously recorded payouts remain unchanged.</p>
         </section>
 
         <section style={styles.card}>
@@ -522,80 +433,18 @@ export default function AdminReferralsPage() {
                 key={partner.user_id}
                 style={styles.partner}
               >
-                <div className="referral-partner-heading"><div><h3 className="referral-partner-name">{partner.display_name || "Unnamed Partner"}</h3><p className="referral-partner-email">{partner.email || "No email"}</p></div></div>
-
-                <p>
-                  <strong>Invitation Link:</strong>{" "}
-                  {partner.referral_code
-                    ? `${typeof window !== "undefined" ? window.location.origin : ""}/login?invite=${encodeURIComponent(partner.referral_code)}`
-                    : "Not assigned"}
-                </p>
-                {partner.referral_code && (
-                  <button
-                    style={styles.secondaryButton}
-                    onClick={() =>
-                      void copyInviteUrl(makeInviteUrl(partner.referral_code!))
-                    }
-                  >
-                    Copy Invitation Link
-                  </button>
-                )}
-                <button
-                  style={{ ...styles.button, marginTop: 10 }}
-                  disabled={busy !== ""}
-                  onClick={() => void issuePartnerInvite(partner)}
-                >
-                  {busy === partner.user_id
-                    ? "Creating..."
-                    : "Issue / Renew Invitation Link"}
-                </button>
-
-                <div className="referral-info-grid"><div className="referral-info-cell"><strong>DIRECT REFERRALS</strong><span>{partner.direct_referrals}</span></div><div className="referral-info-cell"><strong>APPROVED COMMISSION</strong><span>₱{Number(partner.approved_commission).toFixed(2)}</span></div><div className="referral-info-cell"><strong>NET PAID COMMISSION</strong><span>₱{Number(partner.paid_net_commission).toFixed(2)}</span></div></div>
-
-                <p>
-                  <strong>Last Rate Review:</strong>{" "}
-                  {partner.referral_rate_reviewed_at
-                    ? new Date(
-                        partner.referral_rate_reviewed_at
-                      ).toLocaleDateString()
-                    : "Not yet reviewed"}
-                </p>
-
-                <div style={styles.rateRow}>
-                  <label className="referral-field">
-                    Commission Rate (%)
-                    <input
-                      type="number"
-                      min="0"
-                      max="5"
-                      step="0.01"
-                      value={rates[partner.user_id] ?? ""}
-                      onChange={(e) =>
-                        setRates((prev) => ({
-                          ...prev,
-                          [partner.user_id]: e.target.value,
-                        }))
-                      }
-                      style={styles.input}
-                    />
-                  </label>
-
-                  <button
-                    style={styles.button}
-                    disabled={busy !== ""}
-                    onClick={() => void updateRate(partner)}
-                  >
-                    {busy === partner.user_id
-                      ? "Saving..."
-                      : "Update Rate"}
-                  </button>
-                </div>
-
+                <div className="referral-partner-heading"><div><h3 className="referral-partner-name">{partner.display_name || "Unnamed Partner"}</h3><p className="referral-partner-email">{partner.email || "No email"} · {partner.status}</p></div><button type="button" style={styles.secondaryButton} disabled={busy!==""} onClick={()=>void setPartnerStatus(partner)}>{partner.status==="suspended"?"Reactivate":"Suspend"}</button></div>
+                <LinkCopy code={partner.referral_code} label="Official partner invitation link"/>
+                <Stats values={[["Direct referrals",partner.direct_referrals],["All team referrals",partner.total_referrals],["Paid subscribers",partner.paid_subscribers],["Fixed commission","10%"],["Approved unpaid",peso(partner.approved_commission)],["Paid to partner",peso(partner.paid_net_commission)],["Representative share",peso(partner.representative_share)],["Partner retained earnings",peso(Number(partner.gross_commission)-Number(partner.representative_share))]]}/>
+                <MemberRecords members={partner.members}/>
+                <h4>Representatives ({partner.representatives.length}/2)</h4>
+                {partner.representatives.length?partner.representatives.map(rep=><RepresentativeCard key={rep.id} rep={rep} mode="admin" onRefresh={loadData}/>):<p style={styles.muted}>No representatives assigned yet.</p>}
+                <PartnerCommissionHistory commissions={partner.commissions}/><PartnerPayoutHistory payouts={partner.payouts}/>
                 <div style={styles.payout}>
-                  <h4>Record GCash Payout</h4>
+                  <h4>Record GCash Payout to Official Partner</h4>
 
                   <p>
-                    Select the period covered by this payout.
+                    Select the period you have already paid. Representatives are paid separately by this partner.
                   </p>
 
                   <div style={styles.rateRow}>
@@ -624,6 +473,7 @@ export default function AdminReferralsPage() {
                     </label>
                   </div>
 
+                  {periodStart&&periodEnd&&periodStart<=periodEnd&&<p><strong>Eligible payout: {peso(partner.commissions.filter(c=>!c.paid&&c.day>=periodStart&&c.day<=periodEnd).reduce((sum,c)=>sum+Number(c.amount),0))}</strong></p>}
                   <label className="referral-field">
                     GCash Reference Number
                     <input
@@ -716,3 +566,4 @@ const styles: Record<string, React.CSSProperties> = {
   success:{background:"#ecfdf5",color:"#166534",border:"1px solid #bbf7d0",padding:"13px 16px",borderRadius:12,overflowWrap:"anywhere"},
   footer:{textAlign:"center",color:"#8793a5",padding:"14px 10px 28px",fontSize:12},
 };
+

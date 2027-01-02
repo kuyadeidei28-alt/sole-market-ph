@@ -21,7 +21,7 @@ const RESEND_COOLDOWN_SECONDS = 60;
 // Immutable document identifiers: publication date plus source blob SHA.
 // When a policy changes, publish its new version and update the acceptance recorder.
 const POLICY_VERSIONS = {
-  terms: "2027-01-01@308fb57976aff91eacab16a68490647db2b10209",
+  terms: "2027-01-02@0eea6b0303ecf503f0d08c02d99e8947f696df07",
   privacy: "2027-01-01@a400b335a0245fbe280e17b8673914c4e02ad2a4",
   guidelines: "2027-01-01@0dac6633a133eb441603fb4048ee486f82328025",
 } as const;
@@ -490,3 +490,4 @@ export default function Login() {
     </>
   );
 }
+

@@ -1,104 +1,56 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import {useCallback,useEffect,useState} from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase";
+import {useRouter} from "next/navigation";
+import {supabase} from "@/lib/supabase";
+import {AccountSearch,LinkCopy,MemberRecords,PartnerPayoutHistory, PartnerCommissionHistory,RepresentativeCard,Stats,peso,type Account,type Partner,type Rep} from "./referral-team";
 
-type Payout = {
-  period_start: string;
-  period_end: string;
-  gross_commission: number;
-  platform_fee_amount: number;
-  net_amount: number;
-  paid_at: string;
-  gcash_reference: string;
-};
-type Summary = {
-  referral_code: string;
-  commission_rate: number;
-  direct_referrals: number;
-  approved_commission: number;
-  paid_net_commission: number;
-  payouts: Payout[];
-};
+type Dashboard={role:"member"}|{role:"partner";partner:Partner}|{role:"representative";representative:Rep};
 type ActivityReport = { id:string; report_type:"daily"|"weekly_video"; report_date:string; activity_summary:string; proof_url:string|null; status:string; submitted_at:string; };
 type PartnerProfile = { display_name:string|null; referral_partner_status:string|null; referral_partner_status_note:string|null; referral_partner_grace_until:string|null; };
-type Application = {
-  id: string;
-  status: "pending" | "approved" | "rejected";
-  full_name: string;
-  social_url: string;
-  promotion_plan: string;
-  gcash_number: string;
-  submitted_at: string;
-};
-const peso = (n: number) => `₱${Number(n || 0).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2})}`;
 
-export default function ReferralsPage() {
-  const router = useRouter();
-  const [summary,setSummary] = useState<Summary|null>(null);
-  const [application,setApplication] = useState<Application|null>(null);
-  const [loading,setLoading] = useState(true);
-  const [submitting,setSubmitting] = useState(false);
-  const [error,setError] = useState("");
-  const [message,setMessage] = useState("");
-  const [copied,setCopied] = useState(false);
-  const [platformFeeRate,setPlatformFeeRate] = useState<number|null>(null);
-  const [partnerProfile,setPartnerProfile] = useState<PartnerProfile|null>(null);
-  const [reports,setReports] = useState<ActivityReport[]>([]);
-  const [reportType,setReportType] = useState<"daily"|"weekly_video">("daily");
-  const [reportDate,setReportDate] = useState(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Manila"}));
-  const [activitySummary,setActivitySummary] = useState("");
-  const [proofUrl,setProofUrl] = useState("");
-  const [submittingReport,setSubmittingReport] = useState(false);
-  const [fullName,setFullName] = useState("");
-  const [socialUrl,setSocialUrl] = useState("");
-  const [promotionPlan,setPromotionPlan] = useState("");
-  const [gcashNumber,setGcashNumber] = useState("");
-  const [acceptedPartnerTerms,setAcceptedPartnerTerms] = useState(false);
+export default function ReferralsPage(){
+  const router=useRouter();
+  const [dashboard,setDashboard]=useState<Dashboard|null>(null);
+  const [loading,setLoading]=useState(true);
+  const [error,setError]=useState("");
+  const [message,setMessage]=useState("");
+  const [selected,setSelected]=useState<Account|null>(null);
+  const [rate,setRate]=useState("0");
+  const [assigning,setAssigning]=useState(false);
+  const [partnerProfile,setPartnerProfile]=useState<PartnerProfile|null>(null);
+  const [reports,setReports]=useState<ActivityReport[]>([]);
+  const [reportType,setReportType]=useState<"daily"|"weekly_video">("daily");
+  const [reportDate,setReportDate]=useState(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Manila"}));
+  const [activitySummary,setActivitySummary]=useState("");
+  const [proofUrl,setProofUrl]=useState("");
+  const [submittingReport,setSubmittingReport]=useState(false);
 
-  const load = useCallback(async () => {
-    if (!supabase) { setError("Supabase connection unavailable."); setLoading(false); return; }
-    const {data:auth,error:authError}=await supabase.auth.getSession();
-    if(authError||!auth.session?.user){router.replace("/login");return;}
-    const [{data:summaryData,error:summaryError},{data:settings},{data:profile}] = await Promise.all([
-      supabase.rpc("get_my_referral_summary"),
-      supabase.from("subscription_settings").select("platform_fee_rate").eq("id",1).maybeSingle(),
-      supabase.from("profiles").select("display_name,referral_partner_status,referral_partner_status_note,referral_partner_grace_until").eq("id",auth.session.user.id).maybeSingle()
-    ]);
-    if(settings?.platform_fee_rate!=null) setPlatformFeeRate(Number(settings.platform_fee_rate));
-    if(profile?.display_name) setFullName(profile.display_name);
-    if(profile) setPartnerProfile(profile as PartnerProfile);
-    if(!summaryError && summaryData) {
-      setSummary(summaryData as Summary);
-      setApplication(null);
-      const {data:activityRows,error:activityError}=await supabase.from("referral_partner_activity_reports").select("id,report_type,report_date,activity_summary,proof_url,status,submitted_at").eq("partner_id",auth.session.user.id).order("submitted_at",{ascending:false}).limit(30);
-      if(!activityError) setReports((activityRows||[]) as ActivityReport[]);
-      setError("");
-    } else if(summaryError?.message?.includes("Referral partner account not enabled")) {
-      const {data:app,error:appError}=await supabase.from("referral_partner_applications").select("*").eq("user_id",auth.session.user.id).maybeSingle();
-      if(appError) setError(appError.message);
-      else setApplication(app as Application|null);
-    } else {
-      setError(summaryError?.message || "Unable to load referral dashboard.");
+  const load=useCallback(async()=>{
+    if(!supabase){setError("Supabase connection unavailable.");setLoading(false);return;}
+    const {data:auth}=await supabase.auth.getSession();
+    if(!auth.session?.user){router.replace("/login");return;}
+    const {data,error}=await supabase.rpc("referral_team_my_dashboard");
+    if(error){setError(error.message);setLoading(false);return;}
+    const result=data as Dashboard;
+    setDashboard(result);
+    if(result.role==="partner"){
+      const [{data:profile},{data:rows}]=await Promise.all([supabase.from("profiles").select("display_name,referral_partner_status,referral_partner_status_note,referral_partner_grace_until").eq("id",auth.session.user.id).maybeSingle(),supabase.from("referral_partner_activity_reports").select("id,report_type,report_date,activity_summary,proof_url,status,submitted_at").eq("partner_id",auth.session.user.id).order("submitted_at",{ascending:false}).limit(30)]);
+      if(profile)setPartnerProfile(profile as PartnerProfile);
+      setReports((rows||[]) as ActivityReport[]);
     }
     setLoading(false);
   },[router]);
-
   useEffect(()=>{void load();},[load]);
 
-  async function submitApplication(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if(!supabase) return;
-    setSubmitting(true); setError(""); setMessage("");
-    const {data,error:rpcError}=await supabase.rpc("submit_referral_partner_application",{
-      p_full_name:fullName.trim(),p_social_url:socialUrl.trim(),p_promotion_plan:promotionPlan.trim(),p_gcash_number:gcashNumber.trim()
-    });
-    if(rpcError) setError(rpcError.message);
-    else if(data==="submitted") { setMessage("Application submitted! Our admin team will review it."); await load(); }
-    else if(data==="already_partner") { setMessage("Your referral partner account is already active."); await load(); }
-    setSubmitting(false);
+  async function assign(e:React.FormEvent){
+    e.preventDefault();if(!supabase||!selected)return;
+    const next=Number(rate);if(!rate.trim()||!Number.isFinite(next)||next<0||next>10){setError("Enter a rate from 0 to 10%.");return;}
+    if(!window.confirm("Assign "+selected.email+" permanently to one of your two representative slots? The representative will receive "+next+"% from your 10% on their own referrals. You are responsible for paying them."))return;
+    setAssigning(true);setError("");setMessage("");
+    try{const {error}=await supabase.rpc("referral_team_assign",{p_representative_id:selected.user_id,p_rate:next});if(error)throw error;setSelected(null);setRate("0");setMessage("Representative assigned successfully.");await load();}
+    catch(error){setError((error as Error).message||"Unable to assign representative.");}finally{setAssigning(false);}
   }
 
   async function submitActivityReport(event: React.FormEvent<HTMLFormElement>) {
@@ -111,66 +63,37 @@ export default function ReferralsPage() {
     setSubmittingReport(false);
   }
 
-  async function copyLink() {
-    if(!summary?.referral_code) return;
-    const link=`${window.location.origin}/login?invite=${encodeURIComponent(summary.referral_code)}`;
-    try { await navigator.clipboard.writeText(link); setCopied(true); setError(""); }
-    catch { setError("Unable to copy automatically. Copy this link: "+link); }
-  }
-
-  if(loading) return <main className="panel referral-dashboard-panel">Loading your referral dashboard…</main>;
-
+  if(loading)return <main className="panel referral-dashboard-panel">Loading your referral dashboard…</main>;
+  const partner=dashboard?.role==="partner"?dashboard.partner:null;
+  const representative=dashboard?.role==="representative"?dashboard.representative:null;
   return <>
     <header className="top"><Link className="brand" href="/">SOLE MARKET PH</Link><nav><Link className="dashboard-back-link" href="/">← Back to Marketplace</Link></nav></header>
-    <main className="referral-dashboard-page">
-      <section className="panel referral-dashboard-panel">
-        <h1>Referral Partner Program</h1>
-        <p className="muted">Promote SOLE MARKET PH and earn 5% recurring commission from each verified subscription payment made by your referred sellers while your partner status is active.</p>
-        {error && <p className="notice" role="alert">{error}</p>}
-        {message && <p className="notice" role="status">{message}</p>}
-
-        {!summary && application?.status==="pending" && <div className="card referral-terms-card"><h2>Application Under Review</h2><p>Thank you, {application.full_name}. Your application was submitted on {new Date(application.submitted_at).toLocaleDateString("en-PH")}. Our admin team will review your details and activate your referral link after approval.</p><strong>Status: Pending</strong></div>}
-
-        {!summary && application?.status==="rejected" && <div className="card referral-terms-card"><h2>Application Not Approved</h2><p>You may review your details and submit a new application.</p></div>}
-
-        {!summary && application?.status!=="pending" && <form className="card referral-invite-card" onSubmit={submitApplication}>
-          <h2>Apply as a Referral Partner</h2>
-          <p className="muted">Open to SOLE MARKET PH sellers who want to promote the marketplace. Admin approval is required before your referral link is activated.</p>
-          <label className="referral-field">Full Name<input required minLength={2} maxLength={120} value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Your full name"/></label>
-          <label className="referral-field">Social Media Link<input required type="url" minLength={8} maxLength={500} value={socialUrl} onChange={e=>setSocialUrl(e.target.value)} placeholder="https://your-social-profile-link"/></label>
-          <label className="referral-field">How will you promote SOLE MARKET PH?<textarea required minLength={10} maxLength={2000} rows={4} value={promotionPlan} onChange={e=>setPromotionPlan(e.target.value)} placeholder="Tell us how you plan to invite sellers and promote the marketplace."/></label>
-          <label className="referral-field">GCash Number for Payouts<input required minLength={8} maxLength={32} value={gcashNumber} onChange={e=>setGcashNumber(e.target.value)} placeholder="09XXXXXXXXX"/></label>
-          <div className="referral-terms-card">
-            <h3>Partner Rules & Conditions</h3>
-            <ul>
-              <li>Applicants must be SOLE MARKET PH sellers who genuinely intend to promote the marketplace. Your referral link will only be activated after admin approval.</li>
-              <li>Earn 5% recurring commission from each verified subscription payment, including renewals, made by sellers who joined directly through your referral link while your partner status is active. Registration alone does not earn commission.</li>
-              <li>Submit a daily activity report and at least one promotional video link every week as proof of your promotional activity.</li>
-              <li>Self-referrals, fake or duplicate accounts, spam, and false or misleading promotions are prohibited. No second-level or override commissions are paid.</li>
-              <li>If activity requirements are missed, an admin may review the account and issue a warning with a 7-day grace period. Suspension or reactivation is subject to admin review; a missed report does not automatically suspend your account.</li>
-              <li>While suspended, no new commissions will accrue. Commissions already earned before suspension are preserved.</li>
-              <li>A platform service fee may be deducted from accumulated commissions when a payout is recorded. Verified payouts are processed by admin through GCash.</li>
-            </ul>
-            <label className="referral-terms-accept">
-              <input type="checkbox" required checked={acceptedPartnerTerms} onChange={e=>setAcceptedPartnerTerms(e.target.checked)} />
-              <span>I have read and agree to the SOLE MARKET PH Referral Partner Rules & Conditions.</span>
-            </label>
-          </div>
-          <div className="referral-terms-card"><strong>Commission: 5%</strong><p className="muted">Earn 5% from each verified subscription payment, including renewals, made by sellers who joined through your referral link while your partner status is active.</p></div>
-          <button type="submit" disabled={submitting || !acceptedPartnerTerms}>{submitting?"Submitting…":"Submit Partner Application"}</button>
-        </form>}
-
-        {summary && <>
-          <div className="card referral-invite-card">
-            <p className="muted">Your Referral Code</p><h2>{summary.referral_code}</h2>
-            <button type="button" onClick={copyLink}>{copied?"Link copied!":"Copy Referral Link"}</button>
-            <p className="muted">Commission Rate: <strong>{Number(summary.commission_rate).toFixed(2)}%</strong> on each verified subscription payment, including renewals, from each directly referred seller while your partner status is active.</p>
-          </div>
-          <div className="grid">
-            <div className="card"><h3>Total Direct Referrals</h3><h2>{summary.direct_referrals}</h2></div>
-            <div className="card"><h3>Approved Commissions</h3><h2>{peso(summary.approved_commission)}</h2></div>
-            <div className="card"><h3>Total Net Payouts</h3><h2>{peso(summary.paid_net_commission)}</h2></div>
-          </div>
+    <main className="referral-dashboard-page"><section className="panel referral-dashboard-panel">
+      <h1>Referral Dashboard</h1>
+      {error&&<p className="notice" role="alert">{error}</p>}
+      {message&&<p className="notice" role="status">{message}</p>}
+      {dashboard?.role==="member"&&<div className="card referral-terms-card"><h2>Referral access not assigned</h2><p>Official partners are selected by SOLE MARKET PH using their registered email. Representatives are assigned by an official partner. Registering via an invitation link does not automatically grant referral privileges.</p></div>}
+      {representative&&<><p className="muted">Referral Representative · You can share the assigned invitation link but cannot generate additional links.</p><RepresentativeCard rep={representative} mode="representative" onRefresh={load}/></>}
+      {partner&&<>
+        <div className="card referral-invite-card">
+          <h2>Official Referral Partner</h2>
+          <p className="muted">Fixed 10% recurring commission on verified monthly subscription payments and renewals while your partner account is active.</p>
+          <LinkCopy code={partner.referral_code} label="My official invitation link"/>
+          <Stats values={[["Direct referrals",partner.direct_referrals],["All team referrals",partner.total_referrals],["Paid subscribers",partner.paid_subscribers],["Gross earnings",peso(partner.gross_commission)],["Approved unpaid",peso(partner.approved_commission)],["Paid by owner",peso(partner.paid_net_commission)],["Representative share",peso(partner.representative_share)],["My retained earnings",peso(Number(partner.gross_commission)-Number(partner.representative_share))]]}/>
+          <MemberRecords members={partner.members}/>
+        </div>
+        <div className="card referral-invite-card">
+          <h2>My Representatives ({partner.representatives.length}/2)</h2>
+          <p className="muted">Create up to two permanent assignments using existing registered accounts. Their optional 0–10% commission is deducted from your 10% on subscribers invited through their assigned links. You pay them directly.</p>
+          {partner.representatives.map(rep=><RepresentativeCard key={rep.id} rep={rep} mode="partner" active={partner.status!=="suspended"} onRefresh={load}/>)}
+          {partner.representatives.length<2&&partner.status!=="suspended"&&<div className="card" style={{display:"grid",gap:12}}>
+            <h3>Assign representative</h3><AccountSearch onSelect={setSelected} actionLabel="Select this account" busy={assigning}/>
+            {selected&&<form onSubmit={assign} style={{display:"grid",gap:10}}><strong>Selected: {selected.display_name||selected.email} · {selected.email}</strong><label className="referral-field">Optional commission (%)<input type="number" min="0" max="10" step=".01" required value={rate} onChange={e=>setRate(e.target.value)}/></label><p className="muted">This uses one permanent slot. Future changes only affect subsequent approved payments.</p><button type="submit" disabled={assigning}>{assigning?"Assigning…":"Assign and generate link"}</button></form>}
+          </div>}
+          {partner.status==="suspended"&&<p className="notice">Referral access is suspended. Previously earned commissions remain available.</p>}
+        </div>
+        <div className="card referral-terms-card"><h2>Referral Program Rules</h2><p>Registration alone does not earn commission. Only confirmed monthly subscription payments and renewals qualify. Self-referrals, fake accounts, spam and misleading promotions are prohibited.</p><p>SOLE MARKET PH pays the official partner their full recorded 10% commission (minimum ₱100). The partner is responsible for paying representatives their assigned share and recording proof. Representatives cannot generate new links.</p><p>Commission changes apply only to future approved payments; existing records remain unchanged. Daily activity reports and one weekly promotional video are still required.</p></div>
+        <PartnerCommissionHistory commissions={partner.commissions}/><PartnerPayoutHistory payouts={partner.payouts}/>
           <div className="card referral-terms-card">
             <h2>Partner Activity & Reports</h2>
             <p className="muted">Submit a short daily activity update and at least one promotional video link each week. Missed submissions receive reminders and a grace period; partner status is not automatically removed for one missed report.</p>
@@ -188,19 +111,7 @@ export default function ReferralsPage() {
             <h3>Recent submissions</h3>
             {reports.length?reports.map(report=><div className="item" key={report.id}><strong>{report.report_type==="daily"?"Daily Report":"Weekly Promotional Video"} · {report.report_date}</strong><p>{report.activity_summary}</p>{report.proof_url&&<p><a href={report.proof_url} target="_blank" rel="noreferrer">View promotional video</a></p>}<small className="muted">Status: {report.status}</small></div>):<p className="muted">No activity reports submitted yet.</p>}
           </div>
-          <div className="card referral-terms-card"><h2>Referral Program Terms</h2>
-            <p>Earn <strong>5% recurring commission</strong> from each verified subscription payment, including renewals, made by each directly referred seller while your partner status is active.</p>
-            <p>Registration alone does not earn commission. There are no second-level or override commissions. Self-referrals, fake accounts, spam, and misleading promotions are prohibited.</p>
-            <p>A platform service fee of <strong>{platformFeeRate==null?"loading…":`${platformFeeRate.toFixed(2)}%`}</strong> is deducted from accumulated referral commissions when a payout is recorded. Previously recorded payouts remain unchanged.</p>
-            <p>Daily activity reports and at least one weekly promotional video are required. Missed submissions receive reminders and a grace period. A warning or suspension requires admin review; previously earned commissions are preserved. Payout requests are processed by admin through GCash after commission verification.</p>
-          </div>
-          <div className="card referral-payout-card"><h2>Payout History</h2>
-            {summary.payouts?.length ? summary.payouts.map((p,i)=><div key={`${p.period_start}-${i}`} className="item">
-              <strong>{p.period_start} to {p.period_end}</strong><p>Gross commission: {peso(p.gross_commission)}</p><p>Platform service fee: −{peso(p.platform_fee_amount)}</p><p>Net paid: <strong>{peso(p.net_amount)}</strong></p><p>GCash reference: {p.gcash_reference}</p><small className="muted">Paid: {new Date(p.paid_at).toLocaleString("en-PH")}</small>
-            </div>):<p className="muted">No payouts recorded yet.</p>}
-          </div>
-        </>}
-      </section>
-    </main>
+      </>}
+    </section></main>
   </>;
 }
