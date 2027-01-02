@@ -13,7 +13,6 @@ const signupDraft = {
   confirmPassword: "",
   acceptedTerms: false,
   acknowledgedPrivacy: false,
-  inviteCode: "",
 };
 
 const RESEND_COOLDOWN_SECONDS = 60;
@@ -44,6 +43,32 @@ function authEmailError(error: { code?: string; message: string }) {
   return error.message;
 }
 
+// Preserve existing invitation attribution across refreshes and policy page visits.
+// The database validates every code and locks the attributed referrer after signup.
+function captureInvitationCode() {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("invite")?.trim().toUpperCase() || "";
+  if (/^[A-Z0-9_-]{3,64}$/.test(code)) {
+    try {
+      window.localStorage.setItem("sole_market_referral_invite", JSON.stringify({
+        code, owner: params.get("source") === "owner",
+        expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000,
+      }));
+    } catch {}
+    return code;
+  }
+  try {
+    const raw = window.localStorage.getItem("sole_market_referral_invite");
+    const saved = raw ? JSON.parse(raw) as { code?: string; expiresAt?: number } : null;
+    if (saved?.code && /^[A-Z0-9_-]{3,64}$/.test(saved.code) &&
+        typeof saved.expiresAt === "number" && saved.expiresAt > Date.now()) {
+      return saved.code;
+    }
+    window.localStorage.removeItem("sole_market_referral_invite");
+  } catch {}
+  return "";
+}
+
 export default function Login() {
   const router = useRouter();
 
@@ -52,8 +77,8 @@ export default function Login() {
   const [confirmPassword, setConfirmPassword] = useState(signupDraft.confirmPassword);
   const [acceptedTerms, setAcceptedTerms] = useState(signupDraft.acceptedTerms);
   const [acknowledgedPrivacy, setAcknowledgedPrivacy] = useState(signupDraft.acknowledgedPrivacy);
-  const [inviteCode, setInviteCode] = useState(signupDraft.inviteCode);
-  const [isOwnerInvitation, setIsOwnerInvitation] = useState(false);
+  // Invitation attribution is captured from the link, never from a form input.
+  const invitationCode = useRef<string | null>(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [verificationPending, setVerificationPending] = useState(false);
@@ -143,30 +168,7 @@ export default function Login() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const code = params.get("invite")?.trim().toUpperCase() || "";
-    const ownerInvite = params.get("source") === "owner";
-    let savedCode = "";
-    let savedOwnerInvite = false;
-    if (/^[A-Z0-9_-]{3,64}$/.test(code)) {
-      setInviteCode(code);
-      setIsOwnerInvitation(ownerInvite);
-      try {
-        window.localStorage.setItem("sole_market_referral_invite", JSON.stringify({ code, owner: ownerInvite, expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000 }));
-      } catch {}
-    } else {
-      try {
-        const raw = window.localStorage.getItem("sole_market_referral_invite");
-        const saved = raw ? JSON.parse(raw) as { code?: string; owner?: boolean; expiresAt?: number } : null;
-        if (saved?.code && /^[A-Z0-9_-]{3,64}$/.test(saved.code) && typeof saved.expiresAt === "number" && saved.expiresAt > Date.now()) {
-          savedCode = saved.code;
-          savedOwnerInvite = saved.owner === true;
-        } else window.localStorage.removeItem("sole_market_referral_invite");
-      } catch {}
-      if (savedCode) {
-        setInviteCode(savedCode);
-        setIsOwnerInvitation(savedOwnerInvite);
-      }
-    }
+    if (invitationCode.current === null) invitationCode.current = captureInvitationCode();
     if (params.get("mode") === "signup") setIsCreateAccount(true);
 
     void routeSignedInUser();
@@ -244,13 +246,15 @@ export default function Login() {
     setBusy(true);
     setMessage("");
 
+    const referralCode = invitationCode.current ?? captureInvitationCode();
+    invitationCode.current = referralCode;
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
         emailRedirectTo: `${window.location.origin}/login?verified=1`,
         data: {
-          ...(inviteCode.trim() ? { referral_code: inviteCode.trim().toUpperCase() } : {}),
+          ...(referralCode ? { referral_code: referralCode } : {}),
           sole_market_legal_acceptance: {
             terms_version: POLICY_VERSIONS.terms,
             privacy_version: POLICY_VERSIONS.privacy,
@@ -355,11 +359,6 @@ export default function Login() {
               </div>
             ) : (
               <>
-                {inviteCode && (
-                  <p className="notice" role="status">
-                    Invitation code detected. Your referral code is pre-filled.
-                  </p>
-                )}
                 <div className="seller-auth-tabs" role="tablist" aria-label="Seller account access">
                   <button type="button" role="tab" aria-selected={!isCreateAccount}
                     className={!isCreateAccount ? "active" : ""}
@@ -413,14 +412,6 @@ export default function Login() {
                           <small>Password strength: <strong>{passwordStrengthLabel}</strong>. Use 8+ characters with uppercase, lowercase, a number, and a symbol.</small>
                         </div>
                       )}
-                      <div className="field">
-                        <label htmlFor="referralCode">{isOwnerInvitation ? "Official Owner Invitation" : "Referral Code"} {!isOwnerInvitation && <span>(Optional)</span>}</label>
-                        <input id="referralCode" type="text" autoComplete="off"
-                          placeholder="Enter a referral code if you have one"
-                          value={inviteCode} readOnly={isOwnerInvitation}
-                          onChange={(e) => { const value = e.target.value.toUpperCase(); signupDraft.inviteCode = value; setInviteCode(value); }} />
-                        <small>{isOwnerInvitation ? "Owner invitation detected. This code is saved automatically and cannot be changed." : "You can register without a referral code."}</small>
-                      </div>
                       <div className="seller-auth-terms">
                         <input id="acceptTerms" type="checkbox" checked={acceptedTerms}
                           onChange={(e) => { signupDraft.acceptedTerms = e.target.checked; setAcceptedTerms(e.target.checked); }} required />
